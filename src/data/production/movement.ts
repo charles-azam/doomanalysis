@@ -32,7 +32,7 @@ const voyage: Stage = [
   'Loaded ship → discharge port',
   'A liner service calls at a sequence of ports. Boxes for another service can be transferred at a hub instead of travelling directly.',
   'A missed connection can leave cargo waiting for the next sailing even when the sea crossing took the expected time.',
-  'line pack',
+  'line hubs',
   'oil',
 ]
 const inland: Stage = [
@@ -50,7 +50,7 @@ const last: Stage = [
   'Arrival terminal → consignee',
   'A truck collects the released box and carries it to the receiving warehouse. The empty container then returns to the equipment pool.',
   'A box sitting at a warehouse cannot take a new load. Slow returns reduce the effective supply of containers.',
-  'train2 pack',
+  'train2 empties',
 ]
 const weight: Stage = [
   'Weight record',

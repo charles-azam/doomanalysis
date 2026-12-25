@@ -8,6 +8,7 @@ import { registerLink } from '../../model/society/registers.ts'
 import { useData, useQuery } from './useData.ts'
 import { Waiting } from './Series.tsx'
 import Affiliation from './Affiliation.tsx'
+import Leaving from './Leaving.tsx'
 import Nearby from './Nearby.tsx'
 import Contacts from './Contacts.tsx'
 import CommunityStudies from './CommunityStudies.tsx'
@@ -114,6 +115,15 @@ export default function Communities(desk: DeskProps) {
     >
       <Affiliation {...desk} />
     </Nearby>,
+    <Nearby
+      key="leaving"
+      ids={['leaving']}
+      title="Can you leave your religion?"
+      first={first === 'leaving'}
+      className="community-block"
+    >
+      <Leaving {...desk} />
+    </Nearby>,
     areas,
     cases,
     vote,
@@ -123,6 +133,7 @@ export default function Communities(desk: DeskProps) {
   ]
   const links = [
     ['affiliation', 'Religion'],
+    ['leaving', 'Leaving a religion'],
     ...(areas ? [['local', localTitle({ id: desk.id })]] : []),
     ...(local ? [local] : []),
     ...(vote ? [['representation', 'Voters & representatives']] : []),

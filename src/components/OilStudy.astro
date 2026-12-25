@@ -1,28 +1,31 @@
 ---
-const routes='https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints'
-const bottlenecks:[string,number,number][]=[['Malacca',24,22.5],['Hormuz',21.8,20.7],['Danish straits',5,4.9],['Suez & SUMED',8.8,4.8],['Bab el-Mandeb',9.3,4.1],['Turkish straits',3.5,3.6],['Panama',2.2,2]]
-const capacity='https://www.eia.gov/petroleum/refinerycapacity/archive/2025/table5.pdf'
-const refiners:[string,number][]=[['Marathon Petroleum',2963000],['Valero',2226300],['ExxonMobil',1962940],['Phillips 66',1313100],['Chevron',1060181]]
+import {passages,bypass,refining} from '../data/atlas/fuel-markets.ts'
+const routes=passages.source, capacity=refining.source
+const b=(v:number)=>v.toFixed(1)
+const widest=Math.max(...passages.straits.flatMap(([,...v])=>v)), largest=refining.firms[0][1]
+const strait=(name:string)=>passages.straits.find(([n])=>n===name)!
+const hormuz=strait('Hormuz'), redSea=strait('Bab el-Mandeb')
+const [first,last]=bypass
 ---
 <div class="chapter"><h2>Oil transit chokepoints</h2><a href={routes}>US EIA · Million barrels per day ↗</a></div>
 <div class="en-pair">
 <section class="en-break">
-<div class="en-line"><small>Transit volumes</small><small>2023   2024</small></div>
-{bottlenecks.map(([name,before,after])=><a href={routes}><span>{name}</span><i class="en-double"><em style={'width:'+100*before/24+'%'}></em><em style={'width:'+100*after/24+'%'}></em></i><small>{before.toFixed(1)}</small><b>{after.toFixed(1)}</b></a>)}
+<div class="en-line"><small>Transit volumes</small><small>{passages.years.join(' \u2002 ')}</small></div>
+{passages.straits.map(([name,before,after])=><a href={routes}><span>{name}</span><i class="en-double"><em style={'width:'+100*before/widest+'%'}></em><em style={'width:'+100*after/widest+'%'}></em></i><small>{b(before)}</small><b>{b(after)}</b></a>)}
 </section>
 <section class="en-read">
 <h3>Hormuz · Pipeline alternatives</h3>
-<p>Oil transit averaged <a href={routes}>20.7 million barrels a day</a> in 2024. The EIA estimated <a href="https://www.eia.gov/todayinenergy/detail.php?id=65504">2.6 million barrels a day</a> of available Saudi and UAE pipeline bypass capacity in June 2025.</p>
+<p>Oil transit averaged <a href={routes}>{b(hormuz[2])} million barrels a day</a> in 2024. In a disruption, Saudi and UAE pipelines could carry about <a href={last.source}>{b(last.flow)} million</a> around the strait, by the EIA’s estimate of {last.date}. Its estimate of {first.date} was <a href={first.source}>{b(first.flow)} million</a>.</p>
 <h3>Red Sea · Longer voyages</h3>
-<p>From 2023 to 2024, flows through Bab el-Mandeb fell from <a href={routes}>9.3 to 4.1</a> million barrels a day. Flows around the Cape of Good Hope rose from <a href={routes}>7.2 to 9.3</a>. A cargo can pass through several straits.</p>
+<p>From 2023 to 2024, flows through Bab el-Mandeb fell from <a href={routes}>{b(redSea[1])} to {b(redSea[2])}</a> million barrels a day. Flows around the Cape of Good Hope rose from <a href={routes}>{passages.cape.map(b).join(' to ')}</a>. A cargo can pass through several straits.</p>
 </section>
 </div>
 <div class="chapter"><h2>From the well to the refinery</h2></div>
 <div class="en-pair">
 <section class="en-break">
-<h3>Largest US refiners</h3><p class="sub"><a href={capacity}>EIA · Crude distillation capacity · 1 Jan 2025 ↗</a></p>
-{refiners.map(([firm,q])=><a href={capacity}><span>{firm}</span><i><em style={'width:'+100*q/2963000+'%'}></em></i><b>{(q/1e6).toFixed(2)}M b/d</b><small>{(100*q/18423493).toFixed(1)}%</small></a>)}
-<p class="sub">Share of <a href={capacity+'#page=5'}>18.42 million barrels per calendar day</a> of US capacity.</p>
+<h3>Largest US refiners</h3><p class="sub"><a href={capacity}>EIA · Crude distillation capacity · {refining.date} ↗</a></p>
+{refining.firms.map(([firm,q])=><a href={capacity}><span>{firm}</span><i><em style={'width:'+100*q/largest+'%'}></em></i><b>{(q/1e6).toFixed(2)}M b/d</b><small>{(100*q/refining.total).toFixed(1)}%</small></a>)}
+<p class="sub">Share of <a href={capacity+'#page=5'}>{(refining.total/1e6).toFixed(2)} million barrels per calendar day</a> of US capacity.</p>
 </section>
 <section class="en-read">
 <h3>Crude grades</h3><p>Density and sulphur content change the equipment needed to process a barrel. <a href="https://www.eia.gov/Todayinenergy/detail.php?id=67407">US refineries configured for heavier grades</a> can still import crude while domestic producers export lighter oil.</p>

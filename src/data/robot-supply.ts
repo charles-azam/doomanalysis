@@ -84,7 +84,7 @@ export const supplyGroups = [
       path: ['Precision machining', 'Reduction gear', 'Joint'],
       evidence: [
         ['Capacity', 'Nabtesco lists 1.15 million units per year across Tsu, Hamamatsu and Changzhou.', 'gearPlants'],
-        ['Small joints', 'Harmonic Drive offers miniature strain wave gears for tight spaces.', 'mini'],
+        ['Small joints', 'Harmonic Drive offers miniature strain wave gears for tight spaces.', 'gear'],
         ['Partnership', 'Schaeffler and Humanoid announced work on strain wave actuators for the upper body.', 'schaeffler'],
       ],
       implication: 'An industrial reducer may be too heavy for a wrist. Comparable capacity for humanoid joints remains unknown.' },

@@ -10,6 +10,7 @@ import {
   dates,
   faithFilter,
   faithScale,
+  labelNotes,
   subtotal,
   type Affiliations,
   type Profile,
@@ -135,6 +136,11 @@ function Local({ place, filter, other }: { place: Place; filter: FaithFilter; ot
             </p>
           )}
           {selected.length > 5 && <p className="soc-caption">{selected.length} highlighted rows</p>}
+          {labelNotes({ place: place.id, selected, faith: filter.faith }).map((group) => (
+            <p className="soc-caption" key={group.note}>
+              {group.note} <a href={group.href}>{group.source}</a>
+            </p>
+          ))}
         </>
       )}
       <ProfileRows place={place} filter={filter} />

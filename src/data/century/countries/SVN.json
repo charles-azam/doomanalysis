@@ -1,0 +1,2140 @@
+{
+ "iso3": "SVN",
+ "name": "Slovenia",
+ "asOf": "2026-12-23",
+ "summary": "A rich, equal and orderly country of 2.1 million, whose economy The Economist judged the best performer among 38 mostly rich countries in 2026, and which politics splits almost exactly in half. One camp governs since June 2026 with votes borrowed from outside; the other, helped by unions and associations, has beaten two of its laws in referendums. They argue about courts, the public broadcaster, the dead of 1945, Roma settlements, foreign workers and a second nuclear reactor. No organised group carries weapons over any of it. The slower dangers are age, water and heavy industry that can no longer pay for its power.",
+ "government": {
+  "system": "Parliamentary republic with proportional elections, a directly elected president with limited powers, and frequent referendums",
+  "since": 2026,
+  "lastElection": 2026,
+  "nextElection": 2030,
+  "everyYears": 4,
+  "rules": "SVN:sds"
+ },
+ "blocs": [
+  {
+   "actor": "SVN:svoboda",
+   "share": 0.2866,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "SVN:sds",
+   "share": 0.2788,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "SVN:nsi",
+   "share": 0.0926,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "SVN:sd",
+   "share": 0.0671,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "SVN:demokrati",
+   "share": 0.0669,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "SVN:levica",
+   "share": 0.0569,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "SVN:resnica",
+   "share": 0.0549,
+   "year": 2026,
+   "source": 0
+  }
+ ],
+ "actors": [
+  {
+   "id": "SVN:sds",
+   "name": "Slovenian Democratic Party (SDS)",
+   "short": "SDS",
+   "kind": "party",
+   "base": "Right-wing and rural voters across the country, with the largest membership of any party",
+   "aim": "Cut taxes and the influence of what it calls entrenched left-wing networks in the courts, the media and state-funded associations, and give parliament the last word",
+   "status": "It has held the premiership since May 2026, at the head of a government that sits with outside support. It leads the polls with about 30 percent of decided voters, while half of the country rates its government badly.",
+   "since": 1989,
+   "weight": 8,
+   "arms": 0,
+   "size": {
+    "value": 36000,
+    "unit": "members",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "SVN:svoboda",
+   "name": "Freedom Movement (Gibanje Svoboda)",
+   "short": "Freedom Movement",
+   "kind": "party",
+   "base": "Urban, liberal and older voters; it took 42 percent of those over 65 in 2026",
+   "aim": "Return to office and stop the new laws on courts, campaigns and prosecutors by referendum and constitutional review",
+   "status": "It came first in the election of March 2026 with 29 of 90 seats, failed to build a majority and now leads the opposition. Its support has slid to between 19 and 22 percent.",
+   "since": 2022,
+   "weight": 6,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    0,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "SVN:nsi",
+   "name": "New Slovenia, with the People’s Party and Fokus (NSi, SLS, Fokus)",
+   "short": "NSi, SLS and Fokus",
+   "kind": "party",
+   "base": "Churchgoing, farming and small-business voters",
+   "aim": "Christian democratic policy on families and taxes, and big projects built quickly: the reactor, the railways, the southern road",
+   "status": "The joint list won nine seats and governs with the SDS. It holds the ministry of infrastructure and energy, and won the town hall of Kranj in November 2026.",
+   "since": 2000,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    6,
+    2,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "SVN:demokrati",
+   "name": "Democrats (Demokrati)",
+   "short": "Democrats",
+   "kind": "party",
+   "base": "Centre-right voters who wanted a break from the old left and right camps",
+   "aim": "A centre-right programme of economic reform, apart from the two old camps",
+   "status": "It won six seats and joined the government. A founding member has left and a senior aide was dismissed. Its leader has put off the party congress to early 2027, for which he blames the referendum campaign and government work. Polls give it under five percent.",
+   "since": 2024,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    0,
+    9,
+    3,
+    86
+   ]
+  },
+  {
+   "id": "SVN:resnica",
+   "name": "Resni.ca",
+   "short": "Resni.ca",
+   "kind": "party",
+   "base": "Right-wing populist voters who distrust the established parties of both camps",
+   "aim": "Lower taxes, less public debt, national sovereignty and an end to corruption, which it blames on the old parties of left and right",
+   "status": "It keeps the government in office from outside and chairs parliament. Two of its five members left in November 2026; one of them has since joined the SDS group.",
+   "since": 2021,
+   "weight": 3.5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    0,
+    2,
+    10,
+    11,
+    87
+   ]
+  },
+  {
+   "id": "SVN:sd",
+   "name": "Social Democrats (SD)",
+   "short": "Social Democrats",
+   "kind": "party",
+   "base": "Workers, pensioners and town halls, strongest in the east around Maribor, Ptuj and Murska Sobota",
+   "aim": "Defend wages, pensions and public health care, and lead the left after the next election",
+   "status": "It has six seats in opposition but doubled to between 12 and 14 percent in the polls of December 2026. It won the town hall of Maribor in November.",
+   "since": 1993,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    0,
+    3,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "SVN:levica",
+   "name": "The Left, with Vesna (Levica in Vesna)",
+   "short": "The Left and Vesna",
+   "kind": "party",
+   "base": "Younger, urban and green voters, above all in Ljubljana",
+   "aim": "Democratic socialism with a green programme, and a public vote before any new reactor",
+   "status": "It has five seats in parliament and between 11 and 14 percent in the polls. In November 2026 its candidate ended twenty years of rule by one mayor in Ljubljana.",
+   "since": 2017,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    12,
+    0,
+    4,
+    8,
+    13
+   ]
+  },
+  {
+   "id": "SVN:court",
+   "name": "Constitutional Court of Slovenia",
+   "short": "Constitutional Court",
+   "kind": "institution",
+   "base": "It speaks for the constitution of 1991, not for a group of citizens",
+   "aim": "Keep laws of every majority within the constitution",
+   "status": "It has suspended parts of two laws, on burials in Ljubljana and on seizing social benefits. In December 2026 it called the prime minister’s posts about five of its judges an attack on an independent judiciary.",
+   "since": null,
+   "weight": 7,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "SVN:unions",
+   "name": "Public-sector and private trade unions (KSJS, Sviz, Skei, Pergam and others)",
+   "short": "Trade unions",
+   "kind": "union or business",
+   "base": "Teachers, nurses, civil servants, police and metalworkers",
+   "aim": "Keep the pay deal of 2024 and a welfare state paid for by contributions from everyone",
+   "status": "They forced a tax and development law to a referendum and beat it with 58.8 percent on 6 December 2026. The cabinet has not yet met their negotiators, and civil groups say that a bill would end the automatic collection of union dues.",
+   "since": null,
+   "weight": 6.5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    18,
+    19,
+    20,
+    21,
+    85
+   ]
+  },
+  {
+   "id": "SVN:ngos",
+   "name": "8 March Institute, CNVOS and allied associations",
+   "short": "8 March Institute",
+   "kind": "community organisation",
+   "base": "Volunteers and donors who collect signatures for women’s rights, public services and the environment",
+   "aim": "Decide by referendum what they cannot win in parliament",
+   "status": "They have campaigned in one referendum after another. A law of 22 December 2026 bars bodies that received more than 50,000 euros from abroad in five years, EU funds excepted, from election and referendum campaigns.",
+   "since": null,
+   "weight": 5.5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "SVN:rtv",
+   "name": "RTV Slovenija",
+   "short": "RTV Slovenija",
+   "kind": "institution",
+   "base": "The public that pays the licence fee, and the Italian, Hungarian and Roma minorities it broadcasts for",
+   "aim": "Keep an income that no government can switch off",
+   "status": "Voters kept its licence fee by 2,633 votes in a consultative referendum in October 2026. It says the state still owes it 15.28 million euros for the year, about a tenth of its income, and warns of blocked accounts.",
+   "since": null,
+   "weight": 4.5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    25,
+    26
+   ]
+  },
+  {
+   "id": "SVN:church",
+   "name": "Slovenian Bishops’ Conference",
+   "short": "Catholic Church",
+   "kind": "religious body",
+   "base": "Catholics, who were about 73 percent of residents in 2018",
+   "aim": "A decent burial for the victims of the killings of 1945, support for families, and peace between the two memories of the war",
+   "status": "It asks both camps to work together and has thanked the government for its family policy. It is preparing a papal visit for May 2027.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "SVN:roma-council",
+   "name": "Council of the Roma Community of the Republic of Slovenia",
+   "short": "Roma Community Council",
+   "kind": "community organisation",
+   "base": "It speaks by law for Roma citizens, estimated at 8,500 to 15,000 people in the north-east and south-east",
+   "aim": "Legal housing, schooling and work, and an end to laws that single out Roma settlements",
+   "status": "Roma councillors sit in twenty municipalities by law. The government’s office for minorities says that the council accepted an invitation to the ministers’ and mayors’ meeting of November 2026 and then did not come.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    30,
+    17
+   ]
+  },
+  {
+   "id": "SVN:southeast",
+   "name": "City of Novo Mesto and the municipalities of the south-east",
+   "short": "South-eastern mayors",
+   "kind": "regional government",
+   "base": "Residents of Novo Mesto, Kočevje and the towns of Lower Carniola and White Carniola",
+   "aim": "Faster trials, repeat offenders behind bars, conditions on benefits, and the road and railway they were promised",
+   "status": "The mayor of Novo Mesto won a fourth term in the first round in November 2026. The city blames prosecutors and courts for a rise in violence.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    31,
+    17,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "SVN:police",
+   "name": "Slovenian Police",
+   "short": "Police",
+   "kind": "institution",
+   "base": "Officers across the country, with two unions of their own",
+   "aim": "Order in the south-east and on the Croatian border, and a better pay scale",
+   "status": "One of its unions has been on strike since 12 March 2026. The security law of 2025 lets officers enter some homes without a court order.",
+   "since": null,
+   "weight": 5,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    34,
+    35,
+    36
+   ]
+  },
+  {
+   "id": "SVN:army",
+   "name": "Slovenian Armed Forces",
+   "short": "Armed Forces",
+   "kind": "army",
+   "base": "A small professional force under civilian command",
+   "aim": "Meet the NATO target of five percent of output for defence and security by 2035, and finish a large reorganisation",
+   "status": "It has had no conscripts since 2003. Defence spending reached 2.03 percent of output in 2026 and is to grow by about 15 percent a year.",
+   "since": 1991,
+   "weight": 3,
+   "arms": 5,
+   "size": {
+    "value": 7000,
+    "unit": "active personnel, approximately",
+    "year": 2020,
+    "source": 37
+   },
+   "sources": [
+    37,
+    38
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "SVN:who-checks",
+   "title": "The majority and those who check it",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The governing majority",
+     "actors": [
+      "SVN:sds",
+      "SVN:nsi",
+      "SVN:demokrati",
+      "SVN:resnica"
+     ]
+    },
+    {
+     "name": "The opposition and campaigning associations",
+     "actors": [
+      "SVN:svoboda",
+      "SVN:sd",
+      "SVN:levica",
+      "SVN:ngos"
+     ]
+    }
+   ],
+   "about": "Two camps of nearly equal size disagree about who may stop a government. Since June 2026 the majority has passed a law that turns the special prosecutor’s office into a new body with its own court, kept the appointment of supreme judges in parliament and limited campaigning by associations with foreign money. It says that corruption must be punished, that elected people should decide and that foreign donors should not. The opposition, joined at times by unions, sees an attempt to bring courts, media and critics to heel, and answers with referendums and constitutional challenges. The Constitutional Court and RTV Slovenija stand between them and are attacked for it.",
+   "regions": [
+    "Ljubljana",
+    "Maribor"
+   ],
+   "since": 2020,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "Hungarian publishers close to Fidesz",
+     "iso3": "HUN",
+     "side": 0,
+     "how": "They own part of the company that publishes the party’s magazines. Fidesz itself has since lost power in Budapest.",
+     "source": 1
+    },
+    {
+     "who": "Foreign foundations",
+     "iso3": null,
+     "side": 1,
+     "how": "By the count of a television programme, they gave the 8 March Institute and linked bodies a little under a million euros in two years.",
+     "source": 24
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2012,
+     "what": "Marches against a corrupt mayor of Maribor grew into nationwide protests against the leaders of both camps; the prime minister’s three coalition partners then left him within weeks",
+     "source": 39
+    },
+    {
+     "year": 2020,
+     "what": "Cyclists rode against the government every Friday, 105 times, until the election of April 2022 removed it",
+     "source": 40
+    },
+    {
+     "year": 2025,
+     "what": "A citizens’ initiative led by a right-wing campaigner overturned the law on assisted dying in a referendum, with 53 percent against it",
+     "source": 88
+    },
+    {
+     "year": 2026,
+     "what": "In October voters rejected a law on parliamentary inquiries and, in a consultative vote decided by 2,633 ballots, the end of the licence fee for RTV Slovenija",
+     "source": 25
+    },
+    {
+     "year": 2026,
+     "what": "A left-wing politician was struck in the centre of Ljubljana while handing out leaflets; his team had been attacked with a knife before the election",
+     "source": 41
+    }
+   ],
+   "triggers": [
+    "A ruling that strikes down the new prosecution body before it starts work",
+    "A referendum called in defiance of the new campaign law",
+    "Accounts of RTV Slovenija blocked for lack of state money",
+    "Proof of who hired a private intelligence firm before the election of March 2026"
+   ],
+   "restraints": [
+    "Referendums that both camps use and whose results both have obeyed",
+    "A president elected directly, from outside the governing parties",
+    "A majority that depends on a handful of outside votes",
+    "EU courts, funds and the euro"
+   ],
+   "settlement": "The two camps agree on how judges, prosecutors and the public broadcaster are chosen, with a majority that neither can reach alone.",
+   "rupture": "A government declares a ruling of the Constitutional Court void, or a referendum is blocked, and officials have to choose whom to obey.",
+   "share": 0.32,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.55,
+      "bargain": 0.23,
+      "repress": 0.17,
+      "split": 0.05
+     },
+     "high": {
+      "campaign": 0.4,
+      "repress": 0.34,
+      "bargain": 0.14,
+      "split": 0.12
+     },
+     "because": "It passes laws by urgent procedure, attacks opponents on social media and in 2020 fined and fenced off protesters. Its coalitions have broken up in office, as in 2013, and it has left when it lost."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.62,
+      "protest": 0.15,
+      "bargain": 0.18,
+      "split": 0.05
+     },
+     "high": {
+      "campaign": 0.42,
+      "protest": 0.42,
+      "bargain": 0.1,
+      "split": 0.06
+     },
+     "because": "Its tools are signatures, referendums and court challenges. Between 2020 and 2022 allied civic groups filled the streets every week, and the rallies were mostly peaceful."
+    }
+   ],
+   "sources": [
+    22,
+    42,
+    43,
+    15,
+    5,
+    44,
+    26,
+    23,
+    88
+   ]
+  },
+  {
+   "id": "SVN:southeast-security",
+   "title": "Safety and Roma settlements in the south-east",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "The government and the mayors of the south-east",
+     "actors": [
+      "SVN:southeast",
+      "SVN:sds",
+      "SVN:police"
+     ]
+    },
+    {
+     "name": "The Roma council and rights groups",
+     "actors": [
+      "SVN:roma-council",
+      "SVN:ngos"
+     ]
+    }
+   ],
+   "about": "In October 2025 a man was beaten to death outside a club in Novo Mesto. A young man from the Roma community was arrested, crowds marched and parliament passed an emergency law within weeks. It let police enter some homes without a court order and let the state collect debts out of social assistance. Mayors say that repeat offenders go unpunished and that children are kept from school. Amnesty International called the law draconian and said it could push Roma people further to the margins. Many houses in the settlements have no permit, and a law of December 2026 that lets owners legalise old buildings leaves out areas ruled a security risk, Roma settlements among them. Many adults there have no job.",
+   "regions": [
+    "Lower Carniola",
+    "White Carniola",
+    "Kočevje",
+    "Lower Sava"
+   ],
+   "since": null,
+   "rung": 2,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2025,
+     "what": "The killing of a restaurant owner in Novo Mesto brought large protests and, on 17 November, a security law that carries his name",
+     "source": 45
+    },
+    {
+     "year": 2026,
+     "what": "The Constitutional Court suspended the part of that law that let the state seize social assistance",
+     "source": 17
+    },
+    {
+     "year": 2026,
+     "what": "A man from Kočevje was sentenced to two years for driving at a policeman and badly injuring him; the city of Novo Mesto called it far too little, and the judgment is not yet final",
+     "source": 32
+    }
+   ],
+   "triggers": [
+    "Another killing in a town of the south-east",
+    "Demolition of houses built without a permit",
+    "A final ruling against the security law",
+    "A night patrol by residents that ends in injuries"
+   ],
+   "restraints": [
+    "Roma councillors with a seat by law in twenty municipalities",
+    "Courts that have already limited the law",
+    "Regular meetings of ministers and mayors",
+    "Work and school programmes that both sides ask for"
+   ],
+   "settlement": "Settlements get permits, water and school places on a published timetable, and offenders are tried within months, whoever they are.",
+   "rupture": "Residents and settlement dwellers arm themselves and police arrive after both.",
+   "share": 0.24,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.36,
+      "repress": 0.33,
+      "bargain": 0.21,
+      "protest": 0.1
+     },
+     "high": {
+      "repress": 0.5,
+      "protest": 0.24,
+      "campaign": 0.15,
+      "bargain": 0.08,
+      "arm": 0.03
+     },
+     "because": "After the killing of 2025 the town marched and the state answered with police powers within three weeks. Mayors and ministers have since met to plan prosecutions and schooling."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.43,
+      "protest": 0.07
+     },
+     "high": {
+      "campaign": 0.46,
+      "bargain": 0.34,
+      "protest": 0.18,
+      "arm": 0.02
+     },
+     "because": "The council negotiates through the seats the law gives it, and rights groups go to courts and to Brussels. Neither has called for violence."
+    }
+   ],
+   "sources": [
+    45,
+    35,
+    30,
+    17,
+    32,
+    84
+   ]
+  },
+  {
+   "id": "SVN:who-pays",
+   "title": "Who pays for wages, pensions and care",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "The unions and the left",
+     "actors": [
+      "SVN:unions",
+      "SVN:sd",
+      "SVN:levica"
+     ]
+    },
+    {
+     "name": "The government and employers",
+     "actors": [
+      "SVN:sds",
+      "SVN:nsi",
+      "SVN:demokrati"
+     ]
+    }
+   ],
+   "about": "Employers say high contributions make the country uncompetitive, and the government agrees. In December 2026 voters rejected a law that centre-right members of parliament had written before the government took office and that the government defended. It would have capped social contributions, cut value-added tax on basic food and eased the tax on the self-employed. The unions said it would weaken the solidarity that pays for health care and pensions. The population is ageing, one police union has been on strike since March, and negotiators for the public sector have not met this government once.",
+   "regions": [
+    "Ljubljana",
+    "Carinthia",
+    "Styria"
+   ],
+   "since": null,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2012,
+     "what": "Austerity measures and corruption cases brought protesters into the streets of Maribor, Ljubljana and other cities all winter",
+     "source": 39
+    },
+    {
+     "year": 2026,
+     "what": "The unions called a referendum on the development law that the government defended and won it, 491,553 votes to 344,995",
+     "source": 18
+    }
+   ],
+   "triggers": [
+    "A freeze of the public pay reform of 2024",
+    "A second try at the rejected tax cuts",
+    "An EU deficit procedure that forces cuts",
+    "Closures in steel, aluminium or foundries"
+   ],
+   "restraints": [
+    "A habit of negotiation in the public sector that goes back more than two decades",
+    "Unemployment under four percent",
+    "Income differences among the smallest in the EU"
+   ],
+   "settlement": "Government, employers and unions sign one pact on contributions, pensions and care, and put it into law together.",
+   "rupture": "The pay deal is cancelled by decree and schools, clinics and customs stop work for longer than a week.",
+   "share": 0.14,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.42,
+      "campaign": 0.41,
+      "protest": 0.17
+     },
+     "high": {
+      "protest": 0.5,
+      "campaign": 0.29,
+      "bargain": 0.21
+     },
+     "because": "Unions signed the pay deal of 2024, then used signatures and a referendum when they were not consulted. One police union has kept up its strike for nine months beside the talks."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.45,
+      "campaign": 0.5,
+      "split": 0.05
+     },
+     "high": {
+      "bargain": 0.44,
+      "campaign": 0.36,
+      "repress": 0.08,
+      "split": 0.12
+     },
+     "because": "It accepted defeat in December 2026, though the prime minister called it a vote of no confidence in a successful Slovenia. It has put off talks rather than broken them off."
+    }
+   ],
+   "sources": [
+    18,
+    46,
+    19,
+    20,
+    34,
+    47,
+    48
+   ]
+  },
+  {
+   "id": "SVN:who-belongs",
+   "title": "Migrants, foreign workers and the local vote",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "Parties for stricter borders and a vote for citizens",
+     "actors": [
+      "SVN:sds",
+      "SVN:resnica"
+     ]
+    },
+    {
+     "name": "Parties and associations for a vote for all residents",
+     "actors": [
+      "SVN:levica",
+      "SVN:svoboda",
+      "SVN:ngos"
+     ]
+    }
+   ],
+   "about": "About one resident in six first lived in another country, most often Bosnia and Herzegovina, and employers go on hiring abroad. In October 2026, in a consultative referendum, voters agreed to end the local vote for people from outside the EU. Supporters say the vote belongs with citizenship; opponents say people who pay taxes in a town should help to run it. The interior minister reports more unauthorised crossings and blames criminal networks. In November a Filipino worker was beaten in Ljubljana; he says the man told him to go home, while police have so far found no sign of a racist motive.",
+   "regions": [
+    "Ljubljana",
+    "Coast and Karst",
+    "White Carniola"
+   ],
+   "since": 1992,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1992,
+     "what": "The state quietly struck more than 18,000 residents from other Yugoslav republics off its registers, by unofficial estimates; they became known as the Erased",
+     "source": 49
+    },
+    {
+     "year": 1999,
+     "what": "The Constitutional Court ruled that striking them off had been unlawful",
+     "source": 49
+    },
+    {
+     "year": 2026,
+     "what": "In a consultative referendum, 55 percent agreed to end the local vote of residents from outside the EU",
+     "source": 25
+    }
+   ],
+   "triggers": [
+    "A crime with a foreign suspect during a campaign",
+    "A sudden rise in crossings from Croatia",
+    "Factories that close while they employ foreign workers"
+   ],
+   "restraints": [
+    "Employers who cannot fill their shifts at home",
+    "Long-settled families from Bosnia, Croatia and Serbia, many of them citizens",
+    "The rulings of two courts, in Ljubljana and Strasbourg, in favour of the Erased"
+   ],
+   "settlement": "A shorter road to citizenship with a test in Slovene, accepted by both camps, replaces the quarrel over the local vote.",
+   "rupture": "Attacks on workers become regular and residents stop reporting them.",
+   "share": 0.13,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.72,
+      "bargain": 0.18,
+      "repress": 0.1
+     },
+     "high": {
+      "campaign": 0.5,
+      "repress": 0.33,
+      "bargain": 0.1,
+      "protest": 0.07
+     },
+     "because": "Its means have been referendums, border policing and pressure on Zagreb. Attacks have come from individuals, not from these parties."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.62,
+      "bargain": 0.28,
+      "protest": 0.1
+     },
+     "high": {
+      "campaign": 0.5,
+      "protest": 0.32,
+      "bargain": 0.18
+     },
+     "because": "It campaigns, gives legal advice and goes to court. Several of the Erased won their case in Strasbourg in 2012."
+    }
+   ],
+   "sources": [
+    50,
+    25,
+    51,
+    36,
+    52,
+    53,
+    49
+   ]
+  },
+  {
+   "id": "SVN:graves",
+   "title": "The dead of 1945 and where to bury them",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Those who want them buried at Žale in Ljubljana",
+     "actors": [
+      "SVN:sds",
+      "SVN:nsi",
+      "SVN:church"
+     ]
+    },
+    {
+     "name": "Those who object to a burial ordered by law",
+     "actors": [
+      "SVN:levica",
+      "SVN:svoboda"
+     ]
+    }
+   ],
+   "about": "In May and June 1945 the victorious Partisans killed thousands of prisoners without trial, most of them from units that had fought beside the Germans. Many still lie in caves and pits. A law of 2026 chose Ljubljana’s main cemetery for their remains. The city, which says it was not consulted, took it to the Constitutional Court, which suspended that part in December by five votes to two. For one side this is a debt to the dead, eighty years late. The other does not want a burial to rewrite the history of the war or to open a new quarrel over it. Both say that the dead should be buried.",
+   "regions": [
+    "Ljubljana",
+    "Kočevje"
+   ],
+   "since": 1945,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1945,
+     "what": "Special units of the Partisans killed thousands of Slovene Home Guards and other prisoners at Kočevski Rog",
+     "source": 54
+    },
+    {
+     "year": 2022,
+     "what": "One government named 17 May a day of remembrance for victims of communist violence and the next abolished it",
+     "source": 28
+    },
+    {
+     "year": 2026,
+     "what": "Police took samples from relatives in more than five hundred appointments, to put names to remains",
+     "source": 55
+    }
+   ],
+   "triggers": [
+    "The final ruling on Žale",
+    "The papal visit and the fight over 17 May",
+    "Vandalism of a Partisan monument or a chapel"
+   ],
+   "restraints": [
+    "A new mayor of Ljubljana who leaves the burial open if it brings people together",
+    "Families who are old and want it done",
+    "Bishops who ask for cooperation"
+   ],
+   "settlement": "City, state and families agree on a place, a text and a date, and both sides attend.",
+   "rupture": "Remains are moved by order in the presence of police, and monuments on both sides are smashed that week.",
+   "share": 0.09,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.62,
+      "bargain": 0.32,
+      "settle": 0.06
+     },
+     "high": {
+      "campaign": 0.58,
+      "bargain": 0.2,
+      "repress": 0.12,
+      "protest": 0.1
+     },
+     "because": "It has legislated, collected samples from relatives and held masses. The archbishop asks both sides to work together."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.42,
+      "settle": 0.08
+     },
+     "high": {
+      "campaign": 0.55,
+      "protest": 0.25,
+      "bargain": 0.2
+     },
+     "because": "The city went to court instead of the street, and its new mayor offered to talk about the same cemetery a day after the ruling."
+    }
+   ],
+   "sources": [
+    14,
+    56,
+    55,
+    54,
+    29,
+    27
+   ]
+  },
+  {
+   "id": "SVN:big-works",
+   "title": "Reactors, roads and piers, and who may stop them",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "The government and its builders",
+     "actors": [
+      "SVN:nsi",
+      "SVN:sds",
+      "SVN:southeast"
+     ]
+    },
+    {
+     "name": "Critics who want a vote or a halt",
+     "actors": [
+      "SVN:levica",
+      "SVN:svoboda",
+      "SVN:ngos"
+     ]
+    }
+   ],
+   "about": "Three large works are planned at once: a second reactor at Krško, a fast road through the south-east and a longer port. The infrastructure minister plans no referendum on the reactor and wants to bring it to a point where it cannot be stopped. The largest opposition party says it will prevent that, and half of those polled want a vote. A citizens’ group, only a few people by the minister’s account, has held up the road for years with appeals, and the coastal town of Ankaran opposes new tanker berths in the bay.",
+   "regions": [
+    "Lower Sava",
+    "Lower Carniola",
+    "Coast and Karst"
+   ],
+   "since": 2010,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "United States government",
+     "iso3": "USA",
+     "side": 0,
+     "how": "It has proposed a nuclear agreement that, by press accounts, would favour an American reactor.",
+     "source": 57
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2024,
+     "what": "A referendum on the second reactor was called and then cancelled after complaints about its wording and the conduct of its backers",
+     "source": 58
+    },
+    {
+     "year": 2026,
+     "what": "Appeals by a civic group kept the first stretch of the south-eastern fast road from being built",
+     "source": 33
+    }
+   ],
+   "triggers": [
+    "A signed nuclear agreement that names the technology",
+    "A law that shuts small groups out of permit cases",
+    "A price for the reactor well above the first estimate"
+   ],
+   "restraints": [
+    "Majorities that favour the reactor and also favour a vote",
+    "Partners in Croatia who own half of the present plant",
+    "EU rules on environmental review"
+   ],
+   "settlement": "A binding referendum with a price on the ballot decides the reactor, and appeals on other works get a deadline.",
+   "rupture": "Work starts without a vote and with appeals pending, and the site is occupied.",
+   "share": 0.08,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.42,
+      "campaign": 0.53,
+      "split": 0.05
+     },
+     "high": {
+      "campaign": 0.5,
+      "bargain": 0.28,
+      "repress": 0.17,
+      "split": 0.05
+     },
+     "because": "It prefers changes in the law and agreements between governments to a vote it might lose. Parts of the opposition backed the reactor in 2024."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.7,
+      "bargain": 0.2,
+      "protest": 0.1
+     },
+     "high": {
+      "campaign": 0.52,
+      "protest": 0.36,
+      "bargain": 0.12
+     },
+     "because": "It uses appeals, parliamentary sessions and signatures, and the threat of a referendum."
+    }
+   ],
+   "sources": [
+    7,
+    57,
+    13,
+    33,
+    59,
+    58
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "HRV",
+   "about": "Croatia rejects the arbitration award of 2017 on the Bay of Piran, which Slovenia applies. In December 2026 Ljubljana accused Croatian police of refusing to take back migrants; Zagreb denied it. The two countries still share a nuclear plant, half each.",
+   "rung": 1,
+   "trend": "rising",
+   "source": 52
+  },
+  {
+   "iso3": "ITA",
+   "about": "Italy has checked travellers at the Slovenian border since October 2023 and extended the checks by another six months in late 2026. Slovenia ended its own checks at the Croatian and Hungarian borders in June.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 60
+  },
+  {
+   "iso3": "AUT",
+   "about": "The treatment of the Slovene minority in Carinthia. Austrian police raided a camp at a Partisan memorial in July 2025, and in December 2026 a court fined one of its participants for resisting a police check nearby.",
+   "rung": 0,
+   "trend": "steady",
+   "source": 61
+  }
+ ],
+ "tilt": {
+  "civilWar": 0.6,
+  "coup": 0.5,
+  "autocracy": 1.12,
+  "growth": 1.08,
+  "because": "No political camp has an armed wing, no region wants to leave, incomes are among the most equal in the EU and two years of weekly protests were mostly peaceful. The army is small and has kept out of politics. The risk for democracy is a little above that of similar countries: one majority has rewritten the rules for campaigns and prosecutors and quarrelled in public with judges, all within months. But it is thin, courts have suspended parts of its laws and it has accepted lost referendums. The economy is expected to have grown by 3.9 percent in 2026, and the central bank expects two percent or a little more in the years after, with a falling number of workers."
+ },
+ "economy": {
+  "engines": [
+   "Medicines and car parts made for export, with new plants that opened in 2026",
+   "The port of Koper, with 23 million tonnes of cargo in 2024 and a second rail track due in 2027",
+   "Nuclear and hydro power, two thirds of the electricity generated",
+   "Household spending, with nominal wages up by about seven percent in 2026"
+  ],
+  "weakSpots": [
+   "Steel, aluminium and foundries that say they are at the edge of survival",
+   "A budget deficit that the European Commission saw reaching 4.5 percent of output in 2027, a forecast that still counted the tax cuts voters have since rejected",
+   "An ageing population and a shortage of workers",
+   "Large bills still open from the floods of 2023 and from the closing of coal"
+  ]
+ },
+ "threads": [
+  {
+   "id": "SVN:second-track",
+   "title": "The second track to Koper",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "First freight train climbs the second track from Koper",
+   "aside": "The old track, relieved of its duties at last, was closed for repairs the same season.",
+   "earliest": 2027,
+   "latest": 2030,
+   "chance": 0.93,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "A new line between Divača and Koper, at a cost of 1.126 billion euros, is to start test runs on 1 October 2027. A second track beside it is planned for 2031.",
+   "sources": [
+    62
+   ]
+  },
+  {
+   "id": "SVN:graves-buried",
+   "title": "The hidden graves are emptied",
+   "kind": "society",
+   "tone": "good",
+   "headline": "Remains from the hidden graves are buried in Ljubljana",
+   "aside": "The two camps had agreed the order of speakers in advance. The families asked for fewer speakers, and got them.",
+   "earliest": 2028,
+   "latest": 2042,
+   "chance": 0.5,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "A law of 2026 chose the Žale cemetery for victims of the killings of 1945. The Constitutional Court suspended that part in December; the new mayor says a burial there is still possible.",
+   "sources": [
+    14,
+    56,
+    55
+   ]
+  },
+  {
+   "id": "SVN:italian-checks",
+   "title": "The checks at the Italian border end",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Italian police pack up at the Slovenian border",
+   "aside": "The tents stayed one more winter, because the contract for them outlasted the emergency.",
+   "earliest": 2027,
+   "latest": 2037,
+   "chance": 0.6,
+   "needs": [],
+   "stops": [
+    "war",
+    "neighbourWar"
+   ],
+   "today": "Italy brought back checks in October 2023 and has renewed them every six months, most recently in late 2026. Slovenia lifted its own at the Croatian and Hungarian borders in June 2026.",
+   "sources": [
+    60
+   ]
+  },
+  {
+   "id": "SVN:deficit-procedure",
+   "title": "Brussels opens a file on the budget",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "EU opens a deficit procedure against Slovenia",
+   "aside": "The finance ministry said the letter had been expected, which was also the opposition’s complaint.",
+   "earliest": 2027,
+   "latest": 2033,
+   "chance": 0.42,
+   "needs": [],
+   "stops": [
+    "boom"
+   ],
+   "today": "The European Commission put the deficit at 2.9 percent of output for 2026 and 4.5 percent for 2027. That forecast counted tax cuts which voters have since rejected.",
+   "sources": [
+    48,
+    63,
+    64
+   ]
+  },
+  {
+   "id": "SVN:car-plant",
+   "title": "Chinese cars from the Drava plain",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "First Chinese electric car leaves the works at Hoče",
+   "aside": "It was entered in the works log as silver, left-hand drive and three minutes early.",
+   "earliest": 2028,
+   "latest": 2034,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "slump",
+    "war"
+   ],
+   "today": "Magna is reported to be preparing a plant near Maribor to build cars for Xpeng of China. At about 600 million euros it could be the largest single foreign investment in independent Slovenia. A contract is expected early in 2027.",
+   "sources": [
+    65
+   ]
+  },
+  {
+   "id": "SVN:licence-fee",
+   "title": "The licence fee goes to a second vote",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "Voters abolish the licence fee for RTV Slovenija",
+   "aside": "The margin was four times that of the first attempt, which is to say that it would now have filled a respectable stadium.",
+   "earliest": 2028,
+   "latest": 2042,
+   "chance": 0.36,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "In a consultative vote in October 2026 the end of the fee was rejected by 2,633 votes out of some 927,000. The broadcaster says the state still owes it a tenth of its yearly income.",
+   "sources": [
+    25,
+    26
+   ]
+  },
+  {
+   "id": "SVN:oncology",
+   "title": "A new cancer hospital",
+   "kind": "health",
+   "tone": "good",
+   "headline": "New Oncology Institute in Ljubljana admits its first patients",
+   "aside": "The opening had been announced by so many ministers that the front row had to be extended.",
+   "earliest": 2032,
+   "latest": 2042,
+   "chance": 0.62,
+   "needs": [],
+   "stops": [
+    "poor",
+    "war"
+   ],
+   "today": "The minister dropped a planned extension in 2026 and promised a new institute, with some building work from 2028. A surgeon at the institute and the opposition wanted the extension built. A law sets aside almost 1.9 billion euros for public health care until 2036.",
+   "sources": [
+    66
+   ]
+  },
+  {
+   "id": "SVN:provinces",
+   "title": "The provinces the constitution promised",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Parliament creates the provinces after a wait of a generation",
+   "aside": "The powers were settled in a week. The choice of capitals took the rest of the generation.",
+   "earliest": 2029,
+   "latest": 2050,
+   "chance": 0.36,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "The constitution has called for provinces since 2006. Three attempts failed over which towns would be the seats. A fourth is under way and needs 60 of 90 votes.",
+   "sources": [
+    67
+   ]
+  },
+  {
+   "id": "SVN:court-suspended",
+   "title": "A government stops listening to the judges",
+   "kind": "politics",
+   "tone": "bad",
+   "headline": "Government declares a ruling of the Constitutional Court void",
+   "aside": "The judges went on meeting, first in a faculty library and then in a private flat. Their rulings from those years are still cited.",
+   "earliest": 2030,
+   "latest": 2076,
+   "chance": 0.2,
+   "needs": [
+    "autocracy"
+   ],
+   "stops": [
+    "settlement"
+   ],
+   "today": "In December 2026 the Constitutional Court called posts by the prime minister about five judges an attack on an independent judiciary, and reported insults and calls for violence.",
+   "sources": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "SVN:ravne-steel",
+   "title": "The furnace at Ravne goes cold",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "Last electric steel furnace in Carinthia is switched off",
+   "aside": "The museum kept the hooter and sounded it at six every morning until the residents, who had slept through the real one, complained.",
+   "earliest": 2032,
+   "latest": 2054,
+   "chance": 0.36,
+   "needs": [],
+   "stops": [
+    "cheapPower",
+    "boom"
+   ],
+   "today": "Energy-intensive firms employ 14,500 people and export three quarters of what they make. In late 2026 they said they were at the edge of survival, and the union warned that part of the industry was in its last hour.",
+   "sources": [
+    68,
+    21
+   ]
+  },
+  {
+   "id": "SVN:velenje-coal",
+   "title": "Coal ends in Velenje",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "Last miners come up from the Velenje pit",
+   "aside": "They were met by a brass band, a minister and a form asking them to confirm that they had been underground.",
+   "earliest": 2034,
+   "latest": 2047,
+   "chance": 0.88,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Brussels has approved about a billion euros of state aid to close the mine. Of some 1,500 workers, half are to be gone by 2033 and a few dozen would remain until 2045.",
+   "sources": [
+    69
+   ]
+  },
+  {
+   "id": "SVN:deadlier-floods",
+   "title": "The rivers come back higher",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Floods in the Alpine valleys kill more people than the last great flood",
+   "aside": "The inquiry found that most of its recommendations had been made by the inquiry before it.",
+   "earliest": 2032,
+   "latest": 2068,
+   "chance": 0.36,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "In August 2023 two days of rain flooded much of the country, killed at least seven people and did damage put at seven billion euros or more.",
+   "sources": [
+    70
+   ]
+  },
+  {
+   "id": "SVN:roma-legal",
+   "title": "Every settlement on the map",
+   "kind": "society",
+   "tone": "good",
+   "headline": "Last Roma settlement in the south-east gets its building permits",
+   "aside": "The surveyors noted that several of the houses were older than the plan that had forbidden them.",
+   "earliest": 2036,
+   "latest": 2068,
+   "chance": 0.3,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "autocracy",
+    "war"
+   ],
+   "today": "Ministers and mayors agreed in November 2026 to act against illegal building, prosecute repeat offenders faster and help Roma children to finish primary school. A law of December 2026 lets owners legalise buildings from before 2006, but not in areas ruled a security risk, Roma settlements among them.",
+   "sources": [
+    17,
+    84
+   ]
+  },
+  {
+   "id": "SVN:ice-caves",
+   "title": "The ice leaves the caves",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Last permanent ice melts in a Slovenian cave",
+   "aside": "The cave kept its name and, for some years, the sign advising visitors to dress warmly.",
+   "earliest": 2036,
+   "latest": 2062,
+   "chance": 0.8,
+   "needs": [],
+   "stops": [],
+   "today": "A geographer who measures them says that Slovenian ice caves lose between half a metre and a metre of ice every year, and expects the ice to be gone in ten to twenty years.",
+   "sources": [
+    71
+   ]
+  },
+  {
+   "id": "SVN:second-reactor",
+   "title": "A second reactor at Krško",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "Second reactor at Krško delivers its first power",
+   "aside": "It was only a few years late, and engineers came from several countries to ask how that had been done.",
+   "earliest": 2040,
+   "latest": 2058,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [
+    "poor",
+    "war",
+    "debt"
+   ],
+   "today": "An investment decision is expected at the end of the 2020s. In a poll of November 2026, 53 percent would vote for the reactor and 27 percent against; the minister does not plan to ask them.",
+   "sources": [
+    57,
+    58,
+    72
+   ]
+  },
+  {
+   "id": "SVN:krsko-shuts",
+   "title": "The first reactor retires",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "Krško’s first reactor shuts down for good",
+   "aside": "Half of it was Croatian. A joint commission sat for a year to establish which half had been switched off.",
+   "earliest": 2043,
+   "latest": 2064,
+   "chance": 0.82,
+   "needs": [],
+   "stops": [],
+   "once": "end of Krško",
+   "today": "The plant has run since the early 1980s, belongs in equal parts to Slovenia and Croatia and is licensed until 2043. Its operator is studying whether it can run beyond sixty years.",
+   "sources": [
+    58,
+    72
+   ]
+  },
+  {
+   "id": "SVN:saturn-camera",
+   "title": "A Slovenian camera at Saturn",
+   "kind": "science",
+   "tone": "good",
+   "headline": "Cameras from Maribor guide a probe to a moon of Saturn",
+   "aside": "The instrument weighed less than its paperwork, and was the only one of the two to arrive on time.",
+   "earliest": 2053,
+   "latest": 2080,
+   "chance": 0.15,
+   "needs": [],
+   "stops": [
+    "poor"
+   ],
+   "today": "The fourth Slovenian satellite, TRISAT-S, was launched in September 2026 with six tiny cameras. They test a way for spacecraft to find their own route. Its makers hope for a place on a European mission to Enceladus, a flight of fifteen to twenty years.",
+   "sources": [
+    73
+   ]
+  },
+  {
+   "id": "SVN:bay-of-piran",
+   "title": "A line in the Bay of Piran",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Slovenia and Croatia sign for the Bay of Piran",
+   "aside": "The fishermen were asked which line they had been using all these years. They preferred not to say.",
+   "earliest": 2040,
+   "latest": 2084,
+   "chance": 0.33,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "once": "Bay of Piran",
+   "today": "An arbitration court drew the border in 2017 and gave Slovenia a corridor to the open sea. Slovenia applies the award. Croatia rejects it: it had left the case in 2015 over secret talks between Slovenia’s representative and one of the judges.",
+   "sources": [
+    74
+   ]
+  },
+  {
+   "id": "SVN:two-million",
+   "title": "Fewer than two million",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "Slovenia falls below two million people",
+   "aside": "The statistics office marked the day with a press release, and the following day with a recount.",
+   "earliest": 2058,
+   "latest": 2092,
+   "chance": 0.52,
+   "needs": [],
+   "stops": [],
+   "levels": [
+    {
+     "of": "people",
+     "under": 2000000,
+     "first": true
+    }
+   ],
+   "today": "There were about 2.14 million residents in 2026, with 1.6 children per woman. Eurostat’s projection reaches two million around 2070 and 1.95 million by 2100.",
+   "sources": [
+    29,
+    75,
+    47
+   ]
+  },
+  {
+   "id": "SVN:world-cup",
+   "title": "A night in the World Cup",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Slovenia reaches the last eight of the World Cup",
+   "aside": "The government declared a public holiday. It was informed that the public had already taken it.",
+   "earliest": 2046,
+   "latest": 2098,
+   "chance": 0.22,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "football World Cup",
+   "today": "The men’s team has played at two World Cups, in 2002 and 2010, and won one match there. Its best result at any tournament is the last sixteen of the European Championship of 2024.",
+   "sources": [
+    76
+   ]
+  },
+  {
+   "id": "SVN:one-gorizia",
+   "title": "Two towns, one council",
+   "kind": "society",
+   "tone": "good",
+   "headline": "Gorizia and Nova Gorica elect a common council",
+   "aside": "The first debate was about the name. It was held in two languages and settled in neither.",
+   "earliest": 2056,
+   "latest": 2096,
+   "chance": 0.16,
+   "needs": [
+    "peace",
+    "democracy"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "The two towns on either side of the Italian border shared the title of European Capital of Culture in 2025. A citizens’ assembly has since asked for shared services and for both languages in daily use.",
+   "sources": [
+    77
+   ]
+  },
+  {
+   "id": "SVN:salt-pans",
+   "title": "The sea takes the salt pans",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "Salt making ends at Sečovlje as the sea stays in",
+   "aside": "Seven centuries of letting the sea in a little at a time had left the salt makers with firm views on how it ought to be done.",
+   "earliest": 2062,
+   "latest": 2100,
+   "chance": 0.42,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "Salt has been made by hand at Sečovlje since the 13th century, at the mouth of the Dragonja. Farther up the coast, a high tide and heavy rain sent salt water over the fields of Ankaran in February 2026.",
+   "sources": [
+    78,
+    79
+   ]
+  },
+  {
+   "id": "SVN:shared-fuel",
+   "title": "Where the fuel will lie",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "Slovenia and Croatia choose a last resting place for the fuel from Krško",
+   "aside": "It was the last thing the two countries owned together, and each had rather hoped that the other would remember it.",
+   "earliest": 2068,
+   "latest": 2100,
+   "chance": 0.36,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Under the joint plan, spent fuel is to stand in dry storage beside the plant for at least sixty years after 2043. The two owners are still looking at a shared deep repository.",
+   "sources": [
+    72
+   ]
+  },
+  {
+   "id": "SVN:old-olm",
+   "title": "A very old acquaintance",
+   "kind": "science",
+   "tone": "good",
+   "headline": "Cave divers meet an olm that was marked by their grandparents",
+   "aside": "It had outlived some thirty governments, two currencies and the man with the notebook.",
+   "earliest": 2070,
+   "latest": 2100,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [],
+   "today": "The olm, a blind salamander of the Karst caves that Slovenes call the human fish, can live for more than a hundred years by one estimate. Polluted groundwater threatens it.",
+   "sources": [
+    80
+   ]
+  },
+  {
+   "id": "SVN:constitution-century",
+   "title": "The constitution turns a hundred",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "The constitution of independent Slovenia turns a hundred",
+   "aside": "Twelve drafts to replace it had been written over the years. Eleven had failed on the question of who would sign.",
+   "earliest": 2091,
+   "latest": 2091,
+   "chance": 0.8,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "autocracy",
+    "coup"
+   ],
+   "today": "The constitution was adopted on 23 December 1991 and turned 35 today, in the middle of a quarrel between the government and the court that guards it.",
+   "sources": [
+    16,
+    29
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2026 Slovenian parliamentary election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_Slovenian_parliamentary_election&oldid=1391447802",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Slovenian Democratic Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Slovenian_Democratic_Party&oldid=1391885124",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "16th Government of Slovenia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=16th_Government_of_Slovenia&oldid=1390479181",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Anketa Dela: SDS-u podpora narasla, Gibanju Svoboda padla",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/preberite-tudi/anketa-dela-sds-u-podpora-narasla-gibanju-svoboda-padla/803266",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Vox populi: Podpora SDS-u stabilna, Levici in SD-ju narasla",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/preberite-tudi/vox-populi-podpora-sds-u-stabilna-levici-in-sd-ju-narasla/803265",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Golob napovedal skorajšnjo ustavno presojo in \"vsaj tri referendume\" v prihodnjem letu",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/golob-napovedal-skorajsnjo-ustavno-presojo-in-vsaj-tri-referendume-v-prihodnjem-letu/804109",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "New Slovenia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=New_Slovenia&oldid=1390154436",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Vrtovec: Vlada želi projekt JEK 2 pripeljati tako daleč, da ga ne bo mogoče ustaviti",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/gospodarstvo/vrtovec-vlada-zeli-projekt-jek-2-pripeljati-tako-dalec-da-ga-ne-bo-mogoce-ustaviti/798886",
+   "date": "2026-11-03"
+  },
+  {
+   "title": "Brezovnik: To je bil glas proti Jankoviću. Simona Kukovič: Mesec bo moral pokazati, da je operativen",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/lokalne-volitve-2026/brezovnik-to-je-bil-glas-proti-jankovicu-simona-kukovic-mesec-bo-moral-pokazati-da-je-operativen/801684",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Kaj se dogaja v stranki Demokrati? Logar: Stranka pospešeno raste.",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/kaj-se-dogaja-v-stranki-demokrati-logar-stranka-pospeseno-raste/803507",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Kokot in Štorek zapustila poslansko skupino Resni.ce. \"Nesoglasja se vlečejo že več kot leto dni.\"",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/kokot-in-storek-zapustila-poslansko-skupino-resni-ce-nesoglasja-se-vlecejo-ze-vec-kot-leto-dni/800593",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "Katja Kokot po pridružitvi poslanski skupini SDS-a: \"Želim si, da vlada do konca izpelje ta mandat\"",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/katja-kokot-po-pridruzitvi-poslanski-skupini-sds-a-zelim-si-da-vlada-do-konca-izpelje-ta-mandat/802595",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "The Left (Slovenia)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=The_Left_(Slovenia)&oldid=1392417523",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Odbora pozvala k transparentnemu nadaljevanju projekta JEK 2",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/odbora-pozvala-k-transparentnemu-nadaljevanju-projekta-jek-2/801264",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Ustavno sodišče začasno zadržalo določbo o pokopu posmrtnih ostankov iz prikritih grobišč na Žalah",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/ustavno-sodisce-zacasno-zadrzalo-dolocbo-o-pokopu-posmrtnih-ostankov-iz-prikritih-grobisc-na-zalah/802142",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Ustavno sodišče javne zapise premierja Janše označilo za napad na neodvisno sodstvo",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/ustavno-sodisce-javne-zapise-premierja-janse-oznacilo-za-napad-na-neodvisno-sodstvo/802373",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "Rok Čeferin: Opažam vse bolj agresivne napade na neodvisnost sodstva",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/ob-osmih/rok-ceferin-opazam-vse-bolj-agresivne-napade-na-neodvisnost-sodstva/803638",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Na posvetu o romskih vprašanjih podpora prednostni obravnavi kaznivih dejanj",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/na-posvetu-o-romskih-vprasanjih-podpora-prednostni-obravnavi-kaznivih-dejanj/798850",
+   "date": "2026-11-03"
+  },
+  {
+   "title": "DVK uradno potrdil izid referenduma o intervencijskem zakonu",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/referendumi-2026/referendum-o-intervencijskem-zakonu/dvk-uradno-potrdil-izid-referenduma-o-intervencijskem-zakonu/804063",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Skupini sindikatov javnega sektorja Matoza pozivata k sklicu seje pogajalske komisije",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/preberite-tudi/skupini-sindikatov-javnega-sektorja-matoza-pozivata-k-sklicu-seje-pogajalske-komisije/803969",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Pogajalska skupina sindikatov: Vlada se izogiba socialnemu dialogu s sindikati javnega sektorja",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/pogajalska-skupina-sindikatov-vlada-se-izogiba-socialnemu-dialogu-s-sindikati-javnega-sektorja/800637",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "Skei: Delu industrije bije zadnja ura",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/gospodarstvo/skei-delu-industrije-bije-zadnja-ura/800527",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "DZ omejil sodelovanje v kampanjah",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/dz-omejil-sodelovanje-v-kampanjah/803994",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Nevladniki in sindikati: Gre za maščevanje",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/nevladniki-in-sindikati-gre-za-mascevanje/802854",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Tarča: Janša okrepil moč, nevladniki popolnoma nadvladali opozicijo?",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/tarca-jansa-okrepil-moc-nevladniki-popolnoma-nadvladali-opozicijo/802935",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Po preštetih glasovnicah iz tujine se izidi referendumov niso spremenili",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/referendumi-2026/po-prestetih-glasovnicah-iz-tujine-se-izidi-referendumov-niso-spremenili/797428",
+   "date": "2026-10-19"
+  },
+  {
+   "title": "RTV Slovenija pred črnim scenarijem: zavodu grozita blokada računa in izrazito krčenje programov",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/rtv-slovenija-pred-crnim-scenarijem-zavodu-grozita-blokada-racuna-in-izrazito-krcenje-programov/802884",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Zore med mašo za domovino: Storimo vse, kar je mogoče, da bomo sposobni sodelovati drug z drugim",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/zore-med-maso-za-domovino-storimo-vse-kar-je-mogoce-da-bomo-sposobni-sodelovati-drug-z-drugim/804107",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Organizatorji papeževega obiska bodo vladi predlagali razglasitev 17. maja za dela prost dan",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/organizatorji-papezevega-obiska-bodo-vladi-predlagali-razglasitev-17-maja-za-dela-prost-dan/803586",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Slovenia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Slovenia&oldid=1392848968",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Romani people in Slovenia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Romani_people_in_Slovenia&oldid=1391124788",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Novo mesto bo še naprej vodil Gregor Macedoni",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/lokalne-volitve-2026/mestne-obcine/novo-mesto/novo-mesto-bo-se-naprej-vodil-gregor-macedoni/799902",
+   "date": "2026-11-15"
+  },
+  {
+   "title": "Občina Novo mesto tožilstvu in sodstvu očita soodgovornost za porast nasilja",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/lokalne-novice/obcina-novo-mesto-tozilstvu-in-sodstvu-ocita-soodgovornost-za-porast-nasilja/801609",
+   "date": "2026-11-28"
+  },
+  {
+   "title": "Spremembe zakonodaje za omejitev blokad večjih infrastrukturnih projektov?",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/spremembe-zakonodaje-za-omejitev-blokad-vecjih-infrastrukturnih-projektov/798933",
+   "date": "2026-11-03"
+  },
+  {
+   "title": "Policijski sindikat nekaj stavkovnih zahtev pripravljen reševati v okviru priprave novega zakona",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/policijski-sindikat-nekaj-stavkovnih-zahtev-pripravljen-resevati-v-okviru-priprave-novega-zakona/800425",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Šutar Act",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=%C5%A0utar_Act&oldid=1385547757",
+   "date": "2026-11-13"
+  },
+  {
+   "title": "Slovenija hrvaškim policistom očita kršitve sporazuma glede nezakonitih migracij",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/slovenija-hrvaskim-policistom-ocita-krsitve-sporazuma-glede-nezakonitih-migracij/802912",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Slovenian Armed Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Slovenian_Armed_Forces&oldid=1388931330",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Kajzer Rutteju: Slovenija bo izdatke za obrambo povečevala za okoli 15 odstotkov na leto",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/evropska-unija/kajzer-rutteju-slovenija-bo-izdatke-za-obrambo-povecevala-za-okoli-15-odstotkov-na-leto/801968",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "2012–2013 Slovenian protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2012%E2%80%932013_Slovenian_protests&oldid=1371397925",
+   "date": "2026-08-26"
+  },
+  {
+   "title": "2020–2022 Slovenian protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2020%E2%80%932022_Slovenian_protests&oldid=1382561518",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Kordiša v središču Ljubljane med deljenjem letakov napadel moški",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/crna-kronika/kordisa-v-srediscu-ljubljane-med-deljenjem-letakov-napadel-moski/799809",
+   "date": "2026-11-11"
+  },
+  {
+   "title": "Poslanci ohranili imenovanje vrhovnih sodnikov v DZ-ju",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/poslanci-ohranili-imenovanje-vrhovnih-sodnikov-v-dz-ju/804098",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Opozicija vložila zahtevo za ustavno presojo in začasno zadržanje zakona o SKOK-u",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/opozicija-vlozila-zahtevo-za-ustavno-presojo-in-zacasno-zadrzanje-zakona-o-skok-u/800742",
+   "date": "2026-11-20"
+  },
+  {
+   "title": "Premkova preiskovalna komisija o aferi Black Cube začela delo. Bo Janša med pričami?",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/premkova-preiskovalna-komisija-o-aferi-black-cube-zacela-delo-bo-jansa-med-pricami/803697",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Death of Aleš Šutar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Death_of_Ale%C5%A1_%C5%A0utar&oldid=1383068256",
+   "date": "2026-10-31"
+  },
+  {
+   "title": "Po referendumu politične stranke ostajajo pri nasprotujočih si interpretacijah izida",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/referendumi-2026/referendum-o-intervencijskem-zakonu/po-referendumu-politicne-stranke-ostajajo-pri-nasprotujocih-si-interpretacijah-izida/802564",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Demographic changes and labour market",
+   "publisher": "UMAR, Institute of Macroeconomic Analysis and Development",
+   "url": "https://www.umar.gov.si/en/topics/demographic-changes-and-labour-market",
+   "date": "2026-05-13"
+  },
+  {
+   "title": "Economic forecast for Slovenia",
+   "publisher": "European Commission",
+   "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/slovenia/economic-forecast-slovenia_en",
+   "date": null
+  },
+  {
+   "title": "The Erased",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=The_Erased&oldid=1355737072",
+   "date": "2026-05-23"
+  },
+  {
+   "title": "Na začetku leta je v Sloveniji živelo okoli 16 odstotkov priseljencev",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/na-zacetku-leta-je-v-sloveniji-zivelo-okoli-16-odstotkov-priseljencev/803292",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Migration dominates talks between Slovenian and North Macedonian ministers",
+   "publisher": "Government of Slovenia",
+   "url": "https://www.gov.si/en/news/2026-12-16-migration-dominates-talks-between-slovenian-and-north-macedonian-ministers/",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Hrvaška zavrača slovenske očitke glede hujših kršitev v zvezi z nezakonitimi migracijami",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/hrvaska-zavraca-slovenske-ocitke-glede-hujsih-krsitev-v-zvezi-z-nezakonitimi-migracijami/803199",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Nedavno v Ljubljani napadli državljana Filipinov. Policija zagotavlja, da ravna nepristransko.",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/nedavno-v-ljubljani-napadli-drzavljana-filipinov-policija-zagotavlja-da-ravna-nepristransko/800035",
+   "date": "2026-11-13"
+  },
+  {
+   "title": "Kočevski Rog massacre",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Ko%C4%8Devski_Rog_massacre&oldid=1383073329",
+   "date": "2026-10-31"
+  },
+  {
+   "title": "Dodatni termini za pomoč pri identifikaciji žrtev prikritih vojnih grobišč",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/dodatni-termini-za-pomoc-pri-identifikaciji-zrtev-prikritih-vojnih-grobisc/801046",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "Mesec: Pokop posmrtnih ostankov iz prikritih grobišč na Žalah ostaja možnost",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/lokalne-novice/ljubljana/mesec-pokop-posmrtnih-ostankov-iz-prikritih-grobisc-na-zalah-ostaja-moznost/802289",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Vox Populi: Večina za referendum o JEK-u 2, na njem bi prevladal glas za",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/preberite-tudi/vox-populi-vecina-za-referendum-o-jek-u-2-na-njem-bi-prevladal-glas-za/801092",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "Nuclear Power in Slovenia",
+   "publisher": "World Nuclear Association",
+   "url": "https://world-nuclear.org/information-library/country-profiles/countries-o-s/slovenia",
+   "date": null
+  },
+  {
+   "title": "Ankaran bo pozval istrske občine k skupnemu nasprotovanju novim posegom na območju Luke Koper",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/lokalne-novice/primorje/ankaran-bo-pozval-istrske-obcine-k-skupnemu-nasprotovanju-novim-posegom-na-obmocju-luke-koper/793859",
+   "date": "2026-09-15"
+  },
+  {
+   "title": "Italija bo nadzor na meji s Slovenijo podaljšala še za pol leta",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/preberite-tudi/italija-bo-nadzor-na-meji-s-slovenijo-podaljsala-se-za-pol-leta/801474",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Udeležencu tabora pri Peršmanu več kot 13 tisoč evrov kazni za upiranje policiji",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/rojaki/udelezencu-tabora-pri-persmanu-vec-kot-13-tisoc-evrov-kazni-za-upiranje-policiji/803974",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Drugi tir Divača–Koper naj bi začel poskusno obratovati 1. oktobra 2027",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/gospodarstvo/drugi-tir-divaca-koper-naj-bi-zacel-poskusno-obratovati-1-oktobra-2027/804033",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Bruselj Sloveniji napoveduje višjo gospodarsko rast, a tudi zvišanje javnofinančnega primanjkljaja",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/gospodarstvo/bruselj-sloveniji-napoveduje-visjo-gospodarsko-rast-a-tudi-zvisanje-javnofinancnega-primanjkljaja/800376",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Bruselj svari pred postopkom presežnega primanjkljaja. Ministrstvo: Ostali bomo znotraj pravil.",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/evropska-unija/bruselj-svari-pred-postopkom-preseznega-primanjkljaja-ministrstvo-ostali-bomo-znotraj-pravil/801118",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "Hoška lakirnica Magna naj bi se pripravljala na proizvodnjo avtomobilov kitajske znamke Xpeng",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/gospodarstvo/hoska-lakirnica-magna-naj-bi-se-pripravljala-na-proizvodnjo-avtomobilov-kitajske-znamke-xpeng/803366",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Tadej Ostrc: Onkološki inštitut bo. Štiri leta se pri tem projektu ni zgodilo nič.",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/tadej-ostrc-onkoloski-institut-bo-stiri-leta-se-pri-tem-projektu-ni-zgodilo-nic/801498",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Pokrajine bi po Lotričevi oceni lahko ustanovili prihodnje leto, prve volitve bi bile leta 2030",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/pokrajine-bi-po-lotricevi-oceni-lahko-ustanovili-prihodnje-leto-prve-volitve-bi-bile-leta-2030/799076",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "Kovinska industrija v Sloveniji je na robu preživetja",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/ob-osmih/kovinska-industrija-v-sloveniji-je-na-robu-prezivetja/801943",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Bruselj odobril milijardno državno pomoč za zapiranje Premogovnika Velenje",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/gospodarstvo/bruselj-odobril-milijardno-drzavno-pomoc-za-zapiranje-premogovnika-velenje/801002",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "2023 Slovenia floods",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2023_Slovenia_floods&oldid=1366906105",
+   "date": "2026-07-30"
+  },
+  {
+   "title": "\"V naših ledenih jamah vsako leto izgine od pol metra do meter ledu\"",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/okolje/v-nasih-ledenih-jamah-vsako-leto-izgine-od-pol-metra-do-meter-ledu/793221",
+   "date": "2026-09-15"
+  },
+  {
+   "title": "Krško Nuclear Power Plant",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Kr%C5%A1ko_Nuclear_Power_Plant&oldid=1392656491",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Iztok Kramberger: Velik potencial slovenskega satelita pri misiji na Saturnovo luno",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/ob-osmih/iztok-kramberger-velik-potencial-slovenskega-satelita-pri-misiji-na-saturnovo-luno/794104",
+   "date": "2026-09-18"
+  },
+  {
+   "title": "Croatia–Slovenia border disputes",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Croatia%E2%80%93Slovenia_border_disputes&oldid=1391704101",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Population on 1st January by age, sex and type of projection (proj_23np)",
+   "publisher": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/proj_23np?format=JSON&geo=SI&sex=T&age=TOTAL&projection=BSL&time=2023&time=2030&time=2040&time=2050&time=2060&time=2070&time=2080&time=2090&time=2100",
+   "date": "2026-05-12"
+  },
+  {
+   "title": "Slovenia national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Slovenia_national_football_team&oldid=1392228150",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Na Goriškem med pomembnejšimi nalogami vidijo krepitev dvojezičnosti",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/kultura/drugo/na-goriskem-med-pomembnejsimi-nalogami-vidijo-krepitev-dvojezicnosti/803153",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Sečovlje Saltworks",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Se%C4%8Dovlje_Saltworks&oldid=1391431819",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Ministrstvo obljublja trajno rešitev, ki bo ustavila vdor morske vode na ankaranska polja",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/lokalne-novice/primorje/ministrstvo-obljublja-trajno-resitev-ki-bo-ustavila-vdor-morske-vode-na-ankaranska-polja/793074",
+   "date": "2026-09-07"
+  },
+  {
+   "title": "Olm",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Olm&oldid=1389100874",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Tudi Banka Slovenije napoved gospodarske rasti zvišala na 3,9 odstotka",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/gospodarstvo/tudi-banka-slovenije-napoved-gospodarske-rasti-zvisala-na-3-9-odstotka/803924",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "The Economist okronal Slovenijo za gospodarsko najuspešnejšo državo v letu 2026",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/gospodarstvo/the-economist-okronal-slovenijo-za-gospodarsko-najuspesnejso-drzavo-v-letu-2026/803886",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Port of Koper",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Port_of_Koper&oldid=1390937454",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "DZ potrdil novelo gradbenega zakona, ki omogoča legalizacijo nekaterih objektov",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/dz-potrdil-novelo-gradbenega-zakona-ki-omogoca-legalizacijo-nekaterih-objektov/804102",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Del civilne družbe omejevanje sodelovanja v referendumskih kampanjah razume kot poskus utišanja",
+   "publisher": "RTV Slovenija",
+   "url": "https://www.rtvslo.si/slovenija/del-civilne-druzbe-omejevanje-sodelovanja-v-referendumskih-kampanjah-razume-kot-poskus-utisanja/804041",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Democrats (Slovenia)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Democrats_(Slovenia)&oldid=1392416963",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Resni.ca",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Resni.ca&oldid=1389032546",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "2025 Slovenian assisted dying referendum",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2025_Slovenian_assisted_dying_referendum&oldid=1372850877",
+   "date": "2026-09-02"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Summary: The Economist judged the economy the best performer of 38 mostly rich countries in 2026; the text said the country ranked first of 38 rich economies. The opposition has beaten two laws, not the government’s laws in general.",
+   "Trade unions: the official result was 58.8 percent, not 58.7. The rejected law was written by members of parliament of the NSi list, the Democrats and Resni.ca before the government existed; the file called it the government’s. Added the bill on union dues.",
+   "Courts and majority: the special prosecution office is not yet in place. A law of September 2026 applies from July 2027 and is before the Constitutional Court. The licence-fee vote is now called consultative. Added the referendum of 2025 on assisted dying.",
+   "South-east: a claim that many settlements have no legal standing became what the source says, houses without a permit. The two-year sentence for driving at a policeman is not final. Added the building law of 22 December 2026, which leaves out Roma settlements.",
+   "Roma Community Council: removed the claim that ministers and mayors drafted the measures without it. The source says it was invited, accepted and did not come.",
+   "Migrants: the motive in the attack on a Filipino worker is now his account, beside that of the police; the claim about smugglers is the minister’s.",
+   "Graves: removed a fear attributed to one side that no source reports, and gave the reason its best-known voice gives. Added the vote of five to two.",
+   "Democrats: the leader’s own reason for the postponed congress now stands apart from the departures. Social Democrats: removed a leadership election in March 2027 that no source mentions.",
+   "Resni.ca: its aim is now the programme it states, not what opponents say of it. Founding years added for Resni.ca and the Democrats.",
+   "Rivals: removed Austrian calls to recognise a German-speaking community and commuters’ wishes at the Italian border, neither in the sources; the Croatian entry now cites the article that gives both sides.",
+   "Tilt and economy: growth in 2026 is a forecast; the deficit of 4.5 percent is for 2027 and assumed tax cuts that voters rejected.",
+   "Big works: removed the claim that the country builds more than in decades.",
+   "Threads: ice caves sooner and likelier, as the geographer expects; the Saturn camera later and less likely; a government voiding a court ruling down from 0.3 to 0.2; the disputed cancer hospital extension mentioned; two asides rewritten."
+  ],
+  "unconfirmed": [
+   "Web searches ran out before the end of this check. Events of late December 2026 rest on the news pages of RTV Slovenija and on the pages cited.",
+   "The final judgment in the killing of October 2025 was not found, only the city’s remark that the sentence agreed was close to the lowest possible.",
+   "The link check never came back clean, because connections timed out when all links were asked at once. Asked one at a time on 23 December 2026, all 89 sources answered."
+  ]
+ }
+}

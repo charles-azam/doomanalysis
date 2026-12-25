@@ -1,0 +1,2411 @@
+{
+ "iso3": "CHN",
+ "name": "China",
+ "asOf": "2026-12-23",
+ "summary": "China is ruled by one party with 101 million members, which is purging its own elite on a scale unseen since Mao. The army’s high command is nearly empty, the serving party chief of Shanghai was placed under investigation in November 2026, and a congress in the second half of 2027 must fill the seats without a known heir. Growth of about 4.5 per cent rests on exports and advanced industry, while property, births and local budgets shrink. Protest is frequent, small and about money. Xinjiang, Tibet and Hong Kong are held quiet by force of law and police, and the danger of war lies at sea, first of all around Taiwan.",
+ "government": {
+  "system": "Unitary one-party state led by the Communist Party. The National People’s Congress is elected indirectly and without competition every five years; real appointments are made at the party congress, next due in the second half of 2027. Hong Kong and Macau have their own systems until 2047 and 2049",
+  "since": 1949,
+  "lastElection": 2023,
+  "nextElection": 2028,
+  "everyYears": 5,
+  "rules": "CHN:party-centre"
+ },
+ "blocs": [
+  {
+   "actor": "CHN:party-centre",
+   "share": 0.87,
+   "year": 2026,
+   "source": 6
+  },
+  {
+   "actor": "CHN:minor-parties",
+   "share": 0.13,
+   "year": 2026,
+   "source": 6
+  }
+ ],
+ "actors": [
+  {
+   "id": "CHN:party-centre",
+   "name": "Central leadership of the Chinese Communist Party",
+   "short": "Party centre",
+   "kind": "party",
+   "base": "The whole country, through party cells in ministries, armies, firms, universities and villages",
+   "aim": "Keep the party’s monopoly of power, discipline its own officials and become a leading world power",
+   "status": "Governs. Xi Jinping has led it since 2012 and is expected to seek another term at the 21st Congress in the second half of 2027. More than a quarter of the Central Committee named in 2022 missed the plenum of October 2026.",
+   "since": 1921,
+   "weight": 10,
+   "arms": 0,
+   "size": {
+    "value": 101290000,
+    "unit": "members",
+    "year": 2025,
+    "source": 5
+   },
+   "sources": [
+    5,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "CHN:discipline",
+   "name": "Central Commission for Discipline Inspection",
+   "short": "Discipline inspectors",
+   "kind": "institution",
+   "base": "The party’s own courtroom, present in every province and ministry",
+   "aim": "Investigate and punish party officials, for corruption and for disloyalty",
+   "status": "At its busiest: 33 expulsions confirmed at one plenum in October 2026, then a case against the serving party chief of Shanghai in November.",
+   "since": 1978,
+   "weight": 7,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "CHN:state-council",
+   "name": "State Council and its ministries",
+   "short": "State Council",
+   "kind": "institution",
+   "base": "The central administration: budget, industry, health, schools, police",
+   "aim": "Meet the growth target of 4.5 to 5 per cent, build high technology and contain debt",
+   "status": "Runs the economy under the party centre’s direction. The yearly economic conference of December 2026 put household demand first for 2027 and asked once more for local debts to be defused.",
+   "since": 1954,
+   "weight": 7,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    22,
+    23,
+    88
+   ]
+  },
+  {
+   "id": "CHN:army",
+   "name": "People’s Liberation Army",
+   "short": "PLA",
+   "kind": "army",
+   "base": "The armed wing of the party, not of the state; five theatre commands",
+   "aim": "Be able to win a war over Taiwan and hold the borders and near seas",
+   "status": "The Central Military Commission is down to its chairman and one general out of seven members. CSIS counts 101 senior officers purged or missing since 2022.",
+   "since": 1927,
+   "weight": 8,
+   "arms": 5,
+   "size": {
+    "value": 2035000,
+    "unit": "active personnel",
+    "year": 2025,
+    "source": 7
+   },
+   "sources": [
+    7,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "CHN:armed-police",
+   "name": "People’s Armed Police",
+   "short": "Armed Police",
+   "kind": "army",
+   "base": "Internal security, borders and the coast guard, under the Central Military Commission",
+   "aim": "Stop unrest before the army is needed",
+   "status": "Tasked with protests, riots and the guarding of important sites, where the ordinary police are not enough. Since 2018 local officials need approval from Beijing to deploy it.",
+   "since": 1982,
+   "weight": 5,
+   "arms": 4,
+   "size": {
+    "value": 1500000,
+    "unit": "personnel (estimate)",
+    "year": 2025,
+    "source": 8
+   },
+   "sources": [
+    8
+   ]
+  },
+  {
+   "id": "CHN:police",
+   "name": "Ministry of Public Security",
+   "short": "Police",
+   "kind": "institution",
+   "base": "The national police, with bureaus in every province, city and county",
+   "aim": "Public order and the protection of one-party rule",
+   "status": "Investigates crime and keeps order, and calls in the Armed Police for the larger protests. In December 2025 more than a hundred police cleared the defenders of a temple in Guangxi.",
+   "since": 1949,
+   "weight": 6,
+   "arms": 2,
+   "size": {
+    "value": 1900000,
+    "unit": "officers",
+    "year": 2026,
+    "source": 82
+   },
+   "sources": [
+    82,
+    8,
+    14
+   ]
+  },
+  {
+   "id": "CHN:provinces",
+   "name": "Provincial and city governments",
+   "short": "Provinces and cities",
+   "kind": "regional government",
+   "base": "Thirty-one mainland provinces, regions and municipalities, and the cities below them",
+   "aim": "Find revenue without land sales, meet Beijing’s targets and stay out of the inspectors’ files",
+   "status": "Their debts, counted together, had reached about 90 per cent of local GDP at the end of 2025, while income from land shrank with the property market.",
+   "since": 1949,
+   "weight": 6,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    14,
+    16
+   ]
+  },
+  {
+   "id": "CHN:minor-parties",
+   "name": "The eight legal minor parties",
+   "short": "Eight minor parties",
+   "kind": "party",
+   "base": "Professionals, academics, business people and families with ties to Taiwan or overseas",
+   "aim": "Advise the Communist Party, whose leading role they accept",
+   "status": "They hold 369 of the 2,847 seats of the National People’s Congress and do not act as an opposition. The rest belong to Communists and to deputies without a party.",
+   "since": 1949,
+   "weight": 1,
+   "arms": 0,
+   "size": {
+    "value": 369,
+    "unit": "seats in the National People’s Congress",
+    "year": 2026,
+    "source": 6
+   },
+   "sources": [
+    6
+   ]
+  },
+  {
+   "id": "CHN:acftu",
+   "name": "All-China Federation of Trade Unions",
+   "short": "Official trade union",
+   "kind": "union or business",
+   "base": "Employees of state and private firms, as the only legal union",
+   "aim": "Settle grievances at work without strikes, under the party’s lead",
+   "status": "The world’s largest union, seldom seen at a wage protest. China Labour Bulletin, the Hong Kong group that watched it, closed in 2025.",
+   "since": 1925,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 300000000,
+    "unit": "members",
+    "year": 2024,
+    "source": 21
+   },
+   "sources": [
+    21,
+    14,
+    81
+   ]
+  },
+  {
+   "id": "CHN:developers",
+   "name": "Property developers and their management companies",
+   "short": "Property developers",
+   "kind": "union or business",
+   "base": "Firms such as Vanke and Country Garden, their contractors and the managers of their estates",
+   "aim": "Survive their debts and collect their fees",
+   "status": "Years into the crisis, with no floor in sight. A court ordered Evergrande wound up in 2024 and its founder was jailed for life in August 2026. Vanke ended 2025 owing 364 billion yuan.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    17,
+    18,
+    15,
+    84
+   ]
+  },
+  {
+   "id": "CHN:owners",
+   "name": "Homeowners’ committees and buyers’ groups",
+   "short": "Homeowners’ committees",
+   "kind": "community organisation",
+   "base": "Buyers of unfinished flats and residents of private estates, mostly in cities",
+   "aim": "Get flats delivered, fees cut and maintenance funds back in residents’ hands",
+   "status": "Led 27 per cent of recorded protests in the summer of 2026, after 36 per cent in the spring. Anger has moved from developers to management companies.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    14,
+    15,
+    17
+   ]
+  },
+  {
+   "id": "CHN:petitioners",
+   "name": "Petition groups of unpaid workers and villagers",
+   "short": "Petition groups",
+   "kind": "community organisation",
+   "base": "Construction and factory crews owed wages, and villages losing land or homes",
+   "aim": "Be paid, compensated and rehoused",
+   "status": "Workers led 44 per cent of recorded protests in the summer of 2026. More than 1,100 protests over land and forced moves have been logged since June 2022.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    14
+   ]
+  },
+  {
+   "id": "CHN:xinjiang-gov",
+   "name": "Communist Party committee and government of Xinjiang",
+   "short": "Xinjiang authorities",
+   "kind": "regional government",
+   "base": "The state in Xinjiang, with its prisons, schools and the paramilitary Production and Construction Corps",
+   "aim": "“Social stability”, Mandarin schooling and trade routes to Central Asia",
+   "status": "Led by Chen Xiaojiang since July 2025; his predecessor Ma Xingrui was expelled from the party in 2026. New rules since 1 December 2026 require parents to teach atheism and patriotism.",
+   "since": 1955,
+   "weight": 4,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    32,
+    26,
+    1
+   ]
+  },
+  {
+   "id": "CHN:wuc",
+   "name": "World Uyghur Congress",
+   "short": "World Uyghur Congress",
+   "kind": "movement",
+   "base": "Uyghur associations in exile; based in Munich",
+   "aim": "Self-determination by peaceful means, the release of prisoners and sanctions on those responsible",
+   "status": "Active in Western parliaments, listed by Beijing as a terrorist organisation, which it denies, and short of money since its American funding was frozen in 2025.",
+   "since": 2004,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    29
+   ]
+  },
+  {
+   "id": "CHN:etip",
+   "name": "East Turkistan Islamic Party (formerly Turkistan Islamic Party)",
+   "short": "ETIP",
+   "kind": "armed group",
+   "base": "Uyghur jihadists who left China for Afghanistan, Pakistan and Syria",
+   "aim": "An Islamic state in Xinjiang",
+   "status": "Took its former name back in March 2025. Its Syrian branch dissolved into the new Syrian army; the rest are in Afghanistan. No large attack inside China for years.",
+   "since": 1997,
+   "weight": 1,
+   "arms": 1,
+   "size": {
+    "value": 1000,
+    "unit": "fighters in Afghanistan (UN report)",
+    "year": 2022,
+    "source": 27
+   },
+   "sources": [
+    27,
+    28
+   ]
+  },
+  {
+   "id": "CHN:tibet-gov",
+   "name": "Party committees and governments of Tibet and the Tibetan prefectures",
+   "short": "Tibet authorities",
+   "kind": "regional government",
+   "base": "The state in the Tibet Autonomous Region and in Tibetan districts of Sichuan, Qinghai, Gansu and Yunnan",
+   "aim": "Tie Tibet to the rest of China by schooling, railways and dams, and control who becomes a senior lama",
+   "status": "Three Tibetan schools were closed in Golog between August and October 2026. Radio Free Asia’s sources say that the demolition of some 200 monks’ quarters began at Sershul monastery in late October.",
+   "since": 1965,
+   "weight": 3,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    34,
+    35
+   ]
+  },
+  {
+   "id": "CHN:cta",
+   "name": "Central Tibetan Administration",
+   "short": "Tibetan exile government",
+   "kind": "movement",
+   "base": "Tibetans in exile, who elect its parliament and its head; seated in Dharamsala, India",
+   "aim": "Genuine autonomy for Tibet inside China, the “middle way”",
+   "status": "Penpa Tsering was re-elected as its head in 2026. No state recognises it as a government.",
+   "since": 1959,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    37,
+    38,
+    36
+   ]
+  },
+  {
+   "id": "CHN:gaden-phodrang",
+   "name": "Gaden Phodrang Trust, the office of the Dalai Lama",
+   "short": "Gaden Phodrang Trust",
+   "kind": "religious body",
+   "base": "Followers of the Dalai Lama in Tibet, India, Mongolia and beyond",
+   "aim": "Decide alone who is recognised as the next Dalai Lama",
+   "status": "Declared in July 2025 the sole authority over the succession. Beijing answers that the choice must follow Chinese law and take place in China.",
+   "since": 2015,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    36,
+    79
+   ]
+  },
+  {
+   "id": "CHN:hk-gov",
+   "name": "Government of the Hong Kong Special Administrative Region",
+   "short": "Hong Kong government",
+   "kind": "regional government",
+   "base": "The city’s administration, police and “patriots only” legislature",
+   "aim": "National security first, then finance and housing",
+   "status": "Ninety seats, twenty of them directly elected, none open to the old opposition. After an inquiry into the Tai Po fire, which killed 168 people, it apologised in October 2026 and its housing secretary stepped down.",
+   "since": 1997,
+   "weight": 3,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    41,
+    87,
+    43
+   ]
+  },
+  {
+   "id": "CHN:hk-democrats",
+   "name": "Hong Kong Democracy Council and other exiled groups",
+   "short": "Hong Kong exile groups",
+   "kind": "movement",
+   "base": "Hong Kong campaigners abroad, and former voters of parties that no longer exist",
+   "aim": "Autonomy, free elections and the release of prisoners",
+   "status": "The League of Social Democrats dissolved in June 2025 and the Democratic Party voted in December 2025 to disband. What still campaigns does so from Washington, London or Taipei.",
+   "since": 2019,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    44,
+    45,
+    86,
+    43
+   ]
+  },
+  {
+   "id": "CHN:house-churches",
+   "name": "Early Rain Covenant Church, Zion Church and other unregistered churches",
+   "short": "Early Rain and Zion churches",
+   "kind": "religious body",
+   "base": "Protestants who worship outside the state church, from Beijing to Zhejiang and Sichuan",
+   "aim": "Worship without a party committee",
+   "status": "Under the hardest campaign in years: Zion pastors charged since late 2025, Early Rain’s leaders arrested in January 2026 and its Sunday service raided in June.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    48,
+    49,
+    83
+   ]
+  },
+  {
+   "id": "CHN:state-churches",
+   "name": "State-recognised religious associations",
+   "short": "Official churches",
+   "kind": "religious body",
+   "base": "Registered Protestants, Catholics, Muslims, Buddhists and Taoists",
+   "aim": "Keep temples and churches open by accepting the policy of “Sinicisation”",
+   "status": "They work under government supervision. Rome and Beijing renewed their provisional agreement on bishops for four years in October 2024.",
+   "since": 1954,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    48,
+    51
+   ]
+  },
+  {
+   "id": "CHN:falun-gong",
+   "name": "Falun Gong",
+   "short": "Falun Gong",
+   "kind": "religious body",
+   "base": "Practitioners in China, in hiding, and an organisation led from the United States",
+   "aim": "An end to the ban of 1999 and to Communist Party rule",
+   "status": "Banned. Hundreds of practitioners are reported arrested or harassed each year. Abroad it runs media and a dance company that former members accuse of harsh treatment.",
+   "since": 1992,
+   "weight": 1,
+   "arms": 0,
+   "size": {
+    "value": 7000000,
+    "unit": "practitioners in China (lowest estimate)",
+    "year": 2017,
+    "source": 50
+   },
+   "sources": [
+    50,
+    48
+   ]
+  },
+  {
+   "id": "CHN:smhric",
+   "name": "Southern Mongolian Human Rights Information Center",
+   "short": "Southern Mongolian Center",
+   "kind": "movement",
+   "base": "Mongols of Inner Mongolia and their diaspora; based in the United States",
+   "aim": "Keep Mongolian as a language of teaching and pasture in herders’ hands",
+   "status": "Made public the change of teaching language that set off the school protests of 2020. Researchers have since counted nearly 100 Mongolian-language schools renamed.",
+   "since": null,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    52,
+    53
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "CHN:command",
+   "title": "Who commands after the leader: the party centre and the generals",
+   "kind": "military",
+   "sides": [
+    {
+     "name": "The party centre and its inspectors",
+     "actors": [
+      "CHN:party-centre",
+      "CHN:discipline"
+     ]
+    },
+    {
+     "name": "The officer corps and its patrons",
+     "actors": [
+      "CHN:army"
+     ]
+    }
+   ],
+   "about": "Power has no written rule of succession since term limits went in 2018. The leadership has purged its own appointees in the army faster than it has replaced them, and in November 2026 it opened a case against the party chief of Shanghai, once seen as a candidate for the top. The quarrel is silent: a missing name on a list, an empty chair. It would matter most on the day the chair in the middle is empty.",
+   "regions": [
+    "Beijing",
+    "Shanghai",
+    "the five theatre commands"
+   ],
+   "since": 1971,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1971,
+     "what": "Lin Biao, the named successor, died in a plane crash in Mongolia after a rift with Mao",
+     "source": 10
+    },
+    {
+     "year": 1976,
+     "what": "Less than a month after Mao’s death his successor had four rivals, the Gang of Four, arrested with the help of the leaders’ own guard",
+     "source": 89
+    },
+    {
+     "year": 1989,
+     "what": "The commander of the 38th Group Army refused to lead his troops against the demonstrators in Beijing and was jailed",
+     "source": 11
+    },
+    {
+     "year": 2026,
+     "what": "Zhang Youxia, the most senior general, was detained in January and expelled from the party in September",
+     "source": 9
+    }
+   ],
+   "triggers": [
+    "A vacancy at the top with no agreed heir",
+    "A failed or costly operation around Taiwan",
+    "Purges that reach the officers who guard the capital",
+    "A congress at which the promised posts are not filled"
+   ],
+   "restraints": [
+    "The party controls the army through commissars, security services and promotions",
+    "No commander controls a region for long",
+    "Elite memory of the Cultural Revolution",
+    "Rivals share an interest in keeping the party in power"
+   ],
+   "settlement": "A congress restores fixed terms, names an heir early and gives the army a full command again under party control.",
+   "rupture": "Two centres in Beijing issue orders at the same time, and theatre commanders wait to see which one is obeyed.",
+   "share": 0.3,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.45,
+      "repress": 0.4,
+      "bargain": 0.15
+     },
+     "high": {
+      "repress": 0.6,
+      "campaign": 0.15,
+      "bargain": 0.15,
+      "split": 0.1
+     },
+     "because": "It has answered doubts about loyalty with investigations: six present or former members of the military commission since 2023, and 33 expulsions confirmed at a single plenum."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.65,
+      "campaign": 0.3,
+      "split": 0.05
+     },
+     "high": {
+      "bargain": 0.5,
+      "campaign": 0.15,
+      "split": 0.25,
+      "arm": 0.08,
+      "fight": 0.02
+     },
+     "because": "Officers have obeyed and pledged loyalty even as their chiefs fell; the known refusal of 1989 was one general’s, and he was sentenced to five years."
+    }
+   ],
+   "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    78
+   ]
+  },
+  {
+   "id": "CHN:livelihoods",
+   "title": "Unpaid wages, unfinished flats and seized land",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "Local governments, developers and police",
+     "actors": [
+      "CHN:provinces",
+      "CHN:developers",
+      "CHN:armed-police",
+      "CHN:police"
+     ]
+    },
+    {
+     "name": "Petitioning workers, villagers and homeowners",
+     "actors": [
+      "CHN:petitioners",
+      "CHN:owners"
+     ]
+    }
+   ],
+   "about": "The property slump took the money first from developers, then from builders, then from the crews on the scaffolding. Cities that lived from selling land still need land to sell. Freedom House logged 948 protests in the summer of 2026, although censorship hides many. Youth unemployment stood at 18.9 per cent in August. The protests are local, brief and about money or justice in one case; they rarely join up, and when they did in November 2022 the government changed its policy within weeks.",
+   "regions": [
+    "Guangdong",
+    "Henan",
+    "Shaanxi",
+    "Hebei",
+    "Shandong"
+   ],
+   "since": null,
+   "rung": 2,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1989,
+     "what": "The army fired on crowds in Beijing after seven weeks of protest led by students; estimates run from several hundred dead to the low thousands",
+     "source": 12
+    },
+    {
+     "year": 2011,
+     "what": "The village of Wukan in Guangdong expelled its officials over land sales and stood a police siege",
+     "source": 19
+    },
+    {
+     "year": 2022,
+     "what": "After a fatal fire in Ürümqi, crowds in many cities protested against lockdowns, some calling for political change",
+     "source": 20
+    },
+    {
+     "year": 2022,
+     "what": "Homebuyers stopped paying mortgages on flats that were not being built",
+     "source": 17
+    },
+    {
+     "year": 2025,
+     "what": "More than a hundred police with shields cleared protesters who opposed the demolition of a temple in Guangxi",
+     "source": 14
+    },
+    {
+     "year": 2025,
+     "what": "The bullying of a girl of fourteen brought crowds onto the streets of Jiangyou in Sichuan; police used batons and electric prods",
+     "source": 85
+    }
+   ],
+   "triggers": [
+    "A wave of layoffs, or automation of factory and delivery work",
+    "A bank or pension failure in several provinces at once",
+    "A death in custody or a covered-up accident",
+    "Wages unpaid before the New Year holiday"
+   ],
+   "restraints": [
+    "Censorship and separate handling keep causes apart",
+    "Local officials pay some claims quickly",
+    "No legal union or network may link them",
+    "Most protesters appeal to Beijing, not against it"
+   ],
+   "settlement": "Beijing takes over local debts, pays for land at market prices, and lets residents and workers elect committees that can sue and strike.",
+   "rupture": "Unpaid workers, pensioners and homeowners march in many cities in the same week, and local police stop obeying or start shooting.",
+   "share": 0.27,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.55,
+      "repress": 0.4,
+      "campaign": 0.05
+     },
+     "high": {
+      "repress": 0.55,
+      "bargain": 0.35,
+      "campaign": 0.05,
+      "fight": 0.05
+     },
+     "because": "Nearly half of the recorded protests over land and forced moves met some form of repression; in 2022 Beijing gave way on lockdowns within weeks."
+    },
+    {
+     "side": 1,
+     "low": {
+      "protest": 0.65,
+      "bargain": 0.35
+     },
+     "high": {
+      "protest": 0.8,
+      "bargain": 0.12,
+      "split": 0.05,
+      "fight": 0.03
+     },
+     "because": "They gather at the site, block gates and roads, and a few threaten to jump. The same group often returns: 1,359 recorded protests were linked to another one."
+    }
+   ],
+   "sources": [
+    14,
+    15,
+    16,
+    22,
+    20,
+    12,
+    85
+   ]
+  },
+  {
+   "id": "CHN:xinjiang",
+   "title": "Xinjiang: Beijing’s security rule and the Uyghur organisations against it",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "The Xinjiang authorities and the central government",
+     "actors": [
+      "CHN:xinjiang-gov",
+      "CHN:party-centre",
+      "CHN:armed-police"
+     ]
+    },
+    {
+     "name": "Uyghur exile movements",
+     "actors": [
+      "CHN:wuc"
+     ]
+    },
+    {
+     "name": "The East Turkistan Islamic Party, from abroad",
+     "actors": [
+      "CHN:etip"
+     ]
+    }
+   ],
+   "about": "After deadly attacks between 2009 and 2014 the government built a system of camps, prisons and surveillance. The UN human rights office found in 2022 that it may amount to crimes against humanity; Beijing calls it counter-terrorism and schooling. Some camps closed, but hundreds of thousands of people remain in prison according to official figures. The exile congress campaigns by law, and the jihadist group by threats from Afghanistan. The two have different aims and share no command.",
+   "regions": [
+    "Xinjiang",
+    "Kashgar",
+    "Hotan",
+    "Ürümqi"
+   ],
+   "since": 1949,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "United States",
+     "iso3": "USA",
+     "side": 1,
+     "how": "Sanctions on officials and a 2021 law that presumes goods from Xinjiang are made by forced labour",
+     "source": 25
+    },
+    {
+     "who": "Pakistan",
+     "iso3": "PAK",
+     "side": 0,
+     "how": "Helped shield Beijing from scrutiny at the United Nations",
+     "source": 25
+    },
+    {
+     "who": "Indonesia",
+     "iso3": "IDN",
+     "side": 0,
+     "how": "Helped shield Beijing from scrutiny at the United Nations",
+     "source": 25
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2009,
+     "what": "Riots in Ürümqi left 197 people dead by the official count, most of them Han",
+     "source": 30
+    },
+    {
+     "year": 2014,
+     "what": "Attackers with knives killed 31 people at Kunming railway station; the government blamed Xinjiang separatists",
+     "source": 31
+    },
+    {
+     "year": 2016,
+     "what": "A new party secretary began the campaign that put an estimated one million people in camps",
+     "source": 25
+    }
+   ],
+   "triggers": [
+    "Armed fighters returning from Afghanistan or Syria",
+    "The new language and family rules of 2026 and 2027",
+    "A death in custody that becomes known",
+    "A crisis in Beijing that thins the garrisons"
+   ],
+   "restraints": [
+    "Surveillance unmatched elsewhere",
+    "No open organisation left inside the region",
+    "Neighbours cooperate with Beijing",
+    "The exile congress rejects violence"
+   ],
+   "settlement": "Prisoners are released, the UN gets free access, and schools and town halls again work in Uyghur as well as Mandarin.",
+   "rupture": "Attacks on police posts in the south of the region, answered by new mass detentions.",
+   "share": 0.15,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.75,
+      "campaign": 0.25
+     },
+     "high": {
+      "repress": 0.85,
+      "fight": 0.1,
+      "campaign": 0.05
+     },
+     "because": "Every shock since 2009 has been answered with more police, more cameras and more prisons."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.8,
+      "protest": 0.2
+     },
+     "high": {
+      "campaign": 0.6,
+      "protest": 0.35,
+      "split": 0.05
+     },
+     "because": "It lobbies parliaments and courts from Munich and commits itself to peaceful means."
+    },
+    {
+     "side": 2,
+     "low": {
+      "campaign": 0.6,
+      "arm": 0.35,
+      "split": 0.05
+     },
+     "high": {
+      "arm": 0.45,
+      "fight": 0.35,
+      "campaign": 0.2
+     },
+     "because": "It threatened China after the fall of Damascus in 2024, but its fighting has been in Afghanistan and Syria."
+    }
+   ],
+   "sources": [
+    25,
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "CHN:tibet",
+   "title": "Tibet: who may choose the next Dalai Lama",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "The central government and the Tibet authorities",
+     "actors": [
+      "CHN:party-centre",
+      "CHN:tibet-gov",
+      "CHN:armed-police"
+     ]
+    },
+    {
+     "name": "The Dalai Lama’s trust and the exile administration",
+     "actors": [
+      "CHN:gaden-phodrang",
+      "CHN:cta"
+     ]
+    }
+   ],
+   "about": "Beijing claims the last word on reincarnations under Chinese law; the Dalai Lama has left it to his own trust. In 1995 the same dispute produced two Panchen Lamas, one of whom has not been seen independently since. Meanwhile local schools close in favour of state boarding schools that teach in Mandarin, monasteries are thinned out, and dams and mines arrive. The succession turns all this into one question that nobody can postpone for ever.",
+   "regions": [
+    "Tibet Autonomous Region",
+    "Kardze and Ngawa (Sichuan)",
+    "Golog (Qinghai)",
+    "Dharamsala (India)"
+   ],
+   "since": 1959,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "India",
+     "iso3": "IND",
+     "side": 1,
+     "how": "Hosts the Dalai Lama and the exile administration in Dharamsala",
+     "source": 36
+    },
+    {
+     "who": "United States",
+     "iso3": "USA",
+     "side": 1,
+     "how": "Statements against Beijing’s claim to choose Tibetan Buddhist leaders",
+     "source": 35
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1995,
+     "what": "The Dalai Lama and Beijing each named a different child as Panchen Lama",
+     "source": 40
+    },
+    {
+     "year": 2008,
+     "what": "Protests in Lhasa turned into riots and spread; Beijing counted 23 dead, the exile administration more than 200",
+     "source": 39
+    },
+    {
+     "year": 2026,
+     "what": "The demolition of about 200 monks’ quarters began at Sershul monastery, according to Radio Free Asia’s sources",
+     "source": 35
+    }
+   ],
+   "triggers": [
+    "Two rival candidates for one religious office",
+    "The closing of monasteries or local schools",
+    "Forced moves for dams and mines",
+    "A border crisis between China and India"
+   ],
+   "restraints": [
+    "The Dalai Lama’s lifelong insistence on non-violence",
+    "Dense policing of monasteries and roads",
+    "The exile administration asks for autonomy, not independence",
+    "New roads, jobs and subsidies in the towns"
+   ],
+   "settlement": "Beijing accepts the religious authorities’ choice, and the Tibetan districts get control of schools and monasteries.",
+   "rupture": "Monasteries refuse the government’s candidate, and protests on the plateau are put down as in 2008.",
+   "share": 0.1,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.6,
+      "campaign": 0.35,
+      "bargain": 0.05
+     },
+     "high": {
+      "repress": 0.85,
+      "campaign": 0.1,
+      "fight": 0.05
+     },
+     "because": "It closed the plateau after 2008. In 2026 came a law on ethnic unity, the closing of Tibetan schools and reported demolitions at a monastery."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.7,
+      "bargain": 0.25,
+      "protest": 0.05
+     },
+     "high": {
+      "campaign": 0.5,
+      "protest": 0.4,
+      "bargain": 0.05,
+      "split": 0.05
+     },
+     "because": "It has offered talks on autonomy for decades and rejected violence, even when protests broke out inside Tibet."
+    }
+   ],
+   "sources": [
+    36,
+    34,
+    35,
+    33,
+    40
+   ]
+  },
+  {
+   "id": "CHN:centre-provinces",
+   "title": "Who pays: Beijing against indebted provinces and cities",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "The party centre and the State Council",
+     "actors": [
+      "CHN:party-centre",
+      "CHN:state-council",
+      "CHN:discipline"
+     ]
+    },
+    {
+     "name": "Provincial and city governments",
+     "actors": [
+      "CHN:provinces"
+     ]
+    }
+   ],
+   "about": "Beijing sets the targets and keeps the best taxes; cities pay for schools, clinics and pensions, for long with money from land. That money is drying up. The IMF put the debt of local financing companies alone at 47 per cent of GDP in 2023. Provinces answer with delays, creative books and unpaid bills, and Beijing with inspectors. Rich coastal cities would rather not pay for the rest.",
+   "regions": [
+    "Guangdong",
+    "Shanghai",
+    "Guizhou",
+    "Tianjin",
+    "the north-east"
+   ],
+   "since": 1994,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2006,
+     "what": "Beijing removed the party chief of Shanghai over the city’s pension fund",
+     "source": 13
+    },
+    {
+     "year": 2009,
+     "what": "A stimulus made cities raise 70 per cent of the money, and bank loans to them rose by 70 per cent in a year",
+     "source": 16
+    },
+    {
+     "year": 2026,
+     "what": "A second serving party chief of Shanghai was placed under investigation",
+     "source": 4
+    }
+   ],
+   "triggers": [
+    "A large local financing company defaults",
+    "Pensions or civil servants unpaid in a whole province",
+    "A weak centre after a contested succession"
+   ],
+   "restraints": [
+    "Beijing appoints and moves every governor",
+    "The state owns the banks that hold the debt",
+    "Provinces have no troops of their own",
+    "Officials’ careers depend on the centre"
+   ],
+   "settlement": "A new sharing of taxes gives cities their own steady income, and the old debts move to the national budget.",
+   "rupture": "Rich provinces stop sending revenue, and officials obey the capital only where it pays.",
+   "share": 0.08,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.4,
+      "bargain": 0.4,
+      "repress": 0.2
+     },
+     "high": {
+      "repress": 0.45,
+      "bargain": 0.35,
+      "campaign": 0.2
+     },
+     "because": "It alternates bond quotas and debt swaps with investigations of provincial leaders."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.8,
+      "campaign": 0.2
+     },
+     "high": {
+      "bargain": 0.65,
+      "campaign": 0.2,
+      "split": 0.12,
+      "protest": 0.03
+     },
+     "because": "They have bargained, hidden debts and delayed payments; none has openly defied the centre in decades."
+    }
+   ],
+   "sources": [
+    14,
+    16,
+    4,
+    13
+   ]
+  },
+  {
+   "id": "CHN:hong-kong",
+   "title": "Hong Kong: what is left of two systems",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The Hong Kong and central governments",
+     "actors": [
+      "CHN:hk-gov",
+      "CHN:party-centre"
+     ]
+    },
+    {
+     "name": "Democrats in exile and former opposition voters",
+     "actors": [
+      "CHN:hk-democrats"
+     ]
+    }
+   ],
+   "about": "The protests of 2019 ended in a national security law, new electoral rules and prison for many of its opponents. The last two democratic parties of any weight voted in 2025 to dissolve. In 2026 a publisher was given 20 years and the leaders of the group that held the Tiananmen vigil were jailed for inciting subversion. Dissent shows in what people do not do: 31.9 per cent voted in December 2025. The promise of a separate system runs out in 2047.",
+   "regions": [
+    "Hong Kong"
+   ],
+   "since": 1997,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "United States",
+     "iso3": "USA",
+     "side": 1,
+     "how": "Home of the main exile council, which lobbies Congress for sanctions and visa bans",
+     "source": 44
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2019,
+     "what": "Marches that organisers put at one to two million people against an extradition bill grew into months of unrest",
+     "source": 46
+    },
+    {
+     "year": 2025,
+     "what": "The League of Social Democrats, the last active opposition party in the street, dissolved",
+     "source": 45
+    },
+    {
+     "year": 2026,
+     "what": "The publisher Jimmy Lai was sentenced to 20 years in prison",
+     "source": 42
+    }
+   ],
+   "triggers": [
+    "Anger over an accident blamed on officials, such as the Tai Po fire",
+    "Cuts in housing or welfare after a slump",
+    "Decisions on what follows 2047"
+   ],
+   "restraints": [
+    "Long sentences and wide security laws",
+    "Emigration of many campaigners",
+    "Business wants quiet",
+    "No opposition party left at work inside the city"
+   ],
+   "settlement": "An amnesty, and a legislature with more elected seats and open candidate lists, in return for loyalty to the constitution.",
+   "rupture": "Crowds return to the streets after a disaster, and mainland police are sent into the city.",
+   "share": 0.05,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.7,
+      "campaign": 0.25,
+      "bargain": 0.05
+     },
+     "high": {
+      "repress": 0.85,
+      "campaign": 0.1,
+      "bargain": 0.05
+     },
+     "because": "Since 2020 it has answered dissent with trials. It met the anger over the Tai Po fire with arrests, an inquiry and, eleven months later, an apology."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.9,
+      "protest": 0.1
+     },
+     "high": {
+      "campaign": 0.6,
+      "protest": 0.35,
+      "split": 0.05
+     },
+     "because": "Abroad it lobbies for sanctions; at home the opposition moved from marches to staying away from the polls."
+    }
+   ],
+   "sources": [
+    41,
+    42,
+    43,
+    45,
+    44,
+    80,
+    86,
+    87
+   ]
+  },
+  {
+   "id": "CHN:faith",
+   "title": "Worship outside the party’s supervision",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "The party’s religious bureaucracy and its associations",
+     "actors": [
+      "CHN:party-centre",
+      "CHN:state-churches"
+     ]
+    },
+    {
+     "name": "Early Rain, Zion and other house churches, and Falun Gong",
+     "actors": [
+      "CHN:house-churches",
+      "CHN:falun-gong"
+     ]
+    }
+   ],
+   "about": "The party allows five religions, each with an official body. Protestants who refuse it meet in flats, offices and online. Since October 2025 the state has gone after whole networks at once instead of one congregation at a time. Falun Gong, banned since 1999, survives in hiding and as a political force abroad. The two opponents have nothing in common except the people who arrest them.",
+   "regions": [
+    "Beijing",
+    "Chengdu",
+    "Wenzhou",
+    "Guangxi"
+   ],
+   "since": 1949,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1999,
+     "what": "Falun Gong was banned after a mass gathering, and its members were subjected to a nationwide crackdown",
+     "source": 48
+    },
+    {
+     "year": 2018,
+     "what": "Police detained more than 100 members of Early Rain church in Chengdu; its pastor was later given nine years",
+     "source": 83
+    },
+    {
+     "year": 2025,
+     "what": "Nearly 30 pastors and members of Zion church were detained in at least seven cities",
+     "source": 49
+    }
+   ],
+   "triggers": [
+    "Demolition of a church, temple or mosque dome",
+    "A long sentence for a known pastor",
+    "New online rules that end services on screen"
+   ],
+   "restraints": [
+    "House churches are peaceful and avoid politics",
+    "Members are spread out and have no common head",
+    "Many local officials prefer not to look"
+   ],
+   "settlement": "Congregations may register with a town hall as ordinary associations, without joining an official church.",
+   "rupture": "Mass arrests of worshippers on a single feast day, with clashes at church doors.",
+   "share": 0.05,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.6,
+      "campaign": 0.35,
+      "bargain": 0.05
+     },
+     "high": {
+      "repress": 0.85,
+      "campaign": 0.15
+     },
+     "because": "Waves of raids followed new rules in 2018 and again in 2025 and 2026."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.75,
+      "bargain": 0.2,
+      "split": 0.05
+     },
+     "high": {
+      "campaign": 0.55,
+      "protest": 0.35,
+      "split": 0.1
+     },
+     "because": "Congregations split into smaller groups, publish prayer letters and hire lawyers; they have not taken up violence."
+    }
+   ],
+   "sources": [
+    48,
+    49,
+    50,
+    51,
+    83
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "TWN",
+   "about": "Beijing claims the island and does not rule out force; it rehearsed a blockade in December 2025, and ships and aircraft are around the island almost daily. Taipei rejects the claim",
+   "rung": 2,
+   "trend": "rising",
+   "source": 55
+  },
+  {
+   "iso3": "PHL",
+   "about": "Scarborough Shoal, Second Thomas Shoal and fishing rights: water cannon and physical clashes between crews in July 2026",
+   "rung": 3,
+   "trend": "rising",
+   "source": 55
+  },
+  {
+   "iso3": "JPN",
+   "about": "Japan’s stance on Taiwan and the Senkaku or Diaoyu islands; China has restricted dual-use and rare-earth exports since January 2026. The leaders shook hands in November and December",
+   "rung": 2,
+   "trend": "steady",
+   "source": 59
+  },
+  {
+   "iso3": "USA",
+   "about": "Taiwan, arms sales, chips and tariffs; four meetings of the presidents in 2026, and a trade truce about to expire without an agreed extension",
+   "rung": 2,
+   "trend": "steady",
+   "source": 56
+  },
+  {
+   "iso3": "IND",
+   "about": "An undefined Himalayan border, Arunachal Pradesh and the dam upstream. Patrols were facing off in October 2026, weeks after a summit in Delhi, while military and boundary talks went on; the last deadly clash was in 2020",
+   "rung": 2,
+   "trend": "steady",
+   "source": 90
+  },
+  {
+   "iso3": "VNM",
+   "about": "The Paracel Islands, held by China since 1974 and claimed by Vietnam, while both capitals look for closer ties",
+   "rung": 1,
+   "trend": "steady",
+   "source": 60
+  }
+ ],
+ "tilt": {
+  "civilWar": 0.65,
+  "coup": 0.85,
+  "autocracy": 1.4,
+  "growth": 1.05,
+  "because": "The state is far stronger, richer and more present than in most autocracies with past rebellions, and no armed group operates inside it, which makes civil war much less likely. The army has never taken power for itself, though the arrests of 1976 needed its consent, and a gutted command and an unwritten succession raise the risk above what its record alone suggests. One-party rule has outlived every forecast of its end and faces no organised opposition. Industry and technology lift growth above similar regimes; ageing, debt and the property slump take most of that back."
+ },
+ "economy": {
+  "engines": [
+   "High-technology manufacturing, up 15 per cent on the year in September 2026",
+   "The largest goods exports in the world, now driven by chips and electronics",
+   "Solar power, batteries, electric cars and the grid that joins them",
+   "High household savings and state banks that can direct credit"
+  ],
+  "weakSpots": [
+   "Property: investment down about a fifth in the first nine months of 2026, with most household wealth tied up in homes",
+   "Births at 7.92 million in 2025 and a shrinking, ageing population",
+   "Debts of cities and their financing companies",
+   "Youth unemployment of 18.9 per cent in August 2026, with automation coming",
+   "Weak household spending, and trading partners tired of absorbing the surplus"
+  ]
+ },
+ "threads": [
+  {
+   "id": "CHN:moon-landing",
+   "title": "Chinese astronauts on the Moon",
+   "kind": "science",
+   "tone": "good",
+   "headline": "Two Chinese astronauts walk on the Moon",
+   "aside": "The first words had been approved by eleven committees; the second words, about a stuck zip, had not.",
+   "earliest": 2029,
+   "latest": 2034,
+   "chance": 0.7,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "before": [
+    "moon-base"
+   ],
+   "today": "China plans its first crewed landing for 2029 or 2030, with a capsule and a lander launched on two Long March 10 rockets.",
+   "sources": [
+    62
+   ]
+  },
+  {
+   "id": "CHN:vanke",
+   "title": "A giant developer wound up",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "A court orders Vanke wound up",
+   "aside": "The liquidators’ first discovery was that everything had been pledged at least once; their second was the word “at least”.",
+   "earliest": 2027,
+   "latest": 2034,
+   "chance": 0.28,
+   "needs": [
+    "slump"
+   ],
+   "stops": [],
+   "today": "Vanke ended 2025 with 364 billion yuan of interest-bearing debt. Property investment fell by about a fifth in the first nine months of 2026.",
+   "sources": [
+    18,
+    23
+   ]
+  },
+  {
+   "id": "CHN:local-debt",
+   "title": "Beijing takes over the hidden debts",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "Beijing moves the hidden debts of its cities onto the national budget",
+   "aside": "The hidden debt turned out to be well known to everyone who had hidden it.",
+   "earliest": 2028,
+   "latest": 2042,
+   "chance": 0.25,
+   "needs": [
+    "debt"
+   ],
+   "stops": [],
+   "today": "The IMF put the debt of local financing companies at 47 per cent of GDP at the end of 2023. Beijing publishes no such figure; in December 2026 it asked again for the risk to be defused.",
+   "sources": [
+    16,
+    88
+   ]
+  },
+  {
+   "id": "CHN:own-euv",
+   "title": "China prints chips with its own machines",
+   "kind": "science",
+   "tone": "good",
+   "headline": "China sells its first chips printed with a home-made extreme ultraviolet machine",
+   "aside": "The export ban was lifted within months, by officials who described it as a success.",
+   "earliest": 2029,
+   "latest": 2041,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [],
+   "today": "Reuters reported in December 2025 that a prototype existed in Shenzhen, with working chips hoped for between 2028 and 2030. Only the Dutch firm ASML sells such machines.",
+   "sources": [
+    65
+   ]
+  },
+  {
+   "id": "CHN:hukou",
+   "title": "The end of the household permit",
+   "kind": "society",
+   "tone": "good",
+   "headline": "Beijing and Shanghai open their schools and clinics to every migrant family",
+   "aside": "Applicants for the certificate of abolition were asked to bring proof of local residence.",
+   "earliest": 2030,
+   "latest": 2046,
+   "chance": 0.28,
+   "needs": [],
+   "stops": [
+    "slump"
+   ],
+   "today": "New guidelines of May 2026 loosen the link between household registration and public services. The largest cities still admit newcomers by points.",
+   "sources": [
+    66
+   ]
+  },
+  {
+   "id": "CHN:world-cup-goal",
+   "title": "A goal at the men’s World Cup",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "China’s men score their first goal at a World Cup",
+   "aside": "The scorer’s home town renamed its railway station after him, and the federation published a ten-year plan for a second goal.",
+   "earliest": 2030,
+   "latest": 2050,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "football World Cup",
+   "today": "China’s men have played one World Cup, in 2002. They lost every match without scoring, and missed the tournament of 2026.",
+   "sources": [
+    67
+   ]
+  },
+  {
+   "id": "CHN:medog-dam",
+   "title": "The largest power station on Earth",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "The turbines of Medog begin to turn under the Himalayas",
+   "aside": "The countries downstream were informed by press release, and filed it under rainfall.",
+   "earliest": 2033,
+   "latest": 2041,
+   "chance": 0.7,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Work began in July 2025 on a 60-gigawatt project where the Yarlung Tsangpo drops 2,000 metres. Operation is planned for 2033. By August 2026 villages at the upper dam had been cleared and the river was being diverted.",
+   "sources": [
+    63,
+    64
+   ]
+  },
+  {
+   "id": "CHN:baiji",
+   "title": "A river without its dolphin",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "The Yangtze river dolphin is declared extinct",
+   "aside": "The last survey ship had gone up the river and down again with its microphones open, and had recorded engines.",
+   "earliest": 2030,
+   "latest": 2048,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [],
+   "today": "The baiji is listed as critically endangered and possibly extinct. No sighting has been confirmed for more than twenty years.",
+   "sources": [
+    68
+   ]
+  },
+  {
+   "id": "CHN:xiongan",
+   "title": "A capital’s spare city",
+   "kind": "infrastructure",
+   "tone": "neutral",
+   "headline": "Xiong’an welcomes its five-millionth resident",
+   "aside": "She had come for a school place, and was given a drone show, a jade seal and a parking fine.",
+   "earliest": 2040,
+   "latest": 2060,
+   "chance": 0.18,
+   "needs": [],
+   "stops": [
+    "slump"
+   ],
+   "today": "Planned from 2017 to relieve Beijing, the new city should be built by 2035 and complete by mid-century, for five million people. The census of 2020 counted 1.2 million in its area.",
+   "sources": [
+    71
+   ]
+  },
+  {
+   "id": "CHN:gaokao",
+   "title": "More seats than candidates",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "The great university entrance exam has more seats than candidates",
+   "aside": "Cram schools, which had outlived every ministry that fought them, did not outlive the arithmetic.",
+   "earliest": 2041,
+   "latest": 2050,
+   "chance": 0.55,
+   "needs": [],
+   "stops": [],
+   "today": "Only 7.92 million children were born in 2025. In 2024 universities and colleges admitted 10.7 million of the 13.4 million who sat the exam.",
+   "sources": [
+    24,
+    70
+   ]
+  },
+  {
+   "id": "CHN:hong-kong-2047",
+   "title": "Hong Kong after its fifty years",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Hong Kong keeps its courts and its dollar beyond the fifty promised years",
+   "aside": "The extension ran to eleven lines, nine of which concerned the stock exchange.",
+   "earliest": 2045,
+   "latest": 2048,
+   "chance": 0.6,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "once": "Hong Kong after fifty years",
+   "today": "The separate system promised to Hong Kong runs to 2047. Senior officials have said that it could continue.",
+   "sources": [
+    47,
+    43
+   ]
+  },
+  {
+   "id": "CHN:porpoise",
+   "title": "The smile returns to the Yangtze",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "The finless porpoise leaves the list of critically endangered species",
+   "aside": "The fishing ban had been announced for ten years, and was renewed each time a fisherman asked when it would end.",
+   "earliest": 2038,
+   "latest": 2060,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [
+    "warming3"
+   ],
+   "today": "A survey published in 2026 counted 1,426 Yangtze finless porpoises, 177 more than in 2022, under a ten-year fishing ban that began in 2021.",
+   "sources": [
+    69
+   ]
+  },
+  {
+   "id": "CHN:india-border",
+   "title": "A line on the Himalayas",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "China and India sign a map of their whole border",
+   "aside": "The mountains had been settled for some time. The last four rounds of talks were about a hut.",
+   "earliest": 2036,
+   "latest": 2070,
+   "chance": 0.13,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "The 25th round of boundary talks, in August 2026, gave an expert group the task of a first partial delimitation. Patrols were still facing off in Arunachal Pradesh in October. At least 24 soldiers died in the Galwan valley in 2020.",
+   "sources": [
+    58,
+    90
+   ]
+  },
+  {
+   "id": "CHN:strait-accord",
+   "title": "An accord across the Strait",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Beijing and Taipei sign an agreement renouncing force",
+   "aside": "Both texts were authentic and they did not say the same thing, which is why it held.",
+   "earliest": 2036,
+   "latest": 2085,
+   "chance": 0.07,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "After Taiwan’s local elections of November 2026 Beijing repeated that nothing could stop “reunification”; Taipei asked for talks. In a poll of 2026 about two in three Taiwanese rejected the formula used for Hong Kong.",
+   "sources": [
+    54,
+    61
+   ]
+  },
+  {
+   "id": "CHN:vatican",
+   "title": "An embassy to the Holy See",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Beijing and the Vatican exchange ambassadors",
+   "aside": "Their agreement on bishops had been provisional for so long that archivists had filed it under permanent.",
+   "earliest": 2036,
+   "latest": 2072,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [],
+   "today": "A provisional and unpublished agreement on naming bishops dates from 2018 and was renewed for four years in October 2024. Beijing broke off relations in 1951, and the Holy See recognises Taipei.",
+   "sources": [
+    51
+   ]
+  },
+  {
+   "id": "CHN:two-lamas",
+   "title": "Two holders of one title",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "Two Dalai Lamas hold court, one in Lhasa and one in exile",
+   "aside": "The Communist Party, officially atheist, maintained that it alone could certify a rebirth.",
+   "earliest": 2046,
+   "latest": 2080,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "democracy"
+   ],
+   "today": "The Dalai Lama’s trust and Beijing each claim the sole right to recognise the next one. There have been two Panchen Lamas since 1995.",
+   "sources": [
+    36,
+    40
+   ]
+  },
+  {
+   "id": "CHN:glacier",
+   "title": "The end of Glacier No. 1",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "The last ice of Ürümqi’s Glacier No. 1 melts",
+   "aside": "The station that had measured it since 1959 wrote a zero in the column and locked the door.",
+   "earliest": 2050,
+   "latest": 2090,
+   "chance": 0.45,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "The glacier that feeds the Ürümqi river has been measured since 1959. It has shrunk throughout, and split in two in 1993.",
+   "sources": [
+    72
+   ]
+  },
+  {
+   "id": "CHN:first-emperor",
+   "title": "The First Emperor’s chamber",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "Archaeologists open the burial chamber of the First Emperor",
+   "aside": "The crossbows said to guard the door had rusted; the mercury had not.",
+   "earliest": 2062,
+   "latest": 2100,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The tomb behind the Terracotta Army has never been excavated. Ancient texts describe loaded crossbows and rivers of mercury.",
+   "sources": [
+    73
+   ]
+  },
+  {
+   "id": "CHN:mao-cremation",
+   "title": "Mao leaves the square",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "Mao is cremated, as he had asked",
+   "aside": "His request had been on file since the 1950s; the office explained that it processed them in order.",
+   "earliest": 2065,
+   "latest": 2100,
+   "chance": 0.12,
+   "needs": [],
+   "stops": [],
+   "today": "Mao endorsed cremation for all leaders in the 1950s. His embalmed body has been on display in a hall on Tiananmen Square since 1977.",
+   "sources": [
+    74
+   ]
+  },
+  {
+   "id": "CHN:shanxi-coal",
+   "title": "The last mine of Shanxi",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "Shanxi closes its last coal mine",
+   "aside": "In Datong a laundry dried its sheets out of doors, and people came from the next street to look at them.",
+   "earliest": 2060,
+   "latest": 2095,
+   "chance": 0.3,
+   "needs": [
+    "cheapPower"
+   ],
+   "stops": [],
+   "today": "Coal still made about 54.6 per cent of China’s electricity in 2025, when power from coal fell for the first time since 2015. The country had some 4,700 mines in 2021, many of them in Shanxi.",
+   "sources": [
+    75
+   ]
+  },
+  {
+   "id": "CHN:heat-plain",
+   "title": "The plain that works at night",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "The North China Plain ends daytime field work in midsummer",
+   "aside": "The wheat was cut by lamplight, and the forecast gave sunrise as the hour to be indoors.",
+   "earliest": 2066,
+   "latest": 2100,
+   "chance": 0.35,
+   "needs": [
+    "warming3"
+   ],
+   "stops": [],
+   "today": "The plain grows much of the country’s wheat and maize. Studies find that strong warming could bring heatwaves there that kill people working outdoors.",
+   "sources": [
+    76
+   ]
+  },
+  {
+   "id": "CHN:ice-festival",
+   "title": "Harbin moves indoors",
+   "kind": "culture",
+   "tone": "bad",
+   "headline": "Harbin holds its ice festival under a roof",
+   "aside": "Visitors agreed that the refrigerated edition was more comfortable, a thing nobody had ever asked of it.",
+   "earliest": 2062,
+   "latest": 2098,
+   "chance": 0.12,
+   "needs": [
+    "warming3"
+   ],
+   "stops": [],
+   "today": "The ice and snow festival drew 3.56 million visitors in 2025. It depends on winters that average about 17 degrees below zero.",
+   "sources": [
+    77
+   ]
+  },
+  {
+   "id": "CHN:second-union",
+   "title": "A second trade union",
+   "kind": "society",
+   "tone": "good",
+   "headline": "China legalises a second trade union",
+   "aside": "The old federation, with three hundred million members, welcomed the competition and asked how one recruits.",
+   "earliest": 2050,
+   "latest": 2100,
+   "chance": 0.08,
+   "needs": [],
+   "stops": [
+    "coup"
+   ],
+   "today": "The All-China Federation of Trade Unions is the only legal union and has some 300 million members. Workers led 44 per cent of recorded protests in the third quarter of 2026.",
+   "sources": [
+    21,
+    14
+   ]
+  },
+  {
+   "id": "CHN:archives-1989",
+   "title": "The files of 1989",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "The party opens its archives on the Tiananmen protests",
+   "aside": "The reading room had forty seats. On the first morning the queue reached the subway.",
+   "earliest": 2050,
+   "latest": 2100,
+   "chance": 0.12,
+   "needs": [],
+   "stops": [
+    "coup"
+   ],
+   "today": "The number of people killed in Beijing in June 1989 is not officially known; estimates run from several hundred to the low thousands. The subject is censored.",
+   "sources": [
+    12
+   ]
+  },
+  {
+   "id": "CHN:shanghai-mayor",
+   "title": "Shanghai votes for its mayor",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Shanghai elects its mayor for the first time in the history of the People’s Republic",
+   "aside": "Eleven candidates promised to fix the drains. The one who did was not re-elected.",
+   "earliest": 2055,
+   "latest": 2100,
+   "chance": 0.45,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "Beijing appoints Shanghai’s leaders. Its party chief was placed under investigation in November 2026, the first serving one since 2006.",
+   "sources": [
+    4
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "China’s Communist Party conclave on toughening discipline sees record expulsions, absences",
+   "publisher": "Reuters via bdnews24",
+   "url": "https://bdnews24.com/world/hf1ojk6woi",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "Chinese Communist Party purges 33 including Zhang Youxia; Fifth Plenum adopts strict party governance",
+   "publisher": "Kyunghyang Shinmun",
+   "url": "https://www.khan.co.kr/en/article/202610292153027",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "The Purges Within China’s Military Are Even Deeper Than You Think",
+   "publisher": "CSIS China Power Project",
+   "url": "https://chinapower.csis.org/china-pla-military-purges/",
+   "date": null
+  },
+  {
+   "title": "Unusual speed and potential triggers: Assessing the latest purges in China’s military",
+   "publisher": "MERICS",
+   "url": "https://merics.org/en/comment/unusual-speed-and-potential-triggers-assessing-latest-purges-chinas-military",
+   "date": null
+  },
+  {
+   "title": "China investigates Shanghai party chief, raising questions over Xi’s succession plans",
+   "publisher": "Radio Free Asia",
+   "url": "https://rfa.org/english/china/2026/11/25/chen-jining-china-investigation-/",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Chinese Communist Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chinese_Communist_Party",
+   "date": null
+  },
+  {
+   "title": "National People’s Congress",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/National_People's_Congress",
+   "date": null
+  },
+  {
+   "title": "People’s Liberation Army",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/People's_Liberation_Army",
+   "date": null
+  },
+  {
+   "title": "People’s Armed Police",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/People's_Armed_Police",
+   "date": null
+  },
+  {
+   "title": "Zhang Youxia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zhang_Youxia",
+   "date": null
+  },
+  {
+   "title": "Lin Biao incident",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lin_Biao_incident",
+   "date": null
+  },
+  {
+   "title": "Xu Qinxian",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Xu_Qinxian",
+   "date": null
+  },
+  {
+   "title": "1989 Tiananmen Square protests and massacre",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1989_Tiananmen_Square_protests_and_massacre",
+   "date": null
+  },
+  {
+   "title": "Chen Liangyu",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chen_Liangyu",
+   "date": null
+  },
+  {
+   "title": "China Dissent Monitor, Issue 13: July–September 2026",
+   "publisher": "Freedom House",
+   "url": "https://freedomhouse.org/uk/node/8404",
+   "date": "2026-11"
+  },
+  {
+   "title": "China Dissent Monitor, Issue 12: April–June 2026",
+   "publisher": "Freedom House",
+   "url": "https://freedomhouse.org/report/china-dissent-monitor/2026/issue-12-april-june-2026",
+   "date": "2026-07"
+  },
+  {
+   "title": "Local government financing vehicle",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Local_government_financing_vehicle",
+   "date": null
+  },
+  {
+   "title": "Chinese real estate crisis (2020–present)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chinese_real_estate_crisis_(2020%E2%80%93present)",
+   "date": null
+  },
+  {
+   "title": "Vanke",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vanke",
+   "date": null
+  },
+  {
+   "title": "Wukan protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wukan_protests",
+   "date": null
+  },
+  {
+   "title": "2022 COVID-19 protests in China",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2022_COVID-19_protests_in_China",
+   "date": null
+  },
+  {
+   "title": "All-China Federation of Trade Unions",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/All-China_Federation_of_Trade_Unions",
+   "date": null
+  },
+  {
+   "title": "MERICS China Economic Indicators, Q3/2026",
+   "publisher": "MERICS",
+   "url": "https://merics.org/sites/default/files/2026-10/Q3%202026_MERICS%20Economic%20Indicators%20EN_1.pdf",
+   "date": "2026-10"
+  },
+  {
+   "title": "China economy grows thanks to AI export boom but domestic slump remains a drag",
+   "publisher": "CNN via KRDO",
+   "url": "https://krdo.com/news/2026/10/18/china-gdp-growth-picks-up-thanks-to-export-boom/",
+   "date": "2026-10-18"
+  },
+  {
+   "title": "China’s population falls again as birth rate drops to lowest since 1949",
+   "publisher": "Associated Press via PBS News",
+   "url": "https://www.pbs.org/newshour/world/chinas-population-falls-again-as-birth-rate-drops-to-lowest-since-1949",
+   "date": "2026-01-19"
+  },
+  {
+   "title": "China: Decade of Impunity for Crimes Against Uyghurs",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2026/08/27/china-decade-of-impunity-for-crimes-against-uyghurs",
+   "date": "2026-08-27"
+  },
+  {
+   "title": "China tightens grip on Muslim Uyghurs with mandatory atheist education",
+   "publisher": "Radio Free Asia",
+   "url": "https://rfa.org/english/china/2026/12/22/china-xinjiang-uyghur-education-regulation/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Turkistan Islamic Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Turkistan_Islamic_Party",
+   "date": null
+  },
+  {
+   "title": "Xinjiang conflict",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Xinjiang_conflict",
+   "date": null
+  },
+  {
+   "title": "World Uyghur Congress",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/World_Uyghur_Congress",
+   "date": null
+  },
+  {
+   "title": "July 2009 Ürümqi riots",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/July_2009_%C3%9Cr%C3%BCmqi_riots",
+   "date": null
+  },
+  {
+   "title": "2014 Kunming attack",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2014_Kunming_attack",
+   "date": null
+  },
+  {
+   "title": "Chen Xiaojiang",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chen_Xiaojiang",
+   "date": null
+  },
+  {
+   "title": "Law on Promoting Ethnic Unity and Progress",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Law_on_Promoting_Ethnic_Unity_and_Progress",
+   "date": null
+  },
+  {
+   "title": "China closes 3 Tibetan schools in 3 months; threatens language, cultural preservation",
+   "publisher": "Radio Free Asia",
+   "url": "https://rfa.org/english/tibet/2026/10/23/golog-qinghai-tibetan-schools-closed-ethnic-unity-law/",
+   "date": "2026-10-23"
+  },
+  {
+   "title": "U.S. to China after demolition report: ‘End interference in Tibetan religious life’",
+   "publisher": "Radio Free Asia",
+   "url": "https://rfa.org/english/tibet/2026/10/29/tibet-monastery-demolition-sershul-buddhism-china/",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Dalai Lama says he will have a successor who won’t be picked by China",
+   "publisher": "Radio Free Asia",
+   "url": "https://rfa.org/english/tibet/2025/07/02/dalai-lama-successor-china/",
+   "date": "2025-07-02"
+  },
+  {
+   "title": "Central Tibetan Administration",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Central_Tibetan_Administration",
+   "date": null
+  },
+  {
+   "title": "Penpa Tsering",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Penpa_Tsering",
+   "date": null
+  },
+  {
+   "title": "2008 Tibetan unrest",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2008_Tibetan_unrest",
+   "date": null
+  },
+  {
+   "title": "Panchen Lama",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Panchen_Lama",
+   "date": null
+  },
+  {
+   "title": "Low turnout in Hong Kong election as anger grows over deadly fire",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2025/12/7/hong-kong-votes-in-patriots-only-polls-amid-anger-over-deadly-fire",
+   "date": "2025-12-07"
+  },
+  {
+   "title": "Hong Kong: Jimmy Lai jail sentence a cold-blooded attack on freedom of expression",
+   "publisher": "Amnesty International",
+   "url": "https://www.amnesty.org/en/latest/news/2026/02/hong-kong-jimmy-lai-jail-sentence-a-cold-blooded-attack-on-freedom-of-expression/",
+   "date": "2026-02-09"
+  },
+  {
+   "title": "From bookshelves to ballot boxes, Hong Kong’s security controls widen: report",
+   "publisher": "Radio Free Asia",
+   "url": "https://rfa.org/english/china/2026/12/17/china-us-congressional-report-hong-kong/",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Hong Kong Democracy Council",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hong_Kong_Democracy_Council",
+   "date": null
+  },
+  {
+   "title": "League of Social Democrats",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/League_of_Social_Democrats",
+   "date": null
+  },
+  {
+   "title": "2019–2020 Hong Kong protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2019%E2%80%932020_Hong_Kong_protests",
+   "date": null
+  },
+  {
+   "title": "One country, two systems",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/One_country,_two_systems",
+   "date": null
+  },
+  {
+   "title": "Bend or ban them: Independent religious groups defy China’s Communist Party despite growing crackdown",
+   "publisher": "MERICS",
+   "url": "https://merics.org/en/comment/bend-or-ban-them-independent-religious-groups-defy-chinas-communist-party-despite-growing",
+   "date": null
+  },
+  {
+   "title": "China: Detention of church leaders signals intensifying attacks on religious freedom",
+   "publisher": "Amnesty International",
+   "url": "https://www.amnesty.org/en/latest/news/2026/06/china-detention-of-church-leaders-signals-intensifying-attacks-on-religious-freedom/",
+   "date": "2026-06"
+  },
+  {
+   "title": "Falun Gong",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Falun_Gong",
+   "date": null
+  },
+  {
+   "title": "China–Holy See relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/China%E2%80%93Holy_See_relations",
+   "date": null
+  },
+  {
+   "title": "China: Mongolian Mother-Tongue Classes Curtailed",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2020/09/04/china-mongolian-mother-tongue-classes-curtailed",
+   "date": "2020-09-04"
+  },
+  {
+   "title": "Rectifying Names, Erasing Mongols",
+   "publisher": "Made in China Journal",
+   "url": "https://madeinchinajournal.com/?p=26845",
+   "date": null
+  },
+  {
+   "title": "China insists on ‘reunification’ after Taiwan governing party’s poll gains",
+   "publisher": "Al Jazeera",
+   "url": "https://aljazeera.com/news/2026/11/29/china-insists-on-reunification-after-taiwan-governing-partys-poll-gains",
+   "date": "2026-11-29"
+  },
+  {
+   "title": "2026 Annual Report, Chapter 2: U.S.-China Security and Foreign Affairs Year in Review",
+   "publisher": "U.S.-China Economic and Security Review Commission",
+   "url": "https://www.uscc.gov/sites/default/files/2026-11/Chapter_2--U.S.-China_Security_and_Foreign_Affairs_Year_in_Review.pdf",
+   "date": "2026-11"
+  },
+  {
+   "title": "China says Trump opposes Taiwan leader’s actions as G20 summit concludes",
+   "publisher": "Radio Free Asia",
+   "url": "https://rfa.org/english/china/2026/12/16/china-trump-taiwan-leader-action/",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "India, China Resume Military Talks on LAC Issues in Arunachal Sector",
+   "publisher": "BharatShakti",
+   "url": "https://bharatshakti.in/india-china-resume-military-talks-on-lac-issues-in-arunachal-sector/",
+   "date": "2026-11"
+  },
+  {
+   "title": "Eight Points of Outcomes and Consensus for the 25th Round of Talks Between Special Representatives of China and India on the Boundary Question",
+   "publisher": "Ministry of Foreign Affairs of the People’s Republic of China",
+   "url": "https://www.mfa.gov.cn/eng/gjhdq_665435/2675_665437/2711_663426/2713_663430/202608/t20260826_12011002.html",
+   "date": "2026-08-26"
+  },
+  {
+   "title": "2025–2026 China–Japan diplomatic crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025%E2%80%932026_China%E2%80%93Japan_diplomatic_crisis",
+   "date": null
+  },
+  {
+   "title": "China pushes sovereignty claims through patriotic cruises to disputed Paracel Islands",
+   "publisher": "Radio Free Asia",
+   "url": "https://rfa.org/english/vietnam/2026/11/25/vietnam-china-paracels-south-china-sea/",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Chinese unification",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chinese_unification",
+   "date": null
+  },
+  {
+   "title": "Chinese Lunar Exploration Program",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chinese_Lunar_Exploration_Program",
+   "date": null
+  },
+  {
+   "title": "Medog Hydropower Station",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medog_Hydropower_Station",
+   "date": null
+  },
+  {
+   "title": "Villages cleared, river diversion underway: China’s mega dam near Arunachal picks pace, says report",
+   "publisher": "Business Today",
+   "url": "https://www.businesstoday.in/india/story/villages-cleared-river-diversion-underway-chinas-mega-dam-near-arunachal-picks-pace-says-report-569203-2026-11-24",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "EUV lithography",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/EUV_lithography",
+   "date": null
+  },
+  {
+   "title": "Hukou",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hukou",
+   "date": null
+  },
+  {
+   "title": "China national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/China_national_football_team",
+   "date": null
+  },
+  {
+   "title": "Baiji",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Baiji",
+   "date": null
+  },
+  {
+   "title": "Yangtze finless porpoise",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yangtze_finless_porpoise",
+   "date": null
+  },
+  {
+   "title": "Gaokao",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gaokao",
+   "date": null
+  },
+  {
+   "title": "Xiong’an",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Xiong'an",
+   "date": null
+  },
+  {
+   "title": "Urumqi Glacier No.1",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Urumqi_Glacier_No.1",
+   "date": null
+  },
+  {
+   "title": "Mausoleum of Qin Shi Huang",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mausoleum_of_Qin_Shi_Huang",
+   "date": null
+  },
+  {
+   "title": "Chairman Mao Memorial Hall",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chairman_Mao_Memorial_Hall",
+   "date": null
+  },
+  {
+   "title": "Coal in China",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Coal_in_China",
+   "date": null
+  },
+  {
+   "title": "North China Plain",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/North_China_Plain",
+   "date": null
+  },
+  {
+   "title": "Harbin International Ice and Snow Sculpture Festival",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harbin_International_Ice_and_Snow_Sculpture_Festival",
+   "date": null
+  },
+  {
+   "title": "President of China",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/President_of_China",
+   "date": null
+  },
+  {
+   "title": "How will the Dalai Lama’s successor be chosen?",
+   "publisher": "Reuters via bdnews24",
+   "url": "https://bdnews24.com/people/02d27963fa67",
+   "date": "2025-07"
+  },
+  {
+   "title": "Hong Kong Alliance in Support of Patriotic Democratic Movements of China",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hong_Kong_Alliance_in_Support_of_Patriotic_Democratic_Movements_of_China",
+   "date": null
+  },
+  {
+   "title": "China Labour Bulletin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/China_Labour_Bulletin",
+   "date": null
+  },
+  {
+   "title": "Ministry of Public Security (China)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ministry_of_Public_Security_(China)",
+   "date": null
+  },
+  {
+   "title": "Early Rain Covenant Church",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Early_Rain_Covenant_Church",
+   "date": null
+  },
+  {
+   "title": "2026 in China",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_in_China",
+   "date": null
+  },
+  {
+   "title": "World Report 2026: China",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/world-report/2026/country-chapters/china",
+   "date": "2026"
+  },
+  {
+   "title": "Hong Kong’s opposition Democratic Party commits to disband",
+   "publisher": "Hong Kong Free Press",
+   "url": "https://hongkongfp.com/2025/12/14/breaking-hong-kongs-opposition-democratic-party-commits-to-disband",
+   "date": "2025-12-14"
+  },
+  {
+   "title": "Main culprits, ignored complaints and needed reforms: takeaways from the independent probe into the Tai Po fire",
+   "publisher": "Hong Kong Free Press",
+   "url": "https://hongkongfp.com/2026/11/09/main-culprits-ignored-complaints-and-needed-reforms-takeaways-from-the-independent-probe-into-the-tai-po-fire",
+   "date": "2026-11-09"
+  },
+  {
+   "title": "China holds Central Economic Work Conference",
+   "publisher": "CGTN",
+   "url": "https://news.cgtn.com/news/2026-12-10/China-holds-Central-Economic-Work-Conference-1SLo4eITTWg/share_amp.html",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Gang of Four",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gang_of_Four",
+   "date": null
+  },
+  {
+   "title": "India-China border face-offs test Modi six years after deadly clash",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/10/27/india-china-border-face-offs-test-modi-six-years-after-deadly-clash",
+   "date": "2026-10-27"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Armed Police: the sources did not place it at village protests or church raids. Rewritten from its legal task",
+   "Added the Ministry of Public Security, whose 1.9 million officers were missing",
+   "Tai Po fire: 168 dead, not 159; the inquiry has reported, the government apologised and the housing secretary left",
+   "Hong Kong: the leaders of the vigil group were jailed, not only the group fined; the Democratic Party’s vote now has its own source",
+   "Sershul monastery: the demolition of 200 quarters had begun, by anonymous accounts; the file said it was done",
+   "Tiananmen in 1989 was missing from every divide; added with Jiangyou in 2025 and the arrests of October 1976",
+   "Homeowners led 27 per cent of protests in the summer of 2026; 36 per cent was the spring",
+   "Workers and villagers: the 948 protests are those of all groups and no measure of this one; size removed",
+   "Official trade union: 302 million was the figure for 2017; now 300 million for 2024",
+   "Protest playbook: banners and partial payments were in no source; replaced with what the monitor records",
+   "India: patrols were facing off in October 2026, so level 2 and steady instead of 1 and easing; the expert group was given a task, not set up",
+   "Falun Gong “hunted down” and “the security state” replaced with neutral words; the jihadist side now carries its organisation’s name",
+   "Economic conference of December 2026, the life sentence of Evergrande’s founder and the raids on Early Rain added",
+   "University entrance: figures of 2024 instead of 2018",
+   "Ice festival under a roof: needs three degrees of warming, not two, since Harbin’s winters average 17 below zero; chance from 0.35 to 0.12",
+   "Chances lowered for sixteen other threads; raised for a Shanghai election, which already waits for democracy",
+   "Asides rewritten for the dolphin, the glacier, the plain, Shanxi and the Himalayan border",
+   "house churches: the actor and its side now name Early Rain and Zion first"
+  ],
+  "unconfirmed": [
+   "Web search was limited to one query: events of the last weeks may be missing",
+   "Amnesty International refuses some automated readers; both pages open in a browser and say what is cited",
+   "Reports from Tibet in the autumn of 2026 rest on anonymous sources of Radio Free Asia",
+   "The IMF’s figure for local financing companies is quoted through Wikipedia",
+   "Founding years, the count of 31 provinces, triggers and restraints are common knowledge and carry no source of their own",
+   "Fighters of the East Turkistan Islamic Party (2022) and practitioners of Falun Gong (2017, lowest estimate) are old figures",
+   "Inner Mongolia has an actor but no divide: its last large protest was in 2020 and the file already has seven",
+   "Weights, arms, shares, playbooks, levels, tilt and chances are judgements"
+  ]
+ }
+}

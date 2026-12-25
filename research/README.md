@@ -9,11 +9,13 @@ lists the build and update commands.
 
 | Guide | Scope |
 |---|---|
-| [Industries and national economies](industry-coverage.md) | Production, transport, energy, trade, company figures and economic dependencies |
+| [Industries and national economies](industry-coverage.md) | Production, transport, energy, medicine, housing, trade, company figures and economic dependencies |
 | [Climate, water, land and emissions](earth-coverage.md) | Spatial data, historical series, the national dictionary and offline verification |
 | [Resources](resources-coverage.md) | Oceans, minerals, extraction, power potential, costs, deployment and grid constraints |
 | [Population, migration and communities](society-coverage.md) | Definitions, settlement, demographic flows, local studies and source-specific notices |
-| [Representation, conflict and relations](relations-coverage.md) | Elections, organizations, dated country pairs, evidence coverage and the Lebanon case |
+| [Representation, conflict and relations](relations-coverage.md) | Elections, organizations, divides by country, dated country pairs, evidence coverage and the Lebanon case |
+
+[The fact check of 23 December 2026](audit-2026-12-23.md) lists 30 findings among 1,575 figures, what was done about each and what was not checked.
 
 ## Forecasting research
 

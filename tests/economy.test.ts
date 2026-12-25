@@ -18,7 +18,6 @@ import {
   electricity,
   generation,
   energyBill,
-  companies,
   netTaxes,
   gdp,
   physicalCodes,
@@ -127,10 +126,9 @@ test('France’s BACI totals include all buyers, with the largest bilateral flow
   )
   assert.ok(output.every((r) => r.rank >= 1 && r.value > 0 && r.source))
 })
-test('Energy totals agree within published rounding and company revenue follows world rank', () => {
+test('Energy totals agree within published rounding', () => {
   assert.ok(Math.abs(electricity - generation.reduce((sum, [, n]) => sum + n, 0)) < 0.11)
   assert.equal(energyBill.reduce((sum, [, n]) => sum + n, 0).toFixed(1), '45.8')
-  assert.ok(companies.every(([rank, , , revenue], i) => !i || (rank > companies[i - 1][0] && revenue < companies[i - 1][3])))
 })
 
 test('Bilateral balances reverse with the reporting country and keep one-way products', () => {

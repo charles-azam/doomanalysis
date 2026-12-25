@@ -46,11 +46,32 @@ const mine = get(
   'mine.csv',
   'https://www.sciencebase.gov/catalog/file/get/6a8490171ba49b3133cd8055?f=__disk__dc%2Fde%2Fe2%2Fdcdee2cc3de8311e6245db9cb11b1d09459a8065',
 )
-for (const r of csv(mine)) {
+const us = get(
+  'mcs.csv',
+  'https://www.sciencebase.gov/catalog/file/get/69837e43b66b01367d7ec7c7?f=__disk__d3%2Fac%2F84%2Fd3ac8466552946c5e8caa2c2c6338d9e1aff655d',
+)
+const place = (name: string) => names[name] ?? iso.getAlpha3Code(name, 'en')
+const tonnes = (value: string) => Number(value.replaceAll(',', ''))
+// Reported 2024 iron ore output in the 2026 Summaries. It replaces a Yearbook estimate, which today affects Ukraine.
+const reported = new Map(
+  [...csv(us)].flatMap(([chapter, , , name, , detail, , year, value, notes]) =>
+    chapter === 'IRON ORE' &&
+    detail === 'Mine production: Usable ore' &&
+    +year === productYear &&
+    name !== 'Other countries' &&
+    !notes.includes('Estimated')
+      ? [[place(name), tonnes(value) / 1000]]
+      : [],
+  ),
+)
+const yearbook = [...csv(mine)].filter((r) => +r[13] >= 2021 && +r[13] <= productYear && r[15] === 'Production')
+const dry = new Set(
+  yearbook.filter((r) => r[6] === 'Bauxite' && r[10] !== 'Wet basis' && r[16]).map((r) => r[4] + r[13]),
+)
+for (const r of yearbook) {
   const name = r[4],
     year = +r[13]
-  if (!(year >= 2021 && year <= productYear) || r[15] !== 'Production') continue
-  // Separate grades (Croatia, Saudi Arabia) add. Guinea reports the same ore wet and dry.
+  // Separate grades (Croatia, Saudi Arabia) add. Guinea reports the same ore wet and dry, Indonesia only wet.
   const key =
     r[6] === 'Cement' && r[9] === 'Hydraulic'
       ? 'cement'
@@ -58,19 +79,19 @@ for (const r of csv(mine)) {
         ? 'aluminium'
         : r[6] === 'Alumina'
           ? 'alumina'
-          : r[6] === 'Bauxite' && r[10] !== 'Wet basis'
+          : r[6] === 'Bauxite' && (r[10] !== 'Wet basis' || !dry.has(name + year))
             ? 'bauxite'
-            : undefined
+            : // Skip crude ore beside usable ore, iron content beside ore weight, and pellets made from imported ore.
+              r[6] === 'Iron ore' && r[11] === 'Gross weight' && !/^Crude$|^Pellets from imported/.test(r[10])
+              ? 'ironOre'
+              : undefined
   if (!key || !r[16] || r[16] === 'W') continue
   if (r[17] !== 'Metric tons' || r[11] !== 'Gross weight') throw Error(r.join(' '))
-  const id = names[name] ?? iso.getAlpha3Code(name, 'en')
+  const id = place(name)
   if (!id || id === 'USA') throw Error(name)
-  add({ id, key, year, value: Number(r[16]) / 1e6 })
+  const revised = key === 'ironOre' && year === productYear && r[18] === 'Estimated' ? reported.get(id) : undefined
+  add({ id, key, year, value: revised ?? Number(r[16]) / 1e6 })
 }
-const us = get(
-  'mcs.csv',
-  'https://www.sciencebase.gov/catalog/file/get/69837e43b66b01367d7ec7c7?f=__disk__d3%2Fac%2F84%2Fd3ac8466552946c5e8caa2c2c6338d9e1aff655d',
-)
 for (const [chapter, section, , name, stat, detail, u, y, v] of csv(us)) {
   if (
     !section.startsWith('Salient') ||
@@ -87,10 +108,12 @@ for (const [chapter, section, , name, stat, detail, u, y, v] of csv(us)) {
         ? 'aluminium'
         : chapter === 'BAUXITE AND ALUMINA' && detail === 'Production, refinery'
           ? 'alumina'
-          : undefined
+          : chapter === 'IRON ORE' && detail === 'Production: Iron ore'
+            ? 'ironOre'
+            : undefined
   if (!key) continue
   if (!u.startsWith('thousand metric') || history.USA?.[+y]?.[key] != null) throw Error(detail)
-  add({ id: 'USA', year: +y, key, value: Number(v.replaceAll(',', '')) / 1000 })
+  add({ id: 'USA', year: +y, key, value: tonnes(v) / 1000 })
 }
 const population = new Map((observations.rows as unknown as Economy[]).map((r) => [r.id, r.series['SP.POP.TOTL']]))
 population.set('WLD', observations.world['SP.POP.TOTL'])

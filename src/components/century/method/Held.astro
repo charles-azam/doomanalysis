@@ -1,0 +1,43 @@
+---
+import { list } from '../../../model/century/replay-words.ts'
+import { groupOf, type Stretch } from '../../../model/century/widen.ts'
+
+/** For each line of the world, the share of years in which the record lay inside the engine's 80% range, over all starts in the past. */
+type Props = { rows: Stretch[] }
+const rows = Astro.props.rows.map((row) => ({ ...row, share: Math.round((100 * row.inside) / row.years) })).sort((a, b) => a.share - b.share)
+/** A line whose range has to be drawn several times wider is no longer a forecast, and is said so. */
+const sides = [{ title: 'Fighting', rows: rows.filter((row) => groupOf({ id: row.id }) === 'violence') }, { title: 'The rest', rows: rows.filter((row) => groupOf({ id: row.id }) === 'rest') }]
+const lost = rows.filter((row) => row.factor >= 3), times = Math.round(Math.max(...lost.map((row) => row.factor)))
+---
+
+<figure class="held">
+  <figcaption><h3>Years in which what came lay inside the range</h3><small class="grey">% of the years between each start and 2025 · closer to 80, the tick, is better</small></figcaption>
+  {sides.map((side) => <ul>
+    <li class="side"><b>{side.title}</b></li>
+    {side.rows.map((row) => (
+      <li title={`${row.inside} of ${row.years} years`}>
+        <span>{row.name}</span>
+        <span class="scale" aria-hidden="true"><i class="bar" style={`width:${row.share}%`} /><i class="tick" /></span>
+        <b class="figures">{row.share}%</b>
+        <small class="grey">{row.factor.toFixed(1) === '1.0' ? '' : `drawn ${row.factor.toFixed(1)} times as wide`}</small>
+      </li>
+    ))}
+  </ul>)}
+  {lost.length > 0 && <p>To hold 80% of the years, the range of {list(lost.map((row) => `“${row.name}”`))} has to be drawn {times >= 10 ? 'ten times wider or more' : `${times} times wider`}. {lost.length === 1 ? 'On that line' : 'On those lines'} its range means little.</p>}
+</figure>
+
+<style>
+  .held { max-width: 56rem; margin: 1.2rem 0 1.6rem; }
+  h3 { margin: 0; }
+  small { display: block; font-size: .88rem; }
+  p { margin: .7rem 0 0; max-width: 46rem; line-height: 1.45; }
+  ul { margin: .6rem 0 0; }
+  li { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr) 2.8rem 11.5rem; column-gap: .8rem; align-items: center; min-height: 1.9rem; border-top: 1px solid var(--hair); line-height: 1.2; }
+  .scale { position: relative; align-self: stretch; border-left: 1px solid #111; }
+  .bar { position: absolute; left: 0; top: 50%; height: .75rem; margin-top: -.375rem; background: var(--engine); }
+  .tick { position: absolute; left: 80%; top: 12%; bottom: 12%; border-left: 2px solid #111; }
+  b { font-weight: 400; text-align: right; }
+  .side { display: block; min-height: 0; padding: .7rem 0 .25rem; border-top: 0; }
+  .side b { font-weight: 700; }
+  @media (max-width: 640px) { li { grid-template-columns: 9rem minmax(0, 1fr) 2.6rem; padding: .3rem 0; } li small { grid-column: 2 / -1; } }
+</style>

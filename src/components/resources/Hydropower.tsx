@@ -107,8 +107,10 @@ function RiverTable({
         <summary>Environmental exclusions and grid costs</summary>
         <p>
           <a href={sources.paper + '#page=15'}>1979–2016 flows</a> · The study models dams and diversion canals. It
-          excludes restricted locations, screens out developed reaches using reservoir records and sets aside{' '}
-          <a href={sources.tables + '#page=20'}>30% of mean flow</a>.
+          excludes restricted locations, screens out developed reaches using reservoir records and sets aside the{' '}
+          <a href={sources.paper + '#page=17'}>30th percentile of daily flow</a>. The supplement’s{' '}
+          <a href={sources.tables + '#page=20'}>Table S1</a> calls this 30% of mean flow, which{' '}
+          <a href={sources.tables + '#page=24'}>Table S3</a> lists as a separate scenario.
         </p>
         <p>
           <a href={sources.tables + '#page=25'}>Capital costs</a> include connection to a nearby line and compensation

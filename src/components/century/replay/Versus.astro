@@ -1,0 +1,55 @@
+---
+import type { Score } from '../../../model/century/replay.ts'
+import { facts, fitted, standing } from '../../../model/century/replay-words.ts'
+
+/** New conflicts, the engine against the formula fitted on four facts, for any list of starts. On every scale, right is better. */
+type Props = { scores: readonly Score[] }
+const { scores } = Astro.props
+type Mark = { kind: 'rival' | 'past' | 'poor' | 'engine'; name: string; value: number }
+type Row = { name: string; unit: string; worst: number; best: (score: Score) => number; of?: true; write: (value: number) => string; marks: (score: Score) => Mark[]; result: (score: Score) => 'leads' | 'unsure' | 'level' | 'loses' }
+const rows: Row[] = [
+  {
+    name: 'Countries named', unit: 'as many as saw a conflict', worst: 0, best: ({ conflict }) => conflict.happened, of: true, write: (value) => String(value),
+    marks: ({ conflict: { top, rival } }) => [{ kind: 'poor', name: 'poorest first', value: top.poor }, { kind: 'past', name: 'most conflict before', value: top.past }, { kind: 'engine', name: 'engine', value: top.engine }, { kind: 'rival', name: 'the formula', value: rival.top }],
+    result: ({ conflict: { top, rival, lead } }) => (top.engine === rival.top ? 'level' : standing({ lead: lead.top })),
+  },
+  {
+    name: 'Order', unit: 'pairs of countries put right, of 100', worst: 0.5, best: () => 1, write: (value) => (100 * value).toFixed(0),
+    marks: ({ conflict: { auc, rival } }) => [{ kind: 'poor', name: 'poorest first', value: auc.poor }, { kind: 'past', name: 'most conflict before', value: auc.past }, { kind: 'engine', name: 'engine', value: auc.engine }, { kind: 'rival', name: 'the formula', value: rival.auc }],
+    result: ({ conflict }) => standing({ lead: conflict.lead.auc }),
+  },
+  {
+    name: 'Chances', unit: 'how far they lay from what came, squared: 0 is perfect', worst: 0.25, best: () => 0, write: (value) => value.toFixed(3).replace(/^0/, ''),
+    marks: ({ conflict: { brier, rival } }) => [{ kind: 'engine', name: 'engine', value: brier.engine }, { kind: 'rival', name: 'the formula', value: rival.brier }],
+    result: ({ conflict }) => standing({ lead: conflict.lead.brier }),
+  },
+]
+const place = (row: Row, score: Score, value: number): string => `${Math.min(100, Math.max(0, (100 * (value - row.worst)) / (row.best(score) - row.worst))).toFixed(1)}%`
+---
+
+<div class:list={['starts versus', scores.length > 3 && 'packed']} style={`--starts:${scores.length}`}>
+  <p class="small grey">The formula: a logistic regression on {facts}. {fitted({ scores: scores })}</p>
+  <div class="key small">
+    <span><i class="dot engine" />engine</span><span><i class="dot best" />the formula</span><span><i class="tick still" />most conflict before</span><span><i class="tick poor" />poorest first</span><span class="grey">right is better · unsure: the lead could be luck</span>
+  </div>
+  <div class="grid head small grey"><span></span>{scores.map((score) => <span>from {score.from}</span>)}</div>
+  {rows.map((row) => (
+    <div class="grid row">
+      <h3>{row.name}<small class="grey">{row.unit}</small></h3>
+      {scores.map((score) => {
+        const marks = row.marks(score), result = row.result(score)
+        const written = marks.map((mark) => `${mark.name} ${row.write(mark.value)}`).join(' · ')
+        const [engine, rival] = [marks.find((mark) => mark.kind === 'engine')!, marks.find((mark) => mark.kind === 'rival')!]
+        return (
+          <div class="cell">
+            <em class="small grey">{score.from}</em>
+            <span class="scale" role="img" aria-label={written} title={written}>
+              {marks.map((mark) => <i class={{ engine: 'dot engine', rival: 'dot best', past: 'tick still', poor: 'tick poor' }[mark.kind]} style={`left:${place(row, score, mark.value)}`} />)}
+            </span>
+            <b class="figures small">{row.write(engine.value)} <span class="grey">/ {row.write(rival.value)}{row.of && ` of ${row.best(score)}`}</span>{result !== 'leads' && <strong>{result}</strong>}</b>
+          </div>
+        )
+      })}
+    </div>
+  ))}
+</div>

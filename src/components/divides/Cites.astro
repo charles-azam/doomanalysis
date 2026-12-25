@@ -1,0 +1,6 @@
+---
+import type { Cite } from '../../model/century/divides.ts'
+type Props = { cites: Cite[] }
+const { cites } = Astro.props
+---
+<small class="dv-cites">{cites.map(({ label, title, href, repeated }, at) => <Fragment>{at > 0 && (repeated ? ', ' : ' · ')}<a href={href} title={title}>{label}</a></Fragment>)}</small>

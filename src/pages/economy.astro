@@ -5,20 +5,20 @@ import '../styles/atlas.css'
 import '../styles/france.css'
 import '../styles/economy.css'
 import { EconomyAtlas } from '../components/EconomyAtlas.tsx'
-import { baci, classification, release } from '../model/trade-products.ts'
+import { asiaNes, baci, classification, release, taiwanEntry } from '../model/trade-products.ts'
 import { imf } from '../data/atlas/metrics.ts'
 import iso from 'i18n-iso-countries'
 import {gunzipSync} from 'node:zlib'
 import {readFileSync} from 'node:fs'
 const additional=Object.keys(JSON.parse(gunzipSync(readFileSync('src/data/atlas/other-buyers.json.gz')).toString()))
-const extra=Object.fromEntries(additional.map(id=>[id,id==='S19'?'Other Asia, nes':iso.getName(id,'en',{select:'alias'})??id]))
+const extra=Object.fromEntries(additional.filter(id=>id!==asiaNes).map(id=>[id,iso.getName(id,'en',{select:'alias'})??id]))
 ---
 <Base active="world" title="Economy & trade" description="Explore trading partners, bilateral flows and product balances by country.">
 <article class="today">
 <EconomyAtlas extra={extra} client:load/>
 <details class="notes"><summary>Trade data, coverage & downloads</summary>
       <p><a href={imf}>IMF · International Trade in Goods by Partner Country</a> · 2025, including estimates. Export values exclude international freight and insurance. Imports include both. National totals can include unspecified destinations. Partners rank by the sum of available flows. A dash means the direction is missing. Services are excluded.</p>
-      <p><a href={baci}>CEPII · BACI HS22, 202601 release</a> · Gaulier & Zignago (2010), CEPII Working Paper 2010-23, <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab 2.0</a>. <a href={release}>2024 flows</a> reconcile both countries’ reports on a free-on-board basis. We sum six-digit items by <a href={classification}>four-digit HS heading</a> and shorten labels. Expand a row for its definition. Supplier shares in the table divide each supplier’s sales by the buyer’s total imports of that product.</p>
+      <p><a href={baci}>CEPII · BACI HS22, 202601 release</a> · Gaulier & Zignago (2010), CEPII Working Paper 2010-23, <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab 2.0</a>. <a href={release}>2024 flows</a> reconcile both countries’ reports on a free-on-board basis. We sum six-digit items by <a href={classification}>four-digit HS heading</a> and shorten labels. Expand a row for its definition. Supplier shares in the table divide each supplier’s sales by the buyer’s total imports of that product. BACI has no entry named Taiwan. <a href={taiwanEntry}>UN Comtrade</a> reports its trade under code 490, “Other Asia, not elsewhere specified”, where trade of unspecified Asian territories could also fall. We show code 490 as Taiwan. The industry pages keep the BACI label.</p>
 <p>All goods uses the IMF partner series. Selecting a product switches the map and ranking to the same BACI year as the table. The overview links the five leading partners where locations are available. Choose a partner on the map or in the list to isolate that pair. Actual shipping paths can differ. Thicker lines indicate higher value. Arrows run from seller to buyer. Share divides each partner’s value by the country’s total for the selected product and direction, including territories outside the map. Selecting a partner compares each flow with the seller’s worldwide exports and the buyer’s worldwide imports of that product.</p>
 <p>Product balances equal exports less imports in current US dollars. Unrecorded flows count as zero in the BACI balance. A supplier share above half measures concentration by value. Domestic production, inventories and alternative sources also affect exposure to shortages.</p>
 </details>

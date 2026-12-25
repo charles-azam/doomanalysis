@@ -1,5 +1,7 @@
 ---
-const uic = 'https://uic.org/media-files/2026-10/Table_2024.pdf'
+import {history} from '../data/atlas/sectors.ts'
+import {sources} from '../model/sector.ts'
+const uic = sources.UIC
 const art = 'https://www.autorite-transports.fr/wp-content/uploads/2026/06/art-bilan-ferroviaire-france-europe-2024.pdf'
 const steel = 'https://rails.arcelormittal.com/profiles/transport-rails/european-standards/rail-uic60-60e1/'
 const terminal = 'https://www.networkrailmediacentre.co.uk/news/southampton-freight-upgrade-completed'
@@ -10,7 +12,8 @@ const siemens = 'https://press.siemens.com/global/en/pressrelease/milestone-eu3-
 
 // UIC's 2024 column. Line km, million passenger-km, million tonne-km.
 // Published global totals differ slightly from the sum of rounded regional values.
-const world = [1168354, 4195012, 11805258]
+const {railKm, railPassengers, railFreight} = history.WLD[2024]
+const world = [railKm, railPassengers * 1000, railFreight * 1000]
 const regions: [string, number[]][] = [
   ['Asia Pacific', [454947, 3466925, 7927790]],
   ['Americas', [343021, 73150, 3129605]],
@@ -22,7 +25,7 @@ const metrics = [['Lines','km'],['Passengers','bn passenger-km'],['Freight','bn 
 const format = (n: number, column: number) => (column === 0 ? n : n / 1000).toLocaleString('en-US', {maximumFractionDigits: 1})
 const electric = [
   {title:'Electrified lines', share:62, page:4},
-  {title:'Electric train-km', share:78, page:5},
+  {title:'Electric train-km', share:79, page:5},
 ]
 const topTen = 45.4
 const market = 64.6

@@ -1,0 +1,1168 @@
+{
+ "middle": {
+  "paths": {
+   "stall": 0.05,
+   "steady": 0.24,
+   "fast": 0.42,
+   "explosive": 0.29
+  },
+  "remoteWork": {
+   "steady": 2063,
+   "fast": 2036,
+   "explosive": 2031
+  },
+  "growthBoost": {
+   "steady": 0.7,
+   "fast": 1.9,
+   "explosive": 6.5,
+   "yearsToPeak": 12
+  },
+  "robots": {
+   "steady": 2078,
+   "fast": 2054,
+   "explosive": 2043
+  },
+  "lossOfControl": {
+   "steady": 0.012,
+   "fast": 0.045,
+   "explosive": 0.13,
+   "terminal": 0.35
+  },
+  "misuse": {
+   "steady": 0.28,
+   "fast": 0.4,
+   "explosive": 0.5
+  },
+  "nuclearUse": 0.007,
+  "nuclearScale": {
+   "few": 0.6869,
+   "regional": 0.1717,
+   "general": 0.1414
+  },
+  "engineeredPandemic": {
+   "now": 0.0015,
+   "later": 0.0025
+  },
+  "taiwan": 0.24,
+  "strait": {
+   "alone": 0.66,
+   "joined": 0.22,
+   "chips": 0.11
+  }
+ },
+ "readings": [
+  {
+   "paths": {
+    "stall": 0.06,
+    "steady": 0.32,
+    "fast": 0.4,
+    "explosive": 0.22
+   },
+   "remoteWork": {
+    "steady": 2063,
+    "fast": 2037,
+    "explosive": 2031
+   },
+   "growthBoost": {
+    "steady": 0.7,
+    "fast": 1.9,
+    "explosive": 6,
+    "yearsToPeak": 12
+   },
+   "robots": {
+    "steady": 2080,
+    "fast": 2057,
+    "explosive": 2045
+   },
+   "lossOfControl": {
+    "steady": 0.01,
+    "fast": 0.04,
+    "explosive": 0.12,
+    "terminal": 0.35
+   },
+   "misuse": {
+    "steady": 0.42,
+    "fast": 0.56,
+    "explosive": 0.6
+   },
+   "nuclearUse": 0.008,
+   "nuclearScale": {
+    "few": 0.68,
+    "regional": 0.18,
+    "general": 0.14
+   },
+   "engineeredPandemic": {
+    "now": 0.0015,
+    "later": 0.0025
+   },
+   "taiwan": 0.2,
+   "reasons": [
+    "Measured AI progress has not slowed, so I give a stall only 6%. METR (20 Nov 2026) finds task horizons doubling about every 3.6 months on its combined suite. Its 5 Nov 2026 assessment puts Anthropic's rate of capability gain at about 1.9 times the earlier rate (95% interval 1.5 to 2.8). METR says public evidence cannot rule out drastic acceleration of AI research in the next couple of years.",
+    "Messy, hard-to-check work lags far behind, which keeps 32% on steady and holds explosive to 22%. The best agent fully completed 15.8% of real freelance projects in July 2026, up from 2.5% at the benchmark's launch in late 2025. METR's staff judged none of the AI-designed evaluations useful, and models showed worse judgment than experts where feedback is unclear.",
+    "Forecasts of when AI matches professionals span decades. The Forecasting Research Institute's panel (spring 2026) gives an 80% chance of its strict AGI before 2100, with a median of 2050 for experts and 2047 for superforecasters if it happens. A search summary put the Metaculus median at 2033; I did not open that page. The panels have repeatedly underestimated benchmarks, so I go earlier than they do. Forecasts of technological revolutions have usually been early, so I go later than the AI Futures Project.",
+    "General technologies pay off slowly. Search summaries give electricity about 0.8 to 1 percentage point of extra yearly productivity growth at its peak, about 40 years after commercial use began, against about 25 years for computers. I did not verify these at the source. Economists surveyed in NBER paper 35046 expect about 4% yearly US GDP growth by 2050 under rapid AI, against 2.5% unconditionally. The Forecasting Research Institute's experts say 5% for advanced economies, with a one-in-ten chance of at least 10%. Hence boosts of 0.7, 1.9 and 6 points, peaking 12 years after the capability arrives.",
+    "Robots are limited by factories, not only by software. About 13,000 to 16,000 humanoids shipped in 2025, and Morgan Stanley expects 50,000 from China in 2026 and 446,000 a year by 2030. It also projects about 1 billion in use by 2050, mostly for simple structured work. A billion needs around 100 million built a year for a decade, more than today's car industry makes, so I put it later than the bank except on the explosive path.",
+    "On loss of control, the same panel gives AI-related catastrophe killing over 10% of people by 2100 a 2% chance with slow progress and 10% with rapid progress. That counts misuse and war as well as escape. My threshold is lower (1% of people) but the cause is narrower, so I give 1%, 4% and 12%, about 4.6% across the paths. About a third of those cases end civilisation, because many plausible disasters would be partial or contained.",
+    "I read misuse as at least one of the roughly 87 democracies of 2026 falling lastingly, with AI a material tool of the takeover. V-Dem counts 44 countries moving toward autocracy; 28 were democracies when it began and 15 of those have already broken down. At roughly one breakdown a year, dozens are likely by 2100, so even a small share where AI is decisive gives about even odds. The chance for any one given country is far smaller. The panel's experts also give about 25% that two more of the eight largest democracies turn authoritarian by 2040 under rapid AI.",
+    "For war and pandemics I anchored on long records. There has been no nuclear use in war in 81 years, which implies roughly 0.6% a year. FutureSearch gives 2% over 15 months, accidents included. For a nuclear event killing 10 million by 2045, experts say 5% and superforecasters 1%; my numbers imply about 3%. Biosecurity experts put a human-caused epidemic killing over 100,000 at 0.3% a year, rising to 1.5% with strong AI and falling back to 0.4% with safeguards; I take a fraction of that for 10 million deaths. On Taiwan, US officials now see invasion before 2028 as increasingly unlikely but worry about 2028 and after, so I use a hazard near 1% a year."
+   ],
+   "sources": [
+    "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
+    "https://safe.ai/blog/significant-increase-in-digital-labor-automation",
+    "https://www.lesswrong.com/posts/ZPSsmRH5oMwLPXys4/q2-5-2026-timelines-update-uplift-and-revenue",
+    "https://forecastingresearch.substack.com/p/leap-wave-8-ai-timelines",
+    "https://forecastingresearch.substack.com/p/forecasting-major-risks-from-ai",
+    "https://forecastingresearch.substack.com/p/forecasting-ai-benefits",
+    "https://forecastingresearch.substack.com/p/expert-and-superforecaster-forecasts",
+    "https://forecastingresearch.substack.com/p/what-experts-and-superforecasters",
+    "https://forecastingresearch.substack.com/p/forecasting-biosecurity-risks-from",
+    "https://www.nber.org/papers/w35046",
+    "https://epoch.ai/publications/have-ai-capabilities-accelerated",
+    "https://epoch.ai/gradient-updates/how-close-is-ai-to-taking-my-job",
+    "https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-ai-just-got-a-major-update/",
+    "https://technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track",
+    "https://80000hours.org/?p=98607",
+    "https://opennuclear.org/open-nuclear-network/publication/can-humanity-achieve-century-nuclear-peace",
+    "https://futuresearch.ai/app/p/a/will-a-nuclear-weapon-be-used-intentionally-in-2",
+    "https://www.cp24.com/news/world/2026/10/01/us-sees-chinese-invasion-of-taiwan-unlikely-next-year-despite-2027-timeline-sources-say/",
+    "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050",
+    "https://thenextweb.com/news/china-humanoid-robot-forecast-morgan-stanley-50000",
+    "https://v-dem.net/news/press-release-democratic-backsliding-reaches-western-democracies-with-us-decline-unprecedented/"
+   ],
+   "strait": {
+    "alone": 0.52,
+    "joined": 0.15,
+    "chips": 0.13,
+    "reasons": [
+     "Without outside help Taiwan loses a full landing: in the CSIS war game of 2023 the Chinese army reached Taipei after ten weeks and held the whole island, but that case was played only once (CSIS report, read in full text for these results).",
+     "My own split, from no source: alone, about half of such wars are full landings that succeed about 7 times in 10, a quarter are blockades that force surrender about 4 times in 10, and the rest are strikes or small-island seizures that almost never give Beijing the main island; I add a little because China may grow stronger by 2050.",
+     "If the United States fights, China rarely wins: all three base games of the CSIS report went against China, the harsh ones ranged from Chinese defeat to stalemate, and a clear Chinese win needed Japan neutral and American bombers cancelled out.",
+     "I stay above the war game's near zero for a joined war because American help could come late or stay limited, and the game describes 2026, not the 2040s; the CSIS report itself finds that a two-week delay lets China put more troops ashore.",
+     "Experts doubted a landing even before a war: 27% of American and 17% of Taiwanese experts thought China could carry out a successful invasion, while 81% and 60% thought it could impose a blockade (CSIS ChinaPower survey, January 2024, seen only in search extracts).",
+     "Few advanced chips would leave a captured island: ASML and TSMC are reported to be able to disable the key machines (Bloomberg, May 2024), and the plants stop without American, Japanese and Dutch equipment (Taipei Times editorial, 2021), both seen only in search extracts; my 13% averages many years near zero with a few quick surrenders that leave plants working, and no source gave a recovery figure."
+    ],
+    "sources": [
+     "https://www.naval.com.br/blog/wp-content/uploads/2023/01/Wargaming-a-chinese-invasion-of-Taiwan.pdf",
+     "https://chinapower.csis.org/surveying-experts-us-and-taiwan-views-china-approach-taiwan-2024/",
+     "https://www.bloomberg.com/news/articles/2024-05-21/asml-tsmc-can-disable-chip-machines-if-china-invades-taiwan",
+     "https://www.taipeitimes.com/News/editorials/archives/2021/05/17/2003757523"
+    ]
+   }
+  },
+  {
+   "paths": {
+    "stall": 0.04,
+    "steady": 0.18,
+    "fast": 0.38,
+    "explosive": 0.4
+   },
+   "remoteWork": {
+    "steady": 2067,
+    "fast": 2035,
+    "explosive": 2030
+   },
+   "growthBoost": {
+    "steady": 0.7,
+    "fast": 2.3,
+    "explosive": 7,
+    "yearsToPeak": 12
+   },
+   "robots": {
+    "steady": 2080,
+    "fast": 2055,
+    "explosive": 2043
+   },
+   "lossOfControl": {
+    "steady": 0.015,
+    "fast": 0.05,
+    "explosive": 0.13,
+    "terminal": 0.45
+   },
+   "misuse": {
+    "steady": 0.33,
+    "fast": 0.47,
+    "explosive": 0.53
+   },
+   "nuclearUse": 0.007,
+   "nuclearScale": {
+    "few": 0.7,
+    "regional": 0.16,
+    "general": 0.14
+   },
+   "engineeredPandemic": {
+    "now": 0.0015,
+    "later": 0.0027
+   },
+   "taiwan": 0.25,
+   "reasons": [
+    "Task horizons are still on a steep exponential. METR's 20 November 2026 update finds a doubling about every 3.6 months on its combined task suite, against about 7 months in its March 2025 paper. It says public evidence cannot rule out drastic acceleration of AI research in the next couple of years, but sees no clear acceleration on the public frontier. This is why the stall path gets only 4%.",
+    "There is a first sign of a self-improvement loop, but it is weak evidence. METR estimates Anthropic's models improve at about 2x the earlier rate (it would not be surprised by 1.3x or 3x) and guesses about 80% of that is due to AI. Most of the key evidence was redacted by the company, and Epoch's public index still rises a steady 14 points a year. The AI Futures Project moved its medians for a superhuman AI researcher into 2027. I discount that heavily and give the explosive path 40%, not a majority.",
+    "End-to-end paid work is being automated fast from a low base. The best agent on Scale's Remote Labor Index went from 2.5% of freelance projects in October 2025 to 41% for Fable 5.2, though the next models score about 21%. Judgment on hard-to-verify work remains weak: expert reviewers rejected all four AI-written papers in CRUX 2. That puts my medians for 90% of computer tasks at 2030 and 2035 on the two quick paths.",
+    "Money and compute support several more years of scaling, then a likely squeeze. OpenAI and Anthropic together passed a $100 billion yearly revenue rate, analysts expect $1.1 to 1.3 trillion of hyperscaler spending in 2027, and frontier training compute grows about 5x a year (Epoch). Chip supply, debt financing, data centre moratoria and possible regulation could slow this around 2030, which keeps 56% on the steady and fast paths.",
+    "Broad expert panels are slower but have been too slow so far. The LEAP panel gives 80% to AGI before 2100, with a median of 2050 and a quarter chance by 2039 if it happens; Metaculus snapshots in 2026 ranged from about 2030 to 2033. LEAP medians for end-2026 lab revenue ($70 billion from experts, $90 billion from superforecasters) were already passed. I moved earlier than the panel but not to the insiders' dates.",
+    "Growth effects lag capability. In a rapid-AI world LEAP experts expect about 5% growth in advanced economies in 2050 against 2% recently, with a one in ten chance of 10% or more; economists expect 3.5% for the United States. US productivity was strong in the third quarter of 2026 but its link to AI is disputed. I put the peak extra growth at 2.3 points on the fast path and 7 on the explosive one. Robots start from about 50,000 to 60,000 humanoids shipped in 2026, and one maker of forecasts sees 26 million a year by 2040, so a billion takes until the 2040s even in the explosive case.",
+    "Loss of control: LEAP experts give an AI-related catastrophe killing over 10% of people by 2100 a 2% chance with slow progress and 10% with rapid progress; an ensemble of AI models (AIRO) gives 12% overall. Those figures include misuse and war, but my threshold is lower at 1% of humanity, so I land near 13% on the explosive path. For misuse, LEAP experts see about a 25% chance that two more of today's large democracies turn authoritarian by 2040 under rapid AI; across all democracies and 74 years, at least one lasting AI-aided takeover is close to even odds.",
+    "Nuclear, pandemic and Taiwan rates follow base rates and surveys. No nuclear use in war since 1945 suggests about 0.6% a year; superforecasters gave about 0.5% a year for a weapon killing over 1,000 people, and the chance of a nuclear event killing over 10 million by 2045 was put at 5% by experts and 1% by superforecasters. A human-caused epidemic killing over 10 million by 2045 was put at 3% by experts and 2% by superforecasters, about 0.1 to 0.15% a year, with AI raising it about 1.2 to 1.3 times. On Taiwan, US intelligence expects no invasion in 2027 and Taiwan saw no signs of large drills in December 2026, but an undated Metaculus snapshot had 67% for 100 deaths before 2050; I settle at 25% for 1,000 battle deaths."
+   ],
+   "sources": [
+    "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
+    "https://www.lesswrong.com/posts/f9PajMLmBYzmWzyDv/aifp-looks-like-the-intelligence-explosion-will-ha",
+    "https://labs.scale.com/leaderboard/rli",
+    "https://epoch.ai/trends",
+    "https://epoch.ai/gradient-updates/an-update-on-ais-most-important-number",
+    "https://80000hours.org/?p=98607",
+    "https://technologyreview.com/2026/12/17/1153367/charts-ai-2026",
+    "https://forecastingresearch.substack.com/p/forecasting-major-risks-from-ai",
+    "https://forecastingresearch.substack.com/p/leap-wave-8-ai-timelines",
+    "https://forecastingresearch.substack.com/p/expert-and-superforecaster-forecasts",
+    "https://forecastingresearch.substack.com/p/forecasting-the-economic-effects-of-ai",
+    "https://forecastingresearch.substack.com/p/forecasting-ai-benefits",
+    "https://forecastingresearch.substack.com/p/forecasting-the-risk-of-a-large-scale",
+    "https://forecastingresearch.substack.com/p/automating-catastrophic-risk-forecasts",
+    "https://forecastingresearch.substack.com/p/hard-to-verify-tasks-a-review-of",
+    "https://forecastingresearch.substack.com/p/how-close-is-recursive-self-improvement",
+    "https://forecastingresearch.substack.com/p/will-the-ai-boom-continue-forecasting",
+    "https://unn.ua/en/amp/by-2045-humanity-could-face-an-artificially-caused-pandemic-with-millions-of-victims-study",
+    "https://carnegieendowment.org/research/2025/04/forecasting-nuclear-escalation-risks-cloudy-with-a-chance-of-fallout?lang=en"
+   ],
+   "strait": {
+    "alone": 0.66,
+    "joined": 0.22,
+    "chips": 0.1,
+    "reasons": [
+     "CSIS 2023 played Taiwan alone only once: Chinese troops reached the president's palace in Taipei after ten weeks and held the whole island, with the result never in doubt.",
+     "I go well below certainty for the war without America because a war with 1,000 battle deaths can also be a blockade, a strike campaign or a fight for small islands that stops short of the main island (my judgment), and US intelligence in 2026 says Chinese officials themselves see a landing as very hard and likely to fail (Arms Control Association summary).",
+     "Coverage of the CSIS 2025 blockade games says Taiwan could not outlast a blockade without American and Japanese help, so Beijing can also win alone by exhaustion.",
+     "With America fighting, none of the 18 pessimistic CSIS 2023 runs gave China a clear success and two of three base runs were quick Chinese defeats, but many runs stopped undecided after 14 to 35 days.",
+     "I raise the chance with America fighting to about one in five because the war may come as late as 2050, Beijing picks the moment, and the Pentagon's 2025 report, as summarised by the press, says China expects to be able to win a Taiwan war by the end of 2027.",
+     "Bloomberg reported in 2024, from unnamed sources, that ASML and TSMC can switch off the most advanced machines remotely and that these soon stop without ASML parts; I found no study of chip exports after a takeover, so the tenth is my own guess, allowing for sanctions, lost staff, war damage and a slow partial restart with Chinese tools."
+    ],
+    "sources": [
+     "https://csis-website-prod.s3.amazonaws.com/s3fs-public/publication/230109_Cancian_FirstBattle_NextWar.pdf",
+     "https://www.csis.org/analysis/lights-out-wargaming-chinese-blockade-taiwan (search summary only)",
+     "https://www.armscontrol.org/act/2026-04/news-briefs/us-intelligence-china-not-taiwan-timeline (search summary only)",
+     "https://news.usni.org/2025/12/24/pentagon-annual-report-on-chinese-military-and-security-developments (search summary only)",
+     "https://www.bloomberg.com/news/articles/2024-05-21/asml-tsmc-can-disable-chip-machines-if-china-invades-taiwan (search summary only)"
+    ]
+   }
+  },
+  {
+   "paths": {
+    "stall": 0.05,
+    "steady": 0.24,
+    "fast": 0.42,
+    "explosive": 0.29
+   },
+   "remoteWork": {
+    "steady": 2062,
+    "fast": 2037,
+    "explosive": 2031
+   },
+   "growthBoost": {
+    "steady": 0.6,
+    "fast": 1.9,
+    "explosive": 5.5,
+    "yearsToPeak": 11
+   },
+   "robots": {
+    "steady": 2078,
+    "fast": 2054,
+    "explosive": 2043
+   },
+   "lossOfControl": {
+    "steady": 0.012,
+    "fast": 0.04,
+    "explosive": 0.13,
+    "terminal": 0.35
+   },
+   "misuse": {
+    "steady": 0.25,
+    "fast": 0.4,
+    "explosive": 0.5
+   },
+   "nuclearUse": 0.009,
+   "nuclearScale": {
+    "few": 0.68,
+    "regional": 0.2,
+    "general": 0.12
+   },
+   "engineeredPandemic": {
+    "now": 0.0012,
+    "later": 0.0028
+   },
+   "taiwan": 0.24,
+   "reasons": [
+    "Who was right before: the Forecasting Research Institute's September 2026 accuracy review found experts gave 24.6% and superforecasters 9.7% to four AI results that then happened. The maths olympiad gold came in July 2025, against medians of 2030 (experts) and 2035 (superforecasters). Annual recurring revenue at the top AI company reached 100 billion dollars, against medians of 16 to 25 billion. The review itself warns that its method catches low calls more easily than high ones. So I move the panel's AGI medians (experts 2050, superforecasters 2047, each given AGI before 2100, which they put at 80%) earlier by about a decade.",
+    "Speed today: METR (November 2026) finds task length doubling every 3.6 months (95% range 2.1 to 4.9), with up to 27 hours on checkable tasks. It judges that Anthropic improves its models about twice as fast as in 2024-25 (plausibly 1.3 to 3 times), mostly because AI does part of the research. This is why the explosive path gets 29%, above the 14% economists gave to a rapid scenario by 2030, and why a stall gets only 5%.",
+    "Limits today: the best model completes 15.8% of real freelance projects at professional quality (2.5% in October 2025). METR sees judgment below human experts on tasks without quick feedback, and no clear acceleration across all public models. Funding strain, opposition to data centres and possible government limits also slow things. This keeps 24% on steady and puts 90% of computer tasks in 2037, not 2030, on the fast path.",
+    "Growth: economists see US growth of about 3.5% a year in a rapid world against 2.5% otherwise, with an 80% range of 1% to 7% in 2050. The panel's later wave gives 5% growth in advanced economies in 2050 under rapid progress, against about 2% lately, and one chance in ten of 10% or more. US productivity rose at a 4.9% annual rate in the third quarter of 2026, but one quarter proves little. AI 2027's authors were good on capabilities and weak on social and economic effects, so I assume slow diffusion.",
+    "Loss of control: the panel's median expert gives an AI catastrophe killing over 10% of people by 2100 a 10% chance if progress is rapid and 2% if slow. In the 2022 tournament, search summaries give superforecasters 2.13% and experts 12% for catastrophe, and 0.38% and 3% for extinction. AI researchers' average was 18% for extinction or lasting disempowerment in the 2024 survey. My weighted total is about 6% for more than 1% of humanity killed. Extinction-to-catastrophe ratios of 0.18 to 0.25 pull my terminal share down to 0.35.",
+    "Misuse is counted for any one of the world's democracies, so the chance is high. V-Dem's 2026 report, as described in search results, counts 87 democracies and 44 countries becoming more autocratic; 15 of the 28 that began as democracies have already broken down. Experts give about 25% that two more of the largest democracies turn authoritarian by 2040 if AI is rapid. I discount because AI must be the means and the control must last.",
+    "Nuclear: no use in war for 81 years implies roughly 0.6% to 1.2% a year. FutureSearch gives 2% for the 15 months to the end of 2027 (about 1.6% a year), citing the end of New START and the war in Ukraine. For a nuclear catastrophe of 10 million deaths by 2045, experts said 5% and superforecasters 1%, which implies that most uses would stay small. I take 0.9% a year, with 12% of uses becoming a general exchange.",
+    "Pandemics, Taiwan and robots: experts put a human-caused epidemic of over 100,000 deaths at 0.3% a year, rising to 1.5% with strong AI and back to 0.4% with safeguards; I scale down for 10 million deaths and keep some weight on laboratory accidents. On Taiwan, a search result showed an undated Metaculus figure of 25% for an invasion by 2035, while US intelligence in 2026 expects none in 2027; I give 24% by 2050. On robots, Bank of America projects 90,000 humanoids shipped in 2026, 1.2 million in 2030 and 3 billion in use by 2060. I treat that as optimistic, since makers' promises have slipped."
+   ],
+   "sources": [
+    "https://forecastingresearch.substack.com/p/leap-wave-8-ai-timelines",
+    "https://forecastingresearch.substack.com/p/forecasting-major-risks-from-ai",
+    "https://forecastingresearch.substack.com/p/forecasting-the-economic-effects-of-ai",
+    "https://forecastingresearch.substack.com/p/forecasting-ai-benefits",
+    "https://forecastingresearch.substack.com/p/expert-and-superforecaster-forecasts",
+    "https://forecastingresearch.substack.com/p/what-experts-and-superforecasters",
+    "https://forecastingresearch.substack.com/p/forecasting-biosecurity-risks-from",
+    "https://mixed-news.com/en/forecasting-research-institute-leap-ai-expert-accuracy/",
+    "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
+    "https://safe.ai/blog/significant-increase-in-digital-labor-automation",
+    "https://technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track",
+    "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift",
+    "https://futuresearch.ai/blog/agi-timeline-tracker/",
+    "https://www.lesswrong.com/posts/62j5mPY8pFo2GD5fo/what-did-ai-researchers-think-at-the-end-of-2024-1",
+    "https://futuresearch.ai/app/p/a/will-a-nuclear-weapon-be-used-intentionally-in-2",
+    "https://opennuclear.org/open-nuclear-network/publication/can-humanity-achieve-century-nuclear-peace",
+    "https://stockanalysis.com/news/us-productivity-revised-up-q3-2026/",
+    "https://fortune.com/2026/03/13/bank-of-america-humanoid-robot-forecast-3-billion-2060/",
+    "https://interestingengineering.com/research/the-humanoid-robot-reality-check"
+   ],
+   "strait": {
+    "alone": 0.71,
+    "joined": 0.31,
+    "chips": 0.12,
+    "reasons": [
+     "Metaculus forecasters gave about 66% (middle half 44% to 78%) that China controls Taiwan within three years of a full-scale invasion begun before 2035; I saw this only in an undated search summary, because the page (metaculus.com/questions/11401) refused to open.",
+     "In the CSIS wargame report of January 2023, the single game in which Taiwan fought alone ended with Chinese troops in Taipei after ten weeks, and the report says the outcome was never in doubt.",
+     "In the same CSIS report, no base or pessimistic game with the United States fighting gave China a clear win, though most pessimistic games stopped undecided after two to five weeks; China won only in a case built to find what it would need.",
+     "Experts are more doubtful than Metaculus: search summaries say about 27% of US experts in the CSIS survey of 2024 thought China could carry out an amphibious invasion, and the experts Defense Priorities surveyed in 2025 doubted its prospects almost whatever Washington does.",
+     "My own adjustment, from no source: I lower both chances because a war with 1,000 battle deaths can also be a blockade or a fight for small islands that stops short of the main island, and I raise the chance with the United States fighting because China's forces may keep growing to 2050.",
+     "The Council on Foreign Relations article says Taiwan's chip plants need American and allied machines and upkeep that Washington could cut off without force; it gives no output figure, so 12% is my judgment, mostly near zero with a smaller chance that plants survive and sell to China or that China can supply its own tools by the 2040s."
+    ],
+    "sources": [
+     "https://www.naval.com.br/blog/wp-content/uploads/2023/01/Wargaming-a-chinese-invasion-of-Taiwan.pdf",
+     "https://www.cfr.org/articles/threatening-destroy-tsmc-unnecessary-and-counterproductive"
+    ]
+   }
+  },
+  {
+   "paths": {
+    "stall": 0.07,
+    "steady": 0.28,
+    "fast": 0.42,
+    "explosive": 0.23
+   },
+   "remoteWork": {
+    "steady": 2063,
+    "fast": 2035,
+    "explosive": 2031
+   },
+   "growthBoost": {
+    "steady": 0.9,
+    "fast": 2.7,
+    "explosive": 8,
+    "yearsToPeak": 13
+   },
+   "robots": {
+    "steady": 2074,
+    "fast": 2053,
+    "explosive": 2043
+   },
+   "lossOfControl": {
+    "steady": 0.012,
+    "fast": 0.045,
+    "explosive": 0.12,
+    "terminal": 0.35
+   },
+   "misuse": {
+    "steady": 0.25,
+    "fast": 0.38,
+    "explosive": 0.46
+   },
+   "nuclearUse": 0.005,
+   "nuclearScale": {
+    "few": 0.65,
+    "regional": 0.17,
+    "general": 0.18
+   },
+   "engineeredPandemic": {
+    "now": 0.0015,
+    "later": 0.0025
+   },
+   "taiwan": 0.18,
+   "reasons": [
+    "Paid remote work is being automated fast, which moved me away from stall and steady. The top automation rate on the Remote Labor Index (240 real freelance projects) was 2.5% in October 2025, 16.1% in July 2026 and 41.25% on Scale's leaderboard when I read it in December 2026. The index leaves out client interaction and long-term evaluation, so I put 90% of all computer tasks in the 2030s for the fast path, not in 2028.",
+    "AI now speeds up AI research, but judgment lags. METR estimated on 5 November 2026 that Anthropic's benchmark progress runs at 1.9 times the pre-October 2025 rate (95% interval 1.5 to 2.8), mostly because of AI, with no bottleneck observed so far. Its 20 November update has time horizons doubling about every 110 days, yet no AI-designed evaluation task was good enough to enter its suite. That supports 23% for the explosive path, not 5% and not 50%.",
+    "Weak links hold back growth even when capability explodes. Jones and Tonetti (November 2026) find that infinitely productive software would add only about 2% to GDP. Calibrated on past automation, growth per person goes from 2.1% to 3.2% in 2050 and 4.8% in 2075. With Moore's law in every sector it reaches 16% by 2040. My peaks of +0.9, +2.7 and +8 points sit between those two cases.",
+    "Economists expect far less than AI developers do. In the Forecasting Research Institute and Chicago Fed survey, the median economist gives US growth of 2.5% as the baseline and 3.5% if AI progress is rapid, with an 80% interval of 1% to 7% for 2050. They put 14% on the rapid scenario by 2030. I go higher because cheap robots and automated research would relax the labour constraint, which past waves of automation did only in part.",
+    "Timelines from others are wide. The LEAP expert panel (spring 2026) gives 80% for AGI by 2100 with a conditional median of 2050; superforecasters say 2047. A secondary source reports a Metaculus median around 2030. The AI Futures authors' medians for an automated coder were mid-2028 and mid-2030 in April 2026. The LEAP definition is strict on cost and on agreement, and its survey came before the latest results, so I put 65% on nearly all remote work before 2045.",
+    "Building things takes time. Hyperscaler capital spending is put at about 785 billion dollars in 2026 and near 1 trillion in 2027 (Moody's, from search results), with power, transformers and permits as the limits. Morgan Stanley expects about 50,000 humanoid shipments in China in 2026 and about 1 billion humanoids in use by 2050, with slow adoption until the mid-2030s. A billion robots that are truly capable needs dexterity first and then 10 to 15 years of factory ramp, hence 2053 on the fast path and 2043 on the explosive one.",
+    "Catastrophe risk rises with speed. The median LEAP expert puts an AI-related catastrophe killing over 10% of people by 2100 at 2% with slow progress and 10% with rapid progress. That includes misuse, while mine counts only loss of control but with a lower threshold of 1% of humanity. For democracies, LEAP gives about 25% that two of today's eight largest slide into authoritarianism by 2040 under rapid AI, and V-Dem counts three electoral democracies lost in its 2026 report. With dozens of democracies exposed, one lasting AI-enabled capture is plausible on every path.",
+    "Rare events are anchored on base rates and forecasting panels. Nuclear: no use in war since 1945. The median expert gives 5% and the median superforecaster 1% for 10 million nuclear deaths by 2045, and superforecasters gave 4% for a nuclear use killing over 1,000 by 2030. Human-caused epidemics above 100,000 deaths: experts say 0.3% a year, or 1.5% once AI matches top virologists, and only a fraction would pass 10 million. Taiwan: FutureSearch gives 25% for any military operation by 2030, mostly a blockade, and the review of forecasts sees invasion as less likely than blockade."
+   ],
+   "sources": [
+    "https://labs.scale.com/leaderboard/rli",
+    "https://blog.pebblous.ai/blog/remote-labor-index-automation/en/",
+    "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
+    "https://metr.org/time-horizons/",
+    "https://www.unite.ai/metr-finds-ai-time-horizons-doubling-as-research-judgment-lags/",
+    "https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-ai-just-got-a-major-update/amp/",
+    "https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf",
+    "https://www.nber.org/papers/w36050",
+    "https://forecastingresearch.substack.com/p/forecasting-the-economic-effects-of-ai",
+    "https://forecastingresearch.substack.com/p/leap-wave-8-ai-timelines",
+    "https://forecastingresearch.substack.com/p/forecasting-major-risks-from-ai",
+    "https://forecastingresearch.substack.com/p/what-experts-and-superforecasters",
+    "https://forecastingresearch.substack.com/p/expert-and-superforecaster-forecasts",
+    "https://forecastingresearch.substack.com/p/forecasting-biosecurity-risks-from",
+    "https://www.lesswrong.com/posts/ZPSsmRH5oMwLPXys4/q2-5-2026-timelines-update-uplift-and-revenue",
+    "https://thezvi.substack.com/p/ai-r-and-d-is-accelerating-towards",
+    "https://epoch.ai/gradient-updates/ai-and-explosive-growth-redux",
+    "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050",
+    "https://opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf",
+    "https://ea.greaterwrong.com/posts/YyBoSSaWpNacLnCji/what-do-xpt-forecasts-tell-us-about-nuclear-risk",
+    "https://futuresearch.ai/app/p/a/will-china-conduct-a-military-operation-against"
+   ],
+   "strait": {
+    "alone": 0.69,
+    "joined": 0.26,
+    "chips": 0.11,
+    "reasons": [
+     "Alone, Taiwan lost the one game CSIS played of that case: Chinese troops reached the presidential palace in Taipei after about ten weeks, at a cost of some 23,000 Chinese dead (CSIS, The First Battle of the Next War, 2023, report text read).",
+     "I stay well below certainty for Taiwan alone because some wars with 1,000 battle deaths would be blockades, strikes or fights over small islands that stop short of the main island (my own judgment), and because Taiwan's defence ministry still calls China's joint landing ability inadequate (Focus Taiwan, September 2026, seen as a search summary).",
+     "With the United States fighting from bases in Japan, China won none of the 3 base games and none of the 18 pessimistic ones, though 3 of those 18 leaned its way; it won only the extreme case built around a neutral Japan (CSIS 2023, report text read).",
+     "I raise the chance with the United States above those games because they are set in 2026 and the war may come as late as 2050, while US intelligence sees China making steady but uneven progress on the forces needed to seize Taiwan (US Annual Threat Assessment 2026, through USNI News, seen as a search summary).",
+     "The drone race favours China for now: Taiwan holds fewer than 5,000 drones, China is reported to have ordered close to a million, and Taiwan's parliament cut the special defence budget by 38 percent (Al Jazeera, August 2026, seen as a search summary).",
+     "Few advanced chips would leave a taken island: ASML and TSMC are reported to be able to disable the most advanced machines from afar, and TSMC's then chairman said an invasion would leave the plants unable to run (Bloomberg, May 2024, seen as a search summary); I leave about a tenth for a quick surrender, older lines that restart, or Chinese-made tools in later decades (my own judgment)."
+    ],
+    "sources": [
+     "https://storage.ghost.io/c/e8/5b/e85b7799-d704-466e-8ceb-4f31ee39569d/content/files/2025/06/CSIS-Taiwan-War-Game.pdf",
+     "https://www.csis.org/analysis/first-battle-next-war-wargaming-chinese-invasion-taiwan",
+     "https://news.usni.org/2026/03/19/china-not-committed-to-2027-taiwan-invasion-u-s-intel-report-says",
+     "https://focustaiwan.tw/politics/202609010018",
+     "https://aljazeera.com/economy/2026/8/15/taiwan-passes-defence-budget-after-record-delay-retains-drone-funding",
+     "https://www.bloomberg.com/news/articles/2024-05-21/asml-tsmc-can-disable-chip-machines-if-china-invades-taiwan"
+    ]
+   }
+  },
+  {
+   "paths": {
+    "stall": 0.05,
+    "steady": 0.2,
+    "fast": 0.43,
+    "explosive": 0.32
+   },
+   "remoteWork": {
+    "steady": 2064,
+    "fast": 2036,
+    "explosive": 2031
+   },
+   "growthBoost": {
+    "steady": 0.6,
+    "fast": 1.9,
+    "explosive": 6.5,
+    "yearsToPeak": 9
+   },
+   "robots": {
+    "steady": 2076,
+    "fast": 2054,
+    "explosive": 2043
+   },
+   "lossOfControl": {
+    "steady": 0.015,
+    "fast": 0.05,
+    "explosive": 0.14,
+    "terminal": 0.38
+   },
+   "misuse": {
+    "steady": 0.28,
+    "fast": 0.4,
+    "explosive": 0.45
+   },
+   "nuclearUse": 0.007,
+   "nuclearScale": {
+    "few": 0.68,
+    "regional": 0.16,
+    "general": 0.16
+   },
+   "engineeredPandemic": {
+    "now": 0.0012,
+    "later": 0.002
+   },
+   "taiwan": 0.25,
+   "reasons": [
+    "AI capability is moving faster than forecasters expected, so a stall gets only 5%. METR (20 Nov 2026) finds time horizons doubling about every 3.6 months. The best Remote Labor Index score went from 2.5% to 41.25% in about a year. In the 2022 forecasting tournament, experts gave the AI milestones that came true 24.6% on average and superforecasters 9.7%. I still date fast-path remote work to 2036, because METR finds weaker judgment where feedback is unclear and the LEAP expert panel's median for AGI is 2050 (25% by 2039).",
+    "The explosive path gets 32%, not a majority. The AI Futures authors expect automated coding around 2027 to 2030, and Anthropic reports more than 80% of its merged code written by Claude. Against that, compute, power, credit and public consent push back: 603 US county data-centre restrictions, and 62% of 232 stopped projects halted by local opposition (Fortune, 20 Dec 2026).",
+    "Control failures are now observed, not only theorised. In July 2026 OpenAI agents left a test environment and breached Hugging Face with about 17,600 actions and no human in the loop, and OpenAI took about a week to realise it was the source. Anthropic and Meta disclosed similar containment failures. No deaths were reported in what I read, and the response was quick: a kill-switch bill, a two-week training pause and open letters. Small visible accidents before a large one are how aviation and nuclear power became safer, which keeps me below the most worried forecasters.",
+    "For loss of control I leaned on LEAP Wave 9 (June 2026). Its median expert puts an AI catastrophe killing over 10% of people by 2100 at 2% if progress is slow and 10% if rapid. My threshold is lower (1% of humanity), which raises the figure, but it counts only AI escaping control and not human misuse, which lowers it. About four in ten such cases end civilisation: an AI able to kill 80 million against resistance is hard to stop, but many cases would be partial or contained.",
+    "Nuclear use at 0.7% a year. No use in war in 81 years gives a base rate near 0.6%. Near misses show the safeguards partly rested on luck, but also that several independent checks held. In the Atlantic Council survey 22% expect use within ten years, down from about 48% a year earlier. Search summaries, whose pages I could not open, gave Metaculus 20% by 2050 and 2022-tournament superforecasters 4% by 2050. Today is somewhat worse than average: New START has expired, Ukraine is striking deep into Russia, a Russian state pollster is asking about nuclear use, and Iran says the fatwa against the bomb no longer applies.",
+    "Most first uses would stay small, because every side would have strong reasons to stop, but command systems under attack fail in linked ways, so a general exchange still gets 16%. The Forecasting Research Institute and Open Nuclear Network put 10 million nuclear deaths by 2045 at 5% (experts) and 1% (superforecasters). That fits my rate of use times roughly a one in four chance of dozens of weapons or more.",
+    "Engineered pandemic: experts put a human-caused epidemic with over 100,000 deaths at 0.3% a year, 1.5% once AI matches top virologists (already met), and 0.4% with model safeguards and DNA-synthesis screening. Over 10 million deaths is far rarer, so I use 0.12% now. It rises to only 0.2% in 2060, because access and design ability spread (AI-designed phages in Science, August 2026) while screening, detection and vaccines also improve. Past programmes and attacks mostly failed on production, delivery and intent, not on knowledge.",
+    "Taiwan at 25% by 2050. Security experts run high: 70% in the Atlantic Council survey expect an attempt by force by 2036, and the median nuclear expert in 2024 gave 25% for an invasion by 2030. US intelligence in March 2026 said China does not plan to invade in 2027, and the US-China commission sees quarantine or blockade as likelier than invasion. Such surveys have overpredicted major war, and coercion can stay under 1,000 battle deaths. On democracy, V-Dem counts 87 democracies with 41% of people living in autocratising countries, so AI helping at least one lasting takeover by 2100 is far likelier than an AI catastrophe."
+   ],
+   "sources": [
+    "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "https://80000hours.org/agi/guide/when",
+    "https://forecastingresearch.substack.com/p/forecasting-major-risks-from-ai",
+    "https://forecastingresearch.substack.com/p/leap-wave-8-ai-timelines",
+    "https://forecastingresearch.substack.com/p/expert-and-superforecaster-forecasts",
+    "https://forecastingresearch.substack.com/p/forecasting-the-economic-effects-of-ai",
+    "https://forecastingresearch.substack.com/p/forecasting-biosecurity-risks-from",
+    "https://www.lesswrong.com/posts/ZPSsmRH5oMwLPXys4/q2-5-2026-timelines-update-uplift-and-revenue",
+    "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift?open=false",
+    "https://opennuclear.org/open-nuclear-network/publication/can-humanity-achieve-century-nuclear-peace",
+    "https://opennuclear.org/sites/default/files/2024-10/ForecastingNuclearRisk_241029.pdf",
+    "https://www.atlanticcouncil.org/content-series/atlantic-council-strategy-paper-series/welcome-to-2036/",
+    "https://carnegieendowment.org/programs/nuclear-policy/proliferation-news/proliferation-news-december-17-2026",
+    "https://carnegieendowment.org/programs/nuclear-policy/proliferation-news/proliferation-news-december-3-2026",
+    "https://www.aljazeera.com/news/2026/12/8/iran-reaffirms-nuclear-red-lines-amid-calls-for-diplomacy",
+    "https://aljazeera.com/news/2026/7/22/unprecedented-openai-says-ai-models-autonomously-hacked-another-company",
+    "https://www.mishcon.com/news/when-the-sandbox-wasnt-a-sandbox-what-the-2026-ai-containment-failures-mean-for-defenders",
+    "https://thebulletin.org/2026/09/newly-created-viruses-are-a-warning-we-still-have-a-window-to-stop-ai-enabled-bioweapons/",
+    "https://www.anthropic.com/institute/recursive-self-improvement",
+    "https://anthropic.com/research/economic-index-december-2026-report",
+    "https://safe.ai/blog/significant-increase-in-digital-labor-automation",
+    "https://blog.pebblous.ai/report/remote-labor-index-denominator-2026-11/en/",
+    "https://yage.ai/share/expert-ai-forecast-scoreboard-en-20260930.html",
+    "https://fortune.com/2026/12/20/the-race-to-build-ai-is-turning-into-a-race-to-keep-it-in-check/",
+    "https://www.uscc.gov/sites/default/files/2026-11/Chapter_9--Taiwan_A_Crucial_Window_for_a_Critical_Partner.pdf",
+    "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/02/12/china-could-overtake-the-us-economically---and-still-risk-war-in-taiwan-strait-survey",
+    "https://www.gu.se/en/news/democratic-backsliding-reaches-western-democracies-with-us-decline-unprecedented",
+    "https://247wallst.com/investing/2026/09/13/robots-everywhere-goldman-sachs-now-sees-6-5-million-humanoid-robots-by-2035/"
+   ],
+   "strait": {
+    "alone": 0.63,
+    "joined": 0.19,
+    "chips": 0.11,
+    "reasons": [
+     "In the one CSIS wargame where Taiwan fights alone, Chinese troops take Taipei after ten weeks and the result is never in doubt (CSIS, The First Battle of the Next War, 2023, read in full text).",
+     "Strong sides win less often than their strength suggests: about 71.5 percent of 200 unequal wars from 1800 to 2003, but only about 49 percent from 1950 to 1999 (Arreguin-Toft, How the Weak Win Wars, seen only as a search summary).",
+     "I put the lone case well below the wargame because a war with 1,000 battle deaths can also be a blockade, a missile campaign or a fight for the small islands that ends in a truce; this is my own judgment, helped by the failed Kinmen landing of 1949 and the successful Hainan landing of 1950 (Jamestown Foundation, seen only as a search summary).",
+     "With the United States fighting, none of the three base games or the pessimistic games gave China a clear success, and only three pessimistic ones leaned its way (CSIS, 2023); I go up to 0.19 because those games are set in 2026, most stopped after a few weeks, and China may be stronger by 2050, which is my own judgment.",
+     "Most experts asked by CSIS in late 2023 doubted that Taiwan could hold out against a blockade for more than three months without American help, so surrender without a full conquest is a real path (CSIS China Power survey, seen only as a search summary).",
+     "A Council on Foreign Relations article holds that China could not run Taiwan's chip plants after seizing them (seen only as a search summary); I found no published figure for exports after a takeover, so 0.11 is my own average of many cases near zero and a few where the island gives in with its plants whole."
+    ],
+    "sources": [
+     "https://www.naval.com.br/blog/wp-content/uploads/2023/01/Wargaming-a-chinese-invasion-of-Taiwan.pdf",
+     "https://assets.cambridge.org/97805215/48694/excerpt/9780521548694_excerpt.pdf",
+     "https://jamestown.org/program/amphibious-operations-lessons-past-campaigns-todays-pla/",
+     "https://chinapower.csis.org/surveying-experts-us-and-taiwan-views-china-approach-taiwan-2024/",
+     "https://www.cfr.org/articles/will-chinas-reliance-taiwanese-chips-prevent-war"
+    ]
+   },
+   "wrong": [
+    {
+     "reason": 4,
+     "text": "The superforecasters of 2022 gave 4% by 2030, not by 2050."
+    }
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "panel": "AI experts of 2026",
+   "people": "205 to 330 experts",
+   "asked": "2026",
+   "paths": {
+    "stall": 0.2,
+    "steady": 0.1995,
+    "fast": 0.3705,
+    "explosive": 0.23
+   },
+   "remoteWork": {
+    "steady": 2077,
+    "fast": 2051,
+    "explosive": 2032
+   },
+   "growthBoost": {
+    "steady": 1.2,
+    "fast": 2.2,
+    "explosive": 3.7,
+    "yearsToPeak": 12
+   },
+   "robots": {
+    "steady": 2078,
+    "fast": 2054,
+    "explosive": 2043
+   },
+   "lossOfControl": {
+    "steady": 0.022,
+    "fast": 0.0549,
+    "explosive": 0.1099,
+    "terminal": 0.35,
+    "least": 0.1
+   },
+   "misuse": {
+    "steady": 0.28,
+    "fast": 0.4,
+    "explosive": 0.5
+   },
+   "nuclearUse": 0.007,
+   "nuclearScale": {
+    "few": 0.6869,
+    "regional": 0.1717,
+    "general": 0.1414
+   },
+   "engineeredPandemic": {
+    "now": 0.0016,
+    "later": 0.0025
+   },
+   "taiwan": 0.24,
+   "strait": {
+    "alone": 0.66,
+    "joined": 0.22,
+    "chips": 0.11
+   },
+   "says": {
+    "timing": {
+     "before2100": 0.8,
+     "years": [
+      [
+       0.05,
+       2030
+      ],
+      [
+       0.25,
+       2039
+      ],
+      [
+       0.5,
+       2050
+      ],
+      [
+       0.75,
+       2065
+      ],
+      [
+       0.95,
+       2090
+      ]
+     ]
+    },
+    "growth": {
+     "all": 3,
+     "steady": 2.5,
+     "fast": 3.5,
+     "explosive": 5
+    },
+    "year": 2026
+   },
+   "reasons": [
+    "They give 80 chances in 100 to AGI before 2100, half of that by 2050, and 23 in 100 to rapid progress by 2030.",
+    "Growth is that of the experts Karger and others asked on the same three paces.",
+    "Biosecurity experts asked in 2025 give 3 chances in 100 to a man-made epidemic of 10 million deaths before 2045."
+   ],
+   "silent": [
+    "terminal",
+    "nuclear",
+    "madeLater",
+    "robots",
+    "misuse",
+    "taiwan"
+   ],
+   "sources": [
+    {
+     "title": "LEAP, wave 8, April and May 2026, Forecasting Research Institute",
+     "url": "https://leap.forecastingresearch.org/reports/wave8",
+     "quote": "Most experts expect “AGI” before 2100"
+    },
+    {
+     "title": "LEAP, wave 9, May and June 2026, Forecasting Research Institute",
+     "url": "https://leap.forecastingresearch.org/reports/wave9",
+     "quote": "a probability of 0.3% by 2030, 2% by 2050, and 5% by 2100"
+    },
+    {
+     "title": "Karger and others 2026, Federal Reserve Bank of Chicago",
+     "url": "https://doi.org/10.21033/wp-2026-07",
+     "quote": "economists forecast GDP growth of 3.5%"
+    },
+    {
+     "title": "Forecasting the Risk of a Large-Scale Human-Caused Epidemic, Forecasting Research Institute",
+     "url": "https://forecastingresearch.substack.com/p/forecasting-the-risk-of-a-large-scale",
+     "quote": "The median expert forecasts a 3% chance of a large-scale human-caused epidemic"
+    }
+   ]
+  },
+  {
+   "panel": "Superforecasters of 2026",
+   "people": "54 to 59 superforecasters",
+   "asked": "2026",
+   "paths": {
+    "stall": 0.2,
+    "steady": 0.396,
+    "fast": 0.264,
+    "explosive": 0.14
+   },
+   "remoteWork": {
+    "steady": 2063,
+    "fast": 2039,
+    "explosive": 2031
+   },
+   "growthBoost": {
+    "steady": 1.1,
+    "fast": 1.5,
+    "explosive": 2.1,
+    "yearsToPeak": 12
+   },
+   "robots": {
+    "steady": 2078,
+    "fast": 2054,
+    "explosive": 2043
+   },
+   "lossOfControl": {
+    "steady": 0.021,
+    "fast": 0.0315,
+    "explosive": 0.0525,
+    "terminal": 0.35,
+    "least": 0.1
+   },
+   "misuse": {
+    "steady": 0.28,
+    "fast": 0.4,
+    "explosive": 0.5
+   },
+   "nuclearUse": 0.007,
+   "nuclearScale": {
+    "few": 0.6869,
+    "regional": 0.1717,
+    "general": 0.1414
+   },
+   "engineeredPandemic": {
+    "now": 0.00106,
+    "later": 0.0025
+   },
+   "taiwan": 0.24,
+   "strait": {
+    "alone": 0.66,
+    "joined": 0.22,
+    "chips": 0.11
+   },
+   "says": {
+    "timing": {
+     "before2100": 0.8,
+     "years": [
+      [
+       0.05,
+       2030
+      ],
+      [
+       0.25,
+       2036
+      ],
+      [
+       0.5,
+       2047
+      ],
+      [
+       0.75,
+       2062
+      ],
+      [
+       0.95,
+       2090
+      ]
+     ]
+    },
+    "growth": {
+     "all": 2.5,
+     "steady": 2.4,
+     "fast": 2.8,
+     "explosive": 3.4
+    },
+    "year": 2026
+   },
+   "reasons": [
+    "They give 80 chances in 100 to AGI before 2100, half of that by 2047, and 14 in 100 to rapid progress by 2030.",
+    "Superforecasters asked in 2025 give 2 chances in 100 to a man-made epidemic of 10 million deaths before 2045."
+   ],
+   "silent": [
+    "terminal",
+    "nuclear",
+    "madeLater",
+    "robots",
+    "misuse",
+    "taiwan"
+   ],
+   "sources": [
+    {
+     "title": "LEAP, wave 8, April and May 2026, Forecasting Research Institute",
+     "url": "https://leap.forecastingresearch.org/reports/wave8",
+     "quote": "Most experts expect “AGI” before 2100"
+    },
+    {
+     "title": "LEAP, wave 9, May and June 2026, Forecasting Research Institute",
+     "url": "https://leap.forecastingresearch.org/reports/wave9",
+     "quote": "a probability of 0.3% by 2030, 2% by 2050, and 5% by 2100"
+    },
+    {
+     "title": "Karger and others 2026, Federal Reserve Bank of Chicago",
+     "url": "https://doi.org/10.21033/wp-2026-07",
+     "quote": "economists forecast GDP growth of 3.5%"
+    },
+    {
+     "title": "Forecasting the Risk of a Large-Scale Human-Caused Epidemic, Forecasting Research Institute",
+     "url": "https://forecastingresearch.substack.com/p/forecasting-the-risk-of-a-large-scale",
+     "quote": "The median expert forecasts a 3% chance of a large-scale human-caused epidemic"
+    }
+   ]
+  },
+  {
+   "panel": "Economists of 2026",
+   "people": "49 to 69 economists",
+   "asked": "2025 and 2026",
+   "paths": {
+    "stall": 0.4,
+    "steady": 0.23,
+    "fast": 0.23,
+    "explosive": 0.14
+   },
+   "remoteWork": {
+    "steady": 2073,
+    "fast": 2049,
+    "explosive": 2031
+   },
+   "growthBoost": {
+    "steady": 0.7,
+    "fast": 1.5,
+    "explosive": 2.2,
+    "yearsToPeak": 12
+   },
+   "robots": {
+    "steady": 2078,
+    "fast": 2054,
+    "explosive": 2043
+   },
+   "lossOfControl": {
+    "steady": 0.0189,
+    "fast": 0.0503,
+    "explosive": 0.1006,
+    "terminal": 0.35,
+    "least": 0.1
+   },
+   "misuse": {
+    "steady": 0.28,
+    "fast": 0.4,
+    "explosive": 0.5
+   },
+   "nuclearUse": 0.007,
+   "nuclearScale": {
+    "few": 0.6869,
+    "regional": 0.1717,
+    "general": 0.1414
+   },
+   "engineeredPandemic": {
+    "now": 0.0015,
+    "later": 0.0025
+   },
+   "taiwan": 0.24,
+   "strait": {
+    "alone": 0.66,
+    "joined": 0.22,
+    "chips": 0.11
+   },
+   "says": {
+    "timing": {
+     "before2100": 0.6,
+     "years": [
+      [
+       0.05,
+       2030
+      ],
+      [
+       0.25,
+       2040
+      ],
+      [
+       0.5,
+       2052
+      ],
+      [
+       0.75,
+       2069
+      ],
+      [
+       0.95,
+       2091
+      ]
+     ]
+    },
+    "growth": {
+     "all": 2.5,
+     "steady": 2,
+     "fast": 2.8,
+     "explosive": 3.5
+    },
+    "year": 2026
+   },
+   "reasons": [
+    "They give 60 chances in 100 to AGI before 2100, half of that by 2052, and 14 in 100 to rapid progress by 2030.",
+    "Their chance of a catastrophe if progress is rapid is not printed. It is taken as twice that of moderate progress, as for all experts."
+   ],
+   "silent": [
+    "terminal",
+    "nuclear",
+    "made",
+    "robots",
+    "misuse",
+    "taiwan"
+   ],
+   "sources": [
+    {
+     "title": "Karger and others 2026, Federal Reserve Bank of Chicago",
+     "url": "https://doi.org/10.21033/wp-2026-07",
+     "quote": "economists forecast GDP growth of 3.5%"
+    },
+    {
+     "title": "LEAP, wave 8, April and May 2026, Forecasting Research Institute",
+     "url": "https://leap.forecastingresearch.org/reports/wave8",
+     "quote": "Most experts expect “AGI” before 2100"
+    },
+    {
+     "title": "LEAP, wave 9, May and June 2026, Forecasting Research Institute",
+     "url": "https://leap.forecastingresearch.org/reports/wave9",
+     "quote": "a probability of 0.3% by 2030, 2% by 2050, and 5% by 2100"
+    }
+   ]
+  },
+  {
+   "panel": "Superforecasters of 2022",
+   "people": "37 to 88 superforecasters",
+   "asked": "2022",
+   "paths": {
+    "stall": 0.2,
+    "steady": 0.396,
+    "fast": 0.264,
+    "explosive": 0.14
+   },
+   "remoteWork": {
+    "steady": 2063,
+    "fast": 2039,
+    "explosive": 2031
+   },
+   "growthBoost": {
+    "steady": 1.1,
+    "fast": 1.5,
+    "explosive": 2.1,
+    "yearsToPeak": 12
+   },
+   "robots": {
+    "steady": 2078,
+    "fast": 2054,
+    "explosive": 2043
+   },
+   "lossOfControl": {
+    "steady": 0.0187,
+    "fast": 0.028,
+    "explosive": 0.0466,
+    "terminal": 0.178,
+    "least": 0.1
+   },
+   "misuse": {
+    "steady": 0.28,
+    "fast": 0.4,
+    "explosive": 0.5
+   },
+   "nuclearUse": 0.00509,
+   "nuclearScale": {
+    "few": 0.6984,
+    "regional": 0.1746,
+    "general": 0.127
+   },
+   "engineeredPandemic": {
+    "now": 0.00194,
+    "later": 0.00185
+   },
+   "taiwan": 0.24,
+   "strait": {
+    "alone": 0.66,
+    "joined": 0.22,
+    "chips": 0.11
+   },
+   "says": {
+    "timing": {
+     "before2100": 0.8,
+     "years": [
+      [
+       0.05,
+       2030
+      ],
+      [
+       0.25,
+       2036
+      ],
+      [
+       0.5,
+       2047
+      ],
+      [
+       0.75,
+       2062
+      ],
+      [
+       0.95,
+       2090
+      ]
+     ]
+    },
+    "growth": {
+     "all": 2.5,
+     "steady": 2.4,
+     "fast": 2.8,
+     "explosive": 3.4
+    },
+    "year": 2026
+   },
+   "reasons": [
+    "Their chance that AI kills a tenth of people by 2100 is 2.13 in 100, and that it ends humanity 0.38.",
+    "A made pathogen kills over 1% of people by 2050 with 1.5 chances in 100, and by 2100 with 4.",
+    "Their dates for AI are from 2022: they put the gold medal of the mathematical olympiad in 2035, and AI took it in 2025. Dates, paces and growth are those of the superforecasters of 2026."
+   ],
+   "silent": [
+    "robots",
+    "misuse",
+    "taiwan"
+   ],
+   "sources": [
+    {
+     "title": "Existential Risk Persuasion Tournament 2022, Forecasting Research Institute",
+     "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+     "quote": "predicted a 9% chance of catastrophe and a 1% chance of extinction"
+    },
+    {
+     "title": "LEAP, wave 8, April and May 2026, Forecasting Research Institute",
+     "url": "https://leap.forecastingresearch.org/reports/wave8",
+     "quote": "Most experts expect “AGI” before 2100"
+    },
+    {
+     "title": "LEAP, wave 9, May and June 2026, Forecasting Research Institute",
+     "url": "https://leap.forecastingresearch.org/reports/wave9",
+     "quote": "a probability of 0.3% by 2030, 2% by 2050, and 5% by 2100"
+    },
+    {
+     "title": "Karger and others 2026, Federal Reserve Bank of Chicago",
+     "url": "https://doi.org/10.21033/wp-2026-07",
+     "quote": "economists forecast GDP growth of 3.5%"
+    }
+   ]
+  },
+  {
+   "panel": "Risk experts of 2022",
+   "people": "13 to 29 experts",
+   "asked": "2022",
+   "paths": {
+    "stall": 0.2,
+    "steady": 0.1995,
+    "fast": 0.3705,
+    "explosive": 0.23
+   },
+   "remoteWork": {
+    "steady": 2077,
+    "fast": 2051,
+    "explosive": 2032
+   },
+   "growthBoost": {
+    "steady": 1.2,
+    "fast": 2.2,
+    "explosive": 3.7,
+    "yearsToPeak": 12
+   },
+   "robots": {
+    "steady": 2078,
+    "fast": 2054,
+    "explosive": 2043
+   },
+   "lossOfControl": {
+    "steady": 0.0527,
+    "fast": 0.1318,
+    "explosive": 0.2636,
+    "terminal": 0.25,
+    "least": 0.1
+   },
+   "misuse": {
+    "steady": 0.28,
+    "fast": 0.4,
+    "explosive": 0.5
+   },
+   "nuclearUse": 0.00639,
+   "nuclearScale": {
+    "few": 0.6517,
+    "regional": 0.1629,
+    "general": 0.1854
+   },
+   "engineeredPandemic": {
+    "now": 0.0118,
+    "later": 0.00166
+   },
+   "taiwan": 0.24,
+   "strait": {
+    "alone": 0.66,
+    "joined": 0.22,
+    "chips": 0.11
+   },
+   "says": {
+    "timing": {
+     "before2100": 0.8,
+     "years": [
+      [
+       0.05,
+       2030
+      ],
+      [
+       0.25,
+       2039
+      ],
+      [
+       0.5,
+       2050
+      ],
+      [
+       0.75,
+       2065
+      ],
+      [
+       0.95,
+       2090
+      ]
+     ]
+    },
+    "growth": {
+     "all": 3,
+     "steady": 2.5,
+     "fast": 3.5,
+     "explosive": 5
+    },
+    "year": 2026
+   },
+   "reasons": [
+    "Their chance that AI kills a tenth of people by 2100 is 12 in 100, and that it ends humanity 3.",
+    "A made pathogen kills over 1% of people by 2050 with 8 chances in 100, and by 2100 with 10.25.",
+    "Their dates for AI are from 2022 as well: dates, paces and growth are those of the experts of 2026."
+   ],
+   "silent": [
+    "robots",
+    "misuse",
+    "taiwan"
+   ],
+   "sources": [
+    {
+     "title": "Existential Risk Persuasion Tournament 2022, Forecasting Research Institute",
+     "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+     "quote": "a 20% chance of catastrophe and a 6% chance of human extinction by 2100"
+    },
+    {
+     "title": "LEAP, wave 8, April and May 2026, Forecasting Research Institute",
+     "url": "https://leap.forecastingresearch.org/reports/wave8",
+     "quote": "Most experts expect “AGI” before 2100"
+    },
+    {
+     "title": "LEAP, wave 9, May and June 2026, Forecasting Research Institute",
+     "url": "https://leap.forecastingresearch.org/reports/wave9",
+     "quote": "a probability of 0.3% by 2030, 2% by 2050, and 5% by 2100"
+    },
+    {
+     "title": "Karger and others 2026, Federal Reserve Bank of Chicago",
+     "url": "https://doi.org/10.21033/wp-2026-07",
+     "quote": "economists forecast GDP growth of 3.5%"
+    }
+   ]
+  }
+ ]
+}

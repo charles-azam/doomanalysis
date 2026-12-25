@@ -1,0 +1,2391 @@
+{
+  "iso3": "AUT",
+  "name": "Austria",
+  "asOf": "2026-12-23",
+  "summary": "Austria is rich, calm and governed by a compromise: three parties that came second, third and fourth keep out the one that came first. The Freedom Party is now at almost 40 percent in the polls. Around that question turn the others, from a headscarf ban before the judges and a deficit nobody wants to own, to a neutrality that everyone praises and defines differently. Attacks by jihadists and the far right are rare but no longer unthinkable. The summer of 2026 was the hottest on record and killed about a thousand people, and the glaciers are leaving.",
+  "government": {
+    "system": "Federal parliamentary republic with a directly elected president and proportional elections",
+    "since": 2025,
+    "lastElection": 2024,
+    "nextElection": 2029,
+    "everyYears": 5,
+    "rules": "AUT:oevp"
+  },
+  "blocs": [
+    {
+      "actor": "AUT:fpoe",
+      "share": 0.288,
+      "year": 2024,
+      "source": 3
+    },
+    {
+      "actor": "AUT:oevp",
+      "share": 0.263,
+      "year": 2024,
+      "source": 3
+    },
+    {
+      "actor": "AUT:spoe",
+      "share": 0.211,
+      "year": 2024,
+      "source": 3
+    },
+    {
+      "actor": "AUT:neos",
+      "share": 0.091,
+      "year": 2024,
+      "source": 3
+    },
+    {
+      "actor": "AUT:greens",
+      "share": 0.082,
+      "year": 2024,
+      "source": 3
+    },
+    {
+      "actor": "AUT:kpoe",
+      "share": 0.024,
+      "year": 2024,
+      "source": 3
+    }
+  ],
+  "actors": [
+    {
+      "id": "AUT:government",
+      "name": "Federal Government of Austria",
+      "short": "Austrian government",
+      "kind": "institution",
+      "base": "A majority in the National Council made of the People’s Party, the Social Democrats and NEOS, and the ministries in Vienna",
+      "aim": "To hold three parties together until 2029, bring the deficit down, cut asylum numbers and rearm without leaving neutrality",
+      "status": "In office since 3 March 2025 under Christian Stocker (ÖVP), the first government of three parties since 1947. In December 2026 it got longer military service through the National Council with the votes of the Freedom Party; the deficit is still about 4 percent of GDP.",
+      "since": 2025,
+      "weight": 8,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        0,
+        80,
+        2
+      ]
+    },
+    {
+      "id": "AUT:president",
+      "name": "Federal President (Bundespräsident)",
+      "short": "Federal President",
+      "kind": "institution",
+      "base": "A direct vote of the whole country every six years",
+      "aim": "To appoint governments that keep to the constitution, and to stand above the parties",
+      "status": "Alexander Van der Bellen, in office since 2017, may not stand again; the next election is due in 2028. The president appoints the chancellor and could dismiss the government, a power almost never used.",
+      "since": 1920,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        74,
+        73
+      ]
+    },
+    {
+      "id": "AUT:fpoe",
+      "name": "Freedom Party of Austria (FPÖ)",
+      "short": "Freedom Party",
+      "kind": "party",
+      "base": "Workers, small towns and voters angry about immigration, prices and the Covid rules; strong in every state and second even in Vienna",
+      "aim": "The chancellery, an end to asylum by emergency law, fewer powers for the EU and strict neutrality",
+      "status": "First in 2024 with 28.8 percent and at 38 to 40 percent in the polls of December 2026. It leads Styria and shares power in four more states.",
+      "since": 1956,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 57,
+        "unit": "of 183 seats in the National Council",
+        "year": 2024,
+        "source": 3
+      },
+      "sources": [
+        3,
+        4,
+        5,
+        6,
+        34
+      ]
+    },
+    {
+      "id": "AUT:oevp",
+      "name": "Austrian People’s Party (ÖVP)",
+      "short": "People’s Party",
+      "kind": "party",
+      "base": "The countryside and the more Catholic states, farmers, business owners and civil servants, organised in nine state branches",
+      "aim": "To keep the chancellery and the states it governs, with lower taxes and firm rules on migration",
+      "status": "It holds the chancellery with 18 to 21 percent in the polls. Its state branches decide for themselves whether to govern with the Freedom Party; four do as the larger partner, one as the smaller. In October 2026 Tyrol’s branch created a membership of its own, to stand apart from the federal party.",
+      "since": 1945,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 51,
+        "unit": "of 183 seats in the National Council",
+        "year": 2024,
+        "source": 3
+      },
+      "sources": [
+        3,
+        7,
+        4,
+        6,
+        75
+      ]
+    },
+    {
+      "id": "AUT:spoe",
+      "name": "Social Democratic Party of Austria (SPÖ)",
+      "short": "Social Democrats",
+      "kind": "party",
+      "base": "Vienna, Burgenland, the unions, pensioners and tenants of public housing",
+      "aim": "To defend pensions, wages and rent rules inside the government, and to keep Vienna",
+      "status": "It is changing leaders. Andreas Babler hands over in early 2027 and a congress in spring chooses the next chair, with the party at 16 to 18 percent.",
+      "since": 1889,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 41,
+        "unit": "of 183 seats in the National Council",
+        "year": 2024,
+        "source": 3
+      },
+      "sources": [
+        3,
+        8,
+        4
+      ]
+    },
+    {
+      "id": "AUT:neos",
+      "name": "NEOS – The New Austria and Liberal Forum",
+      "short": "NEOS",
+      "kind": "party",
+      "base": "Graduates, the self-employed and city voters",
+      "aim": "Pension reform, better schools, a stronger Europe and less public money for parties",
+      "status": "In federal government for the first time since 2025. In December 2026 it refused to repair the law on reading suspects’ messages after judges struck part of it down.",
+      "since": 2012,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 18,
+        "unit": "of 183 seats in the National Council",
+        "year": 2024,
+        "source": 3
+      },
+      "sources": [
+        3,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "AUT:greens",
+      "name": "The Greens – The Green Alternative",
+      "short": "Greens",
+      "kind": "party",
+      "base": "City voters, students and environmental groups",
+      "aim": "Climate neutrality, protection of rivers and wetlands, and open government",
+      "status": "Back in opposition since 2025 and recovering, at 12 to 13 percent. Burgenland is the only state they help to govern.",
+      "since": 1986,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 16,
+        "unit": "of 183 seats in the National Council",
+        "year": 2024,
+        "source": 3
+      },
+      "sources": [
+        3,
+        11,
+        4
+      ]
+    },
+    {
+      "id": "AUT:kpoe",
+      "name": "Communist Party of Austria (KPÖ)",
+      "short": "Communists",
+      "kind": "party",
+      "base": "Tenants in Graz and Salzburg, whom its councillors help with rent, bills and landlords",
+      "aim": "Cheap housing, and a return to the National Council after an absence that began in 1959",
+      "status": "It came first again in Graz in June 2026 with 35.7 percent and provides the mayor. Nationally it stands at about 3 percent, below the threshold.",
+      "since": 1918,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 35.7,
+        "unit": "percent of the vote in Graz",
+        "year": 2026,
+        "source": 12
+      },
+      "sources": [
+        12,
+        4,
+        90,
+        91
+      ]
+    },
+    {
+      "id": "AUT:states",
+      "name": "The nine federal states and their governors",
+      "short": "State governors",
+      "kind": "regional government",
+      "base": "State parliaments, hospitals, building law and the state branches of the parties",
+      "aim": "To keep their money and their powers in any reform",
+      "status": "Styria has had a Freedom Party governor since December 2024. The federation and the states agreed in 2026 on a health reform with 75 specialist centres by 2040, while the budgets of states and towns remain a risk for the national deficit.",
+      "since": 1920,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 5,
+        "unit": "of 9 state governments include the Freedom Party",
+        "year": 2026,
+        "source": 6
+      },
+      "sources": [
+        6,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "AUT:court",
+      "name": "Constitutional Court (Verfassungsgerichtshof)",
+      "short": "Constitutional Court",
+      "kind": "institution",
+      "base": "The federal constitution, and the parties and citizens who bring laws before it",
+      "aim": "To keep laws within the constitution, whoever has the majority",
+      "status": "It struck down the first headscarf ban in 2020 and parts of the law on reading messages in December 2026. A decision on the second headscarf ban is expected in the first half of 2027.",
+      "since": 1920,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        10,
+        0,
+        16
+      ]
+    },
+    {
+      "id": "AUT:dsn",
+      "name": "Directorate for State Protection and Intelligence (DSN)",
+      "short": "State protection service",
+      "kind": "institution",
+      "base": "The Interior Ministry and the police of the nine states",
+      "aim": "To stop attacks and to catch spies in a city full of embassies",
+      "status": "Set up in December 2021 in place of the former BVT. It searched 129 homes over Islamist activity in 2025 and 277 over far-right offences.",
+      "since": 2021,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "AUT:army",
+      "name": "Austrian Armed Forces (Bundesheer)",
+      "short": "Bundesheer",
+      "kind": "army",
+      "base": "Professional soldiers, conscripts and the militia; it wants 15,000 conscripts a year and finds fewer",
+      "aim": "To be able to defend the country again from 2032, with new air defence and longer training",
+      "status": "The National Council voted in December 2026 to add three months to the six of military service, part of them as militia exercises. The president of the officers’ society resigned over a compromise he found too weak.",
+      "since": 1955,
+      "weight": 4,
+      "arms": 5,
+      "size": {
+        "value": 16000,
+        "unit": "professional soldiers",
+        "year": 2020,
+        "source": 45
+      },
+      "sources": [
+        45,
+        19,
+        1,
+        20,
+        80,
+        81,
+        87
+      ]
+    },
+    {
+      "id": "AUT:oegb",
+      "name": "Austrian Trade Union Federation (ÖGB)",
+      "short": "Trade unions",
+      "kind": "union or business",
+      "base": "Works councils in offices and factories, and unions that sign pay deals for whole industries",
+      "aim": "Pay that keeps up with prices, and no higher pension age",
+      "status": "Union members in public service are pressing for more: in Carinthia they ask for 2.19 percent, the state offers 1, and talks go on after Christmas.",
+      "since": 1945,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 1194029,
+        "unit": "members",
+        "year": 2025,
+        "source": 21
+      },
+      "sources": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "AUT:wko",
+      "name": "Austrian Economic Chamber (WKO)",
+      "short": "Economic Chamber",
+      "kind": "union or business",
+      "base": "Every trading business in the country, which must belong to it by law",
+      "aim": "To shape the laws on taxes, work, trade and schools in the interest of firms",
+      "status": "It speaks for business towards the government and the unions, under a new president since 2025. The Freedom Party and NEOS have long criticised that membership is compulsory.",
+      "since": 1946,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 593639,
+        "unit": "active members",
+        "year": 2024,
+        "source": 78
+      },
+      "sources": [
+        78
+      ]
+    },
+    {
+      "id": "AUT:fiskalrat",
+      "name": "Austrian Fiscal Council (Fiskalrat)",
+      "short": "Fiscal Council",
+      "kind": "institution",
+      "base": "Finance experts sent by the government and by the chambers of business, farming and labour",
+      "aim": "To watch that Austria keeps the EU’s budget rules, and to say so in public when it does not",
+      "status": "In December 2026 it forecast deficits above 3 percent until 2030 and asked for a pension age that follows life expectancy. Three who sit on it, its deputy president among them, put their dissent in writing.",
+      "since": 2013,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        82,
+        83,
+        25,
+        23
+      ]
+    },
+    {
+      "id": "AUT:iggoe",
+      "name": "Islamic Religious Community in Austria (IGGÖ)",
+      "short": "Islamic Community",
+      "kind": "religious body",
+      "base": "Mosque associations and the teachers of Islam in state schools",
+      "aim": "Equal treatment under a law of recognition that goes back to 1912, and an end to the headscarf ban",
+      "status": "A body under public law that supports families who take the ban to court. Not every Muslim group feels represented by it; the Alevis were recognised as a community of their own in 2013.",
+      "since": 1979,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        26,
+        16,
+        40
+      ]
+    },
+    {
+      "id": "AUT:ikg",
+      "name": "Jewish Community of Vienna (Israelitische Kultusgemeinde Wien)",
+      "short": "Jewish Community",
+      "kind": "religious body",
+      "base": "Almost all of organised Jewish life in Austria; it had some 185,000 members before 1938",
+      "aim": "To keep Jewish life in Austria safe and visible, and the memory of the murdered alive",
+      "status": "It provides schooling, care and religious services, and keeps an archive that reaches back to the 17th century. By its own resolution its members are to have no contact with politicians of the Freedom Party.",
+      "since": 1852,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 8000,
+        "unit": "members, roughly",
+        "year": 2026,
+        "source": 77
+      },
+      "sources": [
+        77
+      ]
+    },
+    {
+      "id": "AUT:far-right",
+      "name": "Far-right extremist scene (Identitarian Movement, Division Wien and others)",
+      "short": "Far-right scene",
+      "kind": "movement",
+      "base": "Activists, football hooligans, old neo-Nazi circles and teenagers met online",
+      "aim": "To drive out immigrants and people it does not count as part of the nation, and to end liberal democracy",
+      "status": "The state protection service counted 1,986 far-right acts in 2025, a third more than the year before. Most were propaganda and threats; masked groups also beat men lured to fake meetings.",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 1986,
+        "unit": "far-right acts recorded",
+        "year": 2025,
+        "source": 17
+      },
+      "sources": [
+        17,
+        27
+      ]
+    },
+    {
+      "id": "AUT:jihadists",
+      "name": "Supporters of Islamic State in Austria",
+      "short": "Jihadist cells",
+      "kind": "armed group",
+      "base": "Small online circles, many of their members teenagers",
+      "aim": "To kill in public places and spread fear in the name of Islamic State",
+      "status": "Two men were sentenced in May 2026, one to life for the Villach attack of 2025 and one to 15 years for the plot against a concert in Vienna. The service calls this the highest threat.",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 306,
+        "unit": "Islamist acts recorded",
+        "year": 2025,
+        "source": 17
+      },
+      "sources": [
+        17,
+        28,
+        29
+      ]
+    },
+    {
+      "id": "AUT:slovene-council",
+      "name": "Council of Carinthian Slovenes (Narodni svet koroških Slovencev)",
+      "short": "Slovene Council",
+      "kind": "community organisation",
+      "base": "Slovene-speaking families and associations in the south of Carinthia, close to the Catholic Church",
+      "aim": "Slovene in courts, schools and offices, as the State Treaty of 1955 promises",
+      "status": "One of three organisations that represent the minority. In 2023 they complained together to the European Parliament that Slovene cannot be used at the regional court in Klagenfurt.",
+      "since": 1949,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        72,
+        30,
+        31
+      ]
+    },
+    {
+      "id": "AUT:heimatdienst",
+      "name": "Kärntner Heimatdienst",
+      "short": "Heimatdienst",
+      "kind": "community organisation",
+      "base": "Associations that keep alive the memory of the border fight and plebiscite of 1918 to 1920",
+      "aim": "To speak for Carinthians who see the state as German in language and tradition",
+      "status": "Founded again in 1957, it fought bilingual signs for decades and then, in 2005, agreed on a compromise with two Slovene associations. Since 2022 a politician of the Freedom Party has chaired it; critics point to what its magazine writes about Muslims.",
+      "since": 1957,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        71,
+        31
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "AUT:who-governs",
+      "title": "The Freedom Party and the parties that keep it from the chancellery",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Freedom Party",
+          "actors": [
+            "AUT:fpoe"
+          ]
+        },
+        {
+          "name": "The coalition parties and the Greens",
+          "actors": [
+            "AUT:oevp",
+            "AUT:spoe",
+            "AUT:neos",
+            "AUT:greens"
+          ]
+        }
+      ],
+      "about": "The Freedom Party won the election of 2024 and is far ahead in the polls, yet sits in opposition: its own talks failed, and the parties behind it joined forces. It calls for an end to asylum and for fewer powers for the EU. Its opponents point to its ties with the Identitarians, its record at the Interior Ministry and its views on Russia. Asylum applications are on course to stay below 10,000 in 2026 for the first time since 1997, and the quarrel over them has not got any quieter. The line is blurred, because the People’s Party governs with the Freedom Party in five states.",
+      "regions": [
+        "Vienna",
+        "Styria",
+        "Upper Austria",
+        "Tyrol"
+      ],
+      "since": 1986,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1934,
+          "what": "Four days of fighting between a right-wing government and the Social Democrats left some 350 to 370 dead and ended with the party banned",
+          "source": 33
+        },
+        {
+          "year": 2000,
+          "what": "The People’s Party took the Freedom Party into government; other EU states answered with sanctions, lifted in September",
+          "source": 34
+        },
+        {
+          "year": 2019,
+          "what": "A video filmed on Ibiza brought down another coalition of the two after seventeen months",
+          "source": 34
+        },
+        {
+          "year": 2025,
+          "what": "The Freedom Party was asked to form a government and failed after five weeks of talks with the People’s Party",
+          "source": 34
+        }
+      ],
+      "triggers": [
+        "A coalition that breaks up before 2029",
+        "State elections in Tyrol and Upper Austria in 2027",
+        "The election of a new president in 2028, who will appoint the next chancellor"
+      ],
+      "restraints": [
+        "The two sides already govern together in five states",
+        "A Constitutional Court that both sides use and obey",
+        "A president elected by the people who appoints the government"
+      ],
+      "settlement": "The Freedom Party governs, keeps to the constitution, loses an election and leaves, or it splits in office as it did in 2005.",
+      "rupture": "A Freedom Party government ignores a ruling of the Constitutional Court, or the others change the rules to keep it out, and officials must choose whom to obey.",
+      "share": 0.27,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.63,
+            "bargain": 0.25,
+            "protest": 0.07,
+            "split": 0.05
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.21,
+            "bargain": 0.13,
+            "repress": 0.08,
+            "split": 0.08
+          },
+          "because": "It fights through elections, court cases and inquiries, and has negotiated for power whenever it was offered. Office split it in 2005, when most of its leaders left to found a new party."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.4,
+            "protest": 0.05,
+            "split": 0.05
+          },
+          "high": {
+            "campaign": 0.37,
+            "bargain": 0.28,
+            "protest": 0.2,
+            "split": 0.12,
+            "repress": 0.03
+          },
+          "because": "They answer with coalitions of ever more parties and with inquiries. The People’s Party has several times changed sides, and its state branches do as they please."
+        }
+      ],
+      "sources": [
+        3,
+        4,
+        34,
+        5,
+        6,
+        35,
+        33,
+        73,
+        75,
+        76,
+        10
+      ]
+    },
+    {
+      "id": "AUT:jihad",
+      "title": "Jihadist attackers against the public and the state",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Islamic State supporters",
+          "actors": [
+            "AUT:jihadists"
+          ]
+        },
+        {
+          "name": "State protection service, government and Jewish Community of Vienna",
+          "actors": [
+            "AUT:dsn",
+            "AUT:government",
+            "AUT:ikg"
+          ]
+        }
+      ],
+      "about": "Attackers are few, young and often recruited on a telephone. In Villach in 2025 a man killed a boy of fourteen and wounded five others before a passing motorist, himself from Syria, drove at him and stopped him. Recorded Islamist acts rose from 215 in 2024 to 306 in 2025, more than half of them online. The service also found that members of Hamas had stored guns in Austria that could have been used against Jewish and Israeli places.",
+      "regions": [
+        "Vienna",
+        "Villach"
+      ],
+      "since": 2014,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Islamic State",
+          "iso3": null,
+          "side": 0,
+          "how": "Its propaganda reaches teenagers online; the plot of 2024 against a concert was the work of its followers",
+          "source": 29
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "A gunman who supported Islamic State killed four people in the centre of Vienna on the last evening before a lockdown",
+          "source": 36
+        },
+        {
+          "year": 2024,
+          "what": "Three concerts in Vienna were cancelled after a plot to kill people in the crowd was uncovered",
+          "source": 29
+        },
+        {
+          "year": 2025,
+          "what": "A man stabbed passers-by in Villach, killing a boy of fourteen",
+          "source": 28
+        }
+      ],
+      "triggers": [
+        "A new war in Gaza or around Iran",
+        "An attack elsewhere in Europe that finds imitators",
+        "Prisoners who are released without supervision"
+      ],
+      "restraints": [
+        "Early arrests, often after tips from foreign services",
+        "Bystanders who step in, as one did in Villach",
+        "Very young recruits who talk too much online"
+      ],
+      "settlement": "Islamic State loses its appeal to the young, and the service lowers its warning level and keeps it down.",
+      "rupture": "An attack kills dozens at a Christmas market, a station or a concert, and mobs take revenge on mosques.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "arm": 0.31,
+            "fight": 0.09
+          },
+          "high": {
+            "campaign": 0.42,
+            "arm": 0.36,
+            "fight": 0.22
+          },
+          "because": "Most only spread propaganda. A few collect knives or explosives; attacks came in 2020 and 2025, and a larger one was stopped in 2024."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.62,
+            "campaign": 0.25,
+            "bargain": 0.13
+          },
+          "high": {
+            "repress": 0.84,
+            "campaign": 0.13,
+            "bargain": 0.03
+          },
+          "because": "Raids and quick trials follow each plot; house searches rose from 68 to 129 in a year. In 2025 parliament added a law on reading suspects’ messages."
+        }
+      ],
+      "sources": [
+        17,
+        28,
+        29,
+        36,
+        10
+      ]
+    },
+    {
+      "id": "AUT:far-right-violence",
+      "title": "Far-right violence against minorities and the state",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Far-right scene",
+          "actors": [
+            "AUT:far-right"
+          ]
+        },
+        {
+          "name": "State protection service, government and those attacked",
+          "actors": [
+            "AUT:dsn",
+            "AUT:government",
+            "AUT:iggoe",
+            "AUT:ikg"
+          ]
+        }
+      ],
+      "about": "The Identitarians have carried the word “remigration” from the margin into everyday politics. Beside them, small neo-Nazi groups and online circles attack migrants, Muslims, Jews and gay men. Police counted 1,575 victims of violent hate crime of all kinds in 2025, most often because of origin.",
+      "regions": [
+        "Vienna",
+        "Upper Austria",
+        "Styria"
+      ],
+      "since": 1993,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1995,
+          "what": "A bomb killed four Roma men in Oberwart; the same man had been sending waves of letter bombs since 1993",
+          "source": 37
+        },
+        {
+          "year": 2025,
+          "what": "Thirteen people were arrested over a network that lured gay men and others to meetings, beat them and filmed it",
+          "source": 17
+        }
+      ],
+      "triggers": [
+        "A jihadist attack that is blamed on all migrants",
+        "Trials or bans that make martyrs of leaders",
+        "A government that drops the word extremist from its reports"
+      ],
+      "restraints": [
+        "A strict law against Nazi activity, in force since the 1940s",
+        "Small groups that quarrel and are watched closely",
+        "Police forces that solve about two thirds of the cases"
+      ],
+      "settlement": "The groups lose their young recruits, and the yearly count falls back to where it stood in the early 2020s.",
+      "rupture": "A lone attacker kills many people in a mosque, a synagogue or a refugee home, and others follow.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "protest": 0.37,
+            "campaign": 0.35,
+            "arm": 0.13,
+            "split": 0.11,
+            "fight": 0.04
+          },
+          "high": {
+            "protest": 0.35,
+            "arm": 0.23,
+            "campaign": 0.15,
+            "fight": 0.17,
+            "split": 0.1
+          },
+          "because": "It works with banners, videos and marches and keeps renaming its groups. Beatings are frequent; murders have been rare and the work of men acting alone."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.42,
+            "campaign": 0.4,
+            "bargain": 0.13,
+            "protest": 0.05
+          },
+          "high": {
+            "repress": 0.66,
+            "campaign": 0.2,
+            "protest": 0.11,
+            "bargain": 0.03
+          },
+          "because": "The police searched 277 homes and made 75 arrests in 2025. Communities file complaints, count incidents and hold vigils."
+        }
+      ],
+      "sources": [
+        17,
+        27,
+        37
+      ]
+    },
+    {
+      "id": "AUT:budget",
+      "title": "Who pays: pensions, wages and the deficit",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Unions and Social Democrats",
+          "actors": [
+            "AUT:oegb",
+            "AUT:spoe"
+          ]
+        },
+        {
+          "name": "Economic Chamber, NEOS and the People’s Party",
+          "actors": [
+            "AUT:wko",
+            "AUT:neos",
+            "AUT:oevp"
+          ]
+        }
+      ],
+      "about": "The deficit is about 4 percent of GDP and, on the forecast of the Fiscal Council, stays above the European limit until 2030. Economists want people to work longer and subsidies to shrink; unions answer that prices have been rising faster than pay and that jobs for older workers must come first. Both sides sit in the same government, and in the Fiscal Council itself, where three signed a dissent on the pension age.",
+      "regions": [
+        "Vienna",
+        "Carinthia",
+        "Upper Austria"
+      ],
+      "since": null,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "The Fiscal Council calculated that the yearly gap to be closed would grow from 2.5 to 7 percent of GDP by 2070, mostly because of ageing",
+          "source": 38
+        },
+        {
+          "year": 2026,
+          "what": "The Fiscal Council asked for a retirement age that follows life expectancy; its deputy president and two others put their disagreement in writing",
+          "source": 83
+        }
+      ],
+      "triggers": [
+        "A bill that raises the retirement age",
+        "Pay offers far below inflation in hospitals and offices",
+        "Interest payments that push out other spending"
+      ],
+      "restraints": [
+        "Pay deals signed for whole industries, year after year",
+        "Unions and business sit in the same bodies and know each other",
+        "Older voters decide elections, and every party knows it"
+      ],
+      "settlement": "The parties agree on a later pension age for people now young, with exceptions for hard work, and leave the matter alone for a generation.",
+      "rupture": "A government cuts pensions already being paid, and strikes stop trains, schools and hospitals for weeks.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.67,
+            "campaign": 0.18,
+            "settle": 0.1,
+            "protest": 0.05
+          },
+          "high": {
+            "protest": 0.42,
+            "bargain": 0.4,
+            "campaign": 0.1,
+            "settle": 0.08
+          },
+          "because": "Austrian unions threaten, hold staff meetings and sign. In Carinthia in December 2026 nobody wanted to speak of a strike yet."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.42,
+            "settle": 0.08
+          },
+          "high": {
+            "campaign": 0.42,
+            "bargain": 0.4,
+            "split": 0.08,
+            "settle": 0.1
+          },
+          "because": "They campaign for longer work and lower costs, and then sit down with the unions, as they have for decades. NEOS pushes hardest; the People’s Party has many older voters to lose."
+        }
+      ],
+      "sources": [
+        2,
+        82,
+        83,
+        38,
+        22,
+        15,
+        78,
+        24
+      ]
+    },
+    {
+      "id": "AUT:headscarf",
+      "title": "The headscarf ban in schools",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Government and the four parties that passed the ban",
+          "actors": [
+            "AUT:government",
+            "AUT:oevp",
+            "AUT:spoe",
+            "AUT:neos",
+            "AUT:fpoe"
+          ]
+        },
+        {
+          "name": "Islamic Community and the girls who refuse",
+          "actors": [
+            "AUT:iggoe"
+          ]
+        }
+      ],
+      "about": "Since September 2026 girls under fourteen may not wear an Islamic headscarf at school, and parents can be fined up to 800 euros. Four of the five parties in parliament voted for it, to protect children from pressure; the Greens thought it unconstitutional. The Islamic Community says it singles out one religion, which is why the court struck down a similar law in 2020. A survey found 69 percent for extending the ban to all schoolgirls, but no majority among people under thirty.",
+      "regions": [
+        "Vienna"
+      ],
+      "since": 2019,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "The Constitutional Court struck down a ban for girls up to ten as a breach of equality and religious freedom",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "By December 111 families had been reported for breaking the new ban",
+          "source": 39
+        }
+      ],
+      "triggers": [
+        "The Constitutional Court’s decision, expected in the first half of 2027",
+        "A plan to extend the ban to older pupils and teachers",
+        "A family that would rather leave school than pay"
+      ],
+      "restraints": [
+        "The case is before the Constitutional Court, the road the Islamic Community itself has chosen",
+        "A law on recognised religions that is more than a century old",
+        "Schools that must talk to parents before they report them"
+      ],
+      "settlement": "The court gives a ruling that schools and mosques can live with, and parliament does not try a third time.",
+      "rupture": "The ban is widened to all pupils and teachers, families take children out of school, and someone attacks a pupil or a mosque.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.45,
+            "repress": 0.3,
+            "bargain": 0.2,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.52,
+            "campaign": 0.36,
+            "bargain": 0.12
+          },
+          "because": "It passed a second ban after the first had failed in court, with talks first and fines at the end. The Freedom Party voted for it and asked at once for a ban on teachers’ headscarves too, which failed."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.27,
+            "protest": 0.18
+          },
+          "high": {
+            "protest": 0.48,
+            "campaign": 0.42,
+            "bargain": 0.1
+          },
+          "because": "It goes to court and gives advice to families; the marches have been small, peaceful and organised with other associations."
+        }
+      ],
+      "sources": [
+        16,
+        40,
+        39,
+        0,
+        26,
+        84
+      ]
+    },
+    {
+      "id": "AUT:neutrality",
+      "title": "Russia, rearmament and what neutrality still allows",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "Those who want to rearm with Europe",
+          "actors": [
+            "AUT:army",
+            "AUT:neos",
+            "AUT:oevp"
+          ]
+        },
+        {
+          "name": "Those who see neutrality being given away",
+          "actors": [
+            "AUT:fpoe"
+          ]
+        }
+      ],
+      "about": "Few politicians would touch the neutrality law of 1955, and most citizens want to keep it. The quarrel is over what it allows: sanctions against Russia, support for Ukraine, a seat under a European air shield, a debate on NATO that the foreign minister says could be fruitful. The Freedom Party calls the support for Ukraine and the EU a sell-out and wants a veto on any EU army. On longer military service it voted with the government, and would have gone further. In April 2026 Austria closed its airspace to American aircraft for operations against Iran.",
+      "regions": [
+        "Vienna"
+      ],
+      "since": 2022,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1955,
+          "what": "Parliament declared permanent neutrality on 26 October, after the last occupation troops had left",
+          "source": 41
+        },
+        {
+          "year": 2013,
+          "what": "Voters rejected the end of conscription in a referendum",
+          "source": 42
+        },
+        {
+          "year": 2026,
+          "what": "Austria refused American military aircraft its airspace for operations against Iran",
+          "source": 79
+        },
+        {
+          "year": 2026,
+          "what": "A former intelligence officer was sentenced to more than four years for spying for Russia; the verdict is not final",
+          "source": 43
+        }
+      ],
+      "triggers": [
+        "An attack on a neighbour that is in NATO",
+        "Drones or sabotage traced to Russia",
+        "Too few conscripts to fill the units, so that service grows longer again"
+      ],
+      "restraints": [
+        "A constitutional law that needs two thirds of parliament to change",
+        "A public in which NATO membership has never been popular",
+        "Longer military service, passed with votes from both sides"
+      ],
+      "settlement": "The war in Ukraine ends, service stays as reformed, and a wide majority writes down what neutrality permits.",
+      "rupture": "Austria is asked to help an attacked neighbour, the government says yes without a vote, and the country finds itself divided over a war.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.52,
+            "campaign": 0.4,
+            "settle": 0.08
+          },
+          "high": {
+            "campaign": 0.45,
+            "bargain": 0.38,
+            "repress": 0.1,
+            "split": 0.07
+          },
+          "because": "It moves by commissions and compromise. The reform of 2026 adds three months, partly as militia exercises spread over ten years; the experts had asked for more, and the officers’ president resigned over it."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.72,
+            "bargain": 0.2,
+            "protest": 0.08
+          },
+          "high": {
+            "campaign": 0.55,
+            "protest": 0.35,
+            "bargain": 0.1
+          },
+          "because": "Its deputies walked out when the Ukrainian president spoke in 2023, and it uses the national holiday to campaign on neutrality. In December 2026 its motion for a veto on an EU army found no majority."
+        }
+      ],
+      "sources": [
+        1,
+        80,
+        20,
+        44,
+        41,
+        85,
+        34,
+        42,
+        79,
+        87
+      ]
+    },
+    {
+      "id": "AUT:carinthia",
+      "title": "Slovene rights and old memories in Carinthia",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Slovene organisations",
+          "actors": [
+            "AUT:slovene-council"
+          ]
+        },
+        {
+          "name": "Heimatdienst and the authorities",
+          "actors": [
+            "AUT:heimatdienst",
+            "AUT:government"
+          ]
+        }
+      ],
+      "about": "The south of Carinthia voted to stay with Austria in 1920, and about four in ten of its Slovene speakers voted that way. What was promised to them in return was granted slowly: bilingual signs were torn down in 1972 and settled only in 2011. In July 2025 a large police force entered a partisan memorial over complaints about camping; a commission later found the raid disproportionate and unlawful, and in 2026 a court agreed on one of the identity checks.",
+      "regions": [
+        "Southern Carinthia",
+        "Klagenfurt",
+        "Bad Eisenkappel"
+      ],
+      "since": 1920,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Slovenia",
+          "iso3": "SVN",
+          "side": 0,
+          "how": "Its ambassador asked for a full inquiry after the police raid of 2025",
+          "source": 46
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1972,
+          "what": "Crowds pulled down new bilingual signs across southern Carinthia, in some places in the presence of the police, and the governor resigned",
+          "source": 31
+        },
+        {
+          "year": 2011,
+          "what": "All parties agreed on bilingual signs in 164 places",
+          "source": 31
+        },
+        {
+          "year": 2025,
+          "what": "Police raided the memorial at the Peršmanhof",
+          "source": 46
+        }
+      ],
+      "triggers": [
+        "Another raid or a desecrated memorial",
+        "A cut to bilingual schools",
+        "Speeches at the anniversary of the plebiscite that reopen the old quarrel"
+      ],
+      "restraints": [
+        "The settlement of 2011, written into constitutional law",
+        "An open border and shared work inside the EU",
+        "Old opponents who have worked together since 2005"
+      ],
+      "settlement": "Slovene may be used in every court and office of the region, and the memorial is run jointly.",
+      "rupture": "A government cuts the minority’s rights below the State Treaty, and signs and memorials are attacked again.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.32,
+            "settle": 0.08
+          },
+          "high": {
+            "campaign": 0.48,
+            "protest": 0.32,
+            "bargain": 0.2
+          },
+          "because": "They use courts, petitions and commemorations; after the raid of 2025 people from the camp took the police to the administrative court."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.52,
+            "campaign": 0.33,
+            "settle": 0.12,
+            "repress": 0.03
+          },
+          "high": {
+            "campaign": 0.44,
+            "bargain": 0.28,
+            "protest": 0.16,
+            "repress": 0.12
+          },
+          "because": "They resisted for decades, sometimes against court rulings, and then signed. The ministry itself appointed the commission that criticised its police."
+        }
+      ],
+      "sources": [
+        30,
+        72,
+        71,
+        32,
+        31,
+        46
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "RUS",
+      "about": "Austria was long a bridge to Moscow and a base for its agents. It has expelled eight Russian diplomats since March 2025 and is writing a stricter law on espionage, while its second-largest bank still runs a subsidiary in Russia.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 18
+    },
+    {
+      "iso3": "ITA",
+      "about": "About 2.4 million heavy lorries passed the main toll of the Brenner motorway in 2025. Tyrol holds them back with bans at night, in winter and on certain goods. Italy sued in 2024, and in July 2026 the EU court’s advocate general found all three bans unlawful; the judgment is still to come.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 70
+    },
+    {
+      "iso3": "CZE",
+      "about": "Austria voted against nuclear power in 1978 and has opposed the Czech plant at Temelín, near its border, ever since. Prague plans more reactors there.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 48
+    },
+    {
+      "iso3": "HUN",
+      "about": "Vienna went to the European court over state aid for new reactors at Paks and won in September 2025. Hungary goes on building.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 49
+    },
+    {
+      "iso3": "SVN",
+      "about": "Good neighbours who quarrel over memory: Styria’s government wants a state anthem that sings of land now in Slovenia, and Ljubljana objected.",
+      "rung": 0,
+      "trend": "steady",
+      "source": 13
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.65,
+    "coup": 0.5,
+    "autocracy": 1.2,
+    "growth": 0.92,
+    "because": "No armed group of any size exists, the army is small and under parliament, and opponents share power in the states, so civil war and coups are less likely than even in most rich countries. The risk for democracy is a little higher: a party close to the Identitarians leads the polls by a wide margin and has run the Interior Ministry before, though courts, president and coalition partners stand in its way. The central bank expects growth of only about 1.1 to 1.2 percent a year until 2029, with high energy prices and an ageing workforce."
+  },
+  "economy": {
+    "engines": [
+      "Tourism, with 154 million overnight stays in 2024",
+      "Steel, machinery and vehicle parts for export",
+      "Hydropower, which made 58 percent of the electricity in 2023",
+      "Vienna as a seat of banks and international organisations"
+    ],
+    "weakSpots": [
+      "A deficit of about 4 percent of GDP and debt rising towards 85 percent",
+      "Pensions and health care for an ageing population",
+      "High gas and power prices for industry",
+      "Ski areas that depend on snow below 1,500 metres",
+      "A large bank that still has a subsidiary in Russia"
+    ]
+  },
+  "threads": [
+    {
+      "id": "AUT:headscarf-ruling",
+      "title": "The headscarf ban falls again",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Constitutional Court strikes down headscarf ban for the second time",
+      "aside": "The ministry thanked the judges for the clarity of their reasons and asked how long a third attempt ought to wait.",
+      "earliest": 2027,
+      "latest": 2029,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "settlement"
+      ],
+      "today": "A ban for girls under fourteen has applied since September 2026. The court struck down a similar one in 2020 and is expected to rule in the first half of 2027.",
+      "sources": [
+        16,
+        0
+      ]
+    },
+    {
+      "id": "AUT:tyrol-lorries",
+      "title": "Tyrol loses its night ban on lorries",
+      "kind": "infrastructure",
+      "tone": "bad",
+      "headline": "EU court strikes down Tyrol’s bans on lorries",
+      "aside": "The judgment was read out at ten in the morning. The valley heard it at ten at night.",
+      "earliest": 2027,
+      "latest": 2028,
+      "chance": 0.65,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Tyrol bans heavy lorries at night on 84 kilometres of the Inn valley motorway, on winter Saturdays, and all year for goods that could go by rail. Italy sued in 2024, and the EU court’s advocate general found the bans unlawful in July 2026. In May the authorities had allowed a protest against the traffic that was to close the Brenner motorway for eight hours.",
+      "sources": [
+        70,
+        89,
+        47
+      ]
+    },
+    {
+      "id": "AUT:u5",
+      "title": "Vienna’s missing metro line runs",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Vienna opens the U5, long after the U6",
+      "aside": "For decades the city had counted one, two, three, four, six, and visitors had taken it for a local joke.",
+      "earliest": 2027,
+      "latest": 2033,
+      "chance": 0.94,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Vienna has lines U1, U2, U3, U4 and U6. Routes for a U5 have been proposed since the 1960s, and the line under construction is due by 2032.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "AUT:raiffeisen-russia",
+      "title": "Raiffeisen gets out of Russia",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Raiffeisen gives up its Russian bank",
+      "aside": "The bank had been leaving for so many years that the department in charge of leaving had to be wound up separately.",
+      "earliest": 2027,
+      "latest": 2038,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [],
+      "today": "Raiffeisen Bank International has cut its lending in Russia by about 60 percent since the invasion and sold its bank in Belarus. In mid-2026 it still had about 8,100 staff and 2.8 million customers in Russia, more than any other Western bank.",
+      "sources": [
+        51
+      ]
+    },
+    {
+      "id": "AUT:freedom-chancellor",
+      "title": "The Freedom Party names a chancellor",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "President swears in the first chancellor from the Freedom Party",
+      "aside": "The ceremony took nine minutes. The protocol office described the president’s expression as constitutional.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.5,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The party won the election of 2024 with 28.8 percent, failed to form a government in 2025 and stood at 38 to 40 percent in December 2026. The next election is due by 2029.",
+      "sources": [
+        4,
+        34
+      ],
+      "power": {
+        "to": [
+          "AUT:fpoe"
+        ]
+      }
+    },
+    {
+      "id": "AUT:imperial-record",
+      "title": "Vienna outgrows its empire",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "More people live in Vienna than under the emperor",
+      "aside": "The city had been built to run an empire. It now had only itself to run, which the town hall described as the harder job.",
+      "earliest": 2029,
+      "latest": 2042,
+      "chance": 0.78,
+      "needs": [],
+      "stops": [
+        "war",
+        "autocracy"
+      ],
+      "today": "Vienna had 2,083,630 people in 1910 and 2,040,914 in 2026, after falling to 1.48 million in 1988.",
+      "sources": [
+        52
+      ]
+    },
+    {
+      "id": "AUT:new-year-conductor",
+      "title": "A woman conducts the New Year’s Concert",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "A woman conducts the New Year’s Concert for the first time",
+      "aside": "The orchestra explained that it had only ever been a matter of finding the right date.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.88,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Every conductor from the first concert in 1939 to the one announced for 2027 has been a man. The orchestra chooses a new one each year.",
+      "sources": [
+        53
+      ]
+    },
+    {
+      "id": "AUT:broadcaster",
+      "title": "The public broadcaster is cut down",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "Parliament ends the household fee and closes two ORF channels",
+      "aside": "The channel that remained showed skiing, the New Year’s Concert and an old police series, and lost hardly a viewer.",
+      "earliest": 2029,
+      "latest": 2044,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "boom"
+      ],
+      "today": "Every household pays 15.30 euros a month, frozen until the end of 2029. In September 2026 the coalition began to discuss a reform: the People’s Party floated money from the budget instead, the Social Democrats object, and the Freedom Party wants the fee gone.",
+      "sources": [
+        54,
+        55
+      ]
+    },
+    {
+      "id": "AUT:february-wreath",
+      "title": "One wreath for February 1934",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Old enemies lay a single wreath for the dead of February",
+      "aside": "Agreeing on the order of speakers had taken four months. The text itself was settled in an afternoon.",
+      "earliest": 2034,
+      "latest": 2034,
+      "chance": 0.5,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "Some 350 to 370 people died in four days of fighting in February 1934. The heirs of the two camps, the People’s Party and the Social Democrats, have marked the day together only twice since the war, in 1964 and 2014.",
+      "sources": [
+        33,
+        88,
+        0
+      ]
+    },
+    {
+      "id": "AUT:brenner-tunnel",
+      "title": "The Brenner Base Tunnel opens",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Trains run under the Brenner",
+      "aside": "The opening had been announced for several earlier years, each time by a minister in a helmet, though never by the same minister.",
+      "earliest": 2034,
+      "latest": 2042,
+      "chance": 0.93,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "once": "Brenner tunnel",
+      "today": "The main tubes met under the border in July 2026. The opening has slipped from 2028 to 2032 and then to 2034, and the cost has reached 11.7 billion euros. About 2.4 million heavy lorries took the motorway over the pass in 2025.",
+      "sources": [
+        56,
+        70
+      ]
+    },
+    {
+      "id": "AUT:pension-age",
+      "title": "Retirement at sixty-seven",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Parliament raises the retirement age to sixty-seven",
+      "aside": "The Fiscal Council welcomed the vote and, in the same press release, asked for sixty-nine.",
+      "earliest": 2029,
+      "latest": 2050,
+      "chance": 0.7,
+      "needs": [
+        "ageing"
+      ],
+      "stops": [
+        "boom"
+      ],
+      "today": "Men retire at sixty-five, and women’s age is rising to the same by 2033. In December 2026 the Fiscal Council asked for an age that follows life expectancy, against a written dissent. It expects the yearly gap in public finances to reach 7 percent of GDP by 2070, mostly through ageing.",
+      "sources": [
+        82,
+        83,
+        38
+      ]
+    },
+    {
+      "id": "AUT:last-fax",
+      "title": "The state sends its last fax",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Last official fax sent in Austria",
+      "aside": "It was addressed to the office that had ordered the machines switched off, and the line was engaged.",
+      "earliest": 2031,
+      "latest": 2054,
+      "chance": 0.85,
+      "needs": [],
+      "stops": [],
+      "today": "The Justice Ministry switched off its last two fax machines on 30 November 2026, after a parliamentary question had asked for the number.",
+      "sources": [
+        57
+      ]
+    },
+    {
+      "id": "AUT:linz-steel",
+      "title": "The last blast furnace in Linz goes out",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Linz makes its steel without coal",
+      "aside": "The town had given its initial to the old process, which was used all over the world. The new one was named after nobody, on legal advice.",
+      "earliest": 2038,
+      "latest": 2058,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "today": "Voestalpine plans to shut its five blast furnaces step by step by 2050. Its first electric furnaces are due in 2027. The LD process for making steel, named after Linz and Donawitz, began there in 1952.",
+      "sources": [
+        58,
+        15
+      ]
+    },
+    {
+      "id": "AUT:platzertal",
+      "title": "A high valley becomes a battery",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "Tyrol floods the Platzertal to store power",
+      "aside": "The valley had been known for its silence. The company promised that the lake would be quiet too.",
+      "earliest": 2036,
+      "latest": 2056,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "slump",
+        "poor"
+      ],
+      "today": "The Tyrolean power company wants a storage lake at 2,412 metres above Pfunds, where 85 percent voted against the project in 2025. It set aside the plan to divert streams from the Ötztal in 2024; a study says the lake does not pay without them, and at the end of 2026 the quarrel over that water began again.",
+      "sources": [
+        59
+      ]
+    },
+    {
+      "id": "AUT:slovene-court",
+      "title": "Slovene is spoken in court",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Klagenfurt court hears its first case in Slovene",
+      "aside": "The case concerned a road sign.",
+      "earliest": 2034,
+      "latest": 2066,
+      "chance": 0.4,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Slovene organisations complained to the European Parliament in 2023 that they cannot use their language at the regional court in Klagenfurt. The fight over bilingual signs lasted from 1972 to 2011.",
+      "sources": [
+        31,
+        30
+      ]
+    },
+    {
+      "id": "AUT:guest-worker-mayor",
+      "title": "A grandchild of guest workers runs Vienna",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Vienna elects a mayor whose grandparents came as guest workers",
+      "aside": "The first duty in office was to open a ball. The critics found nothing to say about the waltz, which in Vienna counts as an ovation.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.65,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Almost half of the Viennese, 49.7 percent in 2022, were born abroad or have two parents who were. Many families came as guest workers in the 1960s and 1970s.",
+      "sources": [
+        52
+      ]
+    },
+    {
+      "id": "AUT:catholic-quarter",
+      "title": "Catholics fall below a quarter",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Fewer than one Austrian in four is a Catholic",
+      "aside": "A motion to abolish the Catholic public holidays was withdrawn by its author, who had booked a hotel for Corpus Christi.",
+      "earliest": 2046,
+      "latest": 2068,
+      "chance": 0.78,
+      "needs": [],
+      "stops": [
+        "poor"
+      ],
+      "today": "Catholics were 89 percent of the population in 1951 and 48.7 percent at the end of 2025, for the first time less than half.",
+      "sources": [
+        60
+      ]
+    },
+    {
+      "id": "AUT:common-school",
+      "title": "One school until fourteen",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Austria stops sorting its children at the age of ten",
+      "aside": "The debate had gone on for so long that its last opponents had been taught by its first supporters.",
+      "earliest": 2050,
+      "latest": 2086,
+      "chance": 0.28,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "Children are divided between two kinds of school at ten. The Social Democrats favour one school for all until fourteen. The People’s Party reads the constitution’s demand for a “differentiated” system as a promise that it will never come.",
+      "sources": [
+        61
+      ]
+    },
+    {
+      "id": "AUT:deadly-summer",
+      "title": "A summer that kills a thousand in Vienna",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Heat kills more than a thousand people in Vienna in one summer",
+      "aside": "Most of them had lived alone, on upper floors. From the next summer the city kept its churches and metro stations open all night.",
+      "earliest": 2040,
+      "latest": 2078,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The summer of 2026 was the hottest ever measured in Austria, with 41.2 degrees at Bad Deutsch-Altenburg and an estimated 995 deaths from heat in the whole country, a record. By 2050 Vienna may have the climate that Skopje has now.",
+      "sources": [
+        62,
+        86,
+        63,
+        52
+      ]
+    },
+    {
+      "id": "AUT:neutrality-vote",
+      "title": "Austria votes on its neutrality",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Austrians vote to give up neutrality",
+      "aside": "The national holiday that commemorated it was kept, since nobody had been willing to propose the loss of a day off.",
+      "earliest": 2048,
+      "latest": 2092,
+      "chance": 0.13,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "settlement"
+      ],
+      "today": "Neutrality has been constitutional law since 26 October 1955. In 2023 a survey found 21 percent for joining NATO and 60 percent against; the foreign minister says that a debate could still be fruitful.",
+      "sources": [
+        44,
+        41
+      ]
+    },
+    {
+      "id": "AUT:neusiedl-dry",
+      "title": "Lake Neusiedl dries out",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Lake Neusiedl is dry from shore to shore",
+      "aside": "Somebody planted rice on the lake bed, as had been done in the 1860s. The report on that attempt was found the following spring.",
+      "earliest": 2048,
+      "latest": 2094,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The lake reached its lowest level on record on 11 September 2026. It last dried out from 1864 to 1870. A supply of water from the Danube is planned but not built.",
+      "sources": [
+        64
+      ]
+    },
+    {
+      "id": "AUT:pasterze-gone",
+      "title": "The Pasterze is gone",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Austria’s longest glacier is struck off the maps",
+      "aside": "The funeral had been held in 2023, with a priest and a coffin made of ice. The deceased had outlasted the coffin by decades.",
+      "earliest": 2064,
+      "latest": 2100,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The Pasterze is still about 8 kilometres long. Its tongue was expected to break off in the summer of 2026 and may be gone by about 2050; Austria’s glaciers may keep less than a fifth of their ice by 2100.",
+      "sources": [
+        65,
+        66
+      ]
+    },
+    {
+      "id": "AUT:zwentendorf-heritage",
+      "title": "Zwentendorf becomes world heritage",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Nuclear power station that never opened joins world heritage list",
+      "aside": "The citation praised its safety record.",
+      "earliest": 2062,
+      "latest": 2098,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The finished plant at Zwentendorf never ran, because 50.47 percent voted against it in November 1978. It has since served for training, solar panels, festivals and television.",
+      "sources": [
+        67
+      ]
+    },
+    {
+      "id": "AUT:lake-border",
+      "title": "Lake Constance gets a border",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Three countries agree where Lake Constance ends",
+      "aside": "The treaty ran to forty pages, thirty-one of them about fish.",
+      "earliest": 2062,
+      "latest": 2100,
+      "chance": 0.1,
+      "needs": [],
+      "stops": [
+        "war",
+        "neighbourWar"
+      ],
+      "today": "Austria, Germany and Switzerland have never fixed a border in the upper lake. One theory draws a line down the middle; another says that the three own the deep water together.",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "id": "AUT:streif",
+      "title": "The last race on the Streif",
+      "kind": "sport",
+      "tone": "bad",
+      "headline": "Kitzbühel holds its last downhill on snow",
+      "aside": "It had been called off for lack of snow seven times before. The organisers spoke of a postponement until the winter had reconsidered.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The Hahnenkamm race has been run at Kitzbühel since 1931. Lack of snow has cancelled it seven times, the last in 2007. By 2050 there may be 40 to 80 percent less snow lying below 1,500 metres.",
+      "sources": [
+        69,
+        66
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bundesregierung Stocker",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Bundesregierung_Stocker&oldid=272400348",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Austria votes to extend military service from six to nine months",
+      "publisher": "The Local",
+      "url": "https://www.thelocal.at/20261210/austria-votes-to-extend-military-service-from-six-to-nine-months",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Wifo/IHS: Budgetdefizit bleibt bis 2028 deutlich über 3-Prozent-Marke",
+      "publisher": "Kurier",
+      "url": "https://kurier.at/politik/inland/wifoihs-budgetdefizit-bleibt-bis-2028-deutlich-ueber-3-prozent-marke/403214105",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "2024 Austrian legislative election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2024_Austrian_legislative_election&oldid=1387627982",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Next Austrian legislative election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Next_Austrian_legislative_election&oldid=1392202805",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Freiheitliche Partei Österreichs",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Freiheitliche_Partei_%C3%96sterreichs&oldid=272775874",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "How much power does the far right hold in Austria?",
+      "publisher": "The Local",
+      "url": "https://www.thelocal.at/20260907/how-much-power-does-the-far-right-hold-in-austria",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Austrian People’s Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Austrian_People's_Party&oldid=1392446688",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Social Democratic Party of Austria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Social_Democratic_Party_of_Austria&oldid=1390720787",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "NEOS (Austria)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=NEOS_(Austria)&oldid=1392513424",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "VfGH kippt Teile der Messenger-Überwachung",
+      "publisher": "Kurier",
+      "url": "https://kurier.at/politik/inland/messenger-ueberwachung-verfassungsgerichtshof/403213946",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "The Greens (Austria)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Greens_(Austria)&oldid=1390528808",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Gemeinderatswahl in Graz 2026",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Gemeinderatswahl_in_Graz_2026&oldid=268528641",
+      "date": "2026-07-05"
+    },
+    {
+      "title": "Landesregierung Kunasek",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Landesregierung_Kunasek&oldid=263465108",
+      "date": "2026-01-19"
+    },
+    {
+      "title": "Reformpartnerschaft: Was sich nun für die Patienten ändert",
+      "publisher": "Kurier",
+      "url": "https://kurier.at/politik/inland/reformpartnerschaft-gesundheit-fachaerzte-wahlaerzte-hausaerzte-2/403211243",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Aufschwung der Weltwirtschaft erreicht Österreich",
+      "publisher": "WIFO",
+      "url": "https://www.wifo.ac.at/news/aufschwung-der-weltwirtschaft-erreicht-oesterreich/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Austria’s school headscarf ban sparks protests and resistance",
+      "publisher": "The Local",
+      "url": "https://www.thelocal.at/20261015/austrias-school-headscarf-ban-sparks-protests-and-resistance",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Verfassungsschutzbericht 2025",
+      "publisher": "Direktion Staatsschutz und Nachrichtendienst",
+      "url": "https://www.dsn.gv.at/501/files/vsb/verfassungsschutzbericht_vsb_2025_bf.pdf",
+      "date": "2026"
+    },
+    {
+      "title": "‘Blind spot’ no longer: Austria targets Russian espionage with new law",
+      "publisher": "Politico",
+      "url": "https://www.politico.eu/article/austria-targets-russian-espionage-with-new-legislation/",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Austrian Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Austrian_Armed_Forces&oldid=1381536199",
+      "date": "2026-10-23"
+    },
+    {
+      "title": "Frust über Wehrdienstreform: Präsident der Offiziersgesellschaft tritt zurück",
+      "publisher": "Kurier",
+      "url": "https://kurier.at/politik/inland/cibulka-tritt-als-praesident-der-offiziersgesellschaft-zurueck/403214724",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Österreichischer Gewerkschaftsbund",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=%C3%96sterreichischer_Gewerkschaftsbund&oldid=267177839",
+      "date": "2026-05-18"
+    },
+    {
+      "title": "Öffentlicher Dienst verstärkt Druck",
+      "publisher": "ORF Kärnten",
+      "url": "https://kaernten.orf.at/stories/3384795/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Empfehlungen vom Dezember 2026",
+      "publisher": "Fiskalrat",
+      "url": "https://www.fiskalrat.at/publikationen/berichte/empfehlungen-zur-fiskalpolitik-uebersicht/202612.html",
+      "date": "2026-12"
+    },
+    {
+      "title": "OeNB-Prognose: Wirtschaft wächst wieder robust, Inflation bleibt aber noch lange hoch",
+      "publisher": "Die Presse",
+      "url": "https://www.diepresse.com/41567510/oenb-prognose-wirtschaft-waechst-wieder-robust-inflation-bleibt-aber",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Fiskalrat",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Fiskalrat&oldid=262783855",
+      "date": "2025-12-27"
+    },
+    {
+      "title": "Islamische Glaubensgemeinschaft in Österreich",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Islamische_Glaubensgemeinschaft_in_%C3%96sterreich&oldid=271933174",
+      "date": "2026-11-06"
+    },
+    {
+      "title": "IN NUMBERS: Who faces violent hate crime in Austria?",
+      "publisher": "The Local",
+      "url": "https://www.thelocal.at/20260729/in-numbers-who-faces-violent-hate-crime-in-austria",
+      "date": "2026-07-29"
+    },
+    {
+      "title": "2025 Villach stabbing attack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025_Villach_stabbing_attack&oldid=1391583326",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Taylor Swift Vienna concert terror plot",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Taylor_Swift_Vienna_concert_terror_plot&oldid=1388217895",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Kärntner Slowenen",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=K%C3%A4rntner_Slowenen&oldid=273244372",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Ortstafelstreit",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Ortstafelstreit&oldid=264827411",
+      "date": "2026-02-28"
+    },
+    {
+      "title": "Carinthian Slovenes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Carinthian_Slovenes&oldid=1344938870",
+      "date": "2026-03-23"
+    },
+    {
+      "title": "Austrian Civil War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Austrian_Civil_War&oldid=1389652008",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Freedom Party of Austria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Freedom_Party_of_Austria&oldid=1390261137",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Asyl: Jahr dürfte erstmals seit 1997 mit unter 10.000 Anträgen enden",
+      "publisher": "Kurier",
+      "url": "https://kurier.at/politik/inland/asyl-abschiebung-innenminister-karner/403214562",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2020 Vienna attack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2020_Vienna_attack&oldid=1387619348",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Franz Fuchs",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Franz_Fuchs&oldid=1380733152",
+      "date": "2026-10-17"
+    },
+    {
+      "title": "Nachhaltigkeitsbericht 2025",
+      "publisher": "Fiskalrat",
+      "url": "https://www.fiskalrat.at/publikationen/berichte/nachhaltigkeitsbericht-uebersicht/202504.html",
+      "date": "2025-04"
+    },
+    {
+      "title": "Today in Austria: a roundup of the latest news on Tuesday",
+      "publisher": "The Local",
+      "url": "https://www.thelocal.at/20261222/today-in-austria-a-roundup-of-the-latest-news-on-tuesday-270",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Nearly seven in ten Austrians back extending school hijab ban",
+      "publisher": "The Local",
+      "url": "https://www.thelocal.at/20260903/nearly-seven-in-ten-austrians-back-extending-school-headscarf-ban",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "Österreichische Neutralität",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=%C3%96sterreichische_Neutralit%C3%A4t&oldid=271539358",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "2013 Austrian conscription referendum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2013_Austrian_conscription_referendum&oldid=1384491252",
+      "date": "2026-11-08"
+    },
+    {
+      "title": "Egisto Ott",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Egisto_Ott&oldid=267263520",
+      "date": "2026-05-21"
+    },
+    {
+      "title": "Austria–NATO relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Austria%E2%80%93NATO_relations&oldid=1384732147",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Bundesheer",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Bundesheer&oldid=273220812",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Peršmanhof",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Per%C5%A1manhof&oldid=268347577",
+      "date": "2026-06-30"
+    },
+    {
+      "title": "Blockabfertigung",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Blockabfertigung&oldid=262225461",
+      "date": "2025-12-08"
+    },
+    {
+      "title": "Kernkraftwerk Temelín",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Kernkraftwerk_Temel%C3%ADn&oldid=272996418",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Kernkraftwerk Paks",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Kernkraftwerk_Paks&oldid=273121760",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Vienna U-Bahn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vienna_U-Bahn&oldid=1386358718",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Raiffeisen Bank International",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Raiffeisen_Bank_International&oldid=273255315",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Wien",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Wien&oldid=272994286",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Vienna New Year’s Concert",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vienna_New_Year's_Concert&oldid=1392693100",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Österreichischer Rundfunk",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=%C3%96sterreichischer_Rundfunk&oldid=272989590",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "What could Austria’s planned ORF reform mean for viewers?",
+      "publisher": "The Local",
+      "url": "https://www.thelocal.at/20260909/what-could-austrias-planned-orf-reform-mean-for-viewers",
+      "date": "2026-09-09"
+    },
+    {
+      "title": "Brennerbasistunnel",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Brennerbasistunnel&oldid=272750998",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Justizministerium trennte sich von seinen Faxgeräten",
+      "publisher": "Die Presse",
+      "url": "https://www.diepresse.com/41571163/nach-disput-von-zadic-und-sporrer-justizministerium-trennte-sich-von",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Voestalpine",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Voestalpine&oldid=272598841",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Gepatschspeicher",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Gepatschspeicher&oldid=273259268",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Katholische Kirche in Österreich",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Katholische_Kirche_in_%C3%96sterreich&oldid=272959454",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Bildungssystem in Österreich",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Bildungssystem_in_%C3%96sterreich&oldid=272546659",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Jahresbilanz: Hitze und Dürre prägten 2026",
+      "publisher": "ORF",
+      "url": "https://orf.at/stories/3451770/",
+      "date": "2026-12"
+    },
+    {
+      "title": "In pictures: what happened in Austria in 2026",
+      "publisher": "The Local",
+      "url": "https://www.thelocal.at/20261222/in-pictures-what-happened-in-austria-in-2026",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Neusiedler See",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Neusiedler_See&oldid=273113279",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Pasterze",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Pasterze&oldid=269232394",
+      "date": "2026-07-31"
+    },
+    {
+      "title": "Climate change in Austria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Climate_change_in_Austria&oldid=1386299131",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Kernkraftwerk Zwentendorf",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Kernkraftwerk_Zwentendorf&oldid=268164052",
+      "date": "2026-06-23"
+    },
+    {
+      "title": "Bodensee",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Bodensee&oldid=272591565",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Hahnenkammrennen",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Hahnenkammrennen&oldid=266235586",
+      "date": "2026-04-16"
+    },
+    {
+      "title": "Tirol (Bundesland)",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Tirol_(Bundesland)&oldid=273015258",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Kärntner Heimatdienst",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=K%C3%A4rntner_Heimatdienst&oldid=271873496",
+      "date": "2026-11-04"
+    },
+    {
+      "title": "Rat der Kärntner Slowenen",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Rat_der_K%C3%A4rntner_Slowenen&oldid=239277271",
+      "date": "2023-11-19"
+    },
+    {
+      "title": "Bundespräsidentenwahl in Österreich 2028",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Bundespr%C3%A4sidentenwahl_in_%C3%96sterreich_2028&oldid=273180473",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "President of Austria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=President_of_Austria&oldid=1373758805",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Landtagswahl in Tirol 2027",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Landtagswahl_in_Tirol_2027&oldid=272818670",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Landtagswahl in Oberösterreich 2027",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Landtagswahl_in_Ober%C3%B6sterreich_2027&oldid=273088306",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Israelitische Kultusgemeinde Wien",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Israelitische_Kultusgemeinde_Wien&oldid=272149452",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "Wirtschaftskammer Österreich",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Wirtschaftskammer_%C3%96sterreich&oldid=267796159",
+      "date": "2026-06-09"
+    },
+    {
+      "title": "2026 in Austria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Austria&oldid=1384075766",
+      "date": "2026-11-06"
+    },
+    {
+      "title": "Nationalrat beschließt Reform von Wehr- und Zivildienst",
+      "publisher": "Parlament Österreich (APA-OTS)",
+      "url": "https://www.ots.at/presseaussendung/OTS_20261209_OTS0207/nationalrat-beschliesst-reform-von-wehr-und-zivildienst",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Erwin Hameseder: „Das schadet der Miliz massiv“",
+      "publisher": "Kurier",
+      "url": "https://kurier.at/politik/inland/wehrpflicht-wehrdienst-bundesheer-erwin-hameseder-zivildienst/403210612",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Empfehlungen des Fiskalrates, Dezember 2026",
+      "publisher": "Fiskalrat",
+      "url": "https://www.fiskalrat.at/dam/jcr:386b5dce-6fd6-4716-86fa-450a7c47d2dd/Empfehlungen-Dezember%202026.pdf",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Minderheitenvotum zur Anpassung des gesetzlichen Pensionsantrittsalters",
+      "publisher": "Fiskalrat",
+      "url": "https://www.fiskalrat.at/dam/jcr:a5747aa3-bc7e-4794-8109-9c5d9f3c8e42/Minderheitenvotum_Pensionen%20final.pdf",
+      "date": "2026-12"
+    },
+    {
+      "title": "Nationalrat: Kopftuchverbot in Schulen für Mädchen bis 14 Jahren mehrheitlich beschlossen",
+      "publisher": "Parlament Österreich",
+      "url": "https://www.parlament.gv.at/aktuelles/pk/jahr_2025/pk1172",
+      "date": "2025-12-11"
+    },
+    {
+      "title": "European Sky Shield Initiative",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=European_Sky_Shield_Initiative&oldid=269714609",
+      "date": "2026-08-16"
+    },
+    {
+      "title": "Dürre und Hitze in Europa 2026",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=D%C3%BCrre_und_Hitze_in_Europa_2026&oldid=273107372",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Wehrpflicht in Österreich",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Wehrpflicht_in_%C3%96sterreich&oldid=272995253",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Februarkämpfe 1934",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Februark%C3%A4mpfe_1934&oldid=266846246",
+      "date": "2026-05-06"
+    },
+    {
+      "title": "What drivers in Austria need to know about the Tyrol Brenner protest shutdown",
+      "publisher": "The Local",
+      "url": "https://www.thelocal.at/20260429/what-drivers-in-austria-need-to-know-about-the-tyrol-brenner-protest-shutdown",
+      "date": "2026-05-27"
+    },
+    {
+      "title": "Elke Kahr",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Elke_Kahr&oldid=272841507",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Kommunistische Partei Österreichs",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/w/index.php?title=Kommunistische_Partei_%C3%96sterreichs&oldid=272502972",
+      "date": "2026-11-26"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Neutrality: the file said that the Freedom Party calls longer military service a sell-out; it voted for it on 9 December 2026 and wanted more. Its reproach concerns Ukraine and the EU",
+      "Neutrality: added the airspace closed to American aircraft in April 2026 and the motion for a veto on an EU army",
+      "First government of three parties since 1947, not since 1949",
+      "Fiscal Council: its task is to watch the EU budget rules, not to raise the pension age. Taken off the employers’ side, since unions sit in it, and replaced there by the Economic Chamber",
+      "Deficit above 3 percent until 2030 instead of “until 2028 at least”",
+      "Added three actors that were missing: the Federal President, the Economic Chamber and the Jewish Community of Vienna, which now stands on the side of those attacked",
+      "Triggers: the election of a new president in 2028 added",
+      "Headscarf ban: four of five parties passed it, the Social Democrats and NEOS included; the Greens did not. The claim that both sides await the judges removed",
+      "Heimatdienst: it agreed on the compromise over bilingual signs in 2005 and has been chaired by a Freedom Party politician since 2022; it is active",
+      "Slovene Council dated to 1949; side and title of the Carinthian divide no longer call one camp “German-national”",
+      "Asylum: on course to stay below 10,000 in 2026 (8,933 by the end of November), not already below",
+      "Freedom Party: second in Vienna too; the feelings of its voters and the Covid marches removed, not in the sources",
+      "Italy: 2.4 million heavy lorries in 2025 instead of two million; the EU court case and the advocate general’s opinion of July 2026 added, from a source that covers them",
+      "New thread on Tyrol’s lorry bans; the thread on the Habsburg Law dropped for it",
+      "Slovenia: the raid in Carinthia removed from the source on the Styrian anthem, which does not mention it",
+      "Deadly summer: about 1,000 people died of heat in 2026 already, so “hundreds” was no longer news; nine nights above 28 degrees was implausible. Rewritten, chance down from 0.5 to 0.35",
+      "Army: 16,000 professional soldiers, as of 2020; conscripts are a target of 15,000, not a number reached",
+      "Letter bombs from 1993, without the wrong end year; the weapons that Hamas members stored in Austria added",
+      "Jihadists: “no support in the mosque associations” removed, since two mosques were closed after the attack of 2020",
+      "Pension age, broadcaster, Raiffeisen, Platzertal, common school and the February commemoration brought up to date with their sources",
+      "Tourism (154 million nights in 2024) and hydropower (58 percent in 2023) set to figures that could be checked",
+      "Chances lowered for the Pasterze, Lake Neusiedl, the Platzertal, the border in Lake Constance, the broadcaster and the February wreath",
+      "Three asides rewritten; missing publication days filled in"
+    ],
+    "unconfirmed": [
+      "No web search was possible during this check, only known pages; events of 2026 were compared with Wikipedia’s page on the year, The Local, Kurier and ORF",
+      "Whether the Bundesrat has already passed the longer military service",
+      "Whether the tongue of the Pasterze broke off in the summer of 2026, as was expected in July",
+      "Whether the Brenner motorway was closed on 30 May 2026 as announced; the file says only that it was allowed",
+      "Active soldiers after 2020: sources give between 16,000 and 25,000 and count differently"
+    ]
+  }
+}

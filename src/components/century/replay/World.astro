@@ -1,0 +1,44 @@
+---
+import type { Score } from '../../../model/century/replay.ts'
+import { bestRule, ruled } from '../../../data/century/replay-verdict.ts'
+import { totalsOf } from './totals.ts'
+
+/** The totals of the world at the end of the run: what came, the engine, the projection that the United Nations made in the year of the start, moved to today's figure for that year, and the simple rule that did best. Every total that the rules were tried on is here, those where that rule came closer than the engine first. Each row has its own scale, whose two ends are printed. */
+type Props = { score: Score }
+const { score } = Astro.props
+const best = bestRule({ score: score })
+const rows = totalsOf({ score: score }).map((total) => {
+  const rule = best === null ? undefined : total.rules?.[best.id]
+  const all = [total.low, total.high, total.truth, ...(total.un === undefined ? [] : [total.un]), ...(rule === undefined ? [] : [rule])]
+  const room = (Math.max(...all) - Math.min(...all)) * 0.05, low = Math.min(...all) - room, high = Math.max(...all) + room
+  const lost = best !== null && ruled({ total: total }).some((entry) => entry.name === best.name && entry.closer)
+  return { ...total, lost: lost, rule: rule, ends: [low, high], at: (value: number): string => `${((100 * (value - low)) / (high - low)).toFixed(1)}%` }
+})
+/** The engine's defeats, then the rest. With nothing on one side there is nothing to part. */
+const sides = [rows.filter((row) => row.lost), rows.filter((row) => !row.lost)], parted = best !== null && sides.every((side) => side.length > 0)
+const groups = parted ? [{ title: `${best.name.charAt(0)}${best.name.charAt(1).toUpperCase()}${best.name.slice(2)} came closer than the engine`, rows: sides[0] }, { title: 'The engine came closer than that rule', rows: sides[1] }] : [{ title: '', rows: rows }]
+const heads = [{ mark: 'line came', name: 'What came' }, { mark: 'dot engine', name: 'The engine' }, { mark: 'dot best', name: `United Nations in ${score.from}` }, ...(best === null ? [] : [{ mark: 'dot trend', name: `Rule: ${best.name.replace(/[“”]/g, '')}` }])]
+---
+
+<div class="nations">
+  <div class="row head small">
+    <span /><span class="key"><span><i class="bar" />the engine, 80 runs in 100</span></span>
+    <p>{heads.map((head) => <span><i class={head.mark} />{head.name}</span>)}</p>
+  </div>
+  {groups.map((group) => <>{group.title !== '' && <h3 class="side">{group.title}</h3>}{group.rows.map((row) => (
+    <div class="row">
+      <h3>{row.name}<small class="grey">{row.note}</small></h3>
+      <div class="span">
+        <span class="scale" role="img" aria-label={`${row.name}: the engine gave ${row.write(row.low)} to ${row.write(row.high)}, and ${row.write(row.truth)} came`}>
+          <i class="reach" style={`left:${row.at(row.low)};right:calc(100% - ${row.at(row.high)})`} />
+          <i class="came" style={`left:${row.at(row.truth)}`} />
+          {row.rule !== undefined && <i class="dot trend" style={`left:${row.at(row.rule)}`} />}
+          {row.un !== undefined && <i class="dot best" style={`left:${row.at(row.un)}`} />}
+          <i class="dot engine" style={`left:${row.at(row.middle)}`} />
+        </span>
+        <p class="ends figures grey"><span>{row.write(row.ends[0])}</span><span>{row.write(row.ends[1])}</span></p>
+      </div>
+      <p class="figures"><b>{row.write(row.truth)}</b><span class="blue">{row.write(row.middle)}</span><span>{row.un === undefined ? '–' : row.write(row.un)}</span>{best !== null && <span class="grey">{row.rule === undefined ? '–' : row.write(row.rule)}</span>}</p>
+    </div>
+  ))}</>)}
+</div>

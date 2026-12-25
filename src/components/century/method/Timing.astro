@@ -1,0 +1,49 @@
+---
+import judgement from '../../../data/century/judgement.json'
+import type { Middle, Range } from '../../../model/century/middle-file.ts'
+import { chanceBy, type Panel } from '../../../model/century/panels-file.ts'
+
+/** When AI does most desk work, and what it adds to growth: the engine beside the panels of forecasters, on the same years. */
+type Props = { desk: NonNullable<Middle['desk']>; window: NonNullable<Middle['window']>; voices: NonNullable<Middle['voices']>; futures: number }
+const { desk, window, voices, futures } = Astro.props
+const years = [2035, 2040, 2050, 2100]
+const said = (share: number | null): string => (share === null ? '' : `${(100 * share).toFixed(0)}%`)
+const panels = (judgement.panels as unknown as Panel[]).filter((entry) => entry.asked !== '2022')
+type Row = { name: string; what: string; url?: string; shares: (number | null)[]; ours: boolean }
+const rows: Row[] = [
+  { name: 'The engine', what: 'AI does nine tenths of the work done at a computer', shares: years.map((year) => desk[year]), ours: true },
+  { name: 'where a century follows a reading', what: 'the same', shares: years.map((year) => voices.readings.desk[year]), ours: true },
+  { name: 'where it follows a panel', what: 'the same', shares: years.map((year) => voices.panels.desk[year]), ours: true },
+  ...panels.map((entry) => ({ name: entry.panel, what: 'one system beats nine professionals in ten at nine tenths of all work without hands, for five times the cost at most', url: 'https://leap.forecastingresearch.org/reports/wave8', shares: years.map((year) => chanceBy({ timing: entry.says.timing, year: year })), ours: false })),
+  { name: 'Superforecasters of 2022', what: 'general AI, as Nick Bostrom would judge it', url: 'https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf', shares: [null, null, 0.205, 0.7475], ours: false },
+]
+const speeds = [{ id: 'usual', name: 'AI stalls or is steady', pace: 'steady', word: 'slow' }, { id: 'fast', name: 'AI is fast', pace: 'fast', word: 'moderate' }, { id: 'explosive', name: 'AI is explosive', pace: 'explosive', word: 'rapid' }] as const
+const spread = ([low, middle, high]: Range): string => `${middle.toFixed(1)}% (${low.toFixed(1)} to ${high.toFixed(1)})`.replaceAll('-', '−')
+---
+
+<div class="scroll timing">
+  <table>
+    <caption>The chance that AI does most desk work by a year</caption>
+    <thead><tr><th>Who</th><th>What was asked</th>{years.map((year) => <th>{year}</th>)}</tr></thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <td><i class:list={['o', row.ours ? 'engine' : 'published']} />{row.url ? <a class="source" href={row.url}>{row.name}</a> : row.name}</td><td>{row.what}</td>
+          {row.shares.map((share) => <td class="figures">{said(share)}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="small grey">{futures.toLocaleString('en-US')} futures · the panels gave the years by which they see it come with 5, 25, 50, 75 and 95 chances in 100; between those years the chance runs in a line · their question is the harder one</p>
+  <table>
+    <caption>Growth of output from 2045 to 2049, % a year</caption>
+    <thead><tr><th>In the engine</th><th>World</th><th>United States</th><th>Asked of the United States</th>{panels.map((group) => <th>{group.panel}</th>)}</tr></thead>
+    <tbody>
+      {speeds.filter((speed) => window[speed.id] !== undefined).map((speed) => (
+        <tr><td>{speed.name}</td><td class="figures">{spread(window[speed.id].world)}</td><td class="figures">{spread(window[speed.id].states)}</td><td>progress to 2030 is {speed.word}</td>{panels.map((group) => <td class="figures">{group.says.growth[speed.pace].toFixed(1)}%</td>)}</tr>
+      ))}
+      <tr><td>All futures</td><td class="figures">{spread(window.all.world)}</td><td class="figures">{spread(window.all.states)}</td><td>no condition</td>{panels.map((group) => <td class="figures">{group.says.growth.all.toFixed(1)}%</td>)}</tr>
+    </tbody>
+  </table>
+  <p class="small grey"><a class="source" href="https://doi.org/10.21033/wp-2026-07">Karger and others 2026</a>, Federal Reserve Bank of Chicago · without a word on AI the OECD has 1.3% and the Congressional Budget Office 1.6% for the same years · nobody asked the panels about the world</p>
+</div>

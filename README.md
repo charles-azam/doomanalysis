@@ -2,9 +2,10 @@
 
 [Handoff for the next session](HANDOFF.md) · [Research methods](research/methodology.md) · [Forecasting agenda](research/forecasting/README.md) · [Research archive](research/README.md)
 
-[World](https://doomanalysis.com/world/) explores countries, trade, natural resources and societies.
+[World](https://doomanalysis.com/world/) explores countries since 1960, trade, natural resources and societies.
 [Industries](https://doomanalysis.com/industries/) follows products through the processes and companies that make them.
 [Futures](https://doomanalysis.com/) is the existing Wikipedia and Jev simulation through 2100.
+[Century](https://doomanalysis.com/century/) simulates 177 countries to 2100 and tells each run as a history written in 2100. It is a separate model.
 The present-day research has separate sources and does not change the probabilities in Futures.
 
 An Astro site, deployed to `doomanalysis.com` as a Cloudflare Worker (named `doom`) that serves the static build.
@@ -13,6 +14,7 @@ An Astro site, deployed to `doomanalysis.com` as a Cloudflare Worker (named `doo
 
 **Deploys go through Git.** Cloudflare Workers Builds deploys `main` to production. Contributors with write access merge
 into `main` themselves once the checks pass; never run `wrangler deploy` by hand, the next Git build would overwrite it.
+With 2 GB for Node the build runs out of memory, so `npm run build` asks for 4 GB. Cloudflare’s build machine has 8.
 
 ```bash
 npm ci             # use the committed lockfile with Node 24
@@ -27,12 +29,21 @@ The atlas at `/world/` compares annual country indicators. `/economy/` maps trad
 Run `npm run atlas -- --refresh` to update the snapshot from World Bank indicators, the World Happiness
 Report workbook and IMF IMTS. Downloads use curl and unzip. Set `ATLAS_CACHE` to reuse a local directory
 of raw inputs with `npm run atlas`. Update the year range, workbook edition and IMF query together.
-The build itself runs offline. `/atlas/observations.json` provides annual data and `/atlas/FRA.json` is an
+The build itself runs offline. `/atlas/observations.json` provides every annual series since 1960 and `/atlas/FRA.json` is an
 example of the per-country trade files. G001 is the world total. The mirror series uses partner reports.
 
 Run `npm run atlas:totals -- --refresh` after updating the atlas to fetch the additional World Bank
 series for the unit selector. The snapshot includes one prior year for annual changes. Direct series,
 formulas and source codes live in `src/model/atlas-units.ts`. Missing inputs leave a gap.
+
+Then run `npm run atlas:history -- --refresh` for 1960–2014. It reads the World Bank's CSV archive of each
+indicator (97 files, 8 MB) and stops if a year shared with the two snapshots differs, so every chart stays within
+one release. It writes `history.json.gz`, read at build time only, and `coverage.json`, the few numbers the page needs before it
+loads a history: places reporting each year and the range of the colour scale. The page carries 2015 onwards and
+fetches `/atlas/series/{code}.json` (`{code}.total.json` for a calculated total) for an earlier year or a country's chart.
+Readings a measure rules out are withheld by `impossible` in `src/model/atlas-present.ts` and stay in the download.
+Notes on borders and methods are in `src/data/atlas/breaks.ts`. After a release, revise the start years in
+`src/model/atlas-search-dates.ts` if the tests ask for it.
 
 Run `npm run atlas:products` for bilateral merchandise by HS heading. It downloads the CEPII BACI
 HS22 January 2026 archive and UN Comtrade H6 labels into the same cache. The build reads the
@@ -91,6 +102,14 @@ The command uses IRENA via Our World in Data, BACI HS22 and Fraunhofer ISE Energ
 `generation.json.gz` and `grid-weeks.json`. Use `-- --refresh` to replace cached downloads.
 The build joins these to the UN generation, nuclear and USGS series from `atlas:sectors` and computes generation shares.
 
+Run `npm run atlas:medicine` for Medicine. It reads the committed BACI snapshot already published in
+Economy, so it downloads no trade archive, and five World Bank health indicators (2000–25). It writes
+`medicine.json.gz`: HS chapter 30 exports and imports for 2024, HS 3002 exports, and health spending,
+the out-of-pocket share, DTP3 coverage, deaths before five and life expectancy by country and year.
+Spending and the out-of-pocket share end in 2023, the other indicators in 2024. Use `-- --refresh` to
+replace cached downloads. Keep the chapter-30 headings out of `atlas:sectors`, which would otherwise
+count them twice.
+
 Run `npm run atlas:sectors` after refreshing Energy to rebuild the fuel, power, mineral and chip data.
 It reuses the energy snapshot and UN balance downloads, plus UN commodity statistics (2000–24),
 USGS Mineral Commodity Summaries and Minerals Yearbook (2020–24), and CEPII BACI HS22 (2022–24).
@@ -99,14 +118,37 @@ Use `-- --refresh` to replace cached downloads. The build reads `sectors.json.gz
 Economy headings. Refined cobalt and uranium use international coverage excluding the US.
 
 Run `npm run atlas:transport` after refreshing Energy to rebuild the transport indicators,
-vehicle production (OICA PDF via `uv` and PyMuPDF), electric car sales shares and BACI equipment trade.
+world rail totals and vehicle production (UIC and OICA PDFs via `uv` and PyMuPDF), electric car sales shares
+and BACI equipment trade.
 Run `npm run atlas:shipping` to refresh the separate PortWatch and country dependency data.
 Both scripts cache downloads in `ATLAS_CACHE` or the temporary `doom-atlas` directory.
 Pass `-- --refresh` to replace cached sources. See [coverage](research/industry-coverage.md) for periods and exclusions.
 
+The [Divides pages](https://doomanalysis.com/societies/divides/) show who acts in a country and what divides them. They read one
+file per country in `src/data/century/countries/`, in the format of `src/model/century/dossier.ts`. A new file adds its
+page, its row and its place on the map at the next build. See [what the files hold](research/relations-coverage.md#divides).
+
 The [coverage guides](research/README.md#the-present-world) document the Planet and Societies importers,
 geographic boundaries, reuse notices, cache requirements and reproduction checks. Those datasets have
 their own scripts under `scripts/earth/`, `scripts/resources/`, `scripts/society/` and `scripts/relations/`.
+
+## The Century simulation
+
+`/century/` runs in the reader's browser from committed data. [The engine](research/century/engine.md) says what is fitted, what is published and what is judged.
+
+| Command | What it does |
+|---|---|
+| `npm run century:check` | Checks every country file, every telling and every written history against its rules |
+| `node --experimental-strip-types scripts/century/record.ts 7 2030` | Prints what happens in one decade of future 7, with causes |
+| `node --experimental-strip-types scripts/century/ensemble.ts 10000` | Runs all the futures and writes the figures of the shelf and of Your life |
+| `node --experimental-strip-types scripts/century/replay.ts --runs 1000 --write` | Starts the engine in 1980, 1985 and every fifth year to 2010 and scores it against what happened and simple rules |
+| `node --experimental-strip-types scripts/century/bets.ts` | Writes the forecasts for 2027 to 2029, to be checked in 2030. It refuses once 2027 has begun |
+| `node --experimental-strip-types scripts/century/guide.ts` | Writes the numbers of the engine guide from the data files and the code. To run last; `--check` only compares |
+
+Data derived from others keep the terms of their source, some of them non-commercial: [the sources, their terms and how to cite them](research/century/data.md#terms-and-citations).
+
+A change of the engine or of a country file changes every future. Rebuild in the order given in [the engine guide](research/century/engine.md)
+and read `npm test`: it plays the written histories again and compares them with the committed files.
 
 ## Industry diagrams and technology research
 
@@ -117,8 +159,12 @@ Individual comparison pages use the series above, sector studies and selected pi
 when adding a process, evidence, an alternative or a cross-industry link.
 
 The [Defence page](https://doomanalysis.com/industries/defense/) combines a SIPRI spending snapshot
-with separately maintained tables of companies and transfers. See [the refresh notes](research/methodology.md#two-pages-with-their-own-conventions)
+with separately maintained tables of companies and transfers. See [the refresh notes](research/methodology.md#three-pages-with-their-own-conventions)
 before changing the workbook or the comparison period.
+
+The [Housing page](https://doomanalysis.com/industries/housing/) compares prices, rents, overcrowding,
+slum housing and homes completed by country. `uv run scripts/industry-housing.py <empty-cache-directory>`
+rebuilds its snapshot. Definitions and sources live in `src/model/housing.ts`.
 
 The [robotics page](https://doomanalysis.com/technologies/robotics/) leads with production and shipments.
 Its ability index is an invented editorial scale.
@@ -176,6 +222,11 @@ npx tsc --noEmit
 npm run build
 npx wrangler deploy --dry-run              # check the deploy without deploying
 ```
+
+Each build ends by reading the head of every page (`src/integrations/page-heads.ts`). It stops on a missing or
+repeated title or description, a description of 160 characters or more, a wrong canonical address or a missing
+picture, then writes `/sitemap.xml`. The pictures shown beside shared links are in `public/share/`, with their alt
+texts in `src/data/share.ts`. `npm run pictures` redraws them from the committed data.
 
 The commands below are for deliberate work on forecast inputs and outputs. Some download source material,
 overwrite generated files or call paid providers. For normal website work, use the stored data.

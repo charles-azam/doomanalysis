@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "warming-per-1000-gtco2",
+    "value": 0.45,
+    "low": 0.27,
+    "high": 0.63,
+    "unit": "°C per 1,000 GtCO2",
+    "meaning": "Warming added by each 1,000 billion tonnes of carbon dioxide, whenever it is emitted.",
+    "how": "Best estimate and likely range of the IPCC (paragraph D.1.1); “likely” means two chances in three, so the truth falls outside one time in three. At the 42 billion tonnes emitted in 2025, the world adds about 0.19 °C in ten years from carbon dioxide alone.",
+    "source": {
+      "title": "Climate Change 2021: The Physical Science Basis, Summary for Policymakers",
+      "publisher": "IPCC, copy held by the US Department of Energy",
+      "url": "https://www.energy.gov/sites/default/files/2023-05/Attachment%20FF%20-%20IPCC%2C%20AR6%20Physical%20Science%20Summary%20for%20Policymakers.pdf",
+      "date": "2021"
+    }
+  },
+  {
+    "id": "warming-today",
+    "value": 1.37,
+    "low": 1.1,
+    "high": 1.7,
+    "unit": "°C above 1850–1900",
+    "meaning": "Warming caused by people, in 2025.",
+    "how": "Best estimate and range of the yearly update of the IPCC indicators. The thermometer read 1.39 °C that year, with nature’s ups and downs included.",
+    "source": {
+      "title": "Indicators of Global Climate Change 2025",
+      "publisher": "Forster and others, Earth System Science Data",
+      "url": "https://essd.copernicus.org/articles/18/3889/2026/essd-18-3889-2026.pdf",
+      "date": "2026-06-11"
+    }
+  },
+  {
+    "id": "warming-other-gases",
+    "value": 0.1,
+    "low": 0.01,
+    "high": 0.19,
+    "unit": "°C per 1,000 GtCO2",
+    "meaning": "Warming that methane, nitrous oxide and clearer skies add for each 1,000 billion tonnes of carbon dioxide emitted from 2026 on, up to the limit in warming-other-gases-most.",
+    "how": "Worked out here from the scenarios of the IPCC. Take 1.37 °C in 2025 and 0.45 °C for each 1,000 billion tonnes emitted since, fuel and land use together. What is missing to reach the IPCC’s best estimate for 2081–2100 is the part of the other gases: 0.05 °C in SSP1-2.6, after 843 billion tonnes on average over those years; 0.25 °C in SSP2-4.5, after 2,394; 0.30 °C in SSP3-7.0, after 4,283. So 0.1 °C for each 1,000, and 0.3 °C at most. The sum then gives 1.83, 2.69 and 3.60 °C, against 1.8, 2.7 and 3.6. In two scenarios left out of the fit it gives 1.46 and 4.50, against 1.4 (SSP1-1.9) and 4.4 (SSP5-8.5); for 2041–2060 it is within 0.1 °C in all five. The low and high are the spread of this entry before: doing better or worse on these gases moves the carbon budget by about 200 billion tonnes, which is 0.09 °C (Forster and others 2026, https://essd.copernicus.org/articles/18/3889/2026/essd-18-3889-2026.pdf). The engine adds that spread over forty years, whatever the carbon.",
+    "source": {
+      "title": "Emissions of the scenarios SSP1-2.6, SSP2-4.5 and SSP3-7.0, protocol of the Reduced Complexity Model Intercomparison Project, version 5.1.0",
+      "publisher": "Nicholls and Lewis, Zenodo",
+      "url": "https://doi.org/10.5281/zenodo.4589756",
+      "date": "2021-03-09"
+    }
+  },
+  {
+    "id": "warming-other-gases-most",
+    "value": 0.3,
+    "low": 0.25,
+    "high": 0.35,
+    "unit": "°C",
+    "meaning": "The most that methane, nitrous oxide and clearer skies add after 2025, however much carbon dioxide is emitted.",
+    "how": "What SSP3-7.0 needs, after 4,283 billion tonnes, to reach the best estimate of 3.6 °C for 2081–2100 in Table SPM.1. The low and high are what the rounding of that estimate allows. A world that burns more leaks more methane and also makes more haze, which hides part of the warming. The derivation is in warming-other-gases.",
+    "source": {
+      "title": "Climate Change 2021: The Physical Science Basis, Summary for Policymakers, Table SPM.1",
+      "publisher": "IPCC, copy held by the US Department of Energy",
+      "url": "https://www.energy.gov/sites/default/files/2023-05/Attachment%20FF%20-%20IPCC%2C%20AR6%20Physical%20Science%20Summary%20for%20Policymakers.pdf",
+      "date": "2021"
+    }
+  },
+  {
+    "id": "sea-level-rate-today",
+    "value": 3.84,
+    "low": 3.0,
+    "high": 4.7,
+    "unit": "mm per year",
+    "meaning": "How fast the sea rose from 2018 to 2025, world average.",
+    "how": "Satellite measurements: 26.9 mm in seven years, with the very likely range of the paper.",
+    "source": {
+      "title": "Indicators of Global Climate Change 2025",
+      "publisher": "Forster and others, Earth System Science Data",
+      "url": "https://essd.copernicus.org/articles/18/3889/2026/essd-18-3889-2026.pdf",
+      "date": "2026-06-11"
+    }
+  },
+  {
+    "id": "sea-level-per-degree",
+    "value": 0.4,
+    "low": 0.27,
+    "high": 0.85,
+    "unit": "metres per century for each °C",
+    "meaning": "Speed of sea level rise over a century for each degree of warming. Degrees are averaged over the century and counted from the level at which the sea would stand still, 0.70 °C below the 1986–2005 average.",
+    "how": "The value is fitted on three periods of past records. The low is the slope of the IPCC models of 2013. The high is the upper end of a survey of ice experts in Table 1; the text of the same paper puts that end at 0.73. The IPCC of 2021 gives 0.44 to 0.76 m by 2100 for middling emissions. It keeps about 2 m for very high emissions, as something it cannot rule out and trusts little.",
+    "source": {
+      "title": "The transient sensitivity of sea level rise",
+      "publisher": "Grinsted and Christensen, Ocean Science",
+      "url": "https://os.copernicus.org/articles/17/181/2021/os-17-181-2021.pdf",
+      "date": "2021-02-02"
+    }
+  },
+  {
+    "id": "climate-best-temperature",
+    "value": 13,
+    "low": 5,
+    "high": 17.4,
+    "unit": "°C, yearly average",
+    "meaning": "Yearly average temperature at which a country’s output suffers least. Above it warming costs, below it warming helps a little.",
+    "how": "Main estimate of the paper, and close to what Nath, Ramey and Klenow find with later data. Its own variants run from 9.9 to 17.4 °C. The low comes from Kalkuhl and Wenz, who find 5 to 10 °C with regional data.",
+    "source": {
+      "title": "Global non-linear effect of temperature on economic production",
+      "publisher": "Burke, Hsiang and Miguel, accepted manuscript of the Nature article",
+      "url": "https://escholarship.org/content/qt3g72r0zv/qt3g72r0zv.pdf",
+      "date": "2015"
+    }
+  },
+  {
+    "id": "damage-cool-country",
+    "value": 0.5,
+    "low": -2.5,
+    "high": 2.4,
+    "unit": "% of output for each °C",
+    "meaning": "Output lost for each degree of local warming where the yearly average is 10 °C, as in northern France. A minus is a gain.",
+    "how": "Middle of a table that sets several estimates side by side, from a gain of 0.3 to a loss of 2.4; the authors call their own effect at 10 °C not significant. The low is mine: Nath, Ramey and Klenow find gains of 2 to 5% for each degree in the coldest countries, which leaves up to 2.5% at 10 °C on a straight line. A loss here contradicts a best temperature of 13 °C, so use one or the other. Once for each degree, not every year.",
+    "source": {
+      "title": "The impact of climate conditions on economic production. Evidence from a global panel of regions",
+      "publisher": "Kalkuhl and Wenz, Journal of Environmental Economics and Management",
+      "url": "https://publications.pik-potsdam.de/pubman/item/item_24336_6/component/file_24424/24336oa.pdf",
+      "date": "2020-08-04"
+    }
+  },
+  {
+    "id": "damage-hot-country",
+    "value": 3.0,
+    "low": 1.0,
+    "high": 5.0,
+    "unit": "% of output for each °C",
+    "meaning": "Output lost for each degree of local warming where the yearly average is 25 °C, as in India or Nigeria.",
+    "how": "The authors sum up their own results as about 3%; their variants run from 2.6 to 3.7 and earlier studies in the same table from 0.9 to 2.9. The high is Nath, Ramey and Klenow, who let losses build up over the years: about 5% at 25 °C, or 3% with other controls. A loss of level, once for each degree. If the harm never healed, losses would be several times larger.",
+    "source": {
+      "title": "The impact of climate conditions on economic production. Evidence from a global panel of regions",
+      "publisher": "Kalkuhl and Wenz, Journal of Environmental Economics and Management",
+      "url": "https://publications.pik-potsdam.de/pubman/item/item_24336_6/component/file_24424/24336oa.pdf",
+      "date": "2020-08-04"
+    }
+  },
+  {
+    "id": "damage-world",
+    "value": 2.9,
+    "low": 0.6,
+    "high": 15,
+    "unit": "% of world output for each °C",
+    "meaning": "World output lost for each degree of world warming, once the effect has had its time.",
+    "how": "Middle of the paper’s 2.2 to 3.5. The low is the older economic models it cites, 2 to 3% by 2099. The high is Bilal and Känzig (Quarterly Journal of Economics, 2026), who follow world temperature in place of local weather: over 20% for the first degree, 45% at 3 °C as the EDHEC Climate Institute reports it, so 15% a degree. They stand apart from the rest. A much-cited 2024 estimate in Nature was retracted. Draw it once per future.",
+    "source": {
+      "title": "How Much Will Global Warming Cool Global Growth?",
+      "publisher": "Nath, Ramey and Klenow, American Economic Association conference paper",
+      "url": "https://www.aeaweb.org/conference/2026/program/paper/73FSAeGA",
+      "date": "2025-03-27"
+    }
+  },
+  {
+    "id": "solar-learning",
+    "value": 0.24,
+    "low": 0.16,
+    "high": 0.29,
+    "unit": "share of the price",
+    "meaning": "Fall in the price of solar panels each time the total ever installed doubles.",
+    "how": "My fit on the yearly series, 1976–2025. The low is 1990–2010, when prices stalled, the high 2000–2025, which ends in a glut of panels. The Fraunhofer Institute finds 26.7% over 45 years (December 2026). The older 20.2% average of many studies stops before the last price collapse.",
+    "source": {
+      "title": "Solar photovoltaic module prices vs. cumulative capacity",
+      "publisher": "Our World in Data",
+      "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity",
+      "date": "2026"
+    }
+  },
+  {
+    "id": "wind-learning",
+    "value": 0.25,
+    "low": 0.14,
+    "high": 0.32,
+    "unit": "share of the cost",
+    "meaning": "Fall in the cost of wind power on land each time the total ever installed doubles.",
+    "how": "World figure of Table 1.1. The low is Asia, where most turbines go up, the high is the OECD. Wind at sea learns more slowly: 15.7%.",
+    "source": {
+      "title": "Renewable Power Generation Costs in 2024",
+      "publisher": "IRENA",
+      "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_TEC_RPGC_in_2024_2025.pdf",
+      "date": "2025-07"
+    }
+  },
+  {
+    "id": "battery-learning",
+    "value": 0.19,
+    "low": 0.15,
+    "high": 0.25,
+    "unit": "share of the price",
+    "meaning": "Fall in the price of lithium batteries each time the total ever made doubles.",
+    "how": "Published figure for 1998 onwards. The page gives no range: the band is mine, a quarter less and a third more.",
+    "source": {
+      "title": "Battery costs have declined by 99% in the last three decades",
+      "publisher": "Our World in Data",
+      "url": "https://ourworldindata.org/battery-price-decline",
+      "date": "2026"
+    }
+  },
+  {
+    "id": "energy-with-income",
+    "value": 0.68,
+    "low": 0.36,
+    "high": 1.1,
+    "unit": "% for each 1% of income",
+    "meaning": "Growth in energy used per person for each 1% of growth in income per person, inside a country.",
+    "how": "Computed from the file: growth of both over 2002–2022 in 148 countries of a million people or more. The same sum gives 0.36 for 1990–2010 and 1.10 when big energy users weigh more; that last case comes with an extra saving of 1.8% a year.",
+    "source": {
+      "title": "Data on Energy by Our World in Data",
+      "publisher": "Our World in Data",
+      "url": "https://github.com/owid/energy-data",
+      "date": null
+    }
+  },
+  {
+    "id": "ai-power-share",
+    "value": 9,
+    "low": 4.4,
+    "high": 20,
+    "unit": "% of the world’s power",
+    "meaning": "Share of the world’s power that data centres take at the height of AI, in a future where AI explodes.",
+    "how": "Low: the International Energy Agency’s highest case for 2035. Middle: BloombergNEF’s 8.7% for 2050, and also what RAND’s 327 gigawatts of 2030 would take if they ran all year, 2,900 of 32,000 terawatt-hours. High: RAND’s trend from 2027 to 2030, 4.8 times in three years, kept for two more years (worked out here). A study of five scenarios has 1,800 to 5,000 terawatt-hours in 2050. Nobody has published a figure for an explosion, so the range is wide by judgment.",
+    "source": {
+      "title": "AI’s Power Requirements Under Exponential Growth",
+      "publisher": "Pilz, Mahmood and Heim, RAND",
+      "url": "https://www.rand.org/pubs/research_reports/RRA3572-1.html",
+      "date": "2025-01"
+    }
+  },
+  {
+    "id": "energy-saving-yearly",
+    "value": 1.6,
+    "low": 1.36,
+    "high": 1.89,
+    "unit": "% per year",
+    "meaning": "Yearly fall in the energy the world uses for each unit of output, all causes together.",
+    "how": "The agency gives about 2% a year from 2010 to 2019 and 1.5% so far this decade, with 2% in 2025 and nearly 3% in 2026, when closing the Strait of Hormuz forced cuts. One crisis year is not a rate for a century. The low and high lie as far from it as the slowest and the quickest 25 years of the rich countries since 1970 lie from their average: 1.26% and 1.79% against 1.50% (energy.json). It already contains the effect of income: do not add it to energy-with-income in full.",
+    "source": {
+      "title": "Energy Efficiency 2026, executive summary",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/reports/energy-efficiency-2026/executive-summary",
+      "date": "2026"
+    }
+  },
+  {
+    "id": "power-share-of-carbon",
+    "value": 0.41,
+    "low": 0.38,
+    "high": 0.41,
+    "unit": "share",
+    "meaning": "Share of the carbon dioxide from energy and industry that comes from power and heat plants.",
+    "how": "15,840 of 38,696 million tonnes in 2025, Table A.4a of the report. The low is the share of 2010, 12,507 of 32,804. The engine uses it for the most carbon that a unit of energy can carry: this part falls with the fossil share of electricity, the rest does not.",
+    "source": {
+      "title": "World Energy Outlook 2026, Annex A",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/files/89d1ee44-1629-4c32-bf8f-1fa02fed074c/WorldEnergyOutlook2026.pdf",
+      "date": "2026"
+    }
+  },
+  {
+    "id": "war-size-exponent",
+    "value": 1.53,
+    "low": 1.44,
+    "high": 1.62,
+    "unit": "exponent",
+    "meaning": "Size law of wars between states: how quickly the chance falls as battle deaths rise. A war above 7,061 deaths passes x deaths with a chance of (x / 7,061) to the power of minus 0.53.",
+    "how": "Fitted on 95 wars, 1823–2003, of which 51 are above 7,061 battle deaths. The error is 0.07; the band leaves one chance in ten on each side. The law has no ceiling: cap it at the people there are. It puts one war of the size of the Second World War in every 161 years.",
+    "source": {
+      "title": "On the Frequency and Severity of Interstate Wars",
+      "publisher": "Aaron Clauset, arXiv, restating his 2018 article in Science Advances",
+      "url": "https://arxiv.org/pdf/1901.05086v1",
+      "date": "2019-01"
+    }
+  },
+  {
+    "id": "wars-between-states-yearly",
+    "value": 0.52,
+    "low": 0.17,
+    "high": 0.63,
+    "unit": "wars started per year, whole world",
+    "meaning": "New wars between states with 1,000 battle deaths or more.",
+    "how": "One every 1.91 years from 1823 to 2003. The low is my count in the UCDP/PRIO data, which asks for 1,000 deaths within one year: six pairs in the 36 years from 1990 to 2025, against 0.43 a year from 1946 to 1989. The wars of 2026 are not in it. The high adds two standard errors to the 95 wars. The author finds that the calm since 1945 is still too short to prove a change.",
+    "source": {
+      "title": "On the Frequency and Severity of Interstate Wars",
+      "publisher": "Aaron Clauset, arXiv, restating his 2018 article in Science Advances",
+      "url": "https://arxiv.org/pdf/1901.05086v1",
+      "date": "2019-01"
+    }
+  },
+  {
+    "id": "wars-between-states-short",
+    "value": 0.79,
+    "low": 0.71,
+    "high": 0.87,
+    "unit": "share",
+    "meaning": "Share of wars between states that end within two years of their start.",
+    "how": "Counted on the 95 wars of 1823–2003. The band is two standard errors, mine.",
+    "source": {
+      "title": "On the Frequency and Severity of Interstate Wars",
+      "publisher": "Aaron Clauset, arXiv, restating his 2018 article in Science Advances",
+      "url": "https://arxiv.org/pdf/1901.05086v1",
+      "date": "2019-01"
+    }
+  },
+  {
+    "id": "conflict-ends-fading",
+    "value": 0.58,
+    "low": 0.48,
+    "high": 0.75,
+    "unit": "share of endings",
+    "meaning": "Conflicts inside states that end with no deal and no winner: deaths fall under 25 a year, or the armed group is gone.",
+    "how": "Counted on the 271 conflicts inside states that stopped for at least a year from 1990 to 2023. 158 of them. The low is 1990–2009, the high 2010–2023: quiet without a settlement has become the usual ending.",
+    "source": {
+      "title": "UCDP Conflict Termination Dataset, version 4-2024",
+      "publisher": "Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "conflict-ends-ceasefire",
+    "value": 0.16,
+    "low": 0.12,
+    "high": 0.19,
+    "unit": "share of endings",
+    "meaning": "Conflicts inside states that end with a ceasefire that leaves the quarrel open.",
+    "how": "Counted on the 271 conflicts inside states that stopped for at least a year from 1990 to 2023. 43 of them. The low is 2010–2023, the high 1990–2009.",
+    "source": {
+      "title": "UCDP Conflict Termination Dataset, version 4-2024",
+      "publisher": "Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "conflict-ends-government-wins",
+    "value": 0.12,
+    "low": 0.08,
+    "high": 0.22,
+    "unit": "share of endings",
+    "meaning": "Conflicts inside states that end with a victory of the government.",
+    "how": "Counted on the 271 conflicts inside states that stopped for at least a year from 1990 to 2023. 32 of them. The low is 2010–2023. The high is all 415 endings since 1946; before 1990 it was 41%.",
+    "source": {
+      "title": "UCDP Conflict Termination Dataset, version 4-2024",
+      "publisher": "Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "conflict-ends-agreement",
+    "value": 0.1,
+    "low": 0.03,
+    "high": 0.14,
+    "unit": "share of endings",
+    "meaning": "Conflicts inside states that end with a peace agreement on the quarrel itself.",
+    "how": "Counted on the 271 conflicts inside states that stopped for at least a year from 1990 to 2023. 27 of them. Three in 2010–2023 give the low; 1990–2009 gives the high.",
+    "source": {
+      "title": "UCDP Conflict Termination Dataset, version 4-2024",
+      "publisher": "Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "conflict-ends-rebels-win",
+    "value": 0.04,
+    "low": 0.03,
+    "high": 0.08,
+    "unit": "share of endings",
+    "meaning": "Conflicts inside states that end with a victory of the armed group.",
+    "how": "Counted on the 271 conflicts inside states that stopped for at least a year from 1990 to 2023. 11 of them. The low is 2010–2023, the high all endings since 1946.",
+    "source": {
+      "title": "UCDP Conflict Termination Dataset, version 4-2024",
+      "publisher": "Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "conflict-returns",
+    "value": 0.56,
+    "low": 0.39,
+    "high": 0.63,
+    "unit": "chance within ten years",
+    "meaning": "Chance that a conflict inside a state that stopped starts again within ten years, over the same quarrel.",
+    "how": "Same dataset: 108 of the 194 that stopped from 1990 to 2014. The low is 1946–1989, the high adds two standard errors. After a ceasefire it is 19 of 37, after a rebel victory 4 of 10. The IMF, counting by country, finds 40% within five years; this count gives 46%.",
+    "source": {
+      "title": "UCDP Conflict Termination Dataset, version 4-2024",
+      "publisher": "Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "conflict-returns-after-fading",
+    "value": 0.72,
+    "low": 0.51,
+    "high": 0.81,
+    "unit": "chance within ten years",
+    "meaning": "Same chance when the conflict only faded, with no deal and no winner.",
+    "how": "69 of 96 that stopped from 1990 to 2014, counting as conflict-ends-fading does: deaths under 25 a year, or the armed group gone. The low is 1946–1989 (25 of 49), the high adds two standard errors. Faded conflicts return most, and they are now most of the endings.",
+    "source": {
+      "title": "UCDP Conflict Termination Dataset, version 4-2024",
+      "publisher": "Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "conflict-returns-after-agreement",
+    "value": 0.44,
+    "low": 0.33,
+    "high": 0.58,
+    "unit": "chance within ten years",
+    "meaning": "Same chance after a peace agreement.",
+    "how": "11 of 25 that stopped from 1990 to 2014. The low is 1946–1989 (3 of 9), the high 2000–2014 (7 of 12). Small numbers.",
+    "source": {
+      "title": "UCDP Conflict Termination Dataset, version 4-2024",
+      "publisher": "Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "conflict-returns-after-government-wins",
+    "value": 0.28,
+    "low": 0.19,
+    "high": 0.36,
+    "unit": "chance within ten years",
+    "meaning": "Same chance after a victory of the government.",
+    "how": "24 of 85 that stopped from 1946 to 2014. The low is 1990–2014 (5 of 26), the high 2000–2014 (4 of 11).",
+    "source": {
+      "title": "UCDP Conflict Termination Dataset, version 4-2024",
+      "publisher": "Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "mass-campaigns-yearly",
+    "value": 9.6,
+    "low": 6.0,
+    "high": 15,
+    "unit": "campaigns started per year, whole world",
+    "meaning": "Large nonviolent campaigns that try to bring down a government or free a territory.",
+    "how": "96 began from 2010 to 2019. The decade before had 60; the year 2019 alone had 15. Over 1900–2019 the average is below three a year.",
+    "source": {
+      "title": "The Future of Nonviolent Resistance",
+      "publisher": "Erica Chenoweth, Journal of Democracy",
+      "url": "https://www.journalofdemocracy.org/articles/the-future-of-nonviolent-resistance-2/",
+      "date": "2020-07"
+    }
+  },
+  {
+    "id": "mass-campaign-succeeds",
+    "value": 0.34,
+    "low": 0.24,
+    "high": 0.51,
+    "unit": "chance",
+    "meaning": "Chance that such a campaign brings down the government or wins independence within a year of its peak.",
+    "how": "The article says less than 34% since 2010. The low takes away two standard errors on 96 campaigns, mine. The high is the average since 1900; the 1990s reached 65%. Armed campaigns since 2010: 8%.",
+    "source": {
+      "title": "The Future of Nonviolent Resistance",
+      "publisher": "Erica Chenoweth, Journal of Democracy",
+      "url": "https://www.journalofdemocracy.org/articles/the-future-of-nonviolent-resistance-2/",
+      "date": "2020-07"
+    }
+  },
+  {
+    "id": "mass-campaign-to-democracy",
+    "value": 0.74,
+    "low": 0.56,
+    "high": 0.82,
+    "unit": "chance",
+    "meaning": "Chance that a change of regime started by a nonviolent campaign settles above a minimal bar of democracy, with basic free and fair elections.",
+    "how": "58 of 78 such changes. With a stricter bar it is 56%. The high adds about one and a half standard errors, mine. Changes that began any other way: 29%.",
+    "source": {
+      "title": "When Civil Resistance Succeeds: Building Democracy After Popular Nonviolent Uprisings",
+      "publisher": "Jonathan Pinckney, International Center on Nonviolent Conflict",
+      "url": "https://www.nonviolent-conflict.org/wp-content/uploads/2018/10/When-Civil-Resistance-Succeeds-Pinckney-monograph.pdf",
+      "date": "2018-10"
+    }
+  },
+  {
+    "id": "pacts-honoured",
+    "value": 0.41,
+    "low": 0.22,
+    "high": 0.75,
+    "unit": "share of pacts",
+    "meaning": "How often a defence pact was honoured when war came.",
+    "how": "Defence pacts in 70 wars between states from 1816 to 2003. The low is the share for pacts of any kind from 1945 on, the high an older count that reads each pact for what it asked.",
+    "source": {
+      "title": "Reassessing the fulfillment of alliance commitments in war",
+      "publisher": "Berkemeier and Fuhrmann, Research & Politics",
+      "url": "https://doi.org/10.1177/2053168018779697",
+      "date": "2018-06-01"
+    }
+  },
+  {
+    "id": "nuclear-famine-small-war",
+    "value": 0.04,
+    "low": 0,
+    "high": 0.14,
+    "unit": "share of the world’s people",
+    "meaning": "Share left without food two years after a war with 100 small weapons on cities (5 million tonnes of soot).",
+    "how": "255 million of 6.7 billion people, with no food trade. The low is the article’s other case: food shared evenly over the world would be enough. The high is the 16-million-tonne war, in case more burns than expected.",
+    "source": {
+      "title": "Global food insecurity and famine from reduced crop, marine fishery and livestock production due to climate disruption from nuclear war soot injection, Table 1",
+      "publisher": "Xia and others, Nature Food",
+      "url": "https://www.nature.com/articles/s43016-022-00573-0/tables/1",
+      "date": "2022-08-15"
+    }
+  },
+  {
+    "id": "nuclear-famine-regional-war",
+    "value": 0.21,
+    "low": 0.04,
+    "high": 0.37,
+    "unit": "share of the world’s people",
+    "meaning": "Share left without food two years after a war of the India–Pakistan kind with 250 to 500 weapons on cities.",
+    "how": "The 27-million-tonne case, 1.43 billion of 6.7 billion people. The low is the 5-million-tonne case, the high the 47-million-tonne case (2.51 billion). One climate model and one crop model, no trade in food.",
+    "source": {
+      "title": "Global food insecurity and famine from reduced crop, marine fishery and livestock production due to climate disruption from nuclear war soot injection, Table 1",
+      "publisher": "Xia and others, Nature Food",
+      "url": "https://www.nature.com/articles/s43016-022-00573-0/tables/1",
+      "date": "2022-08-15"
+    }
+  },
+  {
+    "id": "nuclear-famine-great-power-war",
+    "value": 0.76,
+    "low": 0.37,
+    "high": 0.8,
+    "unit": "share of the world’s people",
+    "meaning": "Share left without food two years after a war between the great nuclear powers with 4,400 weapons (150 million tonnes of soot).",
+    "how": "5.08 billion of 6.7 billion if kitchen waste is eaten as well, 5.34 billion if not. The low is the 47-million-tonne case, for those who expect less soot to reach the upper air.",
+    "source": {
+      "title": "Global food insecurity and famine from reduced crop, marine fishery and livestock production due to climate disruption from nuclear war soot injection, Table 1",
+      "publisher": "Xia and others, Nature Food",
+      "url": "https://www.nature.com/articles/s43016-022-00573-0/tables/1",
+      "date": "2022-08-15"
+    }
+  },
+  {
+    "id": "nuclear-deaths-per-weapon",
+    "value": 330000,
+    "low": 80000,
+    "high": 510000,
+    "unit": "people",
+    "meaning": "People killed at once by each nuclear weapon used on a city.",
+    "how": "Direct deaths over weapons in Table 1: 164 million for 500 weapons of 100 kilotons. The low is the 4,400-weapon war, where targets run out, the high 250 weapons of 100 kilotons.",
+    "source": {
+      "title": "Global food insecurity and famine from reduced crop, marine fishery and livestock production due to climate disruption from nuclear war soot injection, Table 1",
+      "publisher": "Xia and others, Nature Food",
+      "url": "https://www.nature.com/articles/s43016-022-00573-0/tables/1",
+      "date": "2022-08-15"
+    }
+  },
+  {
+    "id": "refugees-per-war-death",
+    "value": 18,
+    "low": 6,
+    "high": 43,
+    "unit": "refugees per death",
+    "meaning": "People who flee abroad for each person killed in a conflict, as an average of the yearly rates of a country at war.",
+    "how": "Median across 76 countries at war, 1990–2017; the low and high are the lower and upper quarter, so half the countries fall outside. The average is about 31. War by war, twice the deaths in every year means about twice the refugees.",
+    "source": {
+      "title": "Civil War Violence and Refugee Outflows, working paper",
+      "publisher": "James Fearon and Andrew Shaver",
+      "url": "https://static1.squarespace.com/static/5a7d0ffaa9db09345b7ef6ba/t/5ed00cbe3eaad50ebc203174/1590693059681/refprod_may_2020.pdf",
+      "date": "2020-05"
+    }
+  },
+  {
+    "id": "refugees-to-neighbours",
+    "value": 0.65,
+    "low": 0.55,
+    "high": 0.81,
+    "unit": "share",
+    "meaning": "Share of refugees who live in a country that borders the one they fled.",
+    "how": "Computed from the agency’s table with a list of land borders: 23.1 of 35.6 million refugees and people in need of protection at the end of 2025. The high is 2015, before Syrians and Ukrainians reached Germany. The share has fallen since; the low is mine, if it goes on falling. In 2005 it was 0.64.",
+    "source": {
+      "title": "Refugee Population Statistics Database, by origin and asylum, 2025",
+      "publisher": "UNHCR",
+      "url": "https://api.unhcr.org/population/v1/population/?limit=1000&yearFrom=2025&yearTo=2025&coo_all=true&coa_all=true",
+      "date": "2026"
+    }
+  },
+  {
+    "id": "conflict-per-degree",
+    "value": 10,
+    "low": 0,
+    "high": 28,
+    "unit": "% more new conflicts for each °C",
+    "meaning": "How much likelier a new conflict becomes in a hot, poor country for each degree of warming.",
+    "how": "Studies of temperature and conflict in Africa find 3.9% more for one standard deviation of a year’s temperature, which is about 0.4 °C there: 10% for each degree. The high is the earlier average of 11.3% for the same 0.4 °C. The low is zero: other authors find no effect that stands out from chance, and all of this rests on hot years, not on lasting warming. It holds in full up to about $5,000 a person and vanishes at six times that income, from the same authors’ estimate by income.",
+    "source": {
+      "title": "New evidence on the economics of climate and conflict, Handbook of the Economics of Conflict",
+      "publisher": "Burke, Ferguson, Hsiang and Miguel, Elsevier",
+      "url": "https://doi.org/10.1016/bs.hoec.2024.10.008",
+      "date": "2024"
+    }
+  },
+  {
+    "id": "conflict-per-arrivals",
+    "value": 10,
+    "low": -2,
+    "high": 23,
+    "unit": "% more new conflicts for each 1% of the people",
+    "meaning": "How much likelier a new conflict becomes when people from countries at war arrive within five years.",
+    "how": "Measured here (`arrivals.py`) on 4,311 peaceful country-years from 1996 to 2024, beside everything else the rate of new conflicts uses. The range includes no effect, and a larger published test (Zhou and Shaver, 2021) finds none. The share of immigrants already there tells nothing more. None of the 22 richer countries that took in more than 0.5% of their people this way saw a conflict begin.",
+    "source": {
+      "title": "International Migrant Stock 2024, by origin and destination",
+      "publisher": "United Nations, Population Division",
+      "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "conflict-output-loss",
+    "value": 7,
+    "low": 4,
+    "high": 18,
+    "unit": "% of output",
+    "meaning": "Output a country has lost five years after a conflict starts on its soil, against countries at peace.",
+    "how": "About 3% at the start and 7% after five years. The low is the edge of the 90% band, read off Figure 3.4, which also shows about 2.4% for small conflicts and 8.6% for large ones. The high is Mueller’s estimate of a full civil war (American Economic Review, 2012), as the chapter cites it.",
+    "source": {
+      "title": "World Economic Outlook, April 2026, Chapter 3: The Macroeconomics of Conflicts and Recovery",
+      "publisher": "International Monetary Fund",
+      "url": "https://www.imf.org/-/media/Files/Publications/WEO/2026/April/English/ch3.pdf",
+      "date": "2026-04"
+    }
+  },
+  {
+    "id": "peace-output-gain",
+    "value": 3.9,
+    "low": 0.9,
+    "high": 6.9,
+    "unit": "% of output",
+    "meaning": "Output regained five years after a conflict ends, if peace holds. It is about 0.8% of extra growth a year.",
+    "how": "The band is 90%, read off Figure 3.9. When fighting returns within five years the gain is about 1% and cannot be told from zero.",
+    "source": {
+      "title": "World Economic Outlook, April 2026, Chapter 3: The Macroeconomics of Conflicts and Recovery",
+      "publisher": "International Monetary Fund",
+      "url": "https://www.imf.org/-/media/Files/Publications/WEO/2026/April/English/ch3.pdf",
+      "date": "2026-04"
+    }
+  },
+  {
+    "id": "sanctions-output-loss",
+    "value": 2.8,
+    "low": 0.3,
+    "high": 4.6,
+    "unit": "% of output per person",
+    "meaning": "Output lost by a country in the first two years under sanctions, with no catching up in the three years after they end.",
+    "how": "Growth is 1.32 points lower in the first year and 1.50 in the second. The loss comes mostly from the Cold War, 1.40 points a year. Sanctions after 1991, aimed more narrowly, cost 0.15 points a year, which is not significant: that is the low, over two years. The high adds the 95% bands of Figure 1. One study; for a sanction of today, lean to the low side.",
+    "source": {
+      "title": "The Economic Effects of International Sanctions: An Event Study",
+      "publisher": "Gutmann, Neuenkirch and Neumeier, University of Trier",
+      "url": "https://www.uni-trier.de/fileadmin/fb4/prof/VWL/EWF/Research_Papers/2021-03.pdf",
+      "date": "2022-12"
+    }
+  },
+  {
+    "id": "oil-price-per-lost-supply",
+    "value": 4.2,
+    "low": 1.9,
+    "high": 7.5,
+    "unit": "% of price for each 1% of supply",
+    "meaning": "Rise in the oil price when 1% of the world’s supply is lost.",
+    "how": "One over the sum of how supply (0.10) and demand (0.14) answer to price. The low is the paper’s own variant on 1973–2007 (0.18 and 0.36), the high its first-month result, 6% for 0.8% of supply. Two real crises sit near the high: August 1990, 7% of supply lost and the price up 45%, and March 2026, about a tenth lost and the price up 65% (World Bank).",
+    "source": {
+      "title": "Oil price elasticities and oil price fluctuations",
+      "publisher": "Caldara, Cavallo and Iacoviello, Journal of Monetary Economics",
+      "url": "https://www.matteoiacoviello.com/research_files/CCI.pdf",
+      "date": "2019"
+    }
+  },
+  {
+    "id": "harvest-spread",
+    "value": 2.5,
+    "low": 2.3,
+    "high": 3.0,
+    "unit": "% of the harvest",
+    "meaning": "How far the world’s harvest of cereals usually lands from its own trend.",
+    "how": "Standard deviation of the logarithm of production around a local trend of 15 years, 1961 to 2024. The low is the years after 1990. The high is the years to 1990, around a mean of nine years. The worst years were 1988 (6.4% short), 1995 (4.7%), 2002 (4.6%) and 2012 (4.3%).",
+    "source": {
+      "title": "Crops and livestock products, cereals (primary), 1961 to 2024",
+      "publisher": "Food and Agriculture Organization of the United Nations, FAOSTAT",
+      "url": "https://www.fao.org/faostat/en/#data/QCL",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "harvest-spread-per-degree",
+    "value": 10,
+    "low": 4,
+    "high": 20,
+    "unit": "% of the spread for each °C",
+    "meaning": "How much wider the yearly swings of the harvest get with each degree of warming.",
+    "how": "Worked out here for maize, soy and sorghum. A loss that comes once in 100 years comes once in 49, 25 and 54 years at 2 °C, and in 33, 14 and 40 at 3 °C. In a normal curve that is 12 to 25% more spread for each degree. The variance of maize alone rises by 7% a degree, which is 3 to 4% of its spread. No study measures the whole harvest.",
+    "source": {
+      "title": "Climate change increases the interannual variance of summer crop yields globally through changes in temperature and water supply",
+      "publisher": "Proctor and others, Science Advances",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12407089/",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "grain-price-per-lost-harvest",
+    "value": 4.5,
+    "low": 3.8,
+    "high": 5.6,
+    "unit": "% of price for each 1% of the harvest",
+    "meaning": "Rise in the price of grain when 1% of the world’s harvest is lost.",
+    "how": "The paper finds 4.3 to 5.6% in the same year for the four main crops counted in calories, 1961 to 2010, in six specifications. The low is Ghanem and Smith, 3.8%.",
+    "source": {
+      "title": "Identifying supply and demand elasticities of agricultural commodities: implications for the US ethanol mandate",
+      "publisher": "Roberts and Schlenker, American Economic Review",
+      "url": "https://doi.org/10.1257/aer.103.6.2265",
+      "date": "2013"
+    }
+  },
+  {
+    "id": "famine-per-dear-grain",
+    "value": 1,
+    "low": 0,
+    "high": 2,
+    "unit": "log-odds for a doubled price",
+    "meaning": "How much likelier a famine gets when the price of grain doubles.",
+    "how": "Worked out here on the 23 famines since 1968: each 1% missing from the world’s harvest that year or the year before goes with 0.10 more in log-odds, with a standard error of 0.08. At 4.5% of price for each 1% that is 2.1 for a doubled price. It is halved because it cannot be told from none.",
+    "source": {
+      "title": "Famines",
+      "publisher": "World Peace Foundation, processed by Our World in Data",
+      "url": "https://ourworldindata.org/famines",
+      "date": "2025"
+    }
+  },
+  {
+    "id": "oil-price-hits-industry",
+    "value": 0.6,
+    "low": 0.1,
+    "high": 1.1,
+    "unit": "% of world industrial output for each 10% on the oil price",
+    "meaning": "Fall in the world’s industrial output, at its worst, when lost supply raises the oil price by 10%.",
+    "how": "World figure of the paper; the low and high are its 90% band, read off Figure 3. Little happens in the first year and the worst comes after about three. For the United States it finds 1%, with consumer prices up 0.4%. A 2026 study by Känzig, Stock and Zanotti finds about 0.5% for the world and 0.2% for the United States. This is industry, not the whole economy.",
+    "source": {
+      "title": "The macroeconomic effects of oil supply news: Evidence from OPEC announcements",
+      "publisher": "Diego Känzig, author’s version of the American Economic Review article",
+      "url": "https://mpra.ub.uni-muenchen.de/106249/1/MPRA_paper_106249.pdf",
+      "date": "2021"
+    }
+  },
+  {
+    "id": "growth-long-run-spread",
+    "value": 1.1,
+    "low": 0.98,
+    "high": 1.12,
+    "unit": "points per year",
+    "meaning": "Standard deviation of that average: how wrong a forecast of the century’s growth should expect to be.",
+    "how": "The low is the statistical method, the high the experts. Draw one number per future and keep it for the century; yearly ups and downs come on top.",
+    "source": {
+      "title": "Uncertainty in forecasts of long-run economic growth",
+      "publisher": "Christensen, Gillingham and Nordhaus, PNAS",
+      "url": "https://www.stat.berkeley.edu/~aldous/Real_World/long_term_growth.pdf",
+      "date": "2018-05"
+    }
+  },
+  {
+    "id": "pandemic-covid-size-yearly",
+    "value": 0.008,
+    "low": 0.002,
+    "high": 0.02,
+    "unit": "chance per year",
+    "meaning": "Chance each year of a new natural pandemic as harsh as COVID-19.",
+    "how": "One in 129 years at the pace of new epidemics of 2000–2019. The study first said one in 59 years, close to the 2% still quoted; its authors corrected it in 2023, because the code had counted two years as one. The low is their variant with a harsher COVID-19, one in 523 years. The high is the old 2%, near the two such pandemics seen since 1918. The rise to come is not included: see pandemic-risk-growth.",
+    "source": {
+      "title": "Correction for Marani et al., Intensity and frequency of extreme novel epidemics",
+      "publisher": "Proceedings of the National Academy of Sciences, copy at PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10041107/",
+      "date": "2023-03-14"
+    }
+  },
+  {
+    "id": "pandemic-1918-size-yearly",
+    "value": 0.0011,
+    "low": 0.0009,
+    "high": 0.009,
+    "unit": "chance per year",
+    "meaning": "Chance each year of a new natural pandemic as harsh as the influenza of 1918, which killed more than 30 million people.",
+    "how": "One in 879 years at the pace of new epidemics of 2000–2019, with 730 to 1,081 as the 95% range. The study first said one in 400; its authors corrected it in 2023. The low is the far end of that range. The high is the worst pace of the four centuries since 1600, 0.89% a year. The rise to come is not included: see pandemic-risk-growth.",
+    "source": {
+      "title": "Correction for Marani et al., Intensity and frequency of extreme novel epidemics",
+      "publisher": "Proceedings of the National Academy of Sciences, copy at PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10041107/",
+      "date": "2023-03-14"
+    }
+  },
+  {
+    "id": "pandemic-risk-growth",
+    "value": 2,
+    "low": 1,
+    "high": 3,
+    "unit": "times today’s chance",
+    "meaning": "How much more often new pandemics start by the middle of the century, because people and animals meet more.",
+    "how": "The authors work out what a threefold rise in the coming decades would do, from the pace at which new pathogens appeared in the last 50 years: that is the high. No rise is the low. The middle is mine, because better detection may explain part of that pace. The yearly chances rest on the calmer pace of 2000–2019, so multiplying them counts nothing twice.",
+    "source": {
+      "title": "Correction for Marani et al., Intensity and frequency of extreme novel epidemics",
+      "publisher": "Proceedings of the National Academy of Sciences, copy at PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10041107/",
+      "date": "2023-03-14"
+    }
+  },
+  {
+    "id": "election-throws-out-government",
+    "value": 0.38,
+    "low": 0.17,
+    "high": 0.47,
+    "unit": "share of national elections",
+    "meaning": "Elections in which the party or person in power does not come first. In the others, about six in ten, the incumbent side does.",
+    "how": "2,489 elections since 1945. The text says around 40% today; Figure 1 shows 0.38 for the latest years, and never under about 0.34 since 1990. The low is the mid-1960s, the high the OECD countries in the mid-2000s, both read off the figure. After 1990 the person or party that governs changes in about half of elections.",
+    "source": {
+      "title": "Electoral Turnovers",
+      "publisher": "Marx, Pons and Rollet, NBER conference paper",
+      "url": "https://conference.nber.org/conf_papers/f184849/f184849.pdf",
+      "date": null
+    }
+  },
+  {
+    "id": "party-life",
+    "value": 43,
+    "low": 10,
+    "high": 60,
+    "unit": "years",
+    "meaning": "Life of a major political party in a parliamentary democracy.",
+    "how": "Average over 21 countries since 1950, from a press analysis that does not show its method. The low and high are mine, from Nason’s study of the British House of Commons (arXiv, revised in 2026): half the parties there last two elections, a quarter last more than fourteen.",
+    "source": {
+      "title": "Democracy counts: why the average political party lasts for only 43 years",
+      "publisher": "Martin Kettle, The Guardian, on Yahoo News",
+      "url": "https://uk.news.yahoo.com/democracy-counts-why-average-political-142531059.html",
+      "date": "2017-10-17"
+    }
+  },
+  {
+    "id": "coup-leads-to-elections",
+    "value": 0.74,
+    "low": 0.25,
+    "high": 0.87,
+    "unit": "chance",
+    "meaning": "Chance that a successful coup is followed by a contested election within five years.",
+    "how": "43 coups from 1991 to 2004, dated by country and year. The low is the rate from 1960 to 1990, the high adds two standard errors, mine. The data stop in 2004. Of the five countries taken over in 2020 and 2021, by Wikipedia, Chad, Guinea and Myanmar voted within five years and confirmed those in power, in Myanmar with the main opposition dissolved; Mali and Sudan did not vote. A vote is not a return to democracy.",
+    "source": {
+      "title": "Electoral Reversals: The International Community and the Coup d’État",
+      "publisher": "Goemans and Marinov, working paper",
+      "url": "https://www.rochester.edu/college/faculty/hgoemans/Publications/GoemansMarinov_08v4.pdf",
+      "date": "2011-02-15"
+    }
+  },
+  {
+    "id": "new-states-yearly",
+    "value": 0.15,
+    "low": 0.07,
+    "high": 0.7,
+    "unit": "new states per year, whole world",
+    "meaning": "Countries born by leaving another one.",
+    "how": "My count: Palau, Timor-Leste, Montenegro, Kosovo (not a United Nations member) and South Sudan from 1994 to 2026. The high takes in the end of the Soviet Union and Yugoslavia, about 26 states from 1990. The low is what five births in 33 years allow, with one chance in ten below. They come in bunches when a federation breaks.",
+    "source": {
+      "title": "Member states of the United Nations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392384706",
+      "date": "2026-12-19"
+    }
+  },
+  {
+    "id": "land-taken-by-force-yearly",
+    "value": 0.19,
+    "low": 0.1,
+    "high": 0.32,
+    "unit": "cases per year, whole world",
+    "meaning": "Cases of land that changed hands between states, or came back to one, by force.",
+    "how": "My count in the list from 1990 to 2026: seven, from Kuwait, undone within a year, to the Afghan border in February 2026, which is only claimed. Seven cases in 37 years allow this range, with one chance in ten on each side. The list misses small seizures.",
+    "source": {
+      "title": "List of national border changes (1914–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389308955",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "id": "borders-changed-by-agreement-yearly",
+    "value": 0.46,
+    "low": 0.32,
+    "high": 0.64,
+    "unit": "cases per year, whole world",
+    "meaning": "Cases of land passed from one state to another by treaty, swap or court ruling.",
+    "how": "My count in the same list from 1990 to 2026: 17, among them the enclaves of India and Bangladesh and an island shared by Canada and Denmark. Seventeen cases in 37 years allow this range, with one chance in ten on each side. Some were agreed under threat.",
+    "source": {
+      "title": "List of national border changes (1914–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389308955",
+      "date": "2026-12-03"
+    }
+  },
+  {
+    "id": "world-population-2100",
+    "value": 10.18,
+    "low": 9.41,
+    "high": 11.03,
+    "unit": "billion people",
+    "meaning": "People alive in 2100 in the projections of the United Nations.",
+    "how": "Median and 80% range of the 2024 revision, still the one on the United Nations site in December 2026. The 95% range is 9.05 to 11.44. The range covers births, deaths and migration as they have moved so far, not wars or new medicine.",
+    "source": {
+      "title": "World Population Prospects 2024, probabilistic projections of total population",
+      "publisher": "United Nations, Population Division",
+      "url": "https://population.un.org/wpp/assets/Excel%20Files/2_Indicators%20(Probabilistic)/EXCEL_FILES/2_Population/UN_PPP2024_Output_PopTot.xlsx",
+      "date": "2024-07"
+    }
+  },
+  {
+    "id": "carbon-pace-CHN",
+    "value": 0.3,
+    "low": -0.7,
+    "high": 0.9,
+    "unit": "% a year",
+    "meaning": "How fast China’s carbon per person grew in 2024, 2025 and 2026, on average.",
+    "how": "0.7% in 2024, 0.4% in 2025 and −0.9% expected for 2026, for 0.2% fewer people a year. The low and the high are the lowest and the highest of the three years. China then moves with its growth and with clean power, eight years ahead of the others.",
+    "source": {
+      "title": "Fossil-fuel CO2 emissions set to dip in 2026 (Global Carbon Budget 2026)",
+      "publisher": "Carbon Brief",
+      "url": "https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use",
+      "date": "2026-11-10"
+    }
+  },
+  {
+    "id": "carbon-pace-IND",
+    "value": 2.3,
+    "low": 0.2,
+    "high": 3.5,
+    "unit": "% a year",
+    "meaning": "How fast India’s carbon per person grew in 2024, 2025 and 2026, on average.",
+    "how": "4.0% in 2024, 1.1% in 2025 and 4.4% expected for 2026, for 0.9% more people a year. The low and the high are the lowest and the highest of the three years.",
+    "source": {
+      "title": "Fossil-fuel CO2 emissions set to dip in 2026 (Global Carbon Budget 2026)",
+      "publisher": "Carbon Brief",
+      "url": "https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use",
+      "date": "2026-11-10"
+    }
+  },
+  {
+    "id": "carbon-pace-USA",
+    "value": -0.3,
+    "low": -1.9,
+    "high": 1.9,
+    "unit": "% a year",
+    "meaning": "How fast the United States’ carbon per person grew in 2024, 2025 and 2026, on average.",
+    "how": "−0.3% in 2024 and 2.5% in 2025 (Global Carbon Budget 2026, through Our World in Data) and −1.3% expected for 2026, for 0.6% more people a year. The low and the high are the lowest and the highest of the three years.",
+    "source": {
+      "title": "Fossil-fuel CO2 emissions set to dip in 2026 (Global Carbon Budget 2026)",
+      "publisher": "Carbon Brief",
+      "url": "https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use",
+      "date": "2026-11-10"
+    }
+  },
+  {
+    "id": "carbon-pace-EU",
+    "value": -1.2,
+    "low": -2.2,
+    "high": -0.1,
+    "unit": "% a year",
+    "meaning": "How fast the European Union’s carbon per person grew in 2024, 2025 and 2026, on average.",
+    "how": "−2.4% in 2024 and −0.3% in 2025 (Global Carbon Budget 2026, through Our World in Data) and −1.5% expected for 2026, for 0.2% fewer people a year. Every member starts on it. The low and the high are the lowest and the highest of the three years.",
+    "source": {
+      "title": "Fossil-fuel CO2 emissions set to dip in 2026 (Global Carbon Budget 2026)",
+      "publisher": "Carbon Brief",
+      "url": "https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use",
+      "date": "2026-11-10"
+    }
+  },
+  {
+    "id": "trade-lost-to-great-war",
+    "value": 9.6,
+    "low": 5,
+    "high": 10.2,
+    "unit": "% of output",
+    "meaning": "World output lost in the first year of a war between the United States and China.",
+    "how": "The war case of 2026, with Taiwan’s output down by 40%. China loses 11%, the United States 6.6%, the European Union 10.9%, India 8%, Japan 14.7%. The high is the same team’s figure of 2024. The low is judged: about half, if trade finds other roads. The engine takes the loss for every country and lowers it for smaller wars, in step with the smaller economy of the two.",
+    "source": {
+      "title": "Bloomberg Economics: five paths for Taiwan and what each would cost",
+      "publisher": "Insurance Journal, from Bloomberg",
+      "url": "https://www.insurancejournal.com/news/international/2026/02/12/857770.htm",
+      "date": "2026-02-12"
+    }
+  },
+  {
+    "id": "nuclear-cooling-small-war",
+    "value": 1.25,
+    "low": 1.25,
+    "high": 1.5,
+    "unit": "°C",
+    "meaning": "Fall of the world’s average temperature after a war with 100 small weapons on cities (5 million tonnes of soot).",
+    "how": "A climate model run with 5 million tonnes of soot; with a simpler ocean it falls by 1.5 degrees. After ten years 0.5 is left.",
+    "source": {
+      "title": "Climatic consequences of regional nuclear conflicts",
+      "publisher": "Robock and others, Atmospheric Chemistry and Physics",
+      "url": "https://acp.copernicus.org/articles/7/2003/2007/",
+      "date": "2007-04-19"
+    }
+  },
+  {
+    "id": "nuclear-cooling-regional-war",
+    "value": 3.6,
+    "low": 2,
+    "high": 5,
+    "unit": "°C",
+    "meaning": "The same after a war of the India–Pakistan kind with about 250 weapons.",
+    "how": "16 to 36 million tonnes of soot cool the surface by 2 to 5 degrees; 27 million lies between. Recovery takes more than ten years.",
+    "source": {
+      "title": "Rapidly expanding nuclear arsenals in Pakistan and India portend regional and global catastrophe",
+      "publisher": "Toon and others, Science Advances",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6774726/",
+      "date": "2019-10-02"
+    }
+  },
+  {
+    "id": "nuclear-cooling-great-power-war",
+    "value": 7.5,
+    "low": 7,
+    "high": 8,
+    "unit": "°C",
+    "meaning": "The same after a war between the great nuclear powers with 4,400 weapons (150 million tonnes of soot).",
+    "how": "7 to 8 degrees for years, and 4 still left after ten.",
+    "source": {
+      "title": "Nuclear winter revisited with a modern climate model and current nuclear arsenals",
+      "publisher": "Robock, Oman and Stenchikov, Journal of Geophysical Research",
+      "url": "https://climate.envsci.rutgers.edu/pdf/RobockNW2006JD008235.pdf",
+      "date": "2007-07-06"
+    }
+  },
+  {
+    "id": "data-centre-power",
+    "value": 3,
+    "low": 1.5,
+    "high": 4.4,
+    "unit": "% of the world’s electricity",
+    "meaning": "The share of the world’s electricity that data centres use. Told in the guide, read by nothing in the engine.",
+    "how": "The low is 2024, with about 415 terawatt-hours. The value is 2030 in the agency’s base case, 945 terawatt-hours and just under 3%. The high is 2035 in its highest case, over 1,700 terawatt-hours.",
+    "source": {
+      "title": "Energy and AI, Energy demand from AI",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
+      "date": "2025"
+    }
+  }
+]

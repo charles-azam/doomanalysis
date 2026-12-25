@@ -177,6 +177,15 @@ test('Only named counterparties and participants appear, with dates, provenance 
   assert.equal(ties.election.filter((r) => r.kind === 'Confidence vote').length, 3)
   for (const href of Object.values(references)) assert.equal(new URL(href).protocol, 'https:')
 })
+test('UN reports open on the page that holds the statement', () => {
+  const ceasefire = ties.postwar.find((r) => r.year === 1996 && r.kind === 'Mediation')!
+  assert.match(ceasefire.note, /27 April/)
+  assert.equal(ceasefire.source.label, 'S/1996/575 · p. 5')
+  assert.ok(ceasefire.source.href.endsWith('/218489/files/S_1996_575-EN.pdf#page=5'))
+  const withdrawal = all.find((r) => r.year === 2005 && r.kind === 'Withdrawal')!
+  assert.match(withdrawal.note, /intelligence operative/)
+  assert.deepEqual([withdrawal.source.label, withdrawal.also?.label], ['S/2005/331 · p. 5', 'S/2005/331 · p. 6'])
+})
 test('Named memorandum signers and UN delegates remain separate from PA-X agreement parties and cabinet posts', () => {
   const rows = ties.doha
   const memo = rows.find((r) => r.kind === 'Memorandum')!

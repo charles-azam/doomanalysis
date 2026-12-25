@@ -1,0 +1,2437 @@
+{
+  "iso3": "SDN",
+  "name": "Sudan",
+  "asOf": "2026-12-23",
+  "summary": "Sudan is in the fourth year of a war between its army and the paramilitary force the army raised. The army holds Khartoum, the Nile and the east; the Rapid Support Forces hold Darfur and part of Kordofan, with a government, a flag and a banknote of their own. About 13 million people have been displaced and 33.7 million need aid. Behind the two generals stand older quarrels: Darfur’s land, the Nuba Mountains’ demand for a secular state, the east’s claim on its port, and popular uprisings whose gains officers took back. The Emirates, Egypt, Ethiopia and others are accused of feeding the war or openly take part in it.",
+  "government": {
+    "system": "Military-led Sovereignty Council with an appointed civilian cabinet and no parliament; a rival, unrecognised government of the Rapid Support Forces sits in Nyala",
+    "since": 2021,
+    "lastElection": 2015,
+    "nextElection": null,
+    "everyYears": null,
+    "rules": "SDN:council"
+  },
+  "blocs": [],
+  "actors": [
+    {
+      "id": "SDN:saf",
+      "name": "Sudanese Armed Forces",
+      "short": "Army (SAF)",
+      "kind": "army",
+      "base": "The regular army. Its officer corps was long drawn mainly from the Nile Valley; it presents itself as the last national institution.",
+      "aim": "Defeat or disarm the RSF, keep Sudan in one piece and keep the last word on who governs it.",
+      "status": "Commanded by Abdel Fattah al-Burhan, de facto head of state since 2021. Holds Khartoum, the Nile valley and the east; retook Bara in July 2026 and pushed into West Kordofan in November. Accused by the UN fact-finding mission and others of indiscriminate strikes on civilians; the United States concluded that it used chemical weapons, a case still before the world’s chemical weapons watchdog.",
+      "since": 1925,
+      "weight": 9.5,
+      "arms": 5,
+      "size": {
+        "value": 300000,
+        "unit": "active personnel (Global Firepower estimate)",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        2,
+        3,
+        58,
+        59,
+        60
+      ]
+    },
+    {
+      "id": "SDN:council",
+      "name": "Transitional Sovereignty Council and its cabinet",
+      "short": "Sovereignty Council",
+      "kind": "institution",
+      "base": "The internationally recognised authority, chaired by the army chief, with a cabinet of technocrats, former rebels and army-aligned civilians.",
+      "aim": "Be treated as the only government of Sudan, end the war on the army’s terms and hold a dialogue it organises itself.",
+      "status": "Back in Khartoum since January 2026 after nearly three years in Port Sudan. Kamil Idris has been prime minister since May 2025, under army oversight. In August 2026 it opened its own initiative for a national dialogue.",
+      "since": 2019,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "SDN:rsf",
+      "name": "Rapid Support Forces",
+      "short": "RSF",
+      "kind": "armed group",
+      "base": "A paramilitary force that grew out of the Darfur militias of the 2000s, recruited chiefly among Rizeigat and allied Arab communities, with foreign fighters.",
+      "aim": "Survive as an army, keep Darfur and its gold, and win a share of national power or rule in Khartoum.",
+      "status": "Led by Mohamed Hamdan Dagalo (Hemedti). Controls most of Darfur and parts of Kordofan and advances in Blue Nile, but lost ground and several commanders to the army in 2026. The UN fact-finding mission concluded in February 2026 that it had committed genocide in and around El Fasher. A court in Port Sudan sentenced its leader to death in absentia in July.",
+      "since": 2013,
+      "weight": 8,
+      "arms": 4,
+      "size": {
+        "value": 100000,
+        "unit": "fighters at the start of the war (upper estimate)",
+        "year": 2023,
+        "source": 8
+      },
+      "sources": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        60
+      ]
+    },
+    {
+      "id": "SDN:tasis",
+      "name": "Sudan Founding Alliance (Tasis) and its Government of Peace and Unity",
+      "short": "Tasis government",
+      "kind": "institution",
+      "base": "A coalition of the RSF, the SPLM-N of Abdelaziz al-Hilu, splinter movements of Darfur and wings of the old parties, governing from Nyala.",
+      "aim": "A secular, decentralised Sudan of eight regions with a new national army, and recognition as the country’s government.",
+      "status": "Recognised by no state. Set up a parallel central bank in May 2026 and prints its own notes. Most of its officials were reported to live abroad in spring 2026.",
+      "since": 2025,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 23,
+        "unit": "founding parties and armed movements",
+        "year": 2025,
+        "source": 9
+      },
+      "sources": [
+        9,
+        10,
+        5
+      ]
+    },
+    {
+      "id": "SDN:splmn-hilu",
+      "name": "Sudan People’s Liberation Movement–North (al-Hilu)",
+      "short": "SPLM-N (al-Hilu)",
+      "kind": "armed group",
+      "base": "Claims to speak for the Nuba Mountains and southern Blue Nile, heirs of the movement that won South Sudan’s independence.",
+      "aim": "A secular constitution and self-rule for the two areas, or the right to leave.",
+      "status": "Has run most of the Nuba Mountains since 2011 and joined the RSF alliance in February 2025. Fights beside the RSF in Blue Nile while facing a revolt of its own Otoro members around Kauda. Human Rights Watch says it detains civilians arbitrarily.",
+      "since": 2011,
+      "weight": 4.5,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "SDN:splmn-agar",
+      "name": "Sudan People’s Liberation Movement–North (Malik Agar)",
+      "short": "SPLM-N (Agar)",
+      "kind": "armed group",
+      "base": "The wing that parted from al-Hilu in 2017 and signed the 2020 peace without a secular state.",
+      "aim": "Keep the posts and the self-rule promised to Blue Nile and South Kordofan in the 2020 peace.",
+      "status": "Fights beside the army, in Blue Nile and Khartoum among other places. Its leader has been deputy head of the Sovereignty Council since May 2023; its second-in-command went over to the RSF’s alliance in April 2026.",
+      "since": 2017,
+      "weight": 2.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        0,
+        11,
+        62
+      ]
+    },
+    {
+      "id": "SDN:slm-aw",
+      "name": "Sudan Liberation Movement (Abdel Wahid al-Nur)",
+      "short": "SLM-AW",
+      "kind": "armed group",
+      "base": "Claims to speak for the displaced of Darfur, with its base among Fur communities of the Jebel Marra.",
+      "aim": "Security and return for the displaced first, then a secular, civilian state.",
+      "status": "Has stayed out of the war between the army and the RSF and governs its own “Liberated Areas”, where famine conditions were reported in 2026. Signed the civilian Nairobi Declaration in December 2025.",
+      "since": 2003,
+      "weight": 2.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "id": "SDN:joint-force",
+      "name": "Joint Force of Darfur movements (SLM-Minnawi and JEM)",
+      "short": "Darfur Joint Force",
+      "kind": "armed group",
+      "base": "Former rebels who signed the 2020 Juba peace; most fighters are Zaghawa.",
+      "aim": "Take Darfur back from the RSF and keep the posts and the regional self-rule promised at Juba.",
+      "status": "Fights beside the army since November 2023. Its leaders are governor of Darfur (Minni Minnawi) and finance minister (Gibril Ibrahim). Lost El Fasher in October 2025; fights on at the Chadian border and in Kordofan.",
+      "since": 2023,
+      "weight": 5,
+      "arms": 3,
+      "size": {
+        "value": 35000,
+        "unit": "fighters in each of its two main movements (estimate)",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        4,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "SDN:shield",
+      "name": "Sudan Shield Forces",
+      "short": "Shield Forces",
+      "kind": "armed group",
+      "base": "Raised in the Butana and Gezira plains, mostly among Arab communities of Al Jazirah state.",
+      "aim": "A place in the army and in power for central Sudan, equal to what the Darfur movements obtained.",
+      "status": "Led by a former army officer who joined the RSF in 2023 and came back in October 2024. Helped to retake Gezira and Khartoum, and sent reinforcements to Gedaref in December 2026; accused of attacks on villages in Gezira. Its leader is under EU and UK sanctions.",
+      "since": 2022,
+      "weight": 3.5,
+      "arms": 3,
+      "size": {
+        "value": 35000,
+        "unit": "fighters (lower estimate; the upper one is 75,000)",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        61
+      ]
+    },
+    {
+      "id": "SDN:islamic-movement",
+      "name": "Sudanese Islamic Movement and the dissolved National Congress Party",
+      "short": "Islamic Movement",
+      "kind": "movement",
+      "base": "The network that ruled under Omar al-Bashir from 1989 to 2019: party cadres, officers, businessmen and preachers.",
+      "aim": "Defeat the RSF beside the army, return to political life and prevent a settlement written without it.",
+      "status": "Backs the army and supplied fighters and cadres. Designated a terrorist organisation by the United States in March 2026. Its party chairman was reported arrested by the army in November 2026, which the army has not confirmed; the UN envoy met its leader in December.",
+      "since": 1989,
+      "weight": 5.5,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        5,
+        16,
+        17,
+        18,
+        45
+      ]
+    },
+    {
+      "id": "SDN:baraa",
+      "name": "Al-Baraa ibn Malik Brigade",
+      "short": "Al-Baraa Brigade",
+      "kind": "armed group",
+      "base": "Islamist volunteers, many of them young, linked to the former ruling movement.",
+      "aim": "Defeat the RSF and keep its weapons and its place in the state afterwards.",
+      "status": "Fights in all three Kordofan states and has resisted full integration into the army. Estimates of its size run from 1,500 to 45,000. Under United States and Australian sanctions; its commander is under European Union sanctions.",
+      "since": null,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        0,
+        18,
+        2
+      ]
+    },
+    {
+      "id": "SDN:popular-resistance",
+      "name": "Popular Resistance (Mustanfareen)",
+      "short": "Popular Resistance",
+      "kind": "armed group",
+      "base": "Volunteers from tribal communities and local militias, chiefly of the east and south, called up by the army chief in June 2023. Some had opposed his rule before the war.",
+      "aim": "Defend home districts and key towns against the RSF.",
+      "status": "Lightly trained and unevenly obedient to orders, with reports of abuse at checkpoints.",
+      "since": 2023,
+      "weight": 3,
+      "arms": 2,
+      "size": {
+        "value": 70000,
+        "unit": "volunteers (lower estimate)",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "SDN:democratic-bloc",
+      "name": "Democratic Bloc",
+      "short": "Democratic Bloc",
+      "kind": "movement",
+      "base": "Army-aligned parties and former rebels: JEM, SLM-Minnawi, others, and the Democratic Unionist Party of the Khatmiyya religious order, historic rival of the Umma Party.",
+      "aim": "A transition led from Khartoum with a seat for each member, starting with an appointed legislative council.",
+      "status": "Met in Khartoum in February 2026 to prepare a transitional legislative council and a national dialogue; took part in the talks convened by the Quintet of international organisations in summer 2026. The Unionists’ leader since 1982 died in November.",
+      "since": null,
+      "weight": 3.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        4,
+        63
+      ]
+    },
+    {
+      "id": "SDN:somoud",
+      "name": "Civil Democratic Alliance of Revolutionary Forces (Somoud)",
+      "short": "Somoud",
+      "kind": "movement",
+      "base": "Parties, unions, women’s and youth groups of the 2018–2019 uprising, many of them now in exile.",
+      "aim": "An immediate truce, civilian rule without the generals, and no return for the Bashir-era movement.",
+      "status": "Headed by the former prime minister Abdalla Hamdok. Stayed away from the Quintet’s consultations in summer 2026 and welcomed Ethiopia’s offer to host talks, which Khartoum refused.",
+      "since": 2025,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        4,
+        17,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "SDN:umma",
+      "name": "National Umma Party",
+      "short": "Umma Party",
+      "kind": "party",
+      "base": "The historic party of the Ansar religious order, founded before independence.",
+      "aim": "Stop the war, hold the party together and return to elections.",
+      "status": "Split by the war: its acting leader was removed in February 2025 for signing the RSF’s charter and refused to go. The party’s main body signed the civilian Nairobi Declaration in December 2025.",
+      "since": 1945,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        21,
+        4
+      ]
+    },
+    {
+      "id": "SDN:committees",
+      "name": "Resistance committees and Emergency Response Rooms",
+      "short": "Resistance committees",
+      "kind": "community organisation",
+      "base": "Neighbourhood groups born of the 2018–2019 uprising, now running kitchens, clinics and evacuations.",
+      "aim": "Feed and protect their districts now; civilian rule and trials for war crimes later.",
+      "status": "Work on both sides of the front with little aid. Members are detained by both camps on suspicion of helping the other. Committees in Sennar rejected any political role for the Islamic Movement in December 2026.",
+      "since": null,
+      "weight": 3.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        17,
+        22,
+        3
+      ]
+    },
+    {
+      "id": "SDN:teachers",
+      "name": "Sudanese Teachers’ Committee",
+      "short": "Teachers’ Committee",
+      "kind": "union or business",
+      "base": "Teachers in state schools across the army-held states.",
+      "aim": "Unpaid salaries, a living wage and a fifth of the budget for education.",
+      "status": "On strike in Khartoum state in October 2026, after more than 11,000 teachers stopped work in Kassala in June.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 11000,
+        "unit": "teachers on strike in Kassala State",
+        "year": 2026,
+        "source": 7
+      },
+      "sources": [
+        23,
+        7
+      ]
+    },
+    {
+      "id": "SDN:gezira-farmers",
+      "name": "Alliance of Gezira Farmers and Transporters",
+      "short": "Gezira farmers’ alliance",
+      "kind": "union or business",
+      "base": "Tenant farmers of the Gezira Scheme, the largest irrigated farm project in the country.",
+      "aim": "Water in the canals, fuel for the pumps and the scheme back in working order under the farmers’ control.",
+      "status": "Campaigns against what it calls the systematic destruction of the scheme. Fuel shortages damaged part of the 2026 maize crop.",
+      "since": null,
+      "weight": 1.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        24,
+        25
+      ]
+    },
+    {
+      "id": "SDN:beja-council",
+      "name": "High Council of Beja Nazirs",
+      "short": "Beja Council",
+      "kind": "community organisation",
+      "base": "Hereditary chiefs who claim to speak for the Beja of Red Sea and Kassala states, led by the Hadendowa paramount chief.",
+      "aim": "A separate political track, local control of land and ports, and no eastern deal signed by others in their name.",
+      "status": "Declares support for the army. Closed the ports and highways of the east in autumn 2021 to demand the end of the peace deal’s eastern track. In December 2026 its head called for dialogue in a land dispute with the Beni Amer leadership that he dates to 1958.",
+      "since": null,
+      "weight": 3,
+      "arms": 0.5,
+      "size": null,
+      "sources": [
+        26,
+        27,
+        64
+      ]
+    },
+    {
+      "id": "SDN:east-alliance",
+      "name": "Eastern Sudan Movements Alliance",
+      "short": "Eastern Movements",
+      "kind": "armed group",
+      "base": "Five movements of Kassala and Red Sea states, among them the Beja Congress (Musa Mohammed Ahmed) and the Free Lions.",
+      "aim": "Power and revenue for the east, and recognition as its armed voice.",
+      "status": "Trained in camps in Eritrea and set up in Kassala in 2026. Described as allied to the army, though its founding movements had declared neutrality.",
+      "since": 2025,
+      "weight": 2,
+      "arms": 1.5,
+      "size": {
+        "value": 5,
+        "unit": "member movements",
+        "year": 2026,
+        "source": 28
+      },
+      "sources": [
+        28,
+        29
+      ]
+    },
+    {
+      "id": "SDN:otoro",
+      "name": "Otoro faction of the SPLM-N",
+      "short": "Otoro faction",
+      "kind": "armed group",
+      "base": "Fighters and community leaders of the Otoro who broke with the movement’s leadership around Kauda.",
+      "aim": "Undo the 2022 redrawing of clan lands and keep control of their farms and gold sites.",
+      "status": "Took much of Kauda in mid-2026 and lost it again in late August. ACLED counted at least 158 deaths there between March and August.",
+      "since": 2026,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        12,
+        13,
+        2
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "SDN:army-rsf",
+      "title": "The army’s state against the Rapid Support Forces’ state",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The army, the Sovereignty Council and their armed allies",
+          "actors": [
+            "SDN:saf",
+            "SDN:council",
+            "SDN:joint-force",
+            "SDN:shield",
+            "SDN:popular-resistance",
+            "SDN:baraa",
+            "SDN:splmn-agar"
+          ]
+        },
+        {
+          "name": "The RSF and the Tasis alliance",
+          "actors": [
+            "SDN:rsf",
+            "SDN:tasis",
+            "SDN:splmn-hilu"
+          ]
+        }
+      ],
+      "about": "Two forces that took power together in 2021 fell out over who would absorb whom, and went to war in Khartoum on 15 April 2023. Each now has a capital, a cabinet and a banknote. The army demands that the RSF withdraw and disarm before any ceasefire; the RSF demands a new army and an end to the generals’ rule. Neither has been able to take the other’s half of the country.",
+      "regions": [
+        "Kordofan",
+        "Darfur",
+        "Blue Nile",
+        "Khartoum",
+        "Gedaref"
+      ],
+      "since": 2023,
+      "rung": 5,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Egypt",
+          "iso3": "EGY",
+          "side": 0,
+          "how": "Military support, joint coordination and, according to several reports, drone and air strikes on RSF positions.",
+          "source": 30
+        },
+        {
+          "who": "Türkiye",
+          "iso3": "TUR",
+          "side": 0,
+          "how": "Bayraktar drones, warheads and technical help.",
+          "source": 30
+        },
+        {
+          "who": "Saudi Arabia",
+          "iso3": "SAU",
+          "side": 0,
+          "how": "Economic aid, diplomatic cover and help in arranging an arms deal with Pakistan, while also mediating.",
+          "source": 30
+        },
+        {
+          "who": "Eritrea",
+          "iso3": "ERI",
+          "side": 0,
+          "how": "Trains armed movements of eastern Sudan on its soil; some have sided with the army, others declared themselves neutral.",
+          "source": 28
+        },
+        {
+          "who": "Iran",
+          "iso3": "IRN",
+          "side": 0,
+          "how": "Has sent drones to the army, which now keeps its distance from Tehran in public to hold on to its Arab backers.",
+          "source": 18
+        },
+        {
+          "who": "United Arab Emirates",
+          "iso3": "ARE",
+          "side": 1,
+          "how": "Described by UN, US and independent investigators as the main source of arms, drones, money and mercenaries; the Emirates denies it.",
+          "source": 30
+        },
+        {
+          "who": "Ethiopia",
+          "iso3": "ETH",
+          "side": 1,
+          "how": "Accused by Khartoum, and by a Reuters investigation, of hosting a training camp and letting drones and supplies through; Addis Ababa denies it.",
+          "source": 31
+        },
+        {
+          "who": "Libyan Arab Armed Forces",
+          "iso3": "LBY",
+          "side": 1,
+          "how": "Supply routes through south-eastern Libya and use of its territory for the seizure of the border triangle in June 2025, which it denies.",
+          "source": 14
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2021,
+          "what": "The army and the RSF together overthrew the civilian government of the transition.",
+          "source": 32
+        },
+        {
+          "year": 2023,
+          "what": "War broke out in Khartoum over the integration of the RSF into the army.",
+          "source": 32
+        },
+        {
+          "year": 2025,
+          "what": "The army retook Khartoum in March; the RSF took El Fasher in October after an eighteen-month siege and killed thousands of civilians.",
+          "source": 14
+        },
+        {
+          "year": 2026,
+          "what": "The front moved through Kordofan and opened in Blue Nile, with long-range drones hitting power stations, markets and mines on both sides.",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "The fall or the siege of El Obeid, En Nahud or Ed Damazin",
+        "An RSF offensive into Gedaref from the Ethiopian border",
+        "A new supply of drones or air defence to either side",
+        "A truce proposal that leaves the RSF in place in Darfur"
+      ],
+      "restraints": [
+        "Exhaustion, defections and the cost of fuel and fighters",
+        "Pressure of the United States, Saudi Arabia and Egypt for a 90-day truce",
+        "Dependence of both sides on foreign suppliers"
+      ],
+      "settlement": "A monitored ceasefire, withdrawal of the RSF to agreed camps and a staged merger into one army, with a civilian government neither side leads.",
+      "rupture": "The front hardens into a border between two states, or the war crosses into Ethiopia, Chad and South Sudan.",
+      "share": 0.47,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.17,
+            "arm": 0.28,
+            "fight": 0.4,
+            "repress": 0.1,
+            "settle": 0.05
+          },
+          "high": {
+            "fight": 0.62,
+            "arm": 0.2,
+            "repress": 0.1,
+            "bargain": 0.05,
+            "split": 0.03
+          },
+          "because": "It rejected the 2025 Quad roadmap and again refused a ceasefire in December 2026 unless the RSF disarms first, while buying drones and calling up volunteers."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.28,
+            "arm": 0.25,
+            "fight": 0.37,
+            "settle": 0.04,
+            "split": 0.06
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.19,
+            "split": 0.12,
+            "bargain": 0.06,
+            "repress": 0.03
+          },
+          "because": "It accepted truce plans in words after taking El Fasher and kept attacking; when it lost ground in 2026 commanders defected and it called on tribes for new recruits."
+        }
+      ],
+      "sources": [
+        5,
+        33,
+        4,
+        2,
+        34,
+        28,
+        60
+      ]
+    },
+    {
+      "id": "SDN:darfur",
+      "title": "Darfur: who holds the land, the gold and the governor’s office",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The Joint Force of SLM-Minnawi and JEM",
+          "actors": [
+            "SDN:joint-force"
+          ]
+        },
+        {
+          "name": "The RSF and the Tasis administration in Nyala",
+          "actors": [
+            "SDN:rsf",
+            "SDN:tasis"
+          ]
+        },
+        {
+          "name": "The SLM of Abdel Wahid al-Nur",
+          "actors": [
+            "SDN:slm-aw"
+          ]
+        }
+      ],
+      "about": "The war that began in 2003 between Darfur’s rebel movements and government-armed militias never closed: the displaced did not go home, and the militias’ heirs became the RSF. The RSF now holds all five state capitals. The movements that signed the 2020 peace have lost their cities and mean to return; the SLM of al-Nur sits out the war in its mountains.",
+      "regions": [
+        "North Darfur",
+        "West Darfur",
+        "Central Darfur",
+        "South Darfur",
+        "East Darfur"
+      ],
+      "since": 2003,
+      "rung": 5,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Fighters and leaders from Chad",
+          "iso3": "TCD",
+          "side": 0,
+          "how": "Chadian Zaghawa contingents fought beside the Joint Force, although the government in N’Djamena is accused by Khartoum of helping the RSF.",
+          "source": 14
+        },
+        {
+          "who": "United Arab Emirates",
+          "iso3": "ARE",
+          "side": 1,
+          "how": "Reported supply flights through Chad, Libya and Somalia; denied by the Emirates.",
+          "source": 30
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2003,
+          "what": "The SLM and JEM took up arms and the government answered with the Janjaweed militias.",
+          "source": 32
+        },
+        {
+          "year": 2006,
+          "what": "The Darfur Peace Agreement was signed in May; the fighting went on.",
+          "source": 32
+        },
+        {
+          "year": 2020,
+          "what": "The Juba agreement gave signatories posts and a regional government for Darfur.",
+          "source": 35
+        },
+        {
+          "year": 2023,
+          "what": "Up to 15,000 people were killed in El Geneina, most of them Masalit.",
+          "source": 32
+        }
+      ],
+      "triggers": [
+        "A return of the Joint Force in arms from Kordofan or the Chadian border",
+        "Quarrels over land and spoils between groups allied to the RSF",
+        "Recognition of the Nyala government by a neighbour",
+        "Hunger in the camps and the Jebel Marra"
+      ],
+      "restraints": [
+        "Defections, which cost the RSF several commanders in 2026",
+        "The UN arms embargo and the International Criminal Court’s mandate in Darfur",
+        "The neutrality of the SLM-AW"
+      ],
+      "settlement": "One regional government with guaranteed land rights, return of the displaced, disarmament of the militias and trials.",
+      "rupture": "Nyala declares a state, or the Joint Force and the RSF’s allies fight a second war of land titles after the first one ends.",
+      "share": 0.16,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.2,
+            "arm": 0.3,
+            "fight": 0.4,
+            "campaign": 0.05,
+            "split": 0.05
+          },
+          "high": {
+            "fight": 0.62,
+            "arm": 0.2,
+            "split": 0.1,
+            "bargain": 0.08
+          },
+          "because": "Its movements signed the 2020 peace, stayed neutral for seven months in 2023, then joined the army when their home towns were attacked."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.35,
+            "bargain": 0.15,
+            "arm": 0.2,
+            "fight": 0.25,
+            "split": 0.05
+          },
+          "high": {
+            "fight": 0.45,
+            "repress": 0.3,
+            "arm": 0.13,
+            "split": 0.12
+          },
+          "because": "It took Darfur’s cities by siege and mass violence, then set up an administration and a currency; its allied communities have also fought one another."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.35,
+            "bargain": 0.3,
+            "arm": 0.25,
+            "fight": 0.05,
+            "protest": 0.05
+          },
+          "high": {
+            "arm": 0.4,
+            "fight": 0.25,
+            "bargain": 0.2,
+            "campaign": 0.15
+          },
+          "because": "It stayed out of the 2020 peace that most movements signed and has been neutral since 2023, running its mountains under its own symbols."
+        }
+      ],
+      "sources": [
+        14,
+        1,
+        0,
+        3,
+        2,
+        36,
+        60
+      ]
+    },
+    {
+      "id": "SDN:two-areas",
+      "title": "The Nuba Mountains and Blue Nile: self-rule or rule from Khartoum",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The SPLM-N of Abdelaziz al-Hilu",
+          "actors": [
+            "SDN:splmn-hilu"
+          ]
+        },
+        {
+          "name": "The army, the Sovereignty Council and the SPLM-N of Malik Agar",
+          "actors": [
+            "SDN:saf",
+            "SDN:council",
+            "SDN:splmn-agar"
+          ]
+        },
+        {
+          "name": "The Otoro faction",
+          "actors": [
+            "SDN:otoro"
+          ]
+        }
+      ],
+      "about": "When South Sudan left in 2011, units of its army stayed behind in hills that remained in Sudan and went on fighting for a secular, decentralised state. In 2025 the movement allied with the RSF, a year after fighting it around Dilling. That bargain has opened a new front in Blue Nile and a revolt inside the movement’s own territory over clan land and gold.",
+      "regions": [
+        "South Kordofan",
+        "Blue Nile"
+      ],
+      "since": 2011,
+      "rung": 5,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Ethiopia",
+          "iso3": "ETH",
+          "side": 0,
+          "how": "Offensives of the RSF and SPLM-N in Blue Nile were reported to start from Ethiopian soil; Addis Ababa denies involvement.",
+          "source": 31
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1972,
+          "what": "The Addis Ababa Agreement gave the south self-rule and stopped the first civil war for ten years.",
+          "source": 32
+        },
+        {
+          "year": 2011,
+          "what": "War began in South Kordofan and Blue Nile as South Sudan became independent.",
+          "source": 11
+        },
+        {
+          "year": 2017,
+          "what": "The movement split over secularism between al-Hilu and Malik Agar, who is now deputy head of the Sovereignty Council.",
+          "source": 11
+        },
+        {
+          "year": 2026,
+          "what": "The RSF and SPLM-N took Kurmuk, and Otoro fighters rose against the movement in Kauda.",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "An assault on Ed Damazin, Kadugli or Dilling",
+        "Famine and blocked roads in the mountains",
+        "A new demarcation of clan land or a gold strike",
+        "A ceasefire signed by the RSF without the movement"
+      ],
+      "restraints": [
+        "Distinct command structures: the movement refused to merge its troops with the RSF",
+        "Hunger in its own territory",
+        "Repeated local mediation around Kauda"
+      ],
+      "settlement": "Self-rule for the two areas inside a constitution neutral in religion, with their fighters taken into a national army.",
+      "rupture": "The movement claims the right to a referendum on leaving, as the south did, or breaks up along clan lines.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.3,
+            "arm": 0.25,
+            "fight": 0.25,
+            "repress": 0.15,
+            "settle": 0.05
+          },
+          "high": {
+            "fight": 0.5,
+            "arm": 0.2,
+            "repress": 0.15,
+            "split": 0.1,
+            "bargain": 0.05
+          },
+          "because": "It held a unilateral ceasefire from the 2019 revolution, went back to war in 2023, and in 2025 allied with the RSF for a promise of secularism and office."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.2,
+            "fight": 0.35,
+            "arm": 0.25,
+            "repress": 0.15,
+            "settle": 0.05
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.2,
+            "repress": 0.15,
+            "bargain": 0.05
+          },
+          "because": "It has bombed and besieged the mountains in turn since 2011 while signing partial deals with one wing of the movement."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.35,
+            "protest": 0.15,
+            "arm": 0.25,
+            "fight": 0.25
+          },
+          "high": {
+            "fight": 0.5,
+            "arm": 0.25,
+            "split": 0.1,
+            "bargain": 0.15
+          },
+          "because": "Its leaders first refused the land demarcation, then fought for Kauda when the leadership called them rebels and tried to disarm them."
+        }
+      ],
+      "sources": [
+        11,
+        12,
+        13,
+        33,
+        36,
+        0,
+        62
+      ]
+    },
+    {
+      "id": "SDN:allies-guns",
+      "title": "The army and the militias it armed: who keeps his guns",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The army command",
+          "actors": [
+            "SDN:saf"
+          ]
+        },
+        {
+          "name": "The Islamic Movement and the al-Baraa Brigade",
+          "actors": [
+            "SDN:islamic-movement",
+            "SDN:baraa"
+          ]
+        },
+        {
+          "name": "Former rebels and regional forces allied to the army",
+          "actors": [
+            "SDN:joint-force",
+            "SDN:shield",
+            "SDN:popular-resistance",
+            "SDN:splmn-agar"
+          ]
+        }
+      ],
+      "about": "To win back the centre, the army armed Islamist volunteers, former Darfur rebels, a returned RSF commander and tens of thousands of villagers. They are still far from being one army, and a plan to merge the RSF is what set off this war. Each wants its reward first. Cairo, Riyadh and Washington want the Islamists out; the command needs them at the front.",
+      "regions": [
+        "Khartoum",
+        "Al Jazirah",
+        "Gedaref",
+        "Kordofan"
+      ],
+      "since": 2023,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Egypt",
+          "iso3": "EGY",
+          "side": 0,
+          "how": "Supports the command as an institution and presses it to keep the Islamists at a distance.",
+          "source": 18
+        },
+        {
+          "who": "Iran",
+          "iso3": "IRN",
+          "side": 1,
+          "how": "Accused by the United States of training Islamist fighters through its Revolutionary Guards; the brigade calls the accusation an attempt to demonise it.",
+          "source": 18
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1989,
+          "what": "Officers close to the National Islamic Front seized power and ruled for thirty years.",
+          "source": 32
+        },
+        {
+          "year": 2023,
+          "what": "The plan to integrate the RSF into the army ended in war.",
+          "source": 32
+        },
+        {
+          "year": 2024,
+          "what": "The commander of the Shield Forces left the RSF for the army, his second change of side in fourteen months.",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "The army arrested an allied Islamist commander in March for speaking up for Iran, and was reported in November to have detained the head of the dissolved ruling party.",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "An order to disarm or merge the allied forces",
+        "A peace deal that excludes the Islamic Movement or the Darfur movements",
+        "The death, arrest or removal of a senior commander",
+        "Unpaid fighters inside the cities"
+      ],
+      "restraints": [
+        "A common enemy",
+        "Shares in ministries, checkpoints and gold that the allies would lose",
+        "The army’s monopoly of aircraft and heavy arms"
+      ],
+      "settlement": "A single army with a published list of units, ranks for some, pensions for others and no party cells among officers.",
+      "rupture": "A coup from within the war coalition, or a new war between the army and a force it raised, as in April 2023.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "repress": 0.25,
+            "arm": 0.2,
+            "settle": 0.1
+          },
+          "high": {
+            "repress": 0.4,
+            "bargain": 0.2,
+            "fight": 0.2,
+            "split": 0.15,
+            "arm": 0.05
+          },
+          "because": "It arrests a few, gives posts to the rest and puts the question off; in 2023 putting it to the RSF ended in war."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.3,
+            "arm": 0.25
+          },
+          "high": {
+            "arm": 0.35,
+            "campaign": 0.2,
+            "split": 0.2,
+            "fight": 0.15,
+            "bargain": 0.1
+          },
+          "because": "It declares loyalty to the command in public, resists being merged into the army and has a record of ruling through officers."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.45,
+            "arm": 0.3,
+            "campaign": 0.2,
+            "split": 0.05
+          },
+          "high": {
+            "split": 0.3,
+            "arm": 0.25,
+            "fight": 0.25,
+            "bargain": 0.2
+          },
+          "because": "Their commanders have traded alliances for posts since the 2020 peace, and some changed sides more than once during this war."
+        }
+      ],
+      "sources": [
+        0,
+        18,
+        16,
+        5,
+        44,
+        2
+      ]
+    },
+    {
+      "id": "SDN:civilian-rule",
+      "title": "Civilian rule or rule by the generals",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Somoud, the Umma Party and the resistance committees",
+          "actors": [
+            "SDN:somoud",
+            "SDN:umma",
+            "SDN:committees"
+          ]
+        },
+        {
+          "name": "The Sovereignty Council, the army and their political allies",
+          "actors": [
+            "SDN:council",
+            "SDN:saf",
+            "SDN:democratic-bloc",
+            "SDN:islamic-movement"
+          ]
+        }
+      ],
+      "about": "Popular uprisings brought down military rulers in 1964, 1985 and 2019, and each time officers took power back within five years. The heirs of the last uprising want a truce, a civilian government and no place for the Bashir-era movement. The council wants a dialogue it convenes and a transition the army supervises. Civilians are themselves divided about how close one may stand to either camp.",
+      "regions": [
+        "Khartoum",
+        "Sennar",
+        "White Nile",
+        "Al Jazirah",
+        "exile"
+      ],
+      "since": 1958,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "European Union, African Union, IGAD, Arab League and United Nations (the Quintet)",
+          "iso3": null,
+          "side": 0,
+          "how": "Convenes parties of both camps to prepare a political dialogue; Somoud stayed away in summer 2026.",
+          "source": 4
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1958,
+          "what": "Two years after independence the army took power, with leaders of the Umma Party behind the coup.",
+          "source": 21
+        },
+        {
+          "year": 1964,
+          "what": "A police raid on a university seminar set off the uprising that ended six years of military rule.",
+          "source": 65
+        },
+        {
+          "year": 1985,
+          "what": "A popular uprising removed Gaafar Nimeiry and elections followed the next year.",
+          "source": 37
+        },
+        {
+          "year": 2019,
+          "what": "Months of demonstrations ended the thirty-year rule of Omar al-Bashir.",
+          "source": 32
+        },
+        {
+          "year": 2021,
+          "what": "The army dissolved the civilian transition; dozens of people were killed in the protests that followed.",
+          "source": 38
+        }
+      ],
+      "triggers": [
+        "An appointed parliament or a presidency created without a vote",
+        "A deal that brings the former ruling party back",
+        "Mass return to Khartoum without services or jobs",
+        "The anniversary of the December uprising"
+      ],
+      "restraints": [
+        "War fatigue and fear of being called an ally of the RSF",
+        "Arrests and trials for “collaboration”",
+        "The exile of most party leaders"
+      ],
+      "settlement": "A dated transition with a civilian cabinet, an independent electoral commission and an army confined to defence.",
+      "rupture": "The army chief makes his rule permanent by decree, or a new uprising meets a city full of armed men.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.25,
+            "protest": 0.2,
+            "split": 0.05
+          },
+          "high": {
+            "protest": 0.4,
+            "campaign": 0.35,
+            "split": 0.2,
+            "bargain": 0.05
+          },
+          "because": "They marched for months in 2018–2019 and after the 2021 coup without taking up arms, and divided afterwards over whom to negotiate with."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.25,
+            "repress": 0.35,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.7,
+            "campaign": 0.15,
+            "bargain": 0.15
+          },
+          "because": "It dissolved the transition in 2021, detained critics during the war and offers a dialogue on its own terms."
+        }
+      ],
+      "sources": [
+        4,
+        17,
+        38,
+        20,
+        32,
+        65
+      ]
+    },
+    {
+      "id": "SDN:east",
+      "title": "The east: land, ports and who speaks for them",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The High Council of Beja Nazirs",
+          "actors": [
+            "SDN:beja-council"
+          ]
+        },
+        {
+          "name": "The Eastern Sudan Movements Alliance",
+          "actors": [
+            "SDN:east-alliance"
+          ]
+        },
+        {
+          "name": "The Sovereignty Council and the army",
+          "actors": [
+            "SDN:council",
+            "SDN:saf"
+          ]
+        }
+      ],
+      "about": "Nine tenths of Sudan’s foreign trade passes through Port Sudan, and the Beja around it are among the country’s poorest. The hereditary council rejects the eastern track of the 2020 peace, which others signed. Movements trained in Eritrea have come home with weapons. An old land dispute between the Hadendowa and Beni Amer leaderships resurfaced in December 2026.",
+      "regions": [
+        "Red Sea",
+        "Kassala",
+        "Gedaref"
+      ],
+      "since": 1958,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Eritrea",
+          "iso3": "ERI",
+          "side": 1,
+          "how": "Trained the eastern movements in camps on its territory.",
+          "source": 28
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1995,
+          "what": "The Beja Congress joined the armed opposition based in Asmara and went on to attack the Port Sudan road and, later, the oil pipeline.",
+          "source": 37
+        },
+        {
+          "year": 2006,
+          "what": "The Eastern Sudan Peace Agreement traded the fighters’ arms for posts.",
+          "source": 37
+        },
+        {
+          "year": 2021,
+          "what": "The Beja council closed the ports and highways of the east to demand the end of the eastern track of the 2020 peace.",
+          "source": 64
+        }
+      ],
+      "triggers": [
+        "A port concession to a foreign state signed without the local councils",
+        "A killing between communities in Kassala or Suakin",
+        "Fighting between Ethiopia and Eritrea",
+        "Water, fuel and power cuts in the summer"
+      ],
+      "restraints": [
+        "All sides declare support for the army or for unity",
+        "Chiefs who still answer each other’s calls",
+        "Everyone lives from the port"
+      ],
+      "settlement": "A separate eastern agreement on land boundaries, a share of port revenue and one police force.",
+      "rupture": "The port road is closed for months, or armed movements fight over Kassala.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.4,
+            "bargain": 0.4,
+            "protest": 0.2
+          },
+          "high": {
+            "protest": 0.5,
+            "campaign": 0.15,
+            "arm": 0.2,
+            "bargain": 0.1,
+            "fight": 0.05
+          },
+          "because": "Its tool is the blockade: it shut the ports and the road in 2021 and lifted the closure after talks with the officers."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.35,
+            "bargain": 0.35,
+            "arm": 0.3
+          },
+          "high": {
+            "arm": 0.45,
+            "fight": 0.2,
+            "bargain": 0.2,
+            "split": 0.15
+          },
+          "because": "It signs charters of unity and keeps training; its older members fought from Eritrea until the 2006 agreement."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.15,
+            "repress": 0.2,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.45,
+            "bargain": 0.35,
+            "arm": 0.15,
+            "settle": 0.05
+          },
+          "because": "It courts chiefs and movements alike because the port feeds the war, and disperses protests by force."
+        }
+      ],
+      "sources": [
+        26,
+        28,
+        29,
+        39,
+        27,
+        64
+      ]
+    },
+    {
+      "id": "SDN:bread",
+      "title": "Bread, fuel and unpaid salaries",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Teachers, Gezira farmers and neighbourhood committees",
+          "actors": [
+            "SDN:teachers",
+            "SDN:gezira-farmers",
+            "SDN:committees"
+          ]
+        },
+        {
+          "name": "The Sovereignty Council and its cabinet",
+          "actors": [
+            "SDN:council"
+          ]
+        }
+      ],
+      "about": "Food prices rose by 57% in the year to October 2026 while record gold exports paid for the war. Teachers strike over wages that no longer cover the bus fare, farmers watch crops dry for want of petrol, and residents of Port Sudan and Gedaref block roads. It was the price of bread that began the end of the last regime.",
+      "regions": [
+        "Khartoum",
+        "Red Sea",
+        "Gedaref",
+        "Kassala",
+        "Al Jazirah",
+        "Northern"
+      ],
+      "since": 2018,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "A tripling of prices began the demonstrations that brought down the government four months later.",
+          "source": 32
+        },
+        {
+          "year": 2026,
+          "what": "Teachers struck in Kassala and Khartoum, and police dispersed protests over prices in Gedaref and Port Sudan.",
+          "source": 40
+        }
+      ],
+      "triggers": [
+        "A new rise in petrol, bread or customs rates",
+        "Unpaid public salaries when schools reopen",
+        "A failed harvest in Gezira or Gedaref"
+      ],
+      "restraints": [
+        "Emergency powers and fear of the charge of treason",
+        "Remittances and community kitchens",
+        "Hope of a share in reconstruction"
+      ],
+      "settlement": "Regular salaries, a published budget for gold revenue and a farmers’ seat on the board of the Gezira Scheme.",
+      "rupture": "A general strike in the army’s own cities while the front needs fuel.",
+      "share": 0.02,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.4,
+            "protest": 0.4,
+            "bargain": 0.2
+          },
+          "high": {
+            "protest": 0.7,
+            "campaign": 0.2,
+            "split": 0.1
+          },
+          "because": "Strikes and roadblocks have been their weapons, in 2018 as in 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.2,
+            "repress": 0.35,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.6,
+            "bargain": 0.35,
+            "settle": 0.05
+          },
+          "because": "It cuts a price here and arrests a dozen protesters there, and spends first on the war."
+        }
+      ],
+      "sources": [
+        40,
+        41,
+        23,
+        25,
+        42
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "ETH",
+      "about": "Khartoum accuses Ethiopia of hosting RSF fighters and launching drones from its soil, which Addis Ababa denies. Each closed a consulate of the other in November 2026, and Sudan has sent troops towards the disputed farmland of al-Fashaga. The Renaissance Dam is a second quarrel.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 31
+    },
+    {
+      "iso3": "ARE",
+      "about": "Khartoum calls the Emirates a party to the war for arming the RSF. Abu Dhabi denies it, and left the mediation group in December 2026.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 56
+    },
+    {
+      "iso3": "TCD",
+      "about": "Khartoum accuses Chad of letting fighters and weapons through to the RSF, which Chad denies. Chad complains of drone strikes on its soil in August 2026 and says it may invoke self-defence. The two clashed over it at the UN Security Council in December 2026.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 36
+    },
+    {
+      "iso3": "SSD",
+      "about": "Both claim Abyei. South Sudan blamed the Sudanese army for the drone strike that killed more than 150 people in its market in October 2026; a Sudanese officer admitted a strike but said it was aimed at fuel for the RSF.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 57
+    },
+    {
+      "iso3": "LBY",
+      "fighter": "LBY:lna",
+      "about": "Forces of eastern Libya are accused of helping the RSF take the border triangle in June 2025, which they deny.",
+      "rung": 3,
+      "trend": "steady",
+      "source": 14
+    },
+    {
+      "iso3": "EGY",
+      "about": "An ally of the army, but the Halaib Triangle is disputed and air strikes attributed to Egypt killed dozens of Sudanese gold miners near the border in 2026.",
+      "rung": 2,
+      "trend": "steady",
+      "source": 15
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.5,
+    "coup": 1.4,
+    "autocracy": 1.3,
+    "growth": 0.85,
+    "because": "Even among poor countries at war, Sudan stands out: two rival governments, dozens of armed groups that will want paying or disarming, at least five foreign suppliers, successful coups in 1958, 1969, 1985, 1989, 2019 and 2021, and no elected government since independence that lasted five years. Growth may rebound from a very low base, but the debt, the lost power stations and the emptied schools weigh on it."
+  },
+  "economy": {
+    "engines": [
+      "Gold: about 70 tonnes mined in 2025, most of it outside official channels",
+      "Livestock, sesame and gum arabic for the Gulf, Egypt and Europe",
+      "Irrigated and rain-fed farming, the main employer",
+      "Transit fees for South Sudan’s oil and the port of Port Sudan"
+    ],
+    "weakSpots": [
+      "Public debt of about 221% of GDP, in default since 1984",
+      "Two currencies and an inflation rate of 35% in October 2026, 57% for food",
+      "About 70% of power generation lost since 2023",
+      "Gold smuggling that pays for both armies",
+      "Imported fuel, wheat and medicine, and very small reserves"
+    ]
+  },
+  "threads": [
+    {
+      "id": "SDN:ninety-days",
+      "title": "A ninety-day truce that lasts ninety days",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The guns fell silent for ninety days and aid trucks rolled into Kordofan",
+      "aside": "The ninety days had been under negotiation for rather longer than ninety days.",
+      "earliest": 2027,
+      "latest": 2032,
+      "chance": 0.32,
+      "needs": [
+        "war"
+      ],
+      "stops": [
+        "settlement"
+      ],
+      "today": "The United States has pressed for a 90-day humanitarian truce since September 2025. In December 2026 the army still demanded that the RSF disarm first.",
+      "sources": [
+        34,
+        5
+      ]
+    },
+    {
+      "id": "SDN:dam-breached",
+      "title": "A dam on the Blue Nile is hit",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "A dam on the Blue Nile gave way after an attack and the flood reached Sennar",
+      "aside": "The laws of war had forbidden it for generations, and the report on the breach quoted them in full.",
+      "earliest": 2027,
+      "latest": 2043,
+      "chance": 0.04,
+      "needs": [
+        "war"
+      ],
+      "stops": [],
+      "today": "In 2026 the army said it had repelled drones aimed at the Upper Atbara, Setit and Khashm al-Girba dams. Merowe’s power station was damaged in January 2025, and the front in Blue Nile runs close to the Roseires reservoir.",
+      "sources": [
+        2,
+        43,
+        36
+      ]
+    },
+    {
+      "id": "SDN:nyala-embassy",
+      "title": "A first state recognises the government in Nyala",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "A first foreign state opened an embassy to the government in Nyala",
+      "aside": "Exchanging ambassadors was simple, since much of the government already lived abroad.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.12,
+      "needs": [
+        "war"
+      ],
+      "stops": [
+        "settlement"
+      ],
+      "today": "The RSF’s Government of Peace and Unity has ministers, a flag and a central bank, and no recognition from any state or organisation.",
+      "sources": [
+        10,
+        5
+      ]
+    },
+    {
+      "id": "SDN:one-pound",
+      "title": "One Sudanese pound again",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "The Nyala notes were withdrawn and Sudan went back to one pound",
+      "aside": "Collectors ended up paying more for the Nyala notes than the Nyala treasury ever had.",
+      "earliest": 2029,
+      "latest": 2043,
+      "chance": 0.45,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The Nyala government banned Khartoum’s new banknotes in May 2026 and printed its own. The dollar cost about twice as many pounds in Khartoum as in Nyala.",
+      "sources": [
+        10,
+        44
+      ]
+    },
+    {
+      "id": "SDN:hague-flight",
+      "title": "A suspect is sent to The Hague",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Sudan put a suspect wanted for the crimes in Darfur on a plane to The Hague",
+      "aside": "The warrant had outlasted two constitutional charters and every government that had promised to study it.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The International Criminal Court has had open warrants for senior figures of the Bashir era since the 2000s. One of them was reported arrested in November 2026; the army did not confirm it, and lawyers asked for his transfer.",
+      "sources": [
+        45,
+        16
+      ]
+    },
+    {
+      "id": "SDN:ballot",
+      "title": "A contested election at last",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Sudanese voters chose a parliament in a contested election for the first time in two generations",
+      "aside": "The vote had been scheduled so often that the commission first had to agree which date was the real one.",
+      "earliest": 2029,
+      "latest": 2046,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "Elections promised for 2022, then for July 2023, then for the end of a two-year transition were never held. The last competitive vote was in 1986.",
+      "sources": [
+        38,
+        37
+      ]
+    },
+    {
+      "id": "SDN:museum",
+      "title": "The National Museum reopens",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The National Museum in Khartoum reopened with part of its looted collection back in the cases",
+      "aside": "Several labels still read “temporarily absent”, an adverb the curators declined to define.",
+      "earliest": 2030,
+      "latest": 2046,
+      "chance": 0.5,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Most of the museum’s 100,000 objects were looted or damaged after the RSF took it in June 2023. A list of objects at risk and a virtual museum were made to help trace them.",
+      "sources": [
+        46,
+        22
+      ]
+    },
+    {
+      "id": "SDN:radio-home",
+      "title": "Radio Dabanga broadcasts from home",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Radio Dabanga moved its studio from the Netherlands to Darfur",
+      "aside": "The first programme was cut short by a power failure, which listeners accepted as proof that it was local.",
+      "earliest": 2031,
+      "latest": 2048,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The station has reported on Darfur from the Netherlands for eighteen years. In the camps, women follow its bulletins together over coffee.",
+      "sources": [
+        24,
+        42,
+        66
+      ]
+    },
+    {
+      "id": "SDN:lost-classes",
+      "title": "The generation without school",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "A census found that most adults raised during the war had never finished primary school",
+      "aside": "The ministry had counted the missing pupils every year with great accuracy.",
+      "earliest": 2036,
+      "latest": 2052,
+      "chance": 0.32,
+      "needs": [],
+      "stops": [],
+      "today": "The Teachers’ Committee estimates that eight million children are out of school, and Khartoum’s teachers were on strike in October 2026.",
+      "sources": [
+        23,
+        7
+      ]
+    },
+    {
+      "id": "SDN:arrears",
+      "title": "The oldest arrears are written off",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Sudan’s creditors cancelled arrears older than most Sudanese",
+      "aside": "Several of the loans had outlived the factories they were meant to build.",
+      "earliest": 2033,
+      "latest": 2053,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Sudan has been in default since 1984. Relief under the IMF initiative for poor countries was in sight in 2021 and stopped with the coup.",
+      "sources": [
+        44,
+        35
+      ]
+    },
+    {
+      "id": "SDN:gezira-water",
+      "title": "Water reaches the last canal of the Gezira",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Water reached the last canal of the Gezira Scheme again",
+      "aside": "The farmers sent the ministry an invoice for the dredging they had done while waiting for the plan.",
+      "earliest": 2034,
+      "latest": 2056,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The scheme covers 8,800 square kilometres and once fed the country’s cotton trade. War damaged its canals, and in 2026 maize dried for want of petrol for the pumps.",
+      "sources": [
+        47,
+        44,
+        25
+      ]
+    },
+    {
+      "id": "SDN:nile-rules",
+      "title": "Three states sign rules for the great dam",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Khartoum, Cairo and Addis Ababa signed binding rules for the great dam on the Blue Nile",
+      "aside": "The engineers had agreed decades earlier; the delay concerned the word “binding”.",
+      "earliest": 2034,
+      "latest": 2060,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "once": "Nile dam treaty",
+      "today": "Ethiopia completed its Renaissance Dam fourteen kilometres from the Sudanese border without an agreement with Egypt and Sudan on how to run it.",
+      "sources": [
+        48,
+        31
+      ]
+    },
+    {
+      "id": "SDN:federation",
+      "title": "Sudan becomes a federation",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "A new constitution made Sudan a federation of regions with no state religion",
+      "aside": "The clause on religion was the shortest in the text and had taken the longest to write.",
+      "earliest": 2032,
+      "latest": 2058,
+      "chance": 0.2,
+      "needs": [
+        "settlement"
+      ],
+      "stops": [],
+      "today": "The Tasis charter asks for a secular state of eight regions. The SPLM-N of al-Hilu has made secularism its condition for peace since 2017; the movement’s other wing signed without it.",
+      "sources": [
+        9,
+        11
+      ]
+    },
+    {
+      "id": "SDN:gum-lost",
+      "title": "The gum trade moves west",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Sudan lost its place as the world’s first supplier of gum arabic",
+      "aside": "The gum itself went on leaving the country; only the paperwork had changed nationality.",
+      "earliest": 2034,
+      "latest": 2058,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "About 70% of the world’s gum arabic comes from Sudan and some five million people depend on it. Much of the gum belt lies in the war zone, and forests in Kassala are being felled.",
+      "sources": [
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "SDN:nyala-train",
+      "title": "The train to Nyala",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "A train from Khartoum pulled into Nyala, across what had been the front line",
+      "aside": "It arrived late, which passengers took as the clearest sign yet of a return to normal.",
+      "earliest": 2034,
+      "latest": 2060,
+      "chance": 0.33,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The railway from the Nile to Nyala, finished in 1959, crosses Kordofan from the army’s side of the front to the capital of the rival government. The line is single-track and long neglected.",
+      "sources": [
+        52,
+        1,
+        10
+      ]
+    },
+    {
+      "id": "SDN:cutting-half",
+      "title": "Fewer than half of women are cut",
+      "kind": "society",
+      "tone": "good",
+      "headline": "A national survey found that fewer than half of Sudanese women had been cut",
+      "aside": "The law had come first; mothers and midwives did the rest.",
+      "earliest": 2042,
+      "latest": 2068,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "UNICEF estimates that 87% of women aged 15 to 49 have undergone genital mutilation. It has been a crime since 2020.",
+      "sources": [
+        32
+      ]
+    },
+    {
+      "id": "SDN:gold-ends",
+      "title": "The desert goldfields run out",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The last of the big desert goldfields stopped paying",
+      "aside": "The state mining company had announced record results right up to the year it had none to announce.",
+      "earliest": 2048,
+      "latest": 2074,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "Official gold exports brought in 2.3 billion dollars in the first nine months of 2026 and pay for much of the war. Most of the metal comes from small pits, where collapses killed more than a hundred people in 2026.",
+      "sources": [
+        42,
+        44,
+        7
+      ]
+    },
+    {
+      "id": "SDN:halaib",
+      "title": "The Halaib Triangle goes to court",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Cairo and Khartoum sent the Halaib Triangle to arbitration",
+      "aside": "Map-makers, who had drawn it with a dotted line for well over a century, asked for time to adjust.",
+      "earliest": 2050,
+      "latest": 2086,
+      "chance": 0.12,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Egypt administers the triangle, which Sudan claims, and has refused arbitration. Miners from Sudan work the gold just south of it.",
+      "sources": [
+        53,
+        39
+      ]
+    },
+    {
+      "id": "SDN:africa-cup",
+      "title": "A second Africa Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Sudan won the Africa Cup of Nations for the second time",
+      "aside": "The winning goal of the first one survived only in black and white.",
+      "earliest": 2050,
+      "latest": 2090,
+      "chance": 0.14,
+      "needs": [],
+      "stops": [],
+      "cycle": "Africa Cup of Nations",
+      "prize": "winner of the Africa Cup of Nations",
+      "today": "Sudan’s only title dates from 1970. Playing every match abroad because of the war, the team still reached the last sixteen of the continental cup in January 2026.",
+      "sources": [
+        54
+      ]
+    },
+    {
+      "id": "SDN:meroe-read",
+      "title": "The language of Meroë is read",
+      "kind": "science",
+      "tone": "good",
+      "headline": "Linguists read the language of Meroë, some sixteen centuries after its last scribes",
+      "aside": "The longest royal inscription proved to be mostly a list of cattle and complaints about neighbours.",
+      "earliest": 2048,
+      "latest": 2084,
+      "chance": 0.35,
+      "needs": [
+        "strongAI"
+      ],
+      "stops": [],
+      "today": "The letters of Meroitic were deciphered in 1909, but the language of the kingdom of Kush remains poorly understood.",
+      "sources": [
+        55,
+        67
+      ]
+    },
+    {
+      "id": "SDN:night-port",
+      "title": "Port Sudan works at night",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Port Sudan moved its working day into the night from June to September",
+      "aside": "The ships, which had never kept office hours, adapted at once.",
+      "earliest": 2062,
+      "latest": 2090,
+      "chance": 0.45,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Summer days in Port Sudan already pass 45 °C, water is short and the city has taken in many displaced people.",
+      "sources": [
+        27,
+        40
+      ]
+    },
+    {
+      "id": "SDN:sorghum",
+      "title": "Gedaref stops sowing sorghum",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Gedaref’s farmers gave up sorghum on their rain-fed land",
+      "aside": "The silos had been built to keep the rain off the grain; in the end it was the rain that failed to come.",
+      "earliest": 2066,
+      "latest": 2096,
+      "chance": 0.22,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "Gedaref is one of the main sorghum regions of a country where farming employs about two workers in three and soils are already losing fertility.",
+      "sources": [
+        31,
+        32,
+        44
+      ]
+    },
+    {
+      "id": "SDN:desert-sun",
+      "title": "The Nubian Desert exports sunlight",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Power from the Nubian Desert lit homes on the far side of the Red Sea",
+      "aside": "It was the first Sudanese export that nobody managed to smuggle.",
+      "earliest": 2062,
+      "latest": 2092,
+      "chance": 0.27,
+      "needs": [
+        "cheapPower",
+        "peace"
+      ],
+      "stops": [],
+      "today": "The desert gets up to 4,000 hours of sunshine a year. Most Sudanese have no electricity, and the war destroyed about 70% of generating capacity.",
+      "sources": [
+        32,
+        44
+      ]
+    },
+    {
+      "id": "SDN:merowe-ends",
+      "title": "Merowe’s last turbine stops",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "The Merowe Dam stopped its last turbine",
+      "aside": "The committees of the drowned villages wrote politely to ask about the land.",
+      "earliest": 2072,
+      "latest": 2099,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [],
+      "today": "The dam, opened in 2009 with 1,250 megawatts, displaced more than 50,000 people, many of whom refused resettlement and stayed on its shores. Drones damaged its power station in January 2025.",
+      "sources": [
+        43
+      ]
+    },
+    {
+      "id": "SDN:sand-pyramids",
+      "title": "Sand takes the northern pyramids",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Sand closed over the northern pyramids of Meroë",
+      "aside": "They had been built for eternity and maintained from one fiscal year to the next.",
+      "earliest": 2068,
+      "latest": 2098,
+      "chance": 0.12,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The pyramids of Kush stand in the desert north of Khartoum. Desertification is a serious problem in the country, though the last alarm at Meroë, in 2020, was a flood of the Nile.",
+      "sources": [
+        32,
+        68
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sudan: Security Situation, 1.2 Actors in conflict",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/coi/1-general-description-security-situation/12-actors-conflict",
+      "date": "2026-10"
+    },
+    {
+      "title": "Sudan: Security Situation, 1.1.3 Territorial control",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/coi/11-overview-conflict/113-territorial-control",
+      "date": "2026-10"
+    },
+    {
+      "title": "Timeline of the Sudanese civil war (2026)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Timeline_of_the_Sudanese_civil_war_(2026)&oldid=1392726456",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Populations at Risk: Sudan",
+      "publisher": "Global Centre for the Responsibility to Protect",
+      "url": "https://www.globalr2p.org/countries/sudan/",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Sudan: Security Situation, 1. General description of the security situation",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://euaa.europa.eu/coi/sudan-security-situation/1-general-description-security-situation",
+      "date": "2026-10"
+    },
+    {
+      "title": "Divided Sudan, Elusive Peace (Briefing 211), as reposted on the public mailing list of John Ashworth",
+      "publisher": "International Crisis Group",
+      "url": "https://groups.google.com/g/sudans-john-ashworth/c/YgMyozvM5bU",
+      "date": "2026-04"
+    },
+    {
+      "title": "Transitional Sovereignty Council",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Transitional_Sovereignty_Council&oldid=1384639253",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "2026 in Sudan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Sudan&oldid=1392839491",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Sudan: Security Situation 2025, 1.2.1 Major state and non-state armed groups",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://euaa.europa.eu/coi/sudan/2025/security-situation/12-actors-conflict/121-major-state-and-non-state-armed-groups",
+      "date": "2025"
+    },
+    {
+      "title": "Sudan Founding Alliance",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sudan_Founding_Alliance&oldid=1392540515",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Government of Peace and Unity",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Government_of_Peace_and_Unity&oldid=1388694837",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Sudanese civil war (2023–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sudanese_civil_war_(2023%E2%80%93present)&oldid=1392558566",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Could fighting in Sudan’s Kauda trigger wider conflict in the Nuba Mountains?",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/expert-comment/could-fighting-sudans-kauda-trigger-wider-conflict-nuba-mountains",
+      "date": "2026-08"
+    },
+    {
+      "title": "Human Rights Watch: ‘Civilians, including aid workers, arbitrarily detained in Sudan’s Nuba Mountains’",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/human-rights-watch-civilians-including-aid-workers-arbitrarily-detained-in-sudans-nuba-mountains",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Sudan: Smuggling and refugee flows shift amid conflict stalemate",
+      "publisher": "Global Initiative Against Transnational Organized Crime",
+      "url": "https://globalinitiative.net/wp-content/uploads/2026/12/Matt-Herbert-Reem-Abbas-Sudan-Smuggling-and-refugee-flows-shift-amid-conflict-stalemate-GI-TOC-December-2026.pdf",
+      "date": "2026-12"
+    },
+    {
+      "title": "Minawi urges restraint as fallout from deadly Sudan-Egypt border strikes widens",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/minawi-urges-restraint-as-fallout-from-deadly-sudan-egypt-border-strikes-widens",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Sudan detains ex-ruling party head Haroun wanted by ICC",
+      "publisher": "Reuters, via Al-Monitor",
+      "url": "https://www.al-monitor.com/originals/2026/11/sudan-detains-ex-ruling-party-head-haroun-wanted-icc",
+      "date": "2026-11-08"
+    },
+    {
+      "title": "Sumoud and Sennar resistance committees reject UN envoy’s meeting with Ali Karti",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/sumoud-and-sennar-resistance-committees-reject-un-envoys-meeting-with-ali-karti",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Inside the Sudanese army coalition split over Iran and the Muslim Brotherhood",
+      "publisher": "Middle East Eye",
+      "url": "https://www.middleeasteye.net/news/inside-sudanese-army-coalition-split-over-iran-and-muslim-brotherhood",
+      "date": "2026-04-11"
+    },
+    {
+      "title": "Sudan rejects Ethiopia’s initiative to host peace talks",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/sudan-rejects-ethiopias-initiative-to-host-peace-talks",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Hamdok warns of famine in Sudan and appeals for international help to save lives",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/hamdok-warns-of-famine-in-sudan-and-appeals-for-international-help-to-save-lives",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "National Umma Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Umma_Party&oldid=1392412815",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Sudanese heritage scholars and community activists: ‘Networks keeping communities alive through war must have a voice in terms of peace’",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/sudanese-heritage-scholars-and-community-activists-networks-keeping-communities-alive-through-war-must-have-a-voice-in-terms-of-peace",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Eight million children out of school in Sudan: teachers warn of looming education catastrophe",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/eight-million-children-out-of-school-in-sudan-teachers-warn-of-looming-education-catastrophe",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "Sudanese Teachers Committee and El Gezira farmers ‘praise Dabanga’s role’ as radio marks 18 years",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/sudanese-teachers-committee-and-el-gezira-farmers-praise-dabangas-role-as-radio-marks-18-years",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Sudan fuel shortages damage crops in El Gezira as food prices soar, bakeries strike in North Kordofan",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/sudan-fuel-shortages-damage-crops-in-el-gezira-as-food-prices-soar-bakeries-strike-in-north-kordofan",
+      "date": "2026-11-08"
+    },
+    {
+      "title": "Eastern Sudan tribal leaders urge calm as tensions rise",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/eastern-sudan-tribal-leaders-urge-calm-as-tensions-rise",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Port Sudan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Port_Sudan&oldid=1390517431",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Eastern Sudan Movements Alliance Declares Readiness to Continue Security Agreements With Sudan Government",
+      "publisher": "Radio Dabanga, via allAfrica",
+      "url": "https://allafrica.com/stories/202601150542.html",
+      "date": "2026-01-15"
+    },
+    {
+      "title": "Sudan: Security Situation, 2.17.1 Kassala, actors involved and territorial control",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/coi/217-kassala/2171-actors-involved-and-territorial-control",
+      "date": "2026-10"
+    },
+    {
+      "title": "Sudan: Security Situation, 1.2.2 International actors",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/coi/12-actors-conflict/122-international-actors",
+      "date": "2026-10"
+    },
+    {
+      "title": "Could Sudan’s war spill into a wider conflict in the Horn of Africa?",
+      "publisher": "Al Jazeera",
+      "url": "https://aljazeera.com/news/2026/12/15/could-sudans-war-spill-into-a-wider-conflict-in-the-horn-of-africa",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Sudan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sudan&oldid=1391143436",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Fighting moves to Kordofan as Sudan’s east–west divide solidifies",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/report/fighting-moves-kordofan-sudans-east-west-divide-solidifies",
+      "date": "2025-12-11"
+    },
+    {
+      "title": "US Secretary of State Rubio calls for immediate 90-day ceasefire in Sudan",
+      "publisher": "Al Jazeera",
+      "url": "https://aljazeera.com/news/2026/12/10/us-secretary-of-state-rubio-calls-for-immediate-90-day-ceasefire-in-sudan",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Sudan: overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/country/sudan/overview",
+      "date": "2026"
+    },
+    {
+      "title": "Sharp Sudan-Chad exchange as UNSC warns of regional escalation",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/sharp-sudan-chad-exchange-as-unsc-warns-of-regional-escalation",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Beja Congress",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Beja_Congress&oldid=1388986637",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Next Sudanese general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Next_Sudanese_general_election&oldid=1362793576",
+      "date": "2026-07-06"
+    },
+    {
+      "title": "Sudan: Security Situation, 2.18.1 Red Sea, actors involved and territorial control",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/coi/218-red-sea/2181-actors-involved-and-territorial-control",
+      "date": "2026-10"
+    },
+    {
+      "title": "Protests erupt in Port Sudan over rising living costs and fuel shortages",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/protests-erupt-in-port-sudan-over-rising-living-costs-and-fuel-shortages",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Inflation in Sudan: what do the figures conceal?",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/inflation-in-sudan-what-do-the-figures-conceal",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Sudan Gold Exports Top US$2.29 Billion in 9 Months",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/sudan-gold-exports-record-2026/",
+      "date": "2026-10-07"
+    },
+    {
+      "title": "Merowe Dam",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Merowe_Dam&oldid=1384637897",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Sudan: Country File, Economic Risk Analysis",
+      "publisher": "Coface",
+      "url": "https://www.coface.com/Economic-Studies-and-Country-Risks/Sudan",
+      "date": "2026"
+    },
+    {
+      "title": "Sudan’s Emergency Lawyers: Ahmed Haroun’s ‘arrest’ still not confirmed",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/sudans-emergency-lawyers-ahmed-harouns-arrest-not-confirmed",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "National Museum of Sudan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Museum_of_Sudan&oldid=1384638134",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Gezira Scheme",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gezira_Scheme&oldid=1387376852",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Grand Ethiopian Renaissance Dam",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Grand_Ethiopian_Renaissance_Dam&oldid=1378516773",
+      "date": "2026-10-04"
+    },
+    {
+      "title": "Gum arabic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gum_arabic&oldid=1390566835",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Call for action in Sudan’s Kassala as felling devastates Abu Alaqa gum arabic forest",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/call-for-action-in-sudans-kassala-as-felling-encroachment-devastate-abu-alaqa-forest",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Sudan ‘lost all sources of revenue’ in the war: finance minister to AFP",
+      "publisher": "AFP, via Arab News",
+      "url": "https://www.arabnews.pk/node/2629206",
+      "date": "2026-01-13"
+    },
+    {
+      "title": "Rail transport in Sudan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rail_transport_in_Sudan&oldid=1389722681",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Halaib Triangle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Halaib_Triangle&oldid=1392667372",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Sudan national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sudan_national_football_team&oldid=1392831334",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Meroitic script",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Meroitic_script&oldid=1391410398",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "What does the UAE’s Quad withdrawal mean for Sudan’s peace process?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/3/what-does-the-uaes-quad-withdrawal-mean-for-sudans-peace-process",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Sudan war: ‘Many still missing’ as Abyei market drone strike toll rises",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/sudan-war-many-still-missing-as-abyei-market-drone-strike-toll-rises",
+      "date": "2026-10-21"
+    },
+    {
+      "title": "Sudanese Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sudanese_Armed_Forces&oldid=1392427665",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Sudan loses OPCW council seat amid chemical weapons allegations",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/sudan-loses-opcw-council-seat-amid-chemical-weapons-allegations",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "What do the SAF’s latest advances mean for the RSF?",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/expert-comment/what-do-safs-latest-advances-mean-rsf",
+      "date": "2026-11"
+    },
+    {
+      "title": "Drone attack in Sudan kills at least 43 civilians, medical charity says",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Sudan People’s Liberation Movement–North",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sudan_People%27s_Liberation_Movement%E2%80%93North&oldid=1389011077",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Obituary: Mohammed Osman Al-Mirghani, Khatmiyya leader and head of Sudan’s Democratic Unionist Party",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/obituary-mohammed-osman-al-mirghani-khatmiyya-leader-and-head-of-sudans-democratic-unionist-party",
+      "date": "2026-11-15"
+    },
+    {
+      "title": "Sudan timeline October-December 2021: Democratic transition under siege, foreign finance cut as military sizes power",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/sudan-timeline-october-december-2021-democratic-transition-under-siege-foreign-finance-cut-as-military-sizes-power",
+      "date": "2022-02-11"
+    },
+    {
+      "title": "Republic of the Sudan (1956–1969)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Republic_of_the_Sudan_(1956%E2%80%931969)&oldid=1392102784",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Testimonies from western and central Sudan... when radio is the last resort!",
+      "publisher": "Radio Dabanga",
+      "url": "https://www.dabangasudan.org/en/all-news/article/radio-dabanga-brings-news-to-coffee-gatherings-and-eases-the-isolation-of-displacement-camps",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Meroitic language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Meroitic_language&oldid=1391354402",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Pyramids of Meroë",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pyramids_of_Mero%C3%AB&oldid=1391572005",
+      "date": "2026-12-15"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "RSF: added the UN mission’s finding of genocide around El Fasher and the death sentence in absentia; removed an unsourced denial by its leader.",
+      "Army: added the United States’ conclusion on chemical weapons, now before the OPCW, so that both sides’ accusations are told; sourced its origin in 1925.",
+      "Al-Baraa Brigade: the European Union sanctioned its commander, not the brigade.",
+      "Tilt: added the 1985 coup and removed the false claim that no civilian transition was ever completed (elected governments sat in 1965 and 1986); civil war 1.6 to 1.5, coup 1.5 to 1.4.",
+      "Added the SPLM-N of Malik Agar, whose leader is deputy head of the Sovereignty Council, and placed it on the army’s side.",
+      "Army and its militias: removed the claim that the army had begun listing its allies for integration, which no source says; corrected the brigade’s reply on Iran and the source of the 2026 arrests.",
+      "Backers: Eritrea now cites a source that mentions the camps; Iran’s drones for the army added; the Quintet convenes both camps and is no longer cited to a page about the UN envoy.",
+      "Darfur: trend set to rising after the strikes on Nyala and the clashes of late 2026; replaced a restraint found in no source.",
+      "Rivals: rewrote Chad to what the source says; named the Sudanese army in the Abyei strike and set South Sudan to rising; only Sudan’s own troop movement is stated for Ethiopia.",
+      "Civilian rule: added the 1964 uprising.",
+      "East: the Beja council’s closure of the ports began before the 2021 coup and was aimed at the eastern track; its land dispute is with the Beni Amer, not with other groups.",
+      "Fairness: reworded the aims of the Islamic Movement and of Tasis, which were in their opponents’ words; corrected where the Popular Resistance recruits; named the Democratic Unionists within the Democratic Bloc.",
+      "Threads: distance of the Renaissance Dam, deaths in gold pits, opponents of secularism, who listens to Radio Dabanga, the age of the last Meroitic writing, the threat to the pyramids.",
+      "Threads: lowered nine chances (truce, contested election, schooling, Nile rules, federation, Africa Cup, Meroitic, sorghum, pyramids) and rewrote the aside on sorghum.",
+      "Gezira: the actor is called an alliance, as its name says, not farmers in general"
+    ],
+    "unconfirmed": [
+      "No web search was possible (shared limit reached): events of late December 2026 were checked on the sites of Radio Dabanga, Al Jazeera, ACLED and Wikipedia only.",
+      "The Crisis Group briefing was read in the copy posted to a public mailing list.",
+      "Sizes of forces are rough, and those of the army’s allies come from one report.",
+      "The arrest of the former ruling party’s chairman is reported by Reuters and not confirmed by the army.",
+      "Sources differ on whether the eastern movements are neutral or allied to the army; the file says so.",
+      "No clash among the army’s allies was found for 2026, so that divide stays at rung 1; its share is a judgement.",
+      "That the Merowe Dam will stop, and that sand will cover Meroë, are suppositions; no source gives a date.",
+      "The checker’s link test did not come out clean: it opens 69 addresses at once and the shared connection timed out on a different set each run. Opened one at a time, all 69 answered; none is gone."
+    ]
+  }
+}

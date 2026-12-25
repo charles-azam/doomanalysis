@@ -1,0 +1,2175 @@
+{
+  "iso3": "JOR",
+  "name": "Jordan",
+  "asOf": "2026-12-23",
+  "summary": "Jordan is a monarchy that has outlasted every war around it, and 2026 has tested that. Iranian missiles aimed at American bases crossed its sky for months, gunmen killed mourners at a church near Karak, and the largest party in parliament had to change its name to stay legal. The king still chooses every government, about one worker in five has no job, and the IMF programme is on schedule. The first stone of the great desalination plant on the Red Sea was laid in November, at a price that had risen by 759 million dollars within the year. The oldest quarrels are quiet and unsettled: who counts as Jordanian, what the treaty with Israel is worth, and when the water will come.",
+  "government": {
+    "system": "Monarchy with an elected lower house, in which the king appoints and dismisses the prime minister, the Senate, the judges and the heads of the security services",
+    "since": 1952,
+    "lastElection": 2024,
+    "nextElection": 2028,
+    "everyYears": 4,
+    "rules": "JOR:crown",
+    "above": true
+  },
+  "blocs": [
+    {
+      "actor": "JOR:umma",
+      "share": 0.225,
+      "year": 2024,
+      "source": 2
+    },
+    {
+      "actor": "JOR:eradah",
+      "share": 0.196,
+      "year": 2024,
+      "source": 52
+    },
+    {
+      "actor": "JOR:charter",
+      "share": 0.152,
+      "year": 2024,
+      "source": 2
+    }
+  ],
+  "actors": [
+    {
+      "id": "JOR:crown",
+      "name": "Hashemite monarchy and the Royal Court",
+      "short": "The palace",
+      "kind": "institution",
+      "base": "The whole kingdom; it rests above all on the army, the East Bank tribes’ historic loyalty and foreign allies, and presents itself as guardian of the holy sites of Jerusalem",
+      "aim": "Keep the last word on government, army and diplomacy, and keep the country out of its neighbours’ wars",
+      "status": "King Abdullah II has reigned since 1999. The king appoints the prime minister, the Senate, the judges and the heads of the army and intelligence. The present crown prince was named in 2009.",
+      "since": 1921,
+      "weight": 10,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        5,
+        4,
+        46,
+        41
+      ]
+    },
+    {
+      "id": "JOR:army",
+      "name": "Jordanian Armed Forces – Arab Army",
+      "short": "Arab Army",
+      "kind": "army",
+      "base": "Officers, soldiers and pensioners in every governorate, with deep family roots in the towns and villages of the East Bank",
+      "aim": "Hold a long border against missiles, smugglers and armed groups, and defend the throne",
+      "status": "In 2026 it shot at Iranian missiles for months, bombed targets in southern Syria in May and October, and took in the first conscripts for more than thirty years.",
+      "since": null,
+      "weight": 8,
+      "arms": 5,
+      "size": {
+        "value": 114500,
+        "unit": "active personnel",
+        "year": 2021,
+        "source": 35
+      },
+      "sources": [
+        35,
+        14,
+        22,
+        15
+      ]
+    },
+    {
+      "id": "JOR:security",
+      "name": "General Intelligence Department and Public Security Directorate",
+      "short": "Security services",
+      "kind": "institution",
+      "base": "The intelligence service, the police and the gendarmerie, answering to the king through his appointees",
+      "aim": "Stop attacks before they happen and keep opposition within limits it sets itself",
+      "status": "Under pressure since autumn 2026, when released Islamic State convicts took part in two attacks within two weeks. Rights groups accuse the services of arrests over posts on the internet and of abuse in custody.",
+      "since": 1964,
+      "weight": 8,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        36,
+        15,
+        16,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "JOR:government",
+      "name": "Council of Ministers",
+      "short": "The government",
+      "kind": "institution",
+      "base": "Ministers and senior officials, mostly technocrats without a party, chosen by the king",
+      "aim": "Finish the IMF programme, find jobs, bring desalinated water to Amman and get the budget through parliament",
+      "status": "Jafar Hassan has been prime minister since September 2024, named without regard to who had come first in the election.",
+      "since": null,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        4,
+        5,
+        30,
+        9
+      ]
+    },
+    {
+      "id": "JOR:umma",
+      "name": "Umma Party (until April 2026 the Islamic Action Front)",
+      "short": "Umma Party",
+      "kind": "party",
+      "base": "Religious and pro-Palestinian voters in Amman, Zarqa, Irbid and Aqaba, many of them of Palestinian origin",
+      "aim": "A share in government, an end to the peace treaty with Israel, and laws closer to its reading of Islam",
+      "status": "Largest party in the House with 31 seats of 138 and a third of the national vote. It had to drop “Islamic” from its name under the parties law, and says that it is separate from the banned Brotherhood.",
+      "since": 1992,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 31,
+        "unit": "seats of 138",
+        "year": 2024,
+        "source": 2
+      },
+      "sources": [
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "id": "JOR:brotherhood",
+      "name": "Muslim Brotherhood in Jordan",
+      "short": "Muslim Brotherhood",
+      "kind": "movement",
+      "base": "A network of preachers, professionals and charities founded in 1945",
+      "aim": "Regain a legal existence and keep its influence in mosques, universities and professional associations",
+      "status": "Dissolved by the courts in 2020 and outlawed in April 2025 after sixteen arrests over an alleged weapons plot. The United States listed it as a terrorist organisation in January 2026.",
+      "since": 1945,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        10,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "JOR:charter",
+      "name": "National Charter Party (Al-Mithaq)",
+      "short": "National Charter",
+      "kind": "party",
+      "base": "Serving and former members of parliament loyal to the state, most of them elected on local lists",
+      "aim": "Become the centre of a loyal party system, if governments ever come from parliament",
+      "status": "Second at the election of 2024 with 21 seats, 17 of them won in local districts and only 7% of the national vote. The merger that made Mubadara has since put a larger loyal party beside it.",
+      "since": 2022,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 21,
+        "unit": "seats of 138",
+        "year": 2024,
+        "source": 2
+      },
+      "sources": [
+        2,
+        5,
+        53
+      ]
+    },
+    {
+      "id": "JOR:eradah",
+      "name": "Mubadara (Initiative) Party, the merger of Eradah and the Progress Party",
+      "short": "Mubadara",
+      "kind": "party",
+      "base": "Local candidates in the provinces gathered under one name",
+      "aim": "Services and public jobs for its districts, and a place in future cabinets",
+      "status": "Eradah won 19 seats in 2024, 16 of them in local districts, and the Progress Party won 8. The Progress Party voted in September 2025 to merge with Eradah under the new name, which on those figures makes 27 seats and the second party in the House.",
+      "since": 2025,
+      "weight": 3.5,
+      "arms": 0,
+      "size": {
+        "value": 27,
+        "unit": "seats of 138, the two parties’ results added",
+        "year": 2024,
+        "source": 2
+      },
+      "sources": [
+        2,
+        52
+      ]
+    },
+    {
+      "id": "JOR:unions",
+      "name": "Professional associations and trade unions",
+      "short": "Unions and syndicates",
+      "kind": "union or business",
+      "base": "Engineers, doctors, lawyers, drivers and employees; more than twenty professional associations",
+      "aim": "Lower taxes on wages and fuel, better pay and freedom to organise",
+      "status": "Closely watched: Freedom House gives the country no points at all for union freedom. Their strike of 2018 brought down a government in a week.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 30,
+        "unit": "unions behind the strike of 2018, at least",
+        "year": 2018,
+        "source": 39
+      },
+      "sources": [
+        39,
+        40,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "JOR:teachers",
+      "name": "Jordan Teachers’ Syndicate",
+      "short": "Teachers’ Syndicate",
+      "kind": "union or business",
+      "base": "Teachers of the public schools in every governorate",
+      "aim": "Legal existence again, and the pay rise agreed in 2019",
+      "status": "Closed by order of the attorney general in July 2020 and dissolved by a court; its board members were arrested. The teachers remain, without a union.",
+      "since": 2011,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 140000,
+        "unit": "members before it was closed",
+        "year": 2020,
+        "source": 37
+      },
+      "sources": [
+        37,
+        5
+      ]
+    },
+    {
+      "id": "JOR:letter",
+      "name": "Signatories of the July 2026 letter on foreign troops",
+      "short": "Troops-out signatories",
+      "kind": "movement",
+      "base": "Lawyers, activists, former officials and tribal figures from several political families",
+      "aim": "The immediate withdrawal of American troops, so that Jordan is not drawn into a war between others",
+      "status": "Hundreds signed in late July 2026, days after American soldiers were killed at a base near Azraq. The government says that the forces are there under agreements that respect the country’s sovereignty.",
+      "since": 2026,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "JOR:mothers",
+      "name": "Campaign for mothers’ right to pass on nationality",
+      "short": "Mothers’ campaign",
+      "kind": "community organisation",
+      "base": "Jordanian women married to foreigners, and their children, who live in the country without its nationality",
+      "aim": "A nationality law that treats mothers and fathers alike",
+      "status": "Active since 2008. The children have been able to ask for a limited set of civil rights since 2015, not for citizenship.",
+      "since": 2008,
+      "weight": 1.5,
+      "arms": 0,
+      "size": {
+        "value": 355000,
+        "unit": "people concerned, more than",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        5,
+        45,
+        8
+      ]
+    },
+    {
+      "id": "JOR:churches",
+      "name": "Greek Orthodox and Latin patriarchates of Jerusalem in Jordan",
+      "short": "The churches",
+      "kind": "religious body",
+      "base": "Christian parishes in Karak, Madaba, Salt, Amman and Ajloun",
+      "aim": "Safety, equal citizenship and young families who stay",
+      "status": "In mourning since the attack at Hamoud on 23 October 2026, the deadliest against Christians in the country’s history. Christians are 2% to 3% of the population and hold reserved seats in the House.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 250000,
+        "unit": "Christians in Jordan, low estimate",
+        "year": 2014,
+        "source": 43
+      },
+      "sources": [
+        15,
+        43,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "JOR:is",
+      "name": "Islamic State cells and sympathisers",
+      "short": "Islamic State cells",
+      "kind": "armed group",
+      "base": "Very small groups, often relatives or former prisoners, in contact with the organisation online or in southern Syria",
+      "aim": "Kill members of the security forces and of minorities, and show that the state cannot protect them",
+      "status": "Blamed for the church attack of October and the killing of a policeman in Amman in November 2026. Nine men convicted in terrorism cases were hanged on 20 December.",
+      "since": 2014,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        15,
+        16,
+        18,
+        20,
+        21
+      ]
+    },
+    {
+      "id": "JOR:smugglers",
+      "name": "Captagon and arms networks on the Syrian border",
+      "short": "Border smugglers",
+      "kind": "criminal group",
+      "base": "Workshops in southern Syria and carriers on both sides of the line",
+      "aim": "Move pills and weapons into Jordan and beyond, on foot, by drone or by balloon",
+      "status": "Bombed in Suwayda in December 2025 and May 2026, and still at work: the army shot down balloons loaded with drugs on 19 December 2026.",
+      "since": null,
+      "weight": 2,
+      "arms": 2,
+      "size": {
+        "value": 231,
+        "unit": "attempts to cross or smuggle foiled from January to early June",
+        "year": 2026,
+        "source": 22
+      },
+      "sources": [
+        22,
+        23,
+        5
+      ]
+    },
+    {
+      "id": "JOR:usforces",
+      "name": "United States forces in Jordan",
+      "short": "US forces",
+      "kind": "foreign force",
+      "base": "Air bases, chiefly Muwaffaq Salti near Azraq, under a defence cooperation agreement",
+      "aim": "Keep a rear base for the war with Iran and the fight against the Islamic State, and shield Israel and Jordan from missiles",
+      "status": "About 4,000 troops, reinforced as Gulf states restricted the use of their own territory. Iranian strikes on their base have killed American soldiers.",
+      "since": null,
+      "weight": 5,
+      "arms": 4,
+      "size": {
+        "value": 4000,
+        "unit": "troops, about",
+        "year": 2026,
+        "source": 12
+      },
+      "sources": [
+        12,
+        13,
+        14
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "JOR:who-governs",
+      "title": "A king who governs, or a parliament that does",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The palace, its appointed government and the loyal parties",
+          "actors": [
+            "JOR:crown",
+            "JOR:government",
+            "JOR:security",
+            "JOR:charter",
+            "JOR:eradah"
+          ]
+        },
+        {
+          "name": "Those who want cabinets answerable to voters",
+          "actors": [
+            "JOR:umma",
+            "JOR:unions"
+          ]
+        }
+      ],
+      "about": "The reform of 2022 gave parties 41 of the 138 seats and promises more at each election, until a majority can form a government. In 2024 the opposition came first and the king appointed the head of his own office. Fewer than one registered voter in three had taken part. Amman and the towns elect their councils on 27 April 2027. Critics who say this aloud online can be tried under a law on “false news” and “undermining national unity”; one party official was given five years for a letter to the king on Facebook.",
+      "regions": [
+        "Amman",
+        "Irbid",
+        "Zarqa",
+        "Karak",
+        "Tafilah"
+      ],
+      "since": 2011,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "About 1.4 billion dollars a year or more in aid, which gives the budget and the army room that no parliament votes",
+          "source": 13
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1956,
+          "what": "Elections contested by several parties brought an opposition leader to the head of government; after an alleged coup the king dissolved parliament, and party life stayed closed until 1989",
+          "source": 5
+        },
+        {
+          "year": 2011,
+          "what": "Months of protest cost several prime ministers their post; about a third of the constitution was revised and an election commission created",
+          "source": 38
+        },
+        {
+          "year": 2021,
+          "what": "About twenty people were arrested over an alleged plot, which a half-brother of the king denied; a royal committee on political reform followed",
+          "source": 9
+        },
+        {
+          "year": 2024,
+          "what": "The Islamic Action Front won 31 seats, its best result, and the king named his chief of staff prime minister",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "The municipal elections of April 2027, if the opposition takes large towns",
+        "An election postponed or its party seats cut back",
+        "The arrest of a member of parliament or a tribal figure",
+        "A contested change at the top of the state",
+        "A death in custody that becomes known"
+      ],
+      "restraints": [
+        "Most critics ask for reform of the monarchy and not for its end",
+        "The wars next door make any disorder look dangerous",
+        "Tribal mediation, to which the state itself turns",
+        "A habit of dismissing the cabinet before anger reaches the palace"
+      ],
+      "settlement": "Party seats raised as promised, a cabinet formed by the largest bloc, and the articles on speech rewritten so that criticism is not a crime",
+      "rupture": "The House is dissolved without a date for elections, tribal towns and party voters march together, and the security services are ordered to clear them",
+      "share": 0.14,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.32,
+            "campaign": 0.3,
+            "repress": 0.35,
+            "settle": 0.03
+          },
+          "high": {
+            "bargain": 0.33,
+            "campaign": 0.12,
+            "repress": 0.43,
+            "split": 0.04,
+            "settle": 0.08
+          },
+          "because": "In 2011 and 2018 it changed prime ministers and promised reform while it arrested the loudest critics; since 2023 it has relied more on the law against online offences"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.32,
+            "campaign": 0.48,
+            "protest": 0.12,
+            "split": 0.08
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.25,
+            "protest": 0.46,
+            "split": 0.07,
+            "settle": 0.02
+          },
+          "because": "The Islamists boycotted three elections and then returned to win in 2024; unions and local committees filled the streets in 2011, 2012 and 2018, and went home when a government fell"
+        }
+      ],
+      "sources": [
+        5,
+        2,
+        4,
+        8,
+        7,
+        9,
+        38,
+        3,
+        54
+      ]
+    },
+    {
+      "id": "JOR:brotherhood",
+      "title": "The state against the Brotherhood, with the largest party in between",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The government, the security services and the palace",
+          "actors": [
+            "JOR:government",
+            "JOR:security",
+            "JOR:crown"
+          ]
+        },
+        {
+          "name": "The outlawed Brotherhood and the party born of it",
+          "actors": [
+            "JOR:brotherhood",
+            "JOR:umma"
+          ]
+        }
+      ],
+      "about": "For almost eighty years the Brotherhood was a tolerated opposition. In April 2025 the state announced that it had broken up an armed plot, arrested sixteen people and outlawed the movement and its ideas. The movement had said of an earlier case that members acted alone. Its political party kept its 31 seats, had its offices searched, and in 2026 had to change its name because the law forbids parties founded on religion. Whether the ban will reach the party is the open question.",
+      "regions": [
+        "Amman",
+        "Zarqa",
+        "Irbid",
+        "Aqaba"
+      ],
+      "since": 2015,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Listed the Jordanian Brotherhood as a terrorist organisation on 13 January 2026",
+          "source": 0
+        },
+        {
+          "who": "Saudi Arabia",
+          "iso3": "SAU",
+          "side": 0,
+          "how": "With the Emirates and Egypt, treats the Brotherhood as a threat to the region and had long wanted Jordan to do the same",
+          "source": 10
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1999,
+          "what": "Jordan expelled Hamas and has tried ever since to keep it out",
+          "source": 10
+        },
+        {
+          "year": 2015,
+          "what": "The state withdrew recognition from the Brotherhood and licensed a breakaway association in its place",
+          "source": 10
+        },
+        {
+          "year": 2020,
+          "what": "The Court of Cassation ruled that the original Brotherhood no longer existed in law",
+          "source": 10
+        },
+        {
+          "year": 2025,
+          "what": "Sixteen people were arrested over an alleged plot, and eight days later the movement was outlawed",
+          "source": 1
+        }
+      ],
+      "triggers": [
+        "A court case to dissolve the Umma Party",
+        "Members of parliament stripped of their seats",
+        "New arms finds blamed on the movement",
+        "A new war in Gaza or the West Bank"
+      ],
+      "restraints": [
+        "The party has seats, voters and a legal name to lose",
+        "The state prefers an opposition that it can count",
+        "The movement’s long habit of loyalty to the throne",
+        "Its leaders have watched what happened to their counterparts in Egypt"
+      ],
+      "settlement": "A party that is free to campaign and plainly separate from any banned body, open trials for those accused of storing arms, and mosques kept out of both sides’ hands",
+      "rupture": "The party is dissolved, its members of parliament are arrested, and some of its young followers turn to groups that never believed in elections",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.18,
+            "campaign": 0.25,
+            "repress": 0.54,
+            "settle": 0.03
+          },
+          "high": {
+            "bargain": 0.12,
+            "campaign": 0.1,
+            "repress": 0.74,
+            "settle": 0.04
+          },
+          "because": "It withdrew the movement’s licence in 2015, its legal existence in 2020 and its right to exist in 2025, and each time left the party a way to go on"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.42,
+            "campaign": 0.42,
+            "protest": 0.06,
+            "split": 0.1
+          },
+          "high": {
+            "bargain": 0.24,
+            "campaign": 0.22,
+            "protest": 0.38,
+            "split": 0.13,
+            "arm": 0.03
+          },
+          "because": "It accepted a new name rather than lose its seats, and split over how far to bend in 2012 and 2015; its marches over Gaza were its show of strength"
+        }
+      ],
+      "sources": [
+        10,
+        3,
+        1,
+        0,
+        9
+      ]
+    },
+    {
+      "id": "JOR:alliance",
+      "title": "American bases and the treaty with Israel: the ally against the street",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The palace, the government and the army",
+          "actors": [
+            "JOR:crown",
+            "JOR:government",
+            "JOR:army"
+          ]
+        },
+        {
+          "name": "Those who want the troops gone and the treaty ended",
+          "actors": [
+            "JOR:letter",
+            "JOR:umma"
+          ]
+        }
+      ],
+      "about": "The state says that it is neutral in the war with Iran and shoots at whatever crosses its sky. Many Jordanians see a country that is hit because it hosts American aircraft, and that defends a neighbour whose war in Gaza they reject. More than five hundred protests over Gaza and the treaty have been counted since October 2023. In July 2026 hundreds of public figures asked for the troops to leave. Aid, air defence and part of the budget come from the same alliance.",
+      "regions": [
+        "Amman",
+        "Azraq",
+        "Aqaba",
+        "the Jordan Valley"
+      ],
+      "since": 1994,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Troops, missile defences and yearly aid that nearly tripled between 2010 and 2024, to about 1.8 billion dollars",
+          "source": 12
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1994,
+          "what": "Large protests accompanied the peace treaty that Jordan signed with Israel",
+          "source": 12
+        },
+        {
+          "year": 2023,
+          "what": "Jordan recalled its ambassador over the war in Gaza and told Israel’s not to return",
+          "source": 28
+        },
+        {
+          "year": 2025,
+          "what": "In June Jordan’s air defences shot down Iranian missiles on their way to Israel, and many citizens were outraged",
+          "source": 12
+        },
+        {
+          "year": 2026,
+          "what": "Hundreds of lawyers, former officials and tribal figures signed a letter asking for American troops to leave at once",
+          "source": 12
+        }
+      ],
+      "triggers": [
+        "An Iranian strike that kills Jordanian civilians",
+        "Mass displacement from the West Bank",
+        "A clash at Al-Aqsa, of which the king is custodian",
+        "Proof that attacks were launched from Jordanian bases"
+      ],
+      "restraints": [
+        "A budget that needs American money",
+        "Few Jordanian civilians have been hurt so far",
+        "The king’s own criticism of Israel’s conduct",
+        "Fear of ending up like Syria or Lebanon"
+      ],
+      "settlement": "Foreign forces under rules that parliament has voted, a ceasefire with Iran, and a path to a Palestinian state that gives the treaty a meaning again",
+      "rupture": "Missiles kill families in a Jordanian city, crowds march on an embassy or a base, and soldiers have to choose whom to hold back",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.32,
+            "campaign": 0.36,
+            "repress": 0.3,
+            "settle": 0.02
+          },
+          "high": {
+            "bargain": 0.24,
+            "campaign": 0.22,
+            "repress": 0.46,
+            "arm": 0.05,
+            "settle": 0.03
+          },
+          "because": "It has never given in on the treaty or the alliance; it recalls ambassadors, sends aid to Gaza, forbids reports on its air defence and has detained more than 1,500 protesters since October 2023"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.15,
+            "campaign": 0.6,
+            "protest": 0.23,
+            "split": 0.02
+          },
+          "high": {
+            "bargain": 0.08,
+            "campaign": 0.24,
+            "protest": 0.66,
+            "split": 0.02
+          },
+          "because": "Marches, boycotts and open letters: more than five hundred protests since October 2023, and new ones with each war"
+        }
+      ],
+      "sources": [
+        12,
+        11,
+        13,
+        14,
+        28,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "JOR:livelihoods",
+      "title": "Fuel, jobs and pay: the provinces against the treasury",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The government and its creditors’ programme",
+          "actors": [
+            "JOR:government",
+            "JOR:crown",
+            "JOR:security"
+          ]
+        },
+        {
+          "name": "Drivers, teachers and the unions",
+          "actors": [
+            "JOR:unions",
+            "JOR:teachers"
+          ]
+        }
+      ],
+      "about": "Public jobs and pensions long tied the provinces to the state. Lenders have asked for the opposite since the 1980s. More than one worker in five is unemployed, one woman in three, and the national poverty figure in use dates from 2018. The state met every numerical target at the latest IMF review. In December 2026 the prime minister defended a new social security law, which he said had not been on his agenda, before a House that interrupted him. When fuel or taxes rise, roads are blocked in towns long counted among the monarchy’s firmest supporters.",
+      "regions": [
+        "Maan",
+        "Tafilah",
+        "Karak",
+        "Zarqa",
+        "Irbid"
+      ],
+      "since": 1989,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "International Monetary Fund",
+          "iso3": null,
+          "side": 0,
+          "how": "A programme of nearly 1.2 billion dollars since 2024 and 700 million more since 2025, paid at each review",
+          "source": 30
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1989,
+          "what": "Protests in Karak and other southern towns, the “April uprising”, led the state to bring parliamentary life back",
+          "source": 38
+        },
+        {
+          "year": 2012,
+          "what": "A rise in fuel prices set off protests in several cities. Two men died of gunshot wounds, one of them shot by the police in Irbid, who called him a gunman; his family said that he was unarmed",
+          "source": 38
+        },
+        {
+          "year": 2018,
+          "what": "A strike called by more than thirty unions against an income tax law brought down the government in a week",
+          "source": 39
+        },
+        {
+          "year": 2019,
+          "what": "Teachers struck for a month and obtained a pay rise; the next year their union was closed",
+          "source": 37
+        },
+        {
+          "year": 2022,
+          "what": "Drivers struck over fuel prices, the roads to Karak and Irbid were blocked, and four police officers were killed during the unrest and the arrests that followed",
+          "source": 40
+        }
+      ],
+      "triggers": [
+        "A sharp rise in fuel, water or electricity prices",
+        "The new social security law, or a cut in public hiring",
+        "An oil shock from the Strait of Hormuz",
+        "A policeman or a protester killed in a southern town"
+      ],
+      "restraints": [
+        "Inflation of about 2%",
+        "Cash transfers to more than 220,000 poor households",
+        "Aid from abroad that pays part of the bill",
+        "Families with one son in the police and another in the march"
+      ],
+      "settlement": "Taxes shifted from fuel to large incomes, a legal teachers’ union, and private work in the governorates that does not depend on a cousin’s telephone call",
+      "rupture": "Strikes join up from Maan to Irbid, police stations are attacked, and the army is sent into towns that have always stood by it",
+      "share": 0.18,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.46,
+            "campaign": 0.24,
+            "repress": 0.26,
+            "settle": 0.04
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.08,
+            "repress": 0.4,
+            "settle": 0.12
+          },
+          "because": "It froze prices and changed the prime minister in 2018, gave teachers their rise in 2019 and then closed their union, and in 2022 sent riot police and blocked TikTok"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.28,
+            "protest": 0.2,
+            "split": 0.02
+          },
+          "high": {
+            "bargain": 0.24,
+            "campaign": 0.1,
+            "protest": 0.6,
+            "arm": 0.02,
+            "fight": 0.02,
+            "settle": 0.02
+          },
+          "because": "Strikes and blocked roads with a precise demand, which end when it is met; guns appeared at the margins in 2012 and 2022"
+        }
+      ],
+      "sources": [
+        31,
+        5,
+        39,
+        40,
+        37,
+        30,
+        32,
+        38,
+        57
+      ]
+    },
+    {
+      "id": "JOR:origin",
+      "title": "East Bank and Palestinian origin: who counts, and for how much",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The state bodies that keep the present seats and nationality rules",
+          "actors": [
+            "JOR:government",
+            "JOR:security"
+          ]
+        },
+        {
+          "name": "Those who ask for equal weight",
+          "actors": [
+            "JOR:umma",
+            "JOR:mothers"
+          ]
+        }
+      ],
+      "about": "By one estimate six citizens in ten are of Palestinian origin, and many of them say that their weight in politics falls short of their number. In 2024 a seat in Amman’s second district stood for about 107,000 registered voters, and one in Maan for about 14,000. Both sides share one fear, the “alternative homeland”: that Israel or Washington would solve the Palestinian question by moving it to Jordan. In 2025 an American president proposed something close to it.",
+      "regions": [
+        "Amman",
+        "Zarqa",
+        "Irbid",
+        "the refugee camps",
+        "Maan"
+      ],
+      "since": 1970,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1970,
+          "what": "The army fought the Palestine Liberation Organization in Amman and the north and expelled its fighters within a year; people of both origins fought on each side",
+          "source": 42
+        },
+        {
+          "year": 1988,
+          "what": "Jordan gave up its administrative ties with the West Bank",
+          "source": 5
+        },
+        {
+          "year": 2025,
+          "what": "Washington’s proposal to move Gaza’s population to Egypt and Jordan was refused by the king and alarmed Jordanians of every origin",
+          "source": 11
+        }
+      ],
+      "triggers": [
+        "Large-scale flight or expulsion from the West Bank",
+        "Withdrawal of nationality from a group of citizens",
+        "A redrawn electoral map",
+        "The closing of UNRWA’s schools and clinics"
+      ],
+      "restraints": [
+        "Generations of shared schools, marriages and businesses",
+        "A shared refusal of the alternative homeland",
+        "The memory of 1970",
+        "One national team"
+      ],
+      "settlement": "A Palestinian state that settles who belongs where, one nationality law for mothers and fathers, and seats counted by voters",
+      "rupture": "Hundreds of thousands cross the river, camps are fenced, and citizens are asked for their grandparents’ papers",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.38,
+            "campaign": 0.37,
+            "repress": 0.22,
+            "settle": 0.03
+          },
+          "high": {
+            "bargain": 0.28,
+            "campaign": 0.22,
+            "repress": 0.42,
+            "arm": 0.04,
+            "settle": 0.04
+          },
+          "because": "It leaves the question unspoken, corrects seats and civil rights by small steps, and punishes speech that it calls strife"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.42,
+            "campaign": 0.5,
+            "protest": 0.06,
+            "split": 0.02
+          },
+          "high": {
+            "bargain": 0.25,
+            "campaign": 0.38,
+            "protest": 0.33,
+            "split": 0.03,
+            "arm": 0.01
+          },
+          "because": "Petitions, court cases and electoral campaigns; marches are about Palestine rather than about rank inside Jordan"
+        }
+      ],
+      "sources": [
+        5,
+        2,
+        11,
+        42,
+        45,
+        38
+      ]
+    },
+    {
+      "id": "JOR:jihadists",
+      "title": "The state against Islamic State cells",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The security services and the army",
+          "actors": [
+            "JOR:security",
+            "JOR:army"
+          ]
+        },
+        {
+          "name": "Islamic State cells and sympathisers",
+          "actors": [
+            "JOR:is"
+          ]
+        }
+      ],
+      "about": "On 23 October 2026 three relatives, one of them a released Islamic State convict, fired on a funeral at Saint George’s church in Hamoud, near Karak, and killed nine or ten people. Two weeks later another released convict killed a policeman in Amman. Jordan bombed southern Syria, blocked Telegram, and hanged nine men in December. Muslims and Christians held vigils together. Parliament is debating longer sentences, and its deputy speaker fears for free speech.",
+      "regions": [
+        "Karak",
+        "Amman",
+        "Maan",
+        "Irbid",
+        "the Syrian border"
+      ],
+      "since": 2005,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Uses Jordan as a base of operations against the Islamic State and paid for its special forces training centre",
+          "source": 12
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2005,
+          "what": "Bombs in Amman hotels, until 2026 the attack by which all others were measured",
+          "source": 15
+        },
+        {
+          "year": 2016,
+          "what": "Five gunmen killed 14 people and wounded 37 in the city of Karak",
+          "source": 15
+        },
+        {
+          "year": 2026,
+          "what": "Gunmen attacked a funeral at a church in Hamoud; ten people died according to later counts, and the three attackers were executed on 20 December",
+          "source": 18
+        }
+      ],
+      "triggers": [
+        "The release of convicts without supervision",
+        "Another strike in Syria that kills civilians",
+        "An attack on a feast day or a tourist site",
+        "A collapse of order in southern Syria"
+      ],
+      "restraints": [
+        "Practised intelligence services",
+        "Tribes and churches that stood together after the attack",
+        "No territory that a cell could hold",
+        "Syria’s new government also fights the group"
+      ],
+      "settlement": "Prisons that follow their inmates after release, trials in open court and a common police file with Damascus",
+      "rupture": "Attacks follow one another on churches, police posts and hotels, villages raise their own guards, and emergency laws outlast the emergency",
+      "share": 0.15,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.2,
+            "repress": 0.72,
+            "arm": 0.05,
+            "settle": 0.03
+          },
+          "high": {
+            "campaign": 0.08,
+            "repress": 0.67,
+            "arm": 0.07,
+            "fight": 0.16,
+            "settle": 0.02
+          },
+          "because": "Raids, military courts and executions after each attack, as in 2017 and 2026, and air strikes in Syria within three days of the church shooting"
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "split": 0.05,
+            "arm": 0.4,
+            "fight": 0.1
+          },
+          "high": {
+            "campaign": 0.22,
+            "split": 0.03,
+            "arm": 0.35,
+            "fight": 0.4
+          },
+          "because": "Long silences and recruitment in prison or online, then sudden attacks by a few armed men"
+        }
+      ],
+      "sources": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "JOR:border-trade",
+      "title": "The army against the pill trade on the Syrian border",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "The army, the police and the government",
+          "actors": [
+            "JOR:army",
+            "JOR:security",
+            "JOR:government"
+          ]
+        },
+        {
+          "name": "The smuggling networks",
+          "actors": [
+            "JOR:smugglers"
+          ]
+        }
+      ],
+      "about": "Captagon made in Syria is carried into Jordan and beyond. The fall of the old government in Damascus did not end the trade. Its hub is still Suwayda, where a Druze-led militia, the National Guard, holds the ground and denies any part in it. Jordan now bombs across the line; the strikes have also hit homes. On its own side, the Bertelsmann index describes parts of the Jordan Valley where prominent families count for more than the state.",
+      "regions": [
+        "Mafraq",
+        "Irbid",
+        "the north-eastern desert",
+        "the Jordan Valley"
+      ],
+      "since": 2011,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Syria’s new government",
+          "iso3": "SYR",
+          "side": 0,
+          "how": "A joint security committee since January 2025, and seizures announced together that October",
+          "source": 24
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2024,
+          "what": "An air strike blamed on Jordan killed at least nine people in Suwayda, most of them women and children; the army did not comment",
+          "source": 22
+        },
+        {
+          "year": 2025,
+          "what": "On 24 and 25 December the air force struck stores and workshops in the east and south of Suwayda",
+          "source": 24
+        },
+        {
+          "year": 2026,
+          "what": "On 3 May Jordan announced air strikes on several towns of Suwayda and said that Damascus had agreed",
+          "source": 22
+        }
+      ],
+      "triggers": [
+        "Soldiers killed in an ambush",
+        "A strike on the wrong house",
+        "Weapons found on their way to a cell in Amman",
+        "A break between Damascus and Amman"
+      ],
+      "restraints": [
+        "A border force in constant training",
+        "Damascus wants the trade to end too",
+        "Smugglers seek passage and not power"
+      ],
+      "settlement": "One authority on the Syrian side, a border market that pays better than the pills, and treatment for users in Jordan",
+      "rupture": "Armed convoys fight their way through, families on both sides of the line join them, and Jordan occupies a strip of Suwayda",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.1,
+            "campaign": 0.1,
+            "repress": 0.6,
+            "arm": 0.08,
+            "fight": 0.12
+          },
+          "high": {
+            "bargain": 0.08,
+            "campaign": 0.04,
+            "repress": 0.4,
+            "arm": 0.1,
+            "fight": 0.38
+          },
+          "because": "Patrols and seizures almost daily, and air strikes in Syria when the traffic grows, as in December 2025 and May 2026"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.2,
+            "split": 0.15,
+            "arm": 0.55,
+            "fight": 0.1
+          },
+          "high": {
+            "bargain": 0.08,
+            "split": 0.1,
+            "arm": 0.5,
+            "fight": 0.32
+          },
+          "because": "They change routes and tools, from pick-up trucks to drones and balloons, and shoot when a convoy is caught"
+        }
+      ],
+      "sources": [
+        22,
+        23,
+        24,
+        5
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "IRN",
+      "about": "Iranian missiles and drones aimed at American forces in Jordan since 28 February 2026, the last of them recorded on 9 September. The war has no settlement. Tehran accuses Amman of helping its enemies, and Amman says that it is neutral and defends its own sky",
+      "rung": 3,
+      "trend": "easing",
+      "source": 14
+    },
+    {
+      "iso3": "ISR",
+      "about": "Gaza, the West Bank, the holy sites of Jerusalem, and water: an extra supply bought from Israel ended in late 2025. The treaty of 1994 holds, and the foreign ministers began to talk again in December 2026",
+      "rung": 1,
+      "trend": "easing",
+      "source": 29
+    },
+    {
+      "iso3": "SYR",
+      "about": "Jordanian air strikes in southern Syria in May and October 2026, which Amman called coordinated and Damascus, after civilians were killed, said it had not agreed to. The two governments cooperate on drugs, water and the inquiry",
+      "rung": 2,
+      "trend": "steady",
+      "source": 20
+    },
+    {
+      "iso3": "IRQ",
+      "fighter": "IRQ:kataib",
+      "about": "Drones launched at Jordan by Iraqi factions allied with Iran; in March 2026 Amman asked Baghdad to stop them",
+      "rung": 1,
+      "trend": "steady",
+      "source": 14
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.75,
+    "coup": 0.7,
+    "autocracy": 1.12,
+    "growth": 0.95,
+    "because": "There has been no internal war since 1971, no armed group holds ground, and governments fall before the throne is reached, although a church attack, a war overhead and a possible exodus from the West Bank raise the danger above its long average. The army has never taken power, and the plot alleged in 2021 ended in arrests and a signed letter of loyalty. The largest movement is outlawed and critics are tried for their posts, which points to slow closing. Growth has stayed between 2% and 3% in recent years, with scarce water and more than a fifth of workers unemployed."
+  },
+  "economy": {
+    "engines": [
+      "Phosphates, potash and fertilisers",
+      "Money sent home by Jordanians in the Gulf",
+      "Tourism to Petra, the Dead Sea and Wadi Rum, when the region is calm",
+      "Clothing and medicines for export",
+      "Medical care for foreign patients",
+      "Sun and wind, 29% by the regulator’s count in 2024"
+    ],
+    "weakSpots": [
+      "Among the least water per person on Earth",
+      "Unemployment of 21.4% in 2025, and 33.9% among women",
+      "Public debt above 90% of output",
+      "A budget and an army that need American aid",
+      "One port, at the end of one long road",
+      "Flights and tourists lost to the war of 2026"
+    ]
+  },
+  "threads": [
+    {
+      "id": "JOR:red-sea-water",
+      "title": "The Red Sea in the kitchen tap",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Water from the Red Sea reached the taps of Amman",
+      "aside": "Residents were asked to let the tap run for ten minutes first, an instruction nobody in Amman had ever been given.",
+      "earliest": 2030,
+      "latest": 2037,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The National Water Carrier is to make 300 million cubic metres of fresh water a year at Aqaba and pump it some 420 kilometres to Amman. The first stone was laid in November 2026, for four years of work. The cost rose by 759 million dollars that year, to 6.64 billion.",
+      "sources": [
+        26,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "JOR:amra",
+      "title": "A new city on the desert road",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Amra City was finished, and half of its homes stood empty",
+      "aside": "The street lamps worked from the first day and were much admired from the motorway.",
+      "earliest": 2035,
+      "latest": 2060,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "boom"
+      ],
+      "today": "The government launched Amra City, a planned new town, on 29 November 2025. The state that is building it owes more than 90% of a year’s output.",
+      "sources": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "JOR:hamoud",
+      "title": "Saint George’s, Hamoud",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Hamoud restored its church with money from every governorate",
+      "aside": "The names of the dead are read there each October, by a Christian and a Muslim in turn.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Gunmen killed nine or ten people at a funeral in the village on 23 October 2026. Muslim and Christian leaders held a vigil together in Amman the same evening.",
+      "sources": [
+        15,
+        18
+      ]
+    },
+    {
+      "id": "JOR:zaatari",
+      "title": "The end of Zaatari",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Zaatari camp closed, and Mafraq lost its busiest market",
+      "aside": "It had been opened in 2012 as a temporary measure and was, for a time, the largest town in its governorate.",
+      "earliest": 2030,
+      "latest": 2045,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "Registered refugees in Jordan fell to 330,877 in November 2026 as Syrians went home. The camp still held about 51,000 people in January.",
+      "sources": [
+        33,
+        34
+      ]
+    },
+    {
+      "id": "JOR:asian-cup",
+      "title": "Al-Nashama win one",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Jordan won the Asian Cup, and Amman did not sleep",
+      "aside": "The next day was declared a public holiday, which spared the government from counting who had come to work.",
+      "earliest": 2027,
+      "latest": 2047,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Asian Cup",
+      "today": "The team lost the finals of the 2023 Asian Cup and the 2025 Arab Cup, and in 2026 scored in all three matches of its first World Cup.",
+      "sources": [
+        47
+      ]
+    },
+    {
+      "id": "JOR:teachers-back",
+      "title": "The teachers get their union back",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Parliament gave the teachers their union back",
+      "aside": "Its first resolution asked for the keys to its own office, which the police had kept in good order.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The syndicate, with 140,000 members, was the country’s largest independent organisation when police closed it in July 2020; a court then dissolved it.",
+      "sources": [
+        37
+      ]
+    },
+    {
+      "id": "JOR:last-aircraft",
+      "title": "The guests at Azraq go home",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The last American aircraft left Muwaffaq Salti",
+      "aside": "Officials had said for years that there were no American bases in Jordan, which made the closing ceremony hard to word.",
+      "earliest": 2029,
+      "latest": 2058,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "quits": [
+        "JOR:usforces"
+      ],
+      "today": "About 4,000 American troops are in Jordan under a defence agreement, and Iran fired at their base for much of 2026. In July hundreds of public figures asked for them to leave.",
+      "sources": [
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "JOR:mothers",
+      "title": "A mother’s passport",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Jordanian mothers won the right to pass on their nationality",
+      "aside": "The ministry had asked for time to study the question, and had by then studied it for longer than some applicants had lived.",
+      "earliest": 2029,
+      "latest": 2052,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Children of a Jordanian mother and a foreign father do not receive her nationality. More than 355,000 people are concerned, and a campaign has asked for change since 2008.",
+      "sources": [
+        5,
+        45,
+        8
+      ]
+    },
+    {
+      "id": "JOR:yarmouk",
+      "title": "The Yarmouk runs dry",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The Yarmouk stopped reaching the Jordan in summer",
+      "aside": "The treaty of 1994 still grants one of the parties twenty-five million cubic metres of it a year.",
+      "earliest": 2033,
+      "latest": 2058,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "The river’s flow fell from about 229 million cubic metres a year in the 1980s to 14.5 million in 2024. Jordan and Syria agreed in July 2025 to monitor it together.",
+      "sources": [
+        25,
+        24
+      ]
+    },
+    {
+      "id": "JOR:treaty",
+      "title": "The treaty in a drawer",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "Amman suspended its peace treaty with Israel",
+      "aside": "The committee on water-sharing went on meeting, since nobody had thought to suspend that.",
+      "earliest": 2028,
+      "latest": 2060,
+      "chance": 0.15,
+      "needs": [
+        "neighbourWar"
+      ],
+      "stops": [],
+      "today": "Jordan recalled its ambassador in November 2023, and marches have asked for the 1994 treaty to be ended. In December 2026 the foreign minister was talking again with a new Israeli government.",
+      "sources": [
+        28,
+        12,
+        29
+      ]
+    },
+    {
+      "id": "JOR:water-day",
+      "title": "The end of water day",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Amman abolished water day",
+      "aside": "The tanks stayed on the roofs, out of prudence.",
+      "earliest": 2036,
+      "latest": 2060,
+      "chance": 0.42,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Most districts of Amman receive piped water on one or a few days a week and store it in tanks on the roof. About half of the supply is lost to leaks, theft and faulty meters.",
+      "sources": [
+        27
+      ]
+    },
+    {
+      "id": "JOR:party-cabinet",
+      "title": "A cabinet from parliament",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The king asked the largest party in parliament to form a government",
+      "aside": "The palace had to look up how it was done; the last example was from 1956.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The 2022 reform raises the seats kept for parties at each election, with party governments as the stated goal. After the 2024 vote the king again named a prime minister of his own.",
+      "sources": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "JOR:hejaz-train",
+      "title": "Amman to Damascus by rail",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "A passenger train ran from Amman to Damascus again",
+      "aside": "It arrived four hours late, and the railway museum pronounced this authentic.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.27,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "Passenger trains run only between Jiza, Amman, Zarqa and Mafraq, and the link to Damascus has been shut since the Syrian war. In September 2025 Turkey, Syria and Jordan agreed on a draft text to restore the old Hejaz line.",
+      "sources": [
+        58,
+        46
+      ]
+    },
+    {
+      "id": "JOR:women-conscripts",
+      "title": "Her call-up papers",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Women were called up for national service",
+      "aside": "The barracks were ready; the form, which asked for the name of the recruit’s wife, was not.",
+      "earliest": 2036,
+      "latest": 2066,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [],
+      "today": "Conscription returned in February 2026 after more than thirty years, for young men only, with a first group of 6,000.",
+      "sources": [
+        35
+      ]
+    },
+    {
+      "id": "JOR:bedul",
+      "title": "The last household in Petra",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "The last Bedul household left Petra",
+      "aside": "The visitor centre later opened a permanent exhibition on their way of life.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "The Bedul were moved out of the caves in the 1980s. In 2025 Human Rights Watch reported that the authorities were forcing out those who remained by cutting water and wages.",
+      "sources": [
+        8,
+        49
+      ]
+    },
+    {
+      "id": "JOR:dead-sea-hotels",
+      "title": "A beach that walks away",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The Dead Sea withdrew beyond the last hotel’s shuttle bus",
+      "aside": "Brochures gave the distance to the water in minutes, and later stopped saying by what means.",
+      "earliest": 2042,
+      "latest": 2070,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "The lake has shrunk from 1,050 square kilometres in 1930 to about 605, and lies some 440 metres below the sea. The canal that was meant to refill it was abandoned in 2021.",
+      "sources": [
+        48,
+        27
+      ]
+    },
+    {
+      "id": "JOR:desert-sun",
+      "title": "The desert sells its noon",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Jordan sold more electricity than it used",
+      "aside": "The contract was signed in the dark, during maintenance.",
+      "earliest": 2045,
+      "latest": 2074,
+      "chance": 0.25,
+      "needs": [
+        "cheapPower",
+        "peace"
+      ],
+      "stops": [],
+      "today": "The regulator put renewables at 29% of the total in 2024, and the aim is half of all electricity by 2030. A plan to trade solar power for Israeli desalinated water was frozen by the war in Gaza.",
+      "sources": [
+        5,
+        25
+      ]
+    },
+    {
+      "id": "JOR:aqaba-reef",
+      "title": "The reef at Aqaba",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Half of Aqaba’s reef bleached in a single summer",
+      "aside": "The reserve kept its place on the World Heritage List, with a note.",
+      "earliest": 2050,
+      "latest": 2086,
+      "chance": 0.38,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The Aqaba Marine Reserve became a World Heritage Site in July 2026. It lies beside the country’s only port, on a coast of 26 kilometres, where the great desalination plant will also stand.",
+      "sources": [
+        0,
+        46,
+        26
+      ]
+    },
+    {
+      "id": "JOR:last-hanging",
+      "title": "The gallows at Swaqa",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Parliament abolished the death penalty",
+      "aside": "No one had been hanged for many years, and no government had wished to say so.",
+      "earliest": 2048,
+      "latest": 2088,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Nine men convicted in terrorism cases were hanged on 20 December 2026, the most in one day since 2017. Some relatives of the dead of Hamoud spoke of justice, others said that it did not ease the grief.",
+      "sources": [
+        18,
+        0
+      ]
+    },
+    {
+      "id": "JOR:embassy",
+      "title": "An embassy across the river",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Jordan opened its embassy in the State of Palestine",
+      "aside": "The bridge between them kept three names, and all three were correct.",
+      "earliest": 2045,
+      "latest": 2094,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "Jordan calls a Palestinian state a supreme national interest. The Allenby Bridge, its crossing to the West Bank, was closed by Israel in September 2025 after two Israelis were shot dead there.",
+      "sources": [
+        46,
+        1,
+        29
+      ]
+    },
+    {
+      "id": "JOR:camp-names",
+      "title": "The camps become districts",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The last Palestinian camps became ordinary districts of Jordan’s cities",
+      "aside": "The word “temporary” was removed from the municipal map a few years later.",
+      "earliest": 2054,
+      "latest": 2094,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "Ten official camps, the oldest opened in 1949, house part of the two million refugees registered with a UN agency that the United States has stopped funding.",
+      "sources": [
+        44,
+        11
+      ]
+    },
+    {
+      "id": "JOR:wheat",
+      "title": "The last wheat",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The plains around Irbid stopped sowing wheat",
+      "aside": "Mansaf survived, since the rice had always been imported.",
+      "earliest": 2060,
+      "latest": 2097,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Jordan already buys most of its wheat, barley and rice abroad, and its water stress is projected to grow every year to 2100.",
+      "sources": [
+        5
+      ]
+    },
+    {
+      "id": "JOR:crown",
+      "title": "A king who only reigns",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The king kept the crown and gave up the government",
+      "aside": "The Royal Court retained 400 rooms and one signature.",
+      "earliest": 2060,
+      "latest": 2098,
+      "chance": 0.14,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The king appoints the prime minister, the Senate, the judges and the army’s chief. Protesters asked for a true constitutional monarchy in 2011, and power has stayed where it was.",
+      "sources": [
+        5,
+        38
+      ]
+    },
+    {
+      "id": "JOR:domari",
+      "title": "The last speakers of Domari",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "Domari was no longer spoken in any home in Jordan",
+      "aside": "It was recorded in full by a linguist and in part by the state.",
+      "earliest": 2062,
+      "latest": 2098,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "Domari, the Indo-Aryan language of the Dom, is listed by UNESCO as severely endangered. In the best-studied community only the old still speak it.",
+      "sources": [
+        51
+      ]
+    },
+    {
+      "id": "JOR:azraq",
+      "title": "The springs of Azraq",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Springs rose again at Azraq, and the birds came back",
+      "aside": "The ministry learned of it from birdwatchers.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.12,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The oasis was pumped for Amman until its springs dried up in 1992. A count of 347,000 migrating birds in 1967 had become 1,200 in 2000, and hundreds of illegal wells are still at work.",
+      "sources": [
+        50
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 in Jordan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Jordan",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2025 in Jordan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_in_Jordan",
+      "date": "2025-12-31"
+    },
+    {
+      "title": "2024 Jordanian general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_Jordanian_general_election",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Umma Party (Jordan)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Umma_Party_(Jordan)",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Politics of Jordan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Politics_of_Jordan",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "BTI 2026 Country Report: Jordan",
+      "publisher": "Bertelsmann Stiftung",
+      "url": "https://bti-project.org/en/reports/country-report/JOR",
+      "date": "2026"
+    },
+    {
+      "title": "Freedom in the World 2026: Jordan",
+      "publisher": "Freedom House",
+      "url": "https://freedomhouse.org/country/jordan/freedom-world/2026",
+      "date": "2026"
+    },
+    {
+      "title": "Freedom on the Net 2026: Jordan",
+      "publisher": "Freedom House",
+      "url": "https://freedomhouse.org/country/jordan/freedom-net/2026",
+      "date": "2026"
+    },
+    {
+      "title": "World Report 2026: Jordan",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2026/country-chapters/jordan",
+      "date": "2026-02-04"
+    },
+    {
+      "title": "Jordan: a myth of stability put to the test",
+      "publisher": "Polytechnique Insights",
+      "url": "https://www.polytechnique-insights.com/en/columns/geopolitics/jordan-a-myth-of-stability-put-to-the-test/",
+      "date": null
+    },
+    {
+      "title": "Jordan Bans the Muslim Brotherhood Amid Increasing Regional Strife",
+      "publisher": "Arab Center Washington DC",
+      "url": "https://arabcenterdc.org/resource/jordan-bans-the-muslim-brotherhood-amid-increasing-regional-strife/",
+      "date": "2025-05-01"
+    },
+    {
+      "title": "Jordanian Security and the US-Israel War on Iran",
+      "publisher": "Arab Center Washington DC",
+      "url": "https://arabcenterdc.org/resource/jordanian-security-and-the-us-israel-war-on-iran/",
+      "date": "2026-03-27"
+    },
+    {
+      "title": "The Domestic Costs of Jordan’s US Alliance",
+      "publisher": "Arab Center Washington DC",
+      "url": "https://arabcenterdc.org/resource/the-domestic-costs-of-jordans-us-alliance/",
+      "date": "2026-08-24"
+    },
+    {
+      "title": "Jordan’s Impossible Balancing Act",
+      "publisher": "Alhurra (MBN)",
+      "url": "https://alhurra.com/en/28499",
+      "date": "2026-07-21"
+    },
+    {
+      "title": "2026 Iranian strikes on Jordan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Jordan",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "2026 Karak church shooting",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Karak_church_shooting",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 Amman stabbing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Amman_stabbing",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Jordan Parliament debates ‘antiterror’ law after deadly Karak church attack",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/26/jordan-parliament-debates-antiterror-law-after-deadly-karak-church-attack",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Jordan executes three men for deadly church attack",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/20/jordan-to-execute-three-men-for-deadly-church-attack-state-media-say",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Jordan and Iraq block Telegram over national security concerns",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/16/jordan-bans-telegram-messing-app-over-national-security-concerns",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Damascus, Amman contradict each other on attack that killed civilians",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/features/2026/10/29/damascus-amman-contradict-each-other-on-attack-that-killed-civilians",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Syria-Jordan border reopens amid probe into deadly air strikes",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/10/28/syria-jordan-border-reopens-amid-probe-into-deadly-airstrikes",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "2026 Jordanian strikes on Syria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Jordanian_strikes_on_Syria",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "Jordan Armed Forces foil drug smuggling attempt via guided balloons",
+      "publisher": "Roya News",
+      "url": "https://en.royanews.tv/news/77399",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Jordan–Syria relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jordan%E2%80%93Syria_relations",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "How Israel turned Jordan’s water scarcity into political dependency (opinion)",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/opinions/2026/12/21/how-israel-turned-jordans-water-scarcity-into-political-dependency",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Aqaba–Amman Water Desalination and Conveyance Project",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aqaba%E2%80%93Amman_Water_Desalination_and_Conveyance_Project",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "Water supply and sanitation in Jordan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_and_sanitation_in_Jordan",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Israel–Jordan relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Jordan_relations",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Jordan expects ‘Israel’ to ease tensions in Gaza, West Bank",
+      "publisher": "Roya News",
+      "url": "https://en.royanews.tv/news/77248",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "IMF clears path for release of US$294mil bailout tranche to Jordan",
+      "publisher": "AFP, Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/business/2026/11/04/imf-clears-path-for-release-of-us-294mil-bailout-tranche-to-jordan",
+      "date": "2026-11-04"
+    },
+    {
+      "title": "Jordan: overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/country/jordan/overview",
+      "date": "2026"
+    },
+    {
+      "title": "Economy of Jordan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Economy_of_Jordan",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Operational Data Portal: Jordan",
+      "publisher": "UNHCR",
+      "url": "https://data.unhcr.org/en/country/jor",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Zaatari refugee camp",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Zaatari_refugee_camp",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Jordanian Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jordanian_Armed_Forces",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "General Intelligence Department (Jordan)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/General_Intelligence_Department_(Jordan)",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Jordanian teachers’ syndicate",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jordanian_teachers%27_syndicate",
+      "date": "2026-04-19"
+    },
+    {
+      "title": "2011–2012 Jordanian protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2011%E2%80%932012_Jordanian_protests",
+      "date": null
+    },
+    {
+      "title": "2018 Jordanian protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2018_Jordanian_protests",
+      "date": "2026-06-22"
+    },
+    {
+      "title": "2022 Jordanian protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2022_Jordanian_protests",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "2021 arrests in Jordan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2021_arrests_in_Jordan",
+      "date": "2026-06-26"
+    },
+    {
+      "title": "Black September",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Black_September",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Christianity in Jordan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Christianity_in_Jordan",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Palestinian refugee camps",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palestinian_refugee_camps",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "Jordanian nationality law",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jordanian_nationality_law",
+      "date": "2025-06-22"
+    },
+    {
+      "title": "Jordan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jordan",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Jordan national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jordan_national_football_team",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Dead Sea",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Petra",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Petra",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Azraq Wetland Reserve",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Azraq_Wetland_Reserve",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Domari language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Domari_language",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Eradah Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Eradah_Party",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "National Charter Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Charter_Party",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Election committees for the municipal councils and Amman take the oath (in Arabic)",
+      "publisher": "Independent Election Commission",
+      "url": "https://www.iec.jo/ar/archive/news/%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D9%84%D8%A9-%D9%84%D9%84%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D9%84%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D9%84%D9%84%D9%85%D8%AC%D8%A7%D9%84%D8%B3-%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9-%D9%88%D8%A3%D9%85%D8%A7%D9%86%D8%A9-%D8%B9%D9%85%D8%A7%D9%86-%D8%AA%D8%A4%D8%AF%D9%8A-%D8%A7%D9%84%D9%82%D8%B3%D9%85-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Groundbreaking of the Aqaba Amman desalination plant",
+      "publisher": "SUEZ",
+      "url": "https://www.suez.com/en/news/press-releases/aqaba-amman-desalination-plant-critical-infrastructure-project-jordan-s-water-security",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Water Ministry explains $759m increase in National Water Carrier Project cost",
+      "publisher": "Ammon News",
+      "url": "https://en.ammonnews.net/article/98335",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "PM: Social Security Law amendment was not part of government’s agenda",
+      "publisher": "Ammon News",
+      "url": "https://en.ammonnews.net/article/98357",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Rail transport in Jordan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Jordan",
+      "date": "2026-11-20"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Eradah is now the Mubadara Party: the Progress Party voted in September 2025 to merge with it. Name, status, size (19 to 27 seats, the results of 2024 added) and share of the House corrected",
+      "National Charter: founded in 2022, former members of parliament; no longer called the second party of today’s House",
+      "Water carrier: the claim that its financing closed in December 2026 rested on an opinion piece. Replaced by the first stone of November 2026, the four years of work, the length of the pipe and the cost, from the builder and the ministry",
+      "Added the municipal elections of 27 April 2027, announced by the electoral commission, which the file did not mention",
+      "Added the social security law debated in the House in December 2026, and the protests of 1989 in the south",
+      "The churches were listed as a fighting side against the Islamic State cells; they are its victims, and are no longer on a side",
+      "United States forces are a backer of the state in the quarrel over the alliance, no longer a side that could repress marches",
+      "The army’s 114,500 dates from 2021, not 2026; the churches’ 250,000 from an estimate of 2014, not 2022",
+      "Wide anger at the shooting down of Iranian missiles is documented for June 2025, not for April 2024",
+      "The deaths of November 2012 stated as the source gives them: two men, one shot by the police in disputed circumstances",
+      "“Dozens of arrests” in 2022 was not in the source; replaced by riot police and the block on TikTok",
+      "Border crossing with Syria: closed for one day in October 2026, not two; the railway thread now says where trains run and names the draft agreement of September 2025",
+      "The claim that the plot alleged in 2021 found no support in the army was not in any source; replaced by how the affair ended",
+      "Iran: the last recorded strike on Jordan is of 9 September 2026, so the trend is easing",
+      "Chances lowered: a party cabinet, a reigning king, the Asian Cup, the last American aircraft, the embassy, the teachers’ union"
+    ],
+    "unconfirmed": [
+      "Mubadara’s present number of seats: 27 is the sum of the results of 2024",
+      "The death toll at Hamoud: ten in the encyclopaedia and the latest report, nine in earlier ones. Sources also disagree on whether the Islamic State claimed the attack",
+      "The end of the extra water bought from Israel in late 2025 and the fall of the Yarmouk’s flow come from one opinion piece",
+      "Whether the House passed the social security law: no report of the vote was found",
+      "The provincial committees (Hirak) and retired officers who marched in 2011 and 2012 are not an actor here, for want of a recent source on them",
+      "The shares of the divides, the playbooks and the chances are judgements"
+    ]
+  }
+}

@@ -1,21 +1,43 @@
 import { firstYear, lastYear, type Economy, type Series, type Trade } from '../data/atlas/metrics.ts'
 
 export const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => i + firstYear)
-// Keep the published download intact. Withhold only these two anomalous readings
-// from charts and ranks, and accept corrected values in future releases.
-export function displayEconomy(row: Economy): Economy {
-  const code = 'GB.XPD.RSDV.GD.ZS'
-  if (row.id !== 'VEN' || !row.series[code]) return row
-  const flagged: Record<number, number> = { 2015: 13703115850, 2016: 7851616267 }
-  return {
-    ...row,
-    series: { ...row.series, [code]: row.series[code].map((v, i) => (flagged[firstYear + i] === v ? null : v)) },
-  }
+// Keep the published download intact. Withhold from charts and ranks only readings that the
+// measure itself rules out, whatever the country, and accept corrected values in future releases.
+const accounts = /^(NV\.(AGR\.TOTL|IND\.MANF|SRV\.TOTL)|NE\.(GDI\.TOTL|EXP\.GNFS|IMP\.GNFS))\.(ZS|CD)$/
+const energyUse = ['EG.USE.ELEC.KH.PC', 'EG.USE.PCAP.KG.OE', 'EG.USE.COMM.FO.ZS']
+const beyondWhole = (value: number) => value > 100.01
+const isZero = (value: number) => value === 0
+export function impossible(code: string): ((value: number) => boolean) | undefined {
+  // A share of goods trade, or of GDP spent on research, above the whole.
+  if (code === 'GB.XPD.RSDV.GD.ZS' || /^T[XM]\.VAL\.\w+\.ZS\.UN$/.test(code)) return beyondWhole
+  // Zeros standing for missing national accounts and energy balances.
+  if (accounts.test(code) || energyUse.includes(code)) return isZero
 }
-export function ranked({ rows, code, year }: { rows: Economy[]; code: string; year: number }) {
+export function displaySeries(series: Record<string, Series>) {
+  const kept = { ...series }
+  for (const [code, values] of Object.entries(series)) {
+    const rule = impossible(code)
+    if (rule && values.some((v) => v != null && rule(v))) kept[code] = values.map((v) => (v != null && rule(v) ? null : v))
+  }
+  return kept
+}
+export function displayEconomy(row: Economy): Economy {
+  return { ...row, series: displaySeries(row.series) }
+}
+export function ranked({
+  rows,
+  code,
+  year,
+  start = firstYear,
+}: {
+  rows: Economy[]
+  code: string
+  year: number
+  start?: number
+}) {
   return rows
     .flatMap((row) => {
-      const value = row.series[code]?.[year - firstYear]
+      const value = row.series[code]?.[year - start]
       return value == null ? [] : [{ ...row, value }]
     })
     .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name, 'en'))
@@ -49,6 +71,10 @@ export function amount({
         ? absolute.toPrecision(2)
         : regular.format(absolute)
   return (value < 0 ? '−' : '') + (unit === 'USD' ? '$' : '') + n + (unit.startsWith('%') ? '%' : '')
+}
+// `amount` already prints the sign of a percentage or a dollar figure. Every other unit follows the number.
+export function unitAfter({ unit }: { unit: string }) {
+  return unit.startsWith('%') || unit === 'USD' ? '' : ' ' + unit
 }
 export function partners({
   trade,

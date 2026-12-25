@@ -1,0 +1,93 @@
+/* The film that fills the window: a globe, a year, and one line at a time. */
+body:has(.cinema) { overflow: hidden; background: #fff; }
+body:has(.cinema) > :is(header, nav, footer) { display: none; }
+.cinema {
+  --night: 0; --fall: 0;
+  --ink: color-mix(in srgb, #141413, #f4f2ea calc(var(--night) * 100%));
+  --soft: color-mix(in srgb, #63635e, #a8a69d calc(var(--night) * 100%));
+  --page: color-mix(in srgb, #ffffff, #0c0c0b calc(var(--night) * 100%));
+  --edge: clamp(1.25rem, 4.2vw, 4.5rem);
+  position: fixed; inset: 0; z-index: 60; overflow: hidden; background: var(--page); color: var(--ink);
+  font-family: 'CMU Serif', 'Latin Modern Roman', Georgia, serif; font-size-adjust: .475;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: default;
+}
+/* The title stands first, and the globe comes up behind it. */
+.cinema canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; }
+.cinema canvas[data-drawn] { opacity: 1; }
+/* White under the words, so that they are read where the globe comes near. */
+.cinema-mist { position: absolute; inset: 0; background: linear-gradient(0deg, var(--page) 2.2rem, transparent 6.5rem), linear-gradient(90deg, var(--page) 31%, color-mix(in srgb, var(--page), transparent 24%) 41%, transparent 55%); }
+.cinema a, .cinema button { font: inherit; color: inherit; cursor: pointer; }
+.cinema :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.cinema-book { position: absolute; top: .5rem; left: var(--edge); display: flex; align-items: center; min-height: 2.75rem; font-size: 1.05rem; color: var(--soft) !important; transition: opacity .6s; }
+.cinema-book:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.cinema[data-page='title'] .cinema-book { opacity: 0; }
+.cinema-words { position: absolute; left: var(--edge); top: 24vh; width: min(39vw, 40rem); }
+.cinema-year { margin: 0 0 0 -.03em; font-size: clamp(5.5rem, 12.4vw, 12.5rem); line-height: .82; letter-spacing: -.035em; font-variant-numeric: tabular-nums lining-nums; }
+.cinema-alive { margin: 1.1rem 0 0; font-size: 1.2rem; font-variant-numeric: tabular-nums lining-nums; color: color-mix(in srgb, var(--soft), color-mix(in srgb, #a8322c, #e0685f calc(var(--night) * 100%)) calc(var(--fall) * 100%)); }
+.cinema-words > [data-card] { --line: 0; --label: 0; position: absolute; left: 0; right: 0; top: calc(clamp(5.5rem, 12.4vw, 12.5rem) * .82 + 4.6rem); visibility: hidden; }
+/* Where the dead do not fit beside the label they take a line of their own, and the dot between the two is left outside. */
+.cinema-label { display: flex; flex-wrap: wrap; overflow: hidden; margin: 0 0 .55rem; font-size: 1.25rem; line-height: 1.25; opacity: var(--label); color: var(--soft); }
+.cinema-label span { margin-right: .9em; }
+.cinema-label b { margin-left: -.9em; font-weight: 400; color: color-mix(in srgb, #a8322c, #e0685f calc(var(--night) * 100%)); font-variant-numeric: tabular-nums lining-nums; }
+.cinema-label b::before { content: '·'; display: inline-block; width: .9em; text-align: center; color: var(--soft); }
+.cinema-label b:empty { display: none; }
+.cinema-line { margin: 0; font-size: clamp(1.75rem, 2.75vw, 3rem); line-height: 1.2; letter-spacing: -.012em; text-wrap: balance; opacity: var(--line); transform: translateY(calc((1 - var(--line)) * .5rem)); }
+.cinema-stop[data-struck] :is(.cinema-line, .cinema-label span) { text-decoration: line-through; text-decoration-color: #a8322c; text-decoration-thickness: .06em; color: var(--soft); }
+.cinema-words > .cinema-opening { position: absolute; left: 0; right: 0; top: 0; opacity: var(--label); }
+.cinema-kicker { margin: 0 0 1.1rem; font-size: 1.2rem; color: var(--soft); }
+.cinema .cinema-opening h1 { margin: 0; font-size: clamp(3rem, 5.6vw, 6rem); line-height: 1; letter-spacing: -.028em; font-weight: 400; text-wrap: balance; }
+.cinema-says { margin: 1.6rem 0 0; font-size: clamp(1.35rem, 1.75vw, 1.9rem); line-height: 1.32; text-wrap: pretty; max-width: 31rem; }
+.cinema-words > .cinema-closing { top: 9vh; }
+.cinema-closing .cinema-line { font-size: clamp(2.1rem, 3.5vw, 3.8rem); line-height: 1.14; }
+.cinema-ways { position: absolute; left: var(--edge); bottom: calc(6.6rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; width: min(37vw, 34rem); font-size: 1.35rem; opacity: 0; transition: opacity 1.2s .5s; }
+.cinema-ways[data-seen='true'] { opacity: 1; }
+.cinema-ways > * { min-height: 2.75rem; padding: .3rem 0; border: 0; background: none; text-align: left; line-height: 1.25; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--soft); }
+.cinema-ways > *:hover { text-decoration-color: currentColor; }
+.cinema-ways > button:disabled { opacity: 0; }
+/* What the five colours say, before the film begins and whenever it stands still. */
+.cinema-key { position: absolute; left: var(--edge); bottom: calc(4.9rem + env(safe-area-inset-bottom)); margin: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: .98rem; color: var(--soft); opacity: 0; transition: opacity .4s; }
+.cinema-key::before { content: 'How people live'; }
+.cinema-key span { display: inline-flex; align-items: center; gap: .4rem; }
+.cinema-key i { width: .72rem; height: .72rem; border-radius: 50%; }
+.cinema[data-page='title'] .cinema-key, .cinema[data-plays='false'][data-end='false'] .cinema-key { opacity: calc(1 - var(--night)); }
+.cinema[data-quiet='true'] .cinema-key { right: calc(var(--edge) + 6.5rem); }
+.cinema-years { position: absolute; left: calc(var(--edge) - 8px); right: calc(var(--edge) - 8px); bottom: calc(.6rem + env(safe-area-inset-bottom)); height: 3.5rem; padding: 0 8px; cursor: pointer; }
+.cinema-track { --at: 0; position: relative; height: 100%; }
+.cinema-track::before, .cinema-track::after { content: ''; position: absolute; left: 0; top: 1.35rem; height: 1px; width: 100%; background: color-mix(in srgb, var(--soft), transparent 55%); }
+.cinema-track::after { width: calc(var(--at) * 100%); height: 3px; margin-top: -1px; background: var(--ink); }
+.cinema-track i { position: absolute; top: 1.35rem; width: 7px; height: 7px; margin: -3px 0 0 -3.5px; border-radius: 50%; background: var(--page); border: 1.5px solid var(--ink); z-index: 1; }
+.cinema-track i[data-great] { width: 13px; height: 13px; margin: -6px 0 0 -6.5px; border-color: color-mix(in srgb, #a8322c, #e0685f calc(var(--night) * 100%)); }
+.cinema-track i[data-struck] { border-color: var(--soft); opacity: .5; }
+.cinema-track em { position: absolute; left: calc(var(--at) * 100%); top: 1.35rem; width: 2px; height: 15px; margin: -7px 0 0 -1px; background: var(--ink); z-index: 2; }
+.cinema-track span { position: absolute; top: 2rem; transform: translateX(-50%); font-size: .95rem; color: var(--soft); font-variant-numeric: tabular-nums lining-nums; }
+.cinema-track span:first-of-type { transform: none; }
+.cinema-track span:last-of-type { transform: translateX(-100%); }
+.cinema-next { position: absolute; right: var(--edge); bottom: calc(4.6rem + env(safe-area-inset-bottom)); min-height: 2.75rem; padding: 0 1.4rem; border: 1px solid var(--ink); background: var(--page); font-size: 1.15rem; }
+.cinema-spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Taller than wide: the globe over the words. */
+@media (max-aspect-ratio: 1/1) {
+  .cinema-mist { background: linear-gradient(0deg, var(--page) 42%, color-mix(in srgb, var(--page), transparent 25%) 49%, transparent 60%); }
+  /* The name of the history lies over the globe here: it comes when the film stands still. */
+  .cinema-book { opacity: 0; }
+  .cinema:is([data-plays='false'], [data-end='true']) .cinema-book { opacity: 1; }
+  .cinema::after { content: ''; position: absolute; inset: 0 0 auto; height: 7rem; background: linear-gradient(var(--page) 45%, transparent); opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .cinema:is([data-plays='false'], [data-end='true']):not([data-page='title'])::after { opacity: 1; }
+  .cinema-book { z-index: 1; }
+  .cinema-words { top: 50vh; top: 50dvh; width: auto; right: var(--edge); }
+  .cinema-year { font-size: clamp(4.6rem, 22vw, 9rem); }
+  .cinema-alive { margin-top: .6rem; font-size: 1.05rem; }
+  .cinema-words > [data-card] { top: calc(clamp(4.6rem, 22vw, 9rem) * .82 + 2.9rem); }
+  .cinema-label { font-size: 1.1rem; margin-bottom: .35rem; }
+  .cinema-line { font-size: clamp(1.5rem, 6.5vw, 2.9rem); line-height: 1.18; }
+  .cinema-words > .cinema-opening { top: -1rem; }
+  .cinema-kicker { margin-bottom: .6rem; font-size: 1.05rem; }
+  .cinema .cinema-opening h1 { font-size: clamp(2.3rem, 10.4vw, 5rem); }
+  .cinema-says { margin-top: .9rem; font-size: clamp(1.15rem, 4.7vw, 2rem); }
+  .cinema-words > .cinema-closing { top: 0; }
+  .cinema-closing .cinema-line { font-size: clamp(1.7rem, 7.2vw, 3.4rem); }
+  .cinema-ways { width: auto; right: var(--edge); font-size: 1.18rem; gap: 0; bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+  .cinema-key { gap: .15rem .8rem; font-size: .92rem; bottom: calc(4.3rem + env(safe-area-inset-bottom)); }
+  /* A long sentence needs its room. */
+  .cinema:not([data-page='title']) .cinema-key { opacity: 0 !important; }
+}

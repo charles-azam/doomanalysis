@@ -9,6 +9,8 @@ import {
   isProcess,
   isPowerSector,
   metricYear,
+  measureYear,
+  worldTotals,
   isTransportSector,
   sectorQuantity,
   sectors,
@@ -34,7 +36,7 @@ import { GridWeek } from './GridWeek.tsx'
 import { ProcessScale, ProcessLedger, ProcessComparison } from './ProcessLedger.tsx'
 import { IndustryLinks, SteelRoutes } from './IndustryLinks.tsx'
 import { Breakdown, RankedMap, SeriesChart } from './IndustryCharts.tsx'
-type Place = { id: string; name: string; numeric: string; point?: [number, number]; current: Row }
+type Place = { id: string; name: string; numeric: string; point?: [number, number]; current: Row; imputed: string[] }
 type Detail = { history: Annual; trade: SectorTrade }
 type View = { id: string; metric: Metric; product: Product }
 const usd = (v?: number) => amount({ value: v, unit: 'USD' })
@@ -111,7 +113,8 @@ function Related({ slug, r, world, metric }: { slug: Sector; r: Row; world: Row;
       />
     )
   }
-  if (slug === 'batteries')
+  if (slug === 'batteries') {
+    const net = r.batteryIn != null && r.batteryOut != null ? r.batteryOut - r.batteryIn : undefined
     return (
       <Breakdown
         title="Lithium-ion trade"
@@ -120,10 +123,11 @@ function Related({ slug, r, world, metric }: { slug: Sector; r: Row; world: Row;
         items={[
           ['Exports', r.batteryOut],
           ['Imports', r.batteryIn],
-          ['Balance', r.batteryIn != null && r.batteryOut != null ? r.batteryOut - r.batteryIn : undefined],
+          ...(r === world ? [] : [['Balance', net] as [string, number | undefined]]),
         ]}
       />
     )
+  }
   if (slug === 'electricity' || slug === 'solar' || slug === 'wind') {
     const cap = metric === 'capacity'
     return (
@@ -141,6 +145,21 @@ function Related({ slug, r, world, metric }: { slug: Sector; r: Row; world: Row;
             ['Nuclear', cap ? r.reactorGW : r.reactors],
           ] as [string, number][]
         ).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))}
+      />
+    )
+  }
+  if (slug === 'medicine') {
+    const net = r.medIn != null && r.medOut != null ? r.medOut - r.medIn : undefined
+    return (
+      <Breakdown
+        title="Medicine trade · 2024"
+        units="USD"
+        source={baci}
+        items={[
+          ['Exports · HS 30', r.medOut],
+          ['Imports · HS 30', r.medIn],
+          ...(r === world ? [] : [['Balance', net] as [string, number | undefined]]),
+        ]}
       />
     )
   }
@@ -366,12 +385,18 @@ export function SectorAtlas({
   const detail = id === 'WLD' ? world : loaded?.id === id ? loaded.detail : undefined
   const place = places.find((p) => p.id === id),
     name = place?.name ?? 'World'
-  const row = place ? place.current : Object.fromEntries(keys.map((k) => [k, world.history[metricYear(k)]?.[k]]))
+  const row = place
+    ? place.current
+    : Object.fromEntries(keys.map((k) => [k, world.history[measureYear({ metric: k, id })]?.[k]]))
   const year = metricYear(metric)
-  const [title, unit, definition, source] = series[metric]
+  const mixedYears = new Set(keys.map((k) => measureYear({ metric: k, id }))).size > 1
+  const [title, unit, definition, reports] = series[metric]
+  const total = worldTotals[metric]
+  const source = (!place && total?.source) || reports
   const marks = places.map((p) => ({ ...p, value: p.current[metric], label: display(p.current[metric], unit) }))
-  const time =
-    year !== 2024
+  const time = total
+    ? years.filter((y) => (place ? y <= total.countriesTo : y >= total.from))
+    : year !== 2024
       ? years.filter((y) => y <= year)
       : metric === 'vehicles'
         ? years.slice(-6)
@@ -379,7 +404,7 @@ export function SectorAtlas({
           ? years.slice(-15)
           : source === 'USGS Yearbook'
             ? years.slice(-4)
-            : source === 'BACI' || ['crudeSteel', 'ironOre', 'scrapIn'].includes(metric)
+            : source === 'BACI' || ['crudeSteel', 'scrapIn'].includes(metric)
               ? years.slice(-3)
               : source.startsWith('USGS') || ['steelUse', 'steelPerson'].includes(metric)
                 ? years.slice(-5)
@@ -502,7 +527,7 @@ export function SectorAtlas({
           >
             <span>
               {series[k][0]}
-              {(slug === 'railways' || slug === 'aviation') && <small> · {metricYear(k)}</small>}
+              {mixedYears && <small> · {measureYear({ metric: k, id })}</small>}
             </span>
             <b>{!place && k === 'gasRatio' ? 'By country' : display(row[k], series[k][1])}</b>
           </button>
@@ -518,6 +543,7 @@ export function SectorAtlas({
               · <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">Population ↗</a>
             </>
           )}
+          {place?.imputed.includes(metric) ? ' · Imputed by FAO, not reported' : ''}
           {source === 'BACI' && unit !== 'USD' ? ' · Reported weight' : ''}
           {!place && metric === 'steelPower' ? ' · Reporting areas only, India missing' : ''}
           {source === 'UN' && coverage[id] ? ' · ' + coverage[id] : ''}
@@ -529,7 +555,7 @@ export function SectorAtlas({
           </span>
         ) : (
           <a href={sources[source]}>
-            {source === 'UN' ? 'UN Statistics' : source} · {year} ↗
+            {source === 'UN' ? 'UN Statistics' : source} · {measureYear({ metric, id })} ↗
           </a>
         )}
       </div>
@@ -553,9 +579,13 @@ export function SectorAtlas({
           Exports include re-exports. “Other Asia, nes” is often used as a proxy for Taiwan and is unshaded on the map.
         </p>
       )}
-      {slug === 'railways' && year === 2021 && !place && (
+      {!place && total && (
         <p className="sub">
-          Total for {marks.filter((m) => m.value != null).length} reporting economies · Coverage varies by measure.
+          Map and ranking ·{' '}
+          <a href={sources[reports]}>
+            World Bank · {marks.filter((m) => m.value != null).length} economies in {year} ↗
+          </a>{' '}
+          {total.gap}
         </p>
       )}
       {metric === 'vehicles' && (
@@ -574,7 +604,21 @@ export function SectorAtlas({
       {detail ? (
         <>
           <div className="en-history">
-            {!place && metric === 'gasRatio' ? (
+            {slug === 'medicine' && source === 'BACI' ? (
+              <Breakdown
+                title={(metric === 'medIn' ? 'Imports' : 'Exports') + ' by heading · 2024'}
+                units="USD"
+                base={metric === 'medIn' ? row.medIn : row.medOut}
+                source={baci}
+                items={(['3004', '3002', '3006', '3003', '3005', '3001'] as Product[]).map((code) => [
+                  products[code],
+                  (detail.trade[code]?.[metric === 'medIn' ? 'imports' : 'exports'] ?? []).reduce(
+                    (sum, [, v]) => sum + v,
+                    0,
+                  ),
+                ])}
+              />
+            ) : !place && metric === 'gasRatio' ? (
               <section>
                 <h3>Net gas imports</h3>
                 <p className="sub">

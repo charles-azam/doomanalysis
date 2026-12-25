@@ -1,0 +1,114 @@
+---
+import futuresFile from '../../../data/century/futures.json'
+import judgement from '../../../data/century/judgement.json'
+import { byVoice, inTurn, withoutReading, type Futures } from '../../../model/century/by-voice.ts'
+import { openNames, type Open, type Panel } from '../../../model/century/panels-file.ts'
+
+/** What the record cannot measure: every number of the five readings and of the panels of forecasters, on scales of the same kind, and the reasons behind each. */
+type Reading = (typeof judgement.readings)[number]
+/** `open` names what a panel must have been asked to say this. */
+type Row = { name: string; of: (reading: Reading) => number; open?: Open[] }
+type Group = { name: string; rows: Row[] }
+const held = byVoice({ futures: futuresFile as unknown as Futures, voices: inTurn<{ panel?: string }>({ readings: judgement.readings.map(() => ({})), panels: judgement.panels }) })
+/** A figure that a reading took wrongly from its source: the reading stays as it was given, and the error stands beside it. */
+const wrongIn = (reading: Reading, at: number): string[] => (reading.wrong ?? []).filter((entry) => entry.reason === at).map((entry) => entry.text)
+const { readings } = judgement, asked = judgement.panels as unknown as Panel[]
+const speeds = ['steady', 'fast', 'explosive'] as const
+const each = (of: (reading: Reading, speed: (typeof speeds)[number]) => number, open?: Open[]): Row[] => speeds.map((speed) => ({ name: speed, of: (reading) => of(reading, speed), open: open }))
+const panels: { title: string; unit: string; low: number; high: number; ticks: number[]; write: (value: number) => string; groups: Group[] }[] = [
+  {
+    title: 'When', unit: 'year, for three speeds of progress', low: 2025, high: 2085, ticks: [2030, 2050, 2070], write: (value) => String(value),
+    groups: [
+      { name: 'AI does nine in ten computer tasks', rows: each((reading, speed) => reading.remoteWork[speed]) },
+      { name: 'The billionth robot', rows: each((reading, speed) => reading.robots[speed], ['robots']) },
+    ],
+  },
+  {
+    title: 'Each year', unit: 'chance in one year', low: 0, high: 1.25, ticks: [0, 0.5, 1], write: (value) => `${Number(value.toFixed(2))}%`,
+    groups: [
+      { name: 'Nuclear weapon', rows: [{ name: 'used', of: (reading) => 100 * reading.nuclearUse, open: ['nuclear'] }] },
+      { name: 'Epidemic made by people', rows: [{ name: 'now', of: (reading) => 100 * reading.engineeredPandemic.now, open: ['made'] }, { name: 'in 2060', of: (reading) => 100 * reading.engineeredPandemic.later, open: ['made', 'madeLater'] }] },
+    ],
+  },
+  {
+    title: 'How likely', unit: 'chance in this century', low: 0, high: 65, ticks: [0, 20, 40, 60], write: (value) => `${Number(value.toFixed(1))}%`,
+    groups: [
+      { name: 'Progress of AI', rows: [{ name: 'stalls', of: (reading) => 100 * reading.paths.stall }, ...each((reading, speed) => 100 * reading.paths[speed])] },
+      { name: 'A country taken over with AI', rows: each((reading, speed) => 100 * reading.misuse[speed], ['misuse']) },
+      { name: 'AI escapes human control', rows: each((reading, speed) => 100 * reading.lossOfControl[speed]) },
+      { name: 'War over Taiwan', rows: [{ name: 'by 2050', of: (reading) => 100 * reading.taiwan, open: ['taiwan'] }] },
+    ],
+  },
+  {
+    title: 'How much', unit: 'points a year that AI adds to growth at its peak', low: 0, high: 9, ticks: [0, 4, 8], write: (value) => `+${value}`,
+    groups: [{ name: 'Growth from AI', rows: each((reading, speed) => reading.growthBoost[speed]) }],
+  },
+]
+/** The five values in order. A mark that would cover another moves to the next free lane, above or below. */
+const marks = (panel: (typeof panels)[number], row: Row): { value: number; lane: number }[] => {
+  const apart = (panel.high - panel.low) * 0.036
+  const placed: { value: number; lane: number }[] = []
+  for (const value of readings.map((reading) => Number(row.of(reading).toFixed(3))).sort((a, b) => a - b)) {
+    placed.push({ value: value, lane: [0, -1, 1, -2, 2].find((lane) => !placed.some((mark) => mark.lane === lane && value - mark.value < apart)) ?? 0 })
+  }
+  return placed
+}
+/** What the panels say themselves, and not what they left to the middle of the readings. */
+const theirs = (row: Row): { name: string; value: number }[] => asked.filter((entry) => !(row.open ?? []).some((open) => entry.silent.includes(open))).map((entry) => ({ name: entry.panel, value: row.of(entry as unknown as Reading) }))
+const at = (panel: (typeof panels)[number], value: number): string => `${((100 * (value - panel.low)) / (panel.high - panel.low)).toFixed(2)}%`
+---
+
+<div class="readings">
+  {panels.map((panel) => (
+    <section>
+      <h4>{panel.title} <small class="grey">{panel.unit}</small></h4>
+      {panel.groups.map((group) => (
+        <div class="group">
+          <p>{group.name}</p>
+          <ul>
+            {group.rows.map((row) => {
+              const five = marks(panel, row)
+              const said = five.map((mark) => panel.write(mark.value)).join(', '), others = theirs(row)
+              const middle = five[(five.length - 1) / 2].value
+              return (
+                <li title={`${group.name}, ${row.name}: ${said}${others.length === 0 ? '' : `. Panels: ${others.map((entry) => `${entry.name} ${panel.write(entry.value)}`).join(', ')}`}`}>
+                  <span class="grey">{row.name}</span>
+                  <span class="scale" role="img" aria-label={`Five readings: ${said}`}>
+                    {panel.ticks.map((tick) => <i class="grid" style={`left:${at(panel, tick)}`} />)}
+                    <i class="middle" style={`left:${at(panel, middle)}`} />
+                    {five.map((mark) => <i class="reading" style={`left:${at(panel, mark.value)};margin-top:${(-3 + 6.5 * mark.lane).toFixed(1)}px`} />)}
+                    {others.map((entry) => <i class="panel" style={`left:${at(panel, entry.value)}`} />)}
+                  </span>
+                  <b class="figures">{panel.write(middle)}</b>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
+      <div class="group axis figures" aria-hidden="true"><p></p><ul><li><span></span><span class="scale">{panel.ticks.map((tick) => <em style={`left:${at(panel, tick)}`}>{panel.write(tick)}</em>)}</span><b></b></li></ul></div>
+    </section>
+  ))}
+</div>
+<details class="reasons">
+  <summary>The five readings and the five panels, with their reasons and sources</summary>
+  {readings.map((reading, k) => (
+    <article>
+      <h4>Reading {k + 1}</h4>
+      <div>
+        {reading.reasons.map((reason, n) => <><p>{reason}</p>{wrongIn(reading, n).map((text) => <p class="wrong"><b>Wrong figure.</b> {text} {withoutReading({ held: held, reading: k })}</p>)}</>)}
+        <p class="grey sources">{reading.sources.map((source, n) => <><a class="source" href={source}>{n + 1}</a>{' '}</>)}</p>
+      </div>
+    </article>
+  ))}
+  {asked.map((entry) => (
+    <article>
+      <h4>{entry.panel} <small class="grey">{entry.people}, asked in {entry.asked}</small></h4>
+      <div>
+        {entry.reasons.map((reason) => <p>{reason}</p>)}
+        <p>Not asked, so taken from the middle of the readings: {entry.silent.map((open) => openNames[open]).join(', ')}.</p>
+        <ul class="grey sources">{entry.sources.map((source) => <li>“{source.quote}” <a class="source" href={source.url}>{source.title}</a></li>)}</ul>
+      </div>
+    </article>
+  ))}
+</details>

@@ -38,8 +38,8 @@ export type TableSpec = {
   placesFrom?: { header: string; name: number; place: number }
 }
 
-/** One holder of a table: its name, its country when the map knows it, its figure, its share, and the rows behind it. */
-export type TableRow = { name: string; iso3: string | null; value: number; share: number; quotes: string[] }
+/** One holder of a table: its name, its country when the map knows it, its figure, its share, the rows behind it, and the year the row gives itself when the table has a Year column. */
+export type TableRow = { name: string; iso3: string | null; value: number; share: number; quotes: string[]; year?: string }
 export type WorldTable = { spec: TableSpec; rows: TableRow[]; total: number; skipped: string[] }
 
 const cellsOf = ({ line }: { line: string }): string[] => line.split(' | ').map((cell) => cell.trim())
@@ -48,6 +48,25 @@ const cellsOf = ({ line }: { line: string }): string[] => line.split(' | ').map(
 export function firstNumber({ cell }: { cell: string }): number | null {
   const match = cell.replace(/\[[^\]]*\]/g, '').match(/\d[\d,]*(\.\d+)?/)
   return match === null ? null : Number(match[0].replace(/,/g, ''))
+}
+
+/**
+ * The year a row gives itself, for a table whose last column is "Year": "2025[2]" → "2025". Such a table mixes years,
+ * so one year in its title is wrong for part of its rows. "2022/24" stays as written.
+ */
+export function rowYear({ header, cells }: { header: string; cells: string[] }): string | undefined {
+  if (!/\| Year( |$)/.test(header)) return undefined
+  return (cells.at(-1) ?? '').replace(/\[[^\]]*\]/g, '').trim().match(/^(?:19|20)\d\d(?:\/\d\d)?$/)?.[0]
+}
+
+/** Every year the rows of a table give themselves, in order. "2022/24" counts as 2022 and 2024. */
+export function reportingYears({ rows }: { rows: Pick<TableRow, 'year'>[] }): number[] {
+  const years = rows.flatMap(({ year }) => {
+    if (year === undefined) return []
+    const [first, last] = year.split('/')
+    return last === undefined ? [Number(first)] : [Number(first), Number(first.slice(0, 2) + last)]
+  })
+  return [...new Set(years)].sort((a, b) => a - b)
 }
 
 /** Every number written in a cell: "28, 14" → [28, 14], "350–110" → [350, 110]. */
@@ -114,6 +133,7 @@ export function readTable({ text, spec, iso3Of }: { text: string; spec: TableSpe
     let iso3: string | null
     let value: number | null
     let quote: string
+    let year: string | undefined
     if (spec.form === 'list') {
       quote = line.slice(2).trim()
       const [left, right] = quote.split(/\s+–\s+/)
@@ -124,6 +144,7 @@ export function readTable({ text, spec, iso3Of }: { text: string; spec: TableSpe
       quote = line.trim()
       const cells = cellsOf({ line: line })
       const nameCell = cells[spec.name] ?? ''
+      year = rowYear({ header: spec.header, cells: cells })
       name = cleanName({ cell: nameCell })
       if (spec.atMost !== undefined) {
         const numbers = allNumbers({ cell: cells[spec.atMost.column] ?? '' })
@@ -148,7 +169,7 @@ export function readTable({ text, spec, iso3Of }: { text: string; spec: TableSpe
     if (name === '' || value === null || Number.isNaN(value)) continue
     const key = `${name}|${iso3 ?? ''}`
     const known = groups.get(key)
-    if (known === undefined) groups.set(key, { name: name, iso3: iso3, value: value, share: 0, quotes: [quote] })
+    if (known === undefined) groups.set(key, { name: name, iso3: iso3, value: value, share: 0, quotes: [quote], ...(year === undefined ? {} : { year: year }) })
     else if (spec.value === 'count') groups.set(key, { ...known, value: known.value + value, quotes: [...known.quotes, quote] })
     // A holder written twice in a table (a subtotal row) keeps its first row.
   }

@@ -93,8 +93,10 @@ export const indicators = {
   ],
 } as const
 export const metrics = Object.values(indicators).flat()
+// The page carries 2015 onwards. Earlier years arrive one indicator at a time from /atlas/series/.
 export const firstYear = 2015
 export const lastYear = 2025
+export const historyStart = 1960
 export const imf = 'https://data.imf.org/Datasets/IMTS'
 export const whr = 'https://www.worldhappiness.report/data-sharing/'
 export const whrData = 'https://files.worldhappiness.report/WHR26_Data_Figure_2.1.xlsx'

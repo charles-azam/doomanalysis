@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
+import '../styles/front.css'
 import { chainMeta, chainOrder } from '../data/chain-meta.ts'
 import { chainOf } from '../data/chains.ts'
 import { placeOf } from '../data/places.ts'
@@ -22,14 +23,15 @@ const cardOf = ({ chain }: { chain: Chain }) => {
 }
 const chainsIn = ({ kind }: { kind: Chain['kind'] }): Chain[] => chainOrder.flatMap((id) => (chainOf(id)?.kind === kind ? [chainOf(id) as Chain] : []))
 const groups = [
-  { title: 'What a good future needs', line: 'Each domain\'s boxes, the narrowest first: need over supply, then the share of the largest holder', cards: chainsIn({ kind: 'enabler' }).map((chain) => cardOf({ chain: chain })) },
-  { title: 'How people get hurt', line: 'Each domain\'s boxes, the worst first: the share of humanity hit, then how often', cards: chainsIn({ kind: 'cause' }).map((chain) => cardOf({ chain: chain })) },
+  { title: 'What a good future needs', line: 'Each domain’s boxes, the narrowest first: need over supply, then the share of the largest holder', cards: chainsIn({ kind: 'enabler' }).map((chain) => cardOf({ chain: chain })) },
+  { title: 'How people get hurt', line: 'Each domain’s boxes, the worst first: the share of humanity hit, then how often', cards: chainsIn({ kind: 'cause' }).map((chain) => cardOf({ chain: chain })) },
 ]
 ---
 
-<Base title="Domains" description="The nine domains of Doom Analysis, each a chain of boxes quoted from Wikipedia and ranked: compute, robots, energy, materials, climate, war, pandemics, AI and nature." active="domains">
+<Base title="Domains · Futures" description="Nine chains of boxes, ranked by figures quoted from Wikipedia: compute, robots, energy, materials, climate, war, pandemics, AI and nature." active="domains">
+  <div class="front">
   <section class="pb-6 pt-2">
-    <h1 class="serif text-5xl leading-[1.05] tracking-tight">Domains</h1>
+    <h1>Domains</h1>
     <p class="mt-2 text-sm muted">Nine chains of boxes, every figure quoted from Wikipedia · <a class="underline" href="/holders/">Who holds each box, on the globe</a></p>
     <a class="mt-2 inline-block text-sm underline" href="/technologies/robotics/">Humanoid robots · Capabilities and market shares</a>
   </section>
@@ -62,5 +64,6 @@ const groups = [
         </section>
       ))
     }
+  </div>
   </div>
 </Base>

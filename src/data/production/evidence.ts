@@ -253,11 +253,15 @@ export const evidence: Record<string, [string, string]> = {
   cntr: ['Maersk · weight', 'https://www.maersk.com/support/faqs/verified-gross-mass-container-weight'],
   coal: ['EIA · coal', 'https://www.eia.gov/energyexplained/coal/mining-and-transportation.php'],
   coal2: ['EIA · power', 'https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php'],
+  cokem: [
+    'Peabody · Shoal Creek',
+    'https://www.peabodyenergy.com/Operations/U-S-Mining/Southeastern-Mining/Shoal-Creek-Mine',
+  ],
   coalm: [
-    'Peabody',
+    'Peabody · thermal coal',
     'https://www.peabodyenergy.com/Operations/U-S-Mining/Powder-River-Basin-Mining/North-Antelope-Rochelle-Mine',
   ],
-  coalprep: ['EIA · coal preparation', 'https://www.eia.gov/tools/glossary/?id=coal'],
+  coalprep: ['EIA · coal terms', 'https://www.eia.gov/tools/glossary/?id=coal'],
   coast: [
     'Hitachi Energy · DolWin2',
     'https://www.hitachienergy.com/uk-ie/en/news-and-events/customer-stories/dolwin2',
@@ -277,6 +281,10 @@ export const evidence: Record<string, [string, string]> = {
     'Aurubis · Lünen',
     'https://www.aurubis.com/dam/jcr%3A5ec1c94b-eb0e-43bc-85d5-b90e79ba3adb/IMS-Dokument%20Verfahrensanweisung.pdf#page=6',
   ],
+  cuf2: [
+    'Aurubis · Lünen 2024',
+    'https://www.aurubis.com/en/dam/jcr%3A62806208-111a-4c80-9aa7-3f21b964de78/2024%2520Umweltbericht_EN.pdf#page=68',
+  ],
   cuph: ['BHP · copper', 'https://www.bhp.com/-/media/documents/business/2019/191119_whatiscopper.pdf#page=2'],
   curef: [
     'Aurubis',
@@ -293,6 +301,10 @@ export const evidence: Record<string, [string, string]> = {
   elevator: [
     'ADM',
     'https://investors.adm.com/news/news-details/2011/ADM-to-Acquire-Nine-Grain-Elevators-in-Wisconsin/default.aspx',
+  ],
+  empties: [
+    'Maersk · container return',
+    'https://www.maersk.com/logistics-explained/transportation-and-freight/2023/08/28/what-is-demurrage-detention-in-shipping-for-buyers',
   ],
   enel: ['Enedis', 'https://www.enedis.fr/faq/glossaire/quest-ce-quun-poste-source-quoi-sert-il'],
   evdrive: ['US DOE · electric cars', 'https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work'],
@@ -387,6 +399,7 @@ export const evidence: Record<string, [string, string]> = {
     'https://world-nuclear.org/our-association/publications/technical-positions/cooling-of-power-plants',
   ],
   hserver: ['NVIDIA · DGX', 'https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html'],
+  hubs: ['Maersk · hubs and shuttles', 'https://www.maersk.com/east-west-network'],
   insp: [
     'KLA · wafer inspection',
     'https://ir.kla.com/news-events/press-releases/detail/404/kla-launches-new-portfolio-of-automotive-products-to',
@@ -476,10 +489,6 @@ export const evidence: Record<string, [string, string]> = {
   ore: [
     'Rio Tinto',
     'https://www.riotinto.com/-/media/content/documents/operations/pilbara/rt-pilbara-mining-process-diagram.pdf?rev=f8adff8207364fd3be1d5bdba89becfd#page=3',
-  ],
-  pack: [
-    'Maersk · shipping',
-    'https://www.maersk.com/~/media_sc9/maersk/solutions/transportation-services/maersk-go/shipping-with-maersk-go.pdf#page=4',
   ],
   packaging: [
     'Tetra Pak',
@@ -690,4 +699,309 @@ export const evidence: Record<string, [string, string]> = {
     'ZEISS',
     'https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html',
   ],
+  isere: [
+    'Préfecture de l’Isère · impact study',
+    'https://www.isere.gouv.fr/contenu/telechargement/67583/541100/file/FRNVCRY008001-R3.V2%20-%20Partie%20III%20-%20RNT%20Etude%20d%27impact.pdf#page=4',
+  ],
+  seqens: [
+    'Seqens · paracetamol plant',
+    'https://www.seqens.com/seqens-chooses-to-reshore-paracetamol-production-in-france-work-on-the-future-plant-has-begun/',
+  ],
+  lisieux: [
+    'Préfecture du Calvados · project description',
+    'https://calvados.gouv.fr/index.php/contenu/telechargement/21865/161424/file/PJ%20n%201%20-%20Description%20du%20projet.pdf#page=8',
+  ],
+  lisieux2: [
+    'Préfecture du Calvados · capacity',
+    'https://calvados.gouv.fr/index.php/contenu/telechargement/21871/161454/file/PJ%20n%2011%20-%20Capacit%C3%A9s%20techniques%20et%20financi%C3%A8res.pdf#page=2',
+  ],
+  compact: [
+    'Chem. Pharm. Bull. · acetaminophen compaction',
+    'https://www.jstage.jst.go.jp/article/cpb/69/5/69_c20-00970/_html/-char/en',
+  ],
+  kundl: [
+    'Sandoz · fermentation at Kundl',
+    'https://www.sandoz.com/at-de/ueber-uns/aktuelles/75-jahre/antibiotikaproduktion-gestern-heute-und-morgen/',
+  ],
+  kundl2: [
+    'Sandoz · lactose feedstock',
+    'https://www.sandoz.com/at-de/ueber-uns/verantwortung/umwelterklaerung/tiroler-milch-fuer-penicillinproduktion/',
+  ],
+  kundl3: [
+    'Sandoz · Kundl extension',
+    'https://www.sandoz.com/at-de/ueber-uns/aktuelles/presseinformationen/sandoz-eroeffnet-neue-antibiotikaproduktionsanlage-in-oesterreich/',
+  ],
+  centrient: ['Centrient · enzymatic route', 'https://centrient.com/pureactives/sustainability-and-environment'],
+  centrient2: [
+    'Centrient · supply security',
+    'https://centrient.com/media/lets-not-wait-next-crisis-act-medicine-supply-security',
+  ],
+  whoAmr: [
+    'WHO · antibiotic manufacturing waste',
+    'https://www.who.int/publications/i/item/9789240097254',
+  ],
+  keytruda: [
+    'EMA · Keytruda assessment report',
+    'https://www.ema.europa.eu/en/documents/assessment-report/keytruda-epar-public-assessment-report_en.pdf#page=11',
+  ],
+  keyPi: [
+    'EMA · Keytruda product information',
+    'https://www.ema.europa.eu/en/documents/product-information/keytruda-epar-product-information_en.pdf#page=5',
+  ],
+  cytiva: [
+    'Cytiva · chromatography handbook',
+    'https://cdn.cytivalifesciences.com/api/public/content/digi-16189-pdf#page=81',
+  ],
+  planova: ['Asahi Kasei · virus removal filters', 'https://planova.ak-bio.com/products/planova-n/'],
+  samsung: ['Samsung Biologics · drug substance', 'https://samsungbiologics.com/services/cmo/drug-substance'],
+  samsungN1: [
+    'Samsung Biologics · N-1 perfusion',
+    'https://samsungbiologics.com/media/science-technology/overcoming-productivity-barriers-process-intensification-via-n-1-perfusion',
+  ],
+  novorapid: [
+    'EMA · NovoRapid product information',
+    'https://www.ema.europa.eu/en/documents/product-information/novorapid-epar-product-information_en.pdf#page=2',
+  ],
+  lispro: [
+    'EMA · Insulin lispro Sanofi assessment',
+    'https://www.ema.europa.eu/en/documents/assessment-report/insulin-lispro-sanofi-epar-public-assessment-report_en.pdf#page=12',
+  ],
+  aspartSanofi: [
+    'EMA · Insulin aspart Sanofi assessment',
+    'https://www.ema.europa.eu/en/documents/assessment-report/insulin-aspart-sanofi-epar-public-assessment-report_en.pdf#page=11',
+  ],
+  semglee: [
+    'EMA · Semglee assessment report',
+    'https://www.ema.europa.eu/en/documents/assessment-report/semglee-epar-public-assessment-report_en.pdf#page=11',
+  ],
+  westCart: [
+    'West Pharmaceutical · cartridge components',
+    'https://www.westpharma.com/blog/2014/november/ready-to-use-cartridge-components-may-help-insulin-manufacturers',
+  ],
+  whoDiabetes: ['WHO · diabetes', 'https://www.who.int/news-room/fact-sheets/detail/diabetes'],
+  comirnaty: [
+    'EMA · Comirnaty assessment report',
+    'https://www.ema.europa.eu/en/documents/assessment-report/comirnaty-epar-public-assessment-report_en.pdf#page=15',
+  ],
+  comirnatyPi: [
+    'EMA · Comirnaty product information',
+    'https://www.ema.europa.eu/en/documents/product-information/comirnaty-epar-product-information_en.pdf#page=34',
+  ],
+  cleancap: ['TriLink · co-transcriptional capping', 'https://www.trilinkbiotech.com/our-science/cleancap'],
+  lnp: ['Acuitas · lipid nanoparticles', 'https://acuitastx.com/lnp-technology/'],
+  rnaScale: ['Kis et al. · Vaccines 2021', 'https://www.mdpi.com/2076-393X/9/1/3'],
+  gvmr: [
+    'WHO · Global Vaccine Market Report 2026',
+    'https://www.who.int/publications/m/item/2026-who-global-vaccine-market-report',
+  ],
+  gvmrPdf: [
+    'WHO · vaccine market, 2025 data',
+    'https://cdn.who.int/media/docs/default-source/immunization/tag-mvac/2026-who-global-vaccine-market-report_vpublic.pdf#page=2',
+  ],
+  cdcEgg: ['CDC · how flu vaccines are made', 'https://www.cdc.gov/flu/vaccine-process/index.html'],
+  nacl: ['K+S · pharmaceutical salt', 'https://www.kpluss.com/en-us/our-business-products/pharma/sodium-chloride/'],
+  wfi: [
+    'EMA · water for pharmaceutical use',
+    'https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-quality-water-pharmaceutical-use_en.pdf#page=3',
+  ],
+  sterile: [
+    'EMA · sterilisation guideline',
+    'https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-sterilisation-medicinal-product-active-substance-excipient-and-primary-container_en.pdf#page=4',
+  ],
+  viaflo: [
+    'DailyMed · Baxter sodium chloride injection',
+    'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=958d35f0-6834-43be-a700-fa58f38b4c19',
+  ],
+  cdcHan: ['CDC · health advisory 00518', 'https://www.cdc.gov/han/2024/han00518.html'],
+  northCove: [
+    'Baxter · North Cove update',
+    'https://www.baxter.com/news-insights/baxter-provides-update-north-cove-nc-facility-and-hurricane-helene',
+  ],
+  northCove2: [
+    'Baxter · recovery fact sheet',
+    'https://www.baxter.com/sites/baxtercorpna/files/2026-05/north-cove_fact-sheet-may2025-final.pdf#page=1',
+  ],
+  varex: [
+    'Varex Imaging · Form 10-K 2025',
+    'https://www.vareximaging.com/wp-content/uploads/2025/11/Varex-10K-2025-FINAL-AS-FILED.pdf#page=5',
+  ],
+  varexCt: ['Varex Imaging · CT tubes', 'https://www.vareximaging.com/oem-ct-x-ray-tubes/'],
+  crystal: [
+    'Siemens Healthineers · growing crystals',
+    'https://www.siemens-healthineers.com/perspectives/photon-counting-crystals',
+  ],
+  acrorad: ['Acrorad · company', 'https://www.acrorad.co.jp/index_en/company_en.html'],
+  pcct: [
+    'Siemens Healthineers · photon-counting CT',
+    'https://www.siemens-healthineers.com/computed-tomography/ct-technologies-and-innovations/photon-counting-ct',
+  ],
+  alphaClass: [
+    'Siemens Healthineers · Naeotom Alpha class',
+    'https://www.siemens-healthineers.com/press/releases/naeotom-alpha-class',
+  ],
+  naeotom: [
+    'Siemens Healthineers · Naeotom Alpha.Peak',
+    'https://www.siemens-healthineers.com/computed-tomography/naeotom/naeotom-alpha-peak',
+  ],
+  nibib: [
+    'NIBIB · computed tomography',
+    'https://www.nibib.nih.gov/science-education/science-topics/computed-tomography-ct',
+  ],
+  oecdCt: [
+    'OECD · medical technology availability',
+    'https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_MED_TECH/all?startPeriod=2017',
+  ],
+  pallas: [
+    'NRG PALLAS · molybdenum-99',
+    'https://www.nrgpallas.com/medical-isotope-solutions/radioisotopes/molybdenum-99',
+  ],
+  ire: ['IRE · activities', 'https://ire.eu/en/our-activities/ire'],
+  wna: [
+    'World Nuclear Association · radioisotopes in medicine',
+    'https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine',
+  ],
+  gate: [
+    'GOV.UK · higher-risk buildings',
+    'https://www.gov.uk/guidance/building-control-approval-for-higher-risk-buildings',
+  ],
+  pile: ['Keller · bored piles', 'https://www.keller.co.uk/expertise/techniques/bored-piles'],
+  tunnel: [
+    'The Concrete Centre · tunnel form',
+    'https://www.concretecentre.com/Building-Elements/Walls/Tunnel-form.aspx',
+  ],
+  flat: ['The Concrete Centre · flat slabs', 'https://www.concretecentre.com/Building-Elements/Floors/Flat-slabs.aspx'],
+  strike: [
+    'CONSTRUCT · striking and backpropping',
+    'https://construct.org.uk/toolkit/best-practice-guide-early-striking-and-improved-backpropping-for-efficient-flat-slab-construction/',
+  ],
+  bridge: [
+    'US DOE Building America · thermal bridges',
+    'https://basc.pnnl.gov/resource-guides/reducing-thermal-bridging-mass-and-steel-framed-multifamily-buildings',
+  ],
+  seals: [
+    'US DOE Building America · flats',
+    'https://basc.pnnl.gov/resource-guides/air-sealing-and-compartmentalization-multifamily-buildings',
+  ],
+  pace: ['US Census · months to completion', 'https://www.census.gov/construction/nrc/xls/avg_starttocomp_cust.xlsx'],
+  drain: ['US DOE Building America · footing drains', 'https://basc.pnnl.gov/resource-guides/footing-drain-pipe'],
+  frame: ['US Census · framing', 'https://www.census.gov/construction/chars/xls/framing_cust.xls'],
+  studs: [
+    'US DOE Building America · studs',
+    'https://basc.pnnl.gov/resource-guides/advanced-framing-minimum-wall-studs',
+  ],
+  flash: ['US DOE Building America · flashing', 'https://basc.pnnl.gov/resource-guides/flashing-bottom-exterior-walls'],
+  budget: [
+    'NAHB · construction cost survey 2024',
+    'https://www.nahb.org/-/media/NAHB/news-and-economics/docs/housing-economics-plus/special-studies/2025/special-study-cost-of-constructing-a-home-2024-january-2025.pdf#page=3',
+  ],
+  truss: ['Structural Building Components Association', 'https://www.sbcacomponents.com/'],
+  saver: [
+    'US DOE Energy Saver · insulation',
+    'https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf#page=11',
+  ],
+  leaks: [
+    'US DOE Energy Saver · air sealing',
+    'https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf#page=10',
+  ],
+  audit: [
+    'US DOE Energy Saver · assessment',
+    'https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf#page=6',
+  ],
+  panes: [
+    'US DOE Energy Saver · windows',
+    'https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf#page=26',
+  ],
+  fired: ['Wienerberger · bricks', 'https://www.wienerberger.co.uk/tips-and-advice/brickwork/how-are-bricks-made.html'],
+  footing: [
+    'England · Approved Document A, table 10',
+    'https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf#page=39',
+  ],
+  ties: [
+    'England · Approved Document A, cavity walls',
+    'https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf#page=16',
+  ],
+  damp: [
+    'England · Approved Document C, damp-proof course',
+    'https://assets.publishing.service.gov.uk/media/5a8192a0e5274a2e8ab54b5f/BR_PDF_AD_C_2013.pdf#page=31',
+  ],
+  damp4: [
+    'England · Approved Document C, cavity insulation',
+    'https://assets.publishing.service.gov.uk/media/5a8192a0e5274a2e8ab54b5f/BR_PDF_AD_C_2013.pdf#page=34',
+  ],
+  steps: [
+    'US DOE Building America · roof and wall',
+    'https://basc.pnnl.gov/resource-guides/step-and-kick-out-flashing-roof-wall-intersections',
+  ],
+  lindb: ['Lindbäcks · process', 'https://lindbacks.se/solutions/our-process/'],
+  hudmod: [
+    'HUD · offsite roadmap, modules',
+    'https://www.huduser.gov/portal/portal/sites/default/files/pdf/Offsite-Construction-for-Housing-Research-Roadmap.pdf#page=22',
+  ],
+  hudvol: [
+    'HUD · offsite roadmap, barriers',
+    'https://www.huduser.gov/portal/portal/sites/default/files/pdf/Offsite-Construction-for-Housing-Research-Roadmap.pdf#page=14',
+  ],
+  hudroad: [
+    'HUD · offsite roadmap, shipping',
+    'https://www.huduser.gov/portal/portal/sites/default/files/pdf/Offsite-Construction-for-Housing-Research-Roadmap.pdf#page=73',
+  ],
+  hudwater: [
+    'HUD · offsite roadmap, site setting',
+    'https://www.huduser.gov/portal/portal/sites/default/files/pdf/Offsite-Construction-for-Housing-Research-Roadmap.pdf#page=50',
+  ],
+  method: ['US Census · construction method', 'https://www.census.gov/construction/chars/xls/conmethod_cust.xls'],
+  naomm: [
+    'UK National Audit Office · 2005',
+    'https://www.nao.org.uk/reports/using-modern-methods-of-construction-to-build-homes-more-quickly-and-efficiently/',
+  ],
+  mbi: ['Modular Building Institute', 'https://www.modular.org/what-is-modular-construction/'],
+  stage: ['Habitat for Humanity', 'https://www.habitat.org/our-work/terwilliger-center-innovation-in-shelter'],
+  confined: [
+    'World Housing Encyclopedia',
+    'https://world-housing.net/major-construction-types/confined-masonry-introduction',
+  ],
+  plinth: [
+    'Confined masonry guide · footing',
+    'https://world-housing.net/wp-content/uploads/2011/08/ConfinedMasonryDesignGuide82011.pdf#page=50',
+  ],
+  quake: [
+    'Confined masonry guide · Chile 2010',
+    'https://world-housing.net/wp-content/uploads/2011/08/ConfinedMasonryDesignGuide82011.pdf#page=23',
+  ],
+  tie: [
+    'Confined masonry guide · spacing',
+    'https://world-housing.net/wp-content/uploads/2011/08/ConfinedMasonryDesignGuide82011.pdf#page=45',
+  ],
+  gaps: [
+    'Confined masonry guide · openings',
+    'https://world-housing.net/wp-content/uploads/2011/08/ConfinedMasonryDesignGuide82011.pdf#page=27',
+  ],
+  lap: [
+    'Confined masonry guide · bars',
+    'https://world-housing.net/wp-content/uploads/2011/08/ConfinedMasonryDesignGuide82011.pdf#page=48',
+  ],
+  density: [
+    'Confined masonry guide · walls per storey',
+    'https://world-housing.net/wp-content/uploads/2011/08/ConfinedMasonryDesignGuide82011.pdf#page=39',
+  ],
+  slums: ['UN-Habitat · definition', 'https://unstats.un.org/sdgs/metadata/files/Metadata-11-01-01.pdf#page=3'],
+  epbd: [
+    'European Commission',
+    'https://energy.ec.europa.eu/topics/energy-efficiency/energy-performance-buildings/energy-performance-buildings-directive_en',
+  ],
+  airflow: [
+    'England · Approved Document F',
+    'https://assets.publishing.service.gov.uk/media/6a9a918a01bbff0bf8f97e1b/Approved_Document_F__Volume_1_Dwellings.pdf#page=25',
+  ],
+  naoeco: [
+    'UK National Audit Office · 2025',
+    'https://www.nao.org.uk/press-releases/weak-controls-and-oversight-blamed-for-faulty-home-installations-under-energy-efficiency-scheme/',
+  ],
+  phius: ['Passive House Institute', 'https://passivehouse.com/en/home/building-certification/'],
+  pumpfit: [
+    'US DOE Building America · heat pumps',
+    'https://basc.pnnl.gov/resource-guides/heat-pump-quality-installation-and-commissioning',
+  ],
+  spring: ['Energiesprong', 'https://www.energiesprong.org/what-is-energiesprong/'],
+  giga: ['Energiesprong · factory orders', 'https://www.energiesprong.org/project/giga-regio-factory/'],
 }

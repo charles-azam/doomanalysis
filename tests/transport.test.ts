@@ -5,7 +5,18 @@ import { gunzipSync } from 'node:zlib'
 import { dependency, type Shipping } from '../src/model/shipping.ts'
 import { history, trade } from '../src/data/atlas/sectors.ts'
 import { industryFor } from '../src/model/trade-products.ts'
-import { linkedProduct, metricYear, sectors, transportSectors, series } from '../src/model/sector.ts'
+import {
+  linkedProduct,
+  measureYear,
+  sectors,
+  series,
+  transportSectors,
+  worldTotals,
+  type Metric,
+} from '../src/model/sector.ts'
+import { atlasSources } from '../src/data/robot-atlas.ts'
+import { supplySources } from '../src/data/robot-supply.ts'
+import { evidence } from '../src/data/production/evidence.ts'
 
 test('Shipping exposure uses the right denominator and rejects missing and impossible flows', () => {
   const exposure = { sea: 40, total: 100, via: { first: 20, second: 41, third: 0 } }
@@ -59,11 +70,6 @@ test('Transport measures preserve coverage, units, product links and equipment t
     for (const metric of sectors[slug].metrics) {
       const product = linkedProduct({ metric, slug })
       assert.ok(sectors[slug].goods.some((k) => k === product))
-      const year = metricYear(metric)
-      if (year === 2021) {
-        const sum = Object.entries(history).reduce((s, [id, h]) => s + (id === 'WLD' ? 0 : (h[year]?.[metric] ?? 0)), 0)
-        assert.ok(Math.abs(sum - history.WLD[year][metric]) < 1e-5)
-      }
       if (series[metric][3] !== 'BACI') continue
       const side = metric.endsWith('In') ? 'imports' : 'exports'
       assert.equal(
@@ -72,4 +78,46 @@ test('Transport measures preserve coverage, units, product links and equipment t
         metric,
       )
     }
+})
+
+test('World rail totals keep one coverage and the compared year holds every large network', () => {
+  // Global rows of the UIC table, in km, billion tonne-km and billion passenger-km.
+  const published: [Metric, number, number, number][] = [
+    ['railKm', 1139411, 1150339, 1168354],
+    ['railFreight', 11344.477, 11533.517, 11805.258],
+    ['railPassengers', 4176.972, 2228.534, 4195.012],
+  ]
+  const countries = Object.entries(history).filter(([id]) => id !== 'WLD')
+  const reported = ({ metric, year }: { metric: Metric; year: number }) =>
+    countries.filter(([, h]) => h[year]?.[metric] != null).map(([id, h]) => ({ id, value: h[year][metric] }))
+  const sum = (rows: { value: number }[]) => rows.reduce((total, row) => total + row.value, 0)
+  for (const [metric, ...totals] of published) {
+    assert.deepEqual([2019, 2021, 2024].map((y) => history.WLD[y][metric]), totals)
+    assert.equal(measureYear({ metric, id: 'WLD' }), 2024)
+    const year = measureYear({ metric, id: 'FRA' })
+    const present = new Set(reported({ metric, year }).map((row) => row.id))
+    for (let y = 2015; y <= 2021; y++) {
+      const rows = reported({ metric, year: y })
+      for (const row of rows)
+        if (row.value > 0.05 * sum(rows)) assert.ok(present.has(row.id), [metric, y, row.id].join(' '))
+    }
+    // No sum of countries may pass for the world.
+    assert.ok(sum(reported({ metric, year })) < history.WLD[year][metric])
+    if (metric !== 'railKm') assert.ok(sum(reported({ metric, year })) > 0.95 * history.WLD[year][metric])
+  }
+  const last = ({ id, metric }: { id: string; metric: Metric }) =>
+    Math.max(...Object.keys(history[id]).map(Number).filter((y) => history[id][y][metric] != null))
+  assert.match(worldTotals.railFreight!.gap, /China/)
+  assert.equal(last({ id: 'CHN', metric: 'railFreight' }), 2019)
+  assert.match(worldTotals.railPassengers!.gap, /South Korea, then Japan and Germany/)
+  assert.deepEqual(['KOR', 'JPN', 'DEU'].map((id) => last({ id, metric: 'railPassengers' })), [2019, 2020, 2020])
+  assert.match(worldTotals.railKm!.gap, /Japan, Brazil and Australia/)
+  for (const id of ['JPN', 'BRA', 'AUS']) assert.equal(history[id][2021]?.railKm, undefined)
+  // Later country reports stay in the history.
+  assert.equal(history.FRA[2021].railFreight, 35.7513)
+})
+test('Withdrawn supplier pages stay out of the sources', () => {
+  const links = [...Object.values(evidence).map(([, url]) => url), ...Object.values(atlasSources), ...Object.values(supplySources)]
+  for (const gone of ['shipping-with-maersk-go', 'miniature-gear-units/csf-2up', 'legacy.harmonicdrive.net'])
+    assert.ok(!links.some((url) => url.includes(gone)), gone)
 })

@@ -1,0 +1,2526 @@
+{
+  "iso3": "LBY",
+  "name": "Libya",
+  "asOf": "2026-12-23",
+  "summary": "Libya has one oil company, one central bank and two of almost everything else. A government recognised by the United Nations sits in Tripoli; another sits in Benghazi beside the army that holds the east and most of the south, whose command passed from father to son in December 2026. The ceasefire of 2020 has kept the two armies apart. Quarrels go on beneath it: armed groups for districts of Tripoli and Zawiya, insurgents for the posts on the Niger border, guards for the valves of the pipelines. In 2026 the IMF expected a deficit above a quarter of national output, schools opened nearly a hundred days late, and residents of the capital welded the doors of public buildings. A UN-backed agreement promises the first national vote since 2014.",
+  "government": {
+    "system": "Transitional republic under a provisional declaration of 2011, with no permanent constitution. Two rival governments: one in Tripoli recognised by the United Nations, one in Benghazi appointed by the parliament of 2014. An agreement of August 2026 foresees elections within 24 months; another plan speaks of February 2027.",
+    "since": 2011,
+    "lastElection": 2014,
+    "nextElection": 2028,
+    "everyYears": null,
+    "rules": "LBY:gnu"
+  },
+  "blocs": [],
+  "actors": [
+    {
+      "id": "LBY:gnu",
+      "name": "Government of National Unity",
+      "short": "Government in Tripoli",
+      "kind": "institution",
+      "base": "The government recognised by the United Nations; its ministries run Tripoli and most of the west with the armed groups allied to it",
+      "aim": "Stay in office until elections, keep the revenue of the state in Tripoli and unify the army under its Defence Ministry",
+      "status": "Headed since 2021 by Abdul Hamid Dbeibah, whose mandate parliament has disputed since that year. In July 2026 protesters demanding the end of every state institution sealed ministry buildings.",
+      "since": 2021,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        19,
+        65,
+        50
+      ]
+    },
+    {
+      "id": "LBY:presidential-council",
+      "name": "Presidential Council",
+      "short": "Presidential Council",
+      "kind": "institution",
+      "base": "A chairman and two members, chosen in 2021 by the UN dialogue forum; formally supreme commander of the army, a title the speaker of parliament also uses",
+      "aim": "Keep a role as arbiter and as head of the armed forces in any agreement",
+      "status": "Chaired by Mohamed al-Menfi. It turned down the American plan of 2026, and the High Council of State now asks it to block the new command in the east.",
+      "since": 2021,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        19,
+        15,
+        7,
+        79
+      ]
+    },
+    {
+      "id": "LBY:hcs",
+      "name": "High Council of State",
+      "short": "High Council of State",
+      "kind": "institution",
+      "base": "Former members of the parliament elected in 2012; sits in Tripoli and must be consulted on elections and on senior appointments",
+      "aim": "Keep its say over laws, the constitution and state posts, and keep the eastern command under civilian authority",
+      "status": "Led by Mohamed Takala, re-elected in July 2026. It rejected the August election agreement in October; by December a majority of members had endorsed it. It approved the new central bank governor and refuses the appointment of the new commander in the east.",
+      "since": 2016,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 145,
+        "unit": "seats",
+        "year": 2016,
+        "source": 18
+      },
+      "sources": [
+        18,
+        0,
+        7,
+        3,
+        67
+      ]
+    },
+    {
+      "id": "LBY:hor",
+      "name": "House of Representatives",
+      "short": "House of Representatives",
+      "kind": "institution",
+      "base": "The parliament elected in 2014 on a turnout of 18 percent; sits in Tobruk and Benghazi and works with the eastern command",
+      "aim": "Remain the only recognised legislature, appoint the holders of state posts and pass the election laws on its terms",
+      "status": "It replaced its speaker of twelve years with Al-Salhin al-Obeidi in October 2026, limited the post to twelve months, named a new central bank governor and in December appointed the army commander in the east.",
+      "since": 2014,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 200,
+        "unit": "seats",
+        "year": 2014,
+        "source": 17
+      },
+      "sources": [
+        17,
+        11,
+        6,
+        8,
+        79
+      ]
+    },
+    {
+      "id": "LBY:gns",
+      "name": "Government of National Stability",
+      "short": "Government in Benghazi",
+      "kind": "institution",
+      "base": "The cabinet chosen by the House of Representatives; administers the east and much of the south beside the army command",
+      "aim": "Be accepted as the legal government and keep its own share of public spending",
+      "status": "Headed since 2023 by Osama Hammad. It says it will claim compensation from Ukraine for the strike on the port of Benghazi. It has suspended several elected mayors who dealt with Tripoli.",
+      "since": 2022,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        20,
+        1,
+        47
+      ]
+    },
+    {
+      "id": "LBY:lna",
+      "name": "Libyan National Army (General Command of the Libyan Arab Armed Forces)",
+      "short": "Libyan National Army",
+      "kind": "army",
+      "base": "Controls the east, the oil ports and most of the south; about half of its strength has been described as militias, among them Madkhali Salafist units and fighters recruited in Sudan and Chad",
+      "aim": "A single army under its own command, a leading place in the next state and control of the borders and oilfields",
+      "status": "Parliament named Saddam Haftar general commander on 21 December 2026 in succession to his father, Khalifa Haftar. It refuses elections before the institutions are unified. It has preliminary understandings with Tripoli’s Defence Ministry on a joint command, and an insurgency to deal with in the south.",
+      "since": 2014,
+      "weight": 9,
+      "arms": 4,
+      "size": {
+        "value": 85000,
+        "unit": "personnel, militias included",
+        "year": 2020,
+        "source": 16
+      },
+      "sources": [
+        16,
+        6,
+        44,
+        0,
+        79,
+        74
+      ]
+    },
+    {
+      "id": "LBY:west-army",
+      "name": "General Staff in Tripoli and its brigades (444th, 111th)",
+      "short": "Army of the west",
+      "kind": "army",
+      "base": "The regular army of the government in Tripoli, which rests on a few strong brigades around the capital",
+      "aim": "A unified army under the Defence Ministry, not under a commander from the east",
+      "status": "Its brigades broke the Stability Support Apparatus in a night in May 2025. Chief of staff Salaheddine al-Namroush met his eastern counterpart in Sirte in July 2026.",
+      "since": null,
+      "weight": 6,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        5,
+        2,
+        44
+      ]
+    },
+    {
+      "id": "LBY:rada",
+      "name": "Deterrence Apparatus (Rada)",
+      "short": "Rada",
+      "kind": "armed group",
+      "base": "Has its stronghold in the east of Tripoli and runs a prison of its own; allied with the judicial police and with groups in Zawiya",
+      "aim": "Keep its force and its prison under an official name, and avoid being absorbed by its rivals",
+      "status": "Survived the attack of May 2025 with help from Zawiya. In 2026 it agreed on security arrangements for the capital with the government, which the UN welcomed.",
+      "since": null,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        5,
+        2,
+        51
+      ]
+    },
+    {
+      "id": "LBY:misrata",
+      "name": "Misrata Military Council and the city’s allied forces",
+      "short": "Forces of Misrata",
+      "kind": "armed group",
+      "base": "Fighters and officers from Misrata, the commercial port that was at the front of the resistance to the eastern offensive of 2019–2020",
+      "aim": "No sovereign post for the Haftar family, oil revenue under the National Oil Corporation and a decisive voice in the west",
+      "status": "The council rejected the American unification plan in July 2026 and has called for the end of the Arkenu oil contract. Other forces from the city work with the government.",
+      "since": 2011,
+      "weight": 6,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        14,
+        55,
+        5
+      ]
+    },
+    {
+      "id": "LBY:zawiya",
+      "name": "Armed groups of Zawiya, among them the First Support Force",
+      "short": "Groups of Zawiya",
+      "kind": "armed group",
+      "base": "Rival formations that share the refinery city west of Tripoli and the coast road to Tunisia, and often fight one another",
+      "aim": "Hold the city, the refinery district and the coast road against one another; the UN says such groups on this coast compete over fuel, drug and people smuggling",
+      "status": "ACLED counted more than 30 armed clashes in the city from January to early August 2026, some with drones and some beside the refinery. A mortar shell killed eight people there in October.",
+      "since": null,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        5,
+        2,
+        3,
+        77
+      ]
+    },
+    {
+      "id": "LBY:zintan",
+      "name": "Petroleum Facilities Guards of Zintan",
+      "short": "Zintan oilfield guards",
+      "kind": "armed group",
+      "base": "Guards from the mountain town of Zintan posted along the western oil pipelines",
+      "aim": "Posts, pay and appointments for their region in the state oil and security bodies",
+      "status": "Closed the pipelines from Hamada and Sharara to Zawiya one after the other in the second half of September 2026; about a million barrels were not produced.",
+      "since": null,
+      "weight": 3,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        1,
+        40
+      ]
+    },
+    {
+      "id": "LBY:south-room",
+      "name": "Southern Liberation Operations Room",
+      "short": "Southern Operations Room",
+      "kind": "armed group",
+      "base": "An insurgent group formed in the southern desert in 2026; it says it fights for the south against foreign fighters and the eastern command",
+      "aim": "Drive the Libyan National Army and the foreign fighters it accuses of serving it out of southern Libya",
+      "status": "Led, according to Middle East Eye, by Mohamed Wardougou. It has attacked posts near Niger since January 2026 and a checkpoint near Gatrun in July, and falls back on northern Niger. The eastern command says Tripoli pays it, which Tripoli denies.",
+      "since": 2026,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        60,
+        4,
+        14,
+        80
+      ]
+    },
+    {
+      "id": "LBY:amazigh",
+      "name": "Amazigh Supreme Council",
+      "short": "Amazigh Supreme Council",
+      "kind": "community organisation",
+      "base": "Speaks for the Amazigh towns and regions that recognise it, in the Nafusa mountains and on the western coast",
+      "aim": "A constitution that recognises the Amazigh and their language, written with their agreement",
+      "status": "Boycotted the election of the constitutional assembly in 2014 and, in 2021, any referendum on its draft; it threatened to create a fourth administrative region with a document of its own.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        22,
+        34
+      ]
+    },
+    {
+      "id": "LBY:tubu-front",
+      "name": "Tubu Front for the Salvation of Libya",
+      "short": "Tubu Front",
+      "kind": "armed group",
+      "base": "Fighters from Tubu communities of Kufra, Murzuq and Gatrun; not the only voice of those communities",
+      "aim": "Citizenship, equal treatment and safety for Tubu communities",
+      "status": "Allied with the eastern command until 2019 and with the authorities in Tripoli since. The withdrawal of citizenship from Tubu residents in 2007 is the grievance it was founded on, and in October 2026, Middle East Eye reported, the attorney general spoke of doing the same to families registered at Murzuq.",
+      "since": 2007,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        23,
+        4,
+        80
+      ]
+    },
+    {
+      "id": "LBY:greens",
+      "name": "Popular Front for the Liberation of Libya and other loyalists of the former regime",
+      "short": "Gaddafi loyalists",
+      "kind": "movement",
+      "base": "Supporters of the order that fell in 2011; they have demonstrated in Bani Walid, among other towns",
+      "aim": "Return to power through an election, with a member of the Gaddafi family as candidate",
+      "status": "Without a leader since Saif al-Islam Gaddafi was shot dead in Zintan in February 2026. Some supporters now campaign online for his sister Aisha.",
+      "since": 2016,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        24,
+        50
+      ]
+    },
+    {
+      "id": "LBY:souq-jumaa",
+      "name": "Souq al-Jumaa Movement and neighbourhood protest groups of Tripoli",
+      "short": "Souq al-Jumaa Movement",
+      "kind": "movement",
+      "base": "Mostly young residents of Tripoli’s Souq al-Jumaa, joined by activists from Tajoura and Janzour",
+      "aim": "Power and services that work, trials for corruption and the dissolution of all the rival institutions",
+      "status": "Led the civil disobedience of late July 2026, during blackouts of about ten hours a day; at least twelve public buildings were welded shut.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        12,
+        2,
+        65
+      ]
+    },
+    {
+      "id": "LBY:teachers",
+      "name": "General Teachers’ Union",
+      "short": "Teachers’ union",
+      "kind": "union or business",
+      "base": "Teachers and their branches across the country, on the state payroll like most employees",
+      "aim": "Payment of old arrears, the unified salary scale and pay that keeps up with prices",
+      "status": "Its strike of 27 September 2026 kept 1.6 million pupils at home. It was suspended on 16 December, when the prime minister in Tripoli signed its demands; the school year began nearly a hundred days late.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        53,
+        1,
+        71,
+        70,
+        68
+      ]
+    },
+    {
+      "id": "LBY:ifta",
+      "name": "Dar al-Ifta, the office of the Grand Mufti",
+      "short": "Dar al-Ifta",
+      "kind": "religious body",
+      "base": "The state office for religious rulings, in Tripoli; its rulings are not law but carry moral weight, above all in revolutionary and Islamist circles of the west",
+      "aim": "Policy in keeping with its rulings, and no agreement that gives power to the Haftar family",
+      "status": "In 2026 Grand Mufti Sadiq al-Ghariani urged the forces of the west to refuse the American plan.",
+      "since": 2012,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        54,
+        15
+      ]
+    },
+    {
+      "id": "LBY:jcp",
+      "name": "Justice and Construction Party",
+      "short": "Justice and Construction",
+      "kind": "party",
+      "base": "A party close to the Muslim Brotherhood, founded in Tripoli in 2012; it came second in the vote of that year with 10 percent",
+      "aim": "A civilian, elected state with an Islamic reference",
+      "status": "Led by Emad al-Banani. Libya’s councils have no formal party groups, and no national vote has measured any party since 2014.",
+      "since": 2012,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 17,
+        "unit": "of the 80 party-list seats in the 2012 congress",
+        "year": 2012,
+        "source": 25
+      },
+      "sources": [
+        25,
+        17
+      ]
+    },
+    {
+      "id": "LBY:noc",
+      "name": "National Oil Corporation",
+      "short": "National Oil Corporation",
+      "kind": "institution",
+      "base": "The state company behind more than nine tenths of exports and public revenue; based in Tripoli, with fields and pipelines in the hands of whoever guards them",
+      "aim": "Raise output, stay the only legal seller of Libyan oil and stay out of the quarrel between the governments",
+      "status": "Declared an emergency in August 2026 after drones struck the Zawiya refinery, and lost some $434 million to closed valves in the year to November. The Hamada pipeline, shut again on 31 October, was still closed in mid-December.",
+      "since": 1970,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        40,
+        2,
+        10,
+        73
+      ]
+    },
+    {
+      "id": "LBY:central-bank",
+      "name": "Central Bank of Libya",
+      "short": "Central bank",
+      "kind": "institution",
+      "base": "Receives the oil money and pays the wages of both sides",
+      "aim": "Hold the dinar and the reserves while two governments spend",
+      "status": "Its governor was replaced in October 2026. Parliament appointed Fawzi Abu Khazam on 2 November and the High Council of State approved him a month later. The US Federal Reserve suspended its transactions with the bank in the autumn, amid concern over its independence.",
+      "since": null,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        8,
+        67,
+        9,
+        0
+      ]
+    },
+    {
+      "id": "LBY:russia",
+      "name": "Russian forces and contractors in the east and south",
+      "short": "Russian forces",
+      "kind": "foreign force",
+      "base": "A military presence in the area of the eastern command, including the use of the naval base of Benghazi",
+      "aim": "Keep a port of supply on the Mediterranean and its influence with the eastern command",
+      "status": "A Russian corvette was struck by Ukrainian naval drones at the Benghazi naval base in November 2026. Moscow is the eastern command’s most committed ally and a source of its arms.",
+      "since": 2019,
+      "weight": 4,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        46,
+        16,
+        38,
+        76
+      ]
+    },
+    {
+      "id": "LBY:turkey",
+      "name": "Turkish military mission",
+      "short": "Turkish mission",
+      "kind": "foreign force",
+      "base": "Troops, trainers and drones sent to the west during the war of 2019–2020; it now also courts the east",
+      "aim": "Keep the maritime boundary agreed in 2019, its bases in the west and a share of the contracts on both sides",
+      "status": "Extended its deployment in 2026, received Khalifa Haftar in Ankara in November and hosted the talks between the two Libyan armies.",
+      "since": 2020,
+      "weight": 5,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        57,
+        45,
+        44,
+        63
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "LBY:two-governments",
+      "title": "Tripoli against Benghazi: two governments, two armies, one oil account",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The government in Tripoli, the High Council of State and the forces of the west",
+          "actors": [
+            "LBY:gnu",
+            "LBY:presidential-council",
+            "LBY:hcs",
+            "LBY:west-army",
+            "LBY:misrata",
+            "LBY:ifta",
+            "LBY:turkey"
+          ]
+        },
+        {
+          "name": "The eastern command, the House of Representatives and the government in Benghazi",
+          "actors": [
+            "LBY:lna",
+            "LBY:hor",
+            "LBY:gns",
+            "LBY:russia"
+          ]
+        }
+      ],
+      "about": "Since 2014 Libya has had rival centres of power, and since 2022 two cabinets again. They share a central bank and an oil company. In April 2026 the two councils agreed on the first common budget since 2013; by August its application had stalled. They do not share an army. The quarrel is over who commands it, who may stand for president and what comes first: Tripoli asks for elections now, the eastern command for unified institutions before any vote. A UN-backed agreement of August 2026 promises elections within 24 months; an American plan would, by press reports, share the top posts of one state between the Haftar family and the family of the prime minister in Tripoli.",
+      "regions": [
+        "Tripoli",
+        "Sirte and the central coast",
+        "Benghazi",
+        "the oil ports from Sidra to Brega"
+      ],
+      "since": 2014,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Turkey",
+          "iso3": "TUR",
+          "side": 0,
+          "how": "Arms, drones and troops against the offensive of 2019–2020; it has kept forces there since and now deals with the east as well",
+          "source": 63
+        },
+        {
+          "who": "Qatar",
+          "iso3": "QAT",
+          "side": 0,
+          "how": "Aid to the authorities in Tripoli during the war that began in 2014",
+          "source": 4
+        },
+        {
+          "who": "Russia",
+          "iso3": "RUS",
+          "side": 1,
+          "how": "Arms and contractors for the eastern command, and the use of its ports",
+          "source": 16
+        },
+        {
+          "who": "Egypt",
+          "iso3": "EGY",
+          "side": 1,
+          "how": "Support to the eastern command since its first campaigns; Cairo has since mended relations with Tripoli",
+          "source": 16
+        },
+        {
+          "who": "United Arab Emirates",
+          "iso3": "ARE",
+          "side": 1,
+          "how": "Political and military support to the eastern command, by most accounts",
+          "source": 16
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2014,
+          "what": "Rival parliaments and the start of a second civil war, in which the eastern command took Benghazi after three years",
+          "source": 4
+        },
+        {
+          "year": 2019,
+          "what": "The eastern command marched on Tripoli in April; with Turkish help its opponents retook all of western Libya by June 2020",
+          "source": 4
+        },
+        {
+          "year": 2020,
+          "what": "A permanent ceasefire was signed on 23 October and still holds between the two armies",
+          "source": 4
+        },
+        {
+          "year": 2022,
+          "what": "Parliament’s rival prime minister tried to enter Tripoli in August and was driven out by armed groups loyal to the government",
+          "source": 5
+        },
+        {
+          "year": 2026,
+          "what": "Drones struck the Zawiya refinery in August; Tripoli blamed the eastern command, but nobody claimed the strikes and ACLED links them to a quarrel between local groups",
+          "source": 77
+        }
+      ],
+      "triggers": [
+        "The eastern command’s new leader taking a post in Tripoli, or being refused one",
+        "The central bank unable to pay salaries on both sides",
+        "The collapse of the election agreement in February 2027, when the UN envoy says she will bring other options",
+        "A strike on foreign forces that one side blames on the other"
+      ],
+      "restraints": [
+        "One oil account that neither side can use alone",
+        "Turkey and Egypt now talk to both sides",
+        "Joint border centres and the meetings of the two general staffs",
+        "The memory of the failed offensive of 2019–2020"
+      ],
+      "settlement": "One cabinet, a joint military command with four regional staffs and an election law both councils accept, followed by a national vote within the 24 months agreed in 2026.",
+      "rupture": "The dinar collapses, each side prints or borrows for its own payroll, and the eastern command tries again to take Tripoli by arms or by buying the loyalty of its brigades.",
+      "share": 0.41,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.2,
+            "arm": 0.2,
+            "split": 0.1,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.25,
+            "arm": 0.3,
+            "fight": 0.2,
+            "split": 0.18,
+            "settle": 0.07
+          },
+          "because": "It signs roadmaps and disputes them afterwards, fought with Turkish help in 2019–2020, and divides whenever a deal favours one of its cities."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "arm": 0.3,
+            "repress": 0.15,
+            "campaign": 0.1,
+            "settle": 0.05
+          },
+          "high": {
+            "arm": 0.32,
+            "fight": 0.27,
+            "bargain": 0.23,
+            "repress": 0.14,
+            "settle": 0.04
+          },
+          "because": "It marched on Tripoli in 2019, ten days before a national conference was due to open, kept the ceasefire of 2020, and in 2026 chose not to escalate after attacks on its naval base."
+        }
+      ],
+      "sources": [
+        4,
+        0,
+        13,
+        6,
+        7,
+        44,
+        14,
+        21,
+        63,
+        2,
+        74,
+        75,
+        76,
+        77
+      ]
+    },
+    {
+      "id": "LBY:tripoli-groups",
+      "title": "Who holds Tripoli and the coast road west of it",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The government’s brigades and their allies",
+          "actors": [
+            "LBY:west-army",
+            "LBY:gnu"
+          ]
+        },
+        {
+          "name": "Rada and the First Support Force of Zawiya",
+          "actors": [
+            "LBY:rada",
+            "LBY:zawiya"
+          ]
+        },
+        {
+          "name": "The forces of Misrata that stand apart",
+          "actors": [
+            "LBY:misrata"
+          ]
+        }
+      ],
+      "about": "The government in Tripoli has no monopoly of force in its own capital. A few armed formations with official names hold districts, prisons, ministries and the road to Tunisia, and they compete for budgets, state companies and smuggling routes. The groups of Zawiya also fight one another. Fewer of them remain after each round: the Stability Support Apparatus, which many took for the strongest, was broken in one night in May 2025. ACLED counted 64 battles in and around the capital between March 2021 and June 2025, most of them over within a day.",
+      "regions": [
+        "Tripoli",
+        "Zawiya and Sorman",
+        "Mitiga",
+        "Misrata"
+      ],
+      "local": true,
+      "since": 2011,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Turkey",
+          "iso3": "TUR",
+          "side": 0,
+          "how": "Training and equipment for the brigades of the Defence Ministry",
+          "source": 57
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2022,
+          "what": "Armed groups that had sided with a rival prime minister were expelled from the capital",
+          "source": 5
+        },
+        {
+          "year": 2023,
+          "what": "The arrest of the commander of the 444th Brigade led to two days of heavy fighting with Rada",
+          "source": 5
+        },
+        {
+          "year": 2025,
+          "what": "The head of the Stability Support Apparatus was killed on 12 May; the attack on Rada the next day ended in a truce, after the deaths of at least eight civilians",
+          "source": 56
+        },
+        {
+          "year": 2026,
+          "what": "More than 30 clashes in Zawiya by early August, several around the refinery, which drones hit",
+          "source": 77
+        }
+      ],
+      "triggers": [
+        "The arrest or killing of a commander",
+        "An attempt to take over Mitiga airport or its prison",
+        "A change of prime minister",
+        "Unpaid wages in the armed formations"
+      ],
+      "restraints": [
+        "Truces brokered by elders within hours",
+        "The security arrangements agreed between the government and Rada",
+        "The cost of a long battle in a city of families related to every side",
+        "Foreign embassies returning to the capital"
+      ],
+      "settlement": "The arrangements of 2026 are extended: the airport, prisons and ministries pass to a uniformed police, and fighters choose between the army and a civilian salary.",
+      "rupture": "The government moves again against Rada, the groups of Zawiya cut the western road, the brigades of Misrata divide, and the eastern command offers its help to whoever is losing.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "arm": 0.25,
+            "repress": 0.25,
+            "campaign": 0.1,
+            "settle": 0.05
+          },
+          "high": {
+            "fight": 0.35,
+            "repress": 0.25,
+            "bargain": 0.25,
+            "arm": 0.12,
+            "settle": 0.03
+          },
+          "because": "It destroyed one rival in a night in May 2025, failed against the next and signed an agreement with it a year later."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.35,
+            "arm": 0.35,
+            "repress": 0.15,
+            "split": 0.1,
+            "settle": 0.05
+          },
+          "high": {
+            "fight": 0.4,
+            "arm": 0.25,
+            "bargain": 0.25,
+            "split": 0.07,
+            "settle": 0.03
+          },
+          "because": "These groups call in allies from Zawiya when attacked and accept truces when the front freezes."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.25,
+            "arm": 0.25,
+            "split": 0.1
+          },
+          "high": {
+            "arm": 0.3,
+            "bargain": 0.25,
+            "fight": 0.2,
+            "split": 0.2,
+            "settle": 0.05
+          },
+          "because": "Forces from Misrata reinforced the government in the capital in 2025 and 2026, while the city’s military council opposed the deals it was negotiating."
+        }
+      ],
+      "sources": [
+        5,
+        56,
+        2,
+        0,
+        65,
+        14,
+        77
+      ]
+    },
+    {
+      "id": "LBY:south",
+      "title": "The Fezzan: border posts, oilfields and an absent state",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The eastern command and its allies in the south",
+          "actors": [
+            "LBY:lna",
+            "LBY:gns"
+          ]
+        },
+        {
+          "name": "The Southern Operations Room and Tubu fighters opposed to the eastern command",
+          "actors": [
+            "LBY:south-room",
+            "LBY:tubu-front"
+          ]
+        }
+      ],
+      "about": "The desert south supplies much of the country’s water and oil and complains of a lack of medicines, schools and jobs. The eastern command took it over in 2019. Since January 2026 an insurgent group has attacked its posts on the border with Niger, and dozens of soldiers were reported killed in February. In November the UN envoy still heard, in Sabha and Murzuq, of better security than before. Behind the fighting lie the trade in gold, fuel and people, the families displaced from Murzuq since 2019, and demands in Sabha and Ubari for a voice in national decisions.",
+      "regions": [
+        "Murzuq and Gatrun",
+        "the border with Niger and Chad",
+        "Sabha",
+        "Kufra"
+      ],
+      "since": 2011,
+      "rung": 4,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Government in Tripoli, as alleged by the eastern command",
+          "iso3": null,
+          "side": 1,
+          "how": "Accused of paying the insurgents; Tripoli denies it",
+          "source": 4
+        },
+        {
+          "who": "Chad",
+          "iso3": "TCD",
+          "side": 0,
+          "how": "A joint border force with a brigade of the eastern command since February 2026",
+          "source": 4
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2008,
+          "what": "A Tubu Front rose at Kufra in November, a year after the government had withdrawn the citizenship of Tubu residents",
+          "source": 23
+        },
+        {
+          "year": 2019,
+          "what": "The eastern command took Sabha and the Sharara oilfield early in the year; fighting in Murzuq later displaced families who have not returned",
+          "source": 64
+        },
+        {
+          "year": 2026,
+          "what": "Clashes on the Niger border from late January; dozens of soldiers were reported killed in late February",
+          "source": 3
+        }
+      ],
+      "triggers": [
+        "A new attack on a border post or an oilfield",
+        "A dispute over gold mines or smuggling routes",
+        "Weapons and fighters arriving from the wars in Sudan and the Sahel",
+        "Fuel shortages in Sabha",
+        "A drone or a patrol that strikes on the wrong side of the border with Niger"
+      ],
+      "restraints": [
+        "Local reconciliation committees",
+        "Joint patrols with Chad and an agreement with Niger",
+        "Southern leaders who ask for seats in the institutions rather than for war"
+      ],
+      "settlement": "Seats for the south in the unified institutions, wages and fuel paid through the municipalities, citizenship files closed and families from Murzuq back home.",
+      "rupture": "The insurgents hold a border town, the war in Sudan spills over through Kufra, and Tripoli and Benghazi each arm their own southerners.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.35,
+            "bargain": 0.3,
+            "arm": 0.25,
+            "campaign": 0.05,
+            "settle": 0.05
+          },
+          "high": {
+            "fight": 0.42,
+            "repress": 0.28,
+            "arm": 0.18,
+            "bargain": 0.1,
+            "settle": 0.02
+          },
+          "because": "It took the south by an offensive in early 2019, and answered the attacks of 2026 with offensives and joint operations with Chad."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.45,
+            "campaign": 0.25,
+            "bargain": 0.2,
+            "split": 0.1
+          },
+          "high": {
+            "fight": 0.52,
+            "arm": 0.26,
+            "split": 0.12,
+            "bargain": 0.08,
+            "settle": 0.02
+          },
+          "because": "The group has raided border posts and checkpoints from the desert since January 2026 and issues statements on each clash."
+        }
+      ],
+      "sources": [
+        3,
+        4,
+        60,
+        0,
+        41,
+        26,
+        64,
+        66,
+        80
+      ]
+    },
+    {
+      "id": "LBY:valves",
+      "title": "Valves, bank and budget: who may spend the oil",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The oil company, the central bank and the government in Tripoli",
+          "actors": [
+            "LBY:noc",
+            "LBY:central-bank",
+            "LBY:gnu"
+          ]
+        },
+        {
+          "name": "Armed guards and eastern institutions that can close the taps",
+          "actors": [
+            "LBY:zintan",
+            "LBY:lna",
+            "LBY:hor",
+            "LBY:gns"
+          ]
+        }
+      ],
+      "about": "Oil pays for almost everything, and a handful of armed men at a valve can stop it. Guards close pipelines over jobs and appointments; the eastern command blockaded the fields in 2020 to press its war aims. The money that does arrive is fought over next: crude swapped for fuel outside the budget, fuel smuggled out, and the Audit Bureau’s complaint that billions never reached the treasury. For 2026 the IMF expected a deficit above a quarter of national output, and the US Federal Reserve had suspended its transactions with the central bank.",
+      "regions": [
+        "the Hamada and Sharara pipelines",
+        "Zawiya",
+        "the eastern oil ports",
+        "the central bank in Tripoli"
+      ],
+      "local": true,
+      "since": 2014,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Presses for one budget and suspended Federal Reserve transactions with the bank over the change of governor",
+          "source": 8
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "The eastern command blockaded the main oilfields and ports from January",
+          "source": 62
+        },
+        {
+          "year": 2026,
+          "what": "Guards from Zintan closed the two western pipelines in turn from 15 to 26 September",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "The two councils agreed in April on a single budget, the first since 2013; by August its application had stalled",
+          "source": 10
+        },
+        {
+          "year": 2026,
+          "what": "Armed men imposed a deputy head on the Audit Bureau on 21 October",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "An armed group shut the Hamada pipeline again on 31 October; it was still shut 44 days later",
+          "source": 73
+        }
+      ],
+      "triggers": [
+        "Salaries paid late",
+        "The dismissal of a central bank governor or of the head of the oil company",
+        "A budget that leaves out one region",
+        "A fall in the price of oil"
+      ],
+      "restraints": [
+        "A closed valve also stops the wages of those who closed it",
+        "UN warnings that attacks on oil exports can bring sanctions",
+        "The need for American correspondent banks"
+      ],
+      "settlement": "One budget each year with published accounts, one governor accepted by both councils, and local shares of revenue set by law.",
+      "rupture": "The ports close for months, the reserves run low, and the two governments set up separate oil sales and separate banks.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.25,
+            "settle": 0.12,
+            "repress": 0.08
+          },
+          "high": {
+            "bargain": 0.5,
+            "campaign": 0.2,
+            "repress": 0.15,
+            "settle": 0.15
+          },
+          "because": "The company declares an emergency and negotiates; the bank pays the wages of all sides."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "protest": 0.3,
+            "campaign": 0.15,
+            "settle": 0.1
+          },
+          "high": {
+            "protest": 0.45,
+            "bargain": 0.28,
+            "arm": 0.17,
+            "settle": 0.1
+          },
+          "because": "Closures come with demands over posts or shares of revenue; those of 2026 lasted from days to more than six weeks."
+        }
+      ],
+      "sources": [
+        0,
+        1,
+        40,
+        8,
+        9,
+        10,
+        62,
+        2,
+        73,
+        67
+      ]
+    },
+    {
+      "id": "LBY:street",
+      "title": "Blackouts, wages and prices: the street against every institution",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Neighbourhood movements and unions",
+          "actors": [
+            "LBY:souq-jumaa",
+            "LBY:teachers"
+          ]
+        },
+        {
+          "name": "The rival governments and councils, all still in office",
+          "actors": [
+            "LBY:gnu",
+            "LBY:gns",
+            "LBY:hor",
+            "LBY:hcs"
+          ]
+        }
+      ],
+      "about": "No national institution has faced voters since 2014. In late July 2026, with outages of ten hours a day above 48 degrees, residents of Tripoli welded the doors of public buildings and asked for all of them to resign. A teachers’ strike then kept schools shut until mid-December, and the year began nearly a hundred days late. Inflation passed 20 percent in the autumn. The state employs almost nine workers in ten, so a protest over wages is a protest against the state, whichever of the two governments pays.",
+      "regions": [
+        "Tripoli",
+        "Tajoura and Janzour",
+        "schools in all three regions"
+      ],
+      "since": 2020,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "Crowds protested in Tripoli in August against living conditions and corruption",
+          "source": 4
+        },
+        {
+          "year": 2026,
+          "what": "Civil disobedience in Tripoli from 26 July; it subsided on 2 August",
+          "source": 2
+        },
+        {
+          "year": 2026,
+          "what": "A teachers’ strike from 27 September kept 1.6 million pupils at home",
+          "source": 1
+        }
+      ],
+      "triggers": [
+        "The first heatwave of the summer",
+        "Salaries unpaid for two months",
+        "The end of the fuel subsidy without compensation",
+        "A death in custody or at a demonstration"
+      ],
+      "restraints": [
+        "Public wages, when they arrive",
+        "Fear of armed groups and of prison",
+        "The absence of a national organisation behind the protests"
+      ],
+      "settlement": "An election date that is kept, a power plant that is finished, and a pay scale that both governments apply.",
+      "rupture": "Salaries stop, protests break out in Tripoli and Benghazi in the same week, and the armed groups have to choose between the crowd and the ministers.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.45,
+            "protest": 0.35,
+            "bargain": 0.2
+          },
+          "high": {
+            "protest": 0.62,
+            "campaign": 0.18,
+            "bargain": 0.14,
+            "settle": 0.06
+          },
+          "because": "Blackouts and unpaid wages bring people out quickly; the teachers returned to work in exchange for a signed promise to schedule their arrears, and kept the right to stop again."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.33,
+            "repress": 0.22
+          },
+          "high": {
+            "bargain": 0.35,
+            "repress": 0.37,
+            "campaign": 0.18,
+            "settle": 0.1
+          },
+          "because": "Tripoli answered the July protests with reinforcements and restraint, then with promises; the UN reports arbitrary detention and fear of reprisals across the country."
+        }
+      ],
+      "sources": [
+        12,
+        65,
+        2,
+        1,
+        0,
+        53,
+        61,
+        9,
+        71,
+        69,
+        70,
+        68
+      ]
+    },
+    {
+      "id": "LBY:old-order",
+      "title": "The scores of 2011: loyalists of the old regime and its opponents",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Loyalists of the former regime",
+          "actors": [
+            "LBY:greens"
+          ]
+        },
+        {
+          "name": "Revolutionary forces and their religious allies",
+          "actors": [
+            "LBY:misrata",
+            "LBY:ifta"
+          ]
+        }
+      ],
+      "about": "The war of 2011 left towns that were counted among the losers, above all Tawergha, whose whole population was driven out by forces from Misrata. Loyalists of the former regime returned to politics as a third camp and registered a candidate for the cancelled vote of 2021. He was shot dead in Zintan in February 2026. The trial over the killings at Abu Salim prison under the old regime was still being postponed at the end of 2026.",
+      "regions": [
+        "Bani Walid",
+        "Sirte",
+        "Tawergha and Misrata",
+        "Tripoli’s courts"
+      ],
+      "since": 2011,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2011,
+          "what": "Forces from Misrata captured Tawergha in August and drove out its inhabitants, about 30,000 before the war",
+          "source": 37
+        },
+        {
+          "year": 2018,
+          "what": "After an agreement between the two towns, residents of Tawergha began to return; 45 percent were back by August 2022, according to the UN",
+          "source": 37
+        },
+        {
+          "year": 2026,
+          "what": "Saif al-Islam Gaddafi, the loyalists’ best-known figure, was killed in Zintan on 3 February",
+          "source": 3
+        }
+      ],
+      "triggers": [
+        "A candidate barred from the ballot, or elected",
+        "The release or the death in prison of a former official",
+        "A verdict in the Abu Salim case"
+      ],
+      "restraints": [
+        "Town-to-town agreements negotiated by elders",
+        "A loyalist camp that is divided and has no leader",
+        "Common dislike of the present governments"
+      ],
+      "settlement": "A law on amnesty and reparations, open trials for the major crimes of both periods, and loyalists’ parties on the ballot.",
+      "rupture": "Loyalists are excluded from the vote and take up arms again in Bani Walid and Sirte beside whichever army will have them.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.2,
+            "split": 0.15,
+            "protest": 0.05
+          },
+          "high": {
+            "campaign": 0.35,
+            "protest": 0.3,
+            "split": 0.2,
+            "arm": 0.15
+          },
+          "because": "They demonstrate with green flags, look for a candidate and divide over who should lead."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.3,
+            "repress": 0.15,
+            "settle": 0.05
+          },
+          "high": {
+            "campaign": 0.3,
+            "repress": 0.3,
+            "arm": 0.2,
+            "bargain": 0.17,
+            "settle": 0.03
+          },
+          "because": "They oppose any return of former officials, but Misrata also signed the agreement that let Tawergha’s families go home."
+        }
+      ],
+      "sources": [
+        50,
+        24,
+        37,
+        51,
+        3
+      ]
+    },
+    {
+      "id": "LBY:peoples",
+      "title": "An unwritten constitution: languages, citizenship and three regions",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Amazigh and Tubu organisations",
+          "actors": [
+            "LBY:amazigh",
+            "LBY:tubu-front"
+          ]
+        },
+        {
+          "name": "The two councils that hold the constitutional file",
+          "actors": [
+            "LBY:hor",
+            "LBY:hcs"
+          ]
+        }
+      ],
+      "about": "Libya has lived under a provisional declaration since 2011. A draft constitution of 2017 has never been put to a vote. The Amazigh Supreme Council boycotts it and says it ignores Amazigh rights; for Tubu organisations the wound is the citizenship withdrawn from their communities in 2007. In October 2026, Middle East Eye reported, the attorney general said he was ready to strip 28,000 families registered at Murzuq of their nationality, alleging forged records; most Libyan Tubu are registered there. Beside this stands the older question of the three regions: the kingdom of 1951 was a federation, and politicians from the Fezzan again ask for fair representation.",
+      "regions": [
+        "the Nafusa mountains and Zuwara",
+        "Kufra and Murzuq",
+        "Ghat and Ubari"
+      ],
+      "since": 2014,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1963,
+          "what": "The federal system of the kingdom was abolished in favour of a unitary state",
+          "source": 35
+        },
+        {
+          "year": 2007,
+          "what": "The government withdrew the citizenship of Tubu residents of the south-east",
+          "source": 23
+        },
+        {
+          "year": 2021,
+          "what": "The Amazigh council announced an irrevocable boycott of the planned referendum on the draft",
+          "source": 22
+        },
+        {
+          "year": 2026,
+          "what": "The attorney general threatened 28,000 families registered at Murzuq with the loss of their nationality, alleging forgery",
+          "source": 80
+        }
+      ],
+      "triggers": [
+        "A referendum called on the draft of 2017",
+        "An electoral roll that leaves out families without papers",
+        "A new government without a southern or an Amazigh minister",
+        "The mass withdrawal of nationality at Murzuq"
+      ],
+      "restraints": [
+        "Small numbers, spread over distant towns",
+        "A provisional declaration that protects, in general terms, the language and culture of every community",
+        "Shared enemies in both governments"
+      ],
+      "settlement": "A constitution that names Tamazight, Tedaga and Tamahaq beside Arabic, settles the citizenship files and gives each region a fixed share of posts and revenue.",
+      "rupture": "The draft is adopted without them, Amazigh towns declare a region of their own and close the road and the gas plant at Mellitah.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.3,
+            "protest": 0.1
+          },
+          "high": {
+            "protest": 0.45,
+            "campaign": 0.25,
+            "bargain": 0.2,
+            "arm": 0.1
+          },
+          "because": "The Amazigh council prefers boycott and flags to weapons; Tubu fighters took up arms in 2008 and again after 2011."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.4,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.55,
+            "campaign": 0.3,
+            "settle": 0.1,
+            "repress": 0.05
+          },
+          "because": "The councils postpone the file: thirteen amendments to the provisional text, and no vote on the draft."
+        }
+      ],
+      "sources": [
+        22,
+        34,
+        23,
+        35,
+        41,
+        80
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "GRC",
+      "about": "The maritime boundary Libya signed with Turkey in 2019 crosses waters Greece claims south of Crete; the parliament in the east approved it in October 2026, and Athens protested at the United Nations.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 42
+    },
+    {
+      "iso3": "EGY",
+      "about": "Cairo also contests the maritime boundary with Turkey. A joint committee is to compare maps, and Egypt has reopened its embassy in Tripoli.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 43
+    },
+    {
+      "iso3": "UKR",
+      "fighter": "LBY:lna",
+      "about": "Ukrainian naval drones capsized a Russian warship in the port of Benghazi in November 2026. The government in the east complained to the United Nations; Tripoli denied having lent its territory and warned against hosting foreign forces. Libya was the place of the strike, not its target.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 76
+    },
+    {
+      "iso3": "SDN",
+      "fighter": "LBY:lna",
+      "about": "Areas of eastern Libya are alleged to serve as a passage for arms to the Rapid Support Forces, which are at war with the Sudanese army. In December 2026 that army announced that it had destroyed a cargo aircraft at Nyala, which Sudanese sources said had come from Benghazi. The details have not been independently verified.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 48
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.3,
+    "coup": 0.9,
+    "autocracy": 1.15,
+    "growth": 0.85,
+    "because": "Two armies, foreign troops on both sides and an insurgency in the south make a return to war likelier than in most countries that have had six years of ceasefire, although one shared oil account holds both sides back. A divided state is hard to seize in a single coup, but force has been used to change officials and ministries more than once. Command in the east now passes within a family, and elections have been postponed since 2021. Income is high for a country in conflict and depends wholly on oil, whose output rises and falls with each blockade."
+  },
+  "economy": {
+    "engines": [
+      "Oil and gas: over 60 percent of output and more than 90 percent of exports and public revenue",
+      "About 48 billion barrels of proven reserves, the largest in Africa",
+      "Public wages, which reach almost nine workers in ten",
+      "New exploration contracts with foreign companies in 2026",
+      "Trade through the port of Misrata",
+      "The work of migrants: 962,920 were counted in the country in the third quarter of 2026"
+    ],
+    "weakSpots": [
+      "Pipelines and ports that a few armed men can close",
+      "A deficit the IMF expected above a quarter of output for 2026, and reserves that fell by $6 billion in eleven months",
+      "A parallel exchange rate about 80 percent above the official one",
+      "Between 30 and 50 percent of imported fuel lost to smuggling",
+      "Fossil water that does not refill, for 70 percent of supply",
+      "Three quarters of food imported",
+      "Blackouts of up to ten hours a day in summer"
+    ]
+  },
+  "threads": [
+    {
+      "id": "LBY:national-vote",
+      "title": "A national election at last",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Polls close in Libya’s first national election since the country split in two",
+      "aside": "The outgoing parliament had been elected to see the country through a transition. It was thanked for its patience.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "No national election has been held since June 2014 and the vote of December 2021 was cancelled. The agreement of 30 August 2026 promises one within 24 months, but the eastern command wants the institutions unified first; the election commission had 2.8 million people on its roll in 2021.",
+      "sources": [
+        13,
+        50,
+        0,
+        74
+      ]
+    },
+    {
+      "id": "LBY:one-cabinet",
+      "title": "One cabinet for the whole country",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Tripoli and Benghazi swear in a single cabinet",
+      "aside": "It had as many ministers as the two old cabinets put together. This was presented as the saving.",
+      "earliest": 2027,
+      "latest": 2040,
+      "chance": 0.45,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Two cabinets have ruled side by side since March 2022. The two councils agreed on a common budget in April 2026, but its application stalled. In December the American envoy said that a plan for unified institutions was nearly complete.",
+      "sources": [
+        20,
+        10,
+        13,
+        14,
+        2,
+        75
+      ]
+    },
+    {
+      "id": "LBY:fuel-cash",
+      "title": "Cash in place of cheap petrol",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Libya ends subsidised petrol and pays its citizens in cash instead",
+      "aside": "The queue moved from the petrol station to the bank. Several people were reported to have kept their places.",
+      "earliest": 2027,
+      "latest": 2042,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Between 30 and 50 percent of the fuel Libya imports is lost to smuggling, by UN estimates. In November 2026 the speaker of parliament proposed replacing the subsidy with payments to citizens.",
+      "sources": [
+        39,
+        1,
+        9
+      ]
+    },
+    {
+      "id": "LBY:unpaid-salaries",
+      "title": "Three months without public pay",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Libya fails to pay public salaries for a third month running",
+      "aside": "The state employed most of the workforce, so the strikers and the government had much the same address.",
+      "earliest": 2027,
+      "latest": 2040,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "boom",
+        "settlement"
+      ],
+      "today": "Salaries and subsidies take 81 percent of spending, and the public sector employs 87 percent of the workforce. The IMF expected a deficit above a quarter of output for 2026. In November the UN envoy warned, by press accounts, that salaries might not be paid in 2027.",
+      "sources": [
+        0,
+        9,
+        61,
+        84
+      ]
+    },
+    {
+      "id": "LBY:lights-on",
+      "title": "A summer without blackouts",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Tripoli gets through a whole summer without a power cut",
+      "aside": "The sellers of generators asked the state for compensation. They were offered it in instalments.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "today": "The power was cut for about ten hours a day in July 2026. The West Tripoli plant is unfinished and half the units planned at Sirte are missing. The government in Tripoli promises 10,500 megawatts by the summer of 2027.",
+      "sources": [
+        12,
+        81
+      ]
+    },
+    {
+      "id": "LBY:ports-closed",
+      "title": "Every eastern oil port shut",
+      "kind": "energy",
+      "tone": "bad",
+      "headline": "Every oil port in eastern Libya closes in a quarrel over the central bank",
+      "aside": "They reopened when neither side could pay its men. The discovery had been made several times before.",
+      "earliest": 2027,
+      "latest": 2038,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "settlement",
+        "oilDecline"
+      ],
+      "today": "Closed valves cost Libya about four million barrels and $434 million by the end of November 2026, and the Hamada pipeline was still shut in mid-December. The eastern command closed the main ports in 2020. Since October 2026 the two sides have quarrelled again over the central bank and its governor.",
+      "sources": [
+        40,
+        73,
+        62,
+        8
+      ]
+    },
+    {
+      "id": "LBY:derna-dams",
+      "title": "New dams above Derna",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "New dams are completed above Derna, with an alarm that rings in every street",
+      "aside": "Cracks in the old dams had been on file for twenty-five years. The new law named the person who had to read the file.",
+      "earliest": 2029,
+      "latest": 2046,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Two dams above Derna failed on the night of 10 September 2023. Officially 4,540 people died and 3,297 are missing. Cracks had been reported since 1998.",
+      "sources": [
+        28,
+        10
+      ]
+    },
+    {
+      "id": "LBY:abu-salim",
+      "title": "A verdict on the Abu Salim prison killings",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Tripoli court delivers its verdict in the Abu Salim prison case",
+      "aside": "The hearing postponed for want of a video link is still cited in manuals of procedure.",
+      "earliest": 2027,
+      "latest": 2040,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Tripoli Court of Appeal had held 21 hearings by November 2026 and postponed the next, partly because two defendants could not be connected by video from their prisons.",
+      "sources": [
+        51
+      ]
+    },
+    {
+      "id": "LBY:way-home",
+      "title": "The displaced towns go home",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The last displaced families of Tawergha and Murzuq return to their towns",
+      "aside": "The town councils had kept the registers of houses up to date throughout. They proved to be the most reliable archive in the country.",
+      "earliest": 2028,
+      "latest": 2050,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Tawergha was emptied in August 2011 and less than half its people were back by 2022. Families from Murzuq have been displaced since 2019, and in December 2026 the UN envoy asked for safe conditions for their return.",
+      "sources": [
+        37,
+        0
+      ]
+    },
+    {
+      "id": "LBY:three-million",
+      "title": "Three million barrels a day",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Libya’s oil output passes three million barrels a day",
+      "aside": "The target had been set for the end of the 2020s. The celebration mentioned the number and left out the date.",
+      "earliest": 2031,
+      "latest": 2048,
+      "chance": 0.17,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "oilDecline"
+      ],
+      "today": "Output is about 1.3 million barrels a day. The American envoy says it could double to three million by the end of the decade; the first new exploration licences since 2009 were awarded in February 2026.",
+      "sources": [
+        10,
+        15,
+        3
+      ]
+    },
+    {
+      "id": "LBY:last-centre",
+      "title": "The end of migrant detention",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Libya closes its last detention centre for migrants",
+      "aside": "The law that allowed it had been repealed some years before. The last director said that he had been waiting for a letter.",
+      "earliest": 2032,
+      "latest": 2068,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "About 963,000 migrants were in Libya in the third quarter of 2026, a third of them from Sudan. The UN reports incitement against them and asks for protection from arbitrary detention. The authorities deported 8,486 people in November.",
+      "sources": [
+        72,
+        1,
+        36,
+        82
+      ]
+    },
+    {
+      "id": "LBY:constitution",
+      "title": "A permanent constitution",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Libyans approve a permanent constitution by referendum",
+      "aside": "The provisional declaration had been amended more than a dozen times. Clerks went on calling the new text provisional, out of habit.",
+      "earliest": 2030,
+      "latest": 2060,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "The declaration of August 2011 was to serve until a constitution was adopted. A draft approved by the elected assembly in July 2017 has never been put to a vote.",
+      "sources": [
+        34,
+        22
+      ]
+    },
+    {
+      "id": "LBY:tamazight",
+      "title": "Tamazight in the constitution",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Tamazight becomes an official language of the Libyan state",
+      "aside": "Official forms now came in three alphabets and were late in all of them.",
+      "earliest": 2032,
+      "latest": 2066,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "autocracy",
+        "war"
+      ],
+      "today": "The provisional declaration makes Arabic the only official language and protects the others in general terms. The Amazigh Supreme Council boycotts any referendum on the draft constitution.",
+      "sources": [
+        34,
+        22
+      ]
+    },
+    {
+      "id": "LBY:federation",
+      "title": "A federation once more",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Libya becomes a federation of three regions again",
+      "aside": "The kingdom had tried it for twelve years and dropped it as cumbersome. The new commission listed this under experience.",
+      "earliest": 2033,
+      "latest": 2068,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "The kingdom of 1951 was a federation of Tripolitania, Cyrenaica and Fezzan until 1963. Members of the Presidential Council and southern leaders ask for fair representation of the Fezzan.",
+      "sources": [
+        35,
+        41
+      ]
+    },
+    {
+      "id": "LBY:coast-motorway",
+      "title": "From Tunisia to Egypt by motorway",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The coastal motorway opens from the Tunisian border to Egypt",
+      "aside": "The contract had been awarded, cancelled, divided and awarded again. Drivers said the road followed a similar line.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The contract with the Italian builder Webuild for the 400 kilometres from Marj to Egypt was ended after the company asked to raise the price from €940 million to about €2.4 billion. New tenders are planned, and in December 2026 the project’s authority said that Italy had set aside €1.7 billion for 2027.",
+      "sources": [
+        52,
+        83
+      ]
+    },
+    {
+      "id": "LBY:africa-cup",
+      "title": "The Africa Cup comes to Libya",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "The Africa Cup of Nations opens in Tripoli before a full stadium",
+      "aside": "Visiting supporters asked the way to the railway station. They were shown the model.",
+      "earliest": 2031,
+      "latest": 2047,
+      "chance": 0.22,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Africa Cup of Nations",
+      "prize": "host of the Africa Cup of Nations",
+      "today": "In December 2026 Libya applied to host the tournament of 2031 or 2033 and proposed eight stadiums. It was host in 1982 and lost the final.",
+      "sources": [
+        78,
+        33
+      ]
+    },
+    {
+      "id": "LBY:world-cup",
+      "title": "A first World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Libya qualifies for its first World Cup",
+      "aside": "It had last come within one tie of it in the 1980s, when Morocco stood in the way. The sports ministry declared a holiday and then found that it was already Friday.",
+      "earliest": 2029,
+      "latest": 2070,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "Libya has never played at a World Cup; it lost the last play-off for 1986 to Morocco. It stood 106th in the world in November 2026.",
+      "sources": [
+        33
+      ]
+    },
+    {
+      "id": "LBY:last-garrison",
+      "title": "The last foreign soldiers leave",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The last foreign garrison leaves Libya",
+      "aside": "The ceasefire of 2020 had allowed three months for this. The officers signed the inventory and asked to keep the air conditioners.",
+      "earliest": 2032,
+      "latest": 2066,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "quits": [
+        "LBY:russia",
+        "LBY:turkey"
+      ],
+      "today": "Turkish troops are based in the west and Russian forces in the east. The ceasefire of October 2020 required all foreign fighters to leave within three months.",
+      "sources": [
+        62,
+        57,
+        46,
+        38
+      ]
+    },
+    {
+      "id": "LBY:independence-centenary",
+      "title": "A hundred years of independence",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Libya marks a hundred years of independence",
+      "aside": "The kingdom that had declared it lasted not quite eighteen of the hundred years. It was given the largest room in the exhibition.",
+      "earliest": 2051,
+      "latest": 2051,
+      "chance": 0.8,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Libya became independent in December 1951 as a federal kingdom, with two capitals, Tripoli and Benghazi.",
+      "sources": [
+        49,
+        35
+      ]
+    },
+    {
+      "id": "LBY:awjila",
+      "title": "The last speakers of Awjila",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "Linguists find no fluent speaker of Awjila left in its oasis",
+      "aside": "The largest body of written Awjila turned out to be a few old social media threads. They are now kept at the university in Benghazi.",
+      "earliest": 2052,
+      "latest": 2092,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "livingWell"
+      ],
+      "today": "Awjila, a Berber language of one oasis in the east, has an estimated 2,000 to 3,000 speakers, the youngest of them in middle age or beyond.",
+      "sources": [
+        30
+      ]
+    },
+    {
+      "id": "LBY:benghazi-train",
+      "title": "A train between the two capitals",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first passenger train leaves Benghazi for Tripoli",
+      "aside": "Libya had been given an Italian diesel train decades earlier. Until that morning it had never had a line to run it on.",
+      "earliest": 2048,
+      "latest": 2092,
+      "chance": 0.18,
+      "needs": [
+        "peace",
+        "boom"
+      ],
+      "stops": [],
+      "today": "No railway has worked in Libya since 1965. Russian Railways began a line from Sirte to Benghazi in August 2008; the war of 2011 stopped it. Italy gave Libya a diesel train in the meantime.",
+      "sources": [
+        29
+      ]
+    },
+    {
+      "id": "LBY:desert-power",
+      "title": "Sun from the Fezzan",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Solar power from the Fezzan flows under the sea to Italy",
+      "aside": "The cable came ashore near the terminal of the old gas pipeline. The customs form still had a box for barrels.",
+      "earliest": 2048,
+      "latest": 2092,
+      "chance": 0.25,
+      "needs": [
+        "peace",
+        "cheapPower"
+      ],
+      "stops": [],
+      "today": "Demand for power grows by up to 600 megawatts a year and blackouts reached ten hours a day in July 2026. A holding company says its solar panel factory is close to opening. No cable to Italy has been started.",
+      "sources": [
+        12,
+        59
+      ]
+    },
+    {
+      "id": "LBY:last-cargo",
+      "title": "The last cargo of crude",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "Libya loads its last cargo of crude at the port of Sidra",
+      "aside": "The guards on the pipeline asked against whom they should now close the valve.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.4,
+      "needs": [
+        "oilDecline"
+      ],
+      "stops": [],
+      "today": "Oil and gas bring in more than nine tenths of exports and public revenue. Libya has the largest reserves in Africa, about 48 billion barrels.",
+      "sources": [
+        10,
+        15
+      ]
+    },
+    {
+      "id": "LBY:river-wells",
+      "title": "The Great River runs down",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Libya shuts the first well fields of the Great Man-Made River for lack of water",
+      "aside": "Its founder had called it the eighth wonder of the world. The other seven had not needed pumps.",
+      "earliest": 2064,
+      "latest": 2100,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "livingWell"
+      ],
+      "today": "More than 1,300 wells bring 6.5 million cubic metres of fossil water a day to the coast, some 70 percent of the fresh water Libya uses. The aquifer is not refilling.",
+      "sources": [
+        27,
+        32
+      ]
+    },
+    {
+      "id": "LBY:leptis-sea",
+      "title": "The sea at Leptis Magna",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "A winter storm carries away part of the Roman shore front at Leptis Magna",
+      "aside": "The emergency plan of the 2020s had been drawn up against sand. It was reissued with one word changed.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.25,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "The IPCC lists Leptis Magna among African sites threatened by flooding and erosion by the end of the century under very high emissions. In 2025 the urgent danger was sand.",
+      "sources": [
+        31,
+        58
+      ]
+    },
+    {
+      "id": "LBY:aziziya-record",
+      "title": "Aziziya and the thermometer",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Aziziya records the hottest day of its history, and this time the reading is confirmed",
+      "aside": "The town’s old world record had stood for ninety years before it was struck off. Four instruments agreed on this one.",
+      "earliest": 2060,
+      "latest": 2100,
+      "chance": 0.45,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "A reading of 58 degrees at Aziziya in September 1922 was the world record until meteorologists declared it invalid in 2012. Libya could be about four degrees warmer by 2100.",
+      "sources": [
+        49,
+        32
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Remarks of the Special Representative to the Security Council on the situation in Libya, December 2026",
+      "publisher": "UNSMIL",
+      "url": "https://unsmil.unmissions.org/en/speeches-and-statements/remarks-of-the-special-representative-of-the-secretary-general-for-libya-hanna-s-tetteh-to-the-security-council-on-the-situation-in-libya",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Remarks of the Special Representative to the Security Council on the situation in Libya, October 2026",
+      "publisher": "UNSMIL",
+      "url": "https://unsmil.unmissions.org/en/speeches-and-statements/remarks-of-the-special-representative-of-the-secretary-general-for-3",
+      "date": "2026-10-14"
+    },
+    {
+      "title": "Remarks of the Special Representative to the Security Council on the situation in Libya, August 2026",
+      "publisher": "UNSMIL",
+      "url": "https://unsmil.unmissions.org/en/speeches-and-statements/remarks-of-the-special-representative-of-the-secretary-general-for-2",
+      "date": "2026-08-18"
+    },
+    {
+      "title": "2026 in Libya",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Libya",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Libyan crisis (2011–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Libyan_crisis",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Political competition and infighting among Tripoli’s armed groups reach beyond Libya’s capital",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/report/political-competition-and-infighting-among-tripolis-armed-groups-reach-beyond-libyas-capital",
+      "date": null
+    },
+    {
+      "title": "Saddam Haftar appointed general commander, succeeding his father after deputy post scrapped",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/saddam-haftar-appointed-general-commander-succeeding-his-father-after-deputy-post-scrapped",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "HCS rejects Saddam Haftar’s appointment, warns against hereditary military power",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/hcs-rejects-saddam-haftars-appointment-warns-against-hereditary-military-power",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Reuters: US suspension of CBL transfers restricts Libya’s access to billions of dollars in foreign exchange reserves",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/economy/reuters-us-suspension-cbl-transfers-restricts-libyas-access-billions-dollars-foreign",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "IMF: $6 billion of Libya’s reserves evaporated in 11 months, budget deficit exceeds 25%",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/economy/imf-6-billion-libyas-reserves-evaporated-11-months-budget-deficit-exceeds-25",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Libya: overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/country/libya/overview",
+      "date": null
+    },
+    {
+      "title": "Libya’s parliament removes Speaker Saleh after 12 years as discontent grows",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/10/7/libyas-parliament-removes-speaker-aguila-saleh-after-12-years",
+      "date": "2026-10-07"
+    },
+    {
+      "title": "Libya electricity blackout protests expose country’s failing grid",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/economy/2026/7/29/libya-electricity-blackout-protests-expose-countrys-failing-grid",
+      "date": "2026-07-29"
+    },
+    {
+      "title": "Could 4+4 make 1 in Libya? UN-backed agreement looks to unite rival camps",
+      "publisher": "Al Jazeera",
+      "url": "https://aljazeera.com/news/2026/9/1/could-44-make-1-in-libya-un-backed-agreement-looks-to-unite-rival-camps",
+      "date": "2026-09-01"
+    },
+    {
+      "title": "“Suspicious deal”: US efforts to reunify Libya’s institutions face growing resistance",
+      "publisher": "Middle East Eye",
+      "url": "https://www.middleeasteye.net/news/suspicious-deal-us-efforts-reunify-libyas-institutions-face-growing-resistance",
+      "date": "2026-07-31"
+    },
+    {
+      "title": "US plan for Libya: unification or management of division?",
+      "publisher": "Al Majalla",
+      "url": "https://en.majalla.com/node/331759",
+      "date": null
+    },
+    {
+      "title": "Libyan Arab Armed Forces (Libyan National Army)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Libyan_Arab_Armed_Forces",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "House of Representatives (Libya)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/House_of_Representatives_(Libya)",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "High Council of State (Libya)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/High_Council_of_State_(Libya)",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Government of National Unity (Libya)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Government_of_National_Unity_(Libya)",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Government of National Stability",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Government_of_National_Stability",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "US push for unified Libyan government tests Tripoli factions",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/features/2026/6/25/us-push-for-unified-libyan-government-tests-tripoli-factions",
+      "date": "2026-06-25"
+    },
+    {
+      "title": "Amazigh Supreme Council boycotts planned referendum on draft constitution",
+      "publisher": "Libya Herald",
+      "url": "https://www.libyaherald.com/2021/02/amazigh-supreme-council-boycotts-planned-referendum-on-draft-constitution",
+      "date": "2021-02-01"
+    },
+    {
+      "title": "Tubu people",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tubu_people",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Popular Front for the Liberation of Libya",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Popular_Front_for_the_Liberation_of_Libya",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Justice and Construction Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Justice_and_Construction_Party",
+      "date": null
+    },
+    {
+      "title": "Libya is a major transit country for illicit gold (on the Swissaid report)",
+      "publisher": "Libya Herald",
+      "url": "https://libyaherald.com/2026/12/libya-is-a-major-transit-country-for-illicit-gold-gold-trade-constitutes-a-direct-conflict-financing-mechanism",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Great Man-Made River",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Great_Man-Made_River",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Derna dam collapses",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Derna_dam_collapses",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Rail transport in Libya",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Libya",
+      "date": null
+    },
+    {
+      "title": "Awjila language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Awjila_language",
+      "date": null
+    },
+    {
+      "title": "Leptis Magna",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Leptis_Magna",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Climate change in Libya",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Climate_change_in_Libya",
+      "date": null
+    },
+    {
+      "title": "Libya national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Libya_national_football_team",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Libyan interim Constitutional Declaration",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Libyan_interim_Constitutional_Declaration",
+      "date": "2026-02-04"
+    },
+    {
+      "title": "Kingdom of Libya",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_of_Libya",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "8,486 illegal migrants deported in November from Tripoli, Benghazi, Misrata and Sebha airports",
+      "publisher": "Libya Herald",
+      "url": "https://libyaherald.com/2026/12/8486-illegal-migrants-deported-in-november-from-tripoli-benghazi-misrata-and-sebha-airports",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Tawergha",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tawergha",
+      "date": null
+    },
+    {
+      "title": "Trump proposes $6 billion military aircraft sale to Libya amid congressional concerns",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/trump-proposes-6-billion-military-aircraft-sale-libya-amid-congressional-concerns",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "House Speaker proposes replacing fuel subsidies with direct cash payments to citizens",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/house-speaker-proposes-replacing-fuel-subsidies-direct-cash-payments-citizens",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "NOC: Libya loses more than $434m in oil revenue due to shutdowns",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/economy/noc-libya-loses-more-434m-oil-revenue-due-shutdowns",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Al-Koni calls for Fezzan’s inclusion in any future political settlement",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/al-koni-calls-fezzans-inclusion-any-future-political-settlement",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Egypt, Bahrain, UAE and Greece say Turkey–Libya maritime deal threatens regional security",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/egypt-bahrain-uae-and-greece-say-turkey-libya-maritime-deal-threatens-regional-security",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "Libya, Egypt to discuss maritime border dispute",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/libya-egypt-discuss-maritime-border-dispute",
+      "date": "2026-11-08"
+    },
+    {
+      "title": "Media sources: Al-Zubi and Saddam sign preliminary document on unifying Libya’s military",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/media-sources-al-zubi-and-saddam-sign-preliminary-document-unifying-libyas-military-and",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "Three Turkish-built naval vessels join Haftar’s fleet in Benghazi",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/three-turkish-built-naval-vessels-join-haftars-fleet-benghazi",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Ukrainian naval drones strike a new Russian warship in Libya, and other Mideast news",
+      "publisher": "Associated Press, in The Seattle Times",
+      "url": "https://www.seattletimes.com/business/ukrainian-naval-drones-strike-new-russian-warship-in-libya-and-other-mideast-news/",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Parallel government to seek compensation from Ukraine for attack on Russian warship",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/parallel-government-seek-compensation-ukraine-attack-russian-warship",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Sudanese army says it destroyed cargo plane from Benghazi at Nyala Airport",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/inbrief/sudanese-army-says-it-destroyed-cargo-plane-benghazi-nyala-airport",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Libya",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Libya",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Next Libyan presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Next_Libyan_presidential_election",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Trial in Abu Salim prison massacre case postponed until December 20",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/inbrief/trial-abu-salim-prison-massacre-case-postponed-until-december-20",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Libya plans new tenders and route changes for Coastal Peace Highway",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/libya-plans-new-tenders-and-route-changes-coastal-peace-highway",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "General Teachers’ Union rejects accusations of foreign agendas behind strike",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/general-teachers-union-rejects-accusations-foreign-agendas-behind-strike-demands-public",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Sadiq al-Gharyani",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sadiq_al-Gharyani",
+      "date": null
+    },
+    {
+      "title": "Misrata Military Council calls for termination of AGOCO–Arkenu oil agreement",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/misrata-military-council-calls-termination-agoco-arkenu-oil-agreement",
+      "date": "2026-11-10"
+    },
+    {
+      "title": "2025 Tripoli clashes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Tripoli_clashes",
+      "date": null
+    },
+    {
+      "title": "Libya–Turkey maritime deal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Libya_(GNA)%E2%80%93Turkey_maritime_deal",
+      "date": "2026-11-01"
+    },
+    {
+      "title": "Urgent plan to save archaeological site in Leptis Magna from encroaching sand",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/culture/urgent-plan-save-archaeological-site-leptis-magna-encroaching-sand",
+      "date": "2025-10-07"
+    },
+    {
+      "title": "National Investment Holding Company starts construction of solar panel manufacturing plant",
+      "publisher": "Libya Herald",
+      "url": "https://libyaherald.com/2026/12/national-investment-holding-company-starts-construction-of-solar-panel-manufacturing-plant",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "South Liberation Operations Room clarifies circumstances of clashes with Haftar forces",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/south-liberation-operations-room-clarifies-circumstances-clashes-haftar-forces",
+      "date": "2026-02-28"
+    },
+    {
+      "title": "Libya lost $427bn in economic output between 2011 and 2023, World Bank says",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/economy/libya-lost-427bn-economic-output-between-2011-and-2023-wb-says",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Libyan civil war (2014–2020)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Libyan_civil_war_(2014%E2%80%932020)",
+      "date": null
+    },
+    {
+      "title": "Western Libya campaign",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Western_Libya_campaign",
+      "date": null
+    },
+    {
+      "title": "Southern Libya offensive",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Southern_Libya_offensive",
+      "date": null
+    },
+    {
+      "title": "Civil disobedience continues in Tripoli calling for downfall of all government and state entities",
+      "publisher": "Libya Herald",
+      "url": "https://libyaherald.com/2026/08/civil-disobedience-continues-in-tripoli-calling-for-downfall-of-all-government-and-state-entities",
+      "date": "2026-08-01"
+    },
+    {
+      "title": "Haftar’s forces sign strategic cooperation protocol with Niger",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/haftars-forces-sign-strategic-cooperation-protocol-niger",
+      "date": "2026-11-02"
+    },
+    {
+      "title": "HCS approves Fawzi Abu Khazam as CBL governor",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/hcs-approves-fawzi-abu-khazam-cbl-governor",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "MoE announces return of students to schools after about 100-day hiatus",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/inbrief/moe-announces-return-students-schools-after-about-100-day-hiatus",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Dbeibah announces deal to pay teachers’ salary arrears, urges return to schools",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/dbeibah-announces-deal-pay-teachers-salary-arrears-urges-return-schools",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Tripoli teachers’ union announces resumption of classes next Sunday",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/education/tripoli-teachers-union-announces-resumption-classes-next-sunday",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Libyan teachers’ strike escalates as union demands major education reforms",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/10/5/libyan-teachers-strike-escalates-as-union-demands-major-education-reforms",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "IOM: about 963,000 migrants in Libya in third quarter of 2026",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/inbrief/iom-about-963000-migrants-libya-third-quarter-2026",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "NOC reports $56.7 million in losses from Hamada oil field shutdown",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/economy/noc-reports-567-million-losses-hamada-oil-field-shutdown",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Saddam Haftar rejects elections before institutional unification",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/saddam-haftar-rejects-elections-institutional-unification",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Boulos says US initiative in Libya nearly complete, parties ready to announce agreement",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/boulos-says-us-initiative-libya-nearly-complete-parties-ready-announce-agreement",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Is Libya being drawn further into the war between Russia and Ukraine?",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/expert-comment/libya-being-drawn-further-war-between-russia-and-ukraine",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Increasing drone attacks in Zawiya risk triggering an oil shutdown and wider conflict in western Libya",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/report/increasing-drone-attacks-zawiya-risk-triggering-oil-shutdown-and-wider-conflict-western",
+      "date": "2026-08-12"
+    },
+    {
+      "title": "Libya bids to host 2031 or 2033 Africa Cup of Nations",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/sports/libya-bids-host-2031-or-2033-africa-cup-nations",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "HoR Speaker appoints Saddam Khalifa Haftar as new General Commander of the (eastern) Libyan Army",
+      "publisher": "Libya Herald",
+      "url": "https://libyaherald.com/2026/12/hor-speaker-appoints-saddam-khalifa-haftar-new-general-commander-of-the-eastern-libyan-army",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "The gold-filled mountains of Chad that hold the key to Libya’s crisis and Sudan’s war",
+      "publisher": "Middle East Eye",
+      "url": "https://www.middleeasteye.net/news/the-gold-filled-mountains-chad-hold-key-libya-crisis-sudan-war",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "GECOL targets 10,000 MW production capacity to meet demand by 2027",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/gecol-targets-10000-mw-production-capacity-meet-demand-2027",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Libyan human rights defender Tarek Lamloum named 2026 UNHCR Nansen Refugee Award Global Laureate",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/libyan-human-rights-defender-tarek-lamloum-named-2026-unhcr-nansen-refugee-award-global",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Italy allocates €1.7 billion for Libya’s Emsaed–Ras Ajdir road project in 2027",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/italy-allocates-eu17-billion-libyas-emsaed-ras-ajdir-road-project-2027",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Nova: Tetteh warns Libyan state institutions may be unable to pay salaries in 2027",
+      "publisher": "The Libya Observer",
+      "url": "https://libyaobserver.ly/news/nova-tetteh-warns-libyan-state-institutions-may-be-unable-pay-salaries-2027",
+      "date": "2026-11-28"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Teachers’ strike: the file had schools shut for a hundred days from late September, which the dates do not allow. The strike ran from 27 September to 16 December; the school year began nearly a hundred days late. It ended on a signed promise to schedule arrears, not on a payment. Five sources added",
+      "Public deficit: given as a result, it is an IMF projection for 2026. Corrected in the summary, the divide on oil money, the salaries thread and the weak spots",
+      "Unified budget of April 2026: agreed by the two councils, not by the two governments, and its application had stalled by August",
+      "Central bank: the approval of the High Council of State had no source; it now cites the report of 3 December, with the date on which parliament appointed the governor",
+      "Ukraine: Benghazi’s position was not in the source cited. It now rests on ACLED, with Tripoli’s denial. Rung lowered from 3 to 2, since Libya was the place of the strike and not a party",
+      "Sudan: the origin of the aircraft destroyed at Nyala comes from unnamed Sudanese sources, not from the army’s statement. Rung raised to 3, as in the file for Sudan",
+      "Missing fact added to the divide on citizenship: the threat of October 2026 to strip 28,000 families registered at Murzuq of their nationality. Trend now rising, share from 0.04 to 0.05, taken from the divide between the two governments",
+      "Zawiya: its groups also fight one another. ACLED’s count of more than 30 clashes in 2026 added, and only the First Support Force is now named beside Rada",
+      "Refinery drones: Tripoli blamed the eastern command, but nobody claimed them and ACLED links them to a local quarrel; the file gave only the accusation",
+      "Southern Operations Room: “oilfields” removed from its aims, which no source mentions; its reported leader and its rear base in northern Niger added; the dead of February are now “reported”",
+      "The south: the file presented the Tubu Front as an ally of the insurgents without evidence. The side is now described as separate groups opposed to the eastern command",
+      "Libyan National Army: “tribal units” replaced by what the source says; its refusal of elections before unification added",
+      "Two governments: the quarrel is now over whether elections or unified institutions come first, not over the constitution; Russia’s arms and contractors have a source that mentions them",
+      "Hamada pipeline: shut again since 31 October 2026, so closures lasted more than six weeks and not “from days to weeks”",
+      "Removed for want of a source: 14 kilometres of railway track laid before 2011, and the Amazigh New Year publicly marked in Tripoli",
+      "Fezzan: its politicians ask for fair representation; “guaranteed share” was too strong",
+      "Migrants: the figure of 963,000 now has a source and its period, the third quarter of 2026",
+      "Threads added: a summer without blackouts, the end of migrant detention, the Africa Cup bid of December 2026. Threads removed: the eight aircraft of the 1970s and the return of the monarchy (chance 0.03)",
+      "Coastal motorway: Italy’s €1.7 billion for 2027 added"
+    ],
+    "unconfirmed": [
+      "Weights, arms, shares, tilts, playbooks and chances are judgements",
+      "No source gives the size of Rada, the forces of Misrata, the groups of Zawiya or the southern insurgents; the 85,000 of the Libyan National Army date from 2020",
+      "The threat to nationality at Murzuq and the name of the southern group’s leader come from Middle East Eye alone",
+      "The strength and present alliances of the Tubu Front rest on Wikipedia; no link with the Southern Operations Room was found",
+      "The Amazigh Supreme Council’s position dates from 2021; no later statement was found",
+      "The date of the election: 24 months from August 2026 in the signed agreement, February 2027 in the plan of the three council heads",
+      "The UN envoy’s warning on salaries in 2027 is a report by the agency Nova of a closed meeting",
+      "Whether work on new dams above Derna has begun was not checked",
+      "All 85 addresses answered when opened one at a time; the checker opens them together and many timed out on this connection",
+      "Web searches ran out during this check. Events of late 2026 were followed on the pages of the UN mission, ACLED, The Libya Observer, Libya Herald, Al Jazeera, Middle East Eye and Wikipedia, so one that only others report may be missing"
+    ]
+  }
+}

@@ -1,0 +1,2431 @@
+{
+  "iso3": "TUR",
+  "name": "Türkiye",
+  "asOf": "2026-12-23",
+  "summary": "Two stories run side by side. The state and the PKK are close to ending a war of four decades, with a law passed and the weapons still to be certified. At the same time the opposition’s candidate for president is in jail, its party split after a court ruling, the last two large opposition television channels are run by state trustees, and the 2028 election will decide whether power can still change hands. Underneath lie 30 percent inflation, a crash of investment funds, a falling birth rate, the 53,000 dead of the earthquakes of 2023 and a fault beside Istanbul that has not yet broken.",
+  "government": {
+    "system": "Executive presidency, in force since 2018; parliament of 600 seats elected the same day",
+    "since": 2018,
+    "lastElection": 2023,
+    "nextElection": 2028,
+    "everyYears": 5,
+    "rules": "TUR:akp"
+  },
+  "blocs": [
+    {
+      "actor": "TUR:akp",
+      "share": 0.467,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "TUR:new-party",
+      "share": 0.152,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "TUR:dem",
+      "share": 0.093,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "TUR:mhp",
+      "share": 0.077,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "TUR:chp",
+      "share": 0.073,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "TUR:iyi",
+      "share": 0.045,
+      "year": 2026,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "TUR:presidency",
+      "name": "Presidency of the Republic",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "The whole state; ministries, police, gendarmerie, intelligence and the central bank answer to it since the 2017 referendum",
+      "aim": "Keep the executive presidency, pass a new constitution and complete the disarmament of the PKK on the state’s terms",
+      "status": "Held since 2014 by Recep Tayyip Erdoğan, in his last term unless parliament calls an early vote or changes the constitution; in November 2026 his vice president said the alliance had agreed that he would run again",
+      "since": 1923,
+      "weight": 10,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        2,
+        13,
+        10,
+        69
+      ]
+    },
+    {
+      "id": "TUR:akp",
+      "name": "Justice and Development Party (AK Party)",
+      "short": "AK Party",
+      "kind": "party",
+      "base": "Conservative and religious voters, the provinces of central Anatolia and the Black Sea, and firms close to public contracts",
+      "aim": "Stay in power past 2028 and replace the constitution written after the 1980 coup",
+      "status": "Governing since 2002; largest group in parliament without a majority of its own",
+      "since": 2001,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 280,
+        "unit": "seats of 600",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "TUR:mhp",
+      "name": "Nationalist Movement Party (MHP)",
+      "short": "MHP",
+      "kind": "party",
+      "base": "Turkish nationalists, with a base in central Anatolia and among state employees; the Grey Wolves are its youth organisation",
+      "aim": "A strong nationalist state, another term for the president, and an end to the PKK that it can call a victory",
+      "status": "Ally of the AK Party since 2018; its leader opened the talks with the jailed PKK leader in 2024",
+      "since": 1969,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 46,
+        "unit": "seats of 600",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        23,
+        8,
+        0
+      ]
+    },
+    {
+      "id": "TUR:new-party",
+      "name": "New Party (Yeni Parti)",
+      "short": "New Party",
+      "kind": "party",
+      "base": "Secular and social-democratic voters of Istanbul, Ankara and the coasts, and city halls won in 2024",
+      "aim": "An early election, the release of jailed politicians and a return to stronger courts and parliament",
+      "status": "Main opposition since July 2026; its candidate for president, the elected mayor of Istanbul, has been in jail since March 2025. Ahead of the AK Party in a poll of the summer, six to ten points behind it in three polls of December",
+      "since": 2026,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 91,
+        "unit": "seats of 600",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        3,
+        12,
+        0,
+        6,
+        7,
+        29
+      ]
+    },
+    {
+      "id": "TUR:chp",
+      "name": "Republican People’s Party (CHP)",
+      "short": "CHP",
+      "kind": "party",
+      "base": "Voters loyal to the party that founded the Republic, and the members and branches that did not follow the split",
+      "aim": "Rebuild as the party of the founders under its reinstated leadership, with a say in the peace process",
+      "status": "Run by the leadership an Ankara court reinstated in May 2026; lost 91 deputies to the New Party in July; sits on the committee that monitors the peace law",
+      "since": 1923,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 44,
+        "unit": "seats of 600",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        4,
+        3,
+        0,
+        70
+      ]
+    },
+    {
+      "id": "TUR:dem",
+      "name": "Peoples’ Equality and Democracy Party (DEM)",
+      "short": "DEM Party",
+      "kind": "party",
+      "base": "Voters in the mainly Kurdish southeast, Kurdish districts of the large cities and part of the left",
+      "aim": "Legal protection for Kurdish identity and language, elected mayors left in office, and a political outcome to the disarmament",
+      "status": "Third-largest group; carries messages between the state and the jailed PKK leader",
+      "since": 2012,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 56,
+        "unit": "seats of 600",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        5,
+        16,
+        18,
+        0
+      ]
+    },
+    {
+      "id": "TUR:iyi",
+      "name": "Good Party (İYİ)",
+      "short": "İYİ",
+      "kind": "party",
+      "base": "Secular nationalists who left the MHP",
+      "aim": "Stop the law on the PKK and restore a parliamentary system",
+      "status": "Voted against the August 2026 law and refused its seats on the monitoring committee",
+      "since": 2017,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 27,
+        "unit": "seats of 600",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        3,
+        17
+      ]
+    },
+    {
+      "id": "TUR:victory",
+      "name": "Victory Party (Zafer)",
+      "short": "Victory Party",
+      "kind": "party",
+      "base": "Voters who put the return of migrants first",
+      "aim": "Send refugees back and end the talks with the PKK",
+      "status": "Outside parliament; calls the disarmament initiative a betrayal",
+      "since": 2021,
+      "weight": 1,
+      "arms": 0,
+      "size": {
+        "value": 1211917,
+        "unit": "votes",
+        "year": 2023,
+        "source": 1
+      },
+      "sources": [
+        24,
+        1
+      ]
+    },
+    {
+      "id": "TUR:pkk",
+      "name": "Kurdistan Workers’ Party and its umbrella, the KCK",
+      "short": "PKK",
+      "kind": "armed group",
+      "base": "Claims to speak for Kurds in Türkiye and neighbouring countries; bases in the mountains of northern Iraq",
+      "aim": "A formal role for its jailed leader and legal reforms before it gives up its last positions",
+      "status": "Announced its dissolution in May 2025 and the withdrawal of its fighters from Türkiye; has left Hakurk in northern Iraq but not Gara, and its commanders remain there. An AK Party official puts the fighters disarmed at 80 to 85 percent",
+      "since": 1978,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        16,
+        19,
+        15,
+        20
+      ]
+    },
+    {
+      "id": "TUR:armed-forces",
+      "name": "Turkish Armed Forces",
+      "short": "Armed Forces",
+      "kind": "army",
+      "base": "The state; it serves under a civilian minister and a command named by the president",
+      "aim": "Hold the borders, the bases in Syria, Iraq and northern Cyprus, and the claims at sea",
+      "status": "Under presidential control since the purges that followed 2016; now watching the PKK hand in its weapons",
+      "since": 1920,
+      "weight": 5,
+      "arms": 5,
+      "size": {
+        "value": 512000,
+        "unit": "personnel, gendarmerie included",
+        "year": 2020,
+        "source": 39
+      },
+      "sources": [
+        39,
+        37,
+        15
+      ]
+    },
+    {
+      "id": "TUR:gulen",
+      "name": "Gülen movement",
+      "short": "Gülen movement",
+      "kind": "movement",
+      "base": "Followers of a preacher who died in the United States in 2024; once strong in schools, police, courts and barracks",
+      "aim": "Survive abroad and clear the names of members dismissed or jailed in Türkiye",
+      "status": "Listed as a terrorist organisation by the state, which blames it for the 2016 coup attempt; it denies this. Arrests continue",
+      "since": 1970,
+      "weight": 1,
+      "arms": 0,
+      "size": {
+        "value": 11640,
+        "unit": "people in prison over alleged links",
+        "year": 2025,
+        "source": 10
+      },
+      "sources": [
+        10,
+        37
+      ]
+    },
+    {
+      "id": "TUR:diyanet",
+      "name": "Directorate of Religious Affairs (Diyanet)",
+      "short": "Diyanet",
+      "kind": "religious body",
+      "base": "The state’s service for Sunni worship: it runs the mosques, pays the imams and writes the Friday sermon",
+      "aim": "Keep a single public voice for Islam and extend religious education",
+      "status": "Under the presidency, which names its head; regards the mosque as the place of worship for Alevis too",
+      "since": 1924,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 89302,
+        "unit": "mosques",
+        "year": 2022,
+        "source": 25
+      },
+      "sources": [
+        25,
+        26
+      ]
+    },
+    {
+      "id": "TUR:alevi-federations",
+      "name": "Alevi foundations and federations",
+      "short": "Alevi federations",
+      "kind": "community organisation",
+      "base": "Speak for part of a minority whose size is disputed: experts say 10 to 15 percent of the population, one survey of 2021 found 4, Alevi foundations claim 25 to 31",
+      "aim": "Cemevis recognised in law as places of worship and an exemption from Sunni religion classes",
+      "status": "Divided over the state agency for cemevis created in 2022; some call it an attempt at assimilation",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "TUR:femicide-platform",
+      "name": "We Will Stop Femicide Platform",
+      "short": "Femicide platform",
+      "kind": "community organisation",
+      "base": "Women’s rights campaigners who count, case by case, the women killed by men",
+      "aim": "Laws against violence at home that are applied, and every death investigated",
+      "status": "Counted 394 women killed in 2024; Türkiye left the Istanbul Convention on violence against women by decree in 2021",
+      "since": 2010,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        77,
+        11
+      ]
+    },
+    {
+      "id": "TUR:turk-is",
+      "name": "Confederation of Turkish Trade Unions (Türk-İş)",
+      "short": "Türk-İş",
+      "kind": "union or business",
+      "base": "Organised workers in state firms and industry; the largest union confederation",
+      "aim": "A higher minimum wage, and a wage commission on which the state and the employers cannot outvote the workers",
+      "status": "Stayed away from the minimum-wage commission two years running",
+      "since": 1952,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        32,
+        33,
+        31
+      ]
+    },
+    {
+      "id": "TUR:disk",
+      "name": "Confederation of Revolutionary Trade Unions (DİSK)",
+      "short": "DİSK",
+      "kind": "union or business",
+      "base": "Left-wing unions that broke away from Türk-İş, in industry, town halls and shops",
+      "aim": "Organise workers who have no union, and higher wages and safer workplaces won by strikes and rallies",
+      "status": "Joined the protests that followed the arrest of Istanbul’s mayor; its retail union is organising the staff of a discount chain with stores across the country",
+      "since": 1967,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 327000,
+        "unit": "members",
+        "year": 2026,
+        "source": 76
+      },
+      "sources": [
+        76,
+        86,
+        85
+      ]
+    },
+    {
+      "id": "TUR:tisk",
+      "name": "Confederation of Employers’ Associations (TİSK) and industry chambers",
+      "short": "Employers",
+      "kind": "union or business",
+      "base": "Large industrial employers",
+      "aim": "Cheaper credit, wage rises tied to targeted inflation, and access to the European market",
+      "status": "Sits on the wage commission with the ministry",
+      "since": 1962,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        33,
+        41,
+        50
+      ]
+    },
+    {
+      "id": "TUR:gangs",
+      "name": "“New generation” gangs such as the Daltons and the Caspers",
+      "short": "New-generation gangs",
+      "kind": "criminal group",
+      "base": "Recruit minors in the outer districts of Istanbul through social media",
+      "aim": "Extortion, drugs and control of territory",
+      "status": "One case alone, against the Caspers, has 223 defendants. The state’s totals for 2026, 1,951 operations and 9,447 arrests by November, cover organised crime of every kind",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 223,
+        "unit": "defendants in the Caspers indictment",
+        "year": 2026,
+        "source": 35
+      },
+      "sources": [
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "id": "TUR:is-cells",
+      "name": "Islamic State cells in Türkiye",
+      "short": "IS cells",
+      "kind": "armed group",
+      "base": "Small clandestine networks that claim to act for a caliphate; no legal base",
+      "aim": "Attacks on police and, according to the state, on Christmas and New Year gatherings",
+      "status": "Killed three policemen in a gunfight in Yalova in December 2025; mass arrests followed",
+      "since": null,
+      "weight": 0,
+      "arms": 1,
+      "size": {
+        "value": 357,
+        "unit": "suspects detained in one day",
+        "year": 2025,
+        "source": 40
+      },
+      "sources": [
+        40
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "TUR:kurdish-question",
+      "title": "The state and the PKK: a peace that waits for its certificate",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The state and the governing alliance",
+          "actors": [
+            "TUR:presidency",
+            "TUR:akp",
+            "TUR:mhp",
+            "TUR:armed-forces"
+          ]
+        },
+        {
+          "name": "The PKK",
+          "actors": [
+            "TUR:pkk"
+          ]
+        },
+        {
+          "name": "The DEM Party",
+          "actors": [
+            "TUR:dem"
+          ]
+        },
+        {
+          "name": "Nationalist parties against the deal",
+          "actors": [
+            "TUR:iyi",
+            "TUR:victory"
+          ]
+        }
+      ],
+      "about": "A war that began in 1984 and killed about 40,000 people has stopped. The PKK says it has dissolved itself and left Türkiye; parliament voted a conditional amnesty in August 2026 by 467 votes of 592. The amnesty starts only when the National Security Council confirms that the weapons are in, and in November it did not. The PKK wants a formal role for its jailed leader first. Language rights, and the five cities and three districts still run by state trustees in place of elected DEM mayors, are the political half of the quarrel.",
+      "regions": [
+        "Diyarbakır",
+        "Mardin",
+        "Şırnak",
+        "Hakkâri",
+        "Van",
+        "Qandil and Gara, northern Iraq"
+      ],
+      "since": 1984,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [
+        {
+          "who": "PKK-linked networks in western Europe",
+          "iso3": null,
+          "side": 1,
+          "how": "Money raised among supporters; Europol describes part of these gifts and membership fees as extortion",
+          "source": 21
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1925,
+          "what": "The Sheikh Said revolt in the southeast was put down and its leaders were executed.",
+          "source": 20
+        },
+        {
+          "year": 1984,
+          "what": "The PKK began its armed campaign against the state.",
+          "source": 20
+        },
+        {
+          "year": 2015,
+          "what": "A ceasefire of two years broke down in July, and fighting moved into towns such as Cizre, Şırnak and Nusaybin; about 8,000 people were killed in Türkiye in the years that followed.",
+          "source": 89
+        },
+        {
+          "year": 2025,
+          "what": "The PKK announced its dissolution in May; some thirty fighters burned their weapons in a ceremony in July.",
+          "source": 16
+        }
+      ],
+      "triggers": [
+        "The Security Council refuses certification while the PKK holds on to Gara",
+        "A breakaway PKK command returns to arms",
+        "New trustees in place of elected DEM mayors",
+        "Fighting around Kurdish areas of Syria or Iran"
+      ],
+      "restraints": [
+        "A law passed by 467 of 592 deputies and a committee of five party groups to watch over it, though the New Party and İYİ stay out",
+        "The nationalist MHP itself opened the talks",
+        "The Kurdish-led force in Syria merged into the Syrian army in August 2026",
+        "Two dismissed DEM mayors were reinstated in December 2026"
+      ],
+      "settlement": "The arms are certified as handed in, prisoners and fighters come home under the amnesty, trustees leave the town halls, and Kurdish gains a place in schools and public services.",
+      "rupture": "Talks end without certification, a faction of the PKK resumes attacks from Iraq and in the cities, DEM is banned and the southeast returns to emergency rule.",
+      "share": 0.34,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.15,
+            "repress": 0.2,
+            "settle": 0.15
+          },
+          "high": {
+            "repress": 0.4,
+            "fight": 0.3,
+            "bargain": 0.2,
+            "campaign": 0.07,
+            "settle": 0.03
+          },
+          "because": "It passed the amnesty law and reinstated two mayors while keeping trustees in other towns; when talks failed in 2015 it answered with operations in the cities."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.6,
+            "settle": 0.15,
+            "campaign": 0.15,
+            "split": 0.1
+          },
+          "high": {
+            "fight": 0.35,
+            "bargain": 0.25,
+            "arm": 0.2,
+            "split": 0.2
+          },
+          "because": "It withdrew from Türkiye and burned some weapons but holds back the rest until its leader has a formal role; in 2015 it went back to war."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.4,
+            "protest": 0.05,
+            "settle": 0.05
+          },
+          "high": {
+            "protest": 0.45,
+            "campaign": 0.25,
+            "bargain": 0.25,
+            "split": 0.05
+          },
+          "because": "It has acted as messenger in every round of talks and answers dismissals of its mayors with marches and ballots."
+        },
+        {
+          "side": 3,
+          "low": {
+            "campaign": 0.9,
+            "protest": 0.1
+          },
+          "high": {
+            "campaign": 0.6,
+            "protest": 0.35,
+            "bargain": 0.05
+          },
+          "because": "İYİ deputies voted against the law and refused seats on the committee; the Victory Party calls the initiative a betrayal. Neither has used force."
+        }
+      ],
+      "sources": [
+        15,
+        17,
+        16,
+        19,
+        18,
+        20,
+        22,
+        70,
+        89
+      ]
+    },
+    {
+      "id": "TUR:power-2028",
+      "title": "The presidency and the opposition: courts, city halls and the 2028 vote",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The presidency and the People’s Alliance",
+          "actors": [
+            "TUR:presidency",
+            "TUR:akp",
+            "TUR:mhp"
+          ]
+        },
+        {
+          "name": "The New Party and the city halls it leads",
+          "actors": [
+            "TUR:new-party"
+          ]
+        }
+      ],
+      "about": "The opposition won Istanbul, Ankara and many other cities in 2024. Its candidate for president, the mayor of Istanbul, was jailed in March 2025; a court then removed the leadership of the main opposition party, and 91 deputies left to found the New Party. In October and November 2026 state trustees took over Halk TV and Sözcü TV, the last large opposition channels. The government says the courts act alone and pursue corruption and financial crime; the opposition and Human Rights Watch call it a campaign to choose the president’s rival. The president can run again only if 360 deputies call an early vote or the constitution changes.",
+      "regions": [
+        "Istanbul",
+        "Ankara",
+        "İzmir",
+        "Large cities of the west and south"
+      ],
+      "since": 2013,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2013,
+          "what": "The Gezi Park protests; several people were later convicted of organising them to overthrow the government, on charges Human Rights Watch calls baseless.",
+          "source": 10
+        },
+        {
+          "year": 2025,
+          "what": "The arrest of Istanbul’s mayor brought tens of thousands into the streets, the largest protests since 2013.",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "An Ankara court annulled the opposition’s party congress and put back its former leader; the party split in July.",
+          "source": 4
+        },
+        {
+          "year": 2026,
+          "what": "State trustees took over Halk TV in October and Sözcü TV in November; thousands rallied in Istanbul on 22 November.",
+          "source": 66
+        },
+        {
+          "year": 2026,
+          "what": "The mayor of İzmir, elected for the opposition, joined the AK Party in October. A New Party deputy counts 106 mayors who had done so since 2024.",
+          "source": 68
+        }
+      ],
+      "triggers": [
+        "The verdict in the Istanbul trial, which resumes on 4 January 2027",
+        "A vote in parliament to bring the 2028 election forward by a month or two, which would let the president run again",
+        "A disputed count in 2028",
+        "Another fall of the lira and of savings"
+      ],
+      "restraints": [
+        "Votes are still counted, and the opposition won Istanbul and many other cities in 2024",
+        "The New Party has kept to rallies and ballots",
+        "The government needs foreign money",
+        "The alliance is short of the 360 deputies it needs, so it has to bargain"
+      ],
+      "settlement": "An election on time with every candidate on the ballot, judges named by a council no party controls, jailed politicians released or retried, and a term limit both sides accept.",
+      "rupture": "The candidate is barred or the count is set aside; strikes and street fighting last for weeks in Istanbul and Ankara, and part of the police hesitates.",
+      "share": 0.31,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.35,
+            "repress": 0.45,
+            "bargain": 0.17,
+            "settle": 0.03
+          },
+          "high": {
+            "repress": 0.75,
+            "campaign": 0.1,
+            "bargain": 0.1,
+            "fight": 0.03,
+            "settle": 0.02
+          },
+          "because": "Mayors were arrested in waves from 2024 and others welcomed into the AK Party, trustees were put into two television channels, and social media were slowed for 42 hours from the day of the main arrest."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.65,
+            "protest": 0.22,
+            "bargain": 0.08,
+            "split": 0.05
+          },
+          "high": {
+            "protest": 0.65,
+            "campaign": 0.2,
+            "split": 0.08,
+            "bargain": 0.06,
+            "fight": 0.01
+          },
+          "because": "Its leaders held rallies across the country after the arrests, then founded a new party when the courts took the old one."
+        }
+      ],
+      "sources": [
+        2,
+        3,
+        9,
+        10,
+        12,
+        8,
+        14,
+        66,
+        65,
+        67,
+        68,
+        69
+      ]
+    },
+    {
+      "id": "TUR:wages-prices",
+      "title": "Wages against prices: unions, savers and the finance ministry",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The government and the employers",
+          "actors": [
+            "TUR:presidency",
+            "TUR:tisk"
+          ]
+        },
+        {
+          "name": "The union confederations",
+          "actors": [
+            "TUR:turk-is",
+            "TUR:disk"
+          ]
+        }
+      ],
+      "about": "Inflation is still about 30 percent and some 6.9 million workers earn the minimum wage. Türk-İş, the largest confederation, says the state and the employers outvote it on the wage commission, so it stays away. In September 2026 a chain of investment funds collapsed; more than 455,000 people have money in the 131 funds being liquidated, 678 people are under investigation, and the opposition asks who sold in time.",
+      "regions": [
+        "Istanbul",
+        "Kocaeli",
+        "Bursa",
+        "Ankara",
+        "Gaziantep"
+      ],
+      "since": 2021,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "Türk-İş boycotted the wage commission, which decided without it.",
+          "source": 33
+        },
+        {
+          "year": 2026,
+          "what": "The fund crash of September froze the savings of 455,758 investors; the central bank sold tens of billions of dollars to support the lira.",
+          "source": 84
+        },
+        {
+          "year": 2026,
+          "what": "An explosion at a steel plant in Aliağa killed nineteen workers on 9 November; about 700 people protested in the town the next day.",
+          "source": 75
+        },
+        {
+          "year": 2026,
+          "what": "Workers rallied against the wage commission in Istanbul at the end of November, and another rally was called in Ankara for December.",
+          "source": 33
+        }
+      ],
+      "triggers": [
+        "Fund victims receive a fraction of their savings when liquidation ends in March 2027",
+        "A run on the lira",
+        "Mass closures of textile and metal plants",
+        "Another deadly accident in a mine or steel mill"
+      ],
+      "restraints": [
+        "Yearly wage rises near the inflation rate: 30 percent for 2027",
+        "Unions divided between confederations",
+        "Limits on strikes and rallies",
+        "Subsidised loans and family support"
+      ],
+      "settlement": "Inflation in single digits, a wage commission with a neutral chair, and a compensation fund for small savers paid by those who sold early.",
+      "rupture": "A bank run follows the fund crash, factories stop, and strikes that ignore court bans meet the riot police across the industrial belt.",
+      "share": 0.09,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.35,
+            "repress": 0.15,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.4,
+            "repress": 0.4,
+            "campaign": 0.1,
+            "settle": 0.1
+          },
+          "because": "It raised the minimum wage by 27 and then 30 percent without the unions, paid fund savers a capped advance and tightened money again in November 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.35,
+            "protest": 0.2
+          },
+          "high": {
+            "protest": 0.65,
+            "bargain": 0.2,
+            "campaign": 0.1,
+            "split": 0.05
+          },
+          "because": "Türk-İş prefers an empty chair on the commission to a general strike; DİSK and its unions protest outside shops and factories."
+        }
+      ],
+      "sources": [
+        31,
+        32,
+        33,
+        29,
+        30,
+        83,
+        75,
+        86,
+        84
+      ]
+    },
+    {
+      "id": "TUR:mosque-republic",
+      "title": "One state mosque in a secular Republic: Alevis, women and private lives",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The Diyanet and the governing party",
+          "actors": [
+            "TUR:diyanet",
+            "TUR:akp"
+          ]
+        },
+        {
+          "name": "Alevi federations, women’s groups and the secular parties",
+          "actors": [
+            "TUR:alevi-federations",
+            "TUR:femicide-platform",
+            "TUR:chp",
+            "TUR:new-party"
+          ]
+        }
+      ],
+      "about": "The constitution calls the state secular, and the state runs the mosques, writes the sermon and teaches Sunni Islam in school. Alevi organisations want their cemevis recognised as places of worship; courts agreed, governments did not. Türkiye left the Istanbul Convention on violence against women in 2021. A bill the governing party is reported to plan for early 2027 would punish conduct “contrary to biological sex” with one to three years in prison. The quarrel is fought over school timetables, concerts and electricity bills.",
+      "regions": [
+        "Tunceli",
+        "Sivas",
+        "Malatya",
+        "Istanbul",
+        "İzmir",
+        "Hatay"
+      ],
+      "since": 1924,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1978,
+          "what": "Attacks on Alevis in Malatya, Maraş and Çorum killed hundreds in the years before the 1980 coup.",
+          "source": 27
+        },
+        {
+          "year": 1993,
+          "what": "Thirty-three people, most of them Alevi writers and artists, were killed in Sivas.",
+          "source": 3
+        },
+        {
+          "year": 2021,
+          "what": "The president took Türkiye out of the Istanbul Convention on violence against women by decree.",
+          "source": 11
+        },
+        {
+          "year": 2022,
+          "what": "The government created an agency for Alevi-Bektashi culture and cemevis without calling them places of worship.",
+          "source": 28
+        },
+        {
+          "year": 2026,
+          "what": "Police raids in 15 provinces led to legal action against 162 people and nine associations over LGBTQ+ activities.",
+          "source": 71
+        },
+        {
+          "year": 2026,
+          "what": "The state also turned on a Sunni community, the Süleymanlılar: more than 100 people were jailed and trustees put into 74 companies said to belong to it.",
+          "source": 72
+        }
+      ],
+      "triggers": [
+        "An attack on a cemevi or a concert, for example by Islamic State cells",
+        "A new constitution that weakens the word secular",
+        "Compulsory religious classes extended",
+        "A court case against a singer or cartoonist that fills the streets"
+      ],
+      "restraints": [
+        "Conservative and secular families live in the same cities and often the same buildings",
+        "Court rulings in favour of the cemevis",
+        "The largest parties need votes from both camps",
+        "Memory of 1978 and 1993"
+      ],
+      "settlement": "Cemevis become places of worship in law, religion classes become optional and the Diyanet serves every faith or none.",
+      "rupture": "An attack on an Alevi gathering is followed by reprisals between neighbourhoods, and police are accused of standing by.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.22,
+            "repress": 0.15,
+            "settle": 0.03
+          },
+          "high": {
+            "repress": 0.5,
+            "campaign": 0.35,
+            "bargain": 0.15
+          },
+          "because": "It funds mosques and religious schools and opened an Alevi agency under its own ministry, while prosecutors charge artists with obscenity and raid LGBTQ+ associations."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.65,
+            "bargain": 0.2,
+            "protest": 0.15
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.3,
+            "bargain": 0.08,
+            "split": 0.02
+          },
+          "because": "Alevi foundations won in Strasbourg and in Turkish courts over electricity bills, religion classes and recognition; women’s groups count the dead and campaign for the laws to be applied; the secular parties fight in parliament and at the ballot box."
+        }
+      ],
+      "sources": [
+        25,
+        26,
+        27,
+        10,
+        28,
+        71,
+        77,
+        72,
+        11
+      ]
+    },
+    {
+      "id": "TUR:barracks",
+      "title": "Loyalty in the barracks: the long shadow of 2016",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The presidency and the command it names",
+          "actors": [
+            "TUR:presidency",
+            "TUR:armed-forces"
+          ]
+        },
+        {
+          "name": "The Gülen movement",
+          "actors": [
+            "TUR:gulen"
+          ]
+        }
+      ],
+      "about": "The army overthrew governments in 1960 and 1980 and forced others out by memorandum in 1971 and 1997. On 15 July 2016 part of it tried again and failed; more than 300 people died. The state blames the Gülen movement, which denies it, and has since suspended or dismissed about 150,000 public employees. In 2025, 24,000 people were still on trial. Human Rights Watch calls many of these trials unfair.",
+      "regions": [
+        "Ankara",
+        "Istanbul",
+        "Air bases and garrisons"
+      ],
+      "since": 2013,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1960,
+          "what": "A military coup removed the government and a new constitution followed.",
+          "source": 13
+        },
+        {
+          "year": 1980,
+          "what": "The generals took power again; the constitution they left behind is still in force, much amended.",
+          "source": 13
+        },
+        {
+          "year": 1997,
+          "what": "The generals’ demands at a security council meeting brought down an Islamist prime minister without a shot, in what is called the post-modern coup.",
+          "source": 78
+        },
+        {
+          "year": 2016,
+          "what": "A coup attempt failed overnight; a purge of soldiers, judges and teachers followed.",
+          "source": 37
+        },
+        {
+          "year": 2025,
+          "what": "Five lieutenants were expelled for leading an oath to Atatürk and a secular Türkiye at their graduation.",
+          "source": 90
+        }
+      ],
+      "triggers": [
+        "Orders to fire on a crowd after a disputed election",
+        "A purge of secular officers",
+        "Defeat or heavy losses abroad",
+        "A long gap in the succession at the top"
+      ],
+      "restraints": [
+        "Commands were reorganised and are named by the president",
+        "Crowds and police stopped the last attempt",
+        "No party in parliament calls on the army",
+        "NATO membership"
+      ],
+      "settlement": "Trials end, people dismissed without proof get their jobs back, and promotions are decided by a board that parliament can question.",
+      "rupture": "Units refuse orders during a crisis over who won an election, and rival commands issue orders from Ankara and Istanbul.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.6,
+            "campaign": 0.35,
+            "bargain": 0.05
+          },
+          "high": {
+            "repress": 0.9,
+            "fight": 0.1
+          },
+          "because": "It has arrested and dismissed alleged members every year since 2016 and still blocks their accounts by the thousand."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.9,
+            "split": 0.1
+          },
+          "high": {
+            "campaign": 0.8,
+            "split": 0.2
+          },
+          "because": "Its remaining members are abroad, in prison or silent; it campaigns through media and courts outside Türkiye."
+        }
+      ],
+      "sources": [
+        37,
+        13,
+        10,
+        38,
+        79,
+        78,
+        90
+      ]
+    },
+    {
+      "id": "TUR:street-gangs",
+      "title": "The state and the new gangs of the outer districts",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Police, prosecutors and the interior ministry",
+          "actors": [
+            "TUR:presidency"
+          ]
+        },
+        {
+          "name": "The Daltons, the Caspers and their rivals",
+          "actors": [
+            "TUR:gangs"
+          ]
+        }
+      ],
+      "about": "Small, fast networks recruit minors over social media, send them on stolen motorcycles to shoot at shops and extort their owners; some leaders are abroad. The state declared 2026 the year of the fight against organised crime and drugs. Nine policemen were ordered detained over links to one gang; prosecutors say officials passed it police data on warrants, vehicles and wanted people.",
+      "regions": [
+        "Istanbul, outer districts",
+        "Ankara",
+        "İzmir",
+        "Mersin"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "In January police detained 117 people linked to the Caspers in 21 provinces; prosecutors had just indicted 223.",
+          "source": 35
+        },
+        {
+          "year": 2026,
+          "what": "In February nine police officers were among 17 suspects ordered detained over links to the gang.",
+          "source": 36
+        }
+      ],
+      "triggers": [
+        "A gang leader killed abroad",
+        "Youth unemployment after factory closures",
+        "An official exposed as a protector",
+        "Cheap drones or machine-made weapons on the market"
+      ],
+      "restraints": [
+        "Large police and gendarmerie forces with a clear order",
+        "Extradition requests to European states",
+        "Gangs that fight each other before they fight the state"
+      ],
+      "settlement": "Schools and jobs reach the districts where boys are recruited, leaders are extradited and officials who passed on police data are convicted.",
+      "rupture": "Gangs buy judges and district politicians, and shootings become part of election campaigns.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.8,
+            "campaign": 0.2
+          },
+          "high": {
+            "repress": 0.9,
+            "fight": 0.1
+          },
+          "because": "It answered organised crime of every kind with nearly two thousand operations in ten months and seizures worth 60 billion lira."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.45,
+            "fight": 0.4,
+            "split": 0.15
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.25,
+            "split": 0.15
+          },
+          "because": "They live from shootings and extortion and break into rival groups when leaders are caught."
+        }
+      ],
+      "sources": [
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "id": "TUR:syrians",
+      "title": "Two million Syrians: go home, stay, or be hired",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The interior ministry and firms that need workers",
+          "actors": [
+            "TUR:presidency",
+            "TUR:tisk"
+          ]
+        },
+        {
+          "name": "Parties that campaign for full return",
+          "actors": [
+            "TUR:victory",
+            "TUR:iyi"
+          ]
+        }
+      ],
+      "about": "Türkiye took in up to 3.7 million Syrians. Since the fall of the Assad government in December 2024 about 783,000 have gone back, and some 2.2 million remain. The interior minister wants to end their protected status; factory owners ask him to leave them their workers. Rights groups document forced returns, which the state denies.",
+      "regions": [
+        "Gaziantep",
+        "Hatay",
+        "Kilis",
+        "Istanbul",
+        "Kayseri",
+        "Şanlıurfa"
+      ],
+      "since": 2011,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2024,
+          "what": "In July crowds in Kayseri attacked shops and cars of Syrians; a 17-year-old Syrian boy was killed in Antalya.",
+          "source": 11
+        }
+      ],
+      "triggers": [
+        "Protected status ended without a replacement",
+        "A new war in Syria or Iran that sends people to the border",
+        "A crime blamed on refugees during a slump",
+        "An election campaign built on expulsion"
+      ],
+      "restraints": [
+        "Returns since December 2024 have taken pressure off",
+        "Employers in industry depend on Syrian labour",
+        "Children born and schooled in Türkiye"
+      ],
+      "settlement": "Those who wish go home with help, those who work or were born in Türkiye get residence or citizenship, and employers pay them the legal wage.",
+      "rupture": "Riots against migrants spread from one city to ten, and mass expulsions start under emergency rules.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.3,
+            "repress": 0.2
+          },
+          "high": {
+            "repress": 0.6,
+            "bargain": 0.3,
+            "campaign": 0.1
+          },
+          "because": "It took refugees in from 2011, organised returns after 2016 and now weighs labour needs against votes."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.9,
+            "protest": 0.1
+          },
+          "high": {
+            "campaign": 0.7,
+            "protest": 0.3
+          },
+          "because": "They have made return an election theme since the war in Syria; riots in 2024 came from crowds, not from party orders."
+        }
+      ],
+      "sources": [
+        41,
+        11,
+        10,
+        24,
+        34
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "GRC",
+      "about": "Sea borders, islands and airspace in the Aegean, and the Libya deal; a Turkish missile boat reportedly tried to stop a cable ship between Kos and Astypalaia in May 2026, and Athens trains at sea with Israel.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 42
+    },
+    {
+      "iso3": "CYP",
+      "about": "Turkish troops hold the north, which only Ankara recognises as a state; talks about talks continue and two new crossings were agreed in December 2026.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 45
+    },
+    {
+      "iso3": "ISR",
+      "about": "Rival roles in Syria and at sea: Ankara backs the government in Damascus, and in August 2026 Israel bombed a Syrian airbase where it said Türkiye wanted a presence. The Israeli government that took office in December still backs the front with Greece and Cyprus.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 44
+    },
+    {
+      "iso3": "ARM",
+      "about": "No diplomatic relations and a border shut since 1993; trade by rail began in December 2026 and both sides say the crossings are ready.",
+      "rung": 0,
+      "trend": "easing",
+      "source": 46
+    },
+    {
+      "iso3": "SYR",
+      "about": "Turkish troops and allied fighters in the north, refugees, and the place of the Kurdish-led force that dissolved into the Syrian army in August 2026.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 22
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.9,
+    "coup": 0.85,
+    "autocracy": 1.45,
+    "growth": 1,
+    "because": "The PKK war, the usual source of large violence, is winding down under a law most parties voted for, though it is not certified and earlier truces failed. The army removed governments in 1960, 1971, 1980 and 1997 and part of it tried in 2016, but it was purged and put under presidential command. A jailed rival, a party remade by a court and opposition television under trustees point to further closure, against a habit of high turnout and contested local elections. Industry and exports are strong; 30 percent inflation, the fund crash and 1.42 children per woman pull the other way."
+  },
+  "economy": {
+    "engines": [
+      "Cars, appliances, textiles and steel sold mainly to Europe",
+      "Drones, ships and missiles for export",
+      "Tourism and construction firms working abroad",
+      "Transit routes: rail, pipelines and Istanbul’s airports",
+      "Fast growth of solar and wind power"
+    ],
+    "weakSpots": [
+      "Inflation near 30 percent and a lira held up by reserves that fell by 51.5 billion dollars from September to November 2026",
+      "Savings lost in the investment-fund crash of September 2026",
+      "Imported oil and gas",
+      "Risk of exclusion from European “Made in Europe” rules",
+      "A birth rate of 1.42 and falling groundwater",
+      "Istanbul, the economic centre, beside an unbroken fault, and a south still marked by the earthquakes of 2023"
+    ]
+  },
+  "threads": [
+    {
+      "id": "TUR:arms-certified",
+      "title": "The PKK’s disarmament is certified",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The National Security Council certified that the PKK had handed in its weapons, and the amnesty began",
+      "aside": "The end of the war appeared in the Official Gazette between a tender for road salt and the appointment of a deputy director.",
+      "earliest": 2027,
+      "latest": 2033,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "quits": [
+        "TUR:pkk"
+      ],
+      "today": "The amnesty law of August 2026 waits for a finding by the National Security Council, which met on 26 November 2026 without making it.",
+      "sources": [
+        17,
+        15,
+        19
+      ]
+    },
+    {
+      "id": "TUR:armenia-gate",
+      "title": "The border with Armenia opens",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The gate at Alican opened and the road from Iğdır ran on into Armenia",
+      "aside": "Both governments had announced that preparations were complete, and then took some time to admire them.",
+      "earliest": 2027,
+      "latest": 2034,
+      "chance": 0.72,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The land border has been closed since 1993. In November 2026 the transport minister called the road and rail crossings ready, and in December a first load of Turkish cement reached Armenia by train.",
+      "sources": [
+        46,
+        47
+      ]
+    },
+    {
+      "id": "TUR:moon",
+      "title": "A Turkish spacecraft reaches the Moon",
+      "kind": "science",
+      "tone": "good",
+      "headline": "A Turkish spacecraft reached the surface of the Moon",
+      "aside": "It arrived with some force, which the agency noted had been in the plan.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Turkish Space Agency plans its first lunar mission and is building a spaceport in Somalia.",
+      "sources": [
+        53
+      ]
+    },
+    {
+      "id": "TUR:halki",
+      "title": "The Halki seminary reopens",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The seminary on Heybeliada enrolled its first students since it was closed in the last century",
+      "aside": "The classrooms had been kept dusted throughout, which made the inspection the shortest part of the negotiation.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Orthodox school has been shut since 1971. In June 2026 the president told officials to resume talks on reopening it; no date was set.",
+      "sources": [
+        56,
+        25
+      ]
+    },
+    {
+      "id": "TUR:f35",
+      "title": "The S-400s leave and the F-35s come",
+      "kind": "conflict",
+      "tone": "neutral",
+      "headline": "The first F-35s landed in Türkiye after the last Russian S-400 battery had left",
+      "aside": "The missiles had spent more years in negotiation than on alert.",
+      "earliest": 2028,
+      "latest": 2038,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "In December 2026 the American president said Türkiye could buy the F-35 after agreeing to give up its Russian S-400s; sanctions and a wary Congress remain.",
+      "sources": [
+        48,
+        49
+      ]
+    },
+    {
+      "id": "TUR:civilian-constitution",
+      "title": "A constitution the generals did not write",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Voters approved a new constitution to replace the one left by the generals",
+      "aside": "Agreement on the first four articles took one afternoon in committee, and the wording of the preamble took the rest of the year.",
+      "earliest": 2027,
+      "latest": 2042,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The constitution of 1982 dates from military rule. The president and the speaker of parliament ask for a new one; the governing alliance lacks the votes to pass it alone.",
+      "sources": [
+        13,
+        2
+      ]
+    },
+    {
+      "id": "TUR:akkuyu-four",
+      "title": "All four reactors run at Akkuyu",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The fourth reactor at Akkuyu joined the grid",
+      "aside": "The first one had been opened so often that the fourth was switched on with a press release.",
+      "earliest": 2030,
+      "latest": 2043,
+      "chance": 0.55,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "Rosatom is building four reactors on the Mediterranean coast under a deal of 2010. The first was due in 2023; it was still being tested with dummy fuel in November 2026, and Rosatom now speaks of power in early 2027.",
+      "sources": [
+        54,
+        73
+      ]
+    },
+    {
+      "id": "TUR:faw-railway",
+      "title": "Freight trains from the Gulf",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "The first freight train from the Gulf port of Faw crossed into Türkiye at Ovaköy",
+      "aside": "The leading container held furniture for a customer who had moved house twice since ordering it.",
+      "earliest": 2031,
+      "latest": 2050,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar",
+        "debt"
+      ],
+      "today": "The Development Road would link Iraq’s port of Faw to the Turkish border by about 1,200 kilometres of rail; it was unveiled in 2023 at a cost of 20 billion dollars.",
+      "sources": [
+        62
+      ]
+    },
+    {
+      "id": "TUR:kanal-dropped",
+      "title": "Kanal Istanbul is given up",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "Kanal Istanbul was struck from the national plan and its route handed to farmers and a park",
+      "aside": "It had been announced, approved and inaugurated; only the water was missing.",
+      "earliest": 2029,
+      "latest": 2052,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "boom"
+      ],
+      "today": "A foundation was laid in 2021 for a 45-kilometre canal west of Istanbul. In 2025 the minister said it was not on the agenda and not abandoned either.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "TUR:istanbul-olympics",
+      "title": "The Olympic Games come to Istanbul",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "The Olympic Games opened in Istanbul, with rowers leaving from Asia and finishing in Europe",
+      "aside": "The first final was held up by a tanker, as every sailor on the Bosphorus had told the organisers it would be.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.22,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "cycle": "Summer Olympics",
+      "prize": "host of the Summer Olympics",
+      "today": "In October 2026 Türkiye was one of seven countries in talks for the Games of 2036; the International Olympic Committee expects to name its shortlist in March 2027.",
+      "sources": [
+        57
+      ]
+    },
+    {
+      "id": "TUR:cemevi-law",
+      "title": "Cemevis become places of worship in law",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Parliament recognised the cemevis of the Alevis as places of worship",
+      "aside": "The electricity company, which had already lost that argument in Strasbourg, was the first to update its forms.",
+      "earliest": 2028,
+      "latest": 2056,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "coup"
+      ],
+      "today": "Alevi houses of worship are treated as cultural sites despite rulings by the Supreme Court of Appeals and the European Court of Human Rights.",
+      "sources": [
+        25,
+        26
+      ]
+    },
+    {
+      "id": "TUR:kurdish-schools",
+      "title": "State schools teach in Kurdish",
+      "kind": "society",
+      "tone": "good",
+      "headline": "State schools in Diyarbakır and Van began to teach mathematics and history in Kurdish",
+      "aside": "Eleven commissions had approved the textbook; the pupils found the misprints in one morning.",
+      "earliest": 2033,
+      "latest": 2066,
+      "chance": 0.25,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The DEM Party asks for laws that protect Kurdish identity and language as the PKK disarms; the government has given no timetable.",
+      "sources": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "TUR:cyprus-deal",
+      "title": "Cyprus votes for one roof",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Both communities of Cyprus voted for a federation and the Turkish garrison began to go home",
+      "aside": "The joint government’s first dispute was over the buffer zone, which by then had become the best nature reserve on the island.",
+      "earliest": 2031,
+      "latest": 2062,
+      "chance": 0.17,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In December 2026 the two Cypriot leaders agreed to open two more crossing points; no date was set for full negotiations.",
+      "sources": [
+        45
+      ]
+    },
+    {
+      "id": "TUR:eu-talks-closed",
+      "title": "The membership talks with the EU are closed",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Türkiye and the European Union closed the membership talks and signed a trade and defence pact instead",
+      "aside": "The negotiators on both sides received medals, chiefly for attendance.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Ankara still asks for membership, visa-free travel and an updated customs union. In December 2026 its president threatened to retaliate if “Made in Europe” rules shut Turkish factories out.",
+      "sources": [
+        50,
+        88
+      ]
+    },
+    {
+      "id": "TUR:konya-beet",
+      "title": "The wells of Konya are sealed",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Farmers on the Konya plain lifted their last irrigated sugar beet and the deep wells were sealed",
+      "aside": "Chickpeas and solar panels took over the fields; neither had asked for a well.",
+      "earliest": 2040,
+      "latest": 2068,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Groundwater under Türkiye’s grain basin is falling and about twenty large sinkholes open there each year.",
+      "sources": [
+        59,
+        60
+      ]
+    },
+    {
+      "id": "TUR:first-shrinking",
+      "title": "The first year with fewer people",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The population of Türkiye fell for the first time since the Republic began to count it",
+      "aside": "Ministers had asked for bigger families at every wedding they attended; the couples had thanked them and asked about the rent.",
+      "earliest": 2036,
+      "latest": 2062,
+      "chance": 0.8,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "people",
+          "under": 1,
+          "against": 1,
+          "first": true
+        }
+      ],
+      "today": "The fertility rate fell to 1.42 children per woman in 2025. The statistics office expects the peak in the 2050s, or in 2044 if births keep falling.",
+      "sources": [
+        51,
+        52
+      ]
+    },
+    {
+      "id": "TUR:party-closed",
+      "title": "A party in parliament is closed by a court",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "The Constitutional Court closed a party that held seats in parliament",
+      "aside": "Its deputies had registered a new one the week before, under a name the printers already had in type.",
+      "earliest": 2027,
+      "latest": 2050,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [],
+      "today": "The generals banned every party after the coup of 1980. In May 2026 a court in Ankara removed the leadership of the largest opposition party, though it did not close it.",
+      "sources": [
+        4,
+        3
+      ]
+    },
+    {
+      "id": "TUR:lake-tuz",
+      "title": "Lake Tuz does not come back",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Lake Tuz failed to refill for a tenth winter and was struck from the register of lakes",
+      "aside": "The register kept the entry, with a note, in case of rain.",
+      "earliest": 2050,
+      "latest": 2090,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Climate change and heavy irrigation dried Lake Tuz out completely for a time in October 2021.",
+      "sources": [
+        60,
+        59,
+        81
+      ]
+    },
+    {
+      "id": "TUR:aegean-line",
+      "title": "A court draws the line in the Aegean",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Türkiye and Greece accepted a court’s line through the Aegean",
+      "aside": "Each government told its voters that it had won, and for once the map was detailed enough to allow it.",
+      "earliest": 2050,
+      "latest": 2096,
+      "chance": 0.22,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Libya’s eastern parliament ratified a sea-border deal with Türkiye in October 2026 that Greece, Cyprus and Egypt reject; a Turkish boat had confronted a cable ship near Kos in May.",
+      "sources": [
+        42,
+        43
+      ]
+    },
+    {
+      "id": "TUR:sermon",
+      "title": "The state stops writing the sermon",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The Directorate of Religious Affairs stopped writing the Friday sermon and let each mosque choose its own",
+      "aside": "Attendance rose slightly, which both sides of the argument took as proof.",
+      "earliest": 2062,
+      "latest": 2100,
+      "chance": 0.2,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "A state directorate runs some 89,000 mosques and writes the sermon read in all of them each Friday.",
+      "sources": [
+        25
+      ]
+    },
+    {
+      "id": "TUR:recruiting-abroad",
+      "title": "Türkiye recruits its own guest workers",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Ankara opened recruitment offices abroad to staff care homes, orchards and building sites",
+      "aside": "The brochure promised lessons in Turkish and a short stay; archivists traced the wording to a German one of 1961.",
+      "earliest": 2064,
+      "latest": 2096,
+      "chance": 0.35,
+      "needs": [
+        "ageing"
+      ],
+      "stops": [
+        "slump",
+        "robots"
+      ],
+      "today": "The interior minister says industry already relies on Syrian workers, while births have fallen well below replacement.",
+      "sources": [
+        41,
+        51
+      ]
+    },
+    {
+      "id": "TUR:hasankeyf",
+      "title": "Hasankeyf comes out of the water",
+      "kind": "climate",
+      "tone": "neutral",
+      "headline": "The Tigris reservoir fell so low that the drowned town of Hasankeyf stood on dry land again",
+      "aside": "The dam had been designed for the needs of a few decades; the town had ten thousand years’ practice in waiting.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.18,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The Ilısu Dam was built on the Tigris despite protests at home and abroad; by April 2020 its reservoir had covered the whole of the old town of Hasankeyf.",
+      "sources": [
+        61,
+        80
+      ]
+    },
+    {
+      "id": "TUR:caves",
+      "title": "Cappadocia goes back underground for the summer",
+      "kind": "climate",
+      "tone": "neutral",
+      "headline": "Three underground towns in Cappadocia reopened as summer quarters for residents escaping the heat",
+      "aside": "The heritage board approved everything except the air conditioning, which nobody had asked for.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.12,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In December 2026 researchers began recording how residents used Cappadocia’s underground towns in living memory, before they became museums.",
+      "sources": [
+        64
+      ]
+    },
+    {
+      "id": "TUR:world-cup",
+      "title": "Türkiye wins the World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Türkiye won the World Cup and nobody went to work until Thursday",
+      "aside": "Istanbul’s three great clubs each published a statement showing that the scorer had really been theirs.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.08,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "cycle": "football World Cup",
+      "prize": "winner of the football tournament",
+      "today": "Türkiye’s best is third place in 2002; it went out in the group stage in 2026. At home a betting scandal runs through the game: 371 referees held betting accounts, 1,024 players were referred for discipline and a federation board member was jailed pending trial in December 2026.",
+      "sources": [
+        63,
+        87,
+        74
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Next Turkish parliamentary election (current seats by party)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Next_Turkish_parliamentary_election",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "2023 Turkish parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2023_Turkish_parliamentary_election",
+      "date": "2026-05-19"
+    },
+    {
+      "title": "Explainer: When are Turkey’s next elections, and can Erdogan run again?",
+      "publisher": "Reuters via Al-Monitor",
+      "url": "https://al-monitor.com/originals/2026/07/explainer-when-are-turkeys-next-elections-and-can-erdogan-run-again",
+      "date": "2026-07-21"
+    },
+    {
+      "title": "Turkey’s CHP Splits. Can The New Party Beat Erdoğan?",
+      "publisher": "Rosa Luxemburg Stiftung",
+      "url": "https://www.rosalux.de/en/news/id/55198/turkeys-chp-splits-can-the-new-party-beat-erdogan",
+      "date": "2026-08-27"
+    },
+    {
+      "title": "Republican People’s Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Republican_People%27s_Party",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Major political parties in Türkiye explained",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/politics/major-political-parties-in-turkiye-explained/news",
+      "date": "2026-09"
+    },
+    {
+      "title": "Polls show Türkiye’s AK Party stands strong despite opposition change",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/politics/elections/polls-show-turkiyes-ak-party-stands-strong-despite-opposition-change",
+      "date": "2026-12"
+    },
+    {
+      "title": "Erdoğan trails every major opposition rival in run-off scenarios",
+      "publisher": "EUalive",
+      "url": "https://eualive.net/erdogan-trails-every-major-opposition-rival-in-run-off-scenarios/",
+      "date": "2026-08-21"
+    },
+    {
+      "title": "Bahçeli calls early 2028 vote for Erdoğan to run again",
+      "publisher": "Hürriyet Daily News",
+      "url": "https://www.hurriyetdailynews.com/bahceli-calls-early-2028-vote-for-erdogan-to-run-again-227794",
+      "date": "2026-10-06"
+    },
+    {
+      "title": "Prosecutor delivers final opinion, seeks 377 years for İmamoğlu",
+      "publisher": "Hürriyet Daily News",
+      "url": "https://www.hurriyetdailynews.com/prosecutor-delivers-final-opinion-seeks-377-years-for-imamoglu-230870",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "World Report 2026: Türkiye",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2026/country-chapters/turkiye",
+      "date": "2026"
+    },
+    {
+      "title": "World Report 2025: Türkiye",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2025/country-chapters/turkiye",
+      "date": "2025"
+    },
+    {
+      "title": "Jailed Erdoğan rival likens his prosecution to Brazil’s case against Lula",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/17/jailed-erdogan-rival-likens-his-prosecution-to-brazils-case-against-lula/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Erdoğan calls for new constitution to prove democracy matured",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/politics/legislation/erdogan-calls-for-new-constitution-to-prove-democracy-matured",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Izmir back to form as western Turkish city’s mayor changes party",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/politics/izmir-back-to-form-as-western-turkish-citys-mayor-changes-party/news",
+      "date": "2026-12"
+    },
+    {
+      "title": "Turkey’s Kurdish peace process moves to implementation: What to know and what’s next",
+      "publisher": "Al-Monitor",
+      "url": "https://al-monitor.com/originals/2026/08/turkeys-kurdish-peace-process-moves-implementation-what-know-and-whats-next",
+      "date": "2026-08"
+    },
+    {
+      "title": "PKK co-founder says peace process hinges on formal role for Ocalan",
+      "publisher": "Rudaw",
+      "url": "https://rudaw.net/english/categories/turkey/1080592",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Parliament sets up committee to monitor Kurdish peace process",
+      "publisher": "bianet",
+      "url": "https://bianet.org/haber/parliament-sets-up-committee-to-monitor-kurdish-peace-process-326066",
+      "date": "2026-12"
+    },
+    {
+      "title": "Turkey reinstates two Kurdish mayors in unprecedented move amid peace process",
+      "publisher": "bianet",
+      "url": "https://bianet.org/haber/turkey-reinstates-two-kurdish-mayors-in-unprecedented-move-amid-peace-process-326252",
+      "date": "2026-12"
+    },
+    {
+      "title": "Türkiye ponders place for PKK leadership as terror-free plan advances",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/politics/war-on-terror/turkiye-ponders-place-for-pkk-leadership-as-terror-free-plan-advances",
+      "date": "2026-12"
+    },
+    {
+      "title": "Kurdish–Turkish conflict",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kurdish%E2%80%93Turkish_conflict",
+      "date": "2026-11-21"
+    },
+    {
+      "title": "Kurdistan Workers’ Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kurdistan_Workers%27_Party",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Kurdish-led SDF announces dissolution after merging with Syria’s military",
+      "publisher": "Al Jazeera",
+      "url": "https://aljazeera.com/news/2026/8/25/kurdish-led-forces-in-syria-dissolve-after-merging-with-the-army",
+      "date": "2026-08-25"
+    },
+    {
+      "title": "Nationalist Movement Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nationalist_Movement_Party",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Far-right leader seeks alliance with Turkish main opposition CHP",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/politics/far-right-leader-seeks-alliance-with-turkish-main-opposition-chp/news",
+      "date": "2026"
+    },
+    {
+      "title": "2023 Report on International Religious Freedom: Turkey",
+      "publisher": "U.S. Department of State",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/turkey/",
+      "date": "2024"
+    },
+    {
+      "title": "Türkiye: Situation of Alevis (response to information request 458507)",
+      "publisher": "Immigration and Refugee Board of Canada",
+      "url": "https://irb-cisr.gc.ca/en/country-information/rir/Pages/index.aspx?doc=458507&pls=1",
+      "date": "2021"
+    },
+    {
+      "title": "Alevism",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alevism",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Türkiye establishes Cemevi Presidency to address Alevi citizens’ problems",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/politics/legislation/turkiye-establishes-cemevi-presidency-to-address-alevi-citizens-problems",
+      "date": "2022"
+    },
+    {
+      "title": "Turkey’s funds crash three months on: economy troubled but Erdogan rides storm",
+      "publisher": "bne IntelliNews",
+      "url": "https://www.intellinews.com/turkeys-funds-crash-three-months-on-economy-troubled-but-erdogan-rides-storm/",
+      "date": "2026-12"
+    },
+    {
+      "title": "CBRT reserves at 2.5-year low as physical gold holdings drop sharply",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/business/economy/cbrt-reserves-at-25-year-low-as-physical-gold-holdings-drop-sharply",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Türkiye hikes minimum wage for 2027 by 30%",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/business/economy/turkiye-hikes-minimum-wage-for-2027-by-30",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Türkiye opens 2027 minimum wage talks without labor representation",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/business/economy/turkiye-opens-2027-minimum-wage-talks-without-labor-representation",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Minimum wage committee established without workers: Workers take to the streets",
+      "publisher": "BirGün",
+      "url": "https://www.birgun.net/haber/minimum-wage-committee-established-without-workers-workers-take-to-the-streets-751026",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Nearly 9,500 gang members caught in 2026, minister says",
+      "publisher": "Hürriyet Daily News",
+      "url": "https://www.hurriyetdailynews.com/nearly-9-500-gang-members-caught-in-2026-minister-says-229535",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Turkey detains 117 in operation against İstanbul youth gang",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/01/09/turkey-detains-117-in-operation-against-istanbul-youth-gang/",
+      "date": "2026-01-09"
+    },
+    {
+      "title": "Casper in handcuffs: 9 police officers detained over links to Turkish gang",
+      "publisher": "Türkiye Today",
+      "url": "https://www.turkiyetoday.com/nation/casper-in-handcuffs-9-police-officers-detained-over-links-to-turkish-gang-3214797",
+      "date": "2026-02-19"
+    },
+    {
+      "title": "2016 Turkish coup d’état attempt",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2016_Turkish_coup_d%27%C3%A9tat_attempt",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Turkey blocks 3,247 social media accounts in 2 months over alleged Gülen links",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/18/turkey-blocks-3247-social-media-accounts-in-2-months-over-alleged-gulen-links/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Armed forces personnel, total: Türkiye (IISS data)",
+      "publisher": "World Bank",
+      "url": "https://api.worldbank.org/v2/country/TUR/indicator/MS.MIL.TOTL.P1?format=json&mrnev=1",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Turkish police detain 357 suspects in raids against the Islamic State group",
+      "publisher": "Associated Press via NBC News",
+      "url": "https://www.nbcnews.com/world/middle-east/turkish-police-detain-357-suspects-raids-islamic-state-group-rcna251589",
+      "date": "2025-12-30"
+    },
+    {
+      "title": "Turkish interior minister calls for ending temporary protection status for Syrians",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/18/turkish-interior-minister-calls-for-ending-temporary-protection-status-for-syrians/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Israel, Greece, and Cyprus deepen maritime partnerships amid tensions with Turkey",
+      "publisher": "FDD’s Long War Journal",
+      "url": "https://www.longwarjournal.org/archives/2026/12/israel-greece-and-cyprus-deepen-maritime-partnerships-amid-tensions-with-turkey.php",
+      "date": "2026-12"
+    },
+    {
+      "title": "Türkiye hails Libya maritime deal as EU, Greece object",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/politics/news-analysis/turkiye-hails-libya-maritime-deal-as-eu-greece-object",
+      "date": "2026-10"
+    },
+    {
+      "title": "Israel’s new foreign minister backs closer ties with Cyprus, Greece amid tensions with Turkey",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/21/israels-new-foreign-minister-backs-closer-ties-with-cyprus-greece-amid-tensions-with-turkey/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Leaders agree two new crossings at final Guterres meeting",
+      "publisher": "Cyprus Mail",
+      "url": "https://cyprus-mail.com/2026/12/11/leaders-agree-two-new-crossings-at-final-guterres-meeting",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Türkiye says preparations complete to reopen border crossings with Armenia",
+      "publisher": "Hürriyet Daily News",
+      "url": "https://www.hurriyetdailynews.com/turkiye-says-preparations-complete-to-reopen-border-crossings-with-armenia-229283",
+      "date": "2026-11"
+    },
+    {
+      "title": "Turkish company makes first direct shipment to Armenia via railway",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/business/transportation/turkish-company-makes-first-direct-shipment-to-armenia-via-railway",
+      "date": "2026-12"
+    },
+    {
+      "title": "Trump says US can now sell F-35 fighter jets to Turkey",
+      "publisher": "Turkish Minute (AFP)",
+      "url": "https://turkishminute.com/2026/12/14/trump-says-us-can-now-sell-f-35-fighter-jets-to-turkey/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Türkiye charts 5-stage path to F-35 return via S-400 transfer deal",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/politics/diplomacy/turkiye-charts-5-stage-path-to-f-35-return-via-s-400-transfer-deal",
+      "date": "2026-12"
+    },
+    {
+      "title": "EU’s blind spot: 'Made in Europe’ without Türkiye",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/opinion/columns/eus-blind-spot-made-in-europe-without-turkiye",
+      "date": "2026-12"
+    },
+    {
+      "title": "Türkiye’s fertility rate drops to 1.42 as births keep falling",
+      "publisher": "Daily Sabah (TurkStat data)",
+      "url": "https://www.dailysabah.com/turkiye/turkiyes-fertility-rate-drops-to-142-as-births-keep-falling/news",
+      "date": "2026-05"
+    },
+    {
+      "title": "Türkiye’s population expected to diminish below 77 million by 2100",
+      "publisher": "Daily Sabah (TurkStat projections)",
+      "url": "https://www.dailysabah.com/turkiye/turkiyes-population-expected-to-diminish-below-77-million-by-2100/news",
+      "date": "2024"
+    },
+    {
+      "title": "Türkiye plans first lunar mission, new satellite launches",
+      "publisher": "Hürriyet Daily News",
+      "url": "https://www.hurriyetdailynews.com/turkiye-plans-first-lunar-mission-new-satellite-launches-230514",
+      "date": "2026-12"
+    },
+    {
+      "title": "Unit 1 at Türkiye’s 1st nuclear power plant undergoes final checks",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/business/energy/unit-1-at-turkiyes-1st-nuclear-power-plant-undergoes-final-checks/amp",
+      "date": "2026"
+    },
+    {
+      "title": "'Kanal Istanbul’ project delayed but 'not abandoned’ says Turkey amid environmental concerns",
+      "publisher": "Baird Maritime (Reuters)",
+      "url": "https://www.bairdmaritime.com/story/marine-projects/marine-infrastructure/kanal-istanbul-project-delayed-but-not-abandoned-says-turkey-amid-environmental-concerns",
+      "date": "2025-05-02"
+    },
+    {
+      "title": "Erdogan orders talks to reopen Orthodox Christian seminary in Turkey, a focus for Trump",
+      "publisher": "Reuters via Al-Monitor",
+      "url": "https://www.al-monitor.com/originals/2026/06/erdogan-orders-talks-reopen-orthodox-christian-seminary-turkey-focus-trump",
+      "date": "2026-06-21"
+    },
+    {
+      "title": "Türkiye among 7 battling for 2036 Olympic hosting rights",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/sports/turkiye-among-7-battling-for-2036-olympic-hosting-rights/news",
+      "date": "2026-10"
+    },
+    {
+      "title": "Study maps three Marmara quake scenarios near Istanbul",
+      "publisher": "Hürriyet Daily News",
+      "url": "https://www.hurriyetdailynews.com/study-maps-three-marmara-quake-scenarios-near-istanbul-230395",
+      "date": "2026-12"
+    },
+    {
+      "title": "Massive sinkholes open up across Türkiye as it struggles with drought and climate change",
+      "publisher": "United Nations University (INWEH)",
+      "url": "https://unu.edu/inweh/article/massive-sinkholes-open-across-turkiye-it-struggles-drought-and-climate-change",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Spain, Türkiye join forces to study sinkholes in Central Anatolia",
+      "publisher": "Hürriyet Daily News",
+      "url": "https://hurriyetdailynews.com/spain-turkiye-join-forces-to-study-sinkholes-in-central-anatolia-213649",
+      "date": "2025"
+    },
+    {
+      "title": "Turkey’s Dam-Building Spree Continues, At Steep Ecological Cost",
+      "publisher": "Yale Environment 360",
+      "url": "https://e360.yale.edu/features/turkeys-dam-building-spree-continues-at-steep-ecological-cost",
+      "date": "2019"
+    },
+    {
+      "title": "Türkiye foresees over $78B investment under Development Road project",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/business/economy/turkiye-foresees-over-78b-investment-under-development-road-project",
+      "date": "2026"
+    },
+    {
+      "title": "Betting scandal reaches Turkish football’s upper echelons",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/sports/football/betting-scandal-reaches-turkish-footballs-upper-echelons",
+      "date": "2026-12"
+    },
+    {
+      "title": "Cappadocia project to explore daily life in underground cities",
+      "publisher": "Daily Sabah",
+      "url": "https://www.dailysabah.com/life/history/cappadocia-project-to-explore-daily-life-in-underground-cities",
+      "date": "2026-12"
+    },
+    {
+      "title": "Halk TV",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Halk_TV",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Sözcü",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/S%C3%B6zc%C3%BC",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Mayor of opposition stronghold İzmir joins Erdoğan’s AKP",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/10/07/mayor-of-opposition-stronghold-izmir-joins-erdogans-akp/",
+      "date": "2026-10-07"
+    },
+    {
+      "title": "46 mln people in Turkey no longer governed by mayors they elected: main opposition",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/21/46-mln-people-in-turkey-no-longer-governed-by-mayors-they-elected-main-opposition/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Next Turkish presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Next_Turkish_presidential_election",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Kurdish mayor welcomes CHP’s role in peace commission amid main opposition boycott",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/21/kurdish-mayor-welcomes-chps-role-in-peace-commission-amid-main-opposition-boycott/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Turkey’s ruling party plans prison terms targeting LGBTQ+ people: report",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/14/turkeys-ruling-party-plans-prison-terms-targeting-lgbtq-people-report/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "38 more detention warrants issued in crackdown on Süleymanlılar religious community",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/22/38-more-detention-warrants-issued-in-crackdown-on-suleymanlilar-religious-community/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Leaked documents reveal delays, equipment shortages at Turkey’s Russian-built nuclear plant: report",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/21/leaked-documents-reveal-delays-equipment-shortages-at-turkeys-russian-built-nuclear-plant-report/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Turkish football federation executive jailed in illegal betting probe",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/22/turkish-football-federation-executive-jailed-in-illegal-betting-probe/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 Aliağa factory explosion",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Alia%C4%9Fa_factory_explosion",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Confederation of Revolutionary Trade Unions of Turkey",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Confederation_of_Revolutionary_Trade_Unions_of_Turkey",
+      "date": "2026-06-02"
+    },
+    {
+      "title": "Femicide in Turkey",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Femicide_in_Turkey",
+      "date": "2026-07-22"
+    },
+    {
+      "title": "1997 Turkish military memorandum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1997_Turkish_military_memorandum",
+      "date": "2026-08-19"
+    },
+    {
+      "title": "Coups d’état in Turkey",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Coups_d%27%C3%A9tat_in_Turkey",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Hasankeyf",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hasankeyf",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Lake Tuz",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lake_Tuz",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "2023 Turkey–Syria earthquakes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2023_Turkey%E2%80%93Syria_earthquakes",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Turkish prosecutors drafting indictment of 678 suspects in fund scandal",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/15/turkish-prosecutors-drafting-indictment-of-678-suspects-in-fund-scandal/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Turkey’s central bank has sold $41.2 bln in foreign currency since onset of fund crisis",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/04/turkeys-central-bank-has-sold-41-2-bln-in-foreign-currency-since-onset-of-fund-crisis/",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "2025–2026 Turkish protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025%E2%80%932026_Turkish_protests",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Turkish discount chain A101 lists luxury Hermès bag as workers protest demanding humane conditions",
+      "publisher": "bianet",
+      "url": "https://bianet.org/haber/turkish-discount-chain-a101-lists-luxury-hermes-bag-as-workers-protest-demanding-humane-conditions-326456",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Turkey at the FIFA World Cup",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Turkey_at_the_FIFA_World_Cup",
+      "date": "2026-09-30"
+    },
+    {
+      "title": "Erdoğan warns of retaliation if EU excludes Turkey from ‘Made in Europe’ incentives",
+      "publisher": "Turkish Minute",
+      "url": "https://turkishminute.com/2026/12/22/erdogan-warns-of-retaliation-if-eu-excludes-turkey-from-made-in-europe-incentives/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Kurdistan Workers’ Party insurgency",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kurdistan_Workers%27_Party_insurgency",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Turkish Military Academy",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Turkish_Military_Academy",
+      "date": "2026-11-23"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "power-2028: added what the file had missed, state trustees in Halk TV (October 2026) and Sözcü TV (November 2026), the İzmir mayor’s move to the AK Party and the count of 106 mayors",
+      "gangs: 9,447 arrests are for all organised crime, not the new street gangs; size is now the 223 defendants of one indictment",
+      "street-gangs: officials are accused of passing on police data; the source does not say they sold it",
+      "mosque-republic: removed two years given for European court rulings that the source does not support; replaced the leaked bill of 2025 by the package reported for 2027; added the raids of 2026, the exit from the Istanbul Convention, the Süleymanlılar case and a women’s organisation; trend now rising",
+      "alevi-federations: the minority’s size is disputed; all three estimates are given",
+      "wages-prices: added DİSK and the Aliağa explosion that killed nineteen; the fund crash is no longer said to have drained the reserves alone, since swings in the gold price count too; rallies no longer credited to unions the source does not name",
+      "kurdish-question: the New Party also stays off the committee; trustees still run five cities and three districts; a better source for 2015; Europol in place of the pro-government press on money",
+      "barracks: added the memoranda of 1971 and 1997 and the lieutenants expelled in 2025",
+      "chp: base and aim rewritten, they repeated its opponents’ view without a source",
+      "presidency and new-party: the plan to let the president run again, and three December polls instead of two",
+      "rivals: a claim about Greek and Turkish ships shadowing each other was not in the source; Israel updated after its change of government",
+      "threads: today’s facts corrected for Akkuyu, Hasankeyf, Lake Tuz, Marmara (the 2023 earthquakes were missing), the Olympics, football, the EU and party closures",
+      "judgements: eight thread chances lowered; autocracy tilt 1.35 to 1.45; share of the Kurdish question .37 to .34 and of power-2028 .28 to .31; one flat aside rewritten"
+    ],
+    "unconfirmed": [
+      "Web search was not available to the checker; events of 2026 were looked for on Wikipedia and on the news pages of Turkish Minute, bianet, Hürriyet, BirGün, Daily Sabah, Rudaw and Al-Monitor",
+      "Source 7 (EUalive) refuses scripts but opened through a fetch tool and supports its claim; the other 90 answered when opened a few at a time. The checker’s --links opens them all at once and lost connections here, a different set on each run",
+      "The size of the armed forces dates from 2020; no source gives a present number of PKK fighters",
+      "The 106 mayors who changed party are a count by an opposition deputy; the 80 to 85 percent of fighters disarmed is an AK Party figure",
+      "The bill planned for 2027 is known from a pro-government newspaper; it is not before parliament",
+      "About 23 sources are Daily Sabah, which is close to the government"
+    ]
+  }
+}

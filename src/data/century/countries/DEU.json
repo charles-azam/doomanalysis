@@ -1,0 +1,2403 @@
+{
+  "iso3": "DEU",
+  "name": "Germany",
+  "asOf": "2026-12-23",
+  "summary": "Germany is rich, federal and used to coalitions, and its party system is coming apart. A government of Christian and Social Democrats that few voters trust faces an AfD that leads the polls and has just taken its first state, Saxony-Anhalt. Twelve states want a ban examined; the chancellor does not. Around this quarrel run others: refugees, car factories, pensions, conscription, and small violent groups on the far right, on the far left and among Islamists. Russia, which Berlin blames for armed drones on its soil, presses from outside.",
+  "government": {
+    "system": "Federal parliamentary republic",
+    "since": 2025,
+    "lastElection": 2025,
+    "nextElection": 2029,
+    "everyYears": 4,
+    "rules": "DEU:union"
+  },
+  "blocs": [
+    {
+      "actor": "DEU:union",
+      "share": 0.285,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "DEU:afd",
+      "share": 0.208,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "DEU:spd",
+      "share": 0.164,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "DEU:greens",
+      "share": 0.116,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "DEU:left",
+      "share": 0.088,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "DEU:bsw",
+      "share": 0.0498,
+      "year": 2025,
+      "source": 1
+    }
+  ],
+  "actors": [
+    {
+      "id": "DEU:government",
+      "name": "Federal Government",
+      "short": "Federal government",
+      "kind": "institution",
+      "base": "Everyone in Germany; it rests on the majority of CDU, CSU and SPD in the Bundestag",
+      "aim": "To revive growth, rebuild the armed forces, cut irregular migration and hold its two camps together",
+      "status": "Led by Chancellor Friedrich Merz (CDU) with Vice Chancellor Lars Klingbeil (SPD) since May 2025. In September 2026 hundreds of thousands marched against its cuts to pensions and health care. By December 11 percent of voters were satisfied with the coalition, and lawmakers of the Union discussed an ultimatum to the SPD.",
+      "since": 2025,
+      "weight": 9,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        6,
+        2,
+        1,
+        68
+      ]
+    },
+    {
+      "id": "DEU:union",
+      "name": "Christian Democratic Union and Christian Social Union",
+      "short": "CDU/CSU",
+      "kind": "party",
+      "base": "Conservative, Catholic and business voters, strongest in the west and in Bavaria",
+      "aim": "To govern from the centre-right, without the AfD and without The Left",
+      "status": "Leads the federal government, at about 20 percent in polls. Lost Saxony-Anhalt in September 2026 and dropped out of the parliament of Mecklenburg-Vorpommern. Some members in the east question the ban on working with the AfD; the leadership threatens to expel those who help it govern.",
+      "since": 1945,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 208,
+        "unit": "seats in the Bundestag",
+        "year": 2025,
+        "source": 1
+      },
+      "sources": [
+        1,
+        2,
+        0,
+        14,
+        68
+      ]
+    },
+    {
+      "id": "DEU:afd",
+      "name": "Alternative for Germany",
+      "short": "AfD",
+      "kind": "party",
+      "base": "Voters who want far less immigration, many of them workers and most strongly in the east",
+      "aim": "To govern, deport more people, loosen ties with the European Union and end the sanctions on Russia",
+      "status": "First in national polls at about 27 percent. It has governed Saxony-Anhalt since 8 December 2026, its first state; in Mecklenburg-Vorpommern it came first with 38 percent and stayed in opposition. The domestic intelligence service treats the party as a suspected extremist case; a court has provisionally barred the stronger label.",
+      "since": 2013,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 152,
+        "unit": "seats in the Bundestag",
+        "year": 2025,
+        "source": 1
+      },
+      "sources": [
+        10,
+        2,
+        5,
+        11,
+        14
+      ]
+    },
+    {
+      "id": "DEU:spd",
+      "name": "Social Democratic Party of Germany",
+      "short": "SPD",
+      "kind": "party",
+      "base": "Pensioners, public employees and trade unionists",
+      "aim": "To protect pensions and wages and keep the AfD out of power",
+      "status": "Junior partner in Berlin at about 13 percent. Klingbeil is giving up the leadership; Manuela Schwesig and Hubertus Heil are due to be elected co-chairs in January 2027.",
+      "since": 1863,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 120,
+        "unit": "seats in the Bundestag",
+        "year": 2025,
+        "source": 1
+      },
+      "sources": [
+        6,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "DEU:greens",
+      "name": "Alliance 90/The Greens",
+      "short": "Greens",
+      "kind": "party",
+      "base": "Educated city voters and climate-minded people, mostly in the west",
+      "aim": "Climate protection, a liberal society and support for Ukraine",
+      "status": "In opposition nationally at about 16 percent. Came first in Baden-Württemberg in March 2026, where Cem Özdemir leads a government with the CDU, and governs in Mecklenburg-Vorpommern with SPD and The Left.",
+      "since": 1980,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 85,
+        "unit": "seats in the Bundestag",
+        "year": 2025,
+        "source": 1
+      },
+      "sources": [
+        15,
+        14,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "DEU:left",
+      "name": "The Left",
+      "short": "The Left",
+      "kind": "party",
+      "base": "Young city voters and tenants, and older voters in the east",
+      "aim": "Rent caps, public ownership of large landlords and higher taxes on wealth",
+      "status": "Came first in Berlin in September 2026 with 25.7 percent and is negotiating to lead the city. Disputes over antisemitism in its ranks strain the talks.",
+      "since": 2007,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 123126,
+        "unit": "members",
+        "year": 2025,
+        "source": 16
+      },
+      "sources": [
+        13,
+        16,
+        2
+      ]
+    },
+    {
+      "id": "DEU:bsw",
+      "name": "Alliance for Social Justice and Economic Reason",
+      "short": "BSW",
+      "kind": "party",
+      "base": "Voters in the east who want more welfare, less immigration and peace with Russia",
+      "aim": "To win seats across the east and in the Bundestag, and to vote issue by issue with any party, the AfD included",
+      "status": "Called the Sahra Wagenknecht Alliance until October 2026. It missed the Bundestag with 4.98 percent. It holds five decisive seats in Saxony-Anhalt: it refuses a coalition with the AfD and says it does not vote for AfD premiers, but passes motions with it case by case. Several founders left in protest in December 2026.",
+      "since": 2024,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 5,
+        "unit": "seats in the Landtag of Saxony-Anhalt",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        73,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "DEU:saxony-anhalt",
+      "name": "State Government of Saxony-Anhalt",
+      "short": "Saxony-Anhalt",
+      "kind": "regional government",
+      "base": "The state of about two million people it governs from Magdeburg",
+      "aim": "To stop state money for political associations, speed up deportations and leave the public broadcasting treaties",
+      "status": "An AfD minority cabinet under Ulrich Siegmund, in office since 8 December 2026, when he was elected in a secret ballot with 44 of 83 votes. It controls the state police and the office that had classified its own party as extremist.",
+      "since": 2026,
+      "weight": 5,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        0,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "DEU:laender",
+      "name": "The Bundesrat majority for a review of the AfD",
+      "short": "Bundesrat majority",
+      "kind": "regional government",
+      "base": "Twelve of the sixteen state governments, led by SPD, CDU or Greens",
+      "aim": "To find out by November 2027 whether an application to ban the AfD, or cut its public funding, could succeed",
+      "status": "Voted on 18 December 2026 for a joint working group. Bavaria and Saxony-Anhalt voted against; Hesse and Saxony abstained. Four days later the chancellor declined to take part and said the Bundesrat was free to apply for a ban itself.",
+      "since": 2026,
+      "weight": 6,
+      "arms": 1,
+      "size": {
+        "value": 12,
+        "unit": "of 16 state governments",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        3,
+        4,
+        69
+      ]
+    },
+    {
+      "id": "DEU:court",
+      "name": "Federal Constitutional Court",
+      "short": "Constitutional Court",
+      "kind": "institution",
+      "base": "The Basic Law, which binds every government",
+      "aim": "To settle disputes between the federation, the states and the parties, and alone decide on party bans",
+      "status": "Has banned two parties, in 1952 and 1956; two attempts to ban the far-right NPD failed, in 2003 and 2017. No application against the AfD had been filed by December 2026.",
+      "since": 1951,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        44,
+        3
+      ]
+    },
+    {
+      "id": "DEU:bfv",
+      "name": "Federal Office for the Protection of the Constitution",
+      "short": "Domestic intelligence",
+      "kind": "institution",
+      "base": "The federal state and its constitutional order",
+      "aim": "To watch groups it judges hostile to the constitution, and foreign spies",
+      "status": "Counted 58,700 people on the extreme right in 2025, 42,200 on the extreme left and 28,645 Islamists. The Cologne court hears its main case on the AfD from March 2027.",
+      "since": 1950,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        11,
+        5,
+        4
+      ]
+    },
+    {
+      "id": "DEU:bundeswehr",
+      "name": "Bundeswehr",
+      "short": "Bundeswehr",
+      "kind": "army",
+      "base": "The Federal Republic, under parliamentary control",
+      "aim": "To grow to at least 260,000 active soldiers by 2035 and hold NATO’s eastern flank",
+      "status": "Growing on volunteers and rising budgets. In autumn 2026 it rated the danger of Russian sabotage against it as significant for the first time.",
+      "since": 1955,
+      "weight": 4,
+      "arms": 5,
+      "size": {
+        "value": 190900,
+        "unit": "active soldiers",
+        "year": 2026,
+        "source": 25
+      },
+      "sources": [
+        25,
+        23,
+        26
+      ]
+    },
+    {
+      "id": "DEU:igmetall",
+      "name": "IG Metall",
+      "short": "IG Metall",
+      "kind": "union or business",
+      "base": "Workers in cars, steel and engineering",
+      "aim": "To keep plants open, wages up and layoffs off the table",
+      "status": "Brought 175,000 people to a day of action in September 2026 and has called warning strikes at Volkswagen for January 2027, after two rounds of talks failed.",
+      "since": 1949,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 2015495,
+        "unit": "members",
+        "year": 2025,
+        "source": 74
+      },
+      "sources": [
+        20,
+        21,
+        74
+      ]
+    },
+    {
+      "id": "DEU:volkswagen",
+      "name": "Volkswagen Group",
+      "short": "Volkswagen",
+      "kind": "union or business",
+      "base": "Its shareholders, among them the state of Lower Saxony, and the car industry whose terms it sets",
+      "aim": "To cut labour costs and posts so that its German plants can compete with Chinese makers",
+      "status": "Plans about 50,000 fewer posts in Germany across the group by 2030. It asks for no pay rises in 2027 and 2028 and, in the long run, a week of 40 hours instead of 35 for the same pay.",
+      "since": 1937,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 50000,
+        "unit": "posts to go in Germany by 2030",
+        "year": 2026,
+        "source": 21
+      },
+      "sources": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "DEU:churches",
+      "name": "Protestant Church in Germany and Catholic Bishops’ Conference",
+      "short": "The two churches",
+      "kind": "religious body",
+      "base": "Their 36.6 million registered members and the hospitals, schools and kindergartens they run",
+      "aim": "To keep a public role as membership falls, and speak up for refugees and the poor",
+      "status": "Together they lost more than a million members in 2025. The new government in Magdeburg has begun cutting grants to associations it calls political.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 36620000,
+        "unit": "members",
+        "year": 2025,
+        "source": 47
+      },
+      "sources": [
+        47,
+        8
+      ]
+    },
+    {
+      "id": "DEU:proasyl",
+      "name": "Pro Asyl and the refugee councils",
+      "short": "Pro Asyl",
+      "kind": "community organisation",
+      "base": "Asylum seekers and the volunteers who support them",
+      "aim": "To defend the right to asylum in court and in public",
+      "status": "The largest advocacy group for refugees. It takes cases to the highest courts and campaigns against tighter asylum rules, which the federal government and the new one in Magdeburg both want.",
+      "since": 1986,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 25000,
+        "unit": "members",
+        "year": 2025,
+        "source": 42
+      },
+      "sources": [
+        42,
+        41,
+        8
+      ]
+    },
+    {
+      "id": "DEU:jewish-council",
+      "name": "Central Council of Jews in Germany",
+      "short": "Council of Jews",
+      "kind": "community organisation",
+      "base": "The registered members of the Jewish communities",
+      "aim": "Safety for Jewish life and a firm public line against antisemitism from every side",
+      "status": "Official figures put antisemitic offences at a new high in 2025. An attacker tried to enter the synagogue in Halle in 2019; its door held.",
+      "since": 1950,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 100000,
+        "unit": "community members",
+        "year": 2015,
+        "source": 43
+      },
+      "sources": [
+        43,
+        12,
+        71
+      ]
+    },
+    {
+      "id": "DEU:muslim-associations",
+      "name": "Mosque associations, among them DITIB and the Central Council of Muslims",
+      "short": "Mosque associations",
+      "kind": "religious body",
+      "base": "Mosque communities among the 6.6 to 7 million Muslims with family roots abroad",
+      "aim": "To run mosques, teach Islam in state schools and keep worshippers safe from threats and attacks",
+      "status": "No single body speaks for all of them. DITIB, one of the largest, is tied to the Turkish state, and the federal government ended its grants in 2018. A forum of Berlin’s Muslim communities condemned the attack on Berlin Pride in July 2026.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 900,
+        "unit": "mosques funded by DITIB",
+        "year": 2016,
+        "source": 76
+      },
+      "sources": [
+        75,
+        76,
+        70
+      ]
+    },
+    {
+      "id": "DEU:far-right-groups",
+      "name": "Militant far-right scene, among it The III. Way",
+      "short": "Militant far right",
+      "kind": "movement",
+      "base": "Small parties, local fraternities and online groups, strongest in Saxony, Thuringia and Brandenburg",
+      "aim": "An ethnically defined state; regional parties such as the Free Saxons also campaign for a “Säxit”",
+      "status": "The domestic intelligence service counts 15,600 people ready for violence among 58,700 on the extreme right. The III. Way has about 1,000 members; the Free Saxons, a registered party of about 1,200, are watched as a suspected case. Officials say most politically motivated crime comes from the far right.",
+      "since": null,
+      "weight": 2,
+      "arms": 1,
+      "size": {
+        "value": 15600,
+        "unit": "people judged ready for violence",
+        "year": 2025,
+        "source": 11
+      },
+      "sources": [
+        30,
+        31,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "DEU:reichsbuerger",
+      "name": "Reichsbürger associations",
+      "short": "Reichsbürger",
+      "kind": "movement",
+      "base": "People who hold that the German Reich never ended and that the Federal Republic is not a state",
+      "aim": "To replace the Federal Republic with a state of their own",
+      "status": "Members have been arrested over plans for a coup found out in 2022. The largest association, the “Kingdom of Germany”, was banned in May 2025.",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 26000,
+        "unit": "followers",
+        "year": 2025,
+        "source": 18
+      },
+      "sources": [
+        28,
+        29,
+        18
+      ]
+    },
+    {
+      "id": "DEU:militant-left",
+      "name": "Vulkangruppe and other militant left groups",
+      "short": "Militant left groups",
+      "kind": "armed group",
+      "base": "Small clandestine cells in Berlin and other large cities",
+      "aim": "To disrupt fossil energy, data centres, arms makers and the far right by sabotage and assault",
+      "status": "Letters in the name of the Vulkangruppe claimed the arson that cut power to more than 40,000 homes in Berlin in January 2026, and another disowned it. In March the police searched 17 places linked to four suspects. Violent acts attributed to the left rose by 42 percent in 2025.",
+      "since": 2011,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 11600,
+        "unit": "people judged ready for violence",
+        "year": 2025,
+        "source": 11
+      },
+      "sources": [
+        19,
+        17,
+        12,
+        11,
+        18,
+        77
+      ]
+    },
+    {
+      "id": "DEU:jihadists",
+      "name": "Supporters and cells of the Islamic State",
+      "short": "Jihadist cells",
+      "kind": "armed group",
+      "base": "Scattered individuals and small groups, many of them recruited online",
+      "aim": "To punish Germany for fighting the Islamic State and frighten the public",
+      "status": "Attackers mostly act alone; one drove a van into people at Berlin Pride in July 2026. The number of Islamists of every kind judged ready for violence fell slightly in 2025, to 9,110.",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 9110,
+        "unit": "Islamists judged ready for violence",
+        "year": 2025,
+        "source": 11
+      },
+      "sources": [
+        11,
+        70,
+        40,
+        39
+      ]
+    },
+    {
+      "id": "DEU:school-strike",
+      "name": "School Strike against Conscription",
+      "short": "School strikers",
+      "kind": "movement",
+      "base": "Pupils in about a hundred towns; men born from 2008 on are the first to be called for medical checks",
+      "aim": "To stop compulsory military service from coming back",
+      "status": "Says that more than 45,000 pupils left class in September 2026.",
+      "since": 2025,
+      "weight": 1,
+      "arms": 0,
+      "size": {
+        "value": 45000,
+        "unit": "marchers, by its own count",
+        "year": 2026,
+        "source": 24
+      },
+      "sources": [
+        24
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "DEU:firewall",
+      "title": "The AfD and the parties that will not govern with it",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "AfD, its government in Magdeburg and the BSW, which votes with it case by case",
+          "actors": [
+            "DEU:afd",
+            "DEU:saxony-anhalt",
+            "DEU:bsw"
+          ]
+        },
+        {
+          "name": "Parties and states that keep the firewall",
+          "actors": [
+            "DEU:union",
+            "DEU:spd",
+            "DEU:greens",
+            "DEU:left",
+            "DEU:laender"
+          ]
+        }
+      ],
+      "about": "The strongest party in the polls is shut out of every coalition, and its first state government was elected in December 2026 with five votes nobody owned up to. The line also runs between east and west: in 2025 the AfD came first in all five eastern states. Its opponents call it a danger to the constitution, and twelve states want a ban examined. The AfD says a ban would silence more than a quarter of the voters. Police, intelligence files, public broadcasting and federal money are the next places where Berlin and Magdeburg can collide.",
+      "regions": [
+        "Saxony-Anhalt",
+        "Saxony",
+        "Thuringia",
+        "Mecklenburg-Vorpommern",
+        "Brandenburg",
+        "Berlin"
+      ],
+      "since": 2013,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Members of the US administration",
+          "iso3": "USA",
+          "side": 0,
+          "how": "The vice president and the secretary of state publicly attacked the classification of the AfD as extremist in 2025",
+          "source": 10
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1956,
+          "what": "The Constitutional Court banned the Communist Party, the second and last party ban so far",
+          "source": 44
+        },
+        {
+          "year": 2017,
+          "what": "The Constitutional Court refused to ban the far-right NPD, the second such attempt to fail",
+          "source": 44
+        },
+        {
+          "year": 2024,
+          "what": "About four million people marched against the far right between January and April",
+          "source": 38
+        },
+        {
+          "year": 2026,
+          "what": "The AfD won 43.8 percent in Saxony-Anhalt and, three months later, its first minister-president",
+          "source": 0
+        }
+      ],
+      "triggers": [
+        "An application to ban the AfD, or a ruling on it",
+        "A state government that refuses to carry out federal law",
+        "The AfD coming first in a federal election",
+        "Secret votes for the AfD from other parties"
+      ],
+      "restraints": [
+        "Coalitions, courts and federalism spread power widely",
+        "The AfD gains more from elections than from unrest",
+        "A long habit of settling such disputes before the Constitutional Court"
+      ],
+      "settlement": "The AfD governs somewhere, loses an election and leaves office, or splits from its extreme wing; the others then treat it as a party like the rest.",
+      "rupture": "A ban or an annulled election is ignored by a state government, officials must choose whose orders count, and supporters of both camps meet in the streets.",
+      "share": 0.3,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.25,
+            "protest": 0.12,
+            "split": 0.08
+          },
+          "high": {
+            "campaign": 0.42,
+            "protest": 0.3,
+            "bargain": 0.12,
+            "split": 0.08,
+            "repress": 0.08
+          },
+          "because": "It has fought by elections, lawsuits and rallies, and in 2026 bargained with the BSW for each vote. Founders and leaders have walked out several times. In office it cut grants to associations and asked for the intelligence files on itself."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.3,
+            "protest": 0.17,
+            "split": 0.08
+          },
+          "high": {
+            "campaign": 0.3,
+            "protest": 0.3,
+            "repress": 0.2,
+            "bargain": 0.1,
+            "split": 0.1
+          },
+          "because": "They answered with marches of millions in 2024, walkouts in Magdeburg and a vote for a review of a ban in 2026. The CDU in the east is itself divided over the firewall."
+        }
+      ],
+      "sources": [
+        0,
+        3,
+        2,
+        38,
+        7,
+        1,
+        69
+      ]
+    },
+    {
+      "id": "DEU:far-right-violence",
+      "title": "Militant far-right groups against the state and minorities",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Militant far-right and Reichsbürger groups",
+          "actors": [
+            "DEU:far-right-groups",
+            "DEU:reichsbuerger"
+          ]
+        },
+        {
+          "name": "Security authorities and the communities they protect",
+          "actors": [
+            "DEU:bfv",
+            "DEU:government",
+            "DEU:jewish-council",
+            "DEU:muslim-associations",
+            "DEU:proasyl"
+          ]
+        }
+      ],
+      "about": "A neo-Nazi cell, the National Socialist Underground, murdered ten people between 2000 and 2007, nine of them from immigrant families. Since 2019 far-right gunmen have killed a regional governor, two people in Halle after failing to break into a synagogue, and nine people of immigrant families in Hanau. A circle of Reichsbürger with former soldiers planned to storm the Bundestag. The scene is growing and wins over very young people online. The interior minister calls it the greatest threat to democracy.",
+      "regions": [
+        "Saxony",
+        "Thuringia",
+        "Brandenburg",
+        "Hesse",
+        "Bavaria"
+      ],
+      "since": 1990,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1920,
+          "what": "Parts of the army seized Berlin in the Kapp Putsch and gave up after a general strike",
+          "source": 34
+        },
+        {
+          "year": 2011,
+          "what": "The National Socialist Underground was uncovered only when two of its members died, years after its ten murders",
+          "source": 72
+        },
+        {
+          "year": 2019,
+          "what": "A right-wing extremist shot Walter Lübcke, governor of the Kassel region, at his home",
+          "source": 32
+        },
+        {
+          "year": 2019,
+          "what": "A gunman failed to break into the full synagogue in Halle on Yom Kippur and killed two people nearby",
+          "source": 71
+        },
+        {
+          "year": 2020,
+          "what": "A gunman attacked bars in Hanau and killed nine people, then his mother",
+          "source": 33
+        },
+        {
+          "year": 2022,
+          "what": "Police arrested 25 people over a plan to overthrow the government",
+          "source": 29
+        },
+        {
+          "year": 2026,
+          "what": "A Hamburg court jailed members of the “Last Defence Wave” for arson and bomb plots against homes for asylum seekers",
+          "source": 69
+        }
+      ],
+      "triggers": [
+        "A ban on the AfD that convinces part of the scene that elections are over",
+        "An attack by a refugee that is used to call for revenge",
+        "Weapons or members taken from the police and the army"
+      ],
+      "restraints": [
+        "Strict gun laws and close surveillance",
+        "Rivalry between small groups and their leaders",
+        "Bans that take away money, houses and names"
+      ],
+      "settlement": "Weapons are withdrawn, leaders are convicted, and the young leave the scene faster than it can replace them.",
+      "rupture": "Local cells join up under former soldiers and attack politicians, mosques, synagogues and shelters over many months, while a sympathetic office looks away.",
+      "share": 0.27,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "protest": 0.4,
+            "campaign": 0.27,
+            "arm": 0.15,
+            "split": 0.13,
+            "fight": 0.05
+          },
+          "high": {
+            "protest": 0.34,
+            "arm": 0.24,
+            "fight": 0.2,
+            "campaign": 0.12,
+            "split": 0.1
+          },
+          "because": "The scene marches, sets up small parties and renames them after bans. A few members collect weapons; the murders of 2019 and 2020 were the work of men acting almost alone, those of 2000 to 2007 of a hidden cell."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.4,
+            "campaign": 0.35,
+            "bargain": 0.15,
+            "protest": 0.1
+          },
+          "high": {
+            "repress": 0.65,
+            "campaign": 0.2,
+            "protest": 0.12,
+            "bargain": 0.03
+          },
+          "because": "The state answers with raids, trials and bans, as with the coup plot of 2022 and the “Kingdom of Germany” in 2025. Community groups campaign and march."
+        }
+      ],
+      "sources": [
+        11,
+        12,
+        18,
+        29,
+        28,
+        30,
+        72,
+        71
+      ]
+    },
+    {
+      "id": "DEU:jihadists",
+      "title": "Jihadist attackers against the public and the state",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Supporters of the Islamic State",
+          "actors": [
+            "DEU:jihadists"
+          ]
+        },
+        {
+          "name": "Security authorities and the Muslim communities that condemn the attacks",
+          "actors": [
+            "DEU:government",
+            "DEU:bfv",
+            "DEU:muslim-associations"
+          ]
+        }
+      ],
+      "about": "Attacks with knives and vehicles, mostly by single men, have struck markets and festivals since 2016. In July 2026 a man already convicted of planning an attack, and released under supervision, drove a van into people at Berlin Pride. Each attack also moves votes and asylum law. The authorities worry most about very young people radicalised online.",
+      "regions": [
+        "Berlin",
+        "North Rhine-Westphalia",
+        "Bavaria",
+        "Baden-Württemberg"
+      ],
+      "since": 2016,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Islamic State",
+          "iso3": null,
+          "side": 0,
+          "how": "It spread propaganda and claimed the attack on the Christmas market in Berlin in 2016",
+          "source": 39
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2016,
+          "what": "A lorry was driven into a Christmas market in Berlin, the deadliest Islamist attack in the country",
+          "source": 39
+        },
+        {
+          "year": 2024,
+          "what": "A man killed three people with a knife at a town festival in Solingen; the Islamic State claimed it",
+          "source": 40
+        },
+        {
+          "year": 2026,
+          "what": "A van and a machete were used against people at Berlin Pride; one woman was killed and 29 people were injured",
+          "source": 70
+        }
+      ],
+      "triggers": [
+        "A new war in the Middle East",
+        "An affiliate of the Islamic State with ground to train on",
+        "Provocations against Islam that spread online"
+      ],
+      "restraints": [
+        "Warnings passed on by allied services",
+        "No wider support among Muslim associations",
+        "Cells too small and isolated to last"
+      ],
+      "settlement": "The networks abroad lose their last bases, and the cases dwindle to a few a year that are stopped in time.",
+      "rupture": "A coordinated attack by several cells kills hundreds and is answered by emergency powers and revenge attacks on mosques.",
+      "share": 0.12,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.55,
+            "arm": 0.33,
+            "fight": 0.12
+          },
+          "high": {
+            "campaign": 0.4,
+            "arm": 0.35,
+            "fight": 0.25
+          },
+          "because": "Most of the scene spreads propaganda; a few obtain knives, vehicles or explosives and strike without warning."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.6,
+            "campaign": 0.25,
+            "bargain": 0.15
+          },
+          "high": {
+            "repress": 0.85,
+            "campaign": 0.1,
+            "bargain": 0.05
+          },
+          "because": "After Berlin and Solingen came more surveillance, tighter knife and asylum rules and quicker deportations; after Berlin Pride, talk of ending suspended sentences for convicted terrorists."
+        }
+      ],
+      "sources": [
+        11,
+        39,
+        40,
+        70
+      ]
+    },
+    {
+      "id": "DEU:militant-left",
+      "title": "Sabotage by the militant left",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Militant left groups",
+          "actors": [
+            "DEU:militant-left"
+          ]
+        },
+        {
+          "name": "Security authorities",
+          "actors": [
+            "DEU:government",
+            "DEU:bfv"
+          ]
+        }
+      ],
+      "about": "Clandestine cells burn cables, pylons and railway lines to hit fossil energy, data centres and the Tesla works near Berlin, and others assault people they take for neo-Nazis. In January 2026 a fire on a cable bridge left tens of thousands of Berliners without heat in winter weather. Letters claimed it for the Vulkangruppe, another disowned it, and the case is open. Peaceful climate and anti-fascist groups are a different and much larger world.",
+      "regions": [
+        "Berlin",
+        "Brandenburg",
+        "Hamburg",
+        "Munich"
+      ],
+      "since": 2011,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1977,
+          "what": "The Red Army Faction kidnapped and murdered the employers’ president Hanns Martin Schleyer",
+          "source": 35
+        },
+        {
+          "year": 2017,
+          "what": "Riots around the G20 summit in Hamburg injured more than 320 police officers",
+          "source": 36
+        },
+        {
+          "year": 2026,
+          "what": "Arson on a cable bridge cut power to more than 40,000 homes in south-west Berlin, some for four days",
+          "source": 77
+        }
+      ],
+      "triggers": [
+        "An AfD minister in the federal government",
+        "Large new gas plants, arms factories or data centres",
+        "A death in a clash with police or neo-Nazis"
+      ],
+      "restraints": [
+        "Attacks that hurt residents repel most of the left",
+        "Cells of a few people with no public to appeal to",
+        "Better protected cables and substations"
+      ],
+      "settlement": "The cells are caught or tire of it, and their causes move into parties, courts and strikes.",
+      "rupture": "A cell passes from cables to people, as in the 1970s, and a killing is answered in kind by the far right.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.32,
+            "protest": 0.35,
+            "fight": 0.18,
+            "arm": 0.1,
+            "split": 0.05
+          },
+          "high": {
+            "fight": 0.34,
+            "protest": 0.35,
+            "arm": 0.14,
+            "campaign": 0.12,
+            "split": 0.05
+          },
+          "because": "Eleven arson attacks have been attributed to the Vulkangruppe since 2011; other groups riot at summits and beat opponents."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.6,
+            "campaign": 0.25,
+            "bargain": 0.15
+          },
+          "high": {
+            "repress": 0.8,
+            "campaign": 0.15,
+            "bargain": 0.05
+          },
+          "because": "Federal prosecutors have investigated such arson since 2011, and after the blackout of 2026 the interior minister promised a harder line."
+        }
+      ],
+      "sources": [
+        17,
+        19,
+        77,
+        12,
+        18
+      ]
+    },
+    {
+      "id": "DEU:asylum",
+      "title": "Asylum, deportation and who belongs",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Those who want far fewer arrivals and more deportations",
+          "actors": [
+            "DEU:afd",
+            "DEU:union",
+            "DEU:saxony-anhalt"
+          ]
+        },
+        {
+          "name": "Defenders of the right to asylum",
+          "actors": [
+            "DEU:greens",
+            "DEU:left",
+            "DEU:proasyl",
+            "DEU:churches"
+          ]
+        }
+      ],
+      "about": "About a quarter of the population has a family history of migration, and the economy needs newcomers to replace those who retire. The federal government has tightened asylum while recruiting skilled workers. The AfD goes further, with a “remigration” office in Magdeburg. The chancellor has called that word a synonym for ethnic cleansing; the AfD says it means only the lawful deportation of people without a right to stay.",
+      "regions": [
+        "Saxony-Anhalt",
+        "Saxony",
+        "Berlin",
+        "North Rhine-Westphalia",
+        "the borders with Poland and Austria"
+      ],
+      "since": 1992,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1993,
+          "what": "Parliament amended the constitution to narrow the right to asylum",
+          "source": 41
+        },
+        {
+          "year": 2018,
+          "what": "Rallies after a killing in Chemnitz turned into riots and were met by counter-marches",
+          "source": 37
+        },
+        {
+          "year": 2024,
+          "what": "A report on a meeting about mass deportations in Potsdam set off the largest marches of the postwar period",
+          "source": 38
+        }
+      ],
+      "triggers": [
+        "An attack by an asylum seeker",
+        "A new war that sends large numbers to Europe",
+        "A state that starts deportations the courts have stopped"
+      ],
+      "restraints": [
+        "Employers and hospitals depend on foreign staff",
+        "European law and German courts",
+        "Local volunteers who know the people concerned"
+      ],
+      "settlement": "Arrivals fall, procedures take weeks, and a clear path for workers takes the quarrel off the front pages.",
+      "rupture": "Raids and removals on a large scale meet blockades, and gangs use the moment to attack shelters and homes.",
+      "share": 0.11,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.57,
+            "bargain": 0.2,
+            "protest": 0.08,
+            "repress": 0.15
+          },
+          "high": {
+            "campaign": 0.4,
+            "repress": 0.36,
+            "protest": 0.18,
+            "bargain": 0.06
+          },
+          "because": "The federal government tightened the law and the borders; the AfD campaigns on little else and promises work duty for asylum seekers where it governs."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.25,
+            "protest": 0.25
+          },
+          "high": {
+            "protest": 0.5,
+            "campaign": 0.35,
+            "bargain": 0.15
+          },
+          "because": "They take cases to the highest courts, advise refugees and marched in very large numbers in early 2024."
+        }
+      ],
+      "sources": [
+        41,
+        8,
+        42,
+        38,
+        68
+      ]
+    },
+    {
+      "id": "DEU:factory",
+      "title": "Who pays for the end of the old car industry",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The metalworkers’ union and its allies",
+          "actors": [
+            "DEU:igmetall",
+            "DEU:spd",
+            "DEU:left"
+          ]
+        },
+        {
+          "name": "Car makers and the business wing of the Union",
+          "actors": [
+            "DEU:volkswagen",
+            "DEU:union"
+          ]
+        }
+      ],
+      "about": "Chinese competition, electric cars and dear energy are emptying the factories that paid for the middle class. Volkswagen wants longer hours and no pay rises; the union has called warning strikes for January 2027. The same quarrel runs through the coalition as a fight over pensions, taxes and health care, and in September 2026 it brought hundreds of thousands into the streets.",
+      "regions": [
+        "Lower Saxony",
+        "Baden-Württemberg",
+        "Saxony",
+        "Bavaria",
+        "the Ruhr"
+      ],
+      "since": 2024,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2024,
+          "what": "Two strikes and seventy hours of talks at Volkswagen ended in a deal to cut more than 35,000 posts",
+          "source": 74
+        },
+        {
+          "year": 2026,
+          "what": "Hundreds of thousands marched with the trade unions against cuts to pensions and health care",
+          "source": 68
+        },
+        {
+          "year": 2026,
+          "what": "About 175,000 car workers joined 280 protests on one day",
+          "source": 20
+        }
+      ],
+      "triggers": [
+        "The closure of a large plant",
+        "Compulsory layoffs at Volkswagen",
+        "Cuts to early retirement",
+        "Robots replacing whole shifts"
+      ],
+      "restraints": [
+        "Unions sit on supervisory boards",
+        "Severance and early retirement soften the cuts",
+        "New work in defence, grids and machines"
+      ],
+      "settlement": "Fewer, newer plants with guaranteed jobs, paid for by shorter hours and public money for retraining.",
+      "rupture": "Plants are occupied and strikes spread to railways and ports, while the AfD wins the works councils.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.2,
+            "protest": 0.2,
+            "settle": 0.05
+          },
+          "high": {
+            "protest": 0.55,
+            "bargain": 0.28,
+            "campaign": 0.09,
+            "settle": 0.08
+          },
+          "because": "IG Metall negotiates first, strikes for hours or days and signs, as in the Volkswagen agreement of 2024, which cut 35,000 posts without forced layoffs."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.3,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.53,
+            "campaign": 0.35,
+            "settle": 0.12
+          },
+          "because": "Management opens with hard demands and has so far cut posts by voluntary exits rather than dismissals."
+        }
+      ],
+      "sources": [
+        21,
+        20,
+        22,
+        6,
+        74,
+        68
+      ]
+    },
+    {
+      "id": "DEU:generations",
+      "title": "Conscription for the young, pensions for the old",
+      "kind": "generational",
+      "sides": [
+        {
+          "name": "Pupils and parties against compulsory service",
+          "actors": [
+            "DEU:school-strike",
+            "DEU:left",
+            "DEU:greens"
+          ]
+        },
+        {
+          "name": "Government and armed forces",
+          "actors": [
+            "DEU:government",
+            "DEU:bundeswehr",
+            "DEU:union"
+          ]
+        }
+      ],
+      "about": "Young men must now answer a questionnaire and will be called for medical checks, and parliament may vote for conscription if volunteers run short. The same age group pays for a rising number of pensioners and a growing public debt. The coalition wants later retirement and fewer early pensions; most voters are against it.",
+      "regions": [
+        "nationwide, most visible in university cities"
+      ],
+      "since": 2025,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2011,
+          "what": "Conscription was suspended after 55 years",
+          "source": 45
+        },
+        {
+          "year": 2026,
+          "what": "Pupils in about a hundred towns left class to protest against a possible draft",
+          "source": 24
+        }
+      ],
+      "triggers": [
+        "A vote in the Bundestag to draw recruits by lot",
+        "German soldiers killed on NATO’s eastern border",
+        "A sharp rise in pension contributions"
+      ],
+      "restraints": [
+        "Service is voluntary so far and paid",
+        "Volunteers reached the target for 2026",
+        "Families pass money down as well as votes"
+      ],
+      "settlement": "A year of service, military or civil, that most accept because it is short, paid and asked of everyone.",
+      "rupture": "Mass refusal of a draft in wartime, with trials of thousands of young people.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.5,
+            "protest": 0.4,
+            "bargain": 0.1
+          },
+          "high": {
+            "protest": 0.65,
+            "campaign": 0.3,
+            "bargain": 0.05
+          },
+          "because": "School strikes in 2025 and 2026 were brief, peaceful and repeated."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.4,
+            "repress": 0.05
+          },
+          "high": {
+            "bargain": 0.42,
+            "campaign": 0.38,
+            "repress": 0.15,
+            "settle": 0.05
+          },
+          "because": "The coalition settled on volunteers first and left compulsion to a later vote in parliament."
+        }
+      ],
+      "sources": [
+        23,
+        24,
+        45,
+        2,
+        22,
+        68
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "RUS",
+      "about": "Arms for Ukraine pass through Leipzig airport, where a drone carrying explosives struck a Ukrainian cargo aircraft in August 2026 without going off. Germany blames Moscow and closed the Russian consulate in Bonn; Moscow denies it and is shutting Goethe Institutes in return.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 78
+    },
+    {
+      "iso3": "POL",
+      "about": "Close allies with two old quarrels: compensation for the German occupation, which Berlin considers settled, and the checks each has introduced at the common border since migration became an issue.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 27
+    },
+    {
+      "iso3": "CHN",
+      "about": "Its largest rival in exports, above all in cars and machines. The Bundesbank names it as a main reason why German exports have lost ground.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 22
+    },
+    {
+      "iso3": "USA",
+      "about": "An ally whose leaders openly criticised how German authorities treat the AfD.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 10
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.7,
+    "coup": 0.55,
+    "autocracy": 1.15,
+    "growth": 0.88,
+    "because": "Guns are strictly controlled, the army is firmly under parliament and power is spread over sixteen states and strong courts, so civil war and coups are less likely than in most comparable countries. A party that the domestic intelligence service treats as a suspected extremist case leads the polls and runs a state, which raises the risk for democracy somewhat. The Bundesbank puts potential growth at only 0.4 percent a year, with a shrinking workforce and Chinese competition for its exports."
+  },
+  "economy": {
+    "engines": [
+      "Machinery, cars and chemicals for export",
+      "Public spending on defence and infrastructure",
+      "Thousands of specialised mid-sized firms",
+      "Wind and solar power",
+      "Research institutes and engineering"
+    ],
+    "weakSpots": [
+      "A shrinking workforce and rising pension costs",
+      "Car makers losing ground to Chinese rivals",
+      "High energy prices",
+      "Late railways and slow permits",
+      "A public deficit heading for 5.2 percent of output by 2029"
+    ]
+  },
+  "threads": [
+    {
+      "id": "DEU:afd-federal",
+      "title": "The AfD enters a federal government",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The AfD took seats in the federal cabinet for the first time",
+      "aside": "The firewall was reported intact at every party congress, including the one that voted on the coalition.",
+      "earliest": 2027,
+      "latest": 2047,
+      "chance": 0.33,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "before": [
+        "DEU:afd-ban"
+      ],
+      "today": "The AfD leads national polls at about 27 percent, and all other parties in the Bundestag refuse to govern with it. In December 2026 it formed its first state government, in Saxony-Anhalt.",
+      "sources": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": "DEU:afd-ban",
+      "title": "The Constitutional Court bans the AfD",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Constitutional Court banned the AfD after the longest hearing in its history",
+      "aside": "The ruling ran to a thousand pages. The first party to succeed it was registered before anyone had finished reading.",
+      "earliest": 2029,
+      "latest": 2037,
+      "chance": 0.05,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "settlement"
+      ],
+      "before": [
+        "DEU:afd-federal"
+      ],
+      "today": "Twelve of sixteen states voted on 18 December 2026 for a working group on whether a ban could succeed; the chancellor declined to join it four days later. No application has been filed, and two attempts to ban the NPD failed.",
+      "sources": [
+        3,
+        44,
+        69
+      ]
+    },
+    {
+      "id": "DEU:broadcasting",
+      "title": "A state leaves public broadcasting",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Saxony-Anhalt left the public broadcasting system it had helped to found",
+      "aside": "A commission of experts was then appointed to find out what had been cancelled.",
+      "earliest": 2029,
+      "latest": 2032,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "The parliament in Magdeburg asked the new government in December 2026 to end all seven broadcasting treaties by the end of 2029. The commission on what should follow is to be set up only afterwards.",
+      "sources": [
+        9,
+        7
+      ]
+    },
+    {
+      "id": "DEU:stuttgart-21",
+      "title": "Stuttgart 21 opens",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Trains stopped under Stuttgart at last, and the old terminus was handed to the city",
+      "aside": "The name had promised the twenty-first century, and the railway kept its word with decades to spare.",
+      "earliest": 2031,
+      "latest": 2038,
+      "chance": 0.9,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Building began in 2010 and opening was once planned for 2019. In June 2026 the railway moved the date of the new underground station to the end of 2031. The last official cost was about 11.3 billion euros, and the delay is expected to raise it clearly.",
+      "sources": [
+        48
+      ]
+    },
+    {
+      "id": "DEU:conscription",
+      "title": "Conscription returns",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Bundestag brought back conscription, with a lottery to choose who serves",
+      "aside": "The draw was held on television, between the football and the weather.",
+      "earliest": 2028,
+      "latest": 2038,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "settlement"
+      ],
+      "today": "Volunteers took the Bundeswehr to about 190,000 soldiers in autumn 2026, enough for that year’s target. If numbers fall short, parliament may vote for compulsory service.",
+      "sources": [
+        23,
+        45
+      ]
+    },
+    {
+      "id": "DEU:vw-plant",
+      "title": "Volkswagen gives up a large plant",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The last car left the line at one of Volkswagen’s big German plants",
+      "aside": "The works council stayed in office two years longer than the works, as the agreement provided.",
+      "earliest": 2028,
+      "latest": 2037,
+      "chance": 0.58,
+      "needs": [],
+      "stops": [
+        "boom"
+      ],
+      "today": "Volkswagen plans about 50,000 fewer posts in Germany by 2030. In September 2026 its supervisory board said it could not promise competitive new models for Emden, Zwickau, Hanover and Neckarsulm in the early 2030s. Other uses are being examined and no closure is decided.",
+      "sources": [
+        21
+      ]
+    },
+    {
+      "id": "DEU:coal-exit",
+      "title": "The last coal plant closes",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The last coal-fired power station in Germany went off the grid",
+      "aside": "Three ministers came to press the button, which had been disconnected for safety reasons the week before.",
+      "earliest": 2033,
+      "latest": 2040,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "once": "end of German coal power",
+      "today": "The law requires the end of coal power by 2038 at the latest. The market is closing hard-coal plants faster than the law demands.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "DEU:berlin-housing",
+      "title": "Berlin takes over the large landlords",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Berlin took the flats of its largest landlords into public ownership",
+      "aside": "It took less time to rehouse the shareholders than to agree on the word “compensation”.",
+      "earliest": 2029,
+      "latest": 2042,
+      "chance": 0.14,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Berliners voted in 2021 to socialise large housing companies, in a referendum that did not bind the city. The Left, first in the election of 2026, has a plan for owners of more than 10,000 flats in its coalition talks; the article of the constitution it relies on has never been used.",
+      "sources": [
+        13
+      ]
+    },
+    {
+      "id": "DEU:glaciers",
+      "title": "The last glacier melts",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Germany lost its last glacier, in a shaded hollow below the Zugspitze",
+      "aside": "The information board stayed up, and was the only part of the glacier still where it had been.",
+      "earliest": 2032,
+      "latest": 2046,
+      "chance": 0.92,
+      "needs": [],
+      "stops": [],
+      "today": "Germany’s four glaciers lost more than a quarter of their area between 2023 and 2025. Researchers expect none to be left by the end of the 2030s.",
+      "sources": [
+        52
+      ]
+    },
+    {
+      "id": "DEU:munich-olympics",
+      "title": "Munich hosts the Olympic Games again",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Munich opened the Olympic Games under the tent roof it had kept from the last ones",
+      "aside": "The roof had been designed to look temporary and had outlasted most of what was built to last.",
+      "earliest": 2036,
+      "latest": 2044,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [
+        "war",
+        "neighbourWar",
+        "autocracy"
+      ],
+      "cycle": "Summer Olympics",
+      "prize": "host of the Summer Olympics",
+      "today": "Munich was chosen in September 2026 as the German candidate for the Summer Games of 2036, 2040 or 2044. The international decision is still to come.",
+      "sources": [
+        51
+      ]
+    },
+    {
+      "id": "DEU:pension-seventy",
+      "title": "Retirement at seventy",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The regular retirement age reached seventy",
+      "aside": "The idea had first been put forward when the new pensioners were at school, and they had marched against it.",
+      "earliest": 2042,
+      "latest": 2062,
+      "chance": 0.4,
+      "needs": [
+        "ageing"
+      ],
+      "stops": [
+        "robots"
+      ],
+      "today": "The retirement age is rising to 67 by 2031. In July 2026 the coalition backed a plan to let it rise further with life expectancy; the SPD has since asked to reopen it, and six in ten voters oppose restricting early retirement.",
+      "sources": [
+        46,
+        2,
+        68
+      ]
+    },
+    {
+      "id": "DEU:speed-limit",
+      "title": "A speed limit on every autobahn",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "A general speed limit came into force on the autobahn",
+      "aside": "Most cars had been driving themselves for years and had never seen the point of going faster.",
+      "earliest": 2030,
+      "latest": 2058,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "More than half of the autobahn network has no speed limit. A temporary limit in the oil crisis of 1973 lasted 111 days, and the dying forests of the 1980s reopened the argument without changing the rule.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "DEU:world-cup",
+      "title": "A fifth star for the men’s team",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Germany won the men’s World Cup for the fifth time, on penalties",
+      "aside": "The federation thanked the commission it had set up after Paraguay.",
+      "earliest": 2030,
+      "latest": 2062,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "cycle": "football World Cup",
+      "prize": "winner of the football tournament",
+      "today": "At the World Cup of 2026 Germany went out to Paraguay in the round of 32. It was the first penalty shoot-out the team had ever lost at a World Cup.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "DEU:flash-flood",
+      "title": "Another flood like the Ahr valley",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "A flash flood killed more than a hundred people in one night",
+      "aside": "The warnings had gone out in time. The inquiry dealt with the hours between the warning and the siren.",
+      "earliest": 2035,
+      "latest": 2075,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "Floods in July 2021 killed 196 people in Germany, 135 of them in the district around the Ahr valley. A warmer climate brings heavier downpours and more flash floods.",
+      "sources": [
+        49,
+        63
+      ]
+    },
+    {
+      "id": "DEU:fusion",
+      "title": "A stellarator feeds the grid",
+      "kind": "science",
+      "tone": "good",
+      "headline": "A stellarator in Germany sent electricity from fusion to the grid",
+      "aside": "For the first time the technology was exactly as many years away as the brochure said.",
+      "earliest": 2045,
+      "latest": 2070,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [
+        "poor"
+      ],
+      "after": [
+        "fusion-on-the-grid"
+      ],
+      "today": "Wendelstein 7-X in Greifswald is the largest stellarator in the world. Proxima Fusion of Munich plans a smaller machine for 2031 that should release more energy than its plasma takes in, and a power plant after that.",
+      "sources": [
+        54,
+        53
+      ]
+    },
+    {
+      "id": "DEU:churches",
+      "title": "The churches become a small minority",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The two large churches counted fewer than one German in five among their members",
+      "aside": "The bells went on ringing in most villages, by resolution of the parish council that had replaced the parish.",
+      "earliest": 2046,
+      "latest": 2064,
+      "chance": 0.8,
+      "needs": [],
+      "stops": [],
+      "today": "At the end of 2025, 43.8 percent of the population belonged to the Catholic or Protestant church. Membership has been falling by about three percent a year.",
+      "sources": [
+        47
+      ]
+    },
+    {
+      "id": "DEU:waste-site",
+      "title": "A site for the nuclear waste",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The Bundestag chose the place where Germany’s nuclear waste will lie for a million years",
+      "aside": "The law asked for safety for a million years, and the district council for a bypass by the end of the decade.",
+      "earliest": 2045,
+      "latest": 2074,
+      "chance": 0.68,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "High-level waste stands in sixteen interim stores. The law asked for a site by 2031, planning now runs to about 2070, and the environment minister calls that unacceptable.",
+      "sources": [
+        57,
+        58
+      ]
+    },
+    {
+      "id": "DEU:timetable",
+      "title": "The national timetable works",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Trains met every half hour in every German hub, as the national timetable had foreseen",
+      "aside": "The plan had been called 2030plus, and the railway drew attention to the plus.",
+      "earliest": 2050,
+      "latest": 2090,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "today": "The Deutschlandtakt would have trains meet in all major stations at fixed minutes. Its target timetable was named “2030plus” and needs 181 building projects beyond those already planned.",
+      "sources": [
+        59
+      ]
+    },
+    {
+      "id": "DEU:sorbian",
+      "title": "Lower Sorbian finds new mother-tongue speakers",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "A school class near Cottbus enrolled with Lower Sorbian as its mother tongue",
+      "aside": "The grandparents, who had learned it from an app, were corrected by the children.",
+      "earliest": 2052,
+      "latest": 2095,
+      "chance": 0.18,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Lower Sorbian, a Slavic language spoken around Cottbus, is heavily endangered. Most native speakers are old; the young learn it at school.",
+      "sources": [
+        60
+      ]
+    },
+    {
+      "id": "DEU:rhine-drought",
+      "title": "The Rhine too low for a whole summer",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Cargo ships lay still on the Rhine for a whole summer",
+      "aside": "Towns along the river found stones on which their ancestors had carved the dates of earlier droughts, and added one.",
+      "earliest": 2050,
+      "latest": 2088,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Some 6,900 ships carry goods along the Rhine. In the drought of 2026 it fell so low that hunger stones from earlier droughts appeared near Leverkusen, along with wartime bombs and old boats.",
+      "sources": [
+        61,
+        63
+      ]
+    },
+    {
+      "id": "DEU:hallig",
+      "title": "The sea takes a Hallig",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last families left a Hallig in the North Sea after a winter of storm tides",
+      "aside": "The school register ends in February. The mound the houses stood on is still marked on the charts.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "A few hundred people live on the Halligen, low islands off the North Sea coast that are flooded in storms. Their houses stand on mounds of earth.",
+      "sources": [
+        62,
+        63
+      ]
+    },
+    {
+      "id": "DEU:red-wine",
+      "title": "Red grapes overtake white",
+      "kind": "climate",
+      "tone": "neutral",
+      "headline": "Germany’s vineyards turned more red than white",
+      "aside": "Riesling growers had bought land in Schleswig-Holstein, where the labels already spoke of tradition.",
+      "earliest": 2062,
+      "latest": 2098,
+      "chance": 0.2,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Dark grapes cover a little more than a third of German vineyards. White wine, above all Riesling, still makes up almost two thirds of production.",
+      "sources": [
+        64
+      ]
+    },
+    {
+      "id": "DEU:constitution",
+      "title": "A new constitution by referendum",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Germans voted for the first time on their own constitution",
+      "aside": "The old text had been provisional for so long that the change was filed under maintenance.",
+      "earliest": 2060,
+      "latest": 2100,
+      "chance": 0.12,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The Basic Law of 1949 was meant to last until reunification and was kept in 1990. Its article 146 still allows the people to replace it with a constitution freely adopted.",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "id": "DEU:cathedral",
+      "title": "Cologne Cathedral without scaffolding",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Cologne Cathedral stood without scaffolding for an afternoon",
+      "aside": "A former master builder had called the prospect a nightmare; the photographers had until four o’clock.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.15,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The cathedral is almost never free of scaffolding, because its stones weather faster than they can all be replaced. A former master builder said its absence would mean that nobody could pay for the building any more.",
+      "sources": [
+        66
+      ]
+    },
+    {
+      "id": "DEU:sekt-tax",
+      "title": "The tax for the Kaiser’s fleet ends",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "The tax on sparkling wine, raised to pay for the Kaiser’s navy, was abolished",
+      "aside": "The navy had been at the bottom of the sea for well over a century, and the finance ministry wished to be certain.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "debt"
+      ],
+      "today": "The Reichstag taxed sparkling wine in 1902 to finance the war fleet. The tax survived two world wars and still brought in 377 million euros in 2019.",
+      "sources": [
+        67
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 Saxony-Anhalt state election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Saxony-Anhalt_state_election",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "2025 German federal election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_German_federal_election",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "ARD-DeutschlandTrend, December 2026",
+      "publisher": "Infratest dimap",
+      "url": "https://www.infratest-dimap.de/umfragen-analysen/bundesweit/ard-deutschlandtrend/2026/dezember/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Bundesrat beschließt Arbeitsgruppe für AfD-Prüfverfahren",
+      "publisher": "ZDFheute",
+      "url": "https://zdfheute.de/politik/deutschland/bundesrat-afd-verbot-pruefverfahren-beschluss-100.html",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Brandenburg stimmt für Prüfung eines AfD-Verbots",
+      "publisher": "Volksstimme / dpa",
+      "url": "https://www.volksstimme.de/panorama/brandenburg-stimmt-fur-prufung-eines-afd-verbots-4376669",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Gericht: AfD nicht gesichert rechtsextrem, vorerst",
+      "publisher": "ZDFheute",
+      "url": "https://www.zdfheute.de/politik/deutschland/afd-gericht-einstufung-rechtsextrem-100.html",
+      "date": "2026-02-26"
+    },
+    {
+      "title": "Incoming SPD leaders pledge to make Merz’s coalition work",
+      "publisher": "Latin Times",
+      "url": "https://www.latintimes.com/germany-spd-leaders-merz-coalition-tensions-603131",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Erste Hürden: Wie Siegmunds AfD-Regierung loslegt",
+      "publisher": "inFranken / dpa",
+      "url": "https://www.infranken.de/deutschland/afd-innenminister-fordert-verfassungsschutz-unterlagen-an-art-6417996",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Regierungserklärung von Ulrich Siegmund: die wichtigsten Punkte",
+      "publisher": "Stuttgarter Zeitung",
+      "url": "https://www.stuttgarter-zeitung.de/politik/regierungserklaerung-von-ulrich-siegmund-die-wichtigsten-punkte-seiner-rede-79861184.html",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Medienstaatsverträge: Warum Sachsen-Anhalts Rundfunkpläne viele Fragen offenlassen",
+      "publisher": "MDR",
+      "url": "https://www.mdr.de/nachrichten/sachsen-anhalt/landespolitik/update-analyse-debatte-landtag-kommission,kuendigung-rundfunkvertraege-100.html",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Alternative for Germany",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Verfassungsschutz geht von mehr Extremisten aus",
+      "publisher": "evangelisch.de",
+      "url": "https://www.evangelisch.de/inhalte/256777/30-06-2026/verfassungsschutz-geht-von-mehr-extremisten-aus",
+      "date": "2026-06-30"
+    },
+    {
+      "title": "Politisch motivierte Kriminalität 2025",
+      "publisher": "Bundesregierung",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/politisch-motivierte-kriminalitaet-2025-2438542",
+      "date": null
+    },
+    {
+      "title": "2026 Berlin state election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Berlin_state_election",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "2026 Mecklenburg-Vorpommern state election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Mecklenburg-Vorpommern_state_election",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "2026 Baden-Württemberg state election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Baden-W%C3%BCrttemberg_state_election",
+      "date": null
+    },
+    {
+      "title": "Mitgliederboom bei Linken, Regierungsparteien schwächeln",
+      "publisher": "WEB.DE / dpa",
+      "url": "https://web.de/magazine/politik/inland/mitgliederboom-linken-regierungsparteien-schwaecheln-41977544",
+      "date": "2026-03-07"
+    },
+    {
+      "title": "Berlin mayor calls left-wing arson attack behind massive power outage terrorism",
+      "publisher": "CBS News",
+      "url": "https://www.cbsnews.com/news/berlin-power-outage-vulkangruppe-left-wing-arson-attack-called-terrorism/",
+      "date": "2026-01-05"
+    },
+    {
+      "title": "Rechtsextremistisches Personenpotenzial erneut gewachsen",
+      "publisher": "ZDFheute",
+      "url": "https://www.zdfheute.de/politik/verfassungsschutz-verfassungschutzbericht-rechtsextremismus-dobrindt-100.html",
+      "date": "2026-06-30"
+    },
+    {
+      "title": "Vulkangruppe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vulkangruppe",
+      "date": null
+    },
+    {
+      "title": "Rund 175.000 Beschäftigte demonstrieren für Zukunft statt Kahlschlag",
+      "publisher": "IG Metall",
+      "url": "https://www.igmetall.de/presse/pressemitteilungen/2026/rund-175000-beschaeftigte-demonstrieren-fuer-zukunft-statt-kahlschlag-in-der-autoindustrie",
+      "date": "2026-09-21"
+    },
+    {
+      "title": "Stellenabbau bei VW: die jüngsten Entwicklungen",
+      "publisher": "Personalwirtschaft",
+      "url": "https://www.personalwirtschaft.de/news/hr-organisation/stellenabbau-bei-vw-die-juengsten-entwicklungen-auf-einen-blick-201637/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "The Bundesbank’s Forecast for Germany: German economy in an upswing",
+      "publisher": "Deutsche Bundesbank",
+      "url": "https://www.bundesbank.de/en/press/press-releases/the-bundesbank-s-forecast-for-germany-german-economy-in-an-upswing-1019410",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Wehrpflicht: Pistorius sieht derzeit keinen Bedarf",
+      "publisher": "ZDFheute",
+      "url": "https://www.zdfheute.de/politik/deutschland/pistorius-bundeswehr-wehrpflicht-freiwillige-anzahl-ausreichend-100.html",
+      "date": "2026-11-07"
+    },
+    {
+      "title": "Schüler demonstrieren bundesweit gegen mögliche Wehrpflicht",
+      "publisher": "ZDFheute",
+      "url": "https://www.zdfheute.de/politik/deutschland/wehrpflicht-schueler-protest-demo-100.html",
+      "date": "2026-09-25"
+    },
+    {
+      "title": "Bundeswehr",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bundeswehr",
+      "date": null
+    },
+    {
+      "title": "Germany raises Russia threat alert to second-highest level",
+      "publisher": "The Jerusalem Post / Reuters",
+      "url": "https://www.jpost.com/international/article-912439",
+      "date": "2026-10-21"
+    },
+    {
+      "title": "Deutschland und Polen: Freundschaft mit Fallstricken",
+      "publisher": "taz / dpa",
+      "url": "https://taz.de/Deutschland-und-Polen/!6133778/",
+      "date": "2025-12-01"
+    },
+    {
+      "title": "Reichsbürger movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Reichsb%C3%BCrger_movement",
+      "date": null
+    },
+    {
+      "title": "2022 German coup d’état plot",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2022_German_coup_d%27%C3%A9tat_plot",
+      "date": null
+    },
+    {
+      "title": "Third Way (Germany)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Third_Path",
+      "date": null
+    },
+    {
+      "title": "Freie Sachsen",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Free_Saxons",
+      "date": null
+    },
+    {
+      "title": "Murder of Walter Lübcke",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Murder_of_Walter_L%C3%BCbcke",
+      "date": null
+    },
+    {
+      "title": "Hanau shootings",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hanau_shootings",
+      "date": null
+    },
+    {
+      "title": "Kapp Putsch",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kapp_Putsch",
+      "date": null
+    },
+    {
+      "title": "German Autumn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/German_Autumn",
+      "date": null
+    },
+    {
+      "title": "2017 G20 Hamburg summit",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2017_G20_Hamburg_summit",
+      "date": null
+    },
+    {
+      "title": "2018 Chemnitz protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2018_Chemnitz_protests",
+      "date": null
+    },
+    {
+      "title": "2024–2025 German protests against right-wing extremism",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_German_anti-extremism_protests",
+      "date": null
+    },
+    {
+      "title": "2016 Berlin truck attack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2016_Berlin_truck_attack",
+      "date": null
+    },
+    {
+      "title": "2024 Solingen stabbing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_Solingen_stabbing",
+      "date": null
+    },
+    {
+      "title": "Immigration to Germany",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Immigration_to_Germany",
+      "date": null
+    },
+    {
+      "title": "Pro Asyl",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pro_Asyl",
+      "date": null
+    },
+    {
+      "title": "Central Council of Jews in Germany",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Central_Council_of_Jews_in_Germany",
+      "date": null
+    },
+    {
+      "title": "Federal Constitutional Court",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Federal_Constitutional_Court",
+      "date": null
+    },
+    {
+      "title": "Conscription in Germany",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Conscription_in_Germany",
+      "date": null
+    },
+    {
+      "title": "Pensions in Germany",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pensions_in_Germany",
+      "date": null
+    },
+    {
+      "title": "Religionszugehörigkeiten 2025",
+      "publisher": "fowid",
+      "url": "https://fowid.de/meldung/religionszugehoerigkeiten-2025",
+      "date": null
+    },
+    {
+      "title": "Deutsche Bahn verschiebt Stuttgart 21-Start auf Ende 2031",
+      "publisher": "cash",
+      "url": "https://www.cash.ch/news/deutsche-bahn-verschiebt-stuttgart-21-start-auf-ende-2031-947851",
+      "date": "2026-06-24"
+    },
+    {
+      "title": "2021 European floods",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2021_European_floods",
+      "date": null
+    },
+    {
+      "title": "Kohleausstieg",
+      "publisher": "Bundesnetzagentur",
+      "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Kohleausstieg/start.html",
+      "date": null
+    },
+    {
+      "title": "Nominierung Münchens für Olympische Spiele 2036, 2040 und 2044",
+      "publisher": "Landeshauptstadt München",
+      "url": "https://www.muenchen.de/aktuell/olympia-bewerbung-muenchen-gewinnt-dosb-abstimmung",
+      "date": "2026-09-28"
+    },
+    {
+      "title": "Rekordschmelze: Deutschland wohl in 2030ern ohne Gletscher",
+      "publisher": "Volksstimme / dpa",
+      "url": "https://www.volksstimme.de/panorama/rekordschmelze-deutschland-wohl-in-2030ern-ohne-gletscher-4218742",
+      "date": "2026-03-19"
+    },
+    {
+      "title": "Proxima Fusion",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Proxima_Fusion",
+      "date": null
+    },
+    {
+      "title": "Wendelstein 7-X",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wendelstein_7-X",
+      "date": null
+    },
+    {
+      "title": "Autobahn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Autobahn",
+      "date": null
+    },
+    {
+      "title": "Germany national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Germany_national_football_team",
+      "date": null
+    },
+    {
+      "title": "Rede zum fünften Forum Endlagersuche",
+      "publisher": "Bundesumweltministerium",
+      "url": "https://www.bundesumweltministerium.de/rede/rede-von-bundesminister-carsten-schneider-anlaesslich-des-fuenften-forums-endlagersuche",
+      "date": null
+    },
+    {
+      "title": "Endlager-Suche in Deutschland stockt",
+      "publisher": "ZDFheute",
+      "url": "https://www.zdfheute.de/politik/deutschland/atommuell-endlager-suche-deutschland-radioaktiver-abfall-atomkraft-100.html",
+      "date": "2026-04-15"
+    },
+    {
+      "title": "Deutschlandtakt",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Deutschlandtakt",
+      "date": null
+    },
+    {
+      "title": "Lower Sorbian language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lower_Sorbian_language",
+      "date": null
+    },
+    {
+      "title": "Rhine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rhine",
+      "date": null
+    },
+    {
+      "title": "Halligen",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Halligen",
+      "date": null
+    },
+    {
+      "title": "Climate change in Germany",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Climate_change_in_Germany",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "German wine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/German_wine",
+      "date": null
+    },
+    {
+      "title": "Basic Law for the Federal Republic of Germany",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Basic_Law_for_the_Federal_Republic_of_Germany",
+      "date": null
+    },
+    {
+      "title": "Cologne Cathedral",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
+      "date": null
+    },
+    {
+      "title": "Schaumweinsteuer",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Schaumweinsteuer",
+      "date": null
+    },
+    {
+      "title": "2026 German government crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_German_government_crisis",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "2026 in Germany",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Germany",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 Berlin Pride attack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Berlin_Pride_attack",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2019 Halle synagogue shooting",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2019_Halle_synagogue_shooting",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "National Socialist Underground",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Socialist_Underground",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "BSW (political party)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/BSW_(political_party)",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "IG Metall",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/IG_Metall",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Islam in Germany",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Islam_in_Germany",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Turkish-Islamic Union for Religious Affairs",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Turkish-Islamic_Union_for_Religious_Affairs",
+      "date": "2026-11-15"
+    },
+    {
+      "title": "2026 arson attack on the Berlin power grid",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_arson_attack_on_the_Berlin_power_grid",
+      "date": "2026-11-03"
+    },
+    {
+      "title": "2026 Leipzig Airport drone attack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Leipzig_Airport_drone_attack",
+      "date": "2026-11-15"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Took the Constitutional Court off the anti-AfD side of the firewall: it is the arbiter, not a party to the quarrel",
+      "Added the Islamist attack on Berlin Pride in July 2026, which was missing",
+      "Added the attack on the synagogue in Halle, the National Socialist Underground and the “Last Defence Wave” verdict to far-right violence",
+      "Added the mosque associations as an actor; until now the file named Muslims only as attackers",
+      "Added that the chancellor declined on 22 December to join the Bundesrat’s working group on a ban, and that two attempts to ban the NPD failed",
+      "Militant left: the claim for the Berlin blackout was later disowned and the case is open; Volkswagen removed as a target, since the source names Tesla",
+      "Far-right scene renamed: the Free Saxons are a registered party under observation, not a group shown to be violent",
+      "Roots abroad: about a quarter of the population, not close to a third",
+      "Reichsbürger: 26,000 in 2025 instead of 21,000 in 2021",
+      "BSW: its new name since October 2026, and what it does and does not do with the AfD",
+      "“Greatest danger to the country” corrected to the greatest threat to democracy, and attributed to the interior minister",
+      "Greens lead Baden-Württemberg; the AfD came first in Mecklenburg-Vorpommern; east and west named in the firewall divide",
+      "“Remigration”: the chancellor’s reading and the AfD’s now stand side by side",
+      "IG Metall measured by its members; strikes at Volkswagen are announced for January, not under way; the marches of September 2026 against the reforms added",
+      "Retirement age: the coalition’s plan of July 2026 to link it to life expectancy added",
+      "Russia: a source that covers the Leipzig drone, the closed consulate and the denial",
+      "Rhine: a warning the source did not contain replaced by the drought of 2026",
+      "Volkswagen plants, Stuttgart 21, Berlin housing, the autobahn and the Ahr flood stated as their sources do",
+      "School strike: support by peace and left-wing groups removed, not in the source",
+      "Chances lowered for Munich, fusion, red wine, the Rhine, the Hallig and a second Ahr flood; raised for a Volkswagen plant",
+      "Three asides and one headline rewritten"
+    ],
+    "unconfirmed": [
+      "No web search was possible during this check, only known pages; events of 2026 were compared with Wikipedia’s pages on the year and on the government crisis",
+      "Number of asylum applications in 2026: not found, so no figure is given",
+      "Whether the controls at the Polish border still stand after April 2026",
+      "Members of the Jewish communities (2015) and mosques funded by DITIB (2016): no newer figure found",
+      "Who set the Berlin fire of January 2026"
+    ]
+  }
+}

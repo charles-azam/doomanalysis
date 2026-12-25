@@ -1,0 +1,2628 @@
+{
+ "iso3": "GBR",
+ "name": "United Kingdom",
+ "asOf": "2026-12-23",
+ "summary": "The United Kingdom changed prime minister in July 2026 without an election, and the first ministers of Scotland, Wales and Northern Ireland now all belong to parties that want to leave it. Its politics has broken into five parties, and immigration has brought riots three summers running, even as net migration fell to its lowest level in decades. In Northern Ireland a peace that has held since 1998 is tested again by a parade, small armed groups and the prospect of a vote on Irish unity. Courts, parliaments and elections still settle most of its quarrels, including the one about how to elect parliament.",
+ "government": {
+  "system": "Parliamentary monarchy without a single written constitution, with devolved governments in Scotland, Wales and Northern Ireland. MPs are elected by first past the post: 33.7% of the votes gave Labour 63% of the seats in 2024",
+  "since": 1922,
+  "lastElection": 2024,
+  "nextElection": 2029,
+  "everyYears": 5,
+  "rules": "GBR:labour"
+ },
+ "blocs": [
+  {
+   "actor": "GBR:labour",
+   "share": 0.27,
+   "year": 2026,
+   "source": 5
+  },
+  {
+   "actor": "GBR:reform",
+   "share": 0.22,
+   "year": 2026,
+   "source": 5
+  },
+  {
+   "actor": "GBR:conservatives",
+   "share": 0.22,
+   "year": 2026,
+   "source": 5
+  },
+  {
+   "actor": "GBR:libdems",
+   "share": 0.12,
+   "year": 2026,
+   "source": 5
+  },
+  {
+   "actor": "GBR:greens",
+   "share": 0.1,
+   "year": 2026,
+   "source": 5
+  }
+ ],
+ "actors": [
+  {
+   "id": "GBR:government",
+   "name": "His Majesty’s Government: the prime minister, the cabinet and the Home Office",
+   "short": "UK government",
+   "kind": "institution",
+   "base": "The majority in the House of Commons. It answers for the border, the Treasury and, with Dublin, the settlement in Northern Ireland.",
+   "aim": "Keep to the fiscal rules, move power and industry out of London, cut Channel crossings and get closer to the European Union without rejoining it.",
+   "status": "Led by Andy Burnham of Labour since 20 July 2026, after Keir Starmer resigned. It published a ten-year plan on 17 December 2026 and holds a working majority of 169.",
+   "since": null,
+   "weight": 10,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    7,
+    1
+   ]
+  },
+  {
+   "id": "GBR:labour",
+   "name": "Labour Party",
+   "short": "Labour",
+   "kind": "party",
+   "base": "Under-fifties, graduates, city dwellers and trade union members; it won most seats in England, Scotland and Wales in 2024.",
+   "aim": "Win a second term by 2029 with council housing, public control of failing utilities and an elected second chamber.",
+   "status": "In government with 405 MPs. It lost about 1,500 councillors, Wales and its leader in 2026, then regained first place in the polls, at 27% to 31%.",
+   "since": 1900,
+   "weight": 9,
+   "arms": 0,
+   "size": {
+    "value": 405,
+    "unit": "seats of 650 in the House of Commons",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    25,
+    1,
+    53,
+    5,
+    6,
+    35
+   ]
+  },
+  {
+   "id": "GBR:conservatives",
+   "name": "Conservative Party",
+   "short": "Conservatives",
+   "kind": "party",
+   "base": "Home owners, voters over sixty-five and southern English shires.",
+   "aim": "Recover from its worst defeat, hold off Reform UK and return to government.",
+   "status": "Official opposition with 118 MPs, led by Kemi Badenoch. Polls put it level with Reform UK at 21% to 22%; four of its MPs left for Reform between September 2025 and January 2026.",
+   "since": null,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 118,
+    "unit": "seats of 650 in the House of Commons",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    1,
+    5,
+    8,
+    35
+   ]
+  },
+  {
+   "id": "GBR:reform",
+   "name": "Reform UK",
+   "short": "Reform UK",
+   "kind": "party",
+   "base": "Leave voters, people over fifty, skilled manual workers and voters without a degree; strongest where Brexit won over 55%.",
+   "aim": "Cut immigration, taxes, welfare and climate policy, and form a government.",
+   "status": "Eight MPs, led by Nigel Farage. It gained about 1,450 council seats in May 2026 and is second in Wales, but its polls slid from about 31% in September 2025 to 22%. Police are examining some of its donations, which it says were lawful. A former minister who spoke for the party, Ann Widdecombe, was killed in July 2026; the accused denies it and awaits trial.",
+   "since": 2018,
+   "weight": 7,
+   "arms": 0,
+   "size": {
+    "value": 2294,
+    "unit": "councillors",
+    "year": 2026,
+    "source": 8
+   },
+   "sources": [
+    8,
+    53,
+    0,
+    5,
+    35,
+    54
+   ]
+  },
+  {
+   "id": "GBR:restore",
+   "name": "Restore Britain",
+   "short": "Restore Britain",
+   "kind": "party",
+   "base": "Voters who find Reform UK too moderate on deportation; it began in Great Yarmouth.",
+   "aim": "Mass deportation of people without legal status, net-negative immigration and a rollback of devolution.",
+   "status": "A party since February 2026, with one MP, Rupert Lowe, and 39 councillors. It took 6.8% in the Makerfield by-election. Researchers class it as far right and ethno-nationalist; its leader rejects the charge of racism.",
+   "since": 2025,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 130000,
+    "unit": "members reported",
+    "year": 2026,
+    "source": 9
+   },
+   "sources": [
+    9
+   ]
+  },
+  {
+   "id": "GBR:libdems",
+   "name": "Liberal Democrats",
+   "short": "Liberal Democrats",
+   "kind": "party",
+   "base": "Southern and south-western English towns, and voters who wanted to stay in the European Union.",
+   "aim": "Closer ties with Europe, better social care and a proportional voting system.",
+   "status": "Third party in the Commons with 72 MPs, led by Ed Davey, and 8% to 12% in the polls.",
+   "since": 1988,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 72,
+    "unit": "seats of 650 in the House of Commons",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    1,
+    5,
+    53,
+    6
+   ]
+  },
+  {
+   "id": "GBR:greens",
+   "name": "Green Party of England and Wales",
+   "short": "Greens (E&W)",
+   "kind": "party",
+   "base": "Voters under thirty, university cities, and part of the Muslim electorate in large towns.",
+   "aim": "Tax wealth, end fossil fuels and overtake Labour on the left.",
+   "status": "Five MPs, 587 council seats won in May 2026, and first mayors in Hackney and Lewisham. Support has halved since a peak of 21%; a conference motion calling Zionism racism ended most of its local pacts with Labour.",
+   "since": 1990,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 213000,
+    "unit": "members",
+    "year": 2026,
+    "source": 24
+   },
+   "sources": [
+    24,
+    5
+   ]
+  },
+  {
+   "id": "GBR:snp",
+   "name": "Scottish National Party",
+   "short": "SNP",
+   "kind": "party",
+   "base": "Voters who want an independent Scotland; it has governed at Holyrood since 2007.",
+   "aim": "A second referendum, then independence inside the European Union.",
+   "status": "Fifth victory in a row in May 2026 with 58 of 129 seats, led by First Minister John Swinney. Its draft referendum bill was refused by London. Its former chief executive was jailed in June 2026 for embezzling party money.",
+   "since": 1934,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 58,
+    "unit": "seats of 129 in the Scottish Parliament",
+    "year": 2026,
+    "source": 2
+   },
+   "sources": [
+    2,
+    22,
+    20,
+    0
+   ]
+  },
+  {
+   "id": "GBR:plaid",
+   "name": "Plaid Cymru",
+   "short": "Plaid Cymru",
+   "kind": "party",
+   "base": "Welsh-speaking north and west Wales and, since 2026, former Labour valleys in the south.",
+   "aim": "More powers and money for Wales, and independence in the long run.",
+   "status": "Governs Wales as a minority since May 2026 under First Minister Rhun ap Iorwerth, ending a century of Labour victories. It says there will be no talk of a referendum before 2030.",
+   "since": 1925,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 43,
+    "unit": "seats of 96 in the Senedd",
+    "year": 2026,
+    "source": 3
+   },
+   "sources": [
+    3,
+    23
+   ]
+  },
+  {
+   "id": "GBR:sinn-fein",
+   "name": "Sinn Féin",
+   "short": "Sinn Féin",
+   "kind": "party",
+   "base": "Irish nationalist voters in Northern Ireland; it is also a large party in the Republic.",
+   "aim": "A border poll and a united Ireland.",
+   "status": "Largest party at Stormont, where Michelle O’Neill is First Minister. It stands at 27% to 30% before the Assembly election due by 6 May 2027. Its leaders joined the protest that blocked the Garvaghy Road in September 2026, as did the leader of the smaller SDLP.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 27,
+    "unit": "seats of 90 in the Northern Ireland Assembly",
+    "year": 2026,
+    "source": 4
+   },
+   "sources": [
+    4,
+    34,
+    11
+   ]
+  },
+  {
+   "id": "GBR:dup",
+   "name": "Democratic Unionist Party",
+   "short": "DUP",
+   "kind": "party",
+   "base": "Unionist voters in Northern Ireland, mostly Protestant, with rivals on both flanks (UUP and TUV).",
+   "aim": "Keep Northern Ireland in the Union and remove trade checks with Great Britain.",
+   "status": "Shares power with Sinn Féin after a boycott that lasted from 2022 to February 2024. It won 21% in 2022 and polled 14% to 18% in the autumn of 2026 as unionist votes scatter. A former leader was jailed in October 2026 for sexual offences against children.",
+   "since": 1971,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 25,
+    "unit": "seats of 90 in the Northern Ireland Assembly",
+    "year": 2026,
+    "source": 4
+   },
+   "sources": [
+    4,
+    11,
+    0
+   ]
+  },
+  {
+   "id": "GBR:alliance",
+   "name": "Alliance Party of Northern Ireland",
+   "short": "Alliance (NI)",
+   "kind": "party",
+   "base": "Voters who call themselves neither unionist nor nationalist.",
+   "aim": "Reform Stormont so that politics no longer runs in two camps, and stay neutral on Irish unity.",
+   "status": "Third party in the Assembly and part of the shared government: its leader, Naomi Long, is Minister of Justice. It polled 9% to 11% in the autumn of 2026.",
+   "since": 1970,
+   "weight": 2,
+   "arms": 0,
+   "size": {
+    "value": 17,
+    "unit": "seats of 90 in the Northern Ireland Assembly",
+    "year": 2026,
+    "source": 58
+   },
+   "sources": [
+    58,
+    4
+   ]
+  },
+  {
+   "id": "GBR:orange-order",
+   "name": "Loyal Orange Institution",
+   "short": "Orange Order",
+   "kind": "community organisation",
+   "base": "Protestant lodges, mostly in Ulster, with others in Scotland and England.",
+   "aim": "Keep the Union and its traditional parade routes, including the Garvaghy Road in Portadown.",
+   "status": "Won in court in August 2026 and was allowed a march of 35 members, which protesters blocked. The Northern Ireland Secretary then banned it, and the High Court upheld the ban on 28 October.",
+   "since": 1795,
+   "weight": 2,
+   "arms": 0,
+   "size": {
+    "value": 34000,
+    "unit": "members estimated",
+    "year": 2012,
+    "source": 26
+   },
+   "sources": [
+    26,
+    11
+   ]
+  },
+  {
+   "id": "GBR:uvf",
+   "name": "Ulster Volunteer Force",
+   "short": "UVF",
+   "kind": "armed group",
+   "base": "Claims to defend loyalist districts, above all in Belfast and mid-Ulster.",
+   "aim": "Keep its hold on some estates; it says it is committed to the Union by peaceful means since its campaign ended.",
+   "status": "Banned. On ceasefire since 1994, yet still tied to extortion and drugs. An official expert found loyalist groups willing to discuss winding up, though not to use the word disbandment.",
+   "since": 1966,
+   "weight": 1.5,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    15,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "GBR:uda",
+   "name": "Ulster Defence Association",
+   "short": "UDA",
+   "kind": "armed group",
+   "base": "Claims to defend loyalist districts; it is split into brigades that often act alone.",
+   "aim": "Hold its territory and its income while its leaders weigh a negotiated end.",
+   "status": "Banned. Its campaign ended in 2007. Loyalist groups caused 16 of the 21 paramilitary-style assaults of 2025/26, and police say some of their members directed rioters in June 2026.",
+   "since": 1971,
+   "weight": 1.5,
+   "arms": 1,
+   "size": {
+    "value": 2000,
+    "unit": "members estimated",
+    "year": 2023,
+    "source": 16
+   },
+   "sources": [
+    16,
+    12
+   ]
+  },
+  {
+   "id": "GBR:new-ira",
+   "name": "New Irish Republican Army",
+   "short": "New IRA",
+   "kind": "armed group",
+   "base": "Small republican networks in Derry, Tyrone and Belfast that reject the 1998 agreement.",
+   "aim": "End British rule by force.",
+   "status": "Largest of the dissident groups. It claimed the bombs sent to police stations in Lurgan and Dunmurry in the spring of 2026. Northern Ireland had 19 bombing incidents in 2025/26 against five the year before, but no security-related death for two years.",
+   "since": 2012,
+   "weight": 1.5,
+   "arms": 1,
+   "size": {
+    "value": 250,
+    "unit": "activists, lowest police estimate",
+    "year": 2012,
+    "source": 14
+   },
+   "sources": [
+    14,
+    12
+   ]
+  },
+  {
+   "id": "GBR:unite-kingdom",
+   "name": "Unite the Kingdom marches and local anti-migrant protest groups",
+   "short": "Unite the Kingdom",
+   "kind": "movement",
+   "base": "People who protest against immigration and asylum hotels, called out by far-right activists and by local residents’ groups.",
+   "aim": "Stop the boats, close asylum housing and deport people without papers.",
+   "status": "Drew up to 150,000 people to London in September 2025 and about 60,000 in May 2026. Masked protesters blocked the port of Dover in September 2026. Reform UK keeps it at a distance.",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 60000,
+    "unit": "marchers in London, police estimate",
+    "year": 2026,
+    "source": 18
+   },
+   "sources": [
+    18,
+    17,
+    0
+   ]
+  },
+  {
+   "id": "GBR:stand-up-racism",
+   "name": "Stand Up To Racism and allied anti-racist groups",
+   "short": "Stand Up To Racism",
+   "kind": "movement",
+   "base": "Anti-racist and anti-fascist campaigners, trade unionists and local residents.",
+   "aim": "Protect migrants and mosques and outnumber far-right marches.",
+   "status": "Holds counter-protests at asylum hotels and marches; at Epping in July 2025 it and others outnumbered the protest. Large anti-racist crowds, from many groups, filled Belfast and Derry on 13 June 2026 after the riots.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    17,
+    10
+   ]
+  },
+  {
+   "id": "GBR:palestine-action",
+   "name": "Palestine Action and the campaign against its ban",
+   "short": "Palestine Action",
+   "kind": "movement",
+   "base": "Campaigners against arms sales to Israel, joined by people who hold up signs in its support and expect arrest.",
+   "aim": "Shut down Israeli arms suppliers in Britain and overturn the ban on the group.",
+   "status": "Banned as a terrorist organisation in July 2025 after a break-in at an air base, and dissolved. The campaign Defend Our Juries fights on against the ban. The Court of Appeal upheld it in June 2026; the Supreme Court heard the case in November and has not ruled. Some 3,400 to 4,000 supporters have been arrested.",
+   "since": 2020,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    19,
+    61
+   ]
+  },
+  {
+   "id": "GBR:palestine-solidarity",
+   "name": "Palestine Solidarity Campaign and its partners in the mass marches",
+   "short": "Palestine Solidarity",
+   "kind": "movement",
+   "base": "Members in England and Wales, with peace groups and Muslim associations that co-organise its marches.",
+   "aim": "A boycott of Israeli goods and wide public support for Palestinian rights.",
+   "status": "Main organiser of the marches held since October 2023, the largest of 300,000 people by the police’s count. It is legal and separate from Palestine Action. In 2026 the prime minister of the day said some such marches might have to be stopped.",
+   "since": 1982,
+   "weight": 2,
+   "arms": 0,
+   "size": {
+    "value": 300000,
+    "unit": "marchers in London, police estimate",
+    "year": 2023,
+    "source": 56
+   },
+   "sources": [
+    56,
+    0
+   ]
+  },
+  {
+   "id": "GBR:board-of-deputies",
+   "name": "Board of Deputies of British Jews",
+   "short": "Board of Deputies",
+   "kind": "community organisation",
+   "base": "Elected deputies from synagogues and Jewish organisations across Britain; most strictly Orthodox synagogues stay out.",
+   "aim": "Protection from antisemitic attacks and limits on hostile marches.",
+   "status": "After arson and stabbings aimed at Jews in London in the spring, it called the Green Party racist in October 2026 over a motion that says Zionism is racism; the Greens reject the charge.",
+   "since": 1760,
+   "weight": 1.5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    62,
+    0,
+    59
+   ]
+  },
+  {
+   "id": "GBR:muslim-council",
+   "name": "Muslim Council of Britain",
+   "short": "Muslim Council of Britain",
+   "kind": "community organisation",
+   "base": "More than 500 affiliated mosques, schools and charities; ministers and some Muslims dispute how far it speaks for the rest.",
+   "aim": "A voice for British Muslims in public life, and action against Islamophobia.",
+   "status": "Re-elected its secretary general in July 2026. Governments have mostly refused formal contact since 2009.",
+   "since": 1994,
+   "weight": 1.5,
+   "arms": 0,
+   "size": {
+    "value": 500,
+    "unit": "affiliated organisations",
+    "year": 2026,
+    "source": 57
+   },
+   "sources": [
+    57
+   ]
+  },
+  {
+   "id": "GBR:tuc",
+   "name": "Trades Union Congress and its unions",
+   "short": "Trade unions (TUC)",
+   "kind": "union or business",
+   "base": "Most organised workers in England and Wales, above all in public services, transport and what is left of heavy industry.",
+   "aim": "Higher pay, stronger rights at work and public ownership of utilities.",
+   "status": "47 unions. Ministers settled the largest running health dispute, with resident doctors, in June 2026 through the doctors’ own union, which is separate.",
+   "since": 1868,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 5300000,
+    "unit": "members",
+    "year": 2026,
+    "source": 27
+   },
+   "sources": [
+    27,
+    0
+   ]
+  },
+  {
+   "id": "GBR:lords",
+   "name": "House of Lords",
+   "short": "House of Lords",
+   "kind": "institution",
+   "base": "791 members, most appointed for life; the last hereditary peers left in April 2026.",
+   "aim": "Revise laws and keep its place, or at least a say in what replaces it.",
+   "status": "Due for abolition: the government proposes an elected Senate of the Nations and Regions of about 400 members by 2030.",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 791,
+    "unit": "members",
+    "year": 2026,
+    "source": 28
+   },
+   "sources": [
+    28,
+    29,
+    0,
+    64
+   ]
+  },
+  {
+   "id": "GBR:monarchy",
+   "name": "The Crown",
+   "short": "The monarchy",
+   "kind": "institution",
+   "base": "The whole nation, in its own words; 45% to 64% of adults want to keep it, depending on the poll, and fewer among the young.",
+   "aim": "Stay above party politics and pass unchanged to the next reign.",
+   "status": "Charles III has reigned since 2022. In December 2026 the Palace made a rare public intervention over the plan to abolish the Lords, and the prime minister promised to consult the King.",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    36,
+    0,
+    7
+   ]
+  },
+  {
+   "id": "GBR:armed-forces",
+   "name": "British Armed Forces",
+   "short": "Armed forces",
+   "kind": "army",
+   "base": "A volunteer force under the prime minister, sworn to the King.",
+   "aim": "Deter Russia, keep nuclear submarines at sea and stop shrinking.",
+   "status": "No role in politics. A defence secretary resigned in June 2026 because he found the budget too small; £15 billion more over four years was then announced.",
+   "since": null,
+   "weight": 3,
+   "arms": 5,
+   "size": {
+    "value": 138670,
+    "unit": "regular personnel",
+    "year": 2026,
+    "source": 30
+   },
+   "sources": [
+    30,
+    0
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "GBR:northern-ireland",
+   "title": "Northern Ireland: the Union or a united Ireland",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "The DUP and the Orange Order",
+     "actors": [
+      "GBR:dup",
+      "GBR:orange-order"
+     ]
+    },
+    {
+     "name": "Sinn Féin",
+     "actors": [
+      "GBR:sinn-fein"
+     ]
+    },
+    {
+     "name": "The New IRA",
+     "actors": [
+      "GBR:new-ira"
+     ]
+    },
+    {
+     "name": "The UVF and the UDA",
+     "actors": [
+      "GBR:uvf",
+      "GBR:uda"
+     ]
+    },
+    {
+     "name": "The British government",
+     "actors": [
+      "GBR:government"
+     ]
+    },
+    {
+     "name": "The Alliance Party",
+     "actors": [
+      "GBR:alliance"
+     ]
+    }
+   ],
+   "about": "The 1998 agreement ended thirty years of killing by letting both answers stand until a majority changes its mind. A 2025 survey found 33% for unity and 32% for devolution inside the United Kingdom. Unionists fear being outvoted and nationalists want a date for the vote; London calls it off the table, while Dublin has begun to plan. The evidence points both ways: shootings and assaults by armed groups are at record lows, yet bombings rose from five to nineteen in a year. The parties share a government and mostly fight in court and at the ballot box; the armed groups are few and speak for few.",
+   "regions": [
+    "Belfast",
+    "Portadown",
+    "Derry",
+    "East Antrim",
+    "The border counties"
+   ],
+   "since": 1921,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1994,
+     "what": "The UVF and the UDA declared ceasefires",
+     "source": 15
+    },
+    {
+     "year": 1998,
+     "what": "The march down the Garvaghy Road was banned; days of loyalist violence followed, in which three young brothers were killed by arson",
+     "source": 11
+    },
+    {
+     "year": 2022,
+     "what": "The DUP boycotted Stormont over trade rules and left Northern Ireland without a government until February 2024",
+     "source": 4
+    },
+    {
+     "year": 2025,
+     "what": "First twelve months since 1969 without a security-related death",
+     "source": 12
+    },
+    {
+     "year": 2026,
+     "what": "Thousands of protesters blocked the first Orange march allowed on the Garvaghy Road in 28 years, and ministers banned it",
+     "source": 11
+    },
+    {
+     "year": 2026,
+     "what": "The New IRA sent bombs to police stations in Lurgan and Dunmurry; no one was killed",
+     "source": 14
+    }
+   ],
+   "triggers": [
+    "An Assembly election that leaves unionists unwilling to serve under Sinn Féin",
+    "A date set for a border poll, or a refusal to set one",
+    "A contested parade in July",
+    "A bomb that kills"
+   ],
+   "restraints": [
+    "The 1998 agreement and a government both sides share",
+    "Two years without a security-related death",
+    "A growing third of voters who call themselves neither unionist nor nationalist",
+    "Close police work between Belfast and Dublin"
+   ],
+   "settlement": "A border poll under rules agreed in advance by London and Dublin, with the meaning of each result written down and the armed groups wound up under international monitors",
+   "rupture": "A border poll decided by a handful of votes and held without a plan, with riots along the dividing lines and armed groups recruiting again",
+   "share": 0.34,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.35,
+      "campaign": 0.45,
+      "protest": 0.15,
+      "settle": 0.05
+     },
+     "high": {
+      "bargain": 0.13,
+      "campaign": 0.4,
+      "protest": 0.4,
+      "split": 0.07
+     },
+     "because": "The DUP leaves the government when it is angry and came back in 2024 with a deal. The Orange Order went to court in 2026 before it went to the road, then held a rally of several thousand."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.42,
+      "campaign": 0.48,
+      "protest": 0.05,
+      "settle": 0.05
+     },
+     "high": {
+      "bargain": 0.25,
+      "campaign": 0.4,
+      "protest": 0.3,
+      "settle": 0.05
+     },
+     "because": "Governs with unionists and campaigns for a border poll. Its leaders joined a peaceful blockade on the Garvaghy Road in 2026."
+    },
+    {
+     "side": 2,
+     "low": {
+      "campaign": 0.2,
+      "arm": 0.45,
+      "fight": 0.25,
+      "split": 0.1
+     },
+     "high": {
+      "campaign": 0.08,
+      "arm": 0.35,
+      "fight": 0.5,
+      "split": 0.07
+     },
+     "because": "Has attacked police since 2012, has never called a ceasefire, and is held back mostly by arrests, informers and feuds."
+    },
+    {
+     "side": 3,
+     "low": {
+      "bargain": 0.32,
+      "campaign": 0.2,
+      "protest": 0.2,
+      "arm": 0.1,
+      "split": 0.13,
+      "settle": 0.05
+     },
+     "high": {
+      "bargain": 0.15,
+      "protest": 0.38,
+      "arm": 0.15,
+      "fight": 0.2,
+      "split": 0.12
+     },
+     "because": "On ceasefire since 1994 and open to talks on winding up, but members were seen directing rioters in June 2026 while others tried to calm them."
+    },
+    {
+     "side": 4,
+     "low": {
+      "bargain": 0.75,
+      "campaign": 0.15,
+      "settle": 0.1
+     },
+     "high": {
+      "bargain": 0.5,
+      "repress": 0.35,
+      "settle": 0.15
+     },
+     "because": "Extends deadlines, passes special laws and talks to everyone; under pressure it bans marches and sends police reinforcements, as in 2026."
+    },
+    {
+     "side": 5,
+     "low": {
+      "bargain": 0.55,
+      "campaign": 0.4,
+      "settle": 0.05
+     },
+     "high": {
+      "bargain": 0.5,
+      "campaign": 0.4,
+      "settle": 0.1
+     },
+     "because": "Runs the justice ministry because neither big party would let the other have it, and campaigns to reform Stormont from inside."
+    }
+   ],
+   "sources": [
+    12,
+    11,
+    4,
+    34,
+    10,
+    14,
+    58
+   ]
+  },
+  {
+   "id": "GBR:immigration",
+   "title": "Immigration and asylum: the ballot box and the street",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Reform UK and the Conservatives",
+     "actors": [
+      "GBR:reform",
+      "GBR:conservatives"
+     ]
+    },
+    {
+     "name": "Restore Britain and the Unite the Kingdom marches",
+     "actors": [
+      "GBR:restore",
+      "GBR:unite-kingdom"
+     ]
+    },
+    {
+     "name": "The government and the police",
+     "actors": [
+      "GBR:government"
+     ]
+    },
+    {
+     "name": "Stand Up To Racism, the Greens and the unions",
+     "actors": [
+      "GBR:stand-up-racism",
+      "GBR:greens",
+      "GBR:tuc"
+     ]
+    }
+   ],
+   "about": "How many people may come, who decides, and where those who ask for asylum are housed. Net migration fell to 77,000 in the year to June 2026, the lowest since 1997 outside the pandemic, and asylum claims fell 4% in 2025; small-boat arrivals rose 13%. Voters gave Reform UK some 1,450 council seats in May 2026. On the street, a crime by a migrant, or a rumour of one, has set off riots in each of the last three summers. The parties of the right compete for the same voters and most of them condemn the violence.",
+   "regions": [
+    "Belfast and Ballymena",
+    "The Channel ports",
+    "Epping and other towns with asylum hotels",
+    "Southampton",
+    "Glasgow"
+   ],
+   "since": 2015,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "The owner of the social network X",
+     "iso3": "USA",
+     "side": 1,
+     "how": "Endorsed Restore Britain and amplified its message to a very large audience",
+     "source": 9
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2024,
+     "what": "Riots in England and Northern Ireland after the Southport killings; over 1,800 arrests and more than 300 police officers hurt",
+     "source": 17
+    },
+    {
+     "year": 2025,
+     "what": "Riots in Ballymena drove an estimated two thirds of the town’s Roma residents away",
+     "source": 17
+    },
+    {
+     "year": 2025,
+     "what": "Up to 150,000 people marched in London; 26 police officers were hurt",
+     "source": 17
+    },
+    {
+     "year": 2026,
+     "what": "Rioters in Belfast went door to door to burn out immigrants after a knife attack; 27 people lost their homes",
+     "source": 10
+    },
+    {
+     "year": 2026,
+     "what": "Masked protesters blocked the port of Dover, and two villages held symbolic votes to leave the United Kingdom over asylum housing",
+     "source": 0
+    }
+   ],
+   "triggers": [
+    "A killing whose suspect is an asylum seeker",
+    "False stories that spread faster than the police can deny them",
+    "A new asylum site opened without warning",
+    "A hot summer with rising bills",
+    "An attack on a politician"
+   ],
+   "restraints": [
+    "Net migration down by more than nine tenths from its peak of 2023",
+    "Fast courts and long sentences after 2024",
+    "The number of asylum seekers in hotels halved in the year to August 2026",
+    "Large counter-demonstrations",
+    "Reform UK gains more from votes than from riots"
+   ],
+   "settlement": "Asylum claims decided in months, housing outside hotels, and figures that most voters believe, so that the quarrel goes back to elections",
+   "rupture": "Riots in many towns in the same week after a killing and a false rumour, with homes burned and soldiers at the gates of asylum centres",
+   "share": 0.33,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.7,
+      "bargain": 0.2,
+      "split": 0.1
+     },
+     "high": {
+      "campaign": 0.65,
+      "protest": 0.2,
+      "split": 0.15
+     },
+     "because": "Both parties work through elections, defections and the courts. Reform won 14 councils in May 2026 and forced the government to hold votes it had postponed; it also lost its hardest members to Restore Britain."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.4,
+      "protest": 0.45,
+      "split": 0.15
+     },
+     "high": {
+      "campaign": 0.15,
+      "protest": 0.6,
+      "fight": 0.15,
+      "split": 0.1
+     },
+     "because": "Marches are its habit: 150,000 people in 2025, 60,000 in 2026. Fringes have fought the police at hotels, in Southampton and in Belfast, while Restore Britain contests seats."
+    },
+    {
+     "side": 2,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.2,
+      "repress": 0.3
+     },
+     "high": {
+      "bargain": 0.25,
+      "campaign": 0.15,
+      "repress": 0.6
+     },
+     "because": "Arrested over 1,800 people in 2024, refused entry to eleven foreign activists in 2026, tightened visas and emptied half of the hotel places."
+    },
+    {
+     "side": 3,
+     "low": {
+      "campaign": 0.5,
+      "protest": 0.4,
+      "bargain": 0.1
+     },
+     "high": {
+      "campaign": 0.25,
+      "protest": 0.7,
+      "bargain": 0.05
+     },
+     "because": "Answers many anti-migrant protests with its own, sometimes larger and sometimes smaller. Most stay calm; a few end in scuffles and arrests on both sides."
+    }
+   ],
+   "sources": [
+    17,
+    0,
+    10,
+    8,
+    9,
+    18,
+    65
+   ]
+  },
+  {
+   "id": "GBR:middle-east-at-home",
+   "title": "The war in Gaza at home: marches, a banned group and attacks on worshippers",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Palestine Action and the campaign against its ban",
+     "actors": [
+      "GBR:palestine-action"
+     ]
+    },
+    {
+     "name": "The government and the police",
+     "actors": [
+      "GBR:government"
+     ]
+    },
+    {
+     "name": "The Board of Deputies",
+     "actors": [
+      "GBR:board-of-deputies"
+     ]
+    },
+    {
+     "name": "The Palestine Solidarity Campaign and the marches",
+     "actors": [
+      "GBR:palestine-solidarity"
+     ]
+    },
+    {
+     "name": "The Muslim Council of Britain",
+     "actors": [
+      "GBR:muslim-council"
+     ]
+    }
+   ],
+   "about": "Whether damaging arms factories is terrorism, how far a march may go, and who protects Jewish and Muslim places of worship. These quarrels share the news, not their authors. The marches are legal and mostly peaceful, and the banned group damaged property; the attacks on people have come from individuals, extreme-right plotters and suspects the police link to Iran. The terrorism threat level has been severe since April 2026.",
+   "regions": [
+    "London",
+    "Manchester",
+    "Birmingham",
+    "Bristol"
+   ],
+   "since": 2023,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2023,
+     "what": "Police counted 300,000 people at a march in London over the war in Gaza",
+     "source": 56
+    },
+    {
+     "year": 2025,
+     "what": "The government banned Palestine Action after a break-in at an air base; 890 people were arrested at one protest that September",
+     "source": 19
+    },
+    {
+     "year": 2025,
+     "what": "A man attacked worshippers at a synagogue in Manchester on Yom Kippur; two of them died, one from a police bullet",
+     "source": 60
+    },
+    {
+     "year": 2025,
+     "what": "A mosque in Peacehaven was set on fire, among some 70 attacks on mosques recorded in a year",
+     "source": 63
+    },
+    {
+     "year": 2026,
+     "what": "Ambulances of a Jewish charity were burned and two Jewish men stabbed in Golders Green; the threat level went to severe",
+     "source": 59
+    },
+    {
+     "year": 2026,
+     "what": "Police arrested twelve people over a suspected right-wing plot against an Islamic event in Surrey",
+     "source": 0
+    },
+    {
+     "year": 2026,
+     "what": "The Court of Appeal ruled the ban lawful, reversing the High Court",
+     "source": 19
+    }
+   ],
+   "triggers": [
+    "The Supreme Court ruling on the ban",
+    "A deadly attack on a synagogue or a mosque",
+    "A new war in Gaza, Lebanon or Iran"
+   ],
+   "restraints": [
+    "Juries and judges who take their time",
+    "Extra police and public money for places of worship",
+    "Marches that have mostly stayed peaceful"
+   ],
+   "settlement": "A narrower terrorism law that separates damage to property from attacks on people, and steady protection for places of worship",
+   "rupture": "A massacre at a place of worship, followed by reprisals and a ban on marches",
+   "share": 0.13,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.45,
+      "protest": 0.55
+     },
+     "high": {
+      "campaign": 0.2,
+      "protest": 0.75,
+      "split": 0.05
+     },
+     "because": "Broke into factories until the ban; its supporters now sit down with signs and let the courts fill up, with at least 3,400 arrests."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.2,
+      "campaign": 0.2,
+      "repress": 0.6
+     },
+     "high": {
+      "bargain": 0.1,
+      "campaign": 0.1,
+      "repress": 0.8
+     },
+     "because": "Banned the group, defended the ban through three courts, stopped one march in March 2026 and set up a police team to protect Jewish districts."
+    },
+    {
+     "side": 2,
+     "low": {
+      "campaign": 0.7,
+      "bargain": 0.3
+     },
+     "high": {
+      "campaign": 0.65,
+      "protest": 0.2,
+      "bargain": 0.15
+     },
+     "because": "Works through ministers, reports and public statements; it seldom calls people into the street."
+    },
+    {
+     "side": 3,
+     "low": {
+      "campaign": 0.55,
+      "protest": 0.4,
+      "bargain": 0.05
+     },
+     "high": {
+      "campaign": 0.25,
+      "protest": 0.7,
+      "bargain": 0.05
+     },
+     "because": "Has marched, boycotted and complained to broadcasters for decades; after October 2023 it called one national march after another."
+    },
+    {
+     "side": 4,
+     "low": {
+      "campaign": 0.65,
+      "bargain": 0.35
+     },
+     "high": {
+      "campaign": 0.65,
+      "protest": 0.2,
+      "bargain": 0.15
+     },
+     "because": "Works through open days at mosques, voter registration and public statements, often with ministers who will not meet it."
+    }
+   ],
+   "sources": [
+    19,
+    0,
+    24,
+    59,
+    60,
+    63,
+    56,
+    57,
+    61
+   ]
+  },
+  {
+   "id": "GBR:cost-of-living",
+   "title": "Who pays: wages, water, pensions and the debt",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "The trade unions",
+     "actors": [
+      "GBR:tuc"
+     ]
+    },
+    {
+     "name": "The government and the Treasury",
+     "actors": [
+      "GBR:government"
+     ]
+    },
+    {
+     "name": "Reform UK and the Conservatives",
+     "actors": [
+      "GBR:reform",
+      "GBR:conservatives"
+     ]
+    }
+   ],
+   "about": "Growth is slow, debt equals 95.8% of a year’s output and in the autumn of 2026 the state had to pay over 6% to borrow for thirty years, while the war with Iran raised energy bills. The unions want pay and public ownership, ministers want calm in the bond market, and the right wants a smaller welfare bill. Pensioners, private water lenders and freeholders all have something to lose.",
+   "regions": [
+    "Northern England",
+    "South Wales",
+    "London and the Thames Valley"
+   ],
+   "since": 2008,
+   "rung": 2,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1926,
+     "what": "General strike, called off by the TUC without concessions",
+     "source": 27
+    },
+    {
+     "year": 2026,
+     "what": "Resident doctors in England ended a three-year pay dispute after about fifteen strikes",
+     "source": 0
+    },
+    {
+     "year": 2026,
+     "what": "British Steel was taken into public ownership",
+     "source": 0
+    }
+   ],
+   "triggers": [
+    "A failed sale of government bonds",
+    "The end of the triple lock on pensions, planned by 2030",
+    "The collapse of a large water company",
+    "Another jump in energy prices"
+   ],
+   "restraints": [
+    "Independent pay bodies and a habit of settling",
+    "Free health care and a legal minimum wage that rises",
+    "A central bank and a budget watchdog that markets trust"
+   ],
+   "settlement": "A tax and pension bargain that lasts longer than one parliament, with failing utilities in public or mutual hands",
+   "rupture": "A run on government bonds forces sudden cuts, and strikes stop hospitals, trains and schools at once",
+   "share": 0.08,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.55,
+      "campaign": 0.25,
+      "protest": 0.15,
+      "settle": 0.05
+     },
+     "high": {
+      "bargain": 0.25,
+      "campaign": 0.1,
+      "protest": 0.6,
+      "settle": 0.05
+     },
+     "because": "Ballots, strikes for days rather than months, and signs once the offer improves, as the doctors’ union also did in 2026."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.65,
+      "campaign": 0.25,
+      "settle": 0.1
+     },
+     "high": {
+      "bargain": 0.55,
+      "campaign": 0.15,
+      "repress": 0.1,
+      "settle": 0.2
+     },
+     "because": "Paid to end the health strikes, cut electricity tax and kept the fiscal rules; it gives way late but usually does."
+    },
+    {
+     "side": 2,
+     "low": {
+      "campaign": 0.8,
+      "bargain": 0.2
+     },
+     "high": {
+      "campaign": 0.85,
+      "split": 0.1,
+      "bargain": 0.05
+     },
+     "because": "Campaigns on lower spending: Reform UK proposed £50 billion of welfare cuts in August 2026."
+    }
+   ],
+   "sources": [
+    32,
+    0,
+    27,
+    8,
+    33
+   ]
+  },
+  {
+   "id": "GBR:nations",
+   "title": "Scotland and Wales: the right to leave the Union",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "The SNP and Plaid Cymru",
+     "actors": [
+      "GBR:snp",
+      "GBR:plaid"
+     ]
+    },
+    {
+     "name": "The UK government, Labour and the Conservatives",
+     "actors": [
+      "GBR:government",
+      "GBR:labour",
+      "GBR:conservatives"
+     ]
+    }
+   ],
+   "about": "Parties that want to leave the United Kingdom now govern in Edinburgh, Cardiff and Belfast at the same time. In Scotland the polls are level: between September and November 2026 Yes stood at 40% to 49% and No at 42% to 45%, with the rest undecided. In Wales independence remains a minority wish. The quarrel is about who may call a vote. London says only it can, and only once opinion has clearly moved; the courts agree on the first point, and no one on either side proposes anything but a vote.",
+   "regions": [
+    "Scotland",
+    "Wales"
+   ],
+   "since": 1997,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "Networks of fake accounts traced to Iran",
+     "iso3": "IRN",
+     "side": 0,
+     "how": "Posted in favour of Scottish independence, according to location data that X published in November 2025; nothing ties them to the parties",
+     "source": 20
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2014,
+     "what": "Scotland voted 55% to 45% to stay",
+     "source": 20
+    },
+    {
+     "year": 2022,
+     "what": "The Supreme Court ruled that Holyrood cannot call a referendum on its own",
+     "source": 20
+    },
+    {
+     "year": 2026,
+     "what": "Holyrood asked for a referendum by 72 votes to 55 and London refused",
+     "source": 20
+    },
+    {
+     "year": 2026,
+     "what": "The SNP, Plaid Cymru and Sinn Féin signed a joint text in Cardiff on the right to decide",
+     "source": 0
+    }
+   ],
+   "triggers": [
+    "A Westminster government that cuts devolved powers, as Restore Britain proposes",
+    "A steady lead for Yes in the polls",
+    "A border poll granted to Northern Ireland but not to Scotland"
+   ],
+   "restraints": [
+    "A shared currency, pensions and open border",
+    "Both sides accept only a legal vote",
+    "The SNP holds office without a majority of its own"
+   ],
+   "settlement": "A written rule for when a nation may vote, with either a federal United Kingdom or an agreed separation at the end of it",
+   "rupture": "Edinburgh organises its own vote, half the country stays at home and the courts are asked to choose between two parliaments",
+   "share": 0.07,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.62,
+      "bargain": 0.33,
+      "split": 0.05
+     },
+     "high": {
+      "campaign": 0.55,
+      "protest": 0.25,
+      "bargain": 0.12,
+      "split": 0.08
+     },
+     "because": "Wins elections, asks London, publishes bills and goes to court; it has never supported an illegal vote."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.55,
+      "campaign": 0.45
+     },
+     "high": {
+      "bargain": 0.35,
+      "campaign": 0.5,
+      "repress": 0.05,
+      "settle": 0.1
+     },
+     "because": "Agreed to a vote in 2012 and has refused every request since 2017. In September 2026 the prime minister said a clear shift in opinion could change that, and that there is none yet."
+    }
+   ],
+   "sources": [
+    20,
+    21,
+    2,
+    3,
+    23,
+    55
+   ]
+  },
+  {
+   "id": "GBR:europe",
+   "title": "Brexit: back towards Europe or further away",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Labour, the Liberal Democrats and the SNP",
+     "actors": [
+      "GBR:labour",
+      "GBR:libdems",
+      "GBR:snp"
+     ]
+    },
+    {
+     "name": "Reform UK and the Conservatives",
+     "actors": [
+      "GBR:reform",
+      "GBR:conservatives"
+     ]
+    }
+   ],
+   "about": "Ten years after the vote to leave, 51% tell Ipsos they would vote to apply to rejoin and 37% to stay out. The government signed deals with the European Union on food, carbon trading and young people in November 2026 and says they lead nowhere further. The Liberal Democrats and the SNP want more. Its opponents call the deals a betrayal.",
+   "regions": [
+    "Westminster",
+    "The Channel ports",
+    "Northern Ireland"
+   ],
+   "since": 2016,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2016,
+     "what": "The United Kingdom voted 51.9% to 48.1% to leave the European Union",
+     "source": 31
+    },
+    {
+     "year": 2026,
+     "what": "The Commons backed the European Partnership Bill by 397 votes to 116",
+     "source": 0
+    }
+   ],
+   "triggers": [
+    "An election won on a promise to rejoin or to tear up the deals",
+    "Checks on goods between Great Britain and Northern Ireland"
+   ],
+   "restraints": [
+    "Voters tired of the subject",
+    "Trade that gains from every small agreement"
+   ],
+   "settlement": "A stable treaty that both large parties keep when they change places, inside or outside the European Union",
+   "rupture": "One government rejoins the single market, the next leaves again, and Northern Ireland is caught between the two",
+   "share": 0.03,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.35,
+      "settle": 0.05
+     },
+     "high": {
+      "bargain": 0.4,
+      "campaign": 0.45,
+      "protest": 0.1,
+      "settle": 0.05
+     },
+     "because": "Labour makes narrow deals and denies wanting more; its partners ask for a vote on rejoining."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.8,
+      "bargain": 0.2
+     },
+     "high": {
+      "campaign": 0.8,
+      "protest": 0.12,
+      "split": 0.08
+     },
+     "because": "Fights the deals in parliament and in the press, and wins or loses at elections."
+    }
+   ],
+   "sources": [
+    31,
+    6,
+    7,
+    0
+   ]
+  },
+  {
+   "id": "GBR:second-chamber",
+   "title": "Lords, Crown and Commons: who rewrites the constitution",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The government and Labour",
+     "actors": [
+      "GBR:government",
+      "GBR:labour"
+     ]
+    },
+    {
+     "name": "The House of Lords and the Conservatives",
+     "actors": [
+      "GBR:lords",
+      "GBR:conservatives"
+     ]
+    },
+    {
+     "name": "The Palace",
+     "actors": [
+      "GBR:monarchy"
+     ]
+    }
+   ],
+   "about": "The government wants to replace the Lords with a Senate by 2030, its seats shared out by the votes cast for MPs, and to change how MPs are elected. There is no single written constitution, so a majority in the Commons can do much of it alone. Peers, some Labour MPs and the opposition ask whether it should, and Buckingham Palace asked in public to be consulted.",
+   "regions": [
+    "Westminster"
+   ],
+   "since": 1911,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1911,
+     "what": "Parliament Act: the Lords lost their veto and an elected chamber was promised",
+     "source": 29
+    },
+    {
+     "year": 1999,
+     "what": "Most hereditary peers were removed",
+     "source": 29
+    },
+    {
+     "year": 2026,
+     "what": "The last hereditary peers left, and the government announced an elected Senate",
+     "source": 29
+    }
+   ],
+   "triggers": [
+    "A Lords defeat of the bill that abolishes them",
+    "A change of reign in the middle of the reform"
+   ],
+   "restraints": [
+    "The Commons can overrule the Lords after a year",
+    "A Crown that avoids open disputes"
+   ],
+   "settlement": "An elected second chamber with fewer powers than the Commons, agreed by the main parties and approved by voters",
+   "rupture": "A bill forced through against the Lords, challenged in court and repealed by the next majority",
+   "share": 0.02,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.45,
+      "bargain": 0.5,
+      "settle": 0.05
+     },
+     "high": {
+      "campaign": 0.45,
+      "bargain": 0.4,
+      "split": 0.1,
+      "settle": 0.05
+     },
+     "because": "Announced the plan, then promised to consult the King and lowered the tone within two days."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.4
+     },
+     "high": {
+      "bargain": 0.4,
+      "campaign": 0.6
+     },
+     "because": "Delays, amends and proposes smaller reforms, as it has since 1911."
+    },
+    {
+     "side": 2,
+     "low": {
+      "bargain": 0.95,
+      "campaign": 0.05
+     },
+     "high": {
+      "bargain": 0.85,
+      "campaign": 0.15
+     },
+     "because": "Speaks in private and very rarely in public, as in December 2026."
+    }
+   ],
+   "sources": [
+    29,
+    28,
+    0,
+    7,
+    64
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "RUS",
+   "about": "The war in Ukraine, which Britain arms. In 2026 London reported submarines over its undersea cables, seized a tanker of the Russian shadow fleet and blamed Russian intelligence for a cyberattack on its energy sector.",
+   "rung": 2,
+   "trend": "rising",
+   "source": 0
+  },
+  {
+   "iso3": "IRN",
+   "about": "Iran fired missiles at the UK and US base on Diego Garcia in March 2026, without success, after Britain let American bombers use its bases for strikes it called defensive. British police tie people linked to Tehran to plots against the air base at Fairford, journalists and Jewish sites; Tehran calls the use of the bases aggression.",
+   "rung": 3,
+   "trend": "rising",
+   "source": 0
+  },
+  {
+   "iso3": "CHN",
+   "about": "Spying and cyberattacks: in 2026 a court found a British immigration officer and another person guilty of working for Chinese intelligence. London still approved a very large Chinese embassy and sent its prime minister to Beijing for trade.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 0
+  },
+  {
+   "iso3": "ARG",
+   "about": "The Falkland Islands, which Argentina claims and invaded in 1982. Oil drilling around them renews the quarrel: Argentina told the companies to stop in September 2026, and in November the tribunal for the Law of the Sea refused to block the project.",
+   "rung": 1,
+   "trend": "rising",
+   "source": 51
+  },
+  {
+   "iso3": "MUS",
+   "about": "The Chagos Islands: a treaty of May 2025 hands them to Mauritius, but London shelved it in April 2026 when the United States changed its mind.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 52
+  },
+  {
+   "iso3": "ESP",
+   "about": "Gibraltar, ceded to Britain in 1713 and still claimed by Spain. A deal with the European Union ended the checks at the land border in July 2026.",
+   "rung": 0,
+   "trend": "easing",
+   "source": 66
+  }
+ ],
+ "tilt": {
+  "civilWar": 1.05,
+  "coup": 0.5,
+  "autocracy": 0.85,
+  "growth": 0.9,
+  "because": "Northern Ireland still has organised armed groups, which few rich democracies do, but they are small, watched and have killed no one in two years, so the risk is close to that of similar countries with such a past. The army has no record of taking power in modern times. Courts, a free press and regular changes of government protect democracy, although a majority in the Commons meets few written limits. Growth has been slow and public debt is at levels last seen in the early 1960s."
+ },
+ "economy": {
+  "engines": [
+   "Finance, law and business services centred on London",
+   "Universities, life sciences and artificial intelligence",
+   "Aerospace, defence and nuclear submarines",
+   "Offshore wind, with what remains of North Sea oil and gas",
+   "Football, music, television and video games"
+  ],
+  "weakSpots": [
+   "Public debt at 95.8% of a year’s output and long-term borrowing costs above 6% in October 2026",
+   "Energy bills that follow wars elsewhere, as in 2022 and 2026",
+   "Water companies and trains that need more money than customers want to pay",
+   "A wide gap between London and the rest",
+   "More deaths than births each year from 2026, so that growth of the population depends on immigration"
+  ]
+ },
+ "threads": [
+  {
+   "id": "GBR:elected-senate",
+   "title": "The Lords make way for a Senate",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The House of Lords sat for the last time and made way for an elected Senate",
+   "aside": "The Parliament Act of 1911 had promised an elected chamber, adding that it could not be brought into operation immediately.",
+   "earliest": 2028,
+   "latest": 2038,
+   "chance": 0.3,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "On 17 December 2026 the government announced a law to replace the Lords with an elected Senate of the Nations and Regions by 2030.",
+   "sources": [
+    29,
+    0,
+    64
+   ]
+  },
+  {
+   "id": "GBR:thames-water",
+   "title": "Thames Water goes public",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "Thames Water passed into public hands after its lenders ran out of patience",
+   "aside": "Customers received a letter informing them that they now owned the company, enclosed with their bill.",
+   "earliest": 2027,
+   "latest": 2033,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [],
+   "today": "Thames Water, which serves London, owes nearly £20 billion and has cash until late 2027; ministers want new powers to put failing water companies in public or not-for-profit hands.",
+   "sources": [
+    33,
+    7,
+    64
+   ]
+  },
+  {
+   "id": "GBR:man-united-down",
+   "title": "Manchester United go down",
+   "kind": "sport",
+   "tone": "neutral",
+   "headline": "Manchester United were relegated from the Premier League for the first time",
+   "aside": "Regret was expressed in one half of Manchester and throughout the club’s overseas marketing department.",
+   "earliest": 2027,
+   "latest": 2044,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [],
+   "today": "Manchester United spent Christmas 2026 at the bottom of the table, for the first time in 90 years. One computer model gave them a 41% chance of going down that season.",
+   "sources": [
+    44
+   ]
+  },
+  {
+   "id": "GBR:summer-riots",
+   "title": "Riots in a dozen towns",
+   "kind": "conflict",
+   "tone": "bad",
+   "headline": "Riots spread to a dozen towns in one week, and soldiers were sent to guard asylum centres",
+   "aside": "The inquiry found that the false story had crossed the country in an hour, and the correction in four days.",
+   "earliest": 2027,
+   "latest": 2046,
+   "chance": 0.15,
+   "needs": [],
+   "stops": [
+    "settlement"
+   ],
+   "today": "Anti-immigrant riots broke out in the summers of 2024, 2025 and 2026; in Belfast in June 2026 rioters went from door to door looking for immigrants.",
+   "sources": [
+    17,
+    10
+   ]
+  },
+  {
+   "id": "GBR:hs2-runs",
+   "title": "HS2 carries passengers",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The first HS2 passengers travelled from west London to Birmingham",
+   "aside": "The train arrived on time, an expression that referred only to that morning.",
+   "earliest": 2036,
+   "latest": 2043,
+   "chance": 0.65,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "HS2 was once due to open in December 2026. The government now expects trains between Old Oak Common and Birmingham between May 2036 and October 2039.",
+   "sources": [
+    37
+   ]
+  },
+  {
+   "id": "GBR:standpipes",
+   "title": "Standpipes in the south",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Standpipes appeared in the streets of southern England after a third dry winter",
+   "aside": "Several of the reservoirs that would have helped had reached the final stage of consultation.",
+   "earliest": 2027,
+   "latest": 2047,
+   "chance": 0.27,
+   "needs": [],
+   "stops": [],
+   "today": "After the hot summer of 2026, two large reservoirs in southern England were below 20% of capacity in October. Nine new reservoirs are planned.",
+   "sources": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "GBR:paramilitaries-gone",
+   "title": "The last paramilitaries wind up",
+   "kind": "conflict",
+   "tone": "good",
+   "headline": "The UVF, the UDA and the last republican armed groups wound up before international monitors",
+   "aside": "The weapons were counted, sealed and photographed, and by common agreement nobody used the word disbandment.",
+   "earliest": 2029,
+   "latest": 2049,
+   "chance": 0.12,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "quits": [
+    "GBR:uvf",
+    "GBR:uda",
+    "GBR:new-ira",
+    "IRL:new-ira"
+   ],
+   "today": "An official expert recommended in October 2026 a time-limited process to end the paramilitary groups and found loyalist and republican groups willing to engage, though not to call it disbandment.",
+   "sources": [
+    13,
+    12
+   ]
+  },
+  {
+   "id": "GBR:fair-votes",
+   "title": "A new way to elect MPs",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Britain elected its House of Commons by proportional representation",
+   "aside": "The count took two days and the coalition talks eleven weeks, which the losing side called chaos and Belgium called brisk.",
+   "earliest": 2032,
+   "latest": 2062,
+   "chance": 0.28,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "Labour won 63% of the seats with 33.7% of the votes in 2024, the least proportional result in modern British history. The prime minister has promised plans for electoral reform, though 38% told Ipsos they prefer the present system.",
+   "sources": [
+    1,
+    35,
+    0,
+    6
+   ]
+  },
+  {
+   "id": "GBR:imf-loan",
+   "title": "A call to the IMF",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "The Treasury asked the International Monetary Fund for a loan after a failed bond sale",
+   "aside": "The Treasury called it a precaution, the Fund called it a programme, and the markets had called it a week earlier.",
+   "earliest": 2028,
+   "latest": 2050,
+   "chance": 0.09,
+   "needs": [
+    "debt",
+    "slump"
+   ],
+   "stops": [
+    "boom"
+   ],
+   "today": "Public debt was 95.8% of a year’s output in November 2026, and thirty-year borrowing costs passed 6% in the autumn for the first time since 1998.",
+   "sources": [
+    32,
+    0
+   ]
+  },
+  {
+   "id": "GBR:marbles-athens",
+   "title": "The Parthenon sculptures travel",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "The Parthenon sculptures left the British Museum for Athens on a loan nobody expects back",
+   "aside": "The loan runs for a number of years that neither museum will disclose and both describe as satisfactory.",
+   "earliest": 2028,
+   "latest": 2050,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "once": "Parthenon sculptures",
+   "today": "Greece still asks for the sculptures. The Times and The Guardian support their return, and the British Museum lent two fragments to Frankfurt in November 2026.",
+   "sources": [
+    43
+   ]
+  },
+  {
+   "id": "GBR:lynx-kielder",
+   "title": "Lynx in the forest again",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Lynx bred in the wild in northern England for the first time since the Middle Ages",
+   "aside": "The lynx set free near Kingussie in 2025 had been sent to the zoo for lack of a licence; these ones had the paperwork.",
+   "earliest": 2031,
+   "latest": 2058,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [],
+   "today": "Lynx have been proposed for Kielder Forest and the Scottish Highlands. Several released illegally in the Cairngorms in January 2025 were caught and moved to a zoo.",
+   "sources": [
+    47
+   ]
+  },
+  {
+   "id": "GBR:england-world-cup",
+   "title": "England win the World Cup again",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "England’s men won the World Cup, and with it an argument about the first one",
+   "aside": "The song that counted the years of waiting was retired, its last verse having become impossible to scan.",
+   "earliest": 2030,
+   "latest": 2066,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "football World Cup",
+   "prize": "winner of the football tournament",
+   "today": "England have won the men’s World Cup once, in 1966. They came third in 2026, their best result since.",
+   "sources": [
+    45,
+    0
+   ]
+  },
+  {
+   "id": "GBR:rejoin-europe",
+   "title": "Back in the European Union",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The United Kingdom rejoined the European Union",
+   "aside": "London asked for its old rebate. Brussels asked for the request to be repeated, so that everyone could hear it.",
+   "earliest": 2036,
+   "latest": 2074,
+   "chance": 0.32,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "In December 2026, 51% told Ipsos they would vote to apply to rejoin and 37% to stay out. The government rules it out for now.",
+   "sources": [
+    6,
+    31
+   ]
+  },
+  {
+   "id": "GBR:scotland-leaves",
+   "title": "Scotland votes Yes",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Scotland voted to leave the United Kingdom",
+   "aside": "Dividing the assets took nine years. The weather forecast was the last service the two countries still shared.",
+   "earliest": 2031,
+   "latest": 2072,
+   "chance": 0.28,
+   "needs": [
+    "democracy",
+    "peace"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "settles": ["GBR:nations"],
+   "today": "In the polls of autumn 2026 Yes stood at 40% to 49% and No at 42% to 45%. Holyrood asked for a referendum in May 2026 and London refused.",
+   "sources": [
+    55,
+    20
+   ]
+  },
+  {
+   "id": "GBR:irish-unity",
+   "title": "Northern Ireland votes for unity",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Northern Ireland voted to join a united Ireland",
+   "aside": "Both governments had promised to honour either result, and each was found to have planned for the other one.",
+   "earliest": 2033,
+   "latest": 2080,
+   "chance": 0.3,
+   "needs": [
+    "democracy",
+    "peace"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "settles": ["GBR:northern-ireland", "IRL:unity"],
+   "today": "Under the 1998 agreement London must hold a border poll if a majority for unity looks likely. In a 2025 survey, 33% preferred unity and 32% devolution within the United Kingdom. The prime minister said in 2026 that a poll was off the table.",
+   "sources": [
+    34,
+    4
+   ]
+  },
+  {
+   "id": "GBR:waiting-list",
+   "title": "The hospital queue shortens",
+   "kind": "health",
+   "tone": "good",
+   "headline": "England’s hospital waiting list fell to two million, less than a third of its peak",
+   "aside": "Ministers credited reform, hospitals credited staff, and patients credited the telephone, which had finally rung.",
+   "earliest": 2036,
+   "latest": 2072,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "slump",
+    "war"
+   ],
+   "today": "The list grew from two million patients to four between 2008 and 2018 and passed seven million in 2022. It fell by 3.3% between June 2024 and August 2026.",
+   "sources": [
+    46
+   ]
+  },
+  {
+   "id": "GBR:fusion-west-burton",
+   "title": "Fusion reaches the grid",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "A fusion plant at West Burton sent its first power to the grid",
+   "aside": "Fusion had been thirty years away for most of a century, and then it arrived on a Tuesday.",
+   "earliest": 2042,
+   "latest": 2076,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "after": [
+    "fusion-on-the-grid"
+   ],
+   "today": "A public programme plans a prototype fusion power plant on the site of an old coal station in Nottinghamshire, to run by 2040.",
+   "sources": [
+    38
+   ]
+  },
+  {
+   "id": "GBR:last-snow",
+   "title": "No more summer snow",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Scotland closed its register of lasting snow patches after thirty years with nothing to enter",
+   "aside": "The volunteers still climb the Cairngorms every September. They write down nought and the date.",
+   "earliest": 2055,
+   "latest": 2084,
+   "chance": 0.4,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "Snow vanished completely from Garbh Choire Mòr, its last refuge in the Cairngorms, in each year from 2021 to 2025. That had happened only five times between 1933 and 2006.",
+   "sources": [
+    41
+   ]
+  },
+  {
+   "id": "GBR:fairbourne-left",
+   "title": "A village given to the sea",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "The last household left Fairbourne, and the sea defences were given up",
+   "aside": "The council’s records state that such a plan had never been discussed.",
+   "earliest": 2054,
+   "latest": 2096,
+   "chance": 0.35,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "Fairbourne, a seaside village in Gwynedd, was once expected to be abandoned between 2052 and 2062. The council now says there is no such plan, and its beach defences were being repaired in 2026.",
+   "sources": [
+    40
+   ]
+  },
+  {
+   "id": "GBR:new-thames-barrier",
+   "title": "A second Thames Barrier",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "A new barrier closed across the Thames downstream of the old one",
+   "aside": "The old barrier was made a listed building and can now be altered only with planning permission.",
+   "earliest": 2066,
+   "latest": 2097,
+   "chance": 0.5,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The Thames Barrier is expected to serve until 2070. The choice of what follows it is due by 2040.",
+   "sources": [
+    39
+   ]
+  },
+  {
+   "id": "GBR:waste-underground",
+   "title": "Old nuclear waste goes underground",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "The first container of high-level nuclear waste was lowered into a deep vault under Britain",
+   "aside": "The search for a willing community had outlasted the power stations that made the waste.",
+   "earliest": 2058,
+   "latest": 2097,
+   "chance": 0.45,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "Britain has chosen deep burial for its nuclear waste but has no site. One of the first two candidate areas in Cumbria dropped out in 2023 for lack of suitable rock.",
+   "sources": [
+    48
+   ]
+  },
+  {
+   "id": "GBR:million-welsh",
+   "title": "A million Welsh speakers",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "A census counted one million Welsh speakers",
+   "aside": "The result was announced in Welsh, and the London papers had it the next day, once it had been translated.",
+   "earliest": 2051,
+   "latest": 2092,
+   "chance": 0.12,
+   "needs": [],
+   "stops": [],
+   "cycle": "census in years ending in 1",
+   "today": "The 2021 census counted 538,300 Welsh speakers, 17.8% of the population. The Welsh government wants a million by 2050.",
+   "sources": [
+    42
+   ]
+  },
+  {
+   "id": "GBR:republic",
+   "title": "An elected head of state",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Voters chose to replace the monarchy with an elected president",
+   "aside": "The guard still changes at eleven. The tourist board had made it a condition.",
+   "earliest": 2050,
+   "latest": 2100,
+   "chance": 0.12,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "In the polls of 2026, 45% to 64% wanted to keep the monarchy and 23% to 32% preferred an elected head of state. Support is lower among the young.",
+   "sources": [
+    36
+   ]
+  },
+  {
+   "id": "GBR:church-and-state",
+   "title": "Church and State part",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "The Church of England was separated from the State after more than five centuries",
+   "aside": "It gave up its privileges and kept its roofs, several thousand of them medieval and most of them leaking.",
+   "earliest": 2048,
+   "latest": 2098,
+   "chance": 0.28,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "Up to 26 bishops sit in the House of Lords by right. Sunday attendance fell from 3.5% of the population in 1968 to 1.4% in 2014.",
+   "sources": [
+    50,
+    28
+   ]
+  },
+  {
+   "id": "GBR:last-deterrent",
+   "title": "The last missile submarine",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The last British nuclear missile submarine came home, and none replaced it",
+   "aside": "The boat had spent forty years trying not to be found. A brass band was waiting for it on the quay.",
+   "earliest": 2068,
+   "latest": 2100,
+   "chance": 0.25,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "New Dreadnought submarines are due from the early 2030s with a service life of 35 to 40 years, so the next decision on whether to replace them falls after 2060.",
+   "sources": [
+    49
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2026 in the United Kingdom",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_in_the_United_Kingdom&oldid=1392757356",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Next United Kingdom general election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Next_United_Kingdom_general_election&oldid=1392209871",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "2026 Scottish Parliament election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_Scottish_Parliament_election&oldid=1392763393",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "2026 Senedd election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_Senedd_election&oldid=1389860914",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "2027 Northern Ireland Assembly election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2027_Northern_Ireland_Assembly_election&oldid=1392778226",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Voting intention, 20-21 December 2026",
+   "publisher": "YouGov",
+   "url": "https://yougov.com/en-gb/articles/56219-voting-intention-20-21-december-2026-lab-27-con-22-ref-22-ld-12-grn-10",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Labour maintains steady lead in vote intention but dissatisfaction with Burnham rises",
+   "publisher": "Ipsos",
+   "url": "https://www.ipsos.com/en-uk/labour-maintains-steady-lead-vote-intention-dissatisfaction-burnham-rises",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Premiership of Andy Burnham",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Premiership_of_Andy_Burnham&oldid=1392899956",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Reform UK",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Reform_UK&oldid=1392836707",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Restore Britain",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Restore_Britain&oldid=1392129494",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "2026 Northern Ireland riots",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_Northern_Ireland_riots&oldid=1390369144",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Drumcree conflict",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Drumcree_conflict&oldid=1385750693",
+   "date": "2026-11-15"
+  },
+  {
+   "title": "Ninth Report",
+   "publisher": "Independent Reporting Commission",
+   "url": "https://www.ircommission.org/publications/irc-ninth-report",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Press release: The Independent Report on Paramilitary Group Transition to Disbandment",
+   "publisher": "Independent Reporting Commission",
+   "url": "https://www.ircommission.org/publications/press-release-independent-report-paramilitary-group-transition-disbandment",
+   "date": "2026-10-13"
+  },
+  {
+   "title": "New Irish Republican Army",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=New_Irish_Republican_Army&oldid=1390625124",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Ulster Volunteer Force",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Ulster_Volunteer_Force&oldid=1389598904",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Ulster Defence Association",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Ulster_Defence_Association&oldid=1389898824",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "United Kingdom anti-immigration protests (2025–present)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=United_Kingdom_anti-immigration_protests_(2025%E2%80%93present)&oldid=1391543783",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Tommy Robinson",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Tommy_Robinson&oldid=1392787135",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Palestine Action",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Palestine_Action&oldid=1392727222",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Scottish independence",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Scottish_independence&oldid=1385300349",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "How would you vote in a Scottish independence referendum if held now?",
+   "publisher": "What Scotland Thinks",
+   "url": "https://www.whatscotlandthinks.org/questions/how-would-you-vote-in-the-in-a-scottish-independence-referendum-if-held-now-ask/",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Scottish National Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Scottish_National_Party&oldid=1390314051",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Plaid Cymru",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Plaid_Cymru&oldid=1392728062",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Green Party of England and Wales",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Green_Party_of_England_and_Wales&oldid=1392836872",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Labour Party (UK)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Labour_Party_(UK)&oldid=1392836426",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Orange Order",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Orange_Order&oldid=1391744873",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Trades Union Congress",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Trades_Union_Congress&oldid=1373403136",
+   "date": "2026-09-05"
+  },
+  {
+   "title": "House of Lords",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=House_of_Lords&oldid=1392662366",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Reform of the House of Lords",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Reform_of_the_House_of_Lords&oldid=1392443020",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "British Armed Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=British_Armed_Forces&oldid=1391435078",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Potential re-accession of the United Kingdom to the European Union",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Potential_re-accession_of_the_United_Kingdom_to_the_European_Union&oldid=1392755873",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Public sector finances, UK: November 2026",
+   "publisher": "Office for National Statistics",
+   "url": "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/bulletins/publicsectorfinances/november2026",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Thames Water",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Thames_Water&oldid=1392856657",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Irish reunification",
+   "publisher": "Institute for Government",
+   "url": "https://www.instituteforgovernment.org.uk/explainer/irish-reunification",
+   "date": null
+  },
+  {
+   "title": "2024 United Kingdom general election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2024_United_Kingdom_general_election&oldid=1386015269",
+   "date": "2026-11-16"
+  },
+  {
+   "title": "Republicanism in the United Kingdom",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Republicanism_in_the_United_Kingdom&oldid=1389420003",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "High Speed 2",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=High_Speed_2&oldid=1392819597",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Spherical Tokamak for Energy Production",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Spherical_Tokamak_for_Energy_Production&oldid=1392258781",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Thames Barrier",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Thames_Barrier&oldid=1390205420",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Fairbourne",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Fairbourne&oldid=1390295420",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Snow patches in Scotland",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Snow_patches_in_Scotland&oldid=1340894265",
+   "date": "2026-02-28"
+  },
+  {
+   "title": "Welsh language",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Welsh_language&oldid=1392419723",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Elgin Marbles",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Elgin_Marbles&oldid=1390647523",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Arsenal leave Man United bottom of the table for Christmas: key takeaways",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/sports/2026/12/21/manchester-united-relegation-christmas-arsenal-fernandes-pochettino",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "England national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=England_national_football_team&oldid=1392387608",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "National Health Service (England)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=National_Health_Service_(England)&oldid=1392557533",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Eurasian lynx",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Eurasian_lynx&oldid=1392402893",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Deep geological repository",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Deep_geological_repository&oldid=1381499099",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "Dreadnought-class submarine",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Dreadnought-class_submarine&oldid=1391449262",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Church of England",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Church_of_England&oldid=1391914095",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Argentina–United Kingdom relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Argentina%E2%80%93United_Kingdom_relations&oldid=1388501772",
+   "date": "2026-11-28"
+  },
+  {
+   "title": "Chagos Archipelago sovereignty dispute",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Chagos_Archipelago_sovereignty_dispute&oldid=1392895820",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "2026 United Kingdom local elections",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_United_Kingdom_local_elections&oldid=1392639372",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Ann Widdecombe",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Ann_Widdecombe&oldid=1392851781",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Opinion polling on Scottish independence",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Opinion_polling_on_Scottish_independence&oldid=1387794363",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Palestine Solidarity Campaign",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Palestine_Solidarity_Campaign&oldid=1391315579",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Muslim Council of Britain",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Muslim_Council_of_Britain&oldid=1392422925",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Alliance Party of Northern Ireland",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Alliance_Party_of_Northern_Ireland&oldid=1389266380",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "2026 London antisemitic attacks",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_London_antisemitic_attacks&oldid=1387832761",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "2025 Manchester synagogue attack",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2025_Manchester_synagogue_attack&oldid=1391403288",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Defend Our Juries",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Defend_Our_Juries&oldid=1385505250",
+   "date": "2026-11-13"
+  },
+  {
+   "title": "Board of Deputies of British Jews",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Board_of_Deputies_of_British_Jews&oldid=1392492788",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Islamophobia in the United Kingdom",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Islamophobia_in_the_United_Kingdom&oldid=1385885672",
+   "date": "2026-11-15"
+  },
+  {
+   "title": "Hope for Britain",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Hope_for_Britain&oldid=1392646409",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Modern immigration to the United Kingdom",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Modern_immigration_to_the_United_Kingdom&oldid=1392130118",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Status of Gibraltar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Status_of_Gibraltar&oldid=1392235870",
+   "date": "2026-12-18"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Vote shares: replaced the YouGov poll of 13-14 December with the one of 20-21 December (Reform UK and the Conservatives at 22% each)",
+   "Scotland: 47% to 54% for Yes was true only without the undecided; now Yes 40% to 49% and No 42% to 45%, with the polling page as source",
+   "Scotland: added that the prime minister tied a vote to a clear shift in opinion, and that nothing ties the fake Iranian accounts to the parties",
+   "Immigration: added the fall of net migration to 77,000, which the file left out",
+   "Reform UK: base corrected to what the 2024 voter surveys show; poll slide dated; killing of Ann Widdecombe added, with the accused’s denial",
+   "Conservatives: voters over sixty-five, as surveyed, not over seventy",
+   "Gaza divide: added the deadly attack on a Manchester synagogue in October 2025, the arson at a mosque in Peacehaven and the mass marches; kind changed from religious to political",
+   "New actors: Alliance Party of Northern Ireland, Palestine Solidarity Campaign, Muslim Council of Britain, each with its side and playbook",
+   "Palestine Action: it dissolved after the ban; the campaign Defend Our Juries carries on",
+   "Northern Ireland: both sides of the evidence given (assaults at a record low, bombings up from five to nineteen); New IRA bombs of 2026 added; border poll said to be off the table in London",
+   "UVF: removed the figure of 300 members, which Wikipedia marks as lacking a citation",
+   "Sinn Féin and DUP: poll ranges corrected (27% to 30%; 14% to 18%); conviction of a former DUP leader added, as the SNP entry already named that of its former official",
+   "Garvaghy Road: protesters, not only residents, blocked the march",
+   "Stand Up To Racism: removed the unsupported claim that its marches are larger or equal and end without arrests",
+   "Gibraltar: the land border has been open since 15 July 2026; new source",
+   "Argentina: tribunal ruling of November 2026 added, trend raised to rising, new source; Iran: British bases used by the United States added",
+   "New rival: China, for the spying convictions of 2026",
+   "Orange Order: size added; founding years of the SNP, the Greens and the Board of Deputies added",
+   "Second chamber: its seats would follow the votes cast for MPs; the plan itself now cited",
+   "Chances lowered: elected Senate, riots in a dozen towns, end of the paramilitaries, a million Welsh speakers, last snow",
+   "Chance raised: Manchester United relegated, 0.33 to 0.45, since a published model gives 41% for this season alone",
+   "Aside of the last submarine rewritten; page on the Belfast riots pinned to a revision; four dates of sources completed"
+  ],
+  "unconfirmed": [
+   "No web search was available for this check: events of 2026 were compared with Wikipedia’s pages of the year and the sources cited, so something reported only in the press may be missing",
+   "Links: all 67 addresses answered when opened two at a time; opened all at once, as the checker does, some time out",
+   "Vote shares cover Great Britain only and add up to 0.93; the SNP, Plaid Cymru and the parties of Northern Ireland are not in them",
+   "Old estimates of size: New IRA (2012), Orange Order (2012), UDA (2023)",
+   "Arrests of supporters of Palestine Action: one page says at least 3,403, another over 4,000",
+   "Weights, shares, tilts, playbooks and chances are judgements"
+  ]
+ }
+}

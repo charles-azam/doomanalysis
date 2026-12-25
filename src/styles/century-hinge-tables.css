@@ -1,0 +1,72 @@
+/* The tables of the hinges: what each kind of event costs, and what builds up slowly. */
+.hinge-tables { --with: #7b2d70; }
+.hinge-tables h3 { margin-top: 1.4rem; font-size: 1.12rem; font-weight: 700; color: #111; }
+.hinge-tables .finding { margin: .3rem 0 .55rem; max-width: 46rem; line-height: 1.38; }
+.hinge-tables .score { max-width: 46rem; margin: 0 0 .55rem; line-height: 1.4; }
+.hinge-tables .key { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; margin-top: .6rem; }
+.hinge-tables .key span { display: inline-flex; align-items: center; gap: .45rem; }
+.hinge-tables .hinge-spread { margin-top: 2.6rem; }
+/* The page of the method has notes of its own. */
+.method .hinge-tables .note { margin: 0; max-width: none; font-size: .92rem; line-height: 1.2; }
+/* What kills: a bar a row, its number at its end, and how often it comes. */
+.deadly { margin-top: 1rem; }
+.deadly .axis, .deadly li { display: grid; grid-template-columns: 22rem minmax(0, 1fr) 10rem; column-gap: 1.4rem; align-items: center; }
+.deadly .axis { margin: 0; padding-bottom: .3rem; }
+.deadly li { min-height: 2.25rem; border-top: 1px solid var(--hair); line-height: 1.2; }
+.deadly .bar { display: flex; align-items: center; gap: .55rem; padding-right: 3rem; }
+.deadly .bar i { height: .95rem; min-width: 1px; background: var(--mark); }
+.deadly .bar b { font-weight: 400; }
+.k-bar { width: 1.5rem; height: .7rem; background: var(--with); }
+.k-dot { width: .55rem; height: .55rem; border-radius: 50%; background: #111; }
+.rank { margin-top: 1.4rem; }
+.rank h3 { font-size: 1.12rem; font-weight: 700; color: #111; }
+.rank li, .rank .axis, .hinge-spread li { display: grid; grid-template-columns: 18rem minmax(0, 1fr) 20.5rem; column-gap: 1.4rem; align-items: center; }
+.rank li, .hinge-spread li { min-height: 2rem; border-top: 1px solid var(--hair); line-height: 1.2; }
+.rank .axis { align-items: end; padding-bottom: .25rem; }
+.rank .axis .scale { position: relative; height: 1.2rem; }
+.rank .axis .scale span { position: absolute; transform: translateX(-50%); }
+.rank li .scale, .hinge-spread .scale { position: relative; align-self: stretch; }
+.rank .line { position: absolute; top: 0; bottom: 0; border-left: 1px solid #efefea; }
+.rank .line.zero { border-color: #111; }
+.rank .bar, .hinge-spread .bar { position: absolute; top: 50%; height: .8rem; margin-top: -.4rem; background: var(--with); min-width: 1px; }
+.rank .range { position: absolute; top: 50%; margin-top: -1px; height: 2px; background: #111; box-shadow: 0 0 0 1px #fff; }
+.k-line { width: 1.5rem; height: 2px; background: #111; }
+.rank .dot { position: absolute; top: 50%; width: .55rem; height: .55rem; margin: -.275rem 0 0 -.275rem; border-radius: 50%; background: #111; box-shadow: 0 0 0 1.5px #fff; }
+.rank .far .k-dot { display: inline-block; margin-right: .3rem; }
+.rank .far { position: absolute; left: .7rem; top: 50%; transform: translateY(-50%); font-weight: 400; font-size: .92rem; background: #fff; padding: 0 .2rem; }
+.rank .far.right { left: auto; right: .7rem; }
+.rank .note { display: grid; grid-template-columns: 4.6rem 5.4rem 1fr; gap: .8rem; }
+.rank .ends { grid-template-columns: 1fr 1fr; }
+/* Two counts side by side: the life score, then the people killed. */
+.rank.twice li, .rank.twice .axis { grid-template-columns: 15.5rem minmax(0, 3fr) minmax(0, 2fr) 13.5rem; }
+.rank.twice .note { grid-template-columns: 4.6rem 1fr; }
+.rank li .killed { display: grid; grid-template-columns: minmax(0, 1fr) 2.6rem; column-gap: .5rem; align-self: stretch; align-items: center; text-align: right; }
+.rank li .killed .scale { height: 100%; border-left: 1px solid #111; }
+.rank .bar.dead, .k-bar.dead { background: var(--mark); }
+.rank .note em { font-style: normal; }
+.rank .unit { display: none; }
+.rank .rest { border-top: 1px solid var(--hair); padding-top: .5rem; max-width: 46rem; line-height: 1.4; }
+.hinge-spread ol { margin-top: .8rem; }
+.hinge-spread li { grid-template-columns: 22rem minmax(0, 1fr) 6rem; min-height: 2.6rem; }
+.hinge-spread .bar { background: #111; height: .3rem; margin-top: -.15rem; }
+.hinge-spread .middle { position: absolute; top: 50%; width: 2px; height: 1.1rem; margin-top: -.55rem; background: #111; }
+
+@media (max-width: 900px) {
+  .rank li, .hinge-spread li { grid-template-columns: minmax(0, 1fr); row-gap: .1rem; padding: .5rem 0 .6rem; }
+  .rank .axis { grid-template-columns: minmax(0, 1fr); }
+  .rank .axis .note { display: none; }
+  .rank li .scale, .hinge-spread .scale { height: 1.1rem; }
+  .rank .note { display: flex; justify-content: space-between; }
+  .rank.twice li, .rank.twice .axis { grid-template-columns: minmax(0, 1fr); }
+  .rank .axis .killed { display: none; }
+  .rank li .killed { grid-template-columns: minmax(0, 1fr) 8.4rem; }
+  .rank li .killed:empty { display: none; }
+  .rank .unit { display: inline; }
+}
+@media (max-width: 600px) {
+  .deadly .axis span:not(:nth-child(2)) { display: none; }
+  .deadly .axis { grid-template-columns: minmax(0, 1fr); }
+  .deadly li { grid-template-columns: minmax(0, 1fr) auto; row-gap: .25rem; padding: .5rem 0 .55rem; }
+  .deadly .bar { grid-row: 2; grid-column: 1 / -1; }
+  .deadly .comes { color: var(--quiet); }
+}

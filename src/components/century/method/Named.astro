@@ -1,0 +1,71 @@
+---
+import observations from '../../../data/atlas/observations.json'
+import type { Score } from '../../../model/century/replay.ts'
+import { atlas, edge, height, placed, width, type Label } from '../replay/labels.ts'
+
+/** One picture for a stranger: the countries the engine named in the year of a start, and those where fighting then began. It names as many as came, so the page does not choose its score. */
+type Props = { score: Score }
+const { score } = Astro.props
+const map = atlas(), places = new Map(observations.rows.map((row) => [row.id, { numeric: row.numeric, name: row.name, point: 'point' in row ? (row.point as [number, number] | undefined) : undefined }]))
+/** Kosovo has no point of its own in the atlas. */
+const spot = (iso3: string): [number, number] => map.spotOf(places.get(iso3)?.point ?? [20.9, 42.6])
+const name = (risk: Score['risk'][number]): string => places.get(risk.iso3)?.name ?? risk.name
+const first = score.risk.slice(0, score.conflict.happened), named = new Set(first.map((risk) => risk.iso3)), came = score.risk.filter((risk) => risk.began !== null), missed = came.filter((risk) => !named.has(risk.iso3))
+const codes = new Map(score.risk.map((risk) => [places.get(risk.iso3)?.numeric, risk])), fighting = new Set(score.fighting.map((iso3) => places.get(iso3)?.numeric))
+const said = (risk: Score['risk'][number]): string => `${name(risk)}: ${named.has(risk.iso3) ? 'named' : 'not named'}, ${risk.began === null ? 'no fighting began' : `fighting began in ${risk.began}`}`
+const shapes = map.shapes.map(({ code, name: plain, d }) => { const risk = codes.get(code); return { d: d, code: code, class: risk && named.has(risk.iso3) ? 'named' : fighting.has(code) ? 'war' : 'land', title: risk ? said(risk) : fighting.has(code) ? `${plain}: already fighting in ${score.from}` : plain } })
+const drawn = new Set(shapes.map((shape) => shape.code)), small = first.filter((risk) => !drawn.has(places.get(risk.iso3)?.numeric ?? ''))
+/** The ones it missed carry their names where there is room, and all stand under the map. A phone shows fewer, in larger letters. */
+const spots = [...missed].sort((a, b) => Number(b.war) - Number(a.war) || a.chance - b.chance).map((risk) => ({ id: risk.iso3, code: places.get(risk.iso3)?.numeric ?? '', text: name(risk), at: spot(risk.iso3) })), dots = came.map((risk) => spot(risk.iso3))
+const sets: { kind: string; drop: number; labels: Label[] }[] = [
+  { kind: 'wide', drop: 4.6, labels: placed({ spots: spots, dots: dots, letter: 9.4, line: 20, dot: 7, longest: 190, landAt: map.landAt }) },
+  { kind: 'phone', drop: 8, labels: placed({ spots: spots, dots: dots, letter: 17, line: 34, dot: 10, longest: 300, landAt: map.landAt, most: 5 }) },
+]
+---
+
+<figure class="picture">
+  <figcaption class="small">
+    <span><i class="box named" />named by the engine in {score.from}: {first.length} countries</span>
+    <span><i class="dot came" />fighting began by {score.to}: in {first.length - missed.length} of them, and in {missed.length} others</span>
+    <span><i class="box war" />already fighting in {score.from}</span>
+  </figcaption>
+  <svg viewBox={`${edge} 0 ${width - edge} ${height - 6}`} role="img" aria-label={`World map of ${score.from}. The engine named ${first.map(name).join(', ')}. Fighting also began in ${missed.map(name).join(', ')}.`}>
+    <defs><pattern id="at-war" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff" /><rect width="1.5" height="5" fill="#85857e" /></pattern></defs>
+    {shapes.map((shape) => <path d={shape.d} class={shape.class}><title>{shape.title}</title></path>)}
+    {small.map((risk) => { const [x, y] = spot(risk.iso3); return <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="4" class="isle named"><title>{said(risk)}</title></circle> })}
+    {sets.map(({ kind, labels }) => labels.map(({ at, to }) => <line x1={at[0].toFixed(1)} y1={at[1].toFixed(1)} x2={to[0].toFixed(1)} y2={to[1].toFixed(1)} class:list={['lead', kind]} />))}
+    {came.map((risk) => { const [x, y] = spot(risk.iso3); return <circle cx={x.toFixed(1)} cy={y.toFixed(1)} class="came"><title>{said(risk)}</title></circle> })}
+    {sets.map(({ kind, drop, labels }) => labels.map(({ box, text }) => <text x={((box.left + box.right) / 2).toFixed(1)} y={(box.bottom - drop).toFixed(1)} class={kind}>{text}</text>))}
+  </svg>
+  {missed.length > 0 && <p class="small">Not named, and fighting began: {new Intl.ListFormat('en-GB').format(missed.map(name).sort((a, b) => a.localeCompare(b)))}.</p>}
+</figure>
+
+<style>
+  .picture { --came: #a8322c; --named: #9dbfe6; margin: 1rem 0 0; }
+  figcaption { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-bottom: .4rem; }
+  figcaption span { display: inline-flex; align-items: center; gap: .42rem; }
+  i { flex: none; width: 12px; height: 12px; }
+  i.named { background: var(--named); }
+  i.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--came); }
+  i.war { background: repeating-linear-gradient(-45deg, #85857e 0 1px, #fff 1px 3.4px); outline: 1px solid #b5b5ae; outline-offset: -1px; }
+  svg { display: block; width: 100%; height: auto; }
+  path { stroke: #fff; stroke-width: .7; }
+  p { margin: .5rem 0 1rem; line-height: 1.45; }
+  .land { fill: #e9e9e4; }
+  path.war { fill: url(#at-war); stroke: #a5a59e; }
+  path.named, .isle { fill: var(--named); }
+  .isle { stroke: #5c86b8; stroke-width: .6; }
+  circle.came { r: 6.5px; fill: var(--came); stroke: #fff; stroke-width: 1.8; }
+  line { stroke: #111; stroke-width: .7; }
+  text { font-size: 18.5px; text-anchor: middle; fill: #111; paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; }
+  .phone { display: none; }
+  @media (max-width: 640px) {
+    svg { width: calc(100% + 1.2rem); margin-inline: -.6rem; }
+    .wide { display: none; }
+    .phone { display: inline; }
+    text { font-size: 34px; stroke-width: 6px; }
+    line { stroke-width: 1.4; }
+    circle.came { r: 9px; stroke-width: 2.5; }
+    .isle { r: 6px; }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import DividesPage from '../../../layouts/DividesPage.astro'
+import Rungs from '../../../components/divides/Rungs.astro'
+import { DividesMap, type DividesMark } from '../../../components/divides/DividesMap.tsx'
+import { dossiers } from '../../../data/century/files.ts'
+import observations from '../../../data/atlas/observations.json'
+import { dateLabel, rungLabels, trendArrows, worldRows } from '../../../model/century/divides.ts'
+
+const rows = worldRows({ dossiers: dossiers })
+const places = new Map(observations.rows.map((row) => [row.id, row]))
+const marks: DividesMark[] = rows.flatMap(({ iso3, name, href, title, rung, trend }) => {
+  const place = places.get(iso3)
+  return place === undefined ? [] : [{ iso3, name, href, title, rung, trend, numeric: place.numeric, point: place.point as [number, number] | undefined }]
+})
+const steps = rungLabels.map((label, rung) => ({ label, rung, countries: rows.filter((row) => row.rung === rung).length })).reverse()
+const most = Math.max(1, ...steps.map((step) => step.countries))
+const trends = (['rising', 'steady', 'easing'] as const).map((trend) => ({ trend, countries: rows.filter((row) => row.trend === trend).length }))
+const dayAndYear = (date: string): [string, string] => {
+  const label = dateLabel({ date: date, month: 'short' })
+  return [label.slice(0, -5), label.slice(-5)]
+}
+const organizations = rows.reduce((sum, row) => sum + row.organizations, 0)
+---
+<DividesPage id="" title="Divides · Societies" description="Who acts in each country, what divides them and how far it has gone.">
+  <h1>Who acts, and what divides them</h1>
+  <p class="sub">How far the hottest divide of each country has gone today · {rows.length} countries, {organizations.toLocaleString('en-US')} organizations</p>
+  <div class="duo dv-world">
+    <div><DividesMap marks={marks} client:load/></div>
+    <div class="dv-steps">
+      {steps.map(({ label, rung, countries }) => (
+        <div class={'rung-' + rung}><span>{label}</span><i><em style={'width:' + (countries / most) * 100 + '%'}/></i><b>{countries}</b></div>
+      ))}
+      <p class="sub">{trends.map(({ trend, countries }) => <span>{trendArrows[trend]} {countries} {trend}</span>)}<span><i class="dv-blank"/>No file</span></p>
+    </div>
+  </div>
+  <table class="dv-table dv-countries" data-sort-columns="text text number text number number">
+    <thead><tr><th>Country</th><th>Hottest divide</th><th>How far today</th><th>Trend</th><th>Organizations</th><th>Researched</th></tr></thead>
+    <tbody>
+      {rows.map(({ iso3, name, href, title, rung, trend, organizations: actors, asOf }) => (
+        <tr id={'row-' + iso3}>
+          <th scope="row"><a href={href}>{name}</a></th>
+          <td>{title}</td>
+          <td data-sort-value={rung}><Rungs rung={rung}/> <span>{rungLabels[rung]}</span></td>
+          <td data-sort-value={trend}><span aria-hidden="true">{trendArrows[trend]}</span> {trend}</td>
+          <td>{actors}<span class="dv-unit"> organizations</span></td>
+          <td data-sort-value={asOf.replaceAll('-', '')}>{dayAndYear(asOf)[0]}<span class="dv-year">{dayAndYear(asOf)[1]}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</DividesPage>

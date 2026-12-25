@@ -1,5 +1,5 @@
 // Server build only. Keep the two sides of each transaction on the same BACI basis.
-import { buyers } from './product-routes.ts'
+import { economyBuyers } from './product-routes.ts'
 import { physicalCodes } from './france.ts'
 import { industries } from '../../model/industry-present.ts'
 import { nationalAccounts, type Account } from '../../model/economy.ts'
@@ -15,13 +15,13 @@ export function economies(countries: string[]): Map<string, Account> {
       code,
       title: code === 'materials-water' ? 'Water withdrawals' : m.title,
       source: m.source,
-      period: m.period,
+      period: m.places[index].year ?? m.totalYear ?? m.period,
       unit: m.unit,
       value: m.places[index].value,
       rank: index + 1,
     }
   })
-  const books = nationalAccounts({ countries, buyers: buyers() })
+  const books = nationalAccounts({ countries, buyers: economyBuyers() })
   return new Map([...books].map(([id, goods]) => [id, { goods, output: id === 'FRA' ? output : [] }]))
 }
 export function frenchEconomy(): Account {

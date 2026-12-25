@@ -1,0 +1,2590 @@
+{
+ "iso3": "ISR",
+ "name": "Israel",
+ "asOf": "2026-12-23",
+ "summary": "Two contests run at once. The old one is with the Palestinians: Israel holds most of the Gaza Strip under a stalled truce plan, has occupied the West Bank since 1967, and has no agreed border there. The new one is among Israelis: after the election of October 2026 a minority government that needs Arab votes and a Haredi party replaced the longest-serving prime minister, whose supporters call it illegitimate and fill the streets. Underneath lie the unshared burden of army service, a constitution never written, murder in Arab towns, and a population that would double by 2065.",
+ "government": {
+  "system": "Parliamentary democracy without a single written constitution; one chamber of 120 seats, the Knesset, elected from national lists with a threshold of 3.25 percent",
+  "since": 1948,
+  "lastElection": 2026,
+  "nextElection": 2030,
+  "everyYears": 4,
+  "rules": "ISR:yashar"
+ },
+ "blocs": [
+  {
+   "actor": "ISR:yashar",
+   "share": 0.225,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "ISR:likud",
+   "share": 0.225,
+   "year": 2026,
+   "source": 1
+  },
+  {
+   "actor": "ISR:joint-list",
+   "share": 0.092,
+   "year": 2026,
+   "source": 1
+  },
+  {
+   "actor": "ISR:democrats",
+   "share": 0.067,
+   "year": 2026,
+   "source": 1
+  },
+  {
+   "actor": "ISR:raam",
+   "share": 0.067,
+   "year": 2026,
+   "source": 1
+  },
+  {
+   "actor": "ISR:yisrael-beiteinu",
+   "share": 0.058,
+   "year": 2026,
+   "source": 1
+  },
+  {
+   "actor": "ISR:otzma-yehudit",
+   "share": 0.058,
+   "year": 2026,
+   "source": 1
+  },
+  {
+   "actor": "ISR:utj",
+   "share": 0.058,
+   "year": 2026,
+   "source": 1
+  },
+  {
+   "actor": "ISR:shas",
+   "share": 0.05,
+   "year": 2026,
+   "source": 1
+  },
+  {
+   "actor": "ISR:yesh-atid",
+   "share": 0.042,
+   "year": 2026,
+   "source": 44
+  },
+  {
+   "actor": "ISR:religious-zionist",
+   "share": 0.042,
+   "year": 2026,
+   "source": 1
+  }
+ ],
+ "actors": [
+  {
+   "id": "ISR:yashar",
+   "name": "Yashar",
+   "short": "Yashar",
+   "kind": "party",
+   "base": "Voters of the centre and moderate right who wanted a change of government after the war, many of them reservists and their families",
+   "aim": "A state inquiry into 7 October 2023, repaired institutions, and Trump’s Gaza plan carried through without Hamas in power",
+   "status": "Leads the minority government sworn in on 10 December 2026 under Gadi Eisenkot, a former chief of staff; won 21 seats and took in six breakaway deputies",
+   "since": 2025,
+   "weight": 8,
+   "arms": 0,
+   "size": {
+    "value": 27,
+    "unit": "seats of 120",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    2,
+    3,
+    0,
+    4
+   ]
+  },
+  {
+   "id": "ISR:likud",
+   "name": "Likud",
+   "short": "Likud",
+   "kind": "party",
+   "base": "Nationalist and traditional voters, strong in towns away from the Tel Aviv coast",
+   "aim": "Return to power under its present leader, keep the settlements, and shift power from judges to elected majorities",
+   "status": "In opposition since December 2026 after leading the government since 2022; Benjamin Netanyahu, still on trial, says he will fight on. It called the vote stolen without giving evidence",
+   "since": 1973,
+   "weight": 8,
+   "arms": 0,
+   "size": {
+    "value": 27,
+    "unit": "seats of 120",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    1,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "ISR:democrats",
+   "name": "The Democrats",
+   "short": "The Democrats",
+   "kind": "party",
+   "base": "The secular left: the former Labor and Meretz parties and activists of the protests of 2023",
+   "aim": "Equal citizenship, public transport on the Sabbath, and a separation from the Palestinians by agreement",
+   "status": "In government; its leader Yair Golan is minister of public security, and protesters came to his home in December 2026",
+   "since": 2024,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 8,
+    "unit": "seats of 120",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    5,
+    3,
+    8
+   ]
+  },
+  {
+   "id": "ISR:yesh-atid",
+   "name": "Yesh Atid",
+   "short": "Yesh Atid",
+   "kind": "party",
+   "base": "Secular middle-class voters of the centre, above all in Tel Aviv and the towns around it",
+   "aim": "Army service for all, a secular liberal state and repaired ties with Europe",
+   "status": "Holds the foreign ministry under Yair Lapid, prime minister in 2022. It fell from 24 seats to 5 in an alliance with Naftali Bennett that broke up over support from Arab parties and the Haredi draft",
+   "since": 2012,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 5,
+    "unit": "seats of 120",
+    "year": 2026,
+    "source": 44
+   },
+   "sources": [
+    44,
+    3
+   ]
+  },
+  {
+   "id": "ISR:yisrael-beiteinu",
+   "name": "Yisrael Beiteinu",
+   "short": "Yisrael Beiteinu",
+   "kind": "party",
+   "base": "Secular right-wing voters, first of all immigrants from the former Soviet Union",
+   "aim": "Army service for everyone, a secular civil law and a hard line on Hamas",
+   "status": "Holds the ministries of defence and justice; Avigdor Lieberman ordered outposts removed from Areas A and B in December 2026",
+   "since": 1999,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 7,
+    "unit": "seats of 120",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    3,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "ISR:utj",
+   "name": "United Torah Judaism",
+   "short": "UTJ",
+   "kind": "party",
+   "base": "Ashkenazi Haredi voters and the heads of their yeshivas",
+   "aim": "Keep full-time Torah students out of the army, and keep the budgets and the religious status quo",
+   "status": "An alliance split by the change of government: five deputies voted for it and two against. Its deal gives it a veto on laws about religion and the state",
+   "since": 1992,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 7,
+    "unit": "seats of 120",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    9,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "ISR:shas",
+   "name": "Shas",
+   "short": "Shas",
+   "kind": "party",
+   "base": "Sephardic and Mizrahi Haredi voters, and traditional voters of modest means",
+   "aim": "Exemption for Torah students, welfare for large families and a place in every coalition",
+   "status": "In opposition, as after the votes of 2003, 2013 and 2021; it has sat in most other governments since 1984",
+   "since": 1984,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 6,
+    "unit": "seats of 120",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    11,
+    3,
+    1
+   ]
+  },
+  {
+   "id": "ISR:otzma-yehudit",
+   "name": "Otzma Yehudit (Jewish Power)",
+   "short": "Otzma Yehudit",
+   "kind": "party",
+   "base": "Far-right voters, many of them young, and part of the settlement movement",
+   "aim": "Annexation of the West Bank, harsher policing and no share of power for Arab parties",
+   "status": "In opposition; its leader Itamar Ben-Gvir ran the police ministry from 2022 to 2026 and speaks at the rallies against the new government",
+   "since": 2012,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 7,
+    "unit": "seats of 120",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    12,
+    1,
+    7
+   ]
+  },
+  {
+   "id": "ISR:religious-zionist",
+   "name": "Religious Zionist Party",
+   "short": "Religious Zionists",
+   "kind": "party",
+   "base": "Religious nationalist voters and residents of the West Bank settlements",
+   "aim": "Israeli sovereignty over the West Bank and no Palestinian state",
+   "status": "In opposition with five deputies; as part of the last government it drove the approval of new settlements",
+   "since": 1998,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 5,
+    "unit": "seats of 120",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    1,
+    13,
+    5
+   ]
+  },
+  {
+   "id": "ISR:raam",
+   "name": "Ra’am (United Arab List)",
+   "short": "Ra’am",
+   "kind": "party",
+   "base": "Muslim voters among Arab citizens, above all Bedouin towns of the Negev and the southern branch of the Islamic Movement",
+   "aim": "Ministries and money: a plan against crime, a development plan and legal status for Negev villages",
+   "status": "Votes for the government from outside and asks for a coalition agreement; its support is not open-ended",
+   "since": 1996,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 8,
+    "unit": "seats of 120",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    1,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "ISR:joint-list",
+   "name": "Joint List",
+   "short": "Joint List",
+   "kind": "party",
+   "base": "Arab citizens of the Galilee, the Triangle and the mixed cities; it unites Hadash, Balad and Ta’al",
+   "aim": "Equality for Arab citizens, an end to the occupation and no return of the previous government",
+   "status": "Abstained so that the government could be formed, judges each bill on its own and has given no blank cheque",
+   "since": 2015,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 11,
+    "unit": "seats of 120",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    1,
+    16,
+    3
+   ]
+  },
+  {
+   "id": "ISR:idf",
+   "name": "Israel Defense Forces",
+   "short": "IDF",
+   "kind": "army",
+   "base": "A conscript army with a large reserve, drawn mainly from Jewish and Druze citizens",
+   "aim": "Hold the lines in Gaza, Lebanon and Syria, and find the soldiers to do it",
+   "status": "Short of about 12,000 conscripts after three years of war. Men’s service was lengthened to 32 months in July 2026, and the defence minister wants three years",
+   "since": 1948,
+   "weight": 8,
+   "arms": 5,
+   "size": {
+    "value": 169500,
+    "unit": "soldiers on active duty",
+    "year": 2026,
+    "source": 17
+   },
+   "sources": [
+    17,
+    18,
+    0,
+    19
+   ]
+  },
+  {
+   "id": "ISR:supreme-court",
+   "name": "Supreme Court of Israel",
+   "short": "Supreme Court",
+   "kind": "institution",
+   "base": "The rule of law as the court reads it from the Basic Laws; petitions reach it directly",
+   "aim": "Keep the power to review laws and government decisions",
+   "status": "Struck down a Basic Law amendment in 2024 and the law sparing draft evaders from arrest in 2026; its president chooses the members of the 7 October commission",
+   "since": 1948,
+   "weight": 7,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    20,
+    21,
+    0,
+    22
+   ]
+  },
+  {
+   "id": "ISR:police",
+   "name": "Israel Police and Border Police",
+   "short": "Israel Police",
+   "kind": "institution",
+   "base": "The state inside its borders; the Border Police also serve in Jerusalem and the West Bank",
+   "aim": "Contain the riots, the attacks on Arab citizens and the gangs, and win back trust",
+   "status": "Passed from a far-right to a left-wing minister in December 2026; more than forty officers were injured in one night of rioting in Tel Aviv",
+   "since": 1948,
+   "weight": 5,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    23,
+    7,
+    3
+   ]
+  },
+  {
+   "id": "ISR:reservists",
+   "name": "Brothers and Sisters in Arms",
+   "short": "Brothers in Arms",
+   "kind": "movement",
+   "base": "Reservists and veterans of combat units, mostly secular",
+   "aim": "Independent courts and army service for all, Haredi men included",
+   "status": "Led parts of the protests of 2023, turned to relief work on 7 October, and has campaigned on the draft since 2024",
+   "since": 2023,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    24,
+    25
+   ]
+  },
+  {
+   "id": "ISR:yesha-council",
+   "name": "Yesha Council",
+   "short": "Yesha Council",
+   "kind": "community organisation",
+   "base": "The municipal councils of the Jewish settlements in the West Bank",
+   "aim": "More homes and roads in the settlements, and Israeli law over them",
+   "status": "The settlers’ official voice; 104 settlements were authorised under the last government and 3,000 homes moved forward under the new one",
+   "since": 1980,
+   "weight": 4,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    26,
+    27
+   ]
+  },
+  {
+   "id": "ISR:hilltop-youth",
+   "name": "Hilltop Youth",
+   "short": "Hilltop Youth",
+   "kind": "armed group",
+   "base": "A loose network of young activists on unauthorised outposts; most settlers do not belong to it",
+   "aim": "Hold hilltops, drive Palestinian herders and farmers off the land and defy the state when it evacuates",
+   "status": "Several hundred people around a violent core; settler attacks reached record numbers in 2025 and in the olive harvest of 2026",
+   "since": 1998,
+   "weight": 1,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "ISR:hamas",
+   "name": "Hamas and its Qassam Brigades",
+   "short": "Hamas",
+   "kind": "armed group",
+   "base": "Says it speaks for Palestinian resistance; 24 percent of Palestinians backed it in a poll of August 2026",
+   "aim": "Keep its hold on Gaza, and its weapons until Israel withdraws; its programme is nationalist and Islamist",
+   "status": "It announced in July 2026 that its civil administration had resigned, yet courts and police in the part of Gaza Israel does not hold still answer to it. Talks that tie its weapons to an Israeli withdrawal are stuck",
+   "since": 1987,
+   "weight": 4,
+   "arms": 3,
+   "size": {
+    "value": 20000,
+    "unit": "fighters at the least when the war began",
+    "year": 2023,
+    "source": 19
+   },
+   "sources": [
+    31,
+    32,
+    19
+   ]
+  },
+  {
+   "id": "ISR:palestinian-authority",
+   "name": "Palestinian Authority",
+   "short": "Palestinian Authority",
+   "kind": "regional government",
+   "base": "Palestinians in the towns of the West Bank under the Oslo accords; run by Fatah, with no national election since 2006",
+   "aim": "A state in the West Bank and Gaza with East Jerusalem as its capital; 157 nations recognised one by 2025",
+   "status": "Partial civil control in parts of the West Bank, and none in Gaza since 2007. A national vote set for November 2026 was put off to September 2027",
+   "since": 1994,
+   "weight": 3,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    33,
+    34,
+    79
+   ]
+  },
+  {
+   "id": "ISR:crime-families",
+   "name": "Crime families of the Arab towns and mixed cities",
+   "short": "Crime families",
+   "kind": "criminal group",
+   "base": "Named clans such as Al-Hariri, Bakri and Jarushi, and rival Jewish gangs; they represent no one but themselves",
+   "aim": "Protection money, loans, public tenders and weapons",
+   "status": "The Jarushi and Shamali families of Ramla ended a feud of about forty deaths with a ceremony of reconciliation in November 2026",
+   "since": null,
+   "weight": 2,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    35,
+    0,
+    36
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "ISR:occupation",
+   "title": "Gaza and the West Bank: who rules, and with what border",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "The Israeli government and army",
+     "actors": [
+      "ISR:yashar",
+      "ISR:yisrael-beiteinu",
+      "ISR:idf"
+     ]
+    },
+    {
+     "name": "Hamas",
+     "actors": [
+      "ISR:hamas"
+     ]
+    },
+    {
+     "name": "The Palestinian Authority",
+     "actors": [
+      "ISR:palestinian-authority"
+     ]
+    }
+   ],
+   "about": "The attack led by Hamas on 7 October 2023 killed about 1,200 people in Israel; the war that followed has killed more than 74,000 in Gaza, by the count of its health ministry. Under the truce of October 2025 Israel still holds about 65 percent of the Strip, strikes continue, and disarmament and withdrawal each wait for the other. In the West Bank about 3.5 million Palestinians, East Jerusalem included, live beside 750,000 settlers. A UN commission found that genocide was committed in Gaza; Israel denies it, and the case is before the International Court of Justice.",
+   "regions": [
+    "Gaza Strip",
+    "West Bank",
+    "East Jerusalem",
+    "Communities around Gaza"
+   ],
+   "since": 1967,
+   "rung": 4,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "United States",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Military aid of 3.8 billion dollars a year, which the American president now says he will end, new arms sales, and the Board of Peace that runs the Gaza plan",
+     "source": 59
+    },
+    {
+     "who": "Iran",
+     "iso3": "IRN",
+     "side": 1,
+     "how": "Backed Hamas as one of the militias it supports across the region",
+     "source": 38
+    },
+    {
+     "who": "European Union",
+     "iso3": null,
+     "side": 2,
+     "how": "Money for the Authority; it was suspended in 2006 when Hamas won the election and resumed soon after",
+     "source": 33
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1987,
+     "what": "The first intifada began; 1,962 Palestinians and about 200 Israelis died in it.",
+     "source": 34
+    },
+    {
+     "year": 1994,
+     "what": "The Palestinian Authority was created for five years, until a final agreement that never came.",
+     "source": 33
+    },
+    {
+     "year": 2000,
+     "what": "The second intifada began; it killed about 1,000 Israelis and more than 3,100 Palestinians.",
+     "source": 34
+    },
+    {
+     "year": 2007,
+     "what": "Hamas took Gaza from Fatah, and the Palestinians have had two governments since.",
+     "source": 33
+    },
+    {
+     "year": 2023,
+     "what": "Hamas and its allies attacked on 7 October, killed about 1,200 people and took 251 hostages; two years of war in Gaza followed.",
+     "source": 19
+    },
+    {
+     "year": 2025,
+     "what": "A truce brokered by Washington took effect on 10 October; the last hostage’s body came home in January 2026.",
+     "source": 19
+    }
+   ],
+   "triggers": [
+    "The three months given to Hamas to disarm run out",
+    "A deadly attack in Israel or in a mosque or synagogue",
+    "Collapse of the Palestinian Authority’s finances or a fight over its succession",
+    "Annexation of settlement blocs",
+    "A change to prayer rules on the Temple Mount",
+    "The Palestinian national vote is held, or put off once more"
+   ],
+   "restraints": [
+    "An American plan with a board, a truce line and foreign troops, all of which Washington wants to show working",
+    "Exhausted reservists and a central bank that warns about the cost",
+    "Security coordination between Israel and the Palestinian Authority",
+    "Egypt, Jordan and the Gulf states tie money and ties to calm"
+   ],
+   "settlement": "Hamas gives up its heavy weapons, the army leaves Gaza, one Palestinian government runs both territories, and a border with exchanges of land is signed under foreign guarantees.",
+   "rupture": "The truce ends and the army takes all of Gaza, the Palestinian Authority falls, the West Bank rises, and Israel governs several million people who cannot vote for it.",
+   "share": 0.41,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.35,
+      "repress": 0.35,
+      "fight": 0.2,
+      "campaign": 0.1
+     },
+     "high": {
+      "fight": 0.55,
+      "repress": 0.3,
+      "bargain": 0.12,
+      "settle": 0.03
+     },
+     "because": "It kept striking during the truce while telling the Board of Peace it would honour the plan; after 7 October 2023 it fought for two years before stopping."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.4,
+      "arm": 0.3,
+      "campaign": 0.2,
+      "fight": 0.1
+     },
+     "high": {
+      "fight": 0.6,
+      "arm": 0.2,
+      "bargain": 0.17,
+      "settle": 0.03
+     },
+     "because": "It has reopened courts and police stations behind the truce line while it negotiates; in October 2023 it chose a mass attack."
+    },
+    {
+     "side": 2,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.4,
+      "repress": 0.1
+     },
+     "high": {
+      "campaign": 0.35,
+      "bargain": 0.3,
+      "repress": 0.2,
+      "protest": 0.1,
+      "split": 0.05
+     },
+     "because": "It seeks recognition abroad, keeps its police out of fights with the army and arrests its own critics."
+    }
+   ],
+   "sources": [
+    19,
+    32,
+    4,
+    27,
+    34,
+    33,
+    31,
+    37,
+    54,
+    79
+   ]
+  },
+  {
+   "id": "ISR:government-and-street",
+   "title": "The change government and the ousted camp that calls it illegitimate",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The coalition",
+     "actors": [
+      "ISR:yashar",
+      "ISR:democrats",
+      "ISR:yesh-atid",
+      "ISR:yisrael-beiteinu",
+      "ISR:utj"
+     ]
+    },
+    {
+     "name": "The ousted national camp",
+     "actors": [
+      "ISR:likud",
+      "ISR:otzma-yehudit",
+      "ISR:religious-zionist",
+      "ISR:shas"
+     ]
+    }
+   ],
+   "about": "The election of October 2026 gave neither camp a majority. A minority government took office by 58 votes to 50 with Ra’am’s support. Likud had claimed that Arab parties stole the election; the director of the election committee disputed it. Rallies in Tel Aviv and Jerusalem turned into riots in December: more than forty officers were hurt on one night, Arab drivers were attacked, and ministers were given heavier guard. The leader of the opposition condemned the attacks and also told his supporters that friends of terrorism had taken power.",
+   "regions": [
+    "Tel Aviv",
+    "Jerusalem",
+    "Rosh HaAyin",
+    "Haifa Bay"
+   ],
+   "since": 2019,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1948,
+     "what": "The new army shelled the Altalena, an arms ship of the Irgun; nineteen people died and a civil war was avoided.",
+     "source": 39
+    },
+    {
+     "year": 1995,
+     "what": "Prime Minister Yitzhak Rabin was murdered at a peace rally by a far-right Israeli after months of incitement.",
+     "source": 40
+    },
+    {
+     "year": 2023,
+     "what": "Hundreds of thousands blocked roads in 150 places when the defence minister was dismissed over the judicial reform.",
+     "source": 25
+    }
+   ],
+   "triggers": [
+    "An attempt on a minister’s life",
+    "A verdict or a pardon in the former prime minister’s trial",
+    "A law that bars people under indictment from leading a government",
+    "Ra’am enters the cabinet",
+    "The commission’s interim report on 7 October"
+   ],
+   "restraints": [
+    "Power did change hands within weeks of the vote",
+    "The army has stayed out of the quarrel between the parties",
+    "Likud can win the next election and knows it",
+    "Supporters of both camps serve in the same reserve units"
+   ],
+   "settlement": "The commission reports, courts finish the trial, the parties agree rules for forming governments, and the next election is lost and accepted.",
+   "rupture": "A leader is killed or the government falls to the street, officers and police units refuse orders on party lines, and part of the country stops recognising the Knesset.",
+   "share": 0.21,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.45,
+      "bargain": 0.45,
+      "repress": 0.1
+     },
+     "high": {
+      "repress": 0.4,
+      "bargain": 0.35,
+      "campaign": 0.25
+     },
+     "because": "It held talks with Likud on a unity cabinet, repealed its predecessor’s laws within days of taking office, and answered the riots with arrests and a promise not to give in."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.7,
+      "protest": 0.25,
+      "bargain": 0.05
+     },
+     "high": {
+      "protest": 0.55,
+      "campaign": 0.32,
+      "bargain": 0.06,
+      "split": 0.05,
+      "arm": 0.02
+     },
+     "because": "It held rallies that blocked the Ayalon highway and shut the Speaker in for hours, while its leaders asked for no violence and spoke of a fight for existence."
+    }
+   ],
+   "sources": [
+    3,
+    5,
+    0,
+    7,
+    41,
+    8,
+    81
+   ]
+  },
+  {
+   "id": "ISR:equal-citizens",
+   "title": "Arab parties at the gate of power, and those who would keep it shut",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "The Arab parties",
+     "actors": [
+      "ISR:raam",
+      "ISR:joint-list"
+     ]
+    },
+    {
+     "name": "The far-right lists",
+     "actors": [
+      "ISR:otzma-yehudit",
+      "ISR:religious-zionist"
+     ]
+    },
+    {
+     "name": "The government that needs Arab votes",
+     "actors": [
+      "ISR:yashar",
+      "ISR:democrats",
+      "ISR:yesh-atid",
+      "ISR:yisrael-beiteinu"
+     ]
+    }
+   ],
+   "about": "Arab citizens are 21 percent of the population and lived under military rule until 1966. In 2021 Ra’am became the first Arab party in a coalition; in 2026 nineteen deputies of two Arab lists decided who governs. Since then Arab drivers have been attacked in Jerusalem, Haifa and Rosh HaAyin, and the police chief has met Arab mayors to promise protection. Behind it stand older questions: the nation-state law of 2018, land and building permits, unrecognised Bedouin villages, and what many call being Palestinian and Israeli at once.",
+   "regions": [
+    "Galilee",
+    "The Triangle",
+    "Negev",
+    "Lod",
+    "Haifa",
+    "Jerusalem"
+   ],
+   "since": 1948,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2000,
+     "what": "Police shot dead thirteen Arab demonstrators in October as protests spread through the north.",
+     "source": 42
+    },
+    {
+     "year": 2018,
+     "what": "A Basic Law reserved national self-determination in Israel to the Jewish people; the Supreme Court upheld it in 2021.",
+     "source": 21
+    },
+    {
+     "year": 2021,
+     "what": "Riots by Arab and Jewish crowds broke out in Lod and other mixed cities during a war with Hamas.",
+     "source": 43
+    },
+    {
+     "year": 2021,
+     "what": "Ra’am joined a governing coalition, the first Arab party to do so.",
+     "source": 15
+    }
+   ],
+   "triggers": [
+    "A lynching or a deadly attack in a mixed city",
+    "War in Gaza or a closure of al-Aqsa",
+    "A ban on an Arab list before an election",
+    "Mass demolitions in the Negev"
+   ],
+   "restraints": [
+    "A quarter of the doctors and half the pharmacists are Arab citizens",
+    "Ra’am prefers budgets to boycotts",
+    "The president visited a wounded driver and the police chief met Arab mayors in December 2026",
+    "Arab turnout rose and showed that votes change governments"
+   ],
+   "settlement": "An Arab party holds ministries as a matter of course, Negev villages are recognised, a law guarantees equality, and mixed cities share schools and police.",
+   "rupture": "Arab lists are barred from the Knesset, crowds and armed squads fight street by street in Lod, Acre and Jaffa, and the police take sides.",
+   "share": 0.11,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.55,
+      "campaign": 0.4,
+      "protest": 0.05
+     },
+     "high": {
+      "protest": 0.45,
+      "campaign": 0.3,
+      "bargain": 0.25
+     },
+     "because": "Ra’am traded votes for plans and money in 2021 and again in 2026; the Joint List prefers strikes and rallies such as the one of 40,000 people against crime in January 2026."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.75,
+      "protest": 0.25
+     },
+     "high": {
+      "protest": 0.5,
+      "campaign": 0.4,
+      "arm": 0.1
+     },
+     "because": "Their leaders campaign against Arab deputies; in 2021 one of them opened a makeshift office in Sheikh Jarrah in the middle of the evictions quarrel, and in 2026 they led chants outside the Knesset."
+    },
+    {
+     "side": 2,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.3,
+      "repress": 0.1
+     },
+     "high": {
+      "repress": 0.45,
+      "bargain": 0.4,
+      "campaign": 0.15
+     },
+     "because": "It took Arab votes without signing a full agreement, and sent police against the attackers of Arab drivers."
+    }
+   ],
+   "sources": [
+    15,
+    16,
+    14,
+    8,
+    41,
+    23,
+    12,
+    43
+   ]
+  },
+  {
+   "id": "ISR:outposts",
+   "title": "The state and the violent fringe of the settlements",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The army, the police and the ministry of defence",
+     "actors": [
+      "ISR:idf",
+      "ISR:police",
+      "ISR:yisrael-beiteinu"
+     ]
+    },
+    {
+     "name": "Hilltop Youth and the outpost networks",
+     "actors": [
+      "ISR:hilltop-youth"
+     ]
+    },
+    {
+     "name": "Settler councils and the parties of annexation",
+     "actors": [
+      "ISR:yesha-council",
+      "ISR:religious-zionist",
+      "ISR:otzma-yehudit"
+     ]
+    }
+   ],
+   "about": "Attacks by settlers on Palestinian villages broke records in 2025, and again in the olive harvest of 2026; the UN counted more than 3,200 people displaced by attacks and demolitions between January and July 2026. Under the last government hundreds of unauthorised outposts went up and detention without charge was dropped for settlers. The new one restored it in its first days and ordered out the outposts in Areas A and B; in the same week a planning council moved 3,000 settlement homes forward. Rights groups say soldiers have often stood by or taken part. The government says it will act against offenders.",
+   "regions": [
+    "Hills around Nablus",
+    "South Hebron hills",
+    "Jordan Valley",
+    "Binyamin"
+   ],
+   "since": 1979,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1984,
+     "what": "Israel arrested the Jewish Underground, settlers who had attacked Palestinian officials and plotted against the Dome of the Rock.",
+     "source": 29
+    },
+    {
+     "year": 2005,
+     "what": "The state removed all 21 settlements of the Gaza Strip and four in the West Bank, against mass protest.",
+     "source": 26
+    },
+    {
+     "year": 2026,
+     "what": "After pressure from Washington the army cleared four outposts in a week under stones and road blocks, then eight more in one night.",
+     "source": 0
+    }
+   ],
+   "triggers": [
+    "The evacuation of outposts in Areas A and B",
+    "The killing of a settler or of a Palestinian family",
+    "A peace plan that includes removing settlements",
+    "A soldier or officer killed by settlers"
+   ],
+   "restraints": [
+    "The settlements’ own councils condemn attacks and need the state",
+    "Administrative detention is back",
+    "Sanctions and visa bans by western governments",
+    "Most settlers live near the 1967 line and commute to work"
+   ],
+   "settlement": "Outposts are closed or brought under planning law, attackers are tried in ordinary courts, and the villages get their land and water back.",
+   "rupture": "Armed networks fire on soldiers during an evacuation, units refuse orders, and villages and settlements fight each other along every road.",
+   "share": 0.1,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.4,
+      "repress": 0.4,
+      "campaign": 0.2
+     },
+     "high": {
+      "repress": 0.65,
+      "bargain": 0.25,
+      "settle": 0.1
+     },
+     "because": "It let hundreds of outposts stand for years, then dismantled a dozen in ten days when Washington pressed, and brought back detention without charge."
+    },
+    {
+     "side": 1,
+     "low": {
+      "protest": 0.35,
+      "fight": 0.35,
+      "arm": 0.3
+     },
+     "high": {
+      "fight": 0.55,
+      "arm": 0.25,
+      "protest": 0.2
+     },
+     "because": "Its members burn trees and houses in villages, and answer evacuations with stones, road blocks and a new outpost nearby."
+    },
+    {
+     "side": 2,
+     "low": {
+      "campaign": 0.65,
+      "bargain": 0.35
+     },
+     "high": {
+      "campaign": 0.45,
+      "protest": 0.45,
+      "bargain": 0.1
+     },
+     "because": "The council works through ministries and budgets, and its head called settler violence morally bankrupt in 2009; it brings crowds out when homes are to be removed."
+    }
+   ],
+   "sources": [
+    29,
+    30,
+    27,
+    0,
+    28,
+    26
+   ]
+  },
+  {
+   "id": "ISR:crime",
+   "title": "Crime families, the police and the Arab towns between them",
+   "kind": "criminal",
+   "sides": [
+    {
+     "name": "The police",
+     "actors": [
+      "ISR:police"
+     ]
+    },
+    {
+     "name": "The crime families",
+     "actors": [
+      "ISR:crime-families"
+     ]
+    },
+    {
+     "name": "Arab mayors and parties who demand protection",
+     "actors": [
+      "ISR:raam",
+      "ISR:joint-list"
+     ]
+    }
+   ],
+   "about": "Killings among Arab citizens more than doubled in 2023, to 244, and have not come down: 230 in 2024 and 252 in 2025, the most ever counted. Families that live from protection, loans and contracts settle scores with guns, and town halls are targets: in December 2026 an official of Umm al-Fahm was shot on his way to work and the city struck. Residents say the police look away; the police say witnesses stay silent. Forty thousand people marched in Tel Aviv in January 2026 to ask for a state that comes when it is called.",
+   "regions": [
+    "Lod",
+    "Ramla",
+    "Umm al-Fahm",
+    "Rahat",
+    "Nazareth",
+    "Jaffa"
+   ],
+   "since": 2015,
+   "rung": 3,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2023,
+     "what": "The number of Arab citizens killed more than doubled in a year, to 244.",
+     "source": 35
+    },
+    {
+     "year": 2024,
+     "what": "Another 230 were killed; Lod had the most victims, as the year before.",
+     "source": 36
+    },
+    {
+     "year": 2025,
+     "what": "The count reached 252, the deadliest year on record.",
+     "source": 83
+    },
+    {
+     "year": 2026,
+     "what": "Two families of Ramla made peace before elders after a feud of about forty deaths.",
+     "source": 0
+    }
+   ],
+   "triggers": [
+    "The murder of a mayor or a judge",
+    "Gang weapons turned on a crowd in a mixed city",
+    "Cuts to the plan against crime",
+    "A police unit found on a family’s payroll"
+   ],
+   "restraints": [
+    "Mayors and police now meet, with new stations promised",
+    "Ra’am’s votes depend on a plan",
+    "Elders still broker truces that the families keep",
+    "Extradition of gang leaders from abroad"
+   ],
+   "settlement": "Police stations with Arab officers in every town, banks that lend where only gangs did, and a murder rate like the rest of the country’s.",
+   "rupture": "Families run town councils and contracts in the open, mayors resign, and shootings spread to Jewish cities and the courts.",
+   "share": 0.07,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.4,
+      "repress": 0.4,
+      "campaign": 0.2
+     },
+     "high": {
+      "repress": 0.75,
+      "bargain": 0.25
+     },
+     "because": "It shows mayors figures on seized weapons and promises stations, and turns to raids after a killing that makes the national news."
+    },
+    {
+     "side": 1,
+     "low": {
+      "arm": 0.45,
+      "bargain": 0.3,
+      "fight": 0.25
+     },
+     "high": {
+      "fight": 0.6,
+      "arm": 0.3,
+      "bargain": 0.1
+     },
+     "because": "Feuds run for years and stop only at a sulha, the reconciliation ceremony, as in Ramla in November 2026."
+    },
+    {
+     "side": 2,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.35,
+      "protest": 0.15
+     },
+     "high": {
+      "protest": 0.6,
+      "bargain": 0.25,
+      "campaign": 0.15
+     },
+     "because": "They ask for a plan and a budget, and answer a murder with a general strike in the town or a march on Tel Aviv."
+    }
+   ],
+   "sources": [
+    35,
+    36,
+    0,
+    23,
+    14,
+    83
+   ]
+  },
+  {
+   "id": "ISR:haredi-draft",
+   "title": "Who serves: the exemption of Haredi men from the army",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "The Haredi parties",
+     "actors": [
+      "ISR:utj",
+      "ISR:shas"
+     ]
+    },
+    {
+     "name": "The army and the campaigners for equal service",
+     "actors": [
+      "ISR:idf",
+      "ISR:reservists",
+      "ISR:yisrael-beiteinu"
+     ]
+    },
+    {
+     "name": "The Supreme Court",
+     "actors": [
+      "ISR:supreme-court"
+     ]
+    }
+   ],
+   "about": "In 1948 some four hundred Torah students were spared the army. Tens of thousands are now, in a community that is 14.3 percent of the population and forecast to be about a third by 2065. The Supreme Court ended the blanket exemption in 2024 and struck down a law shielding evaders in 2026, while other men had their service lengthened. On 20 December the new cabinet approved a framework that again exempts full-time students, as the price of its majority; the Treasury puts the cost in the tens of billions of shekels a year.",
+   "regions": [
+    "Bnei Brak",
+    "Jerusalem",
+    "Beit Shemesh",
+    "Modi’in Illit"
+   ],
+   "since": 1948,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2017,
+     "what": "The Supreme Court struck down two laws on exemption as discriminatory.",
+     "source": 45
+    },
+    {
+     "year": 2024,
+     "what": "The court ruled without dissent that the state must begin to call up Haredi men.",
+     "source": 45
+    },
+    {
+     "year": 2025,
+     "what": "Both Haredi parties left the government when a bill to keep the exemption failed.",
+     "source": 83
+    },
+    {
+     "year": 2026,
+     "what": "The Knesset forbade the arrest of draft evaders; the court suspended the law within a day and later struck it down.",
+     "source": 0
+    },
+    {
+     "year": 2026,
+     "what": "A new Basic Law declared Torah study a founding value of the state, amid protests over the draft.",
+     "source": 21
+    }
+   ],
+   "triggers": [
+    "Mass arrests of yeshiva students",
+    "Another ruling against the exemption",
+    "A new war that keeps reservists away for months",
+    "Cuts to yeshiva budgets"
+   ],
+   "restraints": [
+    "Every coalition may need Haredi votes",
+    "A Haredi brigade exists and has its first reserve unit",
+    "Most protest has been sit-downs and prayer rallies",
+    "The army, the Treasury and the central bank all press for more recruits and more work"
+   ],
+   "settlement": "Service of some kind for every young person, in the army or in rescue and medical units, with a capped number of full-time scholars.",
+   "rupture": "Arrests bring hundreds of thousands into the streets, reservists refuse to report until the burden is shared, and the coalition of the day falls.",
+   "share": 0.05,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.65,
+      "campaign": 0.25,
+      "protest": 0.1
+     },
+     "high": {
+      "protest": 0.55,
+      "bargain": 0.35,
+      "campaign": 0.1
+     },
+     "because": "They bring governments down over the draft and join the next one for a promise on it; hundreds of thousands of people rallied against conscription on one day in October 2025."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.45,
+      "protest": 0.05
+     },
+     "high": {
+      "campaign": 0.35,
+      "protest": 0.35,
+      "bargain": 0.2,
+      "repress": 0.1
+     },
+     "because": "The army opened a Haredi brigade and sent call-up orders, while reservists marched, petitioned and called for an election."
+    },
+    {
+     "side": 2,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.3,
+      "settle": 0.1
+     },
+     "high": {
+      "campaign": 0.55,
+      "bargain": 0.4,
+      "settle": 0.05
+     },
+     "because": "It has ruled the same way in 2017, 2024 and 2026; the first time it gave the Knesset a year to write a better law."
+    }
+   ],
+   "sources": [
+    45,
+    18,
+    0,
+    46,
+    47,
+    24,
+    83,
+    21
+   ]
+  },
+  {
+   "id": "ISR:last-word",
+   "title": "Judges, majorities and a constitution never written",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The Supreme Court and the movements that defend it",
+     "actors": [
+      "ISR:supreme-court",
+      "ISR:reservists",
+      "ISR:democrats"
+     ]
+    },
+    {
+     "name": "The parties that would bind the court",
+     "actors": [
+      "ISR:likud",
+      "ISR:religious-zionist",
+      "ISR:shas",
+      "ISR:otzma-yehudit"
+     ]
+    }
+   ],
+   "about": "Israel has fourteen Basic Laws and no constitution, so a small majority can change the rules, and only a court can stop it. In 2023 a plan to weaken the court brought months of mass protest and a general strike. The court struck down one part in 2024 by eight votes to seven; in December 2026 the new majority repealed the laws on choosing judges and on the attorney-general. A bill at its first stage would cap a premiership at eight years in a row and bar anyone indicted on serious charges, which would keep out the present leader of the opposition.",
+   "regions": [
+    "Jerusalem",
+    "Tel Aviv"
+   ],
+   "since": 1950,
+   "rung": 1,
+   "trend": "easing",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1950,
+     "what": "The first Knesset put off a constitution and chose to write it chapter by chapter.",
+     "source": 21
+    },
+    {
+     "year": 2023,
+     "what": "The Knesset curbed the court’s review of unreasonable decisions after months of mass protest.",
+     "source": 20
+    },
+    {
+     "year": 2024,
+     "what": "The court struck that amendment down, its first ruling against a Basic Law.",
+     "source": 21
+    },
+    {
+     "year": 2025,
+     "what": "The Knesset gave politicians more say over the choice of judges.",
+     "source": 83
+    },
+    {
+     "year": 2026,
+     "what": "The new Knesset repealed that change by 65 votes to 44, on the eve of the change of government.",
+     "source": 1
+    }
+   ],
+   "triggers": [
+    "A return of the old majority with a new reform",
+    "A government that refuses to obey a ruling",
+    "A law written for one defendant",
+    "A vacant seat that tips the court"
+   ],
+   "restraints": [
+    "Doctors, reservists, universities and technology firms showed in 2023 that they can stop the country",
+    "Investors and rating agencies watch the courts",
+    "Small coalitions fear unlimited majorities when they lose"
+   ],
+   "settlement": "A Basic Law on legislation says how laws are made, reviewed and changed, passed with votes from both camps.",
+   "rupture": "A government ignores the court, the police and the army must choose whose orders are lawful, and ministries stop paying one another’s bills.",
+   "share": 0.05,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.45,
+      "campaign": 0.45,
+      "settle": 0.1
+     },
+     "high": {
+      "protest": 0.5,
+      "campaign": 0.3,
+      "bargain": 0.17,
+      "settle": 0.03
+     },
+     "because": "The court rules narrowly and gives time; its defenders filled the streets for most of 2023 and paused when talks were offered."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.7,
+      "bargain": 0.3
+     },
+     "high": {
+      "campaign": 0.6,
+      "protest": 0.25,
+      "bargain": 0.15
+     },
+     "because": "They passed the reform in slices, froze it after the general strike of March 2023, and returned to it two years later."
+    }
+   ],
+   "sources": [
+    21,
+    20,
+    25,
+    0,
+    6,
+    1,
+    83
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "IRN",
+   "about": "Missiles and nuclear plans. Israel struck Iran in June 2025 and, with the United States, from February 2026, killing its leader; Iran fired about 650 ballistic missiles before the April ceasefire. A memorandum signed in June broke down in July, and no settlement has followed.",
+   "rung": 5,
+   "trend": "steady",
+   "source": 38
+  },
+  {
+   "iso3": "LBN",
+   "fighter": "LBN:hezbollah",
+   "about": "War with Hezbollah resumed in March 2026 and Israeli troops still hold parts of the south; a ceasefire and a framework agreement exist, and army delegations met in October 2026 without sharing a room.",
+   "rung": 4,
+   "trend": "easing",
+   "source": 48
+  },
+  {
+   "iso3": "SYR",
+   "about": "Israel holds the Golan Heights and, since December 2024, the UN buffer zone beyond them. In August 2026 it bombed a Syrian air base where it feared a Turkish deployment; envoys met in Jordan days later, and a security agreement is still being negotiated.",
+   "rung": 4,
+   "trend": "steady",
+   "source": 49
+  },
+  {
+   "iso3": "YEM",
+   "fighter": "YEM:houthis",
+   "about": "The Houthis fired missiles and drones at Israel over Gaza, and again from March 2026 during the war on Iran; Israel bombed their ports and power plants. Few attacks came in 2026.",
+   "rung": 3,
+   "trend": "easing",
+   "source": 50
+  },
+  {
+   "iso3": "TUR",
+   "about": "Türkiye stopped all trade in 2024 over Gaza, joined the genocide case and in 2025 issued arrest warrants for Israeli leaders; the two are also rivals in Syria. A chargé d’affaires was named in September 2026, Israel’s first envoy there since October 2023.",
+   "rung": 2,
+   "trend": "rising",
+   "source": 51
+  },
+  {
+   "iso3": "ZAF",
+   "about": "South Africa accuses Israel of genocide before the International Court of Justice; in January 2026 it expelled Israel’s chargé d’affaires, and Israel answered in kind.",
+   "rung": 2,
+   "trend": "steady",
+   "source": 52
+  },
+  {
+   "iso3": "EGY",
+   "about": "The treaty of 1979 holds, under strain since Israel took the strip of land along Egypt’s border with Gaza in 2024. A gas contract of 35 billion dollars ties the two together.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 82
+  },
+  {
+   "iso3": "JOR",
+   "about": "The treaty of 1994 holds under strain over Gaza, the West Bank and Jerusalem’s holy places. In December 2026 Jordan’s foreign minister spoke with his new Israeli counterpart and asked for deeds: a halt to settlement building and to attacks by settlers.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 84
+  },
+  {
+   "iso3": "SAU",
+   "about": "No relations. Riyadh says it will not recognise Israel without a Palestinian state with East Jerusalem as its capital.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 55
+  },
+  {
+   "iso3": "SOM",
+   "about": "Israel recognised Somaliland in December 2025, which Somalia regards as an attack on its territory.",
+   "rung": 1,
+   "trend": "rising",
+   "source": 56
+  }
+ ],
+ "tilt": {
+  "civilWar": 1.2,
+  "coup": 0.55,
+  "autocracy": 1.1,
+  "growth": 1.15,
+  "because": "Fighting over Gaza and the West Bank has come back in every generation and no agreed border is in sight, which puts Israel above other rich democracies; war among Israeli parties themselves has been avoided since 1948, though riots and incitement are rising. The army has never moved against a government. Power changed hands by votes in December 2026 and the courts kept their independence, but a bare majority can rewrite the rules. A young population and strong technology exports favour growth, against war costs, a planned defence budget that would take debt to 93 percent of output by 2035, by the central bank’s reckoning, and two years in which more people left than came."
+ },
+ "economy": {
+  "engines": [
+   "Software, cyber security and chips: company sales and listings worth 58.8 billion dollars in 2025",
+   "Arms makers with long order books in Europe and Asia",
+   "Offshore gas sold to Egypt and Jordan",
+   "Fertility near three children per woman, rare in a rich country",
+   "Desalination, which makes most of the drinking water"
+  ],
+  "weakSpots": [
+   "A planned defence budget of 185 billion shekels a year, which the central bank says would take debt to 93 percent of output by 2035",
+   "Low employment and little mathematics or English among Haredi men, the fastest-growing group",
+   "More emigrants than immigrants in 2024 and 2025",
+   "Housing that takes some 150 average salaries to buy",
+   "Dependence on American weapons, and boycotts in Europe"
+  ]
+ },
+ "threads": [
+  {
+   "id": "ISR:october-inquiry",
+   "title": "The commission on 7 October reports",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The state commission on the 7 October attack published its findings, and named the failures of governments and commanders",
+   "aside": "The first page of the first volume was a list of names, and it was read aloud before anything else.",
+   "earliest": 2028,
+   "latest": 2032,
+   "chance": 0.75,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "The cabinet approved a five-member commission on 14 December 2026, chosen by the president of the Supreme Court. It has a year for an interim report and two for the final one; the leader of the opposition calls it a whitewash.",
+   "sources": [
+    22,
+    0,
+    3
+   ]
+  },
+  {
+   "id": "ISR:aid-ends",
+   "title": "The last American military grant",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Israel received its last American military grant and began paying for its own fighter jets",
+   "aside": "Both governments described the change as a sign of friendship, and both treasuries checked the arithmetic twice.",
+   "earliest": 2027,
+   "latest": 2034,
+   "chance": 0.7,
+   "needs": [],
+   "stops": [],
+   "today": "The United States gives 3.8 billion dollars a year under an agreement that runs to 2028. In November 2026 its president said that he would end the aid, as the previous Israeli prime minister had asked him to. Whether it stops in 2027 or after 2028 is not settled, and arms sales go on.",
+   "sources": [
+    59,
+    80,
+    0,
+    57,
+    58
+   ]
+  },
+  {
+   "id": "ISR:arab-ministers",
+   "title": "An Arab party holds ministries",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "An Arab party took ministries in an Israeli cabinet for the first time",
+   "aside": "The coalition agreement ran to ninety pages, of which the longest chapter settled who would be photographed beside whom.",
+   "earliest": 2027,
+   "latest": 2037,
+   "chance": 0.4,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Ra’am joined a coalition in 2021 without a ministry. In December 2026 it voted for the new government from outside, asked to become a full partner and was reported to want ministers of its own.",
+   "sources": [
+    15,
+    14,
+    16
+   ]
+  },
+  {
+   "id": "ISR:gaza-withdrawal",
+   "title": "The army leaves Gaza",
+   "kind": "conflict",
+   "tone": "good",
+   "headline": "The last Israeli brigade left the Gaza Strip and the crossings passed to a Palestinian administration",
+   "aside": "The yellow blocks that had marked the line were counted, loaded and driven away in nine days.",
+   "earliest": 2027,
+   "latest": 2042,
+   "chance": 0.3,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Israel holds about 65 percent of the Strip behind a line drawn by the truce of October 2025. Disarmament of Hamas and withdrawal are both promised in the plan, each waiting for the other. In November 2026 the cabinet let the first foreign troops, Moroccans and Ugandans, deploy to the line.",
+   "sources": [
+    19,
+    32,
+    4,
+    0
+   ]
+  },
+  {
+   "id": "ISR:service-law",
+   "title": "One service law for all",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "The first class called up under a common service law included students of the yeshivas",
+   "aside": "The exemption had begun with four hundred students and had since become, by head count, one of the larger formations in the country.",
+   "earliest": 2028,
+   "latest": 2042,
+   "chance": 0.3,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "The cabinet approved a framework on 20 December 2026 that exempts full-time Torah students; the Supreme Court has struck down every blanket exemption so far, and the army says it lacks 12,000 conscripts.",
+   "sources": [
+    18,
+    45,
+    0
+   ]
+  },
+  {
+   "id": "ISR:refinery",
+   "title": "Haifa Bay without its refinery",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "The refinery in Haifa Bay was shut and its last cooling tower handed to the city",
+   "aside": "The committee that recommended the closure had allowed ten years for it, and was invited to the ceremony as a courtesy to optimism.",
+   "earliest": 2030,
+   "latest": 2046,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "A government committee recommended in 2021 that the plant close within ten years. Iranian missiles hit it in June 2025, killing three workers, and again in March 2026. One of its two old cooling towers fell down in 2020; the other had become a visitor centre.",
+   "sources": [
+    60
+   ]
+  },
+  {
+   "id": "ISR:negev-villages",
+   "title": "The Negev villages on the map",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The state recognised the last of the unrecognised Bedouin villages of the Negev",
+   "aside": "Several of them turned out to be older than the maps they had been missing from.",
+   "earliest": 2029,
+   "latest": 2050,
+   "chance": 0.3,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Between 200,000 and 210,000 Bedouin lived in the Negev by a count of 2013, and 35 of their villages have no legal status. Ra’am made building rights in the Negev one of its conditions in December 2026.",
+   "sources": [
+    61,
+    14
+   ]
+  },
+  {
+   "id": "ISR:eurovision",
+   "title": "First place at last",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "Israel won the Eurovision Song Contest for the fifth time, after a run of second places",
+   "aside": "The broadcaster celebrated for one night and then read the chapter of the rules that says who pays for the next one.",
+   "earliest": 2027,
+   "latest": 2038,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [],
+   "prize": "winner of Eurovision",
+   "today": "Israel has won four times, and its singers finished second in 2025 and in 2026, amid campaigns in several countries for the country’s exclusion. It means to take part in 2027.",
+   "sources": [
+    62
+   ]
+  },
+  {
+   "id": "ISR:lebanon-treaty",
+   "title": "A treaty with Lebanon",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Israel and Lebanon signed a peace treaty and opened the coast road at Rosh HaNikra",
+   "aside": "The delegations, which had begun the talks by declining to share a room, ended them by overrunning the lunch.",
+   "earliest": 2028,
+   "latest": 2046,
+   "chance": 0.24,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "once": "peace of Israel and Lebanon",
+   "today": "The two states agreed a framework in June 2026, which Hezbollah rejects. Military delegations met in Florida in October, in separate rooms, while Israeli troops still held parts of the south.",
+   "sources": [
+    48,
+    0
+   ]
+  },
+  {
+   "id": "ISR:metro",
+   "title": "The Tel Aviv metro opens",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "Driverless trains carried their first passengers under Greater Tel Aviv",
+   "aside": "Within the hour a passenger had complained that the next train was three minutes away, and the system was declared a success.",
+   "earliest": 2037,
+   "latest": 2050,
+   "chance": 0.65,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The first stone was laid in Petah Tikva on 18 December 2025. Opening is planned for 2037, and tenders for driverless trains and systems worth 30 billion shekels were launched in August 2026.",
+   "sources": [
+    63,
+    64
+   ]
+  },
+  {
+   "id": "ISR:civil-marriage",
+   "title": "Civil marriage at home",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The first couples were married in a civil ceremony at a city hall in Israel",
+   "aside": "The wedding planners of Cyprus observed the occasion with a minute of silence.",
+   "earliest": 2030,
+   "latest": 2058,
+   "chance": 0.35,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "Marriage inside Israel is in the hands of religious courts. Couples who cannot or will not use them marry in Cyprus or by video with an official in Utah, which the Supreme Court has accepted since 2023.",
+   "sources": [
+    65
+   ]
+  },
+  {
+   "id": "ISR:saudi-embassy",
+   "title": "A Saudi embassy",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Saudi Arabia opened an embassy in Israel, and the first scheduled flight from Riyadh landed at Ben Gurion",
+   "aside": "Officials had announced that the agreement was close so often that several newspapers kept the headline ready set.",
+   "earliest": 2029,
+   "latest": 2055,
+   "chance": 0.33,
+   "needs": [
+    "peace",
+    "settlement"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Riyadh has said since 2024 that it will not open relations without a Palestinian state with East Jerusalem as its capital. In December 2026 the American president said that it was very close to recognising Israel.",
+   "sources": [
+    55,
+    80
+   ]
+  },
+  {
+   "id": "ISR:two-states",
+   "title": "A signed border with Palestine",
+   "kind": "conflict",
+   "tone": "good",
+   "headline": "Israel and Palestine signed a treaty on their border and exchanged ambassadors",
+   "aside": "The final map differed little from drafts made in the previous century, which was the saddest thing about it.",
+   "earliest": 2034,
+   "latest": 2070,
+   "chance": 0.18,
+   "needs": [
+    "peace",
+    "settlement"
+   ],
+   "stops": [
+    "war",
+    "autocracy"
+   ],
+   "today": "The new foreign minister ruled out Palestinian statehood in the coming years in December 2026; 157 nations recognise a Palestinian state, and the interim accords of the 1990s were meant to last five years.",
+   "sources": [
+    0,
+    33,
+    34
+   ]
+  },
+  {
+   "id": "ISR:annexation",
+   "title": "Annexation of settlement blocs",
+   "kind": "conflict",
+   "tone": "bad",
+   "headline": "The Knesset extended Israeli law over large settlement blocs, and Arab and European governments recalled their ambassadors",
+   "aside": "The vote was over in an evening; the question of what the neighbours now were, citizens or not, was left to a committee.",
+   "earliest": 2030,
+   "latest": 2060,
+   "chance": 0.22,
+   "needs": [],
+   "stops": [
+    "settlement"
+   ],
+   "today": "Sovereignty over the West Bank is the programme of parties that sat in government until December 2026. More than 750,000 settlers live there and in East Jerusalem, and 104 settlements were authorised in four years.",
+   "sources": [
+    13,
+    27
+   ]
+  },
+  {
+   "id": "ISR:world-cup",
+   "title": "A second World Cup",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Israel qualified for the men’s football World Cup for only the second time",
+   "aside": "Broadcasters looked out the goals from the previous appearance and found that there was one.",
+   "earliest": 2030,
+   "latest": 2062,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [],
+   "cycle": "football World Cup",
+   "today": "The men’s team has reached one World Cup, in 1970, and scored one goal there, against Sweden. It has played in the European qualifiers since it was moved out of the Asian confederation.",
+   "sources": [
+    66
+   ]
+  },
+  {
+   "id": "ISR:constitution",
+   "title": "A written constitution",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "The Knesset adopted a written constitution, promised in the declaration of independence",
+   "aside": "The original deadline had been the first of October of the founding year, and the drafting committee apologised for the delay.",
+   "earliest": 2036,
+   "latest": 2075,
+   "chance": 0.2,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "autocracy",
+    "coup"
+   ],
+   "today": "The declaration of 1948 called for a constitution by 1 October of that year. The first Knesset postponed it in 1950, and fourteen Basic Laws stand in its place, many of which a simple majority can change.",
+   "sources": [
+    21,
+    5
+   ]
+  },
+  {
+   "id": "ISR:dimona",
+   "title": "The old reactor is switched off",
+   "kind": "science",
+   "tone": "neutral",
+   "headline": "The reactor near Dimona was shut down after a working life far beyond its design",
+   "aside": "The announcement ran to two sentences and doubled the official literature on the building.",
+   "earliest": 2032,
+   "latest": 2058,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [],
+   "today": "Building at Dimona began in 1958 with French help. Safety concerns about its age have been reported for years, and satellite images showed large works beside it in 2021.",
+   "sources": [
+    67,
+    68
+   ]
+  },
+  {
+   "id": "ISR:leaving",
+   "title": "The years of leaving",
+   "kind": "society",
+   "tone": "bad",
+   "headline": "More people left Israel than arrived, for the tenth time this century",
+   "aside": "The ministry created to receive newcomers opened a desk for farewells, and it had the longer queue.",
+   "earliest": 2031,
+   "latest": 2046,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [
+    "boom"
+   ],
+   "levels": [
+    {
+     "of": "arrivals",
+     "under": 0
+    }
+   ],
+   "today": "In 2024 those who left outnumbered those who came by 26,000, only the fourth such year of the century. The gap was projected at 37,000 for 2025, and more of those leaving were born in the country.",
+   "sources": [
+    69
+   ]
+  },
+  {
+   "id": "ISR:leviathan",
+   "title": "The last gas from Leviathan",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "The Leviathan platform closed its last well",
+   "aside": "Divers, artists and the tax authority each submitted a plan for the platform, and the fish moved in without one.",
+   "earliest": 2050,
+   "latest": 2074,
+   "chance": 0.6,
+   "needs": [],
+   "stops": [],
+   "today": "In 2017 the field was thought to hold forty years of the country’s needs. Production is to grow to 21 billion cubic metres a year, much of it for Egypt under the largest export contract Israel has signed.",
+   "sources": [
+    53
+   ]
+  },
+  {
+   "id": "ISR:haredi-third",
+   "title": "One Israeli in three",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "The statistics bureau counted one Israeli in three as Haredi",
+   "aside": "The bureau had published the forecast half a century earlier and was the only office of state that did not call the figure sudden.",
+   "earliest": 2060,
+   "latest": 2082,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [],
+   "today": "Haredi citizens were 14.3 percent of the population in 2025. The statistics bureau projected 32 percent by 2065, though fertility has fallen from 7.5 to 6.5 children per woman in twenty years.",
+   "sources": [
+    46,
+    47
+   ]
+  },
+  {
+   "id": "ISR:hermon-snow",
+   "title": "No more skiing on Mount Hermon",
+   "kind": "sport",
+   "tone": "bad",
+   "headline": "The ski lifts on Mount Hermon were sold after five winters without enough snow",
+   "aside": "The cable car stayed open for visitors who wished to be shown where the snow had been.",
+   "earliest": 2058,
+   "latest": 2095,
+   "chance": 0.5,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "The only ski resort under Israeli control stands on the occupied Golan Heights and reaches 2,040 metres. Winter rain comes later and the country is warming.",
+   "sources": [
+    70,
+    71
+   ]
+  },
+  {
+   "id": "ISR:valley-earthquake",
+   "title": "The Jordan Valley earthquake",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "A strong earthquake ran down the Jordan Valley and shook Tiberias, Beit She’an, Jericho and Amman",
+   "aside": "Geologists had measured the strain for generations, and the inspectors of old apartment blocks had not kept pace with them.",
+   "earliest": 2050,
+   "latest": 2100,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [],
+   "today": "The fault segment between the Sea of Galilee and the Dead Sea last broke in 1033. The strain stored since then is enough for an earthquake of magnitude 7.4.",
+   "sources": [
+    72
+   ]
+  },
+  {
+   "id": "ISR:dead-sea",
+   "title": "The Dead Sea passes minus 500",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "The shore of the Dead Sea fell past five hundred metres below the level of the ocean",
+   "aside": "The sign that marked the lowest place on Earth was moved downhill for the eleventh time, at public expense.",
+   "earliest": 2076,
+   "latest": 2100,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [],
+   "today": "The surface stood at 439.78 metres below sea level in 2025, some fifty metres lower than in 1930, and drops by about a metre a year. The lake covers 554 square kilometres, against 1,050 then, and the plan to refill it from the Red Sea was dropped.",
+   "sources": [
+    73,
+    74
+   ]
+  },
+  {
+   "id": "ISR:jordan-river",
+   "title": "The lower Jordan flows again",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "The lower Jordan ran full to the Dead Sea on water made from the Mediterranean",
+   "aside": "Three water ministries claimed the credit, which was divided by the cubic metre and audited yearly.",
+   "earliest": 2066,
+   "latest": 2098,
+   "chance": 0.25,
+   "needs": [
+    "peace",
+    "cheapPower"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Most of the river is diverted before it reaches the Dead Sea. In October 2025 Israel began to pump desalinated water into the Sea of Galilee, a world first, and quadrupled the flow in March 2026.",
+   "sources": [
+    74,
+    75,
+    73
+   ]
+  },
+  {
+   "id": "ISR:ambiguity-ends",
+   "title": "The end of nuclear ambiguity",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Israel signed a treaty for a Middle East free of nuclear weapons and declared what it had",
+   "aside": "The declaration confirmed, in the driest prose available, what every atlas of the subject had printed for a hundred years.",
+   "earliest": 2065,
+   "latest": 2100,
+   "chance": 0.1,
+   "needs": [
+    "peace",
+    "settlement"
+   ],
+   "stops": [
+    "war",
+    "neighbourWar"
+   ],
+   "today": "Israel neither confirms nor denies that it has nuclear weapons. Outside estimates range from 90 to 400 warheads.",
+   "sources": [
+    68
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2026 in Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_in_Israel",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "26th Knesset",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/26th_Knesset",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Yashar (political party)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yashar_(political_party)",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Thirty-eighth government of Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thirty-eighth_government_of_Israel",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
+   "publisher": "BBC News",
+   "url": "https://www.bbc.com/news/articles/cmlyy90dlxdvo",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "2026 Israeli legislative election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_Israeli_legislative_election",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Trial of Benjamin Netanyahu",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Trial_of_Benjamin_Netanyahu",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Incitement and threats: Political rhetoric in Israel reaches new extremes",
+   "publisher": "The Christian Science Monitor",
+   "url": "https://www.csmonitor.com/World/Middle-East/2026/1208/eisenkot-netanyahu-incitement-rabin-israel-politics",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Arab Israeli bus driver injured in Haifa stone attack amid wave of racist unrest",
+   "publisher": "The Jerusalem Post",
+   "url": "https://www.jpost.com/israel-news/crime-in-israel/article-919060",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "United Torah Judaism",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/United_Torah_Judaism",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Gadi Eisenkot set to become Israel’s next PM as Yashar, UTJ seal coalition agreement",
+   "publisher": "The Jerusalem Post",
+   "url": "https://www.jpost.com/israel-news/article-917592",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Shas",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Shas",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Itamar Ben-Gvir",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Itamar_Ben-Gvir",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Proposed Israeli annexation of the West Bank",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Proposed_Israeli_annexation_of_the_West_Bank",
+   "date": "2026-11-20"
+  },
+  {
+   "title": "Ra’am’s support for Gadi Eisenkot government not open-ended, Abbas warns",
+   "publisher": "The Jerusalem Post",
+   "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-918331",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Arab citizens of Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Arab_citizens_of_Israel",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "After helping oust Netanyahu, Israel’s Arab parties face a new test under Eisenkot",
+   "publisher": "ynet",
+   "url": "https://www.ynetnews.com/article/bksdxy5lxg",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Israel Defense Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israel_Defense_Forces",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Government unanimously approves ultra-Orthodox draft exemption plan",
+   "publisher": "ynet",
+   "url": "https://www.ynetnews.com/article/bjci4xrbxl",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Gaza war",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gaza_war",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "2023 Israeli judicial reform",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2023_Israeli_judicial_reform",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Basic Laws of Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Basic_Laws_of_Israel",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Israel’s new cabinet approves inquiry into 7 October 2023 attack",
+   "publisher": "BBC News",
+   "url": "https://www.bbc.com/news/articles/cm930evq1nv1o",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Israel Police chief vows to combat violence, organized crime alongside Arab municipal leaders",
+   "publisher": "The Jerusalem Post",
+   "url": "https://www.jpost.com/israel-news/crime-in-israel/article-919050",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Brothers and Sisters in Arms",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brothers_and_Sisters_in_Arms",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "2023 Israeli judicial reform protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2023_Israeli_judicial_reform_protests",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Yesha Council",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yesha_Council",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Israel’s new government condemned for advancing plans for 3,000 settler homes",
+   "publisher": "BBC News",
+   "url": "https://www.bbc.com/news/articles/c5gm3327y983o",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Hilltop Youth",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hilltop_Youth",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Israeli settler violence",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israeli_settler_violence",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Humanitarian Situation Report, 17 December 2026",
+   "publisher": "UN OCHA",
+   "url": "https://www.ochaopt.org/content/humanitarian-situation-report-17-december-2026",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Hamas",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hamas",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Gaza peace plan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gaza_peace_plan",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Palestinian Authority",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Palestinian_Authority",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Israeli–Palestinian conflict",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israeli%E2%80%93Palestinian_conflict",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Crime in Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Crime_in_Israel",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Victims of violence and crime in Arab society: summary of 2024 (in Hebrew)",
+   "publisher": "The Abraham Initiatives",
+   "url": "https://abrahaminitiatives.org.il/2025/01/07/%D7%A7%D7%95%D7%A8%D7%91%D7%A0%D7%95%D7%AA-%D7%90%D7%9C%D7%99%D7%9E%D7%95%D7%AA-%D7%95%D7%A4%D7%A9%D7%99%D7%A2%D7%94-%D7%91%D7%97%D7%91%D7%A8%D7%94-%D7%94%D7%A2%D7%A8%D7%91%D7%99%D7%AA-%D7%93%D7%95/",
+   "date": "2025-01-07"
+  },
+  {
+   "title": "New Israeli PM Eisenkot meets Trump for first time, with Iran high on agenda",
+   "publisher": "BBC News",
+   "url": "https://www.bbc.com/news/articles/cmn003y2p407o",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "2026 Iran war",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_Iran_war",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Altalena affair",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Altalena_affair",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Assassination of Yitzhak Rabin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Assassination_of_Yitzhak_Rabin",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Right-wing rioters attack Arab Israelis as anti-gov’t protest turns violent",
+   "publisher": "The Jerusalem Post",
+   "url": "https://www.jpost.com/israel-news/article-918347",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "October 2000 protests in Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/October_2000_protests_in_Israel",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "2021 Israel–Palestine crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2021_Israel%E2%80%93Palestine_crisis",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Yesh Atid",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yesh_Atid",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Haredi conscription in Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Haredi_conscription_in_Israel",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Statistical Report on Ultra-Orthodox Society in Israel 2025",
+   "publisher": "Israel Democracy Institute",
+   "url": "https://en.idi.org.il/haredi/2025/?chapter=63076",
+   "date": "2026-01-29"
+  },
+  {
+   "title": "Demographics of Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Demographics_of_Israel",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "2026 Israel–Lebanon peace talks",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_Israel%E2%80%93Lebanon_peace_talks",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Israel–Syria relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Syria_relations",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Red Sea crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Red_Sea_crisis",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Israel–Turkey relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Turkey_relations",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Israel–South Africa relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93South_Africa_relations",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Leviathan gas field",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Leviathan_gas_field",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Israel–Jordan relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Jordan_relations",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "Israel–Saudi Arabia relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Saudi_Arabia_relations",
+   "date": "2026-11-16"
+  },
+  {
+   "title": "Israel–Somaliland relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Somaliland_relations",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Israel–United States relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93United_States_relations",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Top Democrat Hakeem Jeffries assails U.S. sale of 2000-pound bombs to Israel",
+   "publisher": "JTA",
+   "url": "https://www.jta.org/2026/12/20/united-states/democrats-angry-over-6b-in-arms-sales-to-israel-ahead-of-eisenkot-visit",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Boeing, Iron Dome interceptors and 40,000 bombs in new $7 billion U.S. arms package for Israel",
+   "publisher": "CTech (Calcalist)",
+   "url": "https://www.calcalistech.com/ctechnews/article/sktffnezxg",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "BAZAN Group",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/BAZAN_Group",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Negev Bedouin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Negev_Bedouin",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Israel in the Eurovision Song Contest",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israel_in_the_Eurovision_Song_Contest",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Tel Aviv Metro",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tel_Aviv_Metro",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "NTA issues PQ tender for autonomous metro trains",
+   "publisher": "Globes",
+   "url": "https://en.globes.co.il/en/article-nta-issues-pq-tender-for-autonomous-metro-trains-1001553219",
+   "date": "2026-08-24"
+  },
+  {
+   "title": "Marriage in Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marriage_in_Israel",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Israel national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Israel_national_football_team",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Shimon Peres Negev Nuclear Research Center",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Shimon_Peres_Negev_Nuclear_Research_Center",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Nuclear weapons of Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nuclear_weapons_of_Israel",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Israel 2025: A Demographic Crossroads",
+   "publisher": "Taub Center",
+   "url": "https://www.taubcenter.org.il/en/pr/snr-2025-demography/",
+   "date": "2025-12-28"
+  },
+  {
+   "title": "Mount Hermon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mount_Hermon",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Climate change in Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Climate_change_in_Israel",
+   "date": "2026-08-08"
+  },
+  {
+   "title": "Dead Sea Transform",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dead_Sea_Transform",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Dead Sea",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "National Water Carrier of Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/National_Water_Carrier_of_Israel",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Sea of Galilee",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sea_of_Galilee",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Economy of Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Economy_of_Israel",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "BoI governor warns defense budget unsustainable",
+   "publisher": "Globes",
+   "url": "https://en.globes.co.il/en/article-boi-governor-warns-defense-budget-unsustainable-1001567501",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Water supply and sanitation in Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Water_supply_and_sanitation_in_Israel",
+   "date": "2026-08-21"
+  },
+  {
+   "title": "2027 Palestinian legislative election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2027_Palestinian_legislative_election",
+   "date": "2026-11-22"
+  },
+  {
+   "title": "Trump praises Eisenkot after talks on Syria withdrawal, Saudi normalization, Iran",
+   "publisher": "JTA",
+   "url": "https://www.jta.org/2026/12/22/israel/trump-to-welcome-eisenkot-to-mar-a-lago",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Israeli PM Eisenkot says government ‘will not surrender’ after protests turn violent",
+   "publisher": "BBC News",
+   "url": "https://www.bbc.com/news/articles/cqp9d9l7lxr5o",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Egypt–Israel relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Egypt%E2%80%93Israel_relations",
+   "date": "2026-11-26"
+  },
+  {
+   "title": "2025 in Israel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025_in_Israel",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "Jordan expects ‘Israel’ to ease tensions in Gaza, West Bank",
+   "publisher": "Roya News",
+   "url": "https://en.royanews.tv/news/77248",
+   "date": "2026-12-15"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "American military aid: the file had it running until 2028 and then lapsing. The American president announced in November 2026 that he would end it, and repeated it on 22 December; backer, thread and dates rewritten.",
+   "Yesh Atid added: a coalition party with five seats and the foreign ministry was missing from the actors, the blocs and two divides.",
+   "Murders of Arab citizens: 2023 was given as the record. 2025 was worse, with 252 killed; added with its source.",
+   "Hamas: its civil administration announced its resignation in July 2026 while its courts and police went on working; status rewritten.",
+   "Palestinian Authority: no national election since 2006, and the vote of November 2026 put off to September 2027.",
+   "The attack of 7 October 2023 added to the precedents of the divide over Gaza and the West Bank.",
+   "Source 44 was the home page of a UN office and did not carry the claim; replaced, and the number of displaced people in the West Bank dated and taken from source 29.",
+   "Draft: precedents added for the Haredi parties leaving the government in 2025 and the Basic Law on Torah study of July 2026; the rally of October 2025 corrected to what the source says.",
+   "Courts: the repeal of December 2026 cited a page that does not mention it; source changed, the law of 2025 it undid added, and the bill on term limits described as a first-stage bill.",
+   "Rivals: Syria raised from sporadic violence to armed conflict after the air base strike of August 2026, as in the Syrian file; Türkiye raised to boycott for the trade stop and the arrest warrants; Iran, Egypt and Jordan updated, the last two with sources that say it.",
+   "Dead Sea: the area was that of 2016 (605 square kilometres), now 554 for 2025; at about a metre a year the mark is not reached before the late 2070s, so the dates moved and the chance fell.",
+   "Haifa refinery: one of the two cooling towers fell in 2020, so the headline now has one.",
+   "Debt at 93 percent of output by 2035 is what the central bank expects if the planned defence budget goes ahead, not its forecast.",
+   "Shas has been in opposition before, after 2003, 2013 and 2021; the far-right office in Sheikh Jarrah in 2021 was an office and not a table; the Bedouin population is a count of 2013.",
+   "Chances lowered for Arab ministers, withdrawal from Gaza, one service law, the refinery, a treaty with Lebanon, civil marriage and a Saudi embassy."
+  ],
+  "unconfirmed": [
+   "Web search was not available to the checker, who opened all the cited pages, followed links from the newspapers cited and read more of Wikipedia. Something from the last days of December 2026 may be missing.",
+   "No total was found for Arab citizens killed in 2026.",
+   "The date on which American military aid stops is not settled, and the agency that reported the announcement says it is unclear whether it will be carried out.",
+   "Deaths in Gaza are the count of its health ministry. The share of the Strip that Israel holds is given as 65 percent in one place and as more than 60 percent in others.",
+   "Hamas denies the extortion reported by the New York Times investigation behind its status.",
+   "Rungs, shares of divides, tilt, weights, playbooks and chances are judgement. The Lebanese file puts the conflict with Israel one rung higher than this one, and the Turkish file puts Türkiye one rung lower.",
+   "Figures under `economy` and `tilt` have no field for a source; they come from sources 47, 69, 76, 77 and 78 and, for housing, from the Wikipedia article on Israel.",
+   "The link check, which opens all 85 addresses at once, timed out on a different set each time and found none gone. Asked a few at a time, every address answered."
+  ]
+ }
+}

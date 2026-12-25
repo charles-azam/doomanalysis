@@ -43,6 +43,7 @@ const Flows = lazy(() => import('./Flows.tsx'))
 const Outcomes = lazy(() => import('./Outcomes.tsx'))
 const Protection = lazy(() => import('./Protection.tsx'))
 const Displacement = lazy(() => import('./Displacement.tsx'))
+const SameOrigin = lazy(() => import('./SameOrigin.tsx'))
 
 const chooseYear = (year: number) => updateQuery({ year, referenceYear: null })
 const choosePartner = (partner: string) => updateQuery({ partner })
@@ -658,6 +659,7 @@ export default function Migration(desk: DeskProps) {
         <a href="#registers">{heading}</a>
         <a href="#births">Births</a>
         <a href="#outcomes">Work & education</a>
+        <a href="#same-origin">The same origin</a>
       </AtlasContents>
       <Stocks {...desk} />
       <Nearby ids={['flows', 'moves-method']} title="Annual migration">
@@ -681,6 +683,9 @@ export default function Migration(desk: DeskProps) {
       </Nearby>
       <Nearby ids={['outcomes', 'work-method', 'compare-work', 'journeys']} title="Employment & education">
         <Outcomes {...focused(desk, 'outcomes')} />
+      </Nearby>
+      <Nearby ids={['same-origin']} title="The same origin, in different countries">
+        <SameOrigin />
       </Nearby>
     </div>
   )

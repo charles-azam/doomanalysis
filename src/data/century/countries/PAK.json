@@ -1,0 +1,2483 @@
+{
+  "iso3": "PAK",
+  "name": "Pakistan",
+  "asOf": "2026-12-23",
+  "summary": "Pakistan is a federal republic of about 250 million people in which the army usually has the last word; since 2025 the constitution puts its chief above all the armed services and shields him from prosecution for life. A coalition of the PML-N and the PPP governs beside it; the PTI, whose candidates had the most votes in 2024, has its founder in prison and lost its one province to emergency rule in October 2026. Two insurgencies are growing, the Taliban’s in the northwest and the separatists’ in Balochistan, and there is a border war with Afghanistan and a cold peace with India. Under all this lie older questions: how to share water, taxes and mines among unequal provinces, in a country getting hotter and still growing fast.",
+  "government": {
+    "system": "Federal parliamentary republic under the constitution of 1973, much amended; the prime minister governs with a coalition, and the army chief commands all forces and weighs on every large decision",
+    "since": 1973,
+    "lastElection": 2024,
+    "nextElection": 2029,
+    "everyYears": 5,
+    "rules": "PAK:pmln"
+  },
+  "blocs": [
+    {
+      "actor": "PAK:pmln",
+      "share": 0.39,
+      "year": 2026,
+      "source": 3
+    },
+    {
+      "actor": "PAK:pti",
+      "share": 0.223,
+      "year": 2026,
+      "source": 3
+    },
+    {
+      "actor": "PAK:ppp",
+      "share": 0.22,
+      "year": 2026,
+      "source": 3
+    },
+    {
+      "actor": "PAK:mqmp",
+      "share": 0.065,
+      "year": 2026,
+      "source": 3
+    },
+    {
+      "actor": "PAK:juif",
+      "share": 0.03,
+      "year": 2026,
+      "source": 3
+    }
+  ],
+  "actors": [
+    {
+      "id": "PAK:army",
+      "name": "Pakistan Army",
+      "short": "Pakistan Army",
+      "kind": "army",
+      "base": "The land army, the strongest institution of the state; it speaks in the name of national security and also runs large businesses",
+      "aim": "Hold off India, defeat the insurgencies and keep the last word on security, foreign policy and who may govern",
+      "status": "Field Marshal Asim Munir commands all three services as chief of defence forces, a post created in November 2025, with a term that runs to 2030. The army fights in two provinces and along the Afghan border.",
+      "since": 1947,
+      "weight": 10,
+      "arms": 5,
+      "size": {
+        "value": 550000,
+        "unit": "active soldiers",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "PAK:pmln",
+      "name": "Pakistan Muslim League (Nawaz)",
+      "short": "PML-N",
+      "kind": "party",
+      "base": "Traders, industrialists and conservative voters, above all in central Punjab",
+      "aim": "Stability with the army’s backing, roads and power plants, and a constitution that gives the centre more room",
+      "status": "Leads the federal coalition under Prime Minister Shehbaz Sharif and governs Punjab; won Azad Kashmir in August 2026.",
+      "since": 1993,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 131,
+        "unit": "seats of 336 in the National Assembly",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        3,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "id": "PAK:ppp",
+      "name": "Pakistan Peoples Party",
+      "short": "PPP",
+      "kind": "party",
+      "base": "Rural Sindh and the party’s older voters elsewhere; it claims to speak for the smaller provinces",
+      "aim": "Keep the provincial autonomy won in 2010 and Sindh undivided, while sharing power in Islamabad",
+      "status": "Its votes give the coalition two-thirds of parliament. It holds the presidency, Sindh, Balochistan and, since 2026, Gilgit-Baltistan, and the governor who now runs Khyber Pakhtunkhwa; it lost Azad Kashmir in August.",
+      "since": 1967,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 74,
+        "unit": "seats of 336 in the National Assembly",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        3,
+        6,
+        4,
+        7,
+        85,
+        5
+      ]
+    },
+    {
+      "id": "PAK:pti",
+      "name": "Pakistan Tehreek-e-Insaf",
+      "short": "PTI",
+      "kind": "party",
+      "base": "Young and urban voters across the country, most strongly in Khyber Pakhtunkhwa",
+      "aim": "Free its founder and other prisoners, undo what it calls a stolen election, and end the army’s part in politics",
+      "status": "Its founder, former prime minister Imran Khan, has been in prison since 2023; in August 2026 the Supreme Court ordered him moved to a private hospital, but he was examined in a state one and sent back to his cell. Its candidates had the most votes in 2024. Its last provincial government was suspended in October 2026, a week after it launched a march on the capital.",
+      "since": 1996,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 75,
+        "unit": "independents of its camp in the National Assembly (336 seats)",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        8,
+        3,
+        9,
+        7,
+        1,
+        84
+      ]
+    },
+    {
+      "id": "PAK:kp-government",
+      "name": "Government of Khyber Pakhtunkhwa elected in 2024",
+      "short": "KP elected government",
+      "kind": "regional government",
+      "base": "The provincial assembly in Peshawar, where the PTI has a majority",
+      "aim": "Regain its powers, and have a say over military operations and the province’s share of federal money",
+      "status": "Suspended on 11 October 2026 by a state of emergency and governor’s rule; its chief minister, Sohail Afridi, was detained. On 8 December parliament extended governor’s rule to 11 February 2027.",
+      "since": 2013,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        7,
+        10,
+        11,
+        73
+      ]
+    },
+    {
+      "id": "PAK:ttap",
+      "name": "Tehreek Tahafuz Ayeen-e-Pakistan",
+      "short": "Opposition alliance (TTAP)",
+      "kind": "movement",
+      "base": "Opposition parties: the PTI, a Pashtun and a Baloch party of Balochistan, and Shia and Sunni parties close to the PTI",
+      "aim": "Restore the constitution as it was before the amendments of 2024 and 2025, and hold a new election",
+      "status": "Led by Mahmood Khan Achakzai, who became leader of the opposition in January 2026. It campaigned against the 27th amendment.",
+      "since": 2024,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        12,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "PAK:juif",
+      "name": "Jamiat Ulema-e-Islam (F)",
+      "short": "JUI-F",
+      "kind": "party",
+      "base": "Clerics and pupils of Deobandi seminaries, mostly in the Pashtun districts of Khyber Pakhtunkhwa and northern Balochistan",
+      "aim": "Islamic law by parliamentary means, protection of the seminaries, and a share of power",
+      "status": "In opposition, but outside the PTI’s alliance. It boycotted committee sessions on the 27th amendment and opposes arming civilians against the insurgents.",
+      "since": 1988,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 10,
+        "unit": "seats of 336 in the National Assembly",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        3,
+        12,
+        2,
+        13
+      ]
+    },
+    {
+      "id": "PAK:mqmp",
+      "name": "Muttahida Qaumi Movement – Pakistan",
+      "short": "MQM-P",
+      "kind": "party",
+      "base": "Urdu-speaking families of Karachi and Hyderabad",
+      "aim": "A separate administration for Karachi, and money and powers for city governments",
+      "status": "Junior partner in the federal coalition and the second party in Sindh’s assembly.",
+      "since": 2016,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 22,
+        "unit": "seats of 336 in the National Assembly",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        3,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "PAK:sindh-nationalists",
+      "name": "Awami Tehreek and other Sindhi nationalist parties",
+      "short": "Sindhi nationalists",
+      "kind": "movement",
+      "base": "Small parties, student and women’s groups in Sindh, with few seats and a wide echo on water and land",
+      "aim": "No division of Sindh, no new canals upstream, no cut in its share of federal revenue",
+      "status": "Rallied against the Indus canals in 2025 and against the constitutional amendments since.",
+      "since": 1970,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "PAK:fcc",
+      "name": "Federal Constitutional Court",
+      "short": "Constitutional Court",
+      "kind": "institution",
+      "base": "The new court above the Supreme Court for constitutional cases",
+      "aim": "Decide disputes over the constitution, among them those between the provinces and the centre",
+      "status": "Created in November 2025, with judges chosen under rules that favour the government; two Supreme Court judges resigned in protest.",
+      "since": 2025,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "PAK:ttp",
+      "name": "Tehreek-e-Taliban Pakistan",
+      "short": "TTP",
+      "kind": "armed group",
+      "base": "Deobandi armed factions of the former tribal districts; it claims to act for Islamic law",
+      "aim": "Overthrow the government and set up a state under its reading of Islamic law",
+      "status": "About 6,000 fighters by a UN estimate. It attacks police and soldiers in southern Khyber Pakhtunkhwa, sets up checkpoints and shadow administrations there, and has rear bases in Afghanistan.",
+      "since": 2007,
+      "weight": 4,
+      "arms": 3,
+      "size": {
+        "value": 6000,
+        "unit": "fighters (UN estimate)",
+        "year": 2025,
+        "source": 18
+      },
+      "sources": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "PAK:imp",
+      "name": "Ittehad-ul-Mujahideen Pakistan",
+      "short": "IMP",
+      "kind": "armed group",
+      "base": "Armed factions around Hafiz Gul Bahadur, rooted in North Waziristan, with Lashkar-e-Islam and a third faction",
+      "aim": "The same as the TTP, under its own command",
+      "status": "Formed in 2025 as a rival of the TTP. It attacked a police compound in Kohat in September 2026, killing 31 people.",
+      "since": 2025,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        21,
+        20
+      ]
+    },
+    {
+      "id": "PAK:bla",
+      "name": "Baloch Liberation Army",
+      "short": "BLA",
+      "kind": "armed group",
+      "base": "Armed separatists, recruiting in recent years among educated young people of the Makran coast",
+      "aim": "An independent Balochistan, and no foreign mining or ports before it",
+      "status": "Struck ten cities on 31 January 2026 and a military train in May; a new commander was named in November. The provincial chief minister puts all Baloch separatist groups together at 4,000 to 5,000 fighters.",
+      "since": 2000,
+      "weight": 4,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        22,
+        13,
+        23,
+        24
+      ]
+    },
+    {
+      "id": "PAK:blf",
+      "name": "Balochistan Liberation Front",
+      "short": "BLF",
+      "kind": "armed group",
+      "base": "Armed separatists of central and southern Balochistan, partner of the BLA in a joint front",
+      "aim": "An independent Balochistan",
+      "status": "Stormed the Reko Diq mine camp on 4 December 2026 and attacked Pasni less than two weeks later; it now also uses suicide attacks, some by women.",
+      "since": 1964,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        25,
+        26,
+        23,
+        27
+      ]
+    },
+    {
+      "id": "PAK:byc",
+      "name": "Baloch Yakjehti Committee",
+      "short": "BYC",
+      "kind": "movement",
+      "base": "Families of missing people and students in Balochistan",
+      "aim": "An end to enforced disappearances and killings in custody, by peaceful protest",
+      "status": "Its organiser, Mahrang Baloch, was sentenced to life in prison in June 2026. The army calls it a front for the insurgents; rights groups call it a peaceful movement.",
+      "since": 2020,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        28,
+        4,
+        24,
+        1
+      ]
+    },
+    {
+      "id": "PAK:baloch-parties",
+      "name": "National Party and Balochistan National Party (Mengal)",
+      "short": "Baloch nationalist parties",
+      "kind": "party",
+      "base": "Baloch voters, many of them middle-class, who want autonomy rather than a separate state",
+      "aim": "More powers for the province and a larger share of its own resources, by way of elections",
+      "status": "The National Party led the province after the election of 2013 and has four of its 65 assembly seats; the BNP-M has one, and sits in the opposition alliance.",
+      "since": 1996,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        81,
+        82,
+        12
+      ]
+    },
+    {
+      "id": "PAK:ptm",
+      "name": "Pashtun Tahafuz Movement",
+      "short": "PTM",
+      "kind": "movement",
+      "base": "Young people of Waziristan and other former tribal districts",
+      "aim": "A truth commission on killings, the return of the missing, and the clearing of landmines",
+      "status": "Banned in October 2024 before a large assembly it had called; leaders are in and out of prison. It opposes the insurgents and the army’s operations alike.",
+      "since": 2014,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        29,
+        1,
+        76
+      ]
+    },
+    {
+      "id": "PAK:anp",
+      "name": "Awami National Party",
+      "short": "ANP",
+      "kind": "party",
+      "base": "Secular Pashtun voters, above all in the valley of Peshawar",
+      "aim": "Autonomy for the Pashtun province, secular politics, and an end to militancy without costly military operations",
+      "status": "The Taliban have killed many of its leaders. It has three senators, four seats in Peshawar’s assembly and three in Quetta’s.",
+      "since": 1986,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 622115,
+        "unit": "votes for the National Assembly",
+        "year": 2024,
+        "source": 8
+      },
+      "sources": [
+        80,
+        76,
+        8
+      ]
+    },
+    {
+      "id": "PAK:jaac",
+      "name": "Jammu Kashmir Joint Awami Action Committee",
+      "short": "JAAC",
+      "kind": "movement",
+      "base": "Traders, lawyers, transport workers and students of Azad Kashmir",
+      "aim": "Cheap flour and power, fewer privileges for officials, and an end to the 12 assembly seats of refugees who live elsewhere in Pakistan",
+      "status": "Banned as a terrorist organisation since June 2026. It ended a six-month sit-in on 9 December after an unwritten understanding.",
+      "since": 2023,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        30,
+        31
+      ]
+    },
+    {
+      "id": "PAK:tlp",
+      "name": "Tehreek-e-Labbaik Pakistan",
+      "short": "TLP",
+      "kind": "party",
+      "base": "Barelvi voters and seminary pupils, mostly in Punjab and Karachi",
+      "aim": "The strictest use of the blasphemy laws, and rule by religious law",
+      "status": "Banned for the second time in October 2025 after its march turned deadly. It had been fourth by votes in 2024.",
+      "since": 2015,
+      "weight": 3,
+      "arms": 1,
+      "size": {
+        "value": 2888619,
+        "unit": "votes for the National Assembly",
+        "year": 2024,
+        "source": 8
+      },
+      "sources": [
+        32,
+        8
+      ]
+    },
+    {
+      "id": "PAK:ispp",
+      "name": "Islamic State – Pakistan Province",
+      "short": "Islamic State (Pakistan)",
+      "kind": "armed group",
+      "base": "Cells in Punjab, Sindh, Balochistan and Azad Kashmir, many drawn from older anti-Shia groups",
+      "aim": "A caliphate; it attacks Shia worshippers, democratic parties and rival insurgents",
+      "status": "Bombed a Shia mosque in Islamabad in February 2026 and a party rally in Quetta in September 2025.",
+      "since": 2019,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        33,
+        34,
+        24
+      ]
+    },
+    {
+      "id": "PAK:aswj",
+      "name": "Ahle Sunnat Wal Jamaat, formerly Sipah-e-Sahaba, and Lashkar-e-Jhangvi",
+      "short": "ASWJ and LeJ",
+      "kind": "religious body",
+      "base": "Deobandi activists in southern Punjab, Karachi and the northwest",
+      "aim": "Exclude Shias from public life and restrict their processions",
+      "status": "Banned since 2002 but active in the open under a new name; Lashkar-e-Jhangvi, its reputed armed wing, is much weakened.",
+      "since": 1985,
+      "weight": 2,
+      "arms": 1,
+      "size": {
+        "value": 3000,
+        "unit": "members at least; the estimate goes up to 6,000",
+        "year": 2023,
+        "source": 35
+      },
+      "sources": [
+        35,
+        36
+      ]
+    },
+    {
+      "id": "PAK:let-jem",
+      "name": "Lashkar-e-Taiba and Jaish-e-Mohammed",
+      "short": "LeT and JeM",
+      "kind": "armed group",
+      "base": "Two militant groups, one Salafi and one Deobandi, with their headquarters in Punjab, at Muridke and Bahawalpur",
+      "aim": "Join the whole of Kashmir to Pakistan by force",
+      "status": "Both banned in Pakistan since 2002. India blames LeT for the attack at Pahalgam in April 2025 and struck both headquarters that May; Pakistan denies backing them, and how much support they still get is disputed.",
+      "since": 1986,
+      "weight": 2,
+      "arms": 2,
+      "size": {
+        "value": 5000,
+        "unit": "members of LeT at most; other estimates say several thousand",
+        "year": 2025,
+        "source": 77
+      },
+      "sources": [
+        77,
+        78,
+        79
+      ]
+    },
+    {
+      "id": "PAK:mwm",
+      "name": "Majlis Wahdat-e-Muslimeen",
+      "short": "MWM",
+      "kind": "party",
+      "base": "Shia clergy and former student activists",
+      "aim": "Protect Shia mosques, processions and roads, and good terms with Sunni parties",
+      "status": "One seat in the National Assembly, in the PTI’s alliance.",
+      "since": 2009,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 1,
+        "unit": "seat of 336 in the National Assembly",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        37,
+        3,
+        12
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "PAK:army-pti",
+      "title": "The army-backed government against the PTI and its allies",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "Army command and the governing coalition",
+          "actors": [
+            "PAK:army",
+            "PAK:pmln",
+            "PAK:ppp"
+          ]
+        },
+        {
+          "name": "PTI, its suspended provincial government and the opposition alliance",
+          "actors": [
+            "PAK:pti",
+            "PAK:kp-government",
+            "PAK:ttap"
+          ]
+        }
+      ],
+      "about": "Who may govern, and who decides it. The party with the most votes in 2024 is in opposition, its founder in prison. The government says the courts convicted him and that the party is soft on militants; the party says the election was rigged and the army rules. In October 2026, as the party set out to march on the capital, Islamabad suspended the last provincial government it ran.",
+      "regions": [
+        "Khyber Pakhtunkhwa",
+        "Islamabad",
+        "Lahore",
+        "Rawalpindi"
+      ],
+      "since": 2022,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1977,
+          "what": "After a disputed election and months of protest, the army chief deposed the prime minister and stayed in power for eleven years.",
+          "source": 38
+        },
+        {
+          "year": 1999,
+          "what": "The army chief removed the prime minister who had tried to dismiss him.",
+          "source": 38
+        },
+        {
+          "year": 2023,
+          "what": "When Imran Khan was arrested on 9 May, crowds attacked about 40 public buildings and military sites; mass arrests and military trials followed.",
+          "source": 39
+        },
+        {
+          "year": 2024,
+          "what": "A march on Islamabad ended in a night-time clearance on 26 November; the number of dead is disputed.",
+          "source": 40
+        }
+      ],
+      "triggers": [
+        "Any change in the imprisonment of the party’s founder",
+        "Governor’s rule in Khyber Pakhtunkhwa prolonged past its limit of April 2027",
+        "A march that reaches Islamabad",
+        "The succession at the head of the army",
+        "The election due by February 2029"
+      ],
+      "restraints": [
+        "Much of the party’s organisation has been dismantled",
+        "The appetite for street clashes has faded in Punjab",
+        "Some leaders on both sides have tested the ground for a truce",
+        "The army’s standing rose after the fighting with India in 2025"
+      ],
+      "settlement": "The prisoners are freed, the province gets its assembly back, and the army accepts an election that the party can contest and win.",
+      "rupture": "Khyber Pakhtunkhwa stays under the centre for years, police and soldiers face crowds that no longer disperse, and officers begin to disagree on whether to fire.",
+      "share": 0.16,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.45,
+            "bargain": 0.25,
+            "campaign": 0.25,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.7,
+            "bargain": 0.14,
+            "fight": 0.08,
+            "settle": 0.05,
+            "split": 0.03
+          },
+          "because": "It answered the marches of 2023, 2024 and 2026 with arrests, road blocks and internet cuts, and in between held talks that produced little."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.25,
+            "protest": 0.25,
+            "split": 0.05
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.15,
+            "bargain": 0.12,
+            "split": 0.08,
+            "arm": 0.05
+          },
+          "because": "It fights by rallies, courts and marches on Islamabad, and suffers defections; the riots of May 2023, blamed on its supporters, were the one large turn to violence."
+        }
+      ],
+      "sources": [
+        7,
+        11,
+        1,
+        9,
+        8,
+        73,
+        84
+      ]
+    },
+    {
+      "id": "PAK:taliban",
+      "title": "The Pakistani Taliban and rival jihadist groups against the state",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Army, police and federal government",
+          "actors": [
+            "PAK:army",
+            "PAK:pmln",
+            "PAK:ppp"
+          ]
+        },
+        {
+          "name": "TTP and Ittehad-ul-Mujahideen Pakistan",
+          "actors": [
+            "PAK:ttp",
+            "PAK:imp"
+          ]
+        },
+        {
+          "name": "Pashtun parties and civil movement",
+          "actors": [
+            "PAK:ptm",
+            "PAK:anp"
+          ]
+        }
+      ],
+      "about": "Armed groups want to overthrow the state and impose their law on the northwest first. One research institute counted 908 militant attacks in the whole country in 2024, about 1,060 in 2025 and 1,522 in the first eleven months of 2026, those of Baloch separatists included. Islamabad answers with raids, drones and air strikes inside Afghanistan. Pashtun parties and a banned civil movement oppose both the insurgents and the way the army fights them.",
+      "regions": [
+        "North and South Waziristan",
+        "Bannu",
+        "Dera Ismail Khan",
+        "Tank",
+        "Kohat",
+        "Bajaur",
+        "Northern Balochistan"
+      ],
+      "since": 2007,
+      "rung": 5,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "The Taliban government of Afghanistan",
+          "iso3": "AFG",
+          "side": 1,
+          "how": "Shelters the TTP and, by a UN monitoring report of December 2026, gives “active support” to its attacks in Pakistan; Kabul denies it.",
+          "source": 27
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2009,
+          "what": "After a truce that had granted religious courts in Swat, the army retook the valley from the Taliban.",
+          "source": 41
+        },
+        {
+          "year": 2014,
+          "what": "Operation Zarb-e-Azb drove the TTP out of the land it held in North Waziristan and into Afghanistan.",
+          "source": 41
+        },
+        {
+          "year": 2026,
+          "what": "After air strikes and border attacks in February, the defence minister declared an “open war” with Afghanistan; a ceasefire in March did not last.",
+          "source": 4
+        }
+      ],
+      "triggers": [
+        "An attack with many dead in Punjab or the capital",
+        "A large ground operation that empties whole valleys",
+        "A collapse of the talks with Kabul",
+        "Emergency rule that leaves nobody local to talk to"
+      ],
+      "restraints": [
+        "The TTP and the alliance around Gul Bahadur compete for recruits and land",
+        "The army is far stronger in the open",
+        "Elders and parties in the province agreed on a declaration against militancy in 2025",
+        "China, Saudi Arabia, Qatar and Turkey have all tried to mediate with Kabul"
+      ],
+      "settlement": "Kabul moves the fighters away from the border and disarms them, the merged districts get police, courts and the money they were promised, and the army goes back to barracks.",
+      "rupture": "The insurgents hold district towns by day as well as by night, and the border war with Afghanistan becomes an occupation.",
+      "share": 0.33,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "fight": 0.4,
+            "repress": 0.35,
+            "bargain": 0.2,
+            "settle": 0.05
+          },
+          "high": {
+            "fight": 0.65,
+            "repress": 0.25,
+            "bargain": 0.08,
+            "settle": 0.02
+          },
+          "because": "It alternated truces and offensives from 2004 to 2022; since then it has refused talks with the TTP and struck inside Afghanistan."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.42,
+            "fight": 0.35,
+            "bargain": 0.08,
+            "split": 0.15
+          },
+          "high": {
+            "fight": 0.7,
+            "arm": 0.2,
+            "split": 0.08,
+            "bargain": 0.02
+          },
+          "because": "It uses truces to regroup, splits and merges often, and has raised the number and precision of its attacks since 2021."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.5,
+            "protest": 0.35,
+            "bargain": 0.15
+          },
+          "high": {
+            "protest": 0.5,
+            "campaign": 0.3,
+            "bargain": 0.15,
+            "split": 0.05
+          },
+          "because": "The civil movement calls marches, sit-ins and assemblies and stayed unarmed through a ban and arrests; the ANP works through elections and parliament."
+        }
+      ],
+      "sources": [
+        18,
+        21,
+        7,
+        1,
+        20,
+        41,
+        42,
+        27,
+        76,
+        29
+      ]
+    },
+    {
+      "id": "PAK:balochistan",
+      "title": "Baloch separatists against the state, over land, mines and the missing",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Army, federal government and its allies in Quetta",
+          "actors": [
+            "PAK:army",
+            "PAK:pmln",
+            "PAK:ppp"
+          ]
+        },
+        {
+          "name": "BLA, BLF and allied armed groups",
+          "actors": [
+            "PAK:bla",
+            "PAK:blf"
+          ]
+        },
+        {
+          "name": "Baloch rights movement and nationalist parties",
+          "actors": [
+            "PAK:byc",
+            "PAK:baloch-parties"
+          ]
+        }
+      ],
+      "about": "The largest province is the poorest, and many there say that its gas and copper enrich others. Armed groups want independence and attack soldiers, trains, mines and workers from other provinces. One research institute counts nearly 4,200 dead in the first eleven months of 2026, two-thirds of them fighters. The state calls the groups agents of India and answers with raids. A peaceful movement asks where the missing are, and its leaders have been imprisoned.",
+      "regions": [
+        "Makran coast",
+        "Kech",
+        "Chagai",
+        "Kalat",
+        "Quetta",
+        "Bolan Pass"
+      ],
+      "since": 1948,
+      "rung": 5,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Government of India",
+          "iso3": "IND",
+          "side": 1,
+          "how": "Pakistan accuses its foreign intelligence agency of planning and paying for attacks, and in December 2026 showed what it said were messages and recordings. Nobody independent has verified them; India calls the charge baseless.",
+          "source": 25
+        },
+        {
+          "who": "The Taliban government of Afghanistan",
+          "iso3": "AFG",
+          "side": 1,
+          "how": "Accused by Pakistan of letting the groups use its soil; an analyst quoted by Al Jazeera calls it a sanctuary rather than a command. Kabul denies it.",
+          "source": 27
+        },
+        {
+          "who": "Government of China",
+          "iso3": "CHN",
+          "side": 0,
+          "how": "Investor in the port of Gwadar and the economic corridor, which the insurgents target.",
+          "source": 24
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1973,
+          "what": "The federal government dismissed the elected provincial one; the insurgency that followed lasted four years.",
+          "source": 13
+        },
+        {
+          "year": 2006,
+          "what": "The Baloch leader Akbar Bugti was killed in fighting with the army, and support for the insurgency widened.",
+          "source": 13
+        },
+        {
+          "year": 2025,
+          "what": "The BLA hijacked the Jaffar Express with more than 400 people on board and held it for over 30 hours.",
+          "source": 24
+        },
+        {
+          "year": 2026,
+          "what": "The BLF killed nine people at the Reko Diq mine, among them three foreigners; the operator suspended all work.",
+          "source": 43
+        }
+      ],
+      "triggers": [
+        "Another mass attack on travellers from Punjab",
+        "The death of a jailed activist",
+        "Federal control of Gwadar or of minerals",
+        "Spillover from a crisis in Iran"
+      ],
+      "restraints": [
+        "The separatists are divided into about ten factions",
+        "The province is vast and thinly peopled, and a third of it speaks Pashto",
+        "The mine contract leaves a quarter of Reko Diq to the province",
+        "A few Baloch nationalists still sit in parliament and in the provincial assembly"
+      ],
+      "settlement": "An amnesty, an honest account of the missing, and a law that gives the province first claim on its mines and its port.",
+      "rupture": "Roads and railways between the coast and the rest of the country are cut for months, foreign companies leave, and the army governs the province district by district.",
+      "share": 0.32,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.52,
+            "fight": 0.25,
+            "bargain": 0.18,
+            "settle": 0.05
+          },
+          "high": {
+            "fight": 0.52,
+            "repress": 0.42,
+            "bargain": 0.05,
+            "settle": 0.01
+          },
+          "because": "It has met each round since 1948 with force, and an EU agency’s review finds that the grievances behind the insurgency were not addressed."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.45,
+            "fight": 0.4,
+            "split": 0.12,
+            "bargain": 0.03
+          },
+          "high": {
+            "fight": 0.75,
+            "arm": 0.18,
+            "split": 0.06,
+            "bargain": 0.01
+          },
+          "because": "It has moved from ambushes to seizing towns, trains and mine camps, and has split over leadership several times."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.5,
+            "protest": 0.42,
+            "bargain": 0.08
+          },
+          "high": {
+            "protest": 0.65,
+            "campaign": 0.25,
+            "bargain": 0.05,
+            "split": 0.05
+          },
+          "because": "It has relied on long marches and sit-ins, in Islamabad in 2023 and in Gwadar in 2024, even as its organisers were jailed."
+        }
+      ],
+      "sources": [
+        13,
+        23,
+        24,
+        25,
+        43,
+        1,
+        28,
+        44,
+        27,
+        81
+      ]
+    },
+    {
+      "id": "PAK:centre-provinces",
+      "title": "The centre against the provinces: water, money and new borders",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Federal government, army command and MQM-P",
+          "actors": [
+            "PAK:pmln",
+            "PAK:army",
+            "PAK:mqmp"
+          ]
+        },
+        {
+          "name": "PPP, Sindhi nationalists and parties of the smaller provinces",
+          "actors": [
+            "PAK:ppp",
+            "PAK:sindh-nationalists",
+            "PAK:ttap",
+            "PAK:baloch-parties",
+            "PAK:anp"
+          ]
+        }
+      ],
+      "about": "In 2010 the provinces won wide powers and a guaranteed share of federal taxes. Critics of that settlement say it leaves the centre too poor to pay for debt and defence. A further amendment under discussion could redraw provinces, put Karachi and Gwadar under Islamabad and move minerals to the centre. Sindh also fears that new canals in Punjab will take its water.",
+      "regions": [
+        "Sindh",
+        "Karachi",
+        "Southern Punjab",
+        "Hazara",
+        "Gwadar"
+      ],
+      "since": 1955,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1955,
+          "what": "The western provinces were merged into “One Unit”; it lasted until 1970, when the four provinces were restored.",
+          "source": 45
+        },
+        {
+          "year": 1971,
+          "what": "East Pakistan, denied power after winning an election, became Bangladesh after nine months of war.",
+          "source": 46
+        },
+        {
+          "year": 2025,
+          "what": "Rallies across Sindh, some led by the PPP, opposed six new canals backed by the army chief.",
+          "source": 17
+        }
+      ],
+      "triggers": [
+        "A 28th amendment passed without the PPP",
+        "A drought year with the canals running",
+        "Karachi placed under federal rule",
+        "A cut in the provinces’ share of taxes"
+      ],
+      "restraints": [
+        "The coalition has no two-thirds majority without the PPP",
+        "The PPP prefers a bargain in Islamabad to a quarrel in the street",
+        "The constitution forbids lowering the provinces’ share",
+        "Those who want new provinces disagree on the map"
+      ],
+      "settlement": "A new share-out of taxes and river water, agreed by all four provinces, with strong city governments and any new province made by consent.",
+      "rupture": "The PPP leaves the coalition, highways and the port of Karachi are blocked, and Sindh refuses to apply federal law.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.35,
+            "repress": 0.1,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.4,
+            "repress": 0.35,
+            "campaign": 0.2,
+            "settle": 0.05
+          },
+          "because": "It floats large changes, then trims them to what its ally will sign, as with the 27th amendment, which left the tax share alone."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.4,
+            "protest": 0.1
+          },
+          "high": {
+            "protest": 0.45,
+            "bargain": 0.3,
+            "campaign": 0.2,
+            "split": 0.05
+          },
+          "because": "The PPP votes with the government and rallies against it at home; the nationalists supply the crowds."
+        }
+      ],
+      "sources": [
+        6,
+        2,
+        17,
+        16,
+        15,
+        1,
+        80,
+        82
+      ]
+    },
+    {
+      "id": "PAK:sectarian",
+      "title": "Anti-Shia armed groups against Shia organisations and the state",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Islamic State – Pakistan Province, ASWJ and LeJ",
+          "actors": [
+            "PAK:ispp",
+            "PAK:aswj"
+          ]
+        },
+        {
+          "name": "MWM, other Shia organisations and the government",
+          "actors": [
+            "PAK:mwm",
+            "PAK:pmln"
+          ]
+        }
+      ],
+      "about": "A campaign of bombs and boycotts against Shia Muslims, begun in Punjab in the 1980s, now runs mostly through the Islamic State. In the Kurram valley armed groups on both sides answer one attack with another, and travellers on the road to Parachinar have been the targets. Events in Iran are felt in Pakistani streets.",
+      "regions": [
+        "Kurram",
+        "Quetta",
+        "Karachi",
+        "Jhang",
+        "Islamabad",
+        "Gilgit"
+      ],
+      "local": true,
+      "since": 1985,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2013,
+          "what": "Bombings claimed by Lashkar-e-Jhangvi killed more than 200 Hazara Shias in Quetta.",
+          "source": 36
+        },
+        {
+          "year": 2024,
+          "what": "An attack on a convoy in Kurram in November set off fighting that left at least 133 people dead by early December.",
+          "source": 47
+        },
+        {
+          "year": 2026,
+          "what": "A suicide bomber killed 31 people at Friday prayers in a Shia mosque in Islamabad.",
+          "source": 34
+        }
+      ],
+      "triggers": [
+        "A bomb at an Ashura procession",
+        "A new siege of the road to Parachinar",
+        "War in Iran or the killing of a leading cleric",
+        "A blasphemy bill aimed at Shia rites"
+      ],
+      "restraints": [
+        "Shia and Sunni parties sit together in the opposition alliance",
+        "Police broke the leadership of Lashkar-e-Jhangvi a decade ago",
+        "Sunnis and Shias share cities, schools, armies and families"
+      ],
+      "settlement": "The road to Parachinar is safe under a truce that both sides sign, and the groups that preach exclusion lose their schools and their candidates.",
+      "rupture": "Shia districts arm their own guards, processions become battle lines, and rival foreign money returns as in the 1990s.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "arm": 0.45,
+            "campaign": 0.3,
+            "fight": 0.25
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.28,
+            "campaign": 0.12
+          },
+          "because": "ASWJ preaches in public while Islamic State cells strike a few times a year at mosques, processions and rallies."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.3,
+            "repress": 0.2,
+            "settle": 0.05
+          },
+          "high": {
+            "protest": 0.42,
+            "repress": 0.35,
+            "bargain": 0.15,
+            "settle": 0.05,
+            "arm": 0.03
+          },
+          "because": "Shia parties answer attacks with sit-ins and demands for protection, and the government with raids and local truces."
+        }
+      ],
+      "sources": [
+        36,
+        33,
+        35,
+        34,
+        47,
+        4
+      ]
+    },
+    {
+      "id": "PAK:azad-kashmir",
+      "title": "The Awami Action Committee against Muzaffarabad and Islamabad",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Regional and federal governments",
+          "actors": [
+            "PAK:pmln",
+            "PAK:ppp",
+            "PAK:army"
+          ]
+        },
+        {
+          "name": "Jammu Kashmir Joint Awami Action Committee",
+          "actors": [
+            "PAK:jaac"
+          ]
+        }
+      ],
+      "about": "A movement that began over the price of flour and electricity now disputes who rules Azad Kashmir. It wants to abolish 12 seats elected by refugees across Pakistan, which it sees as Islamabad’s lever over the assembly; the regional Supreme Court says only a constitutional amendment can do that. It was banned in June 2026, and people died on both sides.",
+      "regions": [
+        "Rawalakot",
+        "Muzaffarabad",
+        "Poonch and Sudhnoti districts"
+      ],
+      "since": 2023,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2024,
+          "what": "After four deaths in May, Islamabad paid 23 billion rupees to cut flour and power prices.",
+          "source": 30
+        },
+        {
+          "year": 2025,
+          "what": "A week of shutdown and at least ten deaths ended with the Muzaffarabad Agreement of 4 October.",
+          "source": 31
+        },
+        {
+          "year": 2026,
+          "what": "Eleven people died in clashes in June; the sit-in that followed lasted six months.",
+          "source": 31
+        }
+      ],
+      "triggers": [
+        "The vote still not held in seven seats of Poonch and Sudhnoti",
+        "Promises left unwritten and then denied",
+        "New arrests under the ban",
+        "A rise in power prices"
+      ],
+      "restraints": [
+        "The movement has said that it seeks no fight with the army",
+        "Local elders brought both sides to an understanding in December 2026",
+        "Neither side wants trouble beside the Line of Control",
+        "Islamabad has paid before"
+      ],
+      "settlement": "The ban is lifted, the refugee seats are cut or moved by amendment, and the region gets a fixed return from the dams on its land.",
+      "rupture": "The movement returns under another name, demands more than autonomy, and is met by troops within sight of the Line of Control.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "repress": 0.25,
+            "campaign": 0.15,
+            "settle": 0.1
+          },
+          "high": {
+            "repress": 0.52,
+            "bargain": 0.38,
+            "settle": 0.1
+          },
+          "because": "It has sent troops and cut the internet, then conceded money and signed agreements that the movement says were not carried out."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.35,
+            "protest": 0.15
+          },
+          "high": {
+            "protest": 0.72,
+            "bargain": 0.18,
+            "campaign": 0.05,
+            "settle": 0.05
+          },
+          "because": "It calls region-wide shutdowns every time a promise lapses, and stops when it obtains something."
+        }
+      ],
+      "sources": [
+        31,
+        30,
+        5
+      ]
+    },
+    {
+      "id": "PAK:blasphemy",
+      "title": "The banned Labbaik party against the government that banned it",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Federal and Punjab governments",
+          "actors": [
+            "PAK:pmln",
+            "PAK:army"
+          ]
+        },
+        {
+          "name": "Tehreek-e-Labbaik Pakistan",
+          "actors": [
+            "PAK:tlp"
+          ]
+        }
+      ],
+      "about": "A mass party built on the defence of the blasphemy laws has several times brought the roads of Punjab to a stop. Governments have in turn used it, negotiated with it and banned it. Ahmadis, Christians and people accused online are the most exposed; the number imprisoned for blasphemy has risen steeply since 2020.",
+      "regions": [
+        "Lahore",
+        "Muridke",
+        "Rawalpindi",
+        "Karachi"
+      ],
+      "since": 2015,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "Its leader and about 50 members were arrested ahead of a planned rally, and protests followed.",
+          "source": 32
+        },
+        {
+          "year": 2021,
+          "what": "Banned in April after deadly protests; the ban was lifted in November to end another march.",
+          "source": 32
+        },
+        {
+          "year": 2025,
+          "what": "Eleven people were killed in protests in October, and the party was banned again.",
+          "source": 32
+        }
+      ],
+      "triggers": [
+        "The acquittal of someone accused of blasphemy",
+        "A reform of the law",
+        "An insult to Islam abroad",
+        "An election from which it is barred"
+      ],
+      "restraints": [
+        "The ban and the cases over its money",
+        "A trial court threw out a blasphemy case for lack of evidence in 2025",
+        "Its voters also vote for other parties of Punjab"
+      ],
+      "settlement": "The party returns under a name and rules that exclude force, and false accusations become a crime that courts punish.",
+      "rupture": "A verdict sends its followers against courts and minority quarters in several cities at once, and police units refuse orders.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "repress": 0.45,
+            "campaign": 0.1
+          },
+          "high": {
+            "repress": 0.65,
+            "bargain": 0.3,
+            "settle": 0.05
+          },
+          "because": "It has twice banned the party and once lifted the ban to end a march."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.68,
+            "protest": 0.25,
+            "split": 0.07
+          },
+          "high": {
+            "protest": 0.75,
+            "fight": 0.12,
+            "campaign": 0.08,
+            "bargain": 0.05
+          },
+          "because": "It blocks motorways until it gets a signed promise; police officers and followers were killed in 2021 and 2025."
+        }
+      ],
+      "sources": [
+        32,
+        48,
+        8
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "IND",
+      "about": "Kashmir, armed groups, and the rivers. The two fought for four days in May 2025 and the ceasefire holds. India keeps the Indus treaty suspended against an arbitral ruling, and says Pakistan backs the groups that attack in Kashmir; Pakistan denies it and says India backs the Baloch insurgents, which India denies. Diplomats were summoned again in December 2026 over a man shot at the border.",
+      "rung": 3,
+      "trend": "steady",
+      "source": 72
+    },
+    {
+      "iso3": "AFG",
+      "about": "Islamabad says Kabul shelters the TTP and Baloch fighters; Kabul denies it and does not accept the border. Air strikes, drones and artillery since February 2026, with ceasefires that did not last. In December Pakistan bombed Zaranj after the attack on the Reko Diq mine, and Kabul said it had struck back at Nushki.",
+      "rung": 4,
+      "trend": "steady",
+      "source": 20
+    },
+    {
+      "iso3": "IRN",
+      "about": "Baloch armed groups on both sides of a poor and porous border; the two exchanged air strikes in January 2024. Relations have since mended: twelve agreements in August 2025, and Pakistan carried messages between Tehran and Washington during the war of 2026.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 86
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.3,
+    "coup": 1.1,
+    "autocracy": 1.3,
+    "growth": 0.9,
+    "because": "Two insurgencies are widening at once and a hostile government next door shelters one of them, though the army is strong and the insurgents are divided. Three army chiefs have seized power; the present one already commands every service by law until 2030, which makes a coup less necessary before his succession. Courts and the opposition were weakened by the amendments of 2024 and 2025. The IMF expects growth of 3.5 to 4.5 per cent, modest for a population that is still growing fast."
+  },
+  "economy": {
+    "engines": [
+      "Money sent home by workers in the Gulf",
+      "Textiles and clothing, the largest exports",
+      "Farming on the Indus canals: wheat, rice, cotton, sugar",
+      "Cheap imported solar panels on roofs and wells",
+      "A large, young and mostly informal workforce"
+    ],
+    "weakSpots": [
+      "Repeated IMF loans and few people who pay income tax",
+      "Imported fuel and payments for idle power plants",
+      "Rivers that rise in or pass through India, with treaty data cut off",
+      "Floods, heat and wheat yields below the world average",
+      "Attacks on mines, railways and foreign staff"
+    ]
+  },
+  "threads": [
+    {
+      "id": "PAK:kp-assembly",
+      "title": "Peshawar gets its assembly back",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Governor’s rule ended in Khyber Pakhtunkhwa and the provincial assembly met again",
+      "aside": "The members found their microphones where they had left them, switched off.",
+      "earliest": 2027,
+      "latest": 2031,
+      "chance": 0.85,
+      "needs": [],
+      "stops": [],
+      "today": "The province has been under governor’s rule since 11 October 2026. In December parliament extended it to 11 February 2027; the constitution allows no more than six months, though the emergency declared with it has no fixed end.",
+      "sources": [
+        7,
+        73
+      ]
+    },
+    {
+      "id": "PAK:marriage-18",
+      "title": "Eighteen, in every province",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The last province raised the age of marriage to eighteen",
+      "aside": "Teachers noticed before the registrars did: after the wedding season, the back row of the tenth class was still full.",
+      "earliest": 2027,
+      "latest": 2040,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [],
+      "today": "About one girl in six is married before 18. Sindh set the age at 18 in 2014; Islamabad and Balochistan followed in 2025, and Punjab made child marriage a non-bailable offence by decree in 2026. Khyber Pakhtunkhwa had only a draft at the last report.",
+      "sources": [
+        74,
+        75,
+        46
+      ]
+    },
+    {
+      "id": "PAK:polio",
+      "title": "The end of polio",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Pakistan was declared free of wild polio after three years without a case",
+      "aside": "The vaccinators’ route maps, corrected by hand for thirty years, turned out to be the best atlas of the country.",
+      "earliest": 2030,
+      "latest": 2046,
+      "chance": 0.65,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "before": [
+        "polio-eradication"
+      ],
+      "today": "Pakistan and Afghanistan are the last two countries where wild polio is endemic. Pakistan counted 74 cases in 2024, about 30 in 2025 and 12 in 2026 up to 21 December.",
+      "sources": [
+        49,
+        83
+      ]
+    },
+    {
+      "id": "PAK:k4-water",
+      "title": "Karachi’s new water main",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The K-IV canal delivered its first water to Karachi",
+      "aside": "It had been conceived in 2002, and the city had doubled its thirst while the file was travelling.",
+      "earliest": 2028,
+      "latest": 2040,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [],
+      "today": "The K-IV project, planned since 2002 to bring Indus water to Karachi, has missed every date set for it.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "PAK:bhasha",
+      "title": "The Diamer-Bhasha Dam fills",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "The Diamer-Bhasha Dam filled for the first time, drowning thousands of ancient rock carvings",
+      "aside": "The carvings had waited eight thousand years, the engineers since 1980.",
+      "earliest": 2031,
+      "latest": 2045,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "debt"
+      ],
+      "today": "The dam on the upper Indus is in the early stages of construction, though 2028 is still given as its date. In 2026 the government had to deny that its power station had been cancelled.",
+      "sources": [
+        51
+      ]
+    },
+    {
+      "id": "PAK:reko-diq",
+      "title": "Copper from Reko Diq",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The first train of copper left Reko Diq for the coast",
+      "aside": "Two arbitrations, one war of words and several owners later, the ore was exactly where the geologists had left it.",
+      "earliest": 2032,
+      "latest": 2048,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Barrick stopped all work and declared force majeure in December 2026 after the attack on its camp. The first copper had been planned for 2028.",
+      "sources": [
+        25,
+        52
+      ]
+    },
+    {
+      "id": "PAK:cricket",
+      "title": "A second World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Pakistan won the one-day World Cup for the second time in its history",
+      "aside": "The selectors who had been dismissed before the tournament were thanked warmly after it.",
+      "earliest": 2027,
+      "latest": 2055,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "cycle": "cricket World Cup",
+      "prize": "winner of the cricket World Cup",
+      "today": "The men’s team won the one-day World Cup in 1992 and the Twenty20 title in 2009. It ranks fourth in one-day cricket.",
+      "sources": [
+        53
+      ]
+    },
+    {
+      "id": "PAK:south-punjab",
+      "title": "Punjab is divided",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Parliament created a province of South Punjab, with Multan and Bahawalpur each claiming the capital",
+      "aside": "Each city built a secretariat, a flagpole and a car park, and only the car parks were ever full.",
+      "earliest": 2029,
+      "latest": 2052,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "All three large parties have promised some division of Punjab and disagree on the map. A separate secretariat for the south has existed since 2020.",
+      "sources": [
+        15,
+        6
+      ]
+    },
+    {
+      "id": "PAK:full-term",
+      "title": "A full term and a handover",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A prime minister completed five years in office, lost the election and went home",
+      "aside": "Constitutional lawyers had to look up what happens next.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.4,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "No prime minister of Pakistan has ever completed a five-year term. The longest unbroken one lasted four years and 86 days.",
+      "sources": [
+        54
+      ],
+      "power": {}
+    },
+    {
+      "id": "PAK:last-imf",
+      "title": "The last IMF loan",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Pakistan repaid the IMF and, for the first time in generations, did not ask for another loan",
+      "aside": "The Fund’s mission chief is said to have kept the hotel key.",
+      "earliest": 2038,
+      "latest": 2064,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "debt",
+        "slump"
+      ],
+      "today": "The IMF has lent to Pakistan 24 times since 1958. The present programme passed its fourth review in December 2026.",
+      "sources": [
+        55,
+        56
+      ]
+    },
+    {
+      "id": "PAK:indus-treaty",
+      "title": "A new treaty for the Indus",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "India and Pakistan signed a new treaty for the Indus, with a clause for melting glaciers",
+      "aside": "The commissioners resumed their annual meeting and discovered that nobody had cancelled the lunch.",
+      "earliest": 2036,
+      "latest": 2065,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "once": "new Indus treaty",
+      "today": "India has held the treaty of 1960 in abeyance since April 2025. An arbitral court ruled in August 2026 that it remains in force; India rejects the ruling.",
+      "sources": [
+        57,
+        58
+      ]
+    },
+    {
+      "id": "PAK:gilgit",
+      "title": "The fifth province",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Gilgit-Baltistan became a province, with the word “provisional” in its title",
+      "aside": "The word is still there.",
+      "earliest": 2030,
+      "latest": 2060,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "The territory is neither a province nor a state, though it has an assembly of its own. In 2026 its assembly again asked for provisional provincial status.",
+      "sources": [
+        15,
+        59
+      ]
+    },
+    {
+      "id": "PAK:grid",
+      "title": "Rooftops against the grid",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The national grid cut its price to win back customers who had left for their own roofs",
+      "aside": "The power plants of the 2010s went on being paid for not producing anything, a task they performed without a fault.",
+      "earliest": 2032,
+      "latest": 2050,
+      "chance": 0.45,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [],
+      "today": "Pakistanis bought Chinese panels so fast that solar became the country’s largest source of electricity in 2025, with more than a quarter of output.",
+      "sources": [
+        60
+      ]
+    },
+    {
+      "id": "PAK:mohenjo-daro",
+      "title": "Mohenjo-daro goes back underground",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "Archaeologists buried most of Mohenjo-daro again to save it from salt and rain",
+      "aside": "The city had lasted nearly four thousand years under the ground and little more than a century above it.",
+      "earliest": 2040,
+      "latest": 2072,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [],
+      "today": "Salty groundwater and poor repairs are crumbling the walls of the Bronze Age city. Archaeologists warned in 2012 that it could disappear by 2030.",
+      "sources": [
+        61
+      ]
+    },
+    {
+      "id": "PAK:gwadar",
+      "title": "Ships at Gwadar",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "Gwadar handled a million containers in a year, half a century after it was promised",
+      "aside": "The fishermen, who had been told to expect Dubai, asked for a jetty.",
+      "earliest": 2042,
+      "latest": 2070,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Chinese-run port handled the equivalent of 8,300 standard containers in the whole of 2025. In April 2026 alone it handled 11,000, as the war in Iran diverted ships.",
+      "sources": [
+        62
+      ]
+    },
+    {
+      "id": "PAK:missing",
+      "title": "The register of the missing",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The state published a register of the people who had disappeared in its custody",
+      "aside": "It was the first document of its kind to be signed by both a court and the army.",
+      "earliest": 2042,
+      "latest": 2078,
+      "chance": 0.2,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "A government commission has received thousands of cases of enforced disappearance since 2011, most of the recent ones from Balochistan, and has found no state involvement in those it closed.",
+      "sources": [
+        63
+      ]
+    },
+    {
+      "id": "PAK:smog",
+      "title": "Lahore breathes",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Lahore got through a whole winter without closing its schools for smog",
+      "aside": "Children who had counted on the holiday lodged a complaint.",
+      "earliest": 2046,
+      "latest": 2076,
+      "chance": 0.4,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [],
+      "today": "Lahore was again the most polluted city in the world in November 2026. In 2024 its schools, parks and markets were closed for the smog.",
+      "sources": [
+        64
+      ]
+    },
+    {
+      "id": "PAK:kalasha",
+      "title": "Kalasha is saved",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Kalasha had more speakers than at any count before, and a school that taught in it",
+      "aside": "The state discovered that a language can be preserved by leaving three valleys alone and paying a few teachers.",
+      "earliest": 2050,
+      "latest": 2084,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "About 7,500 people speak Kalasha, in three valleys of Chitral, and families are shifting to Khowar.",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "id": "PAK:sindh-wheat",
+      "title": "The last wheat of upper Sindh",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Farmers around Larkana stopped sowing wheat because spring had become too hot for it",
+      "aside": "The ministry’s support price for wheat was maintained, in case it came back.",
+      "earliest": 2058,
+      "latest": 2094,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Pakistan needs more than 31 million tonnes of wheat a year, harvested 29.6 million in 2026 and had to import. Projections show yields falling with the heat.",
+      "sources": [
+        66,
+        67
+      ]
+    },
+    {
+      "id": "PAK:jacobabad",
+      "title": "A city closed in summer",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Jacobabad was officially emptied from May to July",
+      "aside": "The timetable of the summer trains to Quetta became the most carefully kept public document in Sindh.",
+      "earliest": 2062,
+      "latest": 2097,
+      "chance": 0.2,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Jacobabad has several times passed the limit of heat and humidity that a body can bear. Many families already leave for Quetta in the summer holidays.",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "id": "PAK:delta",
+      "title": "The sea takes the delta",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The last families left Keti Bandar as the sea took the old mouth of the Indus",
+      "aside": "Their land records were transferred to Karachi, where the plots are still listed as agricultural.",
+      "earliest": 2066,
+      "latest": 2099,
+      "chance": 0.5,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The living part of the Indus delta has shrunk by 92 per cent since 1883 as dams hold back the river and the sea moves in. Many settlements are already abandoned.",
+      "sources": [
+        69,
+        67
+      ]
+    },
+    {
+      "id": "PAK:karakoram",
+      "title": "The end of the Karakoram exception",
+      "kind": "science",
+      "tone": "bad",
+      "headline": "Glaciologists announced that the Baltoro glacier was shrinking like the others",
+      "aside": "For a century it had been the favourite slide of everyone who wished to argue.",
+      "earliest": 2064,
+      "latest": 2098,
+      "chance": 0.5,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Surveys of the 63-kilometre Baltoro glacier below K2 found surges but no retreat, while other Himalayan glaciers are melting fast.",
+      "sources": [
+        70,
+        67
+      ]
+    },
+    {
+      "id": "PAK:hockey",
+      "title": "The hockey team comes back",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Pakistan won Olympic gold in hockey, the sport it had once owned",
+      "aside": "Grandfathers who had always said that this used to be normal were, at last, believed.",
+      "earliest": 2064,
+      "latest": 2096,
+      "chance": 0.15,
+      "needs": [],
+      "stops": [],
+      "cycle": "Summer Olympics",
+      "today": "The men’s hockey team won eight Olympic medals between 1956 and 1992 and none since.",
+      "sources": [
+        71
+      ]
+    },
+    {
+      "id": "PAK:wagah",
+      "title": "The gate at Wagah stays open",
+      "kind": "society",
+      "tone": "good",
+      "headline": "India and Pakistan opened the Wagah crossing day and night to ordinary travellers",
+      "aside": "The evening ceremony of slamming the gate survived for tourists, with a gate built for the purpose.",
+      "earliest": 2068,
+      "latest": 2099,
+      "chance": 0.12,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "Border guards of the two countries still lower their flags together at Wagah. In December 2026 each country summoned the other’s diplomat over a man shot at the border.",
+      "sources": [
+        72,
+        58
+      ]
+    },
+    {
+      "id": "PAK:army-companies",
+      "title": "The army sells its companies",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The army sold the last of its commercial companies",
+      "aside": "The sale took longer than any campaign in the regimental histories.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.1,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup",
+        "war"
+      ],
+      "today": "The army is present across the economy through its welfare and business bodies; the Fauji Foundation is one of the largest groups in the country.",
+      "sources": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pakistan: Country Focus, 3.1.1. Pakistan Army",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/pakistan-country-focus/311-pakistan-army",
+      "date": "2026-06"
+    },
+    {
+      "title": "Pakistan’s Military Consolidation Under Munir Faces Critical Challenges",
+      "publisher": "Carnegie Endowment for International Peace",
+      "url": "https://carnegieendowment.org/research/2026/05/pakistans-military-consolidation-under-munir-faces-critical-challenges",
+      "date": "2026-05"
+    },
+    {
+      "title": "Twenty-seventh Amendment to the Constitution of Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Twenty-seventh_Amendment_to_the_Constitution_of_Pakistan&oldid=1387764761",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "National Assembly of Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Assembly_of_Pakistan&oldid=1392527453",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2026 in Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Pakistan&oldid=1391099255",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "2026 Azad Kashmiri general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Azad_Kashmiri_general_election&oldid=1392840436",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "28th Amendment: Two-Thirds Majority Without PPP?",
+      "publisher": "The Friday Times",
+      "url": "https://thefridaytimes.com/22-Oct-2026/28th-amendment-two-thirds-majority-without-ppp",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "What do emergency and governor rule in Pakistan’s Khyber Pakhtunkhwa mean?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/10/12/what-do-emergency-and-governor-rule-in-pakistans-khyber-pakhtunkhwa-mean",
+      "date": "2026-10-12"
+    },
+    {
+      "title": "2024 Pakistani general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2024_Pakistani_general_election&oldid=1392872212",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Freed Imran Khan won’t confront army chief: aide",
+      "publisher": "Reuters, in bdnews24",
+      "url": "https://bdnews24.com/world/05a339e3048a",
+      "date": "2026-08-21"
+    },
+    {
+      "title": "K-P experiences fourth spell of governor’s rule",
+      "publisher": "The Express Tribune",
+      "url": "https://tribune.com.pk/story/2634375/k-p-experiences-fourth-spell-of-governors-rule",
+      "date": "2026-10-12"
+    },
+    {
+      "title": "Can Pakistan’s Sohail Afridi win freedom for ex-PM Imran Khan?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/features/2026/9/29/can-pakistans-sohail-afridi-win-freedom-for-ex-pm-imran-khan",
+      "date": "2026-09-29"
+    },
+    {
+      "title": "Tehreek Tahafuz Ayin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tehreek_Tahafuz_Ayin&oldid=1389037528",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Insurgency in Balochistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Insurgency_in_Balochistan&oldid=1391247517",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Muttahida Qaumi Movement – Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Muttahida_Qaumi_Movement_%E2%80%93_Pakistan&oldid=1392528586",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Proposed provinces of Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Proposed_provinces_of_Pakistan&oldid=1392817339",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Nationalist leaders warn against division of Sindh",
+      "publisher": "The Express Tribune",
+      "url": "https://tribune.com.pk/story/2579650/nationalist-leaders-warn-against-division-of-sindh",
+      "date": "2025-11-29"
+    },
+    {
+      "title": "Why is Pakistan’s new canal project sparking water shortage fears?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2025/3/27/why-is-pakistans-new-canal-project-sparking-water-shortage-fears",
+      "date": "2025-03-27"
+    },
+    {
+      "title": "Pakistan: Country Focus, 3.2. Main non-state armed groups (Tehreek-e Taliban Pakistan)",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/pakistan-country-focus/32-main-non-state-armed-groups",
+      "date": "2026-06"
+    },
+    {
+      "title": "Pakistani Taliban",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pakistani_Taliban&oldid=1390196220",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "2026 Afghanistan–Pakistan war",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Afghanistan%E2%80%93Pakistan_war&oldid=1392908297",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Pakistan: Country Focus, 3.2.9. Hafiz Gul Bahadur",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/pakistan-country-focus/329-hafiz-gul-bahadur-hgb",
+      "date": "2026-06"
+    },
+    {
+      "title": "Balochistan Liberation Army",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Balochistan_Liberation_Army&oldid=1390338541",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Pakistan: Country Focus, 3.2.13. Balochistan nationalist groups",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/pakistan-country-focus/3213-balochistan-nationalist-groups",
+      "date": "2026-06"
+    },
+    {
+      "title": "Pakistan: Country Focus, 4.2. Security situation per province",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/pakistan-country-focus/42-security-situation-province",
+      "date": "2026-06"
+    },
+    {
+      "title": "Canadian firm declares force majeure at Pakistan mine after deadly attack",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/22/canadian-firm-declares-force-majeure-at-pakistan-mine-after-deadly-attack",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Separatists attack highway in Pakistan’s Balochistan, killing 10 civilians",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/16/separatists-attack-highway-in-pakistans-balochistan-killing-10-civilians",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "What’s behind Pakistan’s claim of Indian, Afghan support for Baloch rebels?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news-analysis/2026/12/18/whats-behind-pakistans-claim-of-indian-afghan-support-for-baloch-rebels",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Baloch Yakjehti Committee",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Baloch_Yakjehti_Committee&oldid=1365219718",
+      "date": "2026-07-21"
+    },
+    {
+      "title": "Pashtun Tahafuz Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pashtun_Tahafuz_Movement&oldid=1383052321",
+      "date": "2026-10-31"
+    },
+    {
+      "title": "Jammu Kashmir Joint Awami Action Committee",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jammu_Kashmir_Joint_Awami_Action_Committee&oldid=1389040240",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Pakistani Kashmir protest ends, but apparent calm masks lingering tensions",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news-analysis/2026/12/15/pakistani-kashmir-protest-ends-but-apparent-calm-masks-lingering-tensions",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Tehreek-e-Labbaik Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tehreek-e-Labbaik_Pakistan&oldid=1390525203",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Pakistan: Country Focus, 3.2.7. Islamic State Khorasan Province and Islamic State Pakistan Province",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/pakistan-country-focus/327-islamic-state-khorasan-province-iskp-and-islamic-state-pakistan-province-ispp",
+      "date": "2026-06"
+    },
+    {
+      "title": "2026 Islamabad mosque bombing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Islamabad_mosque_bombing&oldid=1387378297",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Pakistan: Country Focus, 3.2.10. Sipah-e Sahaba Pakistan",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/pakistan-country-focus/3210-sipah-e-sahaba-pakistan-ssp",
+      "date": "2026-06"
+    },
+    {
+      "title": "Sectarian violence in Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sectarian_violence_in_Pakistan&oldid=1392068227",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Majlis Wahdat-e-Muslimeen",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Majlis_Wahdat-e-Muslimeen&oldid=1389015872",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Military coups in Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Military_coups_in_Pakistan&oldid=1374603272",
+      "date": "2026-09-13"
+    },
+    {
+      "title": "May 9 riots",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=May_9_riots&oldid=1390681952",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "November 2024 PTI protest",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=November_2024_PTI_protest&oldid=1390128129",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Insurgency in Khyber Pakhtunkhwa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Insurgency_in_Khyber_Pakhtunkhwa&oldid=1390191344",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Sohail Afridi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sohail_Afridi&oldid=1388937198",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Pakistan’s Balochistan dilemma shown up by mine bomb attack",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news-analysis/2026/12/7/pakistans-balochistan-dilemma-shown-up-by-mine-bomb-attack",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Pakistan separatists unravel Barrick’s Reko Diq plans",
+      "publisher": "Mining.com",
+      "url": "https://www.mining.com/pakistan-separatists-unravel-barricks-reko-diq-plans/",
+      "date": "2026-05-04"
+    },
+    {
+      "title": "One Unit Scheme",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=One_Unit_Scheme&oldid=1382856254",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pakistan&oldid=1392856686",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2024 Kurram attack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2024_Kurram_attack&oldid=1383083274",
+      "date": "2026-10-31"
+    },
+    {
+      "title": "Blasphemy in Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Blasphemy_in_Pakistan&oldid=1392826101",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Polio in Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polio_in_Pakistan&oldid=1387486440",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "K-IV water project",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=K-IV_water_project&oldid=1391463176",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Diamer-Bhasha Dam",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Diamer-Bhasha_Dam&oldid=1389197771",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Barrick’s Pakistan copper project in doubt following deadly militant attack",
+      "publisher": "Miningmx",
+      "url": "https://miningmx.com/2026-12-10-barrick-s-pakistan-project-in-doubt-after-deadly-attack",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Pakistan national cricket team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pakistan_national_cricket_team&oldid=1389662299",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "List of prime ministers of Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=List_of_prime_ministers_of_Pakistan&oldid=1379463703",
+      "date": "2026-10-10"
+    },
+    {
+      "title": "Pakistan and the International Monetary Fund",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pakistan_and_the_International_Monetary_Fund&oldid=1389743572",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Pakistan secures $1.2bn in IMF funding as Executive Board clears two loan reviews",
+      "publisher": "Geo News",
+      "url": "https://www.geo.tv/latest/694775-pakistan-secures-12bn-imf-funding-as-executive-board-clears-two-loan-reviews",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Pakistan wins Indus waters battle at The Hague, but India threat remains",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/9/1/pakistan-wins-indus-waters-battle-at-the-hague-but-india-threat-remains",
+      "date": "2026-09-01"
+    },
+    {
+      "title": "Pakistan minister visits India for first time since 2025 war",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news-analysis/2026/11/20/pakistan-minister-visits-india-for-first-time-since-2025-war",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Gilgit-Baltistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gilgit-Baltistan&oldid=1391774551",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Solar power in Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Solar_power_in_Pakistan&oldid=1389913192",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Mohenjo-daro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mohenjo-daro&oldid=1391589799",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Gwadar Port",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gwadar_Port&oldid=1385935331",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Enforced disappearances in Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Enforced_disappearances_in_Pakistan&oldid=1390979699",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Air pollution in Lahore",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Air_pollution_in_Lahore&oldid=1391937844",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Kalasha language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kalasha_language&oldid=1391358002",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Why Pakistan is battling a wheat crisis despite being a major producer",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/9/why-pakistan-is-battling-a-wheat-crisis-despite-being-a-major-producer",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Climate change in Pakistan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Climate_change_in_Pakistan&oldid=1363956884",
+      "date": "2026-07-13"
+    },
+    {
+      "title": "Jacobabad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jacobabad&oldid=1388217703",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Indus River Delta",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Indus_River_Delta&oldid=1391423033",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Baltoro Glacier",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Baltoro_Glacier&oldid=1368614470",
+      "date": "2026-08-10"
+    },
+    {
+      "title": "Pakistan at the Olympics",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pakistan_at_the_Olympics&oldid=1392751217",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Killing of Pakistani man by India border forces deepens diplomatic tensions",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/21/killing-of-pakistani-man-by-india-border-forces-deepens-diplomatic-tensions",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Joint parliament sitting approves resolution to extend governor’s rule in Pakistan’s KP, amid opposition outcry",
+      "publisher": "Dawn, in Asia News Network",
+      "url": "https://asianews.network/joint-parliament-sitting-approves-resolution-to-extend-governors-rule-in-pakistans-kp-amid-opposition-outcry/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Pakistan: Country Focus, 6.1.4. Women and girls",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/pakistan-country-focus/614-women-and-girls",
+      "date": "2026-06"
+    },
+    {
+      "title": "Pakistan: child marriage atlas",
+      "publisher": "Girls Not Brides",
+      "url": "https://www.girlsnotbrides.org/learning-resources/child-marriage-atlas/regions-and-countries/pakistan/",
+      "date": "2025-08"
+    },
+    {
+      "title": "Pakistan: Country Focus, 6.1.1. Ethnic minorities",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/pakistan-country-focus/611-ethnic-minorities",
+      "date": "2026-06"
+    },
+    {
+      "title": "Pakistan: Country Focus, 3.2.2. Lashkar-e Taiba",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/pakistan-country-focus/322-lashkar-e-taiba-let",
+      "date": "2026-06"
+    },
+    {
+      "title": "Jaish-e-Mohammed",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jaish-e-Mohammed&oldid=1388123727",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Lashkar-e-Taiba",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lashkar-e-Taiba&oldid=1387794059",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Awami National Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Awami_National_Party&oldid=1388982785",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "National Party (Pakistan)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Party_(Pakistan)&oldid=1389001635",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Balochistan National Party – Mengal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Balochistan_National_Party_%E2%80%93_Mengal&oldid=1388983842",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Polio eradication",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polio_eradication&oldid=1392874065",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Imprisonment of Imran Khan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Imprisonment_of_Imran_Khan&oldid=1385060304",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "Gilgit-Baltistan Assembly",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gilgit-Baltistan_Assembly&oldid=1388768358",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Pakistan: Country Focus, 2.2.3. Relations with Iran",
+      "publisher": "European Union Agency for Asylum",
+      "url": "https://www.euaa.europa.eu/pakistan-country-focus/223-relations-iran",
+      "date": "2026-06"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Marriage age: the file said only Islamabad had set 18. Sindh did in 2014 and Balochistan in November 2025, and Punjab tightened its law by ordinance in 2026; text, dates, chance and sources rewritten.",
+      "Governor’s rule in Khyber Pakhtunkhwa: parliament extended it on 8 December 2026 to 11 February 2027; added to the actor, the divide and the thread.",
+      "Balochistan raised from rung 4 to 5: nearly 4,200 dead in January–November 2026 by the count of PICSS. Its share goes from 0.28 to 0.32; the Taliban’s from 0.36 to 0.33 and the PTI’s from 0.17 to 0.16.",
+      "India as a backer of Baloch groups: the file said Pakistan had made no proof public. It showed messages and recordings on 21 December 2026, not independently verified; India’s denial added.",
+      "Afghan backing of the TTP now rests on the UN monitoring report of 3 December 2026 instead of one of 2024.",
+      "Attack counts carried to November 2026 (1,522) and said to be national, Baloch attacks included.",
+      "The emergency of October came a week after the PTI had launched its march, not days before a planned one.",
+      "Imran Khan: the Supreme Court’s hospital order of August 2026, and what came of it, added.",
+      "Summary: the constitution does not say that the army has the last word; it gives its chief command of all services and lifelong immunity.",
+      "1973: the provincial government was dismissed by the federal government; the source names the president, not the prime minister.",
+      "Three actors added: the Awami National Party, the Baloch nationalist parties that contest elections, and Lashkar-e-Taiba with Jaish-e-Mohammed.",
+      "A third side added to the Taliban divide for Pashtuns who oppose both the insurgents and the army’s operations.",
+      "Azad Kashmir from easing to steady: the ban stands, no terms are published and seven seats have not voted.",
+      "PPP: Gilgit-Baltistan won and Azad Kashmir lost in 2026. Iran: a source that covers the mediation.",
+      "Polio cases of 2026 and Gwadar’s traffic of April 2026 added; Mohenjo-daro lay under the ground for nearly four thousand years.",
+      "Chances lowered: hockey gold, Jacobabad emptied, Gwadar, the Indus treaty, Mohenjo-daro, upper Sindh’s wheat, the register of the missing, Wagah, the army’s companies. Three asides rewritten."
+    ],
+    "unconfirmed": [
+      "The link check never came back clean: opened all at once, dozens of the 87 addresses ran past its 20-second limit, a different set each time. None came back as missing. Opened a few at a time, each address answered at least once during the check.",
+      "The web search budget ran out after one query, so events since October 2026 were checked only on pages opened directly. Not covered: court rulings on the emergency, whether Sohail Afridi is still held, the state of the 28th amendment in December, talks with Kabul after the strikes of December.",
+      "The canals of 2025: the checker recalls that the Council of Common Interests shelved them in late April 2025, but opened no source that says so; the file does not state their present status.",
+      "Punjab: the ordinance of February 2026 is sourced, but not whether the assembly has since made it law, nor the exact age it sets. The Khyber Pakhtunkhwa draft is from a page of August 2025.",
+      "Whether the 4,200 dead reported by PICSS are all in Balochistan: Al Jazeera’s sentence reads that way, the institute’s own report was not opened.",
+      "Iran: the source cited covers the border, the agreements and the mediation; the air strikes of January 2024 are in the source on the Baloch Liberation Army.",
+      "Shares, tilts, weights, playbooks and chances are judgements."
+    ]
+  }
+}

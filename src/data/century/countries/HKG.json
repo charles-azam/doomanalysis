@@ -1,0 +1,2310 @@
+{
+  "iso3": "HKG",
+  "name": "Hong Kong",
+  "asOf": "2026-12-23",
+  "summary": "Hong Kong’s economy is having its best year in five, its budget is back in surplus and its opposition has gone: the last large democratic parties dissolved in 2025, and a leader chosen by 1,500 people governs beside Beijing’s security office. The city still mourns the 168 people killed in the Tai Po fire of November 2025, and quarrels over who failed them have to be conducted with care. Along the northern border, villages make way for a building programme that covers a third of the territory. Births are among the lowest in the world. The separate system promised for fifty years runs to 2047.",
+  "government": {
+    "system": "Special administrative region of China with its own laws, courts and currency. A committee of 1,500 selects the chief executive every five years (next in March 2027) and Beijing appoints; 20 of the 90 lawmakers are directly elected, and all candidates are screened. The dates given here are those of the legislature",
+    "since": 1997,
+    "lastElection": 2025,
+    "nextElection": 2029,
+    "everyYears": 4,
+    "rules": "HKG:executive",
+    "above": true
+  },
+  "blocs": [
+    {
+      "actor": "HKG:dab",
+      "share": 0.222,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "HKG:bpa",
+      "share": 0.089,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "HKG:ftu",
+      "share": 0.078,
+      "year": 2025,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "HKG:beijing",
+      "name": "Central authorities’ offices for Hong Kong: Hong Kong and Macao Affairs Office, Office for Safeguarding National Security",
+      "short": "Beijing’s offices",
+      "kind": "institution",
+      "base": "The central government and the Communist Party; no Hong Kong voter takes part in their choice",
+      "aim": "Keep the city loyal, rule out any return of the 2019 protests and tie its economy to the mainland",
+      "status": "They praised a “patriots only” electoral system in November 2026 and warned of people using the Tai Po fire to stir up chaos; the security office stands outside Hong Kong’s jurisdiction",
+      "since": 1997,
+      "weight": 10,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "HKG:executive",
+      "name": "Chief Executive and Government of the Hong Kong Special Administrative Region",
+      "short": "The government",
+      "kind": "institution",
+      "base": "All residents in law; in practice chosen by an Election Committee of 1,500 and appointed by Beijing",
+      "aim": "Grow faster, build the Northern Metropolis, shorten the queue for public flats and enforce the security laws",
+      "status": "Led by John Lee, whose term ends in June 2027; he avoids saying whether he will seek another. In October 2026 he and his ministers bowed in apology for the Tai Po fire and the housing secretary left",
+      "since": 1997,
+      "weight": 8,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        5,
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "HKG:police",
+      "name": "Hong Kong Police Force and its National Security Department",
+      "short": "Police",
+      "kind": "institution",
+      "base": "The government; its officers are civil servants under the Security Bureau",
+      "aim": "Keep the streets quiet, pursue national security cases and contain the triads",
+      "status": "Had arrested 427 people in national security cases from mid-2020 to 1 October 2026; 214 have been charged. A special fund of HK$18 billion, whose use is not made public, pays for this work",
+      "since": null,
+      "weight": 6,
+      "arms": 3,
+      "size": {
+        "value": 33210,
+        "unit": "disciplined officers",
+        "year": 2023,
+        "source": 8
+      },
+      "sources": [
+        8,
+        22,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "HKG:garrison",
+      "name": "People’s Liberation Army Hong Kong Garrison",
+      "short": "PLA garrison",
+      "kind": "army",
+      "base": "The Central Military Commission in Beijing; no Hong Kong resident serves in it",
+      "aim": "Defend the territory and be seen as little as possible",
+      "status": "Leaves public order to the police, as the law requires, unless the Hong Kong government asks it for help; its barracks open to visitors once a year",
+      "since": 1997,
+      "weight": 4,
+      "arms": 4,
+      "size": {
+        "value": 10000,
+        "unit": "troops, the lower estimate",
+        "year": 2026,
+        "source": 12
+      },
+      "sources": [
+        12,
+        3
+      ]
+    },
+    {
+      "id": "HKG:dab",
+      "name": "Democratic Alliance for the Betterment and Progress of Hong Kong",
+      "short": "DAB",
+      "kind": "party",
+      "base": "Loyal voters in the housing estates, neighbourhood associations and the rural New Territories",
+      "aim": "Remain the largest loyal party and the usual bridge between Beijing and the districts",
+      "status": "First party with 20 of 90 seats since December 2025. The fire inquiry found that one of its district councillors, who has since resigned, had sharpened the quarrel over the works at Wang Fuk Court, and saw no evidence that she took part in bid-rigging",
+      "since": 1992,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 20,
+        "unit": "seats of 90 in the Legislative Council",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        0,
+        13,
+        6,
+        85
+      ]
+    },
+    {
+      "id": "HKG:ftu",
+      "name": "Hong Kong Federation of Trade Unions",
+      "short": "FTU",
+      "kind": "union or business",
+      "base": "Local workers in more than 250 affiliated unions, on the loyal side of politics",
+      "aim": "Defend local jobs and benefits without breaking with the government",
+      "status": "Kept seven seats in December 2025, although two of its veteran lawmakers lost theirs",
+      "since": 1948,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 420000,
+        "unit": "members claimed",
+        "year": 2020,
+        "source": 14
+      },
+      "sources": [
+        14,
+        0
+      ]
+    },
+    {
+      "id": "HKG:bpa",
+      "name": "Business and Professionals Alliance for Hong Kong",
+      "short": "Business alliance (BPA)",
+      "kind": "party",
+      "base": "Employers, developers and professions that vote in the trade-based constituencies",
+      "aim": "Keep taxes low, land moving and foreign labour available",
+      "status": "Second party with eight seats, none of them won by direct vote",
+      "since": 2012,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 8,
+        "unit": "seats of 90 in the Legislative Council",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        15,
+        0
+      ]
+    },
+    {
+      "id": "HKG:cfa",
+      "name": "Judiciary of Hong Kong, headed by the Court of Final Appeal",
+      "short": "The courts",
+      "kind": "institution",
+      "base": "A separate common-law system, promised with the rest of the city’s way of life until at least 2047",
+      "aim": "Keep the trust of foreign business and of Beijing at once",
+      "status": "Upheld the ban on urging voters to stay away in June 2026 and leaned in December towards hearing part of the appeals of 11 jailed democrats. Foreign judges have left; a sixth sitting one was named in October 2026",
+      "since": 1997,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "HKG:kuk",
+      "name": "Heung Yee Kuk and the rural committees",
+      "short": "Heung Yee Kuk",
+      "kind": "community organisation",
+      "base": "Heads of the recognised villages of the New Territories, who trace their rights to residents of 1898",
+      "aim": "Keep the small-house right and obtain a good price for village land",
+      "status": "A statutory adviser with its own seat in the legislature; the Northern Metropolis is being built on land its villages know best",
+      "since": 1926,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        20,
+        21
+      ]
+    },
+    {
+      "id": "HKG:democrats",
+      "name": "Former pro-democracy camp of Hong Kong",
+      "short": "Former democrats",
+      "kind": "movement",
+      "base": "The voters who gave it most district seats in 2019",
+      "aim": "A chief executive and a legislature elected by all, as the Basic Law names as its ultimate aim",
+      "status": "No large party is left: the League of Social Democrats dissolved in June 2025 and the Democratic Party in December 2025. Its best-known figures are in prison, abroad or just freed; one of them was sentenced to a further ten years in November 2026",
+      "since": 1994,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 45,
+        "unit": "campaigners sentenced in the largest case",
+        "year": 2024,
+        "source": 22
+      },
+      "sources": [
+        23,
+        24,
+        25,
+        22,
+        19
+      ]
+    },
+    {
+      "id": "HKG:hkdc",
+      "name": "Hong Kong Democracy Council and other exile groups",
+      "short": "Exile groups",
+      "kind": "movement",
+      "base": "Hongkongers in the United States and in other countries of exile",
+      "aim": "Sanctions on officials, visas for those who leave and the release of prisoners",
+      "status": "Active in Washington. Hong Kong treats its director as a fugitive, and her father was jailed for eight months in February 2026 over an insurance policy taken out on her",
+      "since": 2019,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        26,
+        7,
+        27
+      ]
+    },
+    {
+      "id": "HKG:hkja",
+      "name": "Hong Kong Journalists Association",
+      "short": "Journalists’ union",
+      "kind": "union or business",
+      "base": "Reporters of local and foreign media in the city",
+      "aim": "Protect sources, access and the right to publish what officials dislike",
+      "status": "Still open. The security secretary and loyal newspapers disputed its standing as a union in August 2026, and a loyal press group accuses it of exploiting the Tai Po fire; its public index of press freedom fell to 40.2 in 2026, the lowest since it began",
+      "since": 1968,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        28,
+        29,
+        90
+      ]
+    },
+    {
+      "id": "HKG:owners",
+      "name": "Homeowners’ petitioners and volunteers of Wang Fuk Court",
+      "short": "Wang Fuk Court owners",
+      "kind": "community organisation",
+      "base": "Families of a Tai Po estate of nearly 2,000 flats where 168 people died in November 2025",
+      "aim": "Know who is responsible, decide on their new homes and mourn as they choose",
+      "status": "Almost all have sold to the government. The author of an early petition was arrested and expelled from his university, and the owner behind a second one stopped speaking to the press after his arrest for fraud in another matter",
+      "since": 2025,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 247,
+        "unit": "homeowners who signed the petition of April",
+        "year": 2026,
+        "source": 30
+      },
+      "sources": [
+        30,
+        6
+      ]
+    },
+    {
+      "id": "HKG:amcb",
+      "name": "Asian Migrants Coordinating Body",
+      "short": "Migrant workers’ unions",
+      "kind": "community organisation",
+      "base": "Unions and associations of domestic workers, of whom the city employs about 380,000, mostly from the Philippines and Indonesia",
+      "aim": "A living wage of HK$6,172 a month and a legal limit to working hours",
+      "status": "Still rallies outside the government’s offices; the minimum wage rose to HK$5,220 in October 2026",
+      "since": null,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        31,
+        32
+      ]
+    },
+    {
+      "id": "HKG:greens",
+      "name": "Green and land-research groups: Greenpeace, Liber Research Community, Save Lantau Alliance",
+      "short": "Green groups",
+      "kind": "community organisation",
+      "base": "Naturalists, researchers and residents who read planning papers",
+      "aim": "Save the wetlands near the border and plan for heat and typhoons",
+      "status": "They publish and petition. A leading court case against the San Tin technology park ended in 2025 when the applicant withdrew, citing harassment",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        33,
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "id": "HKG:triads",
+      "name": "Triads based in Hong Kong: Sun Yee On, 14K and smaller societies",
+      "short": "Triads",
+      "kind": "criminal group",
+      "base": "Sworn members who live off gambling, extortion, drugs and protection",
+      "aim": "Hold on to rackets that the police and the market keep shrinking",
+      "status": "In July 2026 police arrested 125 people over illegal gambling dens and a group that had cornered lunch boxes for building sites in East Kowloon; in October the security secretary said that the fire inquiry had found triad members among those who rigged repair tenders",
+      "since": null,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        37,
+        11,
+        49
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "HKG:mandate",
+      "title": "Government by “patriots” or by universal suffrage",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Beijing’s offices, the government, the police and the loyal parties",
+          "actors": [
+            "HKG:beijing",
+            "HKG:executive",
+            "HKG:police",
+            "HKG:dab",
+            "HKG:ftu"
+          ]
+        },
+        {
+          "name": "Former pro-democracy camp and its exile groups",
+          "actors": [
+            "HKG:democrats",
+            "HKG:hkdc"
+          ]
+        }
+      ],
+      "about": "The Basic Law names universal suffrage as its ultimate aim, and until 2020 a large camp marched, stood and won seats for it. Beijing answered the protests of 2019 with a security law and an electoral system open only to approved candidates: 20 seats of 90 are now directly elected, and 31.9 percent of voters came in December 2025. The government says that this brought back calm; its critics say that it emptied politics. Behind both stands 2047, the year to which the city’s separate system was promised; officials in Beijing say that it will last beyond, though no law says so yet.",
+      "regions": [
+        "Admiralty and Central",
+        "Causeway Bay and Victoria Park",
+        "Yuen Long",
+        "The university campuses"
+      ],
+      "since": 1997,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Standing Committee of the National People’s Congress",
+          "iso3": "CHN",
+          "side": 0,
+          "how": "Wrote the security law of 2020 and set up in the city an office outside its jurisdiction",
+          "source": 4
+        },
+        {
+          "who": "United Kingdom",
+          "iso3": "GBR",
+          "side": 1,
+          "how": "Had granted more than 230,000 visas to holders of British National (Overseas) status by February 2026; almost 170,000 people had moved",
+          "source": 74
+        },
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 1,
+          "how": "Keeps sanctions on 39 people linked to the crackdown, though it let its state of emergency lapse in July 2026",
+          "source": 39
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1967,
+          "what": "Riots by supporters of the Communist Party against the British colonial government left as many as 51 dead.",
+          "source": 3
+        },
+        {
+          "year": 2003,
+          "what": "A first national security bill was abandoned after mass demonstrations.",
+          "source": 4
+        },
+        {
+          "year": 2014,
+          "what": "Beijing’s decision to screen the candidates for chief executive set off mass protests, remembered by their umbrellas.",
+          "source": 3
+        },
+        {
+          "year": 2019,
+          "what": "Protests against an extradition bill grew into months of clashes; more than 10,000 people were arrested.",
+          "source": 25
+        },
+        {
+          "year": 2024,
+          "what": "Forty-five campaigners were jailed for up to ten years over an unofficial primary election.",
+          "source": 22
+        },
+        {
+          "year": 2025,
+          "what": "The Democratic Party, once the largest opposition party, voted to dissolve.",
+          "source": 23
+        },
+        {
+          "year": 2025,
+          "what": "Police arrested ten people over alleged weapons training in a factory building; five were charged with subversion and intend to plead guilty.",
+          "source": 40
+        }
+      ],
+      "triggers": [
+        "A disaster followed by the arrest of those who ask questions",
+        "A slump that closes careers to the young",
+        "The approach of 2047 without a written answer",
+        "A harsh or a lenient ruling of the top court on the jailed democrats",
+        "The use of the chief executive’s power, enacted in June 2026, to certify any crime as a security case"
+      ],
+      "restraints": [
+        "No opposition organisation is left that could call a march",
+        "Long sentences and a police force of more than 33,000",
+        "Emigration has been a way out for those most opposed",
+        "Fast growth and a budget back in surplus",
+        "Beijing gains from a city that foreign banks trust"
+      ],
+      "settlement": "A dated return to directly elected seats and a review of the sentences passed since 2020, in exchange for an oath that parties of both camps sign.",
+      "rupture": "A forbidden march returns every weekend, the police lose hold of several districts and the government asks the garrison for help.",
+      "share": 0.61,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.55,
+            "campaign": 0.27,
+            "bargain": 0.1,
+            "arm": 0.06,
+            "settle": 0.02
+          },
+          "high": {
+            "repress": 0.76,
+            "arm": 0.1,
+            "campaign": 0.07,
+            "bargain": 0.04,
+            "split": 0.01,
+            "settle": 0.02
+          },
+          "because": "It withdrew bills in 2003 and 2019 when crowds grew, but since 2020 it has answered with arrests, long sentences and rules that shut opponents out of elections."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.7,
+            "bargain": 0.1,
+            "split": 0.12,
+            "protest": 0.06,
+            "settle": 0.02
+          },
+          "high": {
+            "protest": 0.52,
+            "campaign": 0.25,
+            "split": 0.08,
+            "bargain": 0.07,
+            "fight": 0.05,
+            "arm": 0.03
+          },
+          "because": "For thirty years it stood for election and marched; in 2019 part of the movement threw bricks and petrol bombs, and today what is left writes and lobbies from abroad."
+        }
+      ],
+      "sources": [
+        0,
+        19,
+        25,
+        4,
+        41,
+        42,
+        89,
+        84
+      ]
+    },
+    {
+      "id": "HKG:words",
+      "title": "What may be printed, reported and remembered",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Government, police and Beijing’s offices",
+          "actors": [
+            "HKG:executive",
+            "HKG:police",
+            "HKG:beijing"
+          ]
+        },
+        {
+          "name": "Journalists’ union, independent bookshops and former democrats",
+          "actors": [
+            "HKG:hkja",
+            "HKG:democrats"
+          ]
+        }
+      ],
+      "about": "No list of banned books exists, which makes every shelf a question. In 2026 staff of four independent bookshops were arrested on suspicion of sedition, customs officers were empowered to seize books they suspect of seditious intent, and a television channel dropped its programme on the Tai Po fire. The security secretary answers that the vast majority of residents, journalists included, have nothing to worry about. The unease reaches the classroom, where a school’s ban on Cantonese in a graduation video caused an outcry until it was withdrawn, and where the government wants pupils to type Chinese through Mandarin sounds.",
+      "regions": [
+        "Sham Shui Po and Mong Kok",
+        "Newsrooms and schools across the city"
+      ],
+      "since": 2020,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2021,
+          "what": "The largest teachers’ union announced its end after attacks in state media; it was formally dissolved in 2026.",
+          "source": 43
+        },
+        {
+          "year": 2026,
+          "what": "The founder of the newspaper Apple Daily was sentenced to 20 years for collusion and sedition.",
+          "source": 22
+        },
+        {
+          "year": 2026,
+          "what": "Three activists were sentenced to up to seven years over their commemoration of the Tiananmen crackdown.",
+          "source": 7
+        }
+      ],
+      "triggers": [
+        "The arrest of a reporter for an ordinary story",
+        "A published list of forbidden titles",
+        "A subject taught in Mandarin where it had been taught in Cantonese",
+        "A film, a book or a programme withdrawn on an anniversary"
+      ],
+      "restraints": [
+        "The internet is outside the mainland’s filter, though some censorship applies",
+        "Banks and courts need reliable news",
+        "Editors and booksellers already censor themselves",
+        "More than nine residents in ten speak Cantonese"
+      ],
+      "settlement": "A written and narrow list of what is forbidden, with a judge and not an officer to add to it.",
+      "rupture": "The journalists’ union is dissolved, the last independent newsrooms close within a year and reporters go on trial for their coverage of a disaster.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.6,
+            "campaign": 0.32,
+            "bargain": 0.06,
+            "settle": 0.02
+          },
+          "high": {
+            "repress": 0.82,
+            "campaign": 0.14,
+            "bargain": 0.03,
+            "settle": 0.01
+          },
+          "because": "It rebukes foreign newspapers by letter, inspects shops and parcels, and has turned to arrests for sedition when a title or a post touches the security law."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.72,
+            "bargain": 0.18,
+            "split": 0.07,
+            "protest": 0.03
+          },
+          "high": {
+            "campaign": 0.62,
+            "protest": 0.14,
+            "split": 0.14,
+            "bargain": 0.1
+          },
+          "because": "The journalists’ union publishes surveys and answers officials in public, and bookshops have closed after arrests; neither has called people into the street."
+        }
+      ],
+      "sources": [
+        44,
+        45,
+        28,
+        46,
+        30,
+        47,
+        48,
+        3,
+        88
+      ]
+    },
+    {
+      "id": "HKG:fire",
+      "title": "Who answers for the fire at Wang Fuk Court",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Government and the loyal parties",
+          "actors": [
+            "HKG:executive",
+            "HKG:police",
+            "HKG:dab"
+          ]
+        },
+        {
+          "name": "Owners, volunteers and those who petitioned with them",
+          "actors": [
+            "HKG:owners"
+          ]
+        }
+      ],
+      "about": "On 26 November 2025 a fire climbed the nets and foam boards around a Tai Po estate under renovation and killed 168 people. A judge-led inquiry named the contractor and the consultant as main culprits and found four departments partly responsible. One secretary left; three officers named in the report moved to the body that replaced their unit. Residents who had warned of the danger before the fire, and others who asked for answers after it, say that they were not heard. Officials say that some used the grief to stir up hatred.",
+      "regions": [
+        "Tai Po",
+        "Ageing private and subsidised estates across the city"
+      ],
+      "since": 2025,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2024,
+          "what": "Residents asked about the safety nets and were told that the risk of fire was low.",
+          "source": 6
+        },
+        {
+          "year": 2025,
+          "what": "A student who had collected signatures for an inquiry was arrested within days.",
+          "source": 30
+        },
+        {
+          "year": 2026,
+          "what": "On the day the inquiry’s report came out, the government announced that bid-rigging would become a crime.",
+          "source": 49
+        }
+      ],
+      "triggers": [
+        "A second fire in a building wrapped for repairs",
+        "Acquittals or light sentences in the manslaughter trial",
+        "A forbidden or cancelled commemoration",
+        "Forced purchase of the last flats"
+      ],
+      "restraints": [
+        "Owners of 99 percent of the flats accepted the buyout",
+        "An inquiry with public hearings and a long report",
+        "Criminal charges against two companies and seven people",
+        "Fear of the sedition law"
+      ],
+      "settlement": "Convictions of those responsible, repairs supervised by a body that owners trust, and a memorial that the families design.",
+      "rupture": "A second deadly fire shows that nothing changed, and thousands gather outside the government’s offices without permission.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "repress": 0.27,
+            "campaign": 0.2,
+            "settle": 0.08
+          },
+          "high": {
+            "repress": 0.5,
+            "bargain": 0.32,
+            "campaign": 0.13,
+            "settle": 0.05
+          },
+          "because": "It paid, inquired and apologised, and national security police arrested a petitioner, a former councillor and a volunteer on suspicion of sedition."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.48,
+            "campaign": 0.44,
+            "split": 0.03,
+            "settle": 0.05
+          },
+          "high": {
+            "protest": 0.42,
+            "campaign": 0.35,
+            "bargain": 0.18,
+            "settle": 0.05
+          },
+          "because": "They collected signatures, testified at the hearings and obtained a meeting through the courts; gatherings have been vigils, not marches."
+        }
+      ],
+      "sources": [
+        6,
+        50,
+        51,
+        30,
+        49,
+        1
+      ]
+    },
+    {
+      "id": "HKG:land",
+      "title": "Villages, wetland and a golf course in the way of new towns",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Government, its builders and Beijing’s offices",
+          "actors": [
+            "HKG:executive",
+            "HKG:beijing"
+          ]
+        },
+        {
+          "name": "Heung Yee Kuk and the rural committees",
+          "actors": [
+            "HKG:kuk"
+          ]
+        },
+        {
+          "name": "Green groups and evicted tenants",
+          "actors": [
+            "HKG:greens"
+          ]
+        }
+      ],
+      "about": "The Northern Metropolis is to turn about a third of the territory, along the border with Shenzhen, into university towns, technology parks and homes, at a cost the government puts at HK$224 billion or more. Village clans want a good price and their right to small houses. Tenants, farmers, fish ponds and sauce factories are being cleared. Green groups defend what they describe as the largest coastal wetland left intact in the Greater Bay Area. In September 2026 the government gave up after a golf club had twice defeated in court its plan for 12,000 public flats on part of the course.",
+      "regions": [
+        "San Tin and Ngau Tam Mei",
+        "Kwu Tung and Fanling",
+        "Hung Shui Kiu",
+        "Yuen Long"
+      ],
+      "since": 1971,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1971,
+          "what": "A thousand villagers gathered against the policy on village houses; an official called it a village uprising.",
+          "source": 20
+        },
+        {
+          "year": 2014,
+          "what": "Residents and activists stormed the legislature over funds for new towns in the same area.",
+          "source": 36
+        },
+        {
+          "year": 2021,
+          "what": "The Court of Appeal upheld every form of the small-house grant reserved for village men.",
+          "source": 21
+        },
+        {
+          "year": 2025,
+          "what": "The leading court case against the San Tin technology park was dropped by its applicant.",
+          "source": 33
+        }
+      ],
+      "triggers": [
+        "Clearance of a village whose clan refuses the price",
+        "A cut to the small-house right",
+        "Unsold land and an empty technology park",
+        "Floods where ponds have been filled"
+      ],
+      "restraints": [
+        "Compensation for the land that is taken",
+        "The Kuk sits in the legislature and prefers the lobby to the street",
+        "A new law can cut rezoning from nine months to two",
+        "Shorter queues for public flats are popular"
+      ],
+      "settlement": "A last generation of small houses, paid for in shares of the new towns, and a wetland park that no later plan may touch.",
+      "rupture": "Villagers block the bulldozers at San Tin, a night clearance goes wrong and the rural committees quit the loyal camp.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.22,
+            "repress": 0.18,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.42,
+            "bargain": 0.42,
+            "campaign": 0.12,
+            "settle": 0.04
+          },
+          "because": "It buys land with compensation, changes the law when procedure is slow and calls some objections “soft resistance”."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.76,
+            "campaign": 0.2,
+            "settle": 0.04
+          },
+          "high": {
+            "bargain": 0.5,
+            "protest": 0.3,
+            "campaign": 0.16,
+            "fight": 0.01,
+            "settle": 0.03
+          },
+          "because": "It negotiates as part of the establishment, and gathers villagers when the small-house right is touched."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.8,
+            "bargain": 0.17,
+            "split": 0.03
+          },
+          "high": {
+            "campaign": 0.6,
+            "protest": 0.25,
+            "bargain": 0.12,
+            "split": 0.03
+          },
+          "because": "They publish research and file objections; since 2020 street action has almost disappeared."
+        }
+      ],
+      "sources": [
+        36,
+        52,
+        53,
+        54,
+        34,
+        55,
+        21,
+        86
+      ]
+    },
+    {
+      "id": "HKG:work",
+      "title": "Who does the work, at what wage and in how small a flat",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Employers’ lawmakers and the labour import scheme",
+          "actors": [
+            "HKG:bpa",
+            "HKG:executive"
+          ]
+        },
+        {
+          "name": "Unions of local workers",
+          "actors": [
+            "HKG:ftu"
+          ]
+        },
+        {
+          "name": "Unions of migrant domestic workers",
+          "actors": [
+            "HKG:amcb"
+          ]
+        }
+      ],
+      "about": "The economy grew by 5.1 percent over the first nine months of 2026; pay rose by 1.1 percent after inflation, according to a survey of employers. Restaurants say that they cannot find cooks and waiters and bring them from the mainland; since June they must keep three local employees for each. Domestic workers have no legal limit to their hours. About 110,000 subdivided flats stand in for homes, and an applicant for a public one waits 4.8 years on average.",
+      "regions": [
+        "Sham Shui Po",
+        "Building sites and restaurants across the city",
+        "Private homes"
+      ],
+      "since": 1997,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1997,
+          "what": "The provisional legislature, with the FTU’s representatives in it, repealed a new law on collective bargaining.",
+          "source": 14
+        },
+        {
+          "year": 2023,
+          "what": "An enlarged scheme to import workers began; almost all of them come from the mainland.",
+          "source": 56
+        },
+        {
+          "year": 2026,
+          "what": "Fifteen fatal accidents had been counted on building sites by late August; a workers’ union blamed the race against deadlines.",
+          "source": 57
+        },
+        {
+          "year": 2026,
+          "what": "A court awarded more than HK$1.9 million to a domestic worker once made to work 18 hours a day, whom the judge called a victim of forced labour.",
+          "source": 87
+        }
+      ],
+      "triggers": [
+        "Unemployment, at 3.9 percent, rises while imports of labour go on",
+        "Machines take office jobs first",
+        "Rents jump as subdivided flats are closed",
+        "A death on a site run by a known offender"
+      ],
+      "restraints": [
+        "The FTU belongs to the loyal camp",
+        "Domestic workers are scattered over hundreds of thousands of homes",
+        "A minimum standard for flats takes effect by stages until 2030",
+        "Reserves large enough to buy time"
+      ],
+      "settlement": "A legal working week for everyone who works, domestic helpers included, against a labour import quota that unions help to set.",
+      "rupture": "A slump leaves imported and local workers fighting for the same shifts, and wildcat strikes stop the building sites.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.62,
+            "campaign": 0.33,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.5,
+            "campaign": 0.32,
+            "repress": 0.14,
+            "settle": 0.04
+          },
+          "because": "It adjusts ratios and wages by small steps after hearing each trade, and refuses general limits."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.62,
+            "campaign": 0.34,
+            "settle": 0.04
+          },
+          "high": {
+            "campaign": 0.45,
+            "bargain": 0.36,
+            "protest": 0.15,
+            "settle": 0.04
+          },
+          "because": "It lobbies from its seats in the legislature and is a vocal supporter of the government and of Beijing."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.7,
+            "protest": 0.18,
+            "bargain": 0.12
+          },
+          "high": {
+            "protest": 0.42,
+            "campaign": 0.45,
+            "bargain": 0.13
+          },
+          "because": "It surveys its members, hands in petitions and rallies on Sundays, in small numbers."
+        }
+      ],
+      "sources": [
+        58,
+        59,
+        56,
+        31,
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "HKG:triads",
+      "title": "Triads against the police",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Police",
+          "actors": [
+            "HKG:police",
+            "HKG:executive"
+          ]
+        },
+        {
+          "name": "Triads",
+          "actors": [
+            "HKG:triads"
+          ]
+        }
+      ],
+      "about": "The societies that once ran whole districts now live off gambling dens, drugs, building sites and frauds. The commission against corruption weakened them half a century ago, but their rackets still rest on the threat of violence, and in 2019 a crowd of men in white, many suspected of gang ties, beat passengers in Yuen Long station while police came late. Twenty-one people have since been convicted of rioting there, thirteen of them from among the men in white. After the Tai Po fire the government announced a joint task force against the rigging of repair tenders.",
+      "regions": [
+        "East Kowloon",
+        "Yuen Long",
+        "Mong Kok and Yau Ma Tei"
+      ],
+      "since": 1845,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1974,
+          "what": "An independent commission against corruption was set up and cut the ties between gangs and policemen.",
+          "source": 37
+        },
+        {
+          "year": 2019,
+          "what": "More than a hundred men with sticks attacked passengers in Yuen Long station.",
+          "source": 63
+        },
+        {
+          "year": 2026,
+          "what": "Undercover officers selling lunch boxes on a building site were threatened and their equipment destroyed.",
+          "source": 11
+        }
+      ],
+      "triggers": [
+        "Large new building contracts in the north",
+        "A split in one of the big societies",
+        "Officials or parties that find rough men useful",
+        "Repair contracts on ageing estates"
+      ],
+      "restraints": [
+        "An anti-corruption commission with a long record",
+        "Three to seven years in prison for belonging to a society",
+        "Undercover work and regular mass raids"
+      ],
+      "settlement": "The old societies are wound up in court one by one, and their members keep only the festivals.",
+      "rupture": "Two societies fight over the building sites of the north and a public official is killed for refusing a contract.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.85,
+            "campaign": 0.14,
+            "settle": 0.01
+          },
+          "high": {
+            "repress": 0.93,
+            "campaign": 0.06,
+            "settle": 0.01
+          },
+          "because": "It runs undercover operations and mass raids, as in July 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.62,
+            "split": 0.14,
+            "arm": 0.12,
+            "fight": 0.12
+          },
+          "high": {
+            "fight": 0.36,
+            "arm": 0.26,
+            "split": 0.2,
+            "bargain": 0.18
+          },
+          "because": "They prefer to collect protection money in silence, and turn to threats, sticks and arson when a supplier or a rival resists."
+        }
+      ],
+      "sources": [
+        37,
+        11,
+        63,
+        25,
+        49
+      ]
+    },
+    {
+      "id": "HKG:partners",
+      "title": "Couples the court protects and the legislature refuses",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Courts and the government’s bill",
+          "actors": [
+            "HKG:cfa",
+            "HKG:executive"
+          ]
+        },
+        {
+          "name": "Loyal parties that voted it down",
+          "actors": [
+            "HKG:dab",
+            "HKG:ftu",
+            "HKG:bpa"
+          ]
+        }
+      ],
+      "about": "In 2023 the top court gave the government two years to offer same-sex couples a legal framework. The government proposed a register limited to those married abroad. In September 2025 lawmakers rejected it by 71 votes to 14, the first government bill to fall since only “patriots” may sit; many said that it harmed the family, while a smaller loyal party voted for it. Polls find about 60 percent of residents in favour of same-sex marriage. The government said that it had made every effort, would not seek more time and would consider administrative measures. No register exists.",
+      "regions": [
+        "The Legislative Council",
+        "The courts in Central"
+      ],
+      "since": 2018,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2023,
+          "what": "The Court of Final Appeal ordered a framework to recognise same-sex partnerships.",
+          "source": 64
+        },
+        {
+          "year": 2025,
+          "what": "Lawmakers rejected the government’s bill by 71 votes to 14.",
+          "source": 9
+        }
+      ],
+      "triggers": [
+        "A new case that asks the court to enforce its order",
+        "A couple separated at a hospital door",
+        "A chief executive who needs the parties’ votes"
+      ],
+      "restraints": [
+        "Beijing has not made it a matter of loyalty",
+        "Earlier rulings already give couples some rights one by one",
+        "Neither camp wants a fight between court and legislature"
+      ],
+      "settlement": "A plain register open to all couples, passed with the parties free to vote as they like.",
+      "rupture": "The top court writes the rules itself, and Beijing is asked to overrule it.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.62,
+            "campaign": 0.33,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.56,
+            "campaign": 0.36,
+            "settle": 0.08
+          },
+          "because": "The court ruled and waited; the government drafted the smallest bill that could satisfy the ruling and did not force the vote."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.68,
+            "bargain": 0.27,
+            "split": 0.03,
+            "settle": 0.02
+          },
+          "high": {
+            "campaign": 0.76,
+            "bargain": 0.17,
+            "split": 0.05,
+            "settle": 0.02
+          },
+          "because": "They speak for the traditional family, and all but a few of their members voted against their own government, which they almost never do."
+        }
+      ],
+      "sources": [
+        9,
+        64,
+        65
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "GBR",
+      "about": "London says that Beijing broke the agreement on the handover and gives visas to holders of its overseas status; Hong Kong and Beijing reject this as interference. In May 2026 a London jury convicted two men, one a manager at Hong Kong’s trade office, of spying on exiles.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 27
+    },
+    {
+      "iso3": "USA",
+      "about": "Washington lifted its state of emergency over Hong Kong in July 2026 but still treats the city as part of China for trade and keeps 39 of 48 people under sanctions through another law.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 39
+    },
+    {
+      "iso3": "TWN",
+      "about": "Taipei says that Hong Kong has inspected almost every shipment of Taiwanese books since March 2026 in search of forbidden titles, and that its publishers now censor themselves before shipping.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 45
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.5,
+    "coup": 0.5,
+    "autocracy": 1.5,
+    "growth": 0.95,
+    "because": "No armed group exists, the police are strong and a garrison of the Chinese army stands behind them, so an internal war is much less likely than in places of similar regime, even after 2019. Soldiers answer to Beijing and have no reason to seize a government that Beijing already appoints. An opening would need a change in Beijing, which makes the present system harder to leave than elsewhere. Finance and a new border economy push growth up; very few births, small wage gains and dependence on the mainland push it down."
+  },
+  "economy": {
+    "engines": [
+      "Finance: second market in the world for new listings, with HK$388.4 billion raised in nine months of 2026",
+      "Trade in goods, lifted by world spending on artificial intelligence, behind growth of about 5 percent over nine months",
+      "Visitors: 40.7 million in nine months, four in five of them from the mainland",
+      "An Exchange Fund of HK$4.1 trillion and fiscal reserves of about HK$657 billion",
+      "Universities that draw students from across Asia, now the centre of the northern project"
+    ],
+    "weakSpots": [
+      "Deaths exceed births by about 20,000 a year; numbers hold only through arrivals",
+      "Income from land, once a pillar of the budget, stays low at HK$17.5 billion",
+      "Unemployment has edged up to 3.9 percent and real pay rose by only 1.1 percent in a survey of employers",
+      "The dearest homes in the world, with new flats a quarter smaller than three decades ago, and a wait of 4.8 years for a public one",
+      "Trade caught between Washington and Beijing, with an American tariff of 12.5 percent since July 2026",
+      "Security laws since which several foreign judges have left the top court"
+    ]
+  },
+  "threads": [
+    {
+      "id": "HKG:bamboo",
+      "title": "The end of bamboo scaffolding",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The last bamboo scaffold in Hong Kong came down, pole by pole, untied by the men who had tied it",
+      "aside": "A museum acquired a section of it and was asked for a safety certificate.",
+      "earliest": 2028,
+      "latest": 2040,
+      "chance": 0.42,
+      "needs": [],
+      "stops": [],
+      "today": "The government began to phase out bamboo for metal in March 2025, counting 23 deaths in scaffolding accidents since 2018, and promised it again after the Tai Po fire. Theatres for Cantonese opera are still built with it. The inquiry blamed the nets, the foam boards and those who supervised them.",
+      "sources": [
+        6,
+        30,
+        50,
+        91
+      ]
+    },
+    {
+      "id": "HKG:register",
+      "title": "A register for same-sex couples",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Same-sex couples signed the first register of partnerships that Hong Kong’s legislature had once refused to open",
+      "aside": "Several of the couples had been together so long that their grandchildren signed as witnesses.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "The top court ordered a legal framework in 2023; in 2025 lawmakers rejected the government’s bill by 71 votes to 14, and the government turned to administrative measures it has yet to name.",
+      "sources": [
+        9,
+        64,
+        65
+      ]
+    },
+    {
+      "id": "HKG:heat",
+      "title": "A law against the afternoon sun",
+      "kind": "climate",
+      "tone": "neutral",
+      "headline": "Building sites across Hong Kong fell silent on summer afternoons, by order of the law",
+      "aside": "The siesta entered the statute book under the name of thermal risk management.",
+      "earliest": 2029,
+      "latest": 2046,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "A study links between 1,455 and 3,238 deaths to heat from 2014 to 2023, and green groups ask for a heat plan before the summer of 2027.",
+      "sources": [
+        35,
+        57
+      ]
+    },
+    {
+      "id": "HKG:shoebox",
+      "title": "The last shoebox flats",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Fewer than ten thousand subdivided flats were left in Hong Kong",
+      "aside": "Agents had learned to call the legal minimum of 86 square feet generous.",
+      "earliest": 2030,
+      "latest": 2044,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "slump"
+      ],
+      "today": "About 75,000 of 110,000 subdivided flats had been registered by October 2026; owners have until the end of February 2030 to bring them up to standard, and 53 had been certified.",
+      "sources": [
+        60,
+        66
+      ]
+    },
+    {
+      "id": "HKG:hours",
+      "title": "A limit to the helper’s day",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Domestic workers in Hong Kong won a legal limit to the working day",
+      "aside": "The debate ran past midnight, and the members’ helpers waited up for them.",
+      "earliest": 2028,
+      "latest": 2050,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [],
+      "today": "Unions rallied in December 2026 for regulated hours; in their survey of 50 workers, 32 reported days of 18 to 20 hours. That month a court awarded more than HK$1.9 million to a worker once made to work 18 hours a day.",
+      "sources": [
+        31,
+        32,
+        87
+      ]
+    },
+    {
+      "id": "HKG:chimneys",
+      "title": "Lamma burns its last coal",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The power station on Lamma burned its last coal and kept its three chimneys",
+      "aside": "Engineers had advised demolition, but the brewers who printed them on their labels were heard first.",
+      "earliest": 2032,
+      "latest": 2041,
+      "chance": 0.72,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Coal still gives about 17 percent of the city’s energy mix. The government has pledged to stop using it for daily electricity by 2035, and islanders wear the chimneys on their shirts.",
+      "sources": [
+        67
+      ]
+    },
+    {
+      "id": "HKG:links",
+      "title": "Homes on the golf course",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "Tenants moved into public flats on a corner of the Fanling golf course",
+      "aside": "The blocks were numbered like the holes, and the lift of the eighteenth was always the last to be repaired.",
+      "earliest": 2033,
+      "latest": 2052,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [],
+      "today": "The government took back 32 hectares of the course in 2023 but lost twice in court over its plan for 12,000 flats, and in September 2026 gave up its appeal and promised a review.",
+      "sources": [
+        55,
+        61
+      ]
+    },
+    {
+      "id": "HKG:qianhai",
+      "title": "Fifteen minutes to Qianhai",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first train crossed from Hung Shui Kiu to Qianhai in fifteen minutes",
+      "aside": "The queue for the lifts at Hung Shui Kiu was timed the same morning at sixteen.",
+      "earliest": 2035,
+      "latest": 2044,
+      "chance": 0.66,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "The Hong Kong section of the cross-border line was gazetted in December 2026, with completion planned for 2035.",
+      "sources": [
+        68,
+        52
+      ]
+    },
+    {
+      "id": "HKG:stone",
+      "title": "A memorial in Tai Po",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The government unveiled a memorial in Tai Po to the 168 dead of Wang Fuk Court",
+      "aside": "Their names had been read aloud in a cathedral long before they were cut in stone.",
+      "earliest": 2028,
+      "latest": 2048,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "Officials held no ceremony on the first anniversary, in November 2026, and urged people to choose “carefully” among private ones. The seven burned blocks are to be demolished.",
+      "sources": [
+        69,
+        6,
+        70
+      ]
+    },
+    {
+      "id": "HKG:dolphin",
+      "title": "The pink dolphins leave",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The last pink dolphin seen off Lantau was not seen again",
+      "aside": "The survey boats kept to their timetable for two more years, in case.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.32,
+      "needs": [],
+      "stops": [],
+      "today": "The number of pink dolphins in Hong Kong’s waters fell by almost 80 percent in 18 years, according to government data reported in 2023.",
+      "sources": [
+        71
+      ]
+    },
+    {
+      "id": "HKG:islands",
+      "title": "Islands promised since 2014",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "Dredgers began to raise the artificial islands off Lantau that one government after another had promised",
+      "aside": "Each administration had left the project to the next with its compliments and an updated cost.",
+      "earliest": 2036,
+      "latest": 2066,
+      "chance": 0.17,
+      "needs": [],
+      "stops": [
+        "debt",
+        "slump"
+      ],
+      "today": "The plan for about 1,700 hectares, put at HK$580 billion, was postponed in 2024; the minister said in 2025 that the conditions for it were lacking and that it had no timetable.",
+      "sources": [
+        72
+      ]
+    },
+    {
+      "id": "HKG:ding",
+      "title": "A house for being a son",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Hong Kong stopped granting building plots to village men because they were men",
+      "aside": "The daughters, consulted at last, said that they would have liked a house as well.",
+      "earliest": 2036,
+      "latest": 2070,
+      "chance": 0.27,
+      "needs": [],
+      "stops": [],
+      "today": "Since 1972 a man descended through the male line from a villager of 1898 may ask once in his life for a small house; the courts upheld the policy in 2021.",
+      "sources": [
+        21,
+        20
+      ]
+    },
+    {
+      "id": "HKG:ferry",
+      "title": "The last crossing",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "The Star Ferry crossed Victoria Harbour for the last time, full",
+      "aside": "For decades the public had called the view priceless and objected to every rise in the fare.",
+      "earliest": 2034,
+      "latest": 2064,
+      "chance": 0.27,
+      "needs": [],
+      "stops": [],
+      "today": "The company, 138 years old, lost more than HK$100 million between 2018 and 2023; fares rise to as much as HK$8.30 in January 2027.",
+      "sources": [
+        73
+      ]
+    },
+    {
+      "id": "HKG:barracks",
+      "title": "The garrison leaves its barracks",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "Soldiers of the garrison left their barracks at the government’s request and patrolled Hong Kong’s streets",
+      "aside": "The law had always allowed it, and for decades everyone had agreed that this was enough.",
+      "earliest": 2034,
+      "latest": 2078,
+      "chance": 0.05,
+      "needs": [
+        "protest"
+      ],
+      "stops": [],
+      "today": "The garrison has some 10,000 to 12,000 personnel. By law it does not interfere in local affairs, and the government may ask for its help.",
+      "sources": [
+        12,
+        3
+      ]
+    },
+    {
+      "id": "HKG:files",
+      "title": "The files of 2019 are closed",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Hong Kong cancelled the last warrants from the great protests and sealed the convictions",
+      "aside": "Some of those concerned heard the news from their grandchildren.",
+      "earliest": 2038,
+      "latest": 2074,
+      "chance": 0.15,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "More than 10,000 people were arrested over the protests and almost 3,000 charged; Britain said in November 2026 that such convictions would not normally bar anyone from its visa.",
+      "sources": [
+        25,
+        74
+      ]
+    },
+    {
+      "id": "HKG:peg",
+      "title": "The dollar lets go of the dollar",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The Hong Kong dollar let go of the American one after generations at the same rate",
+      "aside": "The denial issued that morning now sells for more than the banknotes.",
+      "earliest": 2040,
+      "latest": 2080,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [],
+      "today": "The Exchange Fund, which defends the link to the US dollar, held HK$4.1 trillion in early 2026; the government plans to take HK$150 billion of it over two years for the Northern Metropolis and other works.",
+      "sources": [
+        75
+      ]
+    },
+    {
+      "id": "HKG:worldcup",
+      "title": "A place at the World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Hong Kong qualified for the World Cup at last, with a goal in stoppage time",
+      "aside": "It was offside on every camera except the one that counted.",
+      "earliest": 2042,
+      "latest": 2086,
+      "chance": 0.07,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "The team has never qualified and ranked 152nd in November 2026. That autumn it won a small new tournament for Southeast Asia, to which it had been invited as host.",
+      "sources": [
+        76
+      ]
+    },
+    {
+      "id": "HKG:screen",
+      "title": "The last picture house",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "The last commercial cinema in Kowloon showed its last film",
+      "aside": "The screening sold out, which the owner described as good news arriving late.",
+      "earliest": 2044,
+      "latest": 2084,
+      "chance": 0.27,
+      "needs": [],
+      "stops": [],
+      "today": "The city had 52 cinemas in January 2026 after about ten closures in a year, and takings had fallen by more than 15 percent.",
+      "sources": [
+        77
+      ]
+    },
+    {
+      "id": "HKG:checkpoint",
+      "title": "No more checkpoint",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Hong Kong and Shenzhen closed the last checkpoint between them",
+      "aside": "Guests at the ceremony were asked to bring their travel documents.",
+      "earliest": 2050,
+      "latest": 2090,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The city keeps a regulated border with the mainland. In October 2026 the crossing at Huanggang moved into a new hall on the Shenzhen side, where both checks are made. New rail lines, a law for the Northern Metropolis and a first five-year plan modelled on Beijing’s aim to shorten the trip further.",
+      "sources": [
+        3,
+        38,
+        52,
+        78,
+        68
+      ]
+    },
+    {
+      "id": "HKG:suffrage",
+      "title": "The ultimate aim",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Every adult in Hong Kong could vote for the chief executive, and most of them did",
+      "aside": "The Basic Law had named this as the ultimate aim and had been scrupulous about leaving it ultimate.",
+      "earliest": 2046,
+      "latest": 2099,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The Basic Law’s Article 45 names universal suffrage as the ultimate aim. In November 2026 5,640 people voted for the committee that chooses the city’s leader, out of 4.1 million registered voters.",
+      "sources": [
+        19,
+        2
+      ]
+    },
+    {
+      "id": "HKG:candles",
+      "title": "Candles in June",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Candles were lit in Hong Kong on the fourth of June, for the first time in generations with permission",
+      "aside": "Many of those who came had first met the date in a court record.",
+      "earliest": 2050,
+      "latest": 2099,
+      "chance": 0.4,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The alliance that held a candlelight vigil every year for the dead of 1989 disbanded in 2021, and three activists were sentenced in September 2026.",
+      "sources": [
+        43,
+        7
+      ]
+    },
+    {
+      "id": "HKG:bell",
+      "title": "A quiet stock exchange",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Hong Kong fell out of the world’s ten largest markets for new shares",
+      "aside": "The gong was auctioned and fetched more than the last company it had been struck for.",
+      "earliest": 2052,
+      "latest": 2092,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "boom"
+      ],
+      "today": "In the first nine months of 2026 the city was the world’s second market for new listings, with 116 companies raising HK$388.4 billion.",
+      "sources": [
+        62
+      ]
+    },
+    {
+      "id": "HKG:stilts",
+      "title": "Tai O moves uphill",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The families of Tai O moved uphill and left their waterfront to the tide",
+      "aside": "The village had been built to live with the sea, and for a very long time the arrangement had been respected by both sides.",
+      "earliest": 2058,
+      "latest": 2099,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The Observatory expects the sea to rise by 0.37 to 0.82 metres by 2100 on a middle path; sandbags went to Tai O and Lei Yue Mun before Typhoon Ragasa in 2025.",
+      "sources": [
+        79,
+        80
+      ]
+    },
+    {
+      "id": "HKG:six-million",
+      "title": "Fewer than six million",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "Hong Kong counted fewer than six million residents",
+      "aside": "The statisticians, who had once forecast more than eight, recorded that there were seats on the morning train.",
+      "earliest": 2060,
+      "latest": 2099,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "people",
+          "under": 6000000,
+          "first": true
+        }
+      ],
+      "today": "Women have 0.73 children on average, and deaths exceeded births by about 20,000 in 2025. Official projections still expect 8.19 million people in 2046, thanks to arrivals.",
+      "sources": [
+        81,
+        82,
+        83
+      ]
+    },
+    {
+      "id": "HKG:census",
+      "title": "The language at home",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The census found that more homes in Hong Kong spoke Mandarin than Cantonese",
+      "aside": "The result was read out in both languages, and the shorter speech was the one in Cantonese.",
+      "earliest": 2064,
+      "latest": 2100,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [],
+      "cycle": "Hong Kong census",
+      "today": "About 88 percent of residents used Cantonese as their usual language in 2021. Schools teach Mandarin, and a plan of 2026 would have pupils type Chinese through its sounds.",
+      "sources": [
+        48,
+        47,
+        3
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2025 Hong Kong legislative election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025_Hong_Kong_legislative_election&oldid=1386694946",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Beijing top official warns of people “politicising” Hong Kong fire",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/04/16/beijing-top-official-warns-of-people-politicising-tai-po-fire-to-stir-up-chaos-in-hong-kong",
+      "date": "2026-04-16"
+    },
+    {
+      "title": "Beijing praises record turnout in Hong Kong Election Committee race",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/23/beijing-praises-healthy-competition-as-thousands-vote-in-hong-kong-election-committee-race",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Hong Kong",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hong_Kong&oldid=1392646233",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "2020 Hong Kong national security law",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2020_Hong_Kong_national_security_law&oldid=1390863902",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Hong Kong leader John Lee avoids questions over 2027 election",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/22/hong-kong-leader-john-lee-avoids-question-over-2027-election-as-chinas-xi-praises-govt-work",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Wang Fuk Court fire",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wang_Fuk_Court_fire&oldid=1390507295",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "2026 in Hong Kong",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Hong_Kong&oldid=1388829409",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Hong Kong Police Force",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hong_Kong_Police_Force&oldid=1389524157",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Registration of Same-sex Partnerships Bill",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Registration_of_Same-sex_Partnerships_Bill&oldid=1392706409",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Hong Kong government adds HK$5b to national security fund",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/05/19/hong-kong-govt-adds-hk5-billion-to-national-security-fund-third-allocation-since-2020",
+      "date": "2026-05-19"
+    },
+    {
+      "title": "125 arrested in crackdown on triad-run lunchbox racket, illegal gambling dens",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/07/07/125-arrested-in-police-crackdown-on-triad-run-lunchbox-racket-illegal-gambling-dens",
+      "date": "2026-07-07"
+    },
+    {
+      "title": "Hong Kong Garrison",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hong_Kong_Garrison&oldid=1389209805",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Democratic Alliance for the Betterment and Progress of Hong Kong",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Democratic_Alliance_for_the_Betterment_and_Progress_of_Hong_Kong&oldid=1388968113",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Hong Kong Federation of Trade Unions",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hong_Kong_Federation_of_Trade_Unions&oldid=1388969906",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Business and Professionals Alliance for Hong Kong",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Business_and_Professionals_Alliance_for_Hong_Kong&oldid=1389015127",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Top court upholds law criminalising calls to boycott Hong Kong elections",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/06/17/breaking-top-court-upholds-law-criminalising-calls-to-boycott-hong-kong-elections",
+      "date": "2026-06-17"
+    },
+    {
+      "title": "Hong Kong 47: top court hears appeal bids by 11 jailed democrats",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/10/hong-kong-47-top-court-hears-appeal-bids-by-11-jailed-democrats",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "New Zealand judge Terence Arnold appointed to Hong Kong’s Court of Final Appeal",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/10/17/new-zealand-judge-terence-arnold-appointed-to-hong-kongs-court-of-final-appeal",
+      "date": "2026-10-17"
+    },
+    {
+      "title": "Hong Kong Basic Law",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hong_Kong_Basic_Law&oldid=1388471669",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Heung Yee Kuk",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Heung_Yee_Kuk&oldid=1368392548",
+      "date": "2026-08-08"
+    },
+    {
+      "title": "Small House Policy",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Small_House_Policy&oldid=1391618181",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Explainer: Hong Kong’s national security crackdown – month 77",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/08/explainer-hong-kongs-national-security-crackdown-month-77",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Hong Kong’s opposition Democratic Party to disband",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2025/12/14/breaking-hong-kongs-opposition-democratic-party-commits-to-disband",
+      "date": "2025-12-14"
+    },
+    {
+      "title": "Timeline: over 60 Hong Kong civil society groups disband amid security law",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/02/19/explainer-over-50-groups-gone-in-11-months-how-hong-kongs-pro-democracy-forces-crumbled",
+      "date": "2026-02-19"
+    },
+    {
+      "title": "2019–2020 Hong Kong protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2019%E2%80%932020_Hong_Kong_protests&oldid=1390046948",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Hong Kong Democracy Council",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hong_Kong_Democracy_Council&oldid=1383282911",
+      "date": "2026-11-01"
+    },
+    {
+      "title": "Two UK-Chinese dual nationals convicted of spying on Hong Kong dissidents",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/05/08/2-uk-chinese-dual-nationals-convicted-of-spying-on-hong-kong-dissidents",
+      "date": "2026-05-08"
+    },
+    {
+      "title": "Public perception of press freedom hits record low in journalists’ survey",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/10/hong-kong-press-freedom-index-hits-record-low-among-public-journalists-group-finds",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Pro-Beijing press group accuses journalists’ union of exploiting Tai Po fire in press freedom report",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/11/pro-beijing-press-group-accuses-journalists-union-of-exploiting-tai-po-fire-in-press-freedom-report",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Explainer: How remembering Hong Kong’s deadly Tai Po fire became a “national security matter”",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/07/explainer-how-remembering-hong-kongs-deadly-tai-po-fire-became-a-national-security-matter",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Hong Kong domestic workers rally for HK$6,172 wage and regulated working hours",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/21/intl-migrants-day-hong-kong-domestic-workers-rally-for-hk6172-living-wage-and-regulated-working-hours",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Activists call for Hong Kong-based training under planned domestic carer scheme",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/10/16/migrant-worker-groups-urge-higher-pay-and-local-training-for-proposed-domestic-carer-scheme",
+      "date": "2026-10-16"
+    },
+    {
+      "title": "Hong Kong court orders activist to pay legal costs over dropped San Tin judicial review",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/24/hong-kong-court-orders-activist-eddie-tse-to-pay-govt-legal-fees-over-dropped-san-tin-technopole-challenge",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "“Soft resistance” may arise during Hong Kong development, official warns",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2025/06/24/soft-resistance-may-arise-during-hong-kong-development-official-warns",
+      "date": "2025-06-24"
+    },
+    {
+      "title": "Hong Kong civic groups urge government to roll out heat action plan by next summer",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/09/over-a-dozen-groups-call-for-hong-kong-heat-action-plan-after-study-links-over-3000-deaths-to-high-temperatures",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Why Hong Kong’s Northern Metropolis shifted focus from hi-tech to higher ed",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/02/technopole-to-university-towns-why-hong-kongs-northern-metropolis-shifted-focus-from-hi-tech-to-higher-ed",
+      "date": "2026-11-02"
+    },
+    {
+      "title": "Triad (organised crime)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Triad_(organised_crime)&oldid=1389720274",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Huanggang Port",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Huanggang_Port&oldid=1383883298",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "US ends its state of emergency over Hong Kong security threat",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/07/19/us-ends-its-state-of-emergency-over-hong-kong-security-threat",
+      "date": "2026-07-19"
+    },
+    {
+      "title": "All defendants in San Po Kong subversion case intend to plead guilty",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/13/all-five-defendants-in-san-po-kong-subversion-case-intend-to-plead-guilty-court-hears",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Explainer: Hong Kong’s national security crackdown – month 72",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/07/05/explainer-hong-kongs-national-security-crackdown-month-72",
+      "date": "2026-07-05"
+    },
+    {
+      "title": "Hong Kong logs budget surplus, ending three years of deficit",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/02/25/breaking-kong-logs-hk51-billion-surplus-ending-three-years-of-deficit",
+      "date": "2026-02-25"
+    },
+    {
+      "title": "Hong Kong’s largest teachers’ union officially dissolves after 53 years",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/03/27/hong-kongs-largest-teachers-union-officially-dissolves-after-53-years",
+      "date": "2026-03-27"
+    },
+    {
+      "title": "Hong Kong indie bookshop Hunter Bookstore to close on Jan 31, vows to return",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/17/hong-kongs-hunter-bookstore-to-close-on-jan-31-amid-sector-wide-scrutiny",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Hong Kong authorities checking for “banned books” shipped from Taiwan, says Taiwanese official",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/07/24/hong-kong-authorities-checking-for-banned-books-shipped-from-taiwan-says-taiwanese-official",
+      "date": "2026-07-24"
+    },
+    {
+      "title": "Hong Kong security chief hits back at wanted activist’s Washington Post op-ed",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/20/hong-kong-security-chief-hits-out-at-the-washington-post-over-scaremongering-op-ed-by-wanted-activist",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Hong Kong school principal apologises for unapproved ban on Cantonese",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/09/21/cantonese-is-strictly-forbidden-hong-kong-school-principal-apologises-after-unapproved-language-ban-sparks-outrage",
+      "date": "2026-09-21"
+    },
+    {
+      "title": "Hong Kong government defends Mandarin Pinyin typing for primary students",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/11/education-bureau-defends-plan-to-teach-primary-pupils-mandarin-pinyin-typing",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "Hong Kong to set up firm to help with renovations, criminalise bid-rigging",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/10/29/tai-po-fire-hong-kong-govt-to-set-up-company-to-assist-owners-with-building-renovations-criminalise-bid-rigging",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Takeaways from the independent probe into the Tai Po fire",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/09/main-culprits-ignored-complaints-and-needed-reforms-takeaways-from-the-independent-probe-into-the-tai-po-fire",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Tai Po fire: three government officers named in probe transferred to successor housing body",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/22/tai-po-fire-3-govt-officers-named-in-probe-transferred-to-successor-housing-body",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Hong Kong lawmakers pass bill to streamline Northern Metropolis development",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/13/hong-kong-lawmakers-pass-bill-to-streamline-northern-metropolis-development",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Historic Hong Kong saucemaker to close after Northern Metropolis clearance",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/23/hkfp-lens-time-honoured-hong-kong-saucemaker-to-close-ceding-land-to-northern-metropolis-megaproject",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Government seeks HK$19.8b from legislature to fund early Ngau Tam Mei development",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/18/hong-kong-govt-seeks-hk19-8-billion-from-legislature-to-fund-early-ngau-tam-mei-development",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Hong Kong government will not appeal court ruling over Fanling Golf Course housing",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/09/24/hong-kong-govt-says-it-will-not-appeal-court-ruling-overturning-fanling-golf-course-housing-approval",
+      "date": "2026-09-24"
+    },
+    {
+      "title": "Hong Kong rejects 93 non-local worker applications under tighter hiring rules",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/10/22/hong-kong-rejects-93-non-local-worker-applications-under-tighter-fb-hiring-rules",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Crunch culture blamed for 15 worksite deaths this year",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/08/25/crunch-culture-and-tight-timelines-blamed-for-15-construction-site-deaths-this-year",
+      "date": "2026-08-25"
+    },
+    {
+      "title": "Hong Kong records GDP rise of over 5% in first three quarters",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/04/hong-kong-records-gdp-rise-of-over-5-in-first-three-quarters-marking-strongest-growth-in-5-years",
+      "date": "2026-11-04"
+    },
+    {
+      "title": "Hong Kong workers see real salary growth slow to 1.1% in post-pandemic low",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/09/28/hong-kong-workers-see-real-salary-growth-slow-to-1-1-in-post-pandemic-low",
+      "date": "2026-09-28"
+    },
+    {
+      "title": "70% of Hong Kong subdivided flats register for grace period under new law",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/10/29/70-of-hong-kong-subdivided-flats-register-for-grace-period-under-new-regulatory-system",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Hong Kong public rental housing waiting time edges up to 4.8 years",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/08/14/hong-kong-public-rental-housing-waiting-time-creeps-up-to-4-8-years",
+      "date": "2026-08-14"
+    },
+    {
+      "title": "Third Quarter Economic Report 2026",
+      "publisher": "Government of the Hong Kong SAR",
+      "url": "https://www.hkeconomy.gov.hk/en/pdf/er_26q3.pdf",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Man jailed for rioting during Yuen Long mob attacks gets six months off sentence",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/16/man-jailed-for-rioting-during-yuen-long-mob-attacks-gets-6-months-off-sentence-after-successful-appeal",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Recognition of same-sex unions in Hong Kong",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Recognition_of_same-sex_unions_in_Hong_Kong&oldid=1351415275",
+      "date": "2026-04-27"
+    },
+    {
+      "title": "Hong Kong’s same-sex partners bill: public reactions, LegCo debates, what’s next",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2025/08/03/explainer-hong-kong-same-sex-partners-bill-lgbtq-activists-reactions-lawmakers-debates-and-whats-next",
+      "date": "2025-08-03"
+    },
+    {
+      "title": "Hong Kong homes have shrunk in size by a quarter over three decades – think tank",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/06/24/quantity-illusion-think-tank-says-hong-kong-homes-have-shrunk-in-size-by-a-quarter-over-3-decades",
+      "date": "2026-06-24"
+    },
+    {
+      "title": "Why Hong Kong’s pivot from coal to gas could cloud its 2050 climate goal",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/21/powering-hong-kong-why-the-citys-pivot-from-one-fossil-fuel-to-another-could-cloud-its-2050-climate-goal",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Hong Kong gazettes cross-border rail scheme linking Hung Shui Kiu to Qianhai",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/12/hong-kong-gazettes-cross-border-rail-scheme-linking-hung-shui-kiu-to-shenzhens-qianhai-by-2035",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Hong Kong rules out official Tai Po fire memorial, announces new victim grants",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/24/hong-kong-government-rules-out-official-tai-po-fire-memorial-announces-hk630-million-in-new-victim-grants",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Catholic mass honours 168 Tai Po fire victims on anniversary eve",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/26/in-pictures-hundreds-gather-for-catholic-memorial-mass-on-eve-of-tai-po-fires-first-anniversary",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Covid gave Hong Kong’s pink dolphins their habitat back, but risk from cross-border ferries has returned, says WWF",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2023/02/14/covid-gave-hong-kongs-pink-dolphins-their-habitat-back-but-risk-from-cross-border-ferries-has-returned-says-wwf",
+      "date": "2023-02-14"
+    },
+    {
+      "title": "Lantau Tomorrow Vision",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lantau_Tomorrow_Vision&oldid=1391337778",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Hong Kong Star Ferry fares to rise by up to HK$1.80 from January",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/10/22/hong-kong-star-ferry-fares-to-rise-by-up-to-hk1-80-from-january",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "UK says 2019 Hong Kong protest convictions no barrier to BN(O) visas",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/11/12/hong-kong-2019-protest-prosecutions-no-barrier-to-bno-visa-route-uk-home-secretary-confirms",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Paul Chan defends plan to tap Exchange Fund for Northern Metropolis as “investment”",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/02/27/hong-kong-finance-chief-defends-plan-to-tap-into-exchange-fund-for-northern-metropolis-project-as-investment",
+      "date": "2026-02-27"
+    },
+    {
+      "title": "Hong Kong national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hong_Kong_national_football_team&oldid=1386623885",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Emperor Cinemas shuts Ma On Shan branch amid box office slump in Hong Kong",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/01/12/emperor-cinemas-shuts-ma-on-shan-branch-amid-box-office-slump-in-hong-kong",
+      "date": "2026-01-12"
+    },
+    {
+      "title": "Five-Year Plan: Hong Kong eyes boost in innovation spending, ratio of doctors",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/09/16/five-year-plan-hong-kong-eyes-boost-in-innovation-spending-ratio-of-doctors-to-population-among-other-targets",
+      "date": "2026-09-16"
+    },
+    {
+      "title": "Mean sea level projection for Hong Kong",
+      "publisher": "Hong Kong Observatory",
+      "url": "https://www.hko.gov.hk/en/climate_change/proj_hk_msl.htm",
+      "date": null
+    },
+    {
+      "title": "Typhoon Ragasa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Typhoon_Ragasa&oldid=1391228052",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Later marriages, fewer births: Hong Kong’s changing demographic landscape in 5 charts",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/14/later-marriages-fewer-births-hong-kongs-changing-demographic-landscape-in-5-charts",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Demographics of Hong Kong",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Demographics_of_Hong_Kong&oldid=1392610240",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Population and Household Projections",
+      "publisher": "Census and Statistics Department, Hong Kong",
+      "url": "https://www.censtatd.gov.hk/en/scode190.html",
+      "date": null
+    },
+    {
+      "title": "The Basic Law of the Hong Kong SAR, chapter I, article 5",
+      "publisher": "Hong Kong SAR Government",
+      "url": "https://www.basiclaw.gov.hk/en/basiclaw/chapter1.html",
+      "date": null
+    },
+    {
+      "title": "Tai Po fire: Probe clears ex-district councillor Peggy Wong of bid-rigging",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/10/30/evidence-insufficient-to-link-district-councillor-peggy-wong-to-wang-fuk-court-bid-rigging-inquiry-report-says",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Northern Metropolis: Hong Kong homes flattened for HK$224 billion high-tech hub",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/09/13/northern-metropolis-hong-kong-homes-flattened-for-hk224-billion-high-tech-hub",
+      "date": "2026-09-13"
+    },
+    {
+      "title": "‘Victim of forced labour’: Sri Lankan domestic worker who worked 18 hours a day awarded over HK$1.9m in civil suit",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/12/22/victim-of-forced-labour-sri-lankan-domestic-worker-who-worked-18-hours-a-day-awarded-over-hk1-9m-in-civil-suit",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Escalating crackdown on Hong Kong’s independent bookstores puts relationship with Taiwan publishers in spotlight",
+      "publisher": "Hong Kong Free Press",
+      "url": "https://hongkongfp.com/2026/08/17/escalating-crackdown-on-hong-kongs-independent-bookstores-puts-relationship-with-taiwan-publishers-in-spotlight",
+      "date": "2026-08-17"
+    },
+    {
+      "title": "One country, two systems",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=One_country,_two_systems&oldid=1391659663",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Hong Kong Journalists Association",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hong_Kong_Journalists_Association&oldid=1392684287",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Bamboo scaffolding",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bamboo_scaffolding&oldid=1331603020",
+      "date": "2026-01-07"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Same-sex partnerships: the file said that the court’s order had no answer. The bill fell by 71 votes to 14, the government said that it would not seek more time and would consider administrative measures, and a smaller loyal party voted for the bill.",
+      "DAB: a councillor’s part in the quarrel at Wang Fuk Court was mentioned without the inquiry’s other finding, that no evidence tied her to bid-rigging, and without her resignation.",
+      "Police: 427 arrests and 214 people charged by 1 October 2026, instead of 399 and 208 on 1 May.",
+      "United Kingdom: more than 230,000 visas granted and almost 170,000 people moved, instead of 187,000 visas.",
+      "United States: the 12.5 percent tariff was not in the source cited; it stays under the economy, and the sanctions now have their count, 39 of 48.",
+      "The occupation of 2014 was missing from the precedents of the political divide; added.",
+      "Triads: added what the security secretary said of triad members in repair tenders after the fire, and the joint task force.",
+      "Border: the new Huanggang crossing, open since October 2026 with both checks on the Shenzhen side, was missing.",
+      "Power to certify any crime as a security case: the source was a proposal; replaced by one that says it was enacted.",
+      "Homes a quarter smaller: true of new flats only. Growth of 5.1 percent covers nine months, and the 1.1 percent rise in pay comes from a survey of employers.",
+      "Exchange Fund: the HK$150 billion is a plan over two years, for other works too.",
+      "Words: going to court over access was in no source and is removed; the internet is outside the mainland’s filter but some censorship applies; customs’ power to seize books added.",
+      "Journalists’ union: founded in 1968; the security secretary’s attack on its standing in August 2026 added.",
+      "Added from the last weeks: a domestic worker’s award for forced labour, the ten-year sentence of November 2026, the cost of the Northern Metropolis, and Beijing’s statements about the years after 2047.",
+      "Chances lowered for the last bamboo scaffold, since opera theatres still use it, the train to Qianhai, the dolphins, the currency link and the World Cup. Three windows moved earlier. One flat aside rewritten."
+    ],
+    "unconfirmed": [
+      "Web search allowed one query only: late 2026 was read on the pages of Hong Kong Free Press and Wikipedia, so an event they do not mention may be missing.",
+      "Two thirds of the sources are one newspaper, Hong Kong Free Press, and no Chinese-language page was opened, so the loyal parties and the government are mostly read through its reports.",
+      "What the administrative measures for same-sex couples will be, or whether any was taken by December 2026, was not found.",
+      "The fall of the pink dolphins was reported in 2023, the number of police officers dates from 2023 and the FTU’s members from 2020.",
+      "The garrison’s size is an estimate of 10,000 to 12,000; the lower figure is used.",
+      "Triggers, restraints without a figure, weights, arms, shares, rungs, playbooks, tilt and chances are judgements. Suffrage and the June candles count only in runs where the city has become a democracy.",
+      "Links: when opened one at a time, 89 of the 92 addresses answered. Three Wikipedia pages (Huanggang Port; One country, two systems; Hong Kong Journalists Association) refused with “too many requests”; they were read the same day through the site’s own Wikipedia reader, at the revisions cited. The checker opens all addresses at once, and Hong Kong Free Press and Wikipedia then refuse some of them."
+    ]
+  }
+}

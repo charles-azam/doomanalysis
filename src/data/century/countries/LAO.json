@@ -1,0 +1,2152 @@
+{
+  "iso3": "LAO",
+  "name": "Laos",
+  "asOf": "2026-12-23",
+  "summary": "A one-party state of seven million people between China, Vietnam and Thailand, which sells river power to its neighbours and buys all its fuel from abroad. In 2026 the party kept its leader, changed prime minister in October, sent provincial officials and power company managers to prison for life, and saw the country leave the list of the least developed. Public debt is still high, prices rise by 7.7% a year, and hundreds of thousands of workers are in Thailand. Critics have been fined or have vanished, and one was found dead. The quarrels people do voice are about land, mines and rivers. The next tests are the party congress and election of 2031, and the bill for the dams.",
+  "government": {
+    "system": "One-party state led by the Lao People’s Revolutionary Party, under the constitution of 1991",
+    "since": 1975,
+    "lastElection": 2026,
+    "nextElection": 2031,
+    "everyYears": 5,
+    "rules": "LAO:lprp"
+  },
+  "blocs": [
+    {
+      "actor": "LAO:lprp",
+      "share": 0.966,
+      "year": 2026,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "LAO:lprp",
+      "name": "Lao People’s Revolutionary Party",
+      "short": "LPRP",
+      "kind": "party",
+      "base": "State employees, officers and village committees in every province; it claims to lead the whole multi-ethnic people",
+      "aim": "Keep its legal monopoly, manage the debt, and hand power to a generation that did not fight the war",
+      "status": "The only legal party. It took 169 of 175 seats in February 2026. Its twelfth congress re-elected Thongloun Sisoulith, born in 1945, as general secretary in January; he is also president and may serve two terms in that office.",
+      "since": 1955,
+      "weight": 10,
+      "arms": 0,
+      "size": {
+        "value": 421865,
+        "unit": "members",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "LAO:army",
+      "name": "Lao People’s Armed Forces",
+      "short": "Army",
+      "kind": "army",
+      "base": "Conscripts and officers from all provinces, with militias in the villages",
+      "aim": "Defend the party’s rule, draw training and weapons from China, Russia and Vietnam, and secure the mountains and borders",
+      "status": "An institution of the party under its defence commission, with about 30,000 active troops and a budget of 0.23% of GDP in 2024. In September 2026 it opened a pilot training centre at Ban Keun, run jointly with China. Foreign analysts ask whether it will become a Chinese base; both governments say that it is for training.",
+      "since": 1949,
+      "weight": 7,
+      "arms": 4,
+      "size": {
+        "value": 30000,
+        "unit": "active troops",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        3,
+        4,
+        5,
+        1,
+        66
+      ]
+    },
+    {
+      "id": "LAO:security",
+      "name": "Ministry of Public Security",
+      "short": "Public Security",
+      "kind": "institution",
+      "base": "Police and security officers in all provinces",
+      "aim": "Keep order, watch critics, and break up the drug and scam networks",
+      "status": "Says it arrested about 13,000 scam suspects from 31 countries in 2026. It also questions and fines people for posts that mock the police.",
+      "since": null,
+      "weight": 7,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "LAO:assembly",
+      "name": "National Assembly",
+      "short": "National Assembly",
+      "kind": "institution",
+      "base": "Voters of 18 constituencies, who choose among candidates approved in advance",
+      "aim": "Pass the party’s laws, and give a hearing to complaints about roads, prices, water and schools",
+      "status": "Supreme organ of the state on paper. Since October 2026 it is chaired by the former prime minister Sonexay Siphandone, who left the government for the post. An outspoken independent deputy, who had asked for corrupt officials to be punished, withdrew days before the election of February.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 175,
+        "unit": "seats, six of them held by independents",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        9,
+        2,
+        67
+      ]
+    },
+    {
+      "id": "LAO:inspectors",
+      "name": "State Inspection Authority and the party’s inspection committee",
+      "short": "Inspectors",
+      "kind": "institution",
+      "base": "The central leadership, which sends them into ministries, provinces and state companies",
+      "aim": "Recover stolen public money and discipline officials",
+      "status": "Active in 2026 in a wave of trials. One of its own former officials was sentenced to life in July in a bribery case.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        10,
+        11,
+        2
+      ]
+    },
+    {
+      "id": "LAO:provinces",
+      "name": "Provincial party committees and governments",
+      "short": "Provinces",
+      "kind": "regional government",
+      "base": "The 17 provinces and the capital, each with its own budget, land offices and permits",
+      "aim": "Keep control of land, mining permits and local revenue",
+      "status": "Only seven or eight of them collect enough to cover their spending. In July 2026 fifteen officials of Attapeu were convicted, ten of them for life.",
+      "since": null,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 18,
+        "unit": "provinces, the capital included",
+        "year": 2026,
+        "source": 12
+      },
+      "sources": [
+        12,
+        13,
+        8
+      ]
+    },
+    {
+      "id": "LAO:edl",
+      "name": "Électricité du Laos",
+      "short": "EDL",
+      "kind": "union or business",
+      "base": "The state, its owner, and nearly every household with a meter",
+      "aim": "Pay its creditors, repair the grid, and raise tariffs without anger",
+      "status": "Owns the domestic network and carries debts that the state may have to pay. The high-voltage grid went in 2020 to a company in which China Southern Power Grid has the majority. Courts jailed four former executives for life in July 2026 and two more in November. Electricity cost 28% more in November than a year before.",
+      "since": 1959,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        14,
+        10,
+        15,
+        16,
+        69
+      ]
+    },
+    {
+      "id": "LAO:front",
+      "name": "Lao Front for National Development",
+      "short": "Lao Front",
+      "kind": "movement",
+      "base": "All ethnic groups and religions, by statute",
+      "aim": "Bind ethnic groups and churches to the party, and screen them",
+      "status": "The largest mass organisation of the party. It may nominate candidates for the assembly, and it decides which Protestant churches are recognised.",
+      "since": 1979,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        17,
+        2,
+        18,
+        1
+      ]
+    },
+    {
+      "id": "LAO:unions",
+      "name": "Lao Federation of Trade Unions",
+      "short": "Trade unions",
+      "kind": "union or business",
+      "base": "Wage earners in state firms, factories and offices",
+      "aim": "Represent workers inside the system",
+      "status": "The only legal federation, tied to the party, with officers paid by the state. In the wage talks of 2026 the highest request was 4.1 million kip a month; the government settled on 3.4 million, about 150 dollars, from January 2027.",
+      "since": 1956,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "LAO:sangha",
+      "name": "Lao United Buddhists Association",
+      "short": "Buddhist sangha",
+      "kind": "religious body",
+      "base": "Monks, novices and the lay people of the temples, mostly in the lowlands",
+      "aim": "Keep the temples alive and stay on good terms with the state",
+      "status": "Created after 1975, when the old hierarchy was abolished and party appointees took the main posts. The party still oversees the training of monks.",
+      "since": 1975,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        21,
+        18
+      ]
+    },
+    {
+      "id": "LAO:lec",
+      "name": "Lao Evangelical Church",
+      "short": "Evangelical Church",
+      "kind": "religious body",
+      "base": "Protestants, many of them in Khmu, Brou, Hmong and Yao villages, and others in the towns",
+      "aim": "Worship openly, register house churches, and protect rural pastors",
+      "status": "One of the three recognised churches, with an estimated 200,000 members. In the towns it works in the open. In some villages officials have broken up services, most recently documented in 2024.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 200000,
+        "unit": "members, estimate",
+        "year": 2021,
+        "source": 18
+      },
+      "sources": [
+        18,
+        22
+      ]
+    },
+    {
+      "id": "LAO:chaofa",
+      "name": "ChaoFa groups of the Phou Bia mountains",
+      "short": "ChaoFa",
+      "kind": "armed group",
+      "base": "Descendants of fighters of the 1960s and 1970s hiding in Xaisomboun; it claims to speak for the Hmong who never surrendered",
+      "aim": "Survive, stop the military operations, and win recognition or safe passage abroad",
+      "status": "Small bands with rifles from the Vietnam war, described by visitors as hungry and ill. A support organisation abroad alleges 67 deaths and some 200 arrests between May and August 2025. The state calls them bandits.",
+      "since": 1975,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        23
+      ]
+    },
+    {
+      "id": "LAO:exiles",
+      "name": "Alliance for Democracy in Laos and other exile groups",
+      "short": "Exile democrats",
+      "kind": "movement",
+      "base": "Lao activists in Thailand, France and other countries, with a large online audience at home",
+      "aim": "Multiparty elections, and an account of those who disappeared",
+      "status": "No legal existence inside Laos. One member vanished in February 2024, another critic was stabbed in France in June 2025 and survived, and a third, who was seeking asylum, vanished in Thailand in September 2026.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        24,
+        25,
+        26,
+        68,
+        67
+      ]
+    },
+    {
+      "id": "LAO:zone4",
+      "name": "Zone 4 Association",
+      "short": "Zone 4 Association",
+      "kind": "community organisation",
+      "base": "It says it represents residents along the Nam Vaen and Nam Xam rivers in Houaphanh",
+      "aim": "Have the rare earth mine inspected by the central government and the two rivers made safe",
+      "status": "Known by its Facebook page. It welcomed the suspension of the mine in November 2026 and asked the central government to inspect it. Its claim that the company broke pollution limits has not been verified.",
+      "since": null,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        27,
+        28
+      ]
+    },
+    {
+      "id": "LAO:rare-earth",
+      "name": "Laos-China Northern Rare Earth Development 2",
+      "short": "Rare earth company",
+      "kind": "union or business",
+      "base": "Its Chinese investors; it works with permits from the province and the central government",
+      "aim": "Reopen the mine in Xam Neua",
+      "status": "Suspended on 13 November 2026 after its ponds gave way, the third spill reported there since 2024. It says that the water was not chemical waste and has compensated two families.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        28,
+        27
+      ]
+    },
+    {
+      "id": "LAO:ck-power",
+      "name": "CK Power",
+      "short": "CK Power",
+      "kind": "union or business",
+      "base": "Thai shareholders and the Thai grid, which buys the electricity",
+      "aim": "Finish the Luang Prabang dam and start selling power in 2030",
+      "status": "Holds half of the five-billion-dollar dam 25 kilometres above Luang Prabang, more than 72% built in July 2026. Twenty-two villages and about 7,000 people are affected.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        29,
+        30
+      ]
+    },
+    {
+      "id": "LAO:kings-romans",
+      "name": "Kings Romans Group",
+      "short": "Kings Romans",
+      "kind": "union or business",
+      "base": "Investors and visitors from China",
+      "aim": "Keep its zone on the Mekong open and its lease intact",
+      "status": "Holds a 99-year lease signed in 2007 for the Golden Triangle zone. The United States put it under sanctions in 2018 as a criminal organisation. Its owner denied this and said that the company helps the government to fight crime.",
+      "since": 2007,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        31,
+        6
+      ]
+    },
+    {
+      "id": "LAO:syndicates",
+      "name": "Scam and drug syndicates of the Golden Triangle",
+      "short": "Syndicates",
+      "kind": "criminal group",
+      "base": "Chinese-run fraud rings and Myanmar drug producers, with the drivers and, according to local sources, the police officers they pay",
+      "aim": "Protect their compounds, routes and money",
+      "status": "More than 2,000 people were arrested in Bokeo in raids from 7 to 10 December 2026, and sources spoke of bribes offered for their release. In May 2025 gunmen took army posts in the province; the press linked them to drug networks.",
+      "since": null,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        6,
+        32,
+        33,
+        23
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "LAO:one-party",
+      "title": "One party, and those who speak against it",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The party and its security services",
+          "actors": [
+            "LAO:lprp",
+            "LAO:security",
+            "LAO:front"
+          ]
+        },
+        {
+          "name": "Critics at home, online and in exile",
+          "actors": [
+            "LAO:exiles"
+          ]
+        }
+      ],
+      "about": "There is no legal opposition, no independent press and no independent civil society. Criticism has moved to Facebook and TikTok, where people complain about roads, prices, the police and the families at the top. Some are made to apologise, some are fined, some disappear. When an outspoken independent deputy left the election of February 2026, disappointed voters said so online, which is rare. In February 2026 a well-known online critic was found dead four days after his family reported him missing; a rights group says that soldiers had arrested him. The government denies a part in such cases and has published no findings.",
+      "regions": [
+        "Vientiane",
+        "Savannakhet",
+        "Champasak",
+        "Lao communities in Thailand and France"
+      ],
+      "since": 1975,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Communist Party of Vietnam",
+          "iso3": "VNM",
+          "side": 0,
+          "how": "The sister party to which the Lao party remains closest, founded from the same Indochinese movement",
+          "source": 1
+        },
+        {
+          "who": "China",
+          "iso3": "CHN",
+          "side": 0,
+          "how": "Runs a training centre and joint exercises with the Lao army",
+          "source": 4
+        },
+        {
+          "who": "United Nations experts on disappearances",
+          "iso3": null,
+          "side": 1,
+          "how": "Keep nine unsolved cases open and question the government about them",
+          "source": 35
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1975,
+          "what": "After months of protests in Vientiane and military pressure, the king was made to abdicate and the party took all power.",
+          "source": 1
+        },
+        {
+          "year": 2012,
+          "what": "A respected community leader was stopped at a police checkpoint in Vientiane, driven away and never seen again.",
+          "source": 35
+        },
+        {
+          "year": 2023,
+          "what": "A gunman shot and badly wounded an online critic in Vientiane. An exiled activist was killed in Thailand weeks later.",
+          "source": 24
+        },
+        {
+          "year": 2025,
+          "what": "An exiled critic was stabbed in the French city of Pau and survived. Prosecutors spoke of an attempted assassination and had not established a political motive.",
+          "source": 68
+        },
+        {
+          "year": 2026,
+          "what": "An online critic of corruption was found dead by a road outside the capital. His family says there was no autopsy.",
+          "source": 24
+        },
+        {
+          "year": 2026,
+          "what": "An independent deputy known for attacking corruption withdrew days before the election. She gave personal reasons; a rights group believed that she had been pressed.",
+          "source": 67
+        }
+      ],
+      "triggers": [
+        "A death in custody filmed and shared",
+        "A sharp fall of the kip with empty fuel stations",
+        "A scandal that touches one of the ruling families",
+        "Mass return of workers from Thailand"
+      ],
+      "restraints": [
+        "No organisation inside the country can call a march",
+        "Party committees reach every village",
+        "Those who are most dissatisfied can cross the Mekong and find work",
+        "Poverty fell from 46% to 15% in about thirty years"
+      ],
+      "settlement": "An independent inquiry into the disappearances, a law that protects criticism, and elections with candidates the party has not approved.",
+      "rupture": "Prices jump, crowds gather in Vientiane for the first time since 1975, and the security services are told to fire.",
+      "share": 0.26,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.2,
+            "campaign": 0.35,
+            "repress": 0.45
+          },
+          "high": {
+            "bargain": 0.15,
+            "campaign": 0.12,
+            "repress": 0.7,
+            "settle": 0.03
+          },
+          "because": "It answers complaints about roads or prices through the assembly and its own media, and answers complaints about itself with summonses. No attack on a critic in Laos or a neighbouring country has led to a trial."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.05,
+            "campaign": 0.75,
+            "protest": 0.05,
+            "split": 0.15
+          },
+          "high": {
+            "bargain": 0.05,
+            "campaign": 0.55,
+            "protest": 0.25,
+            "split": 0.15
+          },
+          "because": "Its groups live abroad and work through videos, petitions and meetings at the United Nations. Protests inside Laos have been rare and short."
+        }
+      ],
+      "sources": [
+        34,
+        24,
+        25,
+        35,
+        7,
+        26,
+        67,
+        68,
+        64
+      ]
+    },
+    {
+      "id": "LAO:inside-party",
+      "title": "Inside the party: the courts, the families and the handover of 2031",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The central leadership and its inspectors",
+          "actors": [
+            "LAO:lprp",
+            "LAO:inspectors"
+          ]
+        },
+        {
+          "name": "Networks in the provinces and state companies",
+          "actors": [
+            "LAO:provinces",
+            "LAO:edl"
+          ]
+        }
+      ],
+      "about": "Power passes through a few families and through provincial networks that hold land, permits and contracts. A quarter of an earlier central committee was tied by birth or marriage to the founders. The leadership now sends officials to prison for life, wants more tax from the provinces and tells them to stop illegal mines. Senior officials must now declare what they own; in the finance ministry 74 of 239 had not done so by December. The same party must choose a new president by 2031, when the present one reaches the limit of two terms. The posts went round again in October 2026: a diplomat became prime minister, and the son of a former president moved to the assembly.",
+      "regions": [
+        "Vientiane",
+        "Attapeu",
+        "Champasak",
+        "Luang Namtha",
+        "Savannakhet"
+      ],
+      "since": null,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Vietnam",
+          "iso3": "VNM",
+          "side": 0,
+          "how": "Agreed in August 2026 to share methods and databases with the Lao inspectors",
+          "source": 11
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2014,
+          "what": "The defence minister and other officials died when an air force plane crashed in Xieng Khouang, and their posts had to be refilled at once.",
+          "source": 3
+        },
+        {
+          "year": 2022,
+          "what": "In the middle of a debt and price crisis the prime minister stepped down after less than two years.",
+          "source": 9
+        },
+        {
+          "year": 2026,
+          "what": "Courts in Vientiane and Attapeu gave life sentences to at least twenty people, among them a former inspector, bankers and managers of the power company.",
+          "source": 11
+        },
+        {
+          "year": 2026,
+          "what": "Two months after the death of the assembly’s president, all 158 deputies present voted for a new prime minister.",
+          "source": 9
+        }
+      ],
+      "triggers": [
+        "A trial that reaches a member of the politburo",
+        "No agreed successor before the congress of 2031",
+        "A default of the power company",
+        "China and Vietnam backing different candidates"
+      ],
+      "restraints": [
+        "The habit of settling names before a congress",
+        "The army answers to a commission led by the general secretary",
+        "Posts are shared among the main families and regions",
+        "Two powerful neighbours want calm"
+      ],
+      "settlement": "An orderly congress, published assets for senior officials, and a fixed share of revenue for the provinces.",
+      "rupture": "Two lists reach the congress, arrests begin on both sides, and army commanders are asked which one they obey.",
+      "share": 0.28,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.3,
+            "repress": 0.2,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.35,
+            "campaign": 0.15,
+            "repress": 0.4,
+            "split": 0.05,
+            "settle": 0.05
+          },
+          "because": "It prefers a resignation or a new post to an open quarrel, as in 2022 and October 2026, and uses the courts on officials below the top rank."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.75,
+            "campaign": 0.15,
+            "split": 0.1
+          },
+          "high": {
+            "bargain": 0.6,
+            "campaign": 0.12,
+            "split": 0.25,
+            "arm": 0.03
+          },
+          "because": "Provincial networks bend, pay back part of the money and wait. Open defiance of the centre has not been seen."
+        }
+      ],
+      "sources": [
+        1,
+        9,
+        10,
+        13,
+        11,
+        8,
+        12,
+        26,
+        2,
+        69,
+        47
+      ]
+    },
+    {
+      "id": "LAO:phou-bia",
+      "title": "Phou Bia: the army and the last ChaoFa groups",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The army and the provincial authorities",
+          "actors": [
+            "LAO:army",
+            "LAO:provinces"
+          ]
+        },
+        {
+          "name": "The ChaoFa groups in the mountains",
+          "actors": [
+            "LAO:chaofa"
+          ]
+        }
+      ],
+      "about": "During the war of the 1960s and 1970s a Hmong general led an army paid by the United States. After 1975 tens of thousands of Hmong fled to Thailand or were sent to camps, where many died, and thousands more went into the mountains around Phou Bia. The grandchildren of some of them are still there. Most Hmong citizens live in towns and villages like everyone else. The mountain has been ringed with military posts since Xaisomboun became a province in 2013. Outsiders are kept away, so the claims of each side cannot be checked.",
+      "regions": [
+        "Xaisomboun",
+        "Xieng Khouang",
+        "Bolikhamxay"
+      ],
+      "since": 1975,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Vietnam",
+          "iso3": "VNM",
+          "side": 0,
+          "how": "Its forces reportedly helped in an operation near Phou Bia in 2016",
+          "source": 23
+        },
+        {
+          "who": "Unrepresented Nations and Peoples Organization",
+          "iso3": null,
+          "side": 1,
+          "how": "Publishes reports of deaths, arrests and hunger, and lobbies the United Nations",
+          "source": 23
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1977,
+          "what": "A party newspaper promised to hunt down those who had worked with the Americans, and their families.",
+          "source": 2
+        },
+        {
+          "year": 2009,
+          "what": "Thailand sent about 4,500 Hmong refugees back to Laos against the advice of the United Nations.",
+          "source": 23
+        },
+        {
+          "year": 2020,
+          "what": "A government soldier was shot dead on patrol.",
+          "source": 23
+        },
+        {
+          "year": 2021,
+          "what": "A clash in Thathom district killed one armed man, and troops were sent to find the others.",
+          "source": 23
+        },
+        {
+          "year": 2025,
+          "what": "A support organisation abroad alleged a lockdown of Hmong communities, about 200 arrests and 67 deaths in three months.",
+          "source": 23
+        }
+      ],
+      "triggers": [
+        "A soldier or a road worker killed in the forest",
+        "New mines or a tourist road on the mountain",
+        "A video of dead civilians",
+        "Hunger after a failed harvest"
+      ],
+      "restraints": [
+        "The groups are few, hungry and badly armed",
+        "The government does not want the subject discussed",
+        "Most Hmong live in towns and villages and take no part",
+        "Attempts to prepare an uprising from abroad ended in 2007"
+      ],
+      "settlement": "A written guarantee, observed by the United Nations, that families who come down will not be punished, with land and papers.",
+      "rupture": "An operation kills many civilians, young men join the bands, and money for weapons arrives from abroad.",
+      "share": 0.15,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.15,
+            "campaign": 0.15,
+            "repress": 0.6,
+            "fight": 0.1
+          },
+          "high": {
+            "bargain": 0.05,
+            "repress": 0.55,
+            "fight": 0.4
+          },
+          "because": "It alternates resettlement of those who surrender with patrols and shelling of those who do not, and speaks only of bandits."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.45,
+            "split": 0.15,
+            "arm": 0.1
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.3,
+            "split": 0.15,
+            "arm": 0.15,
+            "fight": 0.2
+          },
+          "because": "It hides and appeals to the outside world. Its attacks since 2003 have been few and small."
+        }
+      ],
+      "sources": [
+        23,
+        2,
+        36
+      ]
+    },
+    {
+      "id": "LAO:golden-triangle",
+      "title": "The state and the syndicates of the Golden Triangle",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Police, army and the prosecutors",
+          "actors": [
+            "LAO:security",
+            "LAO:army"
+          ]
+        },
+        {
+          "name": "The zone’s owners and the syndicates around them",
+          "actors": [
+            "LAO:kings-romans",
+            "LAO:syndicates"
+          ]
+        }
+      ],
+      "about": "Bokeo has a private town on the Mekong where clocks show Beijing time. It lives on casinos. Fraud centres have worked there with people held against their will, and drugs from Myanmar pass close by. For years the Lao police had little control over what happened inside. Under pressure from Beijing the police now raid the zone: about 13,000 arrests across the country in 2026, more than 2,000 of them here in four days of December. The lease still has eighty years to run, and police officers themselves say that colleagues are paid to look away.",
+      "regions": [
+        "Bokeo",
+        "Luang Namtha",
+        "Savannakhet",
+        "Vientiane"
+      ],
+      "since": 2007,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "China",
+          "iso3": "CHN",
+          "side": 0,
+          "how": "Gives leads, sends police to watch the raids and takes back its citizens for trial",
+          "source": 6
+        },
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Sanctions on the zone’s owner since 2018 and on a Lao internet company since December 2026",
+          "source": 33
+        },
+        {
+          "who": "Drug producers in Myanmar",
+          "iso3": "MMR",
+          "side": 1,
+          "how": "Move methamphetamine through Bokeo; a Thai official suspected them of the attack of 2025",
+          "source": 32
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "The United States named the zone’s owner as the head of a criminal organisation. He denied it, and the building went on.",
+          "source": 31
+        },
+        {
+          "year": 2025,
+          "what": "After a seizure of more than 20 million pills, gunmen took three of four army posts in Pak Tha. At least five soldiers were reported killed.",
+          "source": 32
+        },
+        {
+          "year": 2026,
+          "what": "The largest mass arrest in the country’s history: more than 2,000 people in the zone in four days.",
+          "source": 6
+        }
+      ],
+      "triggers": [
+        "A very large drug seizure",
+        "An attempt to cancel the lease",
+        "Syndicates expelled from Cambodia and Myanmar arriving together",
+        "The murder of an official"
+      ],
+      "restraints": [
+        "The syndicates want business, not territory",
+        "China can close the border and the bank accounts",
+        "Bribes are cheaper than guns",
+        "The province lives partly on the zone"
+      ],
+      "settlement": "The lease cancelled or rewritten, Lao police and courts inside the zone, and joint control of the river with Thailand.",
+      "rupture": "Gunmen from across the river defend the compounds, the army answers with heavy weapons, and trade on the Mekong stops.",
+      "share": 0.17,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.2,
+            "repress": 0.4,
+            "fight": 0.05
+          },
+          "high": {
+            "bargain": 0.12,
+            "campaign": 0.08,
+            "repress": 0.6,
+            "fight": 0.2
+          },
+          "because": "It raids hardest when Beijing shares names, as in December 2026. In May an inspection by the zone’s own police had reported no fraud at all."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.7,
+            "split": 0.15,
+            "arm": 0.12,
+            "fight": 0.03
+          },
+          "high": {
+            "bargain": 0.45,
+            "split": 0.2,
+            "arm": 0.2,
+            "fight": 0.15
+          },
+          "because": "Fraud rings pay, move or scatter when raided. The attack of May 2025 showed that some drug networks shoot back."
+        }
+      ],
+      "sources": [
+        6,
+        31,
+        32,
+        33,
+        37,
+        8
+      ]
+    },
+    {
+      "id": "LAO:land-rivers",
+      "title": "Land and rivers: villages against dams and mines",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Concession holders and the offices that license them",
+          "actors": [
+            "LAO:ck-power",
+            "LAO:rare-earth",
+            "LAO:provinces",
+            "LAO:edl"
+          ]
+        },
+        {
+          "name": "Villagers and those who speak for them",
+          "actors": [
+            "LAO:zone4",
+            "LAO:exiles"
+          ]
+        }
+      ],
+      "about": "The state leases land and rivers for dams, mines and plantations. The gains go to the treasury and to buyers abroad; the villages that move get new houses, rice for three years and a promise of fields. In 2026 mine ponds burst in Houaphanh, the river at Vang Vieng ran with mud from mines, and arsenic slightly above the limit was measured in the Mekong at Vientiane, where the authorities say that tap water is safe. More than a hundred dams stand on the tributaries and two more large ones are being built on the main river. The survivors of the collapse of 2018 were due their last payment eight years later.",
+      "regions": [
+        "Houaphanh",
+        "Luang Prabang",
+        "Oudomxay",
+        "Attapeu",
+        "Khammouane",
+        "Xaisomboun"
+      ],
+      "since": null,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Chinese mining investors",
+          "iso3": "CHN",
+          "side": 0,
+          "how": "Finance the rare earth and potash mines",
+          "source": 28
+        },
+        {
+          "who": "Thai power companies and the Thai grid",
+          "iso3": "THA",
+          "side": 0,
+          "how": "Own much of the new Mekong dams and buy most of their electricity",
+          "source": 29
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "A dam under construction in Attapeu gave way at night. 49 people were confirmed dead, 22 are missing and thousands lost their homes.",
+          "source": 39
+        },
+        {
+          "year": 2024,
+          "what": "Four villagers in Xieng Khouang were arrested at a peaceful protest over land claimed by a timber company.",
+          "source": 22
+        },
+        {
+          "year": 2026,
+          "what": "Two ponds of a rare earth mine gave way above eighteen villages. The mine was suspended after eleven days, after villagers had reported dead fish and cattle.",
+          "source": 28
+        }
+      ],
+      "triggers": [
+        "Another dam failure",
+        "Poisoned drinking water in Vientiane",
+        "A mine reopened without published tests",
+        "Families moved before their new land is ready"
+      ],
+      "restraints": [
+        "Villagers fear arrest and rarely act beyond their district",
+        "Foreign aid groups need approval before they help a Lao association",
+        "Companies often pay something",
+        "The assembly and the president now criticise illegal mines aloud"
+      ],
+      "settlement": "Public water tests, consent before a concession, and a share of dam income for the villages that moved.",
+      "rupture": "A burst dam or a poisoned river brings several districts onto the roads at once, and the police shoot.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.25,
+            "repress": 0.2
+          },
+          "high": {
+            "bargain": 0.35,
+            "campaign": 0.1,
+            "repress": 0.45,
+            "settle": 0.1
+          },
+          "because": "It first says that the water is safe, then pays the nearest families, then suspends the site when animals die and the news spreads."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.45,
+            "protest": 0.1
+          },
+          "high": {
+            "bargain": 0.25,
+            "campaign": 0.35,
+            "protest": 0.35,
+            "settle": 0.05
+          },
+          "because": "Residents post photographs, refuse the official results and have had the water tested themselves. Four who protested over land in 2024 were arrested."
+        }
+      ],
+      "sources": [
+        28,
+        27,
+        38,
+        30,
+        29,
+        39,
+        22,
+        40,
+        8,
+        41
+      ]
+    },
+    {
+      "id": "LAO:churches",
+      "title": "House churches and village authorities",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Village and district authorities",
+          "actors": [
+            "LAO:front",
+            "LAO:provinces"
+          ]
+        },
+        {
+          "name": "Protestant congregations",
+          "actors": [
+            "LAO:lec"
+          ]
+        }
+      ],
+      "about": "Christianity has grown fast in upland villages. The law allows it and requires groups to register under a recognised church. Some village authorities have closed services all the same, and in 2024 officials in one village destroyed a house church and burned its books. In the towns churches are open. Buddhist temples, which are also supervised by the state, mostly stay out of the quarrel.",
+      "regions": [
+        "Savannakhet",
+        "Oudomxay"
+      ],
+      "since": null,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1979,
+          "what": "A thousand Buddhist monks were reported to be in re-education camps, and the head of the order, aged 87, crossed the Mekong on a raft.",
+          "source": 21
+        },
+        {
+          "year": 2005,
+          "what": "The government closed a Protestant church in Savannakhet.",
+          "source": 18
+        },
+        {
+          "year": 2024,
+          "what": "Officials destroyed a house church in Savannakhet in February. In July two unknown men shot dead a Khmu pastor in Oudomxay; the police published no result.",
+          "source": 22
+        }
+      ],
+      "triggers": [
+        "The killing of a pastor",
+        "A village expelling converts",
+        "A new decree on registration"
+      ],
+      "restraints": [
+        "Three churches are recognised by law",
+        "Conflicts stay inside one village",
+        "Arrests are usually short"
+      ],
+      "settlement": "Simple registration for house churches, and sanctions for officials who close them.",
+      "rupture": "A massacre in one village sets off reprisals between converts and their neighbours in several districts.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.3,
+            "repress": 0.25
+          },
+          "high": {
+            "bargain": 0.25,
+            "campaign": 0.15,
+            "repress": 0.6
+          },
+          "because": "Officials summon believers, tell them to stop, and sometimes hold them for a short time. In 2024 a house church was destroyed after such a warning."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.75,
+            "campaign": 0.25
+          },
+          "high": {
+            "bargain": 0.6,
+            "campaign": 0.3,
+            "protest": 0.05,
+            "split": 0.05
+          },
+          "because": "The church negotiates quietly for its members and has never called for a protest."
+        }
+      ],
+      "sources": [
+        18,
+        22,
+        21
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "THA",
+      "about": "The two countries share a language family, a long river border and a great deal of trade. They fought over a few villages in 1987 and 1988; the ceasefire has held, and by 2022 96% of the land border was marked. What is left is the last stretch of border, arsenic in the Mekong, drugs, and Lao critics who disappear on Thai soil.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 42
+    },
+    {
+      "iso3": "MMR",
+      "about": "No open quarrel between the governments. The trouble comes across the river from places that neither controls: gold mines that are blamed for arsenic in the water, drug producers and armed groups.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 38
+    },
+    {
+      "iso3": "VNM",
+      "about": "The closest ally. The main irritant is the training airfield that China runs with the Lao army at Ban Keun: analysts say that it could bring Chinese military activity to Vietnam’s western side as well.",
+      "rung": 0,
+      "trend": "steady",
+      "source": 66
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.7,
+    "coup": 0.65,
+    "autocracy": 1.45,
+    "growth": 0.95,
+    "because": "The civil war ended in 1975 and the last insurgents recorded by the Uppsala programme as an active conflict date from 1990; the remaining bands are few and badly armed, which makes a new war unlikely. The army is part of the party and has not tried to take power from it since 1975. No opposition can organise, and two powerful one-party neighbours support the regime, so it is likely to last. Growth is held back by a debt near 87% of GDP, weak schools and dependence on fuel imports, and helped by the railway, mines and power exports."
+  },
+  "economy": {
+    "engines": [
+      "Electricity sold to Thailand, Vietnam and China",
+      "Potash, gold, copper and other mines",
+      "The railway to China, which carries about 43% of the trade with it",
+      "Cassava, rubber, coffee and other cash crops",
+      "Money sent home by workers in Thailand and South Korea, about 500 million dollars in seven months of 2026"
+    ],
+    "weakSpots": [
+      "Public debt near 87% of GDP in 2025 by the World Bank’s count, below 80% by AMRO’s",
+      "All fuel is imported; more than a thousand stations closed in March 2026",
+      "Inflation of 7.7%",
+      "Dry seasons, when the battery of Southeast Asia has to buy power",
+      "Less than seven years of schooling on average, and a third of small children stunted",
+      "Trade preferences and aid that shrink until 2029, after leaving the list of least developed countries"
+    ]
+  },
+  "threads": [
+    {
+      "id": "LAO:young-leader",
+      "title": "A leader who did not fight the war",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Lao party chose a leader too young to have fought in the war",
+      "aside": "The official biography, which had always opened with the forest, opened with a scholarship.",
+      "earliest": 2030,
+      "latest": 2036,
+      "chance": 0.7,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The president may serve two terms and began his second in 2026; he was born in 1945, and the prime minister chosen in October was born in 1968. The next congress is due in 2031.",
+      "sources": [
+        2,
+        9,
+        1
+      ]
+    },
+    {
+      "id": "LAO:sea-games",
+      "title": "The Games come back to Vientiane",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Laos opened the Southeast Asian Games in Vientiane",
+      "aside": "The Games of 1965 had been declined for lack of money. This time the money was lacking too, and they went ahead.",
+      "earliest": 2031,
+      "latest": 2031,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Laos is listed as host of the Games of 2031, its second time after 2009.",
+      "sources": [
+        43
+      ]
+    },
+    {
+      "id": "LAO:nam-theun-returns",
+      "title": "The big dam changes hands",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The Nam Theun 2 dam passed to the Lao state free of charge",
+      "aside": "The first repair bill arrived in the same week and was not free of charge.",
+      "earliest": 2033,
+      "latest": 2037,
+      "chance": 0.85,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The dam began selling power in April 2010 under a contract with 25 years of operation, after which the state receives it. The ministry is already preparing for concessions that expire.",
+      "sources": [
+        44,
+        45
+      ]
+    },
+    {
+      "id": "LAO:debt-calendar",
+      "title": "China rewrites the loans",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Laos and its Chinese creditors signed a new calendar for the debt",
+      "aside": "Both sides avoided the word restructuring for the whole of a ceremony that lasted four hours.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.45,
+      "needs": [
+        "debt"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Public debt was put at 87% of GDP in 2025, and interest took 16% of spending against 10% for health and schools together. Some repayments have already been deferred, and China is the main creditor.",
+      "sources": [
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "id": "LAO:zone-closes",
+      "title": "The lease on the Golden Triangle zone ends early",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The state took back the Golden Triangle zone from its casino company",
+      "aside": "The clocks, which had kept Beijing time, were put back one hour.",
+      "earliest": 2029,
+      "latest": 2054,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The zone was leased in 2007 for 99 years. More than 2,000 scam suspects were arrested there in December 2026.",
+      "sources": [
+        31,
+        6
+      ]
+    },
+    {
+      "id": "LAO:railway-to-sea",
+      "title": "A train to the sea",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first train from Vientiane reached the sea at Vung Ang",
+      "aside": "Laos had by then belonged to the International Maritime Organization for years, and was glad to see some water.",
+      "earliest": 2031,
+      "latest": 2050,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "A 562-kilometre line to the Vietnamese port, estimated at 6.6 billion dollars, is officially due in 2030. Laos has raised its share of the port to 60% and is preparing to join the maritime organisation.",
+      "sources": [
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "LAO:heritage-danger",
+      "title": "Luang Prabang on the danger list",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "Luang Prabang was placed on the list of World Heritage in danger",
+      "aside": "The dam upstream had passed every assessment its owners had ordered.",
+      "earliest": 2029,
+      "latest": 2052,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "A 1,460-megawatt dam is being built 25 kilometres above the old royal town, which received 3.5 million visitors in 2025.",
+      "sources": [
+        29,
+        52
+      ]
+    },
+    {
+      "id": "LAO:nam-vaen",
+      "title": "Fish again in the Nam Vaen",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Villages on the Nam Vaen were told that they could drink from the river again",
+      "aside": "It was the second time they had been told. This time they had done the tests themselves.",
+      "earliest": 2031,
+      "latest": 2054,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Ponds of a rare earth mine gave way in November 2026, for the third time since 2024. Villagers reported dead fish and cattle, and three villages were barred from the water.",
+      "sources": [
+        28,
+        27
+      ]
+    },
+    {
+      "id": "LAO:phou-bia-guarantee",
+      "title": "The last families leave the forest",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The last families came down from Phou Bia with a signed guarantee",
+      "aside": "The war they had been hiding from had ended in 1975.",
+      "earliest": 2032,
+      "latest": 2060,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "quits": [
+        "LAO:chaofa"
+      ],
+      "today": "Small groups descended from the American-backed army still hide in the mountains of Xaisomboun, and operations against them were reported in 2025.",
+      "sources": [
+        23
+      ]
+    },
+    {
+      "id": "LAO:year-without-bomb",
+      "title": "A year without a bomb",
+      "kind": "health",
+      "tone": "good",
+      "headline": "For the first time a whole year passed in Laos without a death or injury from an old bomb",
+      "aside": "The last of them had been dropped in 1973.",
+      "earliest": 2036,
+      "latest": 2066,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "About 80 million small bombs did not explode. In 2025 they caused 15 accidents and 25 casualties, six of them deaths.",
+      "sources": [
+        53,
+        2
+      ]
+    },
+    {
+      "id": "LAO:contract-lapses",
+      "title": "Nobody renews the battery",
+      "kind": "energy",
+      "tone": "bad",
+      "headline": "Thailand let its contract for the power of a Mekong dam run out",
+      "aside": "The battery of Southeast Asia was found to be fully charged, with nothing plugged in.",
+      "earliest": 2044,
+      "latest": 2070,
+      "chance": 0.4,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "New Mekong dams rest on long contracts with the Thai grid, while solar plants and large batteries are now being planned in Laos itself.",
+      "sources": [
+        30,
+        29,
+        54
+      ]
+    },
+    {
+      "id": "LAO:workers-return",
+      "title": "The bridge fills the other way",
+      "kind": "society",
+      "tone": "good",
+      "headline": "More Lao workers came home from Thailand than left",
+      "aside": "Savannakhet had to look for the keys of several schools.",
+      "earliest": 2038,
+      "latest": 2064,
+      "chance": 0.33,
+      "needs": [
+        "boom"
+      ],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "levels": [
+        {
+          "of": "arrivals",
+          "over": 0
+        }
+      ],
+      "today": "The census of 2025 counted 313,766 citizens abroad, more than 40% of them from Savannakhet, and 93% of registered job seekers want work outside the country.",
+      "sources": [
+        55,
+        56
+      ]
+    },
+    {
+      "id": "LAO:reactor",
+      "title": "A Russian reactor",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The first nuclear reactor in Laos was connected to the grid",
+      "aside": "The country had more electricity than customers for nine months of the year. The reactor was for the other three.",
+      "earliest": 2042,
+      "latest": 2066,
+      "chance": 0.1,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "cheapPower",
+        "war"
+      ],
+      "today": "Laos and Russia agreed in June 2026 to begin preliminary studies for a nuclear plant.",
+      "sources": [
+        57,
+        54
+      ]
+    },
+    {
+      "id": "LAO:bolaven-coffee",
+      "title": "The Bolaven loses its arabica",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Growers on the Bolaven Plateau pulled up their last arabica trees",
+      "aside": "The cooperative kept its name, its logo and its cups, and sold durian.",
+      "earliest": 2046,
+      "latest": 2076,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "About 95% of Lao coffee grows on this plateau, whose cool heights suit arabica.",
+      "sources": [
+        58
+      ]
+    },
+    {
+      "id": "LAO:kings-grave",
+      "title": "A grave for the last king",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The last king of Laos was given a marked grave",
+      "aside": "His death had been confirmed in 1989, in passing, during an official visit to France.",
+      "earliest": 2040,
+      "latest": 2078,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The king who abdicated in 1975 died in captivity. The date is disputed and the grave is reported to be unmarked.",
+      "sources": [
+        59
+      ]
+    },
+    {
+      "id": "LAO:ban-keun",
+      "title": "Ban Keun goes back to one flag",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The last Chinese instructors left the airfield at Ban Keun",
+      "aside": "The friendship academy kept its name and its flight simulator, which spoke only Chinese.",
+      "earliest": 2037,
+      "latest": 2068,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "A joint training centre opened in September 2026. Neither government has said how many Chinese personnel will work there or for how long.",
+      "sources": [
+        5,
+        66
+      ]
+    },
+    {
+      "id": "LAO:files-opened",
+      "title": "The files on the disappeared",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The Lao state opened its files on people who had disappeared",
+      "aside": "Families were given a room, a table and copies. Several pages had been removed, and the archivists said so.",
+      "earliest": 2045,
+      "latest": 2088,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "A community leader was taken at a police checkpoint in Vientiane in December 2012, and United Nations experts hold nine unsolved cases.",
+      "sources": [
+        35,
+        24
+      ]
+    },
+    {
+      "id": "LAO:second-party",
+      "title": "A second party in the assembly",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A party other than the LPRP took seats in the National Assembly",
+      "aside": "The building had no room set aside for an opposition. It was given the library, which it was the first to use daily.",
+      "earliest": 2040,
+      "latest": 2090,
+      "chance": 0.6,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The constitution reserves the leading role to one party, which holds 169 of 175 seats. The six others were won by independents it had approved; an outspoken one, who had sat for about ten years, had withdrawn days before the vote.",
+      "sources": [
+        0,
+        1,
+        67
+      ]
+    },
+    {
+      "id": "LAO:last-road",
+      "title": "The last village gets a road",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The last village without a road in Houaphanh was connected",
+      "aside": "It was used for the first time by a rice merchant, and for the second by most of the young people, in one direction.",
+      "earliest": 2050,
+      "latest": 2080,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "today": "About 301,500 rural people have no road access, nearly 30% of them in Houaphanh.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "LAO:republic-hundred",
+      "title": "A hundred years of the republic",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Lao People’s Democratic Republic celebrated its hundredth year",
+      "aside": "The slogans about the transition to socialism were reprinted without changes, which saved time.",
+      "earliest": 2075,
+      "latest": 2075,
+      "chance": 0.8,
+      "needs": [
+        "autocracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The republic was proclaimed on 2 December 1975, and its party describes the state as still on the way to socialism.",
+      "sources": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "LAO:river-below-pumps",
+      "title": "The river falls below the pumps",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The Mekong at Vientiane fell below the city’s water pumps",
+      "aside": "The intake pipe had been lengthened so often that the engineers called it a bridge.",
+      "earliest": 2062,
+      "latest": 2094,
+      "chance": 0.25,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The capital needs about 504,000 cubic metres of water a day and receives about 400,000. Shortages are worst from March to May, when the river is lowest.",
+      "sources": [
+        60
+      ]
+    },
+    {
+      "id": "LAO:dolphins-return",
+      "title": "Dolphins at the Cambodian border",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "River dolphins were seen again below the Khone Falls",
+      "aside": "They had crossed an international border without papers, and the customs post recorded them as visitors.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.15,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The last Mekong dolphin in Laos died in early 2022. A small population survives downstream in Cambodia.",
+      "sources": [
+        61
+      ]
+    },
+    {
+      "id": "LAO:emerald-buddha",
+      "title": "The Emerald Buddha crosses the river",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The Emerald Buddha returned to Vientiane for one season, on loan from Bangkok",
+      "aside": "Insurance took eleven years to arrange. The removal of 1779 had been carried out without any.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.06,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "The image stood in Vientiane for 214 years, until a Siamese army took it in 1779. Its old temple there is still visited.",
+      "sources": [
+        62
+      ]
+    },
+    {
+      "id": "LAO:sticky-rice",
+      "title": "Sticky rice leaves the plain",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Farmers on the Savannakhet plain gave up the rain-fed crop of sticky rice",
+      "aside": "The ministry went on publishing the date for sowing.",
+      "earliest": 2070,
+      "latest": 2100,
+      "chance": 0.25,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "Rice covers about 80% of the arable land, most farms live on their own harvest, and sticky rice is the daily food.",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "LAO:asian-cup",
+      "title": "Laos at the Asian Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Laos qualified for the Asian Cup in football for the first time",
+      "aside": "In 2026 the team had been 187th in the world, which left room for a plan.",
+      "earliest": 2064,
+      "latest": 2099,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Asian Cup",
+      "today": "The men’s team was ranked 187th in November 2026 and has never reached the final round of a major tournament.",
+      "sources": [
+        63
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 Laotian parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Laotian_parliamentary_election",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "Lao People’s Revolutionary Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lao_People%27s_Revolutionary_Party",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Laos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Laos",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Lao People’s Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lao_People%27s_Armed_Forces",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Laos, China open joint military aviation center for Lao Air Force training",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/09/30/laos-china-open-joint-military-aviation-center-for-lao-air-force-training/",
+      "date": "2026-09-30"
+    },
+    {
+      "title": "Laos defends China-linked Ban Keun airfield amid foreign concerns",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/11/23/laos-defends-china-linked-ban-keun-airfield-amid-foreign-concerns/",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Bribery allegations emerge after Laos arrests more than 2,000 suspected scammers",
+      "publisher": "Radio Free Asia",
+      "url": "https://www.rfa.org/english/laos/2026/12/15/laos-largest-ever-mass-scammer-arrest/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Lao authorities warn against defaming police on social media after series of cases",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/08/04/lao-authorities-warn-against-defaming-police-on-social-media-after-series-of-cases/",
+      "date": "2026-08-04"
+    },
+    {
+      "title": "Lao President Thongloun calls for action on illegal mining, social problems",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/10/02/lao-president-thongloun-calls-for-action-on-illegal-mining-social-problems/",
+      "date": "2026-10-02"
+    },
+    {
+      "title": "Saleumxay Kommasith becomes Laos new prime minister, Sonexay takes National Assembly helm",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/10/05/saleumxay-kommasith-becomes-laos-new-prime-minister-sonexay-takes-national-assembly-helm/",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "Former EDL executives, senior officials get life in landmark Laos corruption cases",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/07/02/former-edl-executives-senior-officials-get-life-in-landmark-laos-corruption-cases/",
+      "date": "2026-07-02"
+    },
+    {
+      "title": "Laos steps up anti-corruption reforms, deepens cooperation with Vietnam",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/08/26/laos-steps-up-anti-corruption-reforms-deepens-cooperation-with-vietnam/",
+      "date": "2026-08-26"
+    },
+    {
+      "title": "Laos faces financing gap of USD 8 billion for five-year plan, finance ministry says",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/16/laos-faces-financing-gap-of-usd-8-billion-for-five-year-plan-finance-ministry-says/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Attapeu court sentences 15 officials, 10 to life, for corruption",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/07/31/attapeu-court-sentences-15-officials-10-to-life-for-corruption/",
+      "date": "2026-07-31"
+    },
+    {
+      "title": "Électricité du Laos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/%C3%89lectricit%C3%A9_du_Laos",
+      "date": null
+    },
+    {
+      "title": "Lao PDR: From stabilization to lasting resilience",
+      "publisher": "ASEAN+3 Macroeconomic Research Office",
+      "url": "https://www.amro-asia.org/lao-pdr-from-stabilization-to-lasting-resilience",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "ADB proposes emergency loan to help Laos cut reliance on imported fuel",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/22/adb-proposes-emergency-loan-to-help-laos-cut-reliance-on-imported-fuel/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Lao Front for National Development",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lao_Front_for_National_Development",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Christianity in Laos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Christianity_in_Laos",
+      "date": "2025-12-31"
+    },
+    {
+      "title": "Lao Federation of Trade Unions",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lao_Federation_of_Trade_Unions",
+      "date": null
+    },
+    {
+      "title": "Laos to raise private sector minimum wage to LAK 3.4 million from January 2027",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/10/28/laos-to-raise-private-sector-minimum-wage-to-lak-3-4-million-from-january-2027/",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "Buddhism in Laos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Buddhism_in_Laos",
+      "date": null
+    },
+    {
+      "title": "Human rights in Laos",
+      "publisher": "Amnesty International",
+      "url": "https://www.amnesty.org/en/location/asia-and-the-pacific/south-east-asia-and-the-pacific/laos/report-laos/",
+      "date": null
+    },
+    {
+      "title": "Insurgency in Laos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Insurgency_in_Laos",
+      "date": "2026-11-15"
+    },
+    {
+      "title": "Laos: Investigate prominent dissident’s death",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/03/02/laos-investigate-prominent-dissidents-death",
+      "date": "2026-03-02"
+    },
+    {
+      "title": "Missing Lao critic in Thailand feared disappeared",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/10/06/missing-lao-critic-in-thailand-feared-disappeared",
+      "date": "2026-10-06"
+    },
+    {
+      "title": "Lao migrant’s disappearance in Thailand seems like transnational repression, NGO says",
+      "publisher": "Radio Free Asia",
+      "url": "https://www.rfa.org/english/laos/2026/09/25/khieo-lapchanh-laos-thailand-missing/",
+      "date": "2026-09-25"
+    },
+    {
+      "title": "Houaphanh suspends rare earth mine after two ponds breach",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/11/17/houaphanh-suspends-rare-earth-mine-after-two-ponds-breach/",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Villagers in northern Laos are afraid to use river water after rare-earth pond spill",
+      "publisher": "Radio Free Asia",
+      "url": "https://www.rfa.org/english/laos/2026/11/16/laos-water-rare-earth-contamination-china/",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Two Luang Prabang villages to relocate in April 2027 for new Mekong dam",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/15/two-luang-prabang-villages-to-relocate-in-april-2027-for-new-mekong-dam/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Satellite imagery shows work underway on Laos’ latest large Mekong River dam",
+      "publisher": "Radio Free Asia",
+      "url": "https://www.rfa.org/english/laos/2026/08/06/mekong-dam-pak-beng-construction/",
+      "date": "2026-08-06"
+    },
+    {
+      "title": "Golden Triangle Special Economic Zone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Golden_Triangle_Special_Economic_Zone",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Lao troops killed in attack tied to drug crackdown: report",
+      "publisher": "Radio Free Asia",
+      "url": "https://www.rfa.org/english/laos/2025/05/05/armed-group-attacl/",
+      "date": "2025-05-05"
+    },
+    {
+      "title": "US sanctions companies in Laos, Cambodia over scam operations, forced labor",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/17/us-sanctions-companies-in-laos-cambodia-over-scam-operations-forced-labor/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Laos: Freedom in the World 2026",
+      "publisher": "Freedom House",
+      "url": "https://freedomhouse.org/country/laos/freedom-world/2026",
+      "date": "2026"
+    },
+    {
+      "title": "14 years on, Lao activist’s disappearance remains unresolved",
+      "publisher": "Radio Free Asia",
+      "url": "https://www.rfa.org/english/laos/2026/12/22/sombath-somphone-laos-abduction-14-years/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Xieng Khouang urges no women, children violence at Hmong New Year festival after past assaults",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/10/xieng-khouang-urges-no-women-children-violence-at-hmong-new-year-festival-after-past-assaults/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Golden Triangle SEZ authorities report no scam operations during latest inspection",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/06/03/golden-triangle-sez-authorities-report-no-scam-operations-during-latest-inspection/",
+      "date": "2026-06-03"
+    },
+    {
+      "title": "Mining in Myanmar and Laos likely caused Mekong arsenic contamination: experts",
+      "publisher": "Radio Free Asia",
+      "url": "https://www.rfa.org/english/laos/2026/12/09/laos-mekong-arsenic-water-safety/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Attapeu dam collapse survivors set to receive final compensation after eight years",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/09/16/attapeu-dam-collapse-survivors-set-to-receive-final-compensation-after-eight-years/",
+      "date": "2026-09-16"
+    },
+    {
+      "title": "Laos bans INGO fundraising, caps administrative costs at 30 percent",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/08/laos-bans-ingo-fundraising-caps-administrative-costs-at-30-percent/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Laos orders action against mining companies over Nam Song pollution",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/01/laos-orders-action-against-mining-companies-over-nam-song-pollution/",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Thai–Laotian Border War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Thai%E2%80%93Laotian_Border_War",
+      "date": "2026-10-19"
+    },
+    {
+      "title": "SEA Games",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/SEA_Games",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Nam Theun 2 Dam",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nam_Theun_2_Dam",
+      "date": "2026-07-01"
+    },
+    {
+      "title": "Laos moves to update electricity law for energy sector shift",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/08/24/laos-moves-to-update-electricity-law-for-energy-sector-shift/",
+      "date": "2026-08-24"
+    },
+    {
+      "title": "Macro Poverty Outlook: Lao PDR, October 2026",
+      "publisher": "World Bank",
+      "url": "https://thedocs.worldbank.org/en/doc/c6aceb75bed03729ef4ff9404dd7f125-0500012021/related/mpo-lao.pdf",
+      "date": "2026-10"
+    },
+    {
+      "title": "Economy of Laos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Economy_of_Laos",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Boten–Vientiane railway",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Boten%E2%80%93Vientiane_railway",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Laos advances plans for 490-kilometer road along Vietnam border",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/11/26/laos-advances-plans-for-490-kilometer-road-along-vietnam-border/",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Laos plans Mekong shipping route linking Vientiane to Cambodia",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/04/laos-plans-mekong-shipping-route-linking-vientiane-to-cambodia/",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Laos-China Railway turns five, cuts Vientiane-Kunming transport costs by up to 50 percent",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/03/laos-china-railway-turns-five-cuts-vientiane-kunming-transport-costs-by-up-to-50-percent/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Laos, South Korea set up joint committee for UNESCO World Heritage sites",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/04/laos-south-korea-set-up-joint-committee-for-unesco-world-heritage-sites/",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Laos warns of lasting toll at Vientiane meeting as cluster munition use rises worldwide",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/09/15/laos-warns-of-lasting-toll-at-vientiane-meeting-as-cluster-munition-use-rises-worldwide/",
+      "date": "2026-09-15"
+    },
+    {
+      "title": "Laos signs joint venture for energy exchange with Thai firm to cut dry-season power imports",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/15/laos-signs-joint-venture-for-energy-exchange-with-thai-firm-to-cut-dry-season-power-imports/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Laos adopts five-year plan to protect migrant workers",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/11/12/laos-adopts-five-year-plan-to-protect-migrant-workers/",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Laos’ population growth slows as birth rates fall, 2025 census finds",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/10/20/laos-population-growth-slows-as-birth-rates-fall-2025-census-finds/",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Russia to begin preliminary studies for nuclear power plant in Laos",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/06/16/russia-to-begin-preliminary-studies-for-nuclear-power-plant-in-laos/",
+      "date": "2026-06-16"
+    },
+    {
+      "title": "Coffee production in Laos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Coffee_production_in_Laos",
+      "date": null
+    },
+    {
+      "title": "Sisavang Vatthana",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sisavang_Vatthana",
+      "date": null
+    },
+    {
+      "title": "Laos’ PM orders urgent action on water shortages, overdue project debts",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/10/16/laos-pm-orders-urgent-action-on-water-shortages-overdue-project-debts/",
+      "date": "2026-10-16"
+    },
+    {
+      "title": "Irrawaddy dolphin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Irrawaddy_dolphin",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Emerald Buddha",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Emerald_Buddha",
+      "date": null
+    },
+    {
+      "title": "Laos national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Laos_national_football_team",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Laos leaves world’s poorest countries list after 55 years",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/11/25/laos-leaves-worlds-poorest-countries-list-after-55-years/",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Laos opens first potash processing plants at USD-400 million industrial park",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/07/laos-opens-first-potash-processing-plants-at-usd-400-million-industrial-park/",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "China-Laos air base could be another Southeast Asian forward outpost for Beijing",
+      "publisher": "Radio Free Asia",
+      "url": "https://www.rfa.org/english/laos/2026/10/20/china-laos-air-base-ban-keun-ream-cambodia/",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Outspoken Laos lawmaker’s election exit sparks rare dissent",
+      "publisher": "AFP, France 24",
+      "url": "https://www.france24.com/en/live-news/20260220-outspoken-laos-lawmaker-s-election-exit-sparks-rare-dissent",
+      "date": "2026-02-20"
+    },
+    {
+      "title": "Four arrested after knife attack on exiled Lao democracy activist in France",
+      "publisher": "Radio Free Asia",
+      "url": "https://www.rfa.org/english/laos/2025/06/18/lao-democracy-activist-knife-attack-france-arrests/",
+      "date": "2025-06-18"
+    },
+    {
+      "title": "Finance ministry inspectors uncover billions in kip revenue losses, unpaid debts",
+      "publisher": "The Laotian Times",
+      "url": "https://laotiantimes.com/2026/12/18/finance-ministry-inspectors-uncover-billions-in-kip-revenue-losses-unpaid-debts/",
+      "date": "2026-12-18"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Added the withdrawal of an outspoken independent deputy before the election of February 2026 and the rare public dissent that followed (AFP), which the file had missed.",
+      "Added the knife attack on an exiled critic in France in June 2025, with the motive left open as the prosecutors left it.",
+      "Added the second trial of power company officials in November 2026 and the asset declarations that are still missing.",
+      "Vietnam: replaced the source of the airfield dispute, which said nothing about it, with one that does, and rewrote the entry.",
+      "Myanmar: removed a dam study that the cited page does not mention.",
+      "Inspectors: one former official was sentenced to life, not several.",
+      "Lao Front: it nominates candidates; a separate election committee approves them.",
+      "Backers: removed exchanges on ideology and discipline with Vietnam, party exchanges with China and joint corruption cases with Vietnam, which the cited pages do not mention.",
+      "Phou Bia: thousands went into the mountains after 1975, not a few bands; added the soldier shot in 2020; the claims of 2025 are now called allegations.",
+      "Golden Triangle: the 13,000 arrests are for the whole country; payments to police are attributed to local sources.",
+      "Rivers: arsenic at Vientiane was slightly above the limit and tap water is declared safe; animal deaths are attributed to villagers; the last payment for the dam of 2018 was due, not confirmed as paid.",
+      "Rare earth company: removed the provincial treasury as a backer; no source says it.",
+      "Churches: removed an unsupported motive of village authorities and dated the evidence to 2024; the report on monks in camps is now called a report.",
+      "Removed the claim that many people credit the party for better lives; replaced it with the fall in poverty.",
+      "The prime minister of 2022 resigned; he was not moved to another post.",
+      "A future leader is now too young to have fought in the war, not to have known it.",
+      "Lowered the chances of six threads and rewrote one flat aside.",
+      "Zone 4: called by the name of the association, not as residents"
+    ],
+    "unconfirmed": [
+      "The deaths and arrests alleged around Phou Bia in 2025 come from one support organisation, read through Wikipedia: its own site refuses robots. Nothing dated 2026 was found.",
+      "Who attacked the army posts in Bokeo in May 2025 was never established.",
+      "Nothing solid from 2026 was found on village churches; the latest documented cases are from 2024.",
+      "The two sides inside the party are a reading of the trials and the reshuffle of 2026; no source describes declared factions.",
+      "The shared search budget ran out after two searches; the rest of the check used the cited pages, newspaper index pages and Wikipedia."
+    ]
+  }
+}

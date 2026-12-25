@@ -1,0 +1,37 @@
+---
+import { calibration, type Score } from '../../../model/century/replay.ts'
+import { counted, percent } from '../../../model/century/replay-words.ts'
+
+/** Of the countries given about the same chance, the share that saw a conflict. On the diagonal, the chances were right. */
+type Props = { score: Score }
+const { score } = Astro.props
+const [size, left, bottom] = [300, 36, 26]
+const x = (share: number): number => left + (size - left - 14) * share
+const y = (share: number): number => size - bottom - (size - bottom - 14) * share
+const points = calibration({ risk: score.risk })
+const ticks = [0, 0.25, 0.5, 0.75, 1]
+---
+
+<figure class="calibration">
+  <figcaption>Started in {score.from}<span class="small grey">{counted({ score: score })}</span></figcaption>
+  <svg viewBox={`0 0 ${size} ${size + 14}`} role="img" aria-label={points.map((point) => `Given about ${percent(point.chance)}: ${point.happened} of ${point.countries}.`).join(' ')}>
+    {ticks.map((tick) => <line x1={x(0)} x2={x(1)} y1={y(tick)} y2={y(tick)} class="grid" />)}
+    {ticks.map((tick) => <text x={left - 7} y={y(tick) + 4} text-anchor="end" class="tick">{Math.round(100 * tick)}</text>)}
+    {ticks.map((tick) => <text x={x(tick)} y={size - bottom + 18} text-anchor="middle" class="tick">{Math.round(100 * tick)}</text>)}
+    <line x1={x(0)} y1={y(0)} x2={x(1)} y2={y(1)} class="right" />
+    {points.map((point) => <line x1={x(point.chance)} x2={x(point.chance)} y1={y(point.chance)} y2={y(point.happened / point.countries)} class="gap" />)}
+    {points.map((point) => {
+      const share = point.happened / point.countries
+      // Beside the line, or above it for a point on the floor, where the next label begins.
+      const over = share >= point.chance, none = share < 0.04
+      return (
+        <g>
+          <title>{`Given about ${percent(point.chance)}: ${point.happened} of ${point.countries} countries, ${percent(share)}`}</title>
+          <circle cx={x(point.chance)} cy={y(share)} r="5" class="came" />
+          <text x={x(point.chance) + (none ? 5 : over ? -9 : 9)} y={none ? y(point.chance) - 8 : y(share) + (over ? -7 : 15)} text-anchor={none || over ? 'end' : 'start'} class="count">{point.happened}/{point.countries}</text>
+        </g>
+      )
+    })}
+    <text x={x(0.5)} y={size + 10} text-anchor="middle" class="axis">chance given, %</text>
+  </svg>
+</figure>

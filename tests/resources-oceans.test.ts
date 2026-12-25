@@ -74,6 +74,29 @@ test('every positive area total reconciles with the fleets, species and ISSCAAP 
     }
   }
 })
+test('every species in an area or country list has a name, scientific where FAO gives no English one', () => {
+  const used = new Set<string>()
+  for (const profile of Object.values(details)) {
+    for (const block of Object.values(profile.modes)) {
+      for (const field of Object.keys(block ?? {})) if (/^s[A-Z0-9]{3}$/.test(field)) used.add(field.slice(1))
+    }
+  }
+  assert.ok(used.size > 3000)
+  for (const code of used) assert.ok(data.species[code], code)
+  for (const [code, name] of Object.entries(data.species)) {
+    assert.match(code, /^[A-Z0-9]{3}$/)
+    assert.doesNotMatch(name, /^[A-Z0-9]{3}$/, code)
+  }
+  const top = (id: string, mode: 'ponds' | 'catch', rank: number) => {
+    const { key, value } = splitMode({ profile: details[id], mode, year: 2024, part: 's' })[rank - 1]
+    return [data.species[key], value]
+  }
+  assert.deepEqual(top('CHN', 'ponds', 6), ['Carassius spp', 2819735])
+  assert.deepEqual(top('BEN', 'catch', 1), ['Cypselurus spp', 4580])
+  assert.equal(data.species.ULL, 'Arthrospira platensis')
+  assert.equal(data.species.LJZ, 'Lessonia trabeculata')
+  assert.equal(data.species.COD, 'Atlantic cod')
+})
 test('the national map opens the leading area in the snapshot year even when the profile shows older catches', () => {
   const ranking = (year: number) => splitMode({ profile: details.PAN, mode: 'catch', part: 'p', year })
   assert.equal(ranking(2023)[0].key, '77')

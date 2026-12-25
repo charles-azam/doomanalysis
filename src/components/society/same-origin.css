@@ -1,0 +1,252 @@
+.same-origin .so-measures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  margin: 0.2rem 0 0.7rem;
+}
+.same-origin .so-measures button {
+  padding: 0.25rem 0;
+  color: var(--soft);
+  border-bottom: 2px solid transparent;
+}
+.same-origin .so-measures button[aria-pressed='true'] {
+  color: var(--link);
+  font-weight: bold;
+  border-bottom-color: var(--link);
+}
+.same-origin .so-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: clamp(1.3rem, 3vw, 2.4rem);
+  align-items: start;
+}
+.same-origin .so-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.9rem;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  cursor: default;
+}
+.same-origin .so-key small {
+  color: var(--soft);
+}
+/* The host’s two letters are the mark. Filled where ages are allowed for, outlined where they are not. */
+.same-origin :is(.so-key, .so-track) b {
+  box-sizing: border-box;
+  display: inline-block;
+  width: 20px;
+  height: 14px;
+  border: 1px solid var(--link);
+  border-radius: 4px;
+  background: var(--link);
+  color: white;
+  font: bold 10px / 12px system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+.same-origin :is(.so-key, .so-track) b[data-open] {
+  background: white;
+  color: var(--link);
+}
+.same-origin .so-head,
+.same-origin .so-row {
+  display: grid;
+  grid-template-columns: 8.6rem minmax(0, 1fr);
+  width: 100%;
+  align-items: center;
+}
+.same-origin .so-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: white;
+  border-bottom: 1px solid #929d95;
+  font-size: 0.86rem;
+}
+.same-origin .so-head > span:first-child {
+  display: flex;
+  gap: 0.55rem;
+}
+.same-origin .so-axis {
+  position: relative;
+  display: block;
+  height: 1.4rem;
+  margin: 0 12px;
+  color: var(--soft);
+}
+.same-origin .so-axis span {
+  position: absolute;
+  bottom: 0.1rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.same-origin .so-axis [data-mark] {
+  color: #212521;
+  font-weight: bold;
+}
+.same-origin .so-row {
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.94rem;
+  line-height: 1.2;
+}
+.same-origin .so-row[data-shown] {
+  background: var(--wash);
+}
+.same-origin .so-track {
+  position: relative;
+  display: block;
+  margin: 0 12px;
+}
+.same-origin :is(.so-track, .so-bar) i {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: var(--rule);
+}
+.same-origin :is(.so-track, .so-bar) i[data-mark] {
+  background: #7d8781;
+}
+.same-origin .so-track s {
+  position: absolute;
+  top: 11px;
+  height: 2px;
+  background: #c5d3cd;
+}
+.same-origin .so-track b {
+  position: absolute;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 1px white;
+}
+.same-origin .so-track b[data-faint] {
+  opacity: 0.18;
+}
+.same-origin .so-inline {
+  display: none;
+}
+.same-origin .so-side {
+  position: sticky;
+  top: 0.8rem;
+}
+.same-origin .so-detail h3 {
+  margin-bottom: 0.3rem;
+}
+.same-origin .so-detail table {
+  width: 100%;
+  font-size: 0.92rem;
+}
+.same-origin .so-detail :is(td, thead th):not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 0.7rem;
+}
+.same-origin .so-detail tbody :is(th, td) {
+  vertical-align: top;
+  font-weight: normal;
+}
+.same-origin .so-detail small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+.same-origin .so-notes {
+  margin: 1rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  max-width: 58rem;
+}
+.same-origin .so-notes li {
+  margin-bottom: 0.35rem;
+}
+.same-origin .so-notes b {
+  color: #212521;
+}
+.same-origin .so-money {
+  margin-top: 1.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--fine);
+}
+.same-origin .so-money ul {
+  columns: 2;
+  column-gap: clamp(1.3rem, 4vw, 3rem);
+  margin: 0.6rem 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+.same-origin .so-money li {
+  display: grid;
+  grid-template-columns: 8.6rem minmax(0, 1fr) 2.6rem;
+  align-items: center;
+  break-inside: avoid;
+  height: 1.32rem;
+}
+.same-origin .so-money li > b {
+  text-align: right;
+  font-weight: normal;
+}
+.same-origin .so-bar {
+  position: relative;
+  height: 100%;
+}
+.same-origin .so-bar u {
+  position: absolute;
+  top: 25%;
+  height: 50%;
+  background: var(--link);
+}
+.same-origin .so-bar em,
+.same-origin .so-local {
+  width: 2px;
+  background: var(--ocher);
+}
+.same-origin .so-bar em {
+  position: absolute;
+  inset-block: 0;
+}
+.same-origin .so-local {
+  display: inline-block;
+  height: 0.85em;
+  margin-right: 0.25em;
+  vertical-align: -0.1em;
+}
+@media (max-width: 850px) {
+  .same-origin .so-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .same-origin .so-side {
+    display: none;
+  }
+  .same-origin .so-inline {
+    display: block;
+    padding: 0.5rem 0.4rem 0.7rem;
+    border-bottom: 1px solid #929d95;
+  }
+  .same-origin .so-inline h3 {
+    display: none;
+  }
+  .same-origin .so-row[data-shown]:not([aria-expanded='true']) {
+    background: none;
+  }
+}
+@media (max-width: 620px) {
+  .same-origin :is(.so-head, .so-row) {
+    grid-template-columns: 5.7rem minmax(0, 1fr);
+  }
+  .same-origin .so-row {
+    font-size: 0.88rem;
+  }
+  .same-origin .so-head > span:first-child {
+    grid-column: 1 / -1;
+  }
+  .same-origin .so-axis {
+    grid-column: 2;
+  }
+  .same-origin .so-money ul {
+    columns: 1;
+  }
+}

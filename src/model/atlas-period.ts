@@ -6,7 +6,7 @@ type Window = readonly [number, number]
 // The primary annual comparison on each landing page. Other panels retain
 // their own survey waves, inventory dates and climate normals.
 const annual: Partial<Record<DatedSection, Window>> = {
-  world: [2015, 2025],
+  world: [1960, 2025],
   climate: [1901, 2025],
   emissions: [1750, 2025],
   exposure: [1902, 2024],

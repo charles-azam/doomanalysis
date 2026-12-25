@@ -1,0 +1,2472 @@
+{
+  "iso3": "MYS",
+  "name": "Malaysia",
+  "asOf": "2026-12-23",
+  "summary": "A federation of about 36 million people that changes its government by arithmetic. On 21 December 2026 UMNO’s coalition announced that it was leaving the multi-ethnic cabinet of Anwar Ibrahim, who counts 126 members of parliament behind him, 23 of them from Sarawak, and must hold an election by February 2028. UMNO leaders talk of a grand Malay coalition with the Islamic party PAS; Sabah and Sarawak, whose votes decide, want their gas, their revenue and a third of the seats. Temples, Chinese schools and refugees have become street quarrels. Communal violence on the scale of 1969 has not returned, and the institutions, including nine rulers who take turns as king, have so far ended every crisis on paper.",
+  "government": {
+    "system": "Federal constitutional monarchy with a parliament; the king is chosen for five years by and among nine hereditary rulers, and Sabah and Sarawak keep powers of their own",
+    "since": 1957,
+    "lastElection": 2022,
+    "nextElection": 2028,
+    "everyYears": 5,
+    "rules": "MYS:pkr"
+  },
+  "blocs": [
+    {
+      "actor": "MYS:pas",
+      "share": 0.194,
+      "year": 2026,
+      "source": 6
+    },
+    {
+      "actor": "MYS:dap",
+      "share": 0.18,
+      "year": 2026,
+      "source": 9
+    },
+    {
+      "actor": "MYS:pkr",
+      "share": 0.122,
+      "year": 2026,
+      "source": 8
+    },
+    {
+      "actor": "MYS:umno",
+      "share": 0.117,
+      "year": 2026,
+      "source": 7
+    },
+    {
+      "actor": "MYS:gps",
+      "share": 0.104,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "MYS:bersatu",
+      "share": 0.086,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "MYS:grs",
+      "share": 0.032,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "MYS:wawasan",
+      "share": 0.027,
+      "year": 2026,
+      "source": 1
+    }
+  ],
+  "actors": [
+    {
+      "id": "MYS:federal",
+      "name": "Federal government of Malaysia (Putrajaya)",
+      "short": "Federal government",
+      "kind": "institution",
+      "base": "The national cabinet, responsible to the elected house of parliament; police, immigration, oil law and most taxes are federal",
+      "aim": "Finish its term, keep the budget and the ringgit steady, and hold the states together without handing over the oil law",
+      "status": "Led by Prime Minister Anwar Ibrahim since 2022. Barisan Nasional announced on 21 December 2026 that it was walking out; the next day the king was still waiting for its ministers’ resignation letters. The prime minister counts 126 of 218 sitting members, 13 of them under a confidence-and-supply agreement, short of the two-thirds needed to amend the constitution.",
+      "since": 1957,
+      "weight": 9,
+      "arms": 1,
+      "size": {
+        "value": 126,
+        "unit": "members of parliament in support",
+        "year": 2026,
+        "source": 2
+      },
+      "sources": [
+        2,
+        4,
+        5,
+        1,
+        87
+      ]
+    },
+    {
+      "id": "MYS:pkr",
+      "name": "People’s Justice Party (PKR)",
+      "short": "PKR",
+      "kind": "party",
+      "base": "Claims to speak for reform across ethnic lines; strongest in the towns of the west coast, with Malay, Chinese and Indian members",
+      "aim": "Institutional reform and clean government, under a multi-ethnic coalition",
+      "status": "The prime minister’s party and the core of Pakatan Harapan. Former economy minister Rafizi Ramli left it in May 2026 to lead a rival party, Bersama.",
+      "since": 1999,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 27,
+        "unit": "seats of 222 in the Dewan Rakyat",
+        "year": 2026,
+        "source": 8
+      },
+      "sources": [
+        8,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MYS:dap",
+      "name": "Democratic Action Party",
+      "short": "DAP",
+      "kind": "party",
+      "base": "Multi-ethnic by its statutes; most of its voters are urban, many of them Chinese and Indian Malaysians",
+      "aim": "Equal citizenship, secular law and recognition of Chinese-medium schooling",
+      "status": "The largest party of the governing coalition. Its members voted to stay in government in 2026, after heavy losses in the Sabah, Johor and Negeri Sembilan state elections.",
+      "since": 1965,
+      "weight": 6.5,
+      "arms": 0,
+      "size": {
+        "value": 40,
+        "unit": "seats of 222 in the Dewan Rakyat",
+        "year": 2026,
+        "source": 9
+      },
+      "sources": [
+        9,
+        1,
+        14,
+        27
+      ]
+    },
+    {
+      "id": "MYS:umno",
+      "name": "United Malays National Organisation",
+      "short": "UMNO",
+      "kind": "party",
+      "base": "Claims to speak for the Malays; strongest today in Johor and Malacca",
+      "aim": "Return to the head of the federal government, which it led until 2018 and again in 2021 and 2022, and defend Malay constitutional privileges",
+      "status": "The dominant party of Barisan Nasional. After winning Johor alone and two more states with Perikatan Nasional, it announced in December 2026 that it was leaving the federal cabinet and refused the posts offered to it. In November a former leader, convicted in the 1MDB affair, went from prison to house arrest under a conditional royal pardon.",
+      "since": 1946,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 26,
+        "unit": "seats of 222 in the Dewan Rakyat",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        7,
+        16,
+        15,
+        2,
+        1,
+        86
+      ]
+    },
+    {
+      "id": "MYS:pas",
+      "name": "Malaysian Islamic Party",
+      "short": "PAS",
+      "kind": "party",
+      "base": "Claims to speak for Malay Muslims who want Islam at the centre of the state; strongest in Kelantan, Terengganu, Kedah and Perlis",
+      "aim": "An Islamic state, which it has pursued since its foundation, and a Malay-Muslim federal government",
+      "status": "The largest single party in parliament, and the head of the governments of Kedah, Kelantan and Terengganu; it lost Perlis to its partner Bersatu in December 2025. It leads Perikatan Nasional, whose registration was cancelled in October 2026 and kept alive by a court.",
+      "since": 1951,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 43,
+        "unit": "seats of 222 in the Dewan Rakyat",
+        "year": 2026,
+        "source": 6
+      },
+      "sources": [
+        6,
+        11,
+        0,
+        81,
+        82
+      ]
+    },
+    {
+      "id": "MYS:bersatu",
+      "name": "Malaysian United Indigenous Party",
+      "short": "Bersatu",
+      "kind": "party",
+      "base": "Claims to speak for Malays and other Bumiputera who left UMNO after 2016",
+      "aim": "Survive as a separate Malay party between UMNO, PAS and the reformists",
+      "status": "Won 31 seats in 2022, after supplying two prime ministers between 2018 and 2021. It has since split, been dropped by PAS and been wiped out in state elections, though it leads the government of Perlis. Six of its 19 members of parliament signed an agreement to back the prime minister; the other thirteen sit in opposition.",
+      "since": 2016,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 19,
+        "unit": "seats of 222 in the Dewan Rakyat",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        10,
+        1,
+        0,
+        82
+      ]
+    },
+    {
+      "id": "MYS:wawasan",
+      "name": "National Vision Party (Parti Wawasan Negara)",
+      "short": "Wawasan",
+      "kind": "party",
+      "base": "Members of Bersatu who followed its expelled deputy president into a small party he took over in 2026",
+      "aim": "Replace Bersatu as the partner of PAS and lead the opposition into government",
+      "status": "Launched in June 2026 inside Perikatan Nasional; its president leads the opposition in parliament. The list of members counts six for it, while the article on the party claims nineteen.",
+      "since": 2026,
+      "weight": 2.5,
+      "arms": 0,
+      "size": {
+        "value": 6,
+        "unit": "seats of 222 in the Dewan Rakyat",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        84,
+        1
+      ]
+    },
+    {
+      "id": "MYS:gps",
+      "name": "Gabungan Parti Sarawak (Sarawak state government)",
+      "short": "GPS (Sarawak)",
+      "kind": "regional government",
+      "base": "Four parties that work only in Sarawak and govern it; claims to speak for the state against federal control",
+      "aim": "Control of the state’s gas and revenue, and a veto for Borneo in the federal parliament",
+      "status": "Won 77 of 82 state seats in December 2026, 29 of them unopposed. Its 23 members of parliament are what keeps the federal government in office.",
+      "since": 2018,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 23,
+        "unit": "seats of 222 in the Dewan Rakyat",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        12,
+        13,
+        30,
+        4,
+        89
+      ]
+    },
+    {
+      "id": "MYS:grs",
+      "name": "Gabungan Rakyat Sabah (Sabah state government)",
+      "short": "GRS (Sabah)",
+      "kind": "regional government",
+      "base": "A coalition of parties based in Sabah that leads the state government; its rival Warisan claims the same cause",
+      "aim": "The 40 per cent of federal revenue raised in Sabah that the constitution promises the state",
+      "status": "Kept office after the hung election of November 2025 with 29 of 73 seats, against 25 for Warisan. National parties won few seats, after a campaign under the slogan “Sabah for Sabahans”.",
+      "since": 2020,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 29,
+        "unit": "seats of 73 in the state assembly",
+        "year": 2025,
+        "source": 14
+      },
+      "sources": [
+        14,
+        29
+      ]
+    },
+    {
+      "id": "MYS:warisan",
+      "name": "Heritage Party (Parti Warisan)",
+      "short": "Warisan",
+      "kind": "party",
+      "base": "A multi-ethnic party founded in Sabah, which took all six seats the DAP held there in 2025",
+      "aim": "Lead the government of Sabah again, and speak for the Borneo states in the federal parliament",
+      "status": "The main opposition in Sabah, with 25 of 73 seats, four fewer than the coalition in office. In the federal parliament its three members back the government.",
+      "since": 2016,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 25,
+        "unit": "seats of 73 in the state assembly",
+        "year": 2025,
+        "source": 14
+      },
+      "sources": [
+        85,
+        14
+      ]
+    },
+    {
+      "id": "MYS:rulers",
+      "name": "Conference of Rulers",
+      "short": "Conference of Rulers",
+      "kind": "institution",
+      "base": "The nine hereditary rulers of the Malay states, with the governors of the other states",
+      "aim": "Protect the thrones, Islam and the Malay privileges entrenched in the constitution, and choose the king every five years",
+      "status": "Its consent is needed to change the most sensitive articles. In October 2026 it affirmed the ruler of Negeri Sembilan whom four chiefs had declared deposed.",
+      "since": 1957,
+      "weight": 7.5,
+      "arms": 0,
+      "size": {
+        "value": 9,
+        "unit": "hereditary rulers",
+        "year": 2026,
+        "source": 50
+      },
+      "sources": [
+        50,
+        48
+      ]
+    },
+    {
+      "id": "MYS:undang",
+      "name": "The Undang of Negeri Sembilan",
+      "short": "Undang chiefs",
+      "kind": "institution",
+      "base": "The ruling chiefs of four districts, who elect the ruler of Negeri Sembilan under custom",
+      "aim": "Keep the power to choose, and by their claim to remove, the state’s ruler",
+      "status": "Four of them declared the ruler deposed in April 2026. Three of the four seats have since been filled anew, which the removed chiefs dispute, and on 22 December a court found the four and another noble in contempt without jailing them.",
+      "since": null,
+      "weight": 1.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        48,
+        49
+      ]
+    },
+    {
+      "id": "MYS:petronas",
+      "name": "Petronas",
+      "short": "Petronas",
+      "kind": "union or business",
+      "base": "The national oil and gas company, owned by the federal government",
+      "aim": "Keep the single national licence over oil and gas that the act of 1974 gave it",
+      "status": "Paid more than 15 per cent of federal revenue between 2015 and 2020. Since May 2025 Petros, the company of the Sarawak government, has been recognised as the buyer and seller of the state’s domestic gas; the amounts are still in mediation, and the powers of both are before the Federal Court.",
+      "since": 1974,
+      "weight": 6.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        33,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "MYS:forces",
+      "name": "Malaysian Armed Forces, with the Eastern Sabah Security Command",
+      "short": "Armed forces",
+      "kind": "army",
+      "base": "The national forces, with the king as supreme commander and a government minister in charge; an eastern Sabah command unites them with the police",
+      "aim": "Guard the sea lanes, the Borneo border and the east coast of Sabah",
+      "status": "Have never taken power. Two retired commanders, of the army and of the defence force, were charged in January 2026 with money laundering and abuse of power over defence purchases.",
+      "since": null,
+      "weight": 4,
+      "arms": 5,
+      "size": {
+        "value": 113000,
+        "unit": "active personnel",
+        "year": 2026,
+        "source": 47
+      },
+      "sources": [
+        47,
+        40,
+        46
+      ]
+    },
+    {
+      "id": "MYS:sulu",
+      "name": "Claimants to the Sultanate of Sulu and their armed followers",
+      "short": "Sulu claimants",
+      "kind": "armed group",
+      "base": "Rival heirs of a former sultanate in the southern Philippines; no state recognises them, and they speak for no elected body",
+      "aim": "Recognition of a claim to eastern Sabah, or payment for it",
+      "status": "About 235 armed followers landed at Lahad Datu in 2013 and were defeated. The later claim for 14.9 billion dollars was annulled in Paris in December 2025.",
+      "since": null,
+      "weight": 1,
+      "arms": 0.5,
+      "size": {
+        "value": 235,
+        "unit": "fighters landed at Lahad Datu",
+        "year": 2013,
+        "source": 42
+      },
+      "sources": [
+        42,
+        44,
+        45
+      ]
+    },
+    {
+      "id": "MYS:temples",
+      "name": "National Hindu Temples Steering Committee",
+      "short": "Hindu temples committee",
+      "kind": "community organisation",
+      "base": "Temple bodies brought together to help Hindu temples obtain papers and land; it does not register them itself",
+      "aim": "Legal land and gazette status for temples that have neither, without demolitions",
+      "status": "Sorts temples into four colours by their papers. Selangor alone counted 688 without approval in April 2026, 433 of them on government land.",
+      "since": 2026,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        25,
+        23
+      ]
+    },
+    {
+      "id": "MYS:dongzong",
+      "name": "United Chinese School Committees’ Association of Malaysia (Dong Zong)",
+      "short": "Dong Zong",
+      "kind": "community organisation",
+      "base": "The committees that run the country’s Chinese independent secondary schools, which teach in Mandarin outside the national system",
+      "aim": "Full recognition of the schools’ own leaving certificate, the UEC, by public universities and the federal civil service",
+      "status": "Created the certificate and coordinates the schools’ teaching. The decision of May 2026 met it part of the way: most candidates must still hold the full national certificate.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 60,
+        "unit": "independent secondary schools, by the lowest count",
+        "year": 2020,
+        "source": 92
+      },
+      "sources": [
+        26,
+        27,
+        92
+      ]
+    },
+    {
+      "id": "MYS:asli",
+      "name": "Orang Asli networks (POASM, JOAS and the village network)",
+      "short": "Orang Asli networks",
+      "kind": "community organisation",
+      "base": "Associations that claim to speak for the indigenous villages of the peninsula, about 0.7 per cent of the country’s people; JOAS also covers Sabah and Sarawak",
+      "aim": "Recognition of ancestral land and an end to evictions",
+      "status": "More than 1,000 people from 19 tribes and communities rallied in Putrajaya in June 2026; the reports consulted do not name the organisers.",
+      "since": 1976,
+      "weight": 1.5,
+      "arms": 0,
+      "size": {
+        "value": 1000,
+        "unit": "people at the rally of June 2026",
+        "year": 2026,
+        "source": 40
+      },
+      "sources": [
+        51,
+        40
+      ]
+    },
+    {
+      "id": "MYS:lawyers",
+      "name": "Lawyers for Liberty and the National Human Rights Society",
+      "short": "Human rights lawyers",
+      "kind": "movement",
+      "base": "Two associations of lawyers and campaigners in Kuala Lumpur who act for refugees, detainees and prisoners",
+      "aim": "Police protection for refugees and no forced return to danger",
+      "status": "Lawyers for Liberty asked in December 2026 why, as it sees it, the police had been slow to act on attacks against Rohingya; the society had warned in October of citizens acting as enforcers.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        38,
+        37,
+        93
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "MYS:malay-government",
+      "title": "A Malay-Muslim government, or a government of all communities",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "UMNO, PAS and their partners, who talk of a grand Malay coalition",
+          "actors": [
+            "MYS:umno",
+            "MYS:pas",
+            "MYS:wawasan"
+          ]
+        },
+        {
+          "name": "The multi-ethnic coalition in office",
+          "actors": [
+            "MYS:pkr",
+            "MYS:dap",
+            "MYS:federal"
+          ]
+        }
+      ],
+      "about": "Since 2018 no bloc has held a stable majority. UMNO governed beside its old opponent the DAP for four years, won state after state in 2026, twice in a pact with the PAS-led coalition, and announced on 21 December that it was leaving the cabinet. Its president accuses the DAP of slighting Islam, the Malays and the rulers; the DAP calls that an old script. Bersatu is split between the two camps: six of its members of parliament back the prime minister and thirteen do not. An election is due by February 2028.",
+      "regions": [
+        "Kelantan",
+        "Terengganu",
+        "Kedah",
+        "Johor",
+        "Selangor",
+        "Kuala Lumpur"
+      ],
+      "since": 1969,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1969,
+          "what": "After an election that cost the ruling Alliance seats, riots in Kuala Lumpur killed 196 people by the official count, and more by other estimates; parliament was suspended",
+          "source": 20
+        },
+        {
+          "year": 1987,
+          "what": "More than 100 politicians and activists were detained without trial in Operation Lalang, after a quarrel over Chinese schools",
+          "source": 21
+        },
+        {
+          "year": 2020,
+          "what": "Defections brought down the reform government elected in 2018, and three prime ministers followed in under three years",
+          "source": 19
+        },
+        {
+          "year": 2026,
+          "what": "UMNO and the PAS-led coalition fought Negeri Sembilan and Malacca together; in Malacca they took 24 seats of 28",
+          "source": 15
+        },
+        {
+          "year": 2026,
+          "what": "A former UMNO prime minister was allowed to serve his sentence at home; the DAP’s leader offered to resign from the cabinet, and the prime minister refused",
+          "source": 87
+        }
+      ],
+      "triggers": [
+        "Gabungan Parti Sarawak changes sides and the government loses its majority",
+        "An early election fought on race and religion",
+        "An election result in which one community’s parties are left out of the cabinet",
+        "New pardons or acquittals for former leaders"
+      ],
+      "restraints": [
+        "Four changes of prime minister since 2018, all without violence",
+        "Every majority needs the Borneo coalitions, which reaffirmed their support for the government on 21 December",
+        "UMNO and PAS have a poor record of keeping pacts: the one of 2019 fell apart before the election of 2022",
+        "The rulers and the courts have been accepted as referees"
+      ],
+      "settlement": "An agreed rule on ethnic quotas and schools that both a Malay-led and a multi-ethnic cabinet can live with, and governments that last their full term.",
+      "rupture": "A narrow result in which one side buys the last seats, rival crowds in Kuala Lumpur, and emergency powers used to postpone parliament.",
+      "share": 0.32,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.5,
+            "protest": 0.05,
+            "split": 0.15
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.42,
+            "protest": 0.18,
+            "split": 0.2
+          },
+          "because": "They win through elections, defections and pacts. The pact signed in 2019 fell apart before the election of 2022, and both parties have split repeatedly; mass rallies are the exception."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.4,
+            "protest": 0.02,
+            "repress": 0.08,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.3,
+            "protest": 0.1,
+            "repress": 0.12,
+            "split": 0.08
+          },
+          "because": "The prime minister’s party grew out of the street protests of 1998 and now governs by agreements signed with rivals. Under it, prosecutors have still used the Sedition Act against opponents of a ruler."
+        }
+      ],
+      "sources": [
+        2,
+        17,
+        18,
+        0,
+        15,
+        1,
+        8,
+        48,
+        87,
+        88,
+        89,
+        81
+      ]
+    },
+    {
+      "id": "MYS:faith-and-schools",
+      "title": "Temples, Chinese schools and the reach of Islamic law",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "PAS, Bersatu, UMNO’s youth wing and, apart from them, campaigners against unapproved temples",
+          "actors": [
+            "MYS:pas",
+            "MYS:umno",
+            "MYS:bersatu"
+          ]
+        },
+        {
+          "name": "Temple committees, the DAP and the Chinese school committees",
+          "actors": [
+            "MYS:temples",
+            "MYS:dap",
+            "MYS:dongzong"
+          ]
+        }
+      ],
+      "about": "Many Hindu temples stand on estate or government land without papers, some for generations. In February 2026 four men were arrested after part of one was demolished in Rawang, and a rally against such temples was planned. In May the cabinet let graduates of Chinese independent schools into public universities, on condition that they also hold the full national certificate, or for a few Chinese-studies courses only; PAS and Bersatu objected all the same. In Terengganu, courts had 30 people caned in 2026 under Islamic law, which applies to Muslims only.",
+      "regions": [
+        "Selangor",
+        "Kuala Lumpur",
+        "Penang",
+        "Kelantan",
+        "Terengganu"
+      ],
+      "since": 1969,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1987,
+          "what": "A dispute over posts in Chinese schools ended in mass arrests without trial",
+          "source": 21
+        },
+        {
+          "year": 2001,
+          "what": "Fighting between Malay and Indian residents of Kampung Medan, near Kuala Lumpur, left six dead",
+          "source": 22
+        },
+        {
+          "year": 2018,
+          "what": "A quarrel over moving the Seafield temple in Subang Jaya became two nights of rioting; 23 vehicles were burnt and a firefighter was fatally injured",
+          "source": 90
+        },
+        {
+          "year": 2024,
+          "what": "The Federal Court struck down 16 provisions of Kelantan’s Islamic criminal code, by eight judges to one",
+          "source": 91
+        },
+        {
+          "year": 2026,
+          "what": "Four men were arrested over the partial demolition of a temple in Rawang",
+          "source": 24
+        }
+      ],
+      "triggers": [
+        "A demolition without a court order",
+        "A clash at a rally outside a place of worship",
+        "A death or a conversion dispute turned into a national cause online",
+        "A new minister who withdraws the university decision"
+      ],
+      "restraints": [
+        "Police made arrests quickly in the Rawang case",
+        "A public list and a legal route for temples exist since 2026",
+        "The Federal Court has set limits to what a state may punish under Islamic law",
+        "Both sides need votes from other communities"
+      ],
+      "settlement": "Land titles or agreed new sites for the old temples, and one entrance rule for every school certificate.",
+      "rupture": "A temple or a mosque destroyed in the week of an election, and party leaders who call out their own supporters rather than the police.",
+      "share": 0.24,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.15,
+            "campaign": 0.6,
+            "protest": 0.25
+          },
+          "high": {
+            "bargain": 0.08,
+            "campaign": 0.4,
+            "protest": 0.47,
+            "fight": 0.05
+          },
+          "because": "Its parties campaign on religion at every election and hold rallies; attacks have come from small groups that the parties did not claim."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.3,
+            "protest": 0.1,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.25,
+            "protest": 0.25,
+            "settle": 0.05
+          },
+          "because": "It asks for papers, meetings and cabinet decisions first; after decades of petitions, the university decision of 2026 gave the schools part of what they wanted."
+        }
+      ],
+      "sources": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        90,
+        91,
+        92
+      ]
+    },
+    {
+      "id": "MYS:borneo",
+      "title": "Sabah and Sarawak against Putrajaya: gas, revenue and seats",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The governments and parties of Sabah and Sarawak",
+          "actors": [
+            "MYS:gps",
+            "MYS:grs",
+            "MYS:warisan"
+          ]
+        },
+        {
+          "name": "The federal government and Petronas",
+          "actors": [
+            "MYS:federal",
+            "MYS:petronas"
+          ]
+        }
+      ],
+      "about": "The two Borneo states joined in 1963 on terms they say were not kept. A court ruled in October 2025 that Sabah had been unlawfully denied its 40 per cent share of revenue for about half a century. Sarawak has won the domestic sale of its gas for its own company and still disputes the money and the law; both states want a third of the seats in parliament, enough to block a change to the constitution. Sarawak produces more per head than the country as a whole, and has a larger share of poor households.",
+      "regions": [
+        "Sarawak",
+        "Sabah"
+      ],
+      "since": 1963,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1966,
+          "what": "The chief minister of Sarawak was removed, reinstated by a court and removed again within months",
+          "source": 35
+        },
+        {
+          "year": 1986,
+          "what": "Bombs and riots in Sabah after a state election killed five people",
+          "source": 36
+        },
+        {
+          "year": 2025,
+          "what": "A court in Kota Kinabalu ruled that the federal government had failed Sabah on its constitutional grant",
+          "source": 29
+        }
+      ],
+      "triggers": [
+        "The Federal Court rules for one side on the oil act",
+        "Another year without the 40 per cent",
+        "A federal government that no longer needs Borneo’s votes",
+        "A cut in payments to a state over a lawsuit"
+      ],
+      "restraints": [
+        "Every federal majority now depends on Borneo",
+        "Both state governments say they want autonomy, not secession",
+        "A former Federal Court judge has been mediating the gas quarrel since the middle of 2026",
+        "Civil servants, pensions and schools are paid from Putrajaya"
+      ],
+      "settlement": "A new gas law written with Sarawak, a fixed formula for Sabah’s share, and a third of the seats.",
+      "rupture": "A federal government elected without Borneo that takes back what was conceded, and a state assembly that answers with a referendum.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.35,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.5,
+            "campaign": 0.4,
+            "protest": 0.07,
+            "split": 0.03
+          },
+          "because": "They sell their votes in parliament dearly, go to court, and win state elections on autonomy; Sarawak took all but five seats in December 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.2,
+            "settle": 0.2
+          },
+          "high": {
+            "bargain": 0.55,
+            "campaign": 0.17,
+            "repress": 0.08,
+            "settle": 0.2
+          },
+          "because": "It delays, then concedes in parts: a rise in Sabah’s interim grant, a joint declaration on gas in May 2025, a mediator in 2026. In 1966 it removed a chief minister."
+        }
+      ],
+      "sources": [
+        29,
+        30,
+        31,
+        32,
+        34,
+        13,
+        89,
+        85
+      ]
+    },
+    {
+      "id": "MYS:refugees",
+      "title": "Who may stay: Rohingya refugees and undocumented migrants",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The federal authorities, who detain and deport",
+          "actors": [
+            "MYS:federal"
+          ]
+        },
+        {
+          "name": "Rights lawyers and refugee defenders",
+          "actors": [
+            "MYS:lawyers"
+          ]
+        }
+      ],
+      "about": "Malaysia hosts about 215,600 refugees and asylum seekers registered with the UN, some 126,000 of them Rohingya, and gives them no legal status. During 2026 self-appointed groups stopped traders to demand papers, Rohingya families were driven out in Penang and houses were firebombed in Johor. The government has begun to send people back to Myanmar, 5,000 Rohingya by agreement and others by ship; it calls them undocumented migrants, not refugees, while the UN refugee agency warns that they are not safe there. Rights lawyers accuse the police of failing to act on the attacks.",
+      "regions": [
+        "Penang",
+        "Johor",
+        "Kuala Lumpur",
+        "Selangor"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Government of Myanmar",
+          "iso3": "MMR",
+          "side": 0,
+          "how": "Agreed in July 2026 to take back about 5,000 Rohingya",
+          "source": 40
+        },
+        {
+          "who": "UN refugee agency (UNHCR)",
+          "iso3": null,
+          "side": 1,
+          "how": "Registers refugees and warns against the returns",
+          "source": 39
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "More than 100 Rohingya evicted by residents in Penang were detained near the UN refugee office, then released with its help",
+          "source": 40
+        },
+        {
+          "year": 2026,
+          "what": "Several houses of Rohingya families in Kulai, Johor, were attacked with petrol bombs in the night",
+          "source": 93
+        },
+        {
+          "year": 2026,
+          "what": "Two naval vessels and a hospital ship carried 1,450 deported Myanmar nationals to Yangon, the second such voyage in three months",
+          "source": 39
+        }
+      ],
+      "triggers": [
+        "A crime blamed on a refugee and spread online",
+        "A new flight of people from Myanmar",
+        "A deadly fire at a refugee settlement",
+        "An election campaign fought on migrants"
+      ],
+      "restraints": [
+        "Farms and building sites depend on foreign workers",
+        "A former deputy head of the police has publicly told officers to answer complaints before groups do",
+        "Lawyers and the National Human Rights Society speak up for refugees",
+        "The UN refugee agency warns against the returns, and Médecins Sans Frontières has asked for a halt"
+      ],
+      "settlement": "A legal card with the right to work, and returns only when the UN agency calls them safe.",
+      "rupture": "Attacks on several settlements in the same week while the police stand aside.",
+      "share": 0.12,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.2,
+            "campaign": 0.25,
+            "repress": 0.5,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.12,
+            "campaign": 0.2,
+            "repress": 0.64,
+            "settle": 0.04
+          },
+          "because": "Its habit is detention and deportation, by the shipload since October 2026. Police arrested a man for robbing two Rohingya in September 2026, but the lawyers see no real enforcement against the groups."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.6,
+            "protest": 0.1
+          },
+          "high": {
+            "bargain": 0.25,
+            "campaign": 0.55,
+            "protest": 0.2
+          },
+          "because": "It works by letters, court cases and press statements, and has no force of its own."
+        }
+      ],
+      "sources": [
+        37,
+        38,
+        39,
+        40,
+        93
+      ]
+    },
+    {
+      "id": "MYS:sabah-coast",
+      "title": "The east coast of Sabah: an old claim and armed boats",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "Sulu claimants and armed groups from across the sea",
+          "actors": [
+            "MYS:sulu"
+          ]
+        },
+        {
+          "name": "The armed forces and the government of Sabah",
+          "actors": [
+            "MYS:forces",
+            "MYS:grs"
+          ]
+        }
+      ],
+      "about": "Heirs of the Sultanate of Sulu claim eastern Sabah, and the Philippines keeps a dormant claim of its own. In 2013 armed followers of one heir landed at Lahad Datu and about 72 people died. Kidnappers have crossed the same water. The claim for money was annulled in Paris in 2025. In December 2026 seven Filipinos in a boat with firearms, two of them policemen, were arrested off Lahad Datu and jailed for 15 years; Philippine officials say the engine had failed, and none of the reports links them to the claim. Sabah also has 810,443 residents counted as non-citizens.",
+      "regions": [
+        "Eastern Sabah",
+        "Sulu Sea",
+        "Celebes Sea"
+      ],
+      "local": true,
+      "since": 1963,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2000,
+          "what": "Abu Sayyaf gunmen from the southern Philippines took 21 hostages from the island of Sipadan",
+          "source": 94
+        },
+        {
+          "year": 2013,
+          "what": "About 235 militants landed at Lahad Datu; 56 of them, 10 members of the security forces and 6 civilians died",
+          "source": 42
+        },
+        {
+          "year": 2026,
+          "what": "Seven Filipinos with firearms, two of them policemen, were arrested off Lahad Datu and sentenced to 15 years",
+          "source": 83
+        }
+      ],
+      "triggers": [
+        "Renewed war in the southern Philippines",
+        "A Philippine government that revives the claim in court",
+        "The kidnapping of tourists",
+        "Mass expulsions of undocumented residents"
+      ],
+      "restraints": [
+        "A single security command for the coast since 2013",
+        "Ordinary diplomacy with the Philippines, which leaves the claim aside",
+        "The defeat of the money claim in the courts of Spain and France",
+        "The peace process in the Bangsamoro region across the water"
+      ],
+      "settlement": "A border treaty with the Philippines and legal status for families settled in Sabah for generations.",
+      "rupture": "A second landing, larger than that of 2013, and reprisals against migrant villages on the coast.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.55,
+            "arm": 0.08,
+            "fight": 0.02
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.45,
+            "arm": 0.2,
+            "fight": 0.15
+          },
+          "because": "The heirs mostly sue; one faction landed fighters in 2013, and kidnappers have crossed for ransom without any flag."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.25,
+            "repress": 0.35
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.15,
+            "repress": 0.45,
+            "fight": 0.2
+          },
+          "because": "It keeps patrols and night curfews at sea. In 2013 it negotiated for weeks, and launched a military operation once policemen had been killed."
+        }
+      ],
+      "sources": [
+        42,
+        43,
+        41,
+        44,
+        45,
+        46,
+        83,
+        94
+      ]
+    },
+    {
+      "id": "MYS:ancestral-land",
+      "title": "Ancestral forest or plantation: the land of the Orang Asli",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Orang Asli networks and their lawyers",
+          "actors": [
+            "MYS:asli",
+            "MYS:lawyers"
+          ]
+        },
+        {
+          "name": "The federal department and the state governments that own the land",
+          "actors": [
+            "MYS:federal"
+          ]
+        }
+      ],
+      "about": "Land in Malaysia belongs to the states, and villages that have used a forest for centuries often hold no title to it. In June 2026 more than 1,000 people from 19 tribes and communities came to Putrajaya to ask for recognition and an end to evictions. In Pahang about 7,000 hectares of the Tasik Bera reserve had been cleared for oil palm and rubber; officials suspect outside syndicates of using the villagers’ claims as cover.",
+      "regions": [
+        "Pahang",
+        "Perak",
+        "Kelantan",
+        "Johor"
+      ],
+      "since": 1954,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1976,
+          "what": "Villages founded a peninsular association after repeated losses of land",
+          "source": 51
+        },
+        {
+          "year": 2002,
+          "what": "Villagers led by Sagong bin Tasi won their case against Selangor over their land, and the Court of Appeal upheld it",
+          "source": 51
+        },
+        {
+          "year": 2026,
+          "what": "Five people were arrested behind barricades when officers entered the Tasik Bera reserve",
+          "source": 52
+        }
+      ],
+      "triggers": [
+        "A blockade broken by force",
+        "A mine or a dam licensed inside a reserve",
+        "A court ruling for a village that a state ignores"
+      ],
+      "restraints": [
+        "A legal route, opened by the Sagong bin Tasi case",
+        "The communities are few and have always used law and protest",
+        "A federal pledge to keep at least half of the country under forest"
+      ],
+      "settlement": "Titles held by the villages, and their consent required before any clearing.",
+      "rupture": "Deaths at a blockade, and a refusal of all state services by the villages concerned.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.35,
+            "protest": 0.25
+          },
+          "high": {
+            "bargain": 0.25,
+            "campaign": 0.3,
+            "protest": 0.45
+          },
+          "because": "They rely on associations, lawsuits, rallies and now and then a barricade, and have not taken up arms."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.3,
+            "repress": 0.15,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.25,
+            "repress": 0.25,
+            "settle": 0.1
+          },
+          "because": "It promises surveys and committees, and evicts or fines when a plantation or a dam is already licensed."
+        }
+      ],
+      "sources": [
+        51,
+        40,
+        52,
+        53
+      ]
+    },
+    {
+      "id": "MYS:seremban-throne",
+      "title": "Who may unmake a ruler: the throne of Negeri Sembilan",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The ruler of Negeri Sembilan and the Conference of Rulers",
+          "actors": [
+            "MYS:rulers"
+          ]
+        },
+        {
+          "name": "The chiefs who declared him deposed",
+          "actors": [
+            "MYS:undang"
+          ]
+        }
+      ],
+      "about": "Negeri Sembilan elects its ruler through four district chiefs, the Undang. In April 2026 four of them declared the ruler deposed and installed another prince, after one of the four had himself been removed. The affair helped bring down the state government. A court ordered in June that nothing change, and in December found the chiefs in contempt, without saying who is entitled to the throne. The Conference of Rulers affirmed the sitting ruler in October, and the new state government, which had first recognised his removal, pledged loyalty to him in November.",
+      "regions": [
+        "Negeri Sembilan"
+      ],
+      "since": 2026,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "Four chiefs installed a rival ruler; in June a court in Seremban ordered that the position stay as it was",
+          "source": 48
+        },
+        {
+          "year": 2026,
+          "what": "A court found five nobles in contempt and ordered apologies instead of prison",
+          "source": 49
+        }
+      ],
+      "triggers": [
+        "A third contempt case, to be heard on 11 January 2027",
+        "A vacancy on the throne",
+        "A federal party that takes the side of the chiefs"
+      ],
+      "restraints": [
+        "The other eight rulers have taken a common position",
+        "The quarrel has been fought in court, not in the street",
+        "Most of the disputed chiefs have been replaced"
+      ],
+      "settlement": "A written procedure for electing and removing both chiefs and rulers.",
+      "rupture": "Two rulers recognised by two rival state governments.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.35,
+            "repress": 0.1,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.35,
+            "campaign": 0.25,
+            "repress": 0.3,
+            "settle": 0.1
+          },
+          "because": "It answered with a court injunction, a joint statement and the dismissal of ten state councillors, who were later reconciled."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.4,
+            "split": 0.15,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.3,
+            "campaign": 0.35,
+            "protest": 0.1,
+            "split": 0.2,
+            "settle": 0.05
+          },
+          "because": "They work by proclamation and custom, boycotted the state assembly, and then divided as their members were replaced."
+        }
+      ],
+      "sources": [
+        48,
+        49,
+        50
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "CHN",
+      "about": "The South China Sea. China claims waters off Sarawak, and a research group counted a Chinese coast guard ship there every day from January to late September 2024. Kuala Lumpur seldom criticises Beijing in public, prefers diplomatic channels and stays close to it on trade.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 54
+    },
+    {
+      "iso3": "PHL",
+      "about": "Sabah. The Philippines keeps a claim to the east of the state, inherited from the Sultanate of Sulu. Diplomats leave it aside; armed followers of one claimant landed in 2013.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 45
+    },
+    {
+      "iso3": "IDN",
+      "about": "The Ambalat sea blocks off Borneo, which both countries have licensed to oil companies, and the smoke of Indonesian fires, which closed Malaysian schools in October 2026.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 55
+    },
+    {
+      "iso3": "SGP",
+      "about": "The price of water from Johor under an agreement of 1962 and the sea limits around Pedra Branca, which a court gave to Singapore in 2008. A shared rail link and economic zone now matter more.",
+      "rung": 0,
+      "trend": "easing",
+      "source": 56
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.7,
+    "coup": 0.6,
+    "autocracy": 1.05,
+    "growth": 1.1,
+    "because": "The communist insurgency ended by agreement in 1989 and communal violence since 1969 has stayed local, so civil war is less likely than in countries with similar divisions. The army has never taken power. Autocracy is slightly likelier than its record of free elections suggests: arrests without trial in 1987, an emergency in 2021 and appointed members now allowed in Malacca’s assembly. Growth of 5.5 per cent in the third quarter of 2026 is strong, though chip curbs and a fertility of 1.6 children per woman weigh on it."
+  },
+  "economy": {
+    "engines": [
+      "Chips and electronics, assembled, tested and exported",
+      "Data centres, above all in Johor",
+      "Oil and liquefied gas from Borneo and the east coast",
+      "Palm oil, second only to Indonesia in exports",
+      "Trade, rail and an economic zone shared with Singapore"
+    ],
+    "weakSpots": [
+      "American curbs on advanced chips and a tariff of 10 per cent",
+      "A stock market down about 13 per cent between late August and December 2026",
+      "Water and power for data centres: 24 projects on hold",
+      "1.6 children per woman, and one citizen in seven over 65 by 2048 with small pensions",
+      "Federal revenue that still leans on Petronas"
+    ]
+  },
+  "threads": [
+    {
+      "id": "MYS:unity-cabinet",
+      "title": "UMNO and PAS form a federal government together",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "UMNO and PAS returned to federal government together, in the same photograph",
+      "aside": "The pact was described as permanent, which was also the word used for the previous one.",
+      "earliest": 2027,
+      "latest": 2034,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "The two sat in the same federal cabinets from 2020 to 2022. In December 2026 UMNO announced its exit from the present one, after winning Negeri Sembilan and Malacca in a pact with the PAS-led coalition; an election is due by February 2028.",
+      "sources": [
+        17,
+        15,
+        0,
+        19,
+        81
+      ]
+    },
+    {
+      "id": "MYS:two-terms",
+      "title": "A prime minister may serve only ten years",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Parliament limited prime ministers to ten years in office",
+      "aside": "The first attempt had failed by two votes, in a decade when no prime minister lasted long enough to be troubled by it.",
+      "earliest": 2028,
+      "latest": 2041,
+      "chance": 0.35,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy",
+        "coup"
+      ],
+      "today": "A bill for a ten-year limit fell two votes short of the two-thirds it needed on 2 March 2026; the exit of Barisan Nasional takes that majority further away.",
+      "sources": [
+        5,
+        4,
+        95
+      ]
+    },
+    {
+      "id": "MYS:causeway-train",
+      "title": "The train under the Johor Strait carries 140,000 people a day",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The Johor–Singapore shuttle reached 140,000 riders a day, five minutes at a time",
+      "aside": "The queue on the Causeway was preserved for some years, out of habit.",
+      "earliest": 2030,
+      "latest": 2042,
+      "chance": 0.55,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The RTS Link is due to open in February 2027 with about 40,000 riders a day expected and 140,000 planned; the crossing takes about five minutes.",
+      "sources": [
+        58,
+        59
+      ]
+    },
+    {
+      "id": "MYS:mh370",
+      "title": "The wreck of flight MH370 is found",
+      "kind": "science",
+      "tone": "neutral",
+      "headline": "Searchers found the wreck of flight MH370 on the floor of the Indian Ocean",
+      "aside": "The families had asked for one thing, a place, and at last there was one.",
+      "earliest": 2027,
+      "latest": 2041,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Boeing 777 vanished on 8 March 2014 with 239 people on board. A company resumed the search in December 2026, paid only if it finds the aircraft.",
+      "sources": [
+        63
+      ]
+    },
+    {
+      "id": "MYS:sabah-share",
+      "title": "Sabah receives its 40 per cent",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Sabah was paid the forty per cent it had been owed since the last century",
+      "aside": "The first full transfer arrived with a covering letter that thanked the state for its patience, which was not itemised.",
+      "earliest": 2028,
+      "latest": 2042,
+      "chance": 0.35,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "debt",
+        "coup"
+      ],
+      "today": "A court ruled in October 2025 that the federal government had failed to honour the grant for nearly fifty years; an interim payment is to rise to 1.5 billion ringgit by 2027.",
+      "sources": [
+        29
+      ]
+    },
+    {
+      "id": "MYS:temple-titles",
+      "title": "Selangor’s old temples get their land papers",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The last temple on Selangor’s list received its land title",
+      "aside": "Several of the temples turned out to be older than the land office that had questioned them.",
+      "earliest": 2030,
+      "latest": 2045,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Selangor counted 688 Hindu temples without approval in April 2026, 433 on government land and 255 on private land; a national committee now sorts them by colour.",
+      "sources": [
+        23,
+        25
+      ]
+    },
+    {
+      "id": "MYS:child-marriage",
+      "title": "No child can be married in any state",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The last state closed the exception that let children marry",
+      "aside": "It took thirteen states, three kinds of law and sixty-one agencies to agree on the number eighteen.",
+      "earliest": 2029,
+      "latest": 2046,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The government promised a ban in 2018. Registered child marriages fell from 1,467 in 2019 to 923 in 2023. Only Selangor and Kedah have set the age at 18, with exceptions; Sarawak proposed it for all its laws in February 2026, and five states have refused.",
+      "sources": [
+        64
+      ]
+    },
+    {
+      "id": "MYS:empty-halls",
+      "title": "Johor’s data halls stand half empty",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Johor’s data halls went dark as their tenants moved on",
+      "aside": "The buildings were advertised as warehouses, which is what the cloud had been all along.",
+      "earliest": 2029,
+      "latest": 2041,
+      "chance": 0.3,
+      "needs": [
+        "slump"
+      ],
+      "stops": [],
+      "today": "117 data centres were approved between 2021 and mid-2026. By one estimate at least half serve Chinese clients, and in November 2026 Nvidia stopped shipping its best chips to Malaysia after Washington blacklisted three local firms.",
+      "sources": [
+        65,
+        66
+      ]
+    },
+    {
+      "id": "MYS:first-gold",
+      "title": "Malaysia wins its first Olympic gold",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Malaysia won its first Olympic gold medal, and closed the schools for a day",
+      "aside": "The country gave up its record for the most medals without a gold and did not miss it.",
+      "earliest": 2028,
+      "latest": 2056,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Summer Olympics",
+      "today": "Malaysia has 15 Olympic medals, 11 of them in badminton, and more than any other country without a gold.",
+      "sources": [
+        67
+      ]
+    },
+    {
+      "id": "MYS:borneo-third",
+      "title": "Sabah and Sarawak get a third of the seats",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Borneo was given a third of parliament, and with it a veto",
+      "aside": "The seats had been Singapore’s; it took the federation most of a century to notice who was sitting in them.",
+      "earliest": 2030,
+      "latest": 2052,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy",
+        "coup"
+      ],
+      "today": "The two states hold 56 of 222 seats, a quarter; with Singapore they held a third in 1963. The cabinet agreed in principle to more in September 2026, and a bill could come in 2027; it needs two-thirds of parliament.",
+      "sources": [
+        30,
+        29
+      ]
+    },
+    {
+      "id": "MYS:durian-express",
+      "title": "A through train from Kelantan to China",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first through train left Kelantan for China, with durian in the last wagon",
+      "aside": "Passengers asked for the last wagon to be moved further back; it already was the last.",
+      "earliest": 2036,
+      "latest": 2060,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "neighbourWar"
+      ],
+      "today": "The East Coast Rail Link opened its first phase on 12 December 2026 and the government plans to extend it to the Thai border; Chinese imports of Malaysian fresh durian rose by 330 per cent.",
+      "sources": [
+        60,
+        61
+      ]
+    },
+    {
+      "id": "MYS:bullet-train",
+      "title": "High-speed trains run between Kuala Lumpur and Singapore",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Kuala Lumpur and Singapore were joined by a high-speed train",
+      "aside": "It ran ninety minutes from city to city and some decades from announcement to platform.",
+      "earliest": 2042,
+      "latest": 2066,
+      "chance": 0.27,
+      "needs": [
+        "peace",
+        "rich"
+      ],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "The line was due to open in 2026. It was postponed in 2018, cancelled in 2021 and revived as a call for proposals in 2023.",
+      "sources": [
+        62
+      ]
+    },
+    {
+      "id": "MYS:gallows",
+      "title": "The death penalty is abolished",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Malaysia took down its gallows",
+      "aside": "No one had been hanged for a generation; the law was the last to be told.",
+      "earliest": 2032,
+      "latest": 2058,
+      "chance": 0.35,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy",
+        "coup"
+      ],
+      "today": "Executions have been suspended since 2018 and the mandatory death penalty ended in July 2023, but judges may still impose it.",
+      "sources": [
+        70
+      ]
+    },
+    {
+      "id": "MYS:shadow-theatre",
+      "title": "Kelantan opens a state theatre for its shadow puppets",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Kelantan opened a state theatre for its shadow puppets",
+      "aside": "The licence ran to eleven pages, and the puppets were found to comply.",
+      "earliest": 2034,
+      "latest": 2058,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "UNESCO listed Kelantanese shadow puppetry in December 2026. The Islamic party that governs the state has restricted or banned the art, whose traditional form refers to Hindu gods and to spirits.",
+      "sources": [
+        40,
+        71,
+        97
+      ]
+    },
+    {
+      "id": "MYS:long-haze",
+      "title": "A haze season closes the schools for a month",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Smoke closed the schools of the peninsula for a month",
+      "aside": "The regional agreement on haze was by then older than most of the pupils’ parents.",
+      "earliest": 2040,
+      "latest": 2064,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Smoke from fires brought a state of emergency to Serian in Sarawak in September 2026, and in October schools closed in Kuala Lumpur and five states.",
+      "sources": [
+        72,
+        40
+      ]
+    },
+    {
+      "id": "MYS:palm-robots",
+      "title": "Machines pick the oil palm",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Machines took over the oil-palm harvest, and the hostels on the estates emptied",
+      "aside": "The industry had complained of a shortage of labour for sixty years and of a surplus for one.",
+      "earliest": 2042,
+      "latest": 2068,
+      "chance": 0.5,
+      "needs": [
+        "robots"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Malaysia is the second largest exporter of palm oil, while the right of foreigners to live and work in the country has become a street quarrel.",
+      "sources": [
+        77,
+        37
+      ]
+    },
+    {
+      "id": "MYS:water-pact",
+      "title": "The water agreement with Singapore ends and a new one is signed",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Malaysia and Singapore signed a new water agreement on the last day of the old one",
+      "aside": "Ninety-nine years had been allowed for the negotiation, and all of them were used.",
+      "earliest": 2059,
+      "latest": 2061,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "neighbourWar"
+      ],
+      "once": "Johor water agreement",
+      "today": "The agreement of 1962 lets Singapore draw up to 250 million gallons a day from the Johor River until 2061; its price has been disputed for decades.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "MYS:great-flood",
+      "title": "A flood displaces half a million people on the east coast",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The monsoon drove half a million people from their homes on the east coast",
+      "aside": "The inquiry blamed the cleared hillsides, as the newspapers had after the flood of 2014.",
+      "earliest": 2060,
+      "latest": 2092,
+      "chance": 0.33,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The floods of 2014 displaced more than 200,000 people in Kelantan; those of December 2021 cost over 6 billion ringgit. Cleared forest upstream made them worse.",
+      "sources": [
+        73
+      ]
+    },
+    {
+      "id": "MYS:last-tiger",
+      "title": "The Malayan tiger disappears from the wild",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "No wild tiger was found in the last survey of the Malayan forest",
+      "aside": "It remained on the coat of arms, on both sides of the shield.",
+      "earliest": 2062,
+      "latest": 2094,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [
+        "livingWell"
+      ],
+      "today": "There were more than 3,000 in the 1950s and fewer than 150 in 2021. In September 2026 the ministry reported a first improvement.",
+      "sources": [
+        74
+      ]
+    },
+    {
+      "id": "MYS:last-lng",
+      "title": "Sarawak ships its last liquefied gas",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The last gas tanker left Bintulu",
+      "aside": "The dispute over who owned the gas was settled the same month, in favour of nobody.",
+      "earliest": 2062,
+      "latest": 2094,
+      "chance": 0.5,
+      "needs": [
+        "oilDecline"
+      ],
+      "stops": [],
+      "today": "Petronas and the Sarawak company Petros are in mediation and in court over the money and the powers that come with the state’s gas, one of the main exports of the country.",
+      "sources": [
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "id": "MYS:forest-city",
+      "title": "Forest City is given back to the mangroves",
+      "kind": "environment",
+      "tone": "neutral",
+      "headline": "Forest City was handed back to the mangroves",
+      "aside": "It was the first phase of the masterplan to be completed as named.",
+      "earliest": 2064,
+      "latest": 2096,
+      "chance": 0.2,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [
+        "boom"
+      ],
+      "today": "The island city off Johor was planned for 700,000 people and had 8,000 to 9,000 in 2023. It has been a tax-free financial zone since 2024; its most publicised tenant, a school founded by a technology entrepreneur, was closed by the authorities in July 2026.",
+      "sources": [
+        76
+      ]
+    },
+    {
+      "id": "MYS:quotas-end",
+      "title": "University places are given by income, not ethnicity",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Parliament replaced ethnic quotas with a test of income",
+      "aside": "The commission that drafted the constitution had suggested a review after fifteen years, without saying which fifteen.",
+      "earliest": 2050,
+      "latest": 2094,
+      "chance": 0.15,
+      "needs": [
+        "democracy",
+        "rich"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "Article 153 protects a special position for Malays and other Bumiputera, about 70 per cent of the population. The commission that drafted the constitution proposed that it expire after 15 years unless renewed.",
+      "sources": [
+        75,
+        80
+      ]
+    },
+    {
+      "id": "MYS:sarawak-vote",
+      "title": "Sarawak votes on independence",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Sarawak held a vote on leaving the federation",
+      "aside": "Both campaigns quoted the agreement of 1963, which had by then been read more often than observed.",
+      "earliest": 2064,
+      "latest": 2099,
+      "chance": 0.05,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "settlement",
+        "war"
+      ],
+      "today": "The coalition that governs Sarawak asks for autonomy, not secession. It won 77 of 82 state seats in December 2026 on a promise to defend the state’s rights.",
+      "sources": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "MYS:world-cup",
+      "title": "Malaysia plays at a World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Malaysia qualified for the World Cup with eleven sets of genuine papers",
+      "aside": "The grandparents were checked first.",
+      "earliest": 2042,
+      "latest": 2086,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "The men’s team has never played at a World Cup. In 2025 FIFA punished the football association over forged documents for seven players; its new leaders apologised in September 2026.",
+      "sources": [
+        68,
+        69
+      ]
+    },
+    {
+      "id": "MYS:rotating-crown",
+      "title": "The rulers still take turns as king at the end of the century",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Nine rulers chose one of their number as king, as they had for more than a century",
+      "aside": "It was still the only crown in the world issued with a return date.",
+      "earliest": 2089,
+      "latest": 2100,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [
+        "coup"
+      ],
+      "today": "Nine hereditary rulers choose one of themselves as king every five years; in 2026 they also had to confirm which of two princes ruled Negeri Sembilan.",
+      "sources": [
+        50,
+        48
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Next Malaysian general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Next_Malaysian_general_election",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Members of the Dewan Rakyat, 15th Malaysian Parliament",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Members_of_the_Dewan_Rakyat,_15th_Malaysian_Parliament",
+      "date": null
+    },
+    {
+      "title": "Malaysian PM Anwar vows full term despite BN’s exit; Cabinet reshuffle on hold",
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/asia/se-asia/malaysian-pm-anwar-vows-full-term-despite-bns-exit-cabinet-reshuffle-on-hold",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Malaysia’s safe-bet status under threat from political strains, US chip curbs",
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/asia/se-asia/malaysias-safe-bet-status-under-threat-from-political-strains-us-chip-curbs",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "BN has pulled out of Anwar’s administration. What’s next for the Malaysian government?",
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/asia/se-asia/bn-has-pulled-out-of-anwars-administration-whats-next-for-the-malaysian-government",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Malaysian PM Anwar Ibrahim says government still has 'comfortable majority'",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/21/key-political-coalition-pulls-support-for-malaysia-pm-anwar-ibrahim",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Malaysian Islamic Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Malaysian_Islamic_Party",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "UMNO",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/UMNO",
+      "date": null
+    },
+    {
+      "title": "People’s Justice Party (Malaysia)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/People%27s_Justice_Party_(Malaysia)",
+      "date": null
+    },
+    {
+      "title": "Democratic Action Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Democratic_Action_Party",
+      "date": null
+    },
+    {
+      "title": "Malaysian United Indigenous Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Malaysian_United_Indigenous_Party",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Perikatan Nasional",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Gabungan Parti Sarawak",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gabungan_Parti_Sarawak",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 Sarawak state election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Sarawak_state_election",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2025 Sabah state election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Sabah_state_election",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 Malacca state election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Malacca_state_election",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "2026 Johor state election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Johor_state_election",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Umno can now build grand Malay coalition, says leader",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/22/umno-can-now-build-grand-malay-coalition-says-leader",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "A PAS-Umno pact risks trading PAS’s soul for a mirage",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/opinion/2026/12/22/a-pas-umno-pact-risks-trading-pas-s-soul-for-a-mirage",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2020–2022 Malaysian political crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2020%E2%80%932022_Malaysian_political_crisis",
+      "date": null
+    },
+    {
+      "title": "13 May incident",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/13_May_incident",
+      "date": null
+    },
+    {
+      "title": "Operation Lalang",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Operation_Lalang",
+      "date": null
+    },
+    {
+      "title": "2001 Kampung Medan riots",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2001_Kampung_Medan_riots",
+      "date": null
+    },
+    {
+      "title": "688 unauthorised Hindu temples identified in Selangor",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/04/25/688-unauthorised-hindu-temples-identified-in-selangor",
+      "date": "2026-04-25"
+    },
+    {
+      "title": "Don’t take the law into your own hands, warns Anwar",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/02/11/dont-take-the-law-into-your-own-hands-warns-anwar",
+      "date": "2026-02-11"
+    },
+    {
+      "title": "Hindu temple committee to guide temples under 4-colour framework",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/02/23/hindu-temple-committee-to-guide-temples-under-4-colour-framework",
+      "date": "2026-02-23"
+    },
+    {
+      "title": "Explained: The debate on UEC recognition",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2025/12/14/explained-the-debate-on-uec-recognition",
+      "date": "2025-12-14"
+    },
+    {
+      "title": "Loke praises Anwar for UEC decision",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/05/17/loke-praises-anwar-for-uec-decision",
+      "date": "2026-05-17"
+    },
+    {
+      "title": "30 offenders caned for shariah offences in Terengganu this year",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/03/30-offenders-caned-for-shariah-offences-in-terengganu-this-year",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Malaysia Agreement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Malaysia_Agreement",
+      "date": null
+    },
+    {
+      "title": "Fadillah questions Chong’s stand on East Malaysia’s one-third seat demand",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/12/fadillah-questions-chong-s-stand-on-east-malaysia-s-one-third-seat-demand",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Ex-Federal Court judge appointed to mediate Petronas-Petros talks",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/17/ex-federal-court-judge-appointed-to-mediate-petronas-petros-talks",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Sarawak’s gas mandate: from seats won to gas delivered",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/opinion/2026/12/15/sarawak-s-gas-mandate-from-seats-won-to-gas-delivered",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Petronas",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Petronas",
+      "date": null
+    },
+    {
+      "title": "When applause comes too easily in Sarawak",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/opinion/2026/12/22/when-applause-comes-too-easily-in-sarawak",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "1966 Sarawak constitutional crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1966_Sarawak_constitutional_crisis",
+      "date": null
+    },
+    {
+      "title": "1986 Sabah riots",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1986_Sabah_riots",
+      "date": null
+    },
+    {
+      "title": "Act fast on complaints about migrants to stop vigilantism, Ayob Khan tells cops",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/20/act-fast-on-complaints-about-migrants-to-stop-vigilantism-ayob-khan-tells-cops",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "LFL demands answers over alleged inaction on Rohingya attacks",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/03/lfl-demands-answers-over-alleged-inaction-on-rohingya-attacks",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Deported from Malaysia, 1,450 Myanmar nationals arrive in Yangon",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/12/deported-from-malaysia-1450-myanmar-nationals-arrive-in-yangon",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "2026 in Malaysia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Malaysia",
+      "date": null
+    },
+    {
+      "title": "7 Filipinos with firearms nabbed off Lahad Datu",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/09/7-filipinos-with-firearms-nabbed-off-lahad-datu",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "2013 Lahad Datu standoff",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2013_Lahad_Datu_standoff",
+      "date": null
+    },
+    {
+      "title": "Cross border attacks in Sabah",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cross_border_attacks_in_Sabah",
+      "date": null
+    },
+    {
+      "title": "Paris appellate court annuls 'final’ US$14.9bil award in Sulu heirs’ case",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2025/12/10/paris-appellate-court-annuls-final-us14-9bil-award-in-sulu-case",
+      "date": "2025-12-10"
+    },
+    {
+      "title": "North Borneo dispute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/North_Borneo_dispute",
+      "date": null
+    },
+    {
+      "title": "Sabah",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sabah",
+      "date": null
+    },
+    {
+      "title": "Malaysian Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Malaysian_Armed_Forces",
+      "date": null
+    },
+    {
+      "title": "2026 Negeri Sembilan constitutional crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Negeri_Sembilan_constitutional_crisis",
+      "date": null
+    },
+    {
+      "title": "5 Negeri Sembilan nobles found guilty of contempt but escape jail",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/22/5-negeri-sembilan-nobles-found-guilty-of-contempt-but-escape-jail",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Conference of Rulers",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Conference_of_Rulers",
+      "date": null
+    },
+    {
+      "title": "Orang Asli",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Orang_Asli",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "7,000ha of Tasik Bera forest reserve 'illegally cleared'",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/09/18/7-000ha-of-tasik-bera-forest-reserve-illegally-cleared",
+      "date": "2026-09-18"
+    },
+    {
+      "title": "Why Malaysia matters in the global climate crisis",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/18/why-malaysia-matters-in-the-global-climate-crisis",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Govt to bolster defence over risk of major power clash in South China Sea",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/09/26/govt-to-bolster-defence-over-risk-of-major-power-clash-in-south-china-sea",
+      "date": "2026-09-26"
+    },
+    {
+      "title": "Ambalat",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ambalat",
+      "date": null
+    },
+    {
+      "title": "Malaysia–Singapore relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Malaysia%E2%80%93Singapore_relations",
+      "date": null
+    },
+    {
+      "title": "Communist insurgency in Malaysia (1968–1989)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Communist_insurgency_in_Malaysia_(1968%E2%80%931989)",
+      "date": null
+    },
+    {
+      "title": "RTS Link",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/RTS_Link",
+      "date": null
+    },
+    {
+      "title": "RTS Link operator announces standard one-way fares at RM9, S$9",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/22/rts-link-operator-announces-standard-one-way-fares-at-rm9-s-9",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "MRL East Coast Rail Link",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/MRL_East_Coast_Rail_Link",
+      "date": null
+    },
+    {
+      "title": "China wants more Malaysian durians as imports surge 330%",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/22/china-wants-more-malaysian-durians-as-imports-surge-330",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Kuala Lumpur–Singapore high-speed rail",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kuala_Lumpur%E2%80%93Singapore_high-speed_rail",
+      "date": null
+    },
+    {
+      "title": "Malaysia Airlines Flight 370",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Malaysia_Airlines_Flight_370",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "What happened to banning child marriage?",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/opinion/2026/06/24/what-happened-to-banning-child-marriage",
+      "date": "2026-06-24"
+    },
+    {
+      "title": "Malaysia’s data centre boom: promise, pitfalls and geopolitics",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/07/malaysia-s-data-centre-boom-promise-pitfalls-and-geopolitics",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Govt puts 24 data centre applications on hold pending water, power checks",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/10/28/govt-puts-24-data-centre-applications-on-hold-pending-water-power-checks",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "Malaysia at the Olympics",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Malaysia_at_the_Olympics",
+      "date": null
+    },
+    {
+      "title": "Malaysia national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Malaysia_national_football_team",
+      "date": null
+    },
+    {
+      "title": "New FAM leadership apologises over players’ citizenship scandal",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/09/30/new-fam-leadership-apologises-over-players-citizenship-scandal",
+      "date": "2026-09-30"
+    },
+    {
+      "title": "Capital punishment in Malaysia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Capital_punishment_in_Malaysia",
+      "date": null
+    },
+    {
+      "title": "No rock concert by Search on Dec 26, says Kelantan govt",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/20/no-rock-concert-by-search-on-dec-26-says-kelantan-govt",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2026 Southeast Asian haze",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Southeast_Asian_haze",
+      "date": null
+    },
+    {
+      "title": "Stop blaming the rain: why our worst floods are also man-made",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/opinion/2026/12/13/stop-blaming-the-rain-why-our-worst-floods-are-also-man-made",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Malayan tiger numbers improve as conservation efforts bear fruit",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/09/29/malayan-tiger-numbers-improve-as-conservation-efforts-bear-fruit",
+      "date": "2026-09-29"
+    },
+    {
+      "title": "Bumiputera (Malaysia)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bumiputera_(Malaysia)",
+      "date": null
+    },
+    {
+      "title": "Forest City, Johor",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Forest_City,_Johor",
+      "date": null
+    },
+    {
+      "title": "Economy of Malaysia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Economy_of_Malaysia",
+      "date": null
+    },
+    {
+      "title": "Msia records lowest number of live births since 1980, says statistics dept",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2025/10/16/msia-records-lowest-number-of-live-births-since-1980-says-statistics-dept",
+      "date": "2025-10-16"
+    },
+    {
+      "title": "Why a hybrid pension model is Malaysia’s next essential reform",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/02/13/why-a-hybrid-pension-model-is-malaysias-next-essential-reform",
+      "date": "2026-02-13"
+    },
+    {
+      "title": "Demographics of Malaysia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Malaysia",
+      "date": null
+    },
+    {
+      "title": "Umno’s govt exit weakens hand in PAS seat talks, says analyst",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/23/umno-s-govt-exit-weakens-hand-in-pas-seat-talks-says-analyst",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "2025 Perlis political crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Perlis_political_crisis",
+      "date": null
+    },
+    {
+      "title": "Philippine senator appeals to King, Sabah Chief Minister over seven jailed Filipinos, shaves head in solidarity",
+      "publisher": "The Star",
+      "url": "https://www.thestar.com.my/news/nation/2026/12/21/philippine-senator-appeals-to-king-sabah-chief-minister-over-seven-jailed-filipinos-shaves-head-in-solidarity",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "National Vision Party (Malaysia)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Vision_Party_(Malaysia)",
+      "date": null
+    },
+    {
+      "title": "Heritage Party (Malaysia)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Heritage_Party_(Malaysia)",
+      "date": null
+    },
+    {
+      "title": "1MDB: Malaysia’s disgraced former PM Najib Razak leaves jail for house arrest after embezzling millions",
+      "publisher": "BBC News",
+      "url": "https://www.bbc.com/news/articles/cxnv0v4yln7do",
+      "date": "2026-11-10"
+    },
+    {
+      "title": "King declined Zahid’s request for audience, says source",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/22/king-declined-zahid-s-request-for-audience-says-source",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Zahid blaming DAP to justify withdrawal of support from govt, says Loke",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/22/zahid-blaming-dap-to-withdraw-support-from-unity-govt-says-loke",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Unity govt should continue until Parliament is dissolved, says GPS",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/21/unity-govt-should-continue-until-parliament-is-dissolved-says-gps",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "2018 Sri Maha Mariamman Temple riot",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2018_Sri_Maha_Mariamman_Temple_riot",
+      "date": null
+    },
+    {
+      "title": "Nik Elin v Kelantan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nik_Elin_v_Kelantan",
+      "date": null
+    },
+    {
+      "title": "Chinese independent high school",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chinese_independent_high_school",
+      "date": null
+    },
+    {
+      "title": "Rights group warns against vigilantism after Rohingya homes firebombed",
+      "publisher": "Free Malaysia Today",
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/10/14/rights-group-warns-against-vigilantism-after-rohingya-homes-firebombed",
+      "date": "2026-10-14"
+    },
+    {
+      "title": "2000 Sipadan kidnappings",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2000_Sipadan_kidnappings",
+      "date": null
+    },
+    {
+      "title": "Constitution (Amendment) Bill 2026",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Constitution_(Amendment)_Bill_2026",
+      "date": null
+    },
+    {
+      "title": "China–Malaysia relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/China%E2%80%93Malaysia_relations",
+      "date": null
+    },
+    {
+      "title": "Kelantan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kelantan",
+      "date": null
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "PAS leads three state governments, not four: Perlis has been led by Bersatu since December 2025.",
+      "Bersatu was placed on the government’s side of the main divide; only six of its 19 members of parliament back the prime minister, so it now stands on neither.",
+      "The seven men arrested off Lahad Datu were presented among claimants and gangs: they were Filipinos, two of them policemen, since sentenced to 15 years, and nothing links them to the Sulu claim.",
+      "Negeri Sembilan: the court of June 2026 froze the position and did not confirm the ruler; the new state government had first recognised his removal.",
+      "Gas: the mediator had been at work for six months when he was announced in December 2026, and Sarawak’s company already handles the domestic gas.",
+      "The advice to police to act faster on migrants came from a former deputy head of the police, not from the command.",
+      "The exit of Barisan Nasional is given as announced: resignation letters were still awaited on 22 December.",
+      "UMNO also held the premiership in 2021 and 2022, not only until 2018.",
+      "The limit on prime ministers is ten years, not two terms, and a bill for it failed by two votes in March 2026.",
+      "The university decision keeps the national certificate as a condition; PAS and Bersatu are named as objectors.",
+      "The Sulu money claim was defeated in the courts of two countries, not three.",
+      "Refugees: numbers, the firebombing in Johor and the government’s own description added; an unsupported mention of preachers removed; Myanmar and the UN refugee agency entered as backers.",
+      "A third of parliament was held in 1963 by Sabah, Sarawak and Singapore together, so the headline no longer says regained.",
+      "Added the parties Wawasan and Warisan and the Chinese school committees (Dong Zong), which a side had named without an actor.",
+      "Added the Seafield temple riot of 2018, the Federal Court ruling of 2024 on Kelantan’s Islamic code and the house arrest of a former prime minister.",
+      "Orang Asli: the outcome of the Sagong case and the arrests at Tasik Bera added; the claim that the June rally was the largest in the capital removed.",
+      "Smaller corrections: population, football, share of Bumiputera, fertility, the title of one source and the date of another.",
+      "Shares moved towards the Sabah coast and refugees, where people have been hurt; ten thread chances lowered; four asides rewritten."
+    ],
+    "unconfirmed": [
+      "The 126 supporters are the prime minister’s own count; no vote has tested it, and some UMNO ministers may stay.",
+      "Wawasan has six members of parliament in one Wikipedia list and nineteen in its own article; the file uses six.",
+      "The reports consulted do not name the organisers of the Orang Asli rally of June 2026.",
+      "Five sources are opinion columns; they support the date of the Federal Court gas hearings, the comparison of incomes in Sarawak, the child-marriage figures and the flood figures.",
+      "On China, the sentence on quiet diplomacy comes from the article China–Malaysia relations; the format allows one source, which is the coast guard count.",
+      "The checker’s web search was unavailable: news of 2026 was checked on newspapers’ own pages and Wikipedia, so an event they do not carry may be missing.",
+      "Shares, playbooks, tilt and chances are judgements; the least certain are UMNO and PAS together (0.45), Sabah’s 40 per cent (0.35) and a vote in Sarawak (0.05)."
+    ]
+  }
+}

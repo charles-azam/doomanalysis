@@ -1,0 +1,2279 @@
+{
+  "iso3": "HUN",
+  "name": "Hungary",
+  "asOf": "2026-12-23",
+  "summary": "In April 2026 Hungary voted out the man who had governed it for sixteen years, with the highest turnout since free elections returned in 1990, and gave his successor the same two-thirds power to rewrite everything. The new government is using it: a president removed, foundations dissolved, former ministers in custody, cash dug up in forests. Brussels has paid. Fidesz says arbitrary rule is being built brick by brick, and has lost about half its support since the spring. Meanwhile deaths exceed births by about fifty thousand a year, the sand ridge is drying, and in summer the Danube sank so low that its only nuclear power station nearly stopped.",
+  "government": {
+    "system": "Parliamentary republic with a mixed electoral system that favours the largest party",
+    "since": 2026,
+    "lastElection": 2026,
+    "nextElection": 2030,
+    "everyYears": 4,
+    "rules": "HUN:tisza"
+  },
+  "blocs": [
+    {
+      "actor": "HUN:tisza",
+      "share": 0.5318,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "HUN:fidesz",
+      "share": 0.3861,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "HUN:mi-hazank",
+      "share": 0.0563,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "HUN:dk",
+      "share": 0.011,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "HUN:roma-council",
+      "share": 0.003,
+      "year": 2026,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "HUN:government",
+      "name": "Government of Hungary",
+      "short": "Hungarian government",
+      "kind": "institution",
+      "base": "Everyone in the country; it rests on Tisza alone, which holds more than two thirds of parliament",
+      "aim": "To take apart the system built between 2010 and 2026, recover public money and bring the country back into the European mainstream",
+      "status": "In office since May 2026 under Péter Magyar, after sixteen years of Fidesz. By December it had amended the constitution twice, removed the president of the Republic and unlocked 10 billion euros of European recovery money.",
+      "since": 2026,
+      "weight": 10,
+      "arms": 2,
+      "size": {
+        "value": 141,
+        "unit": "of 199 seats in the National Assembly",
+        "year": 2026,
+        "source": 4
+      },
+      "sources": [
+        1,
+        2,
+        3,
+        20
+      ]
+    },
+    {
+      "id": "HUN:tisza",
+      "name": "Respect and Freedom Party (Tisza)",
+      "short": "Tisza",
+      "kind": "party",
+      "base": "Voters of the centre-right, the liberals and much of the old left, joined by the wish to end the rule of Fidesz",
+      "aim": "A clean break with the previous system, term limits, the euro, and a border fence that stays",
+      "status": "Won 53 percent in April 2026. A Medián poll of December gives it two thirds of decided voters. Its members agree on what they were against; the rest is still being discovered.",
+      "since": 2020,
+      "weight": 9,
+      "arms": 0,
+      "size": {
+        "value": 141,
+        "unit": "of 199 seats in the National Assembly",
+        "year": 2026,
+        "source": 4
+      },
+      "sources": [
+        0,
+        5,
+        8
+      ]
+    },
+    {
+      "id": "HUN:fidesz",
+      "name": "Fidesz – Hungarian Civic Alliance, with the Christian Democrats (KDNP)",
+      "short": "Fidesz–KDNP",
+      "kind": "party",
+      "base": "Conservative, religious and rural voters, and many Hungarians with citizenship in neighbouring countries",
+      "aim": "To survive the investigations, keep its voters and return to government in 2030",
+      "status": "In opposition for the first time in sixteen years, at about 20 percent of decided voters. Viktor Orbán was re-elected leader in June 2026 but sits outside parliament. Several of its best-known deputies have resigned.",
+      "since": 1988,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 52,
+        "unit": "of 199 seats in the National Assembly",
+        "year": 2026,
+        "source": 4
+      },
+      "sources": [
+        6,
+        7,
+        4,
+        8,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "HUN:mi-hazank",
+      "name": "Our Homeland Movement (Mi Hazánk)",
+      "short": "Mi Hazánk",
+      "kind": "party",
+      "base": "Nationalist voters, mostly outside the capital, who distrust both large parties, vaccines and Brussels",
+      "aim": "Death penalty and conscription restored, no foreign labour, autonomy for Hungarians abroad",
+      "status": "Third party with six seats. It stands at about 11 percent of decided voters in December 2026, twice its April result, as Fidesz shrinks.",
+      "since": 2018,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 6,
+        "unit": "of 199 seats in the National Assembly",
+        "year": 2026,
+        "source": 4
+      },
+      "sources": [
+        22,
+        8,
+        4
+      ]
+    },
+    {
+      "id": "HUN:self-defence",
+      "name": "Hungarian Self-Defence Movement (Magyar Önvédelmi Mozgalom)",
+      "short": "Self-Defence Movement",
+      "kind": "movement",
+      "base": "A small circle of far-right activists, some of them from the former guard of Mi Hazánk",
+      "aim": "A uniformed presence where it says the state does not keep order",
+      "status": "At the end of 2020 it took in the National Legion, the uniformed group that Mi Hazánk had founded the year before. Wikipedia lists it as the paramilitary wing of the party and also says that it operates independently of it. No source consulted describes it as armed.",
+      "since": null,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        22,
+        23,
+        28
+      ]
+    },
+    {
+      "id": "HUN:asset-office",
+      "name": "National Asset Recovery and Protection Office (NVVH)",
+      "short": "Asset recovery office",
+      "kind": "institution",
+      "base": "Taxpayers; parliament elected its head for six years with the votes of Tisza, while Fidesz walked out",
+      "aim": "To trace public money lost under earlier governments and bring it back",
+      "status": "At work since September 2026. In November it seized about 6.45 billion forints in cash, part of it buried in forests, in the case of a former minister. Its head has warned against expecting final verdicts in the largest cases within six years.",
+      "since": 2026,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        14,
+        15,
+        2
+      ]
+    },
+    {
+      "id": "HUN:police",
+      "name": "Hungarian police and Counter Terrorism Centre (TEK)",
+      "short": "Police and TEK",
+      "kind": "institution",
+      "base": "The state; TEK is the special force created to fight terrorism and guard officials",
+      "aim": "Public order, and since 2026 a run of arrests in corruption cases",
+      "status": "The head of TEK was dismissed in May 2026. His phone call to a Russian embassy officer, on the day Ukrainian bank couriers were seized, is in the press; his lawyer says it had nothing to do with that case.",
+      "since": null,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        3,
+        17
+      ]
+    },
+    {
+      "id": "HUN:army",
+      "name": "Hungarian Defence Forces",
+      "short": "Defence Forces",
+      "kind": "army",
+      "base": "The state; an all-volunteer army inside NATO",
+      "aim": "To finish a long rearmament and stay out of the war next door",
+      "status": "Tanks, howitzers and Lynx vehicles are arriving under a programme extended to 2030–2032. The defence minister of the new government is a former chief of staff.",
+      "since": null,
+      "weight": 3,
+      "arms": 4,
+      "size": null,
+      "sources": [
+        43,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "HUN:budapest",
+      "name": "Budapest City Hall",
+      "short": "Budapest",
+      "kind": "regional government",
+      "base": "The 1.7 million people of the capital, where a green-left mayor has governed since 2019",
+      "aim": "To keep its own taxes and run its own transport",
+      "status": "Close to insolvency until October 2026, when the government paid 120 billion forints and the city dropped its lawsuits. In return it accepted a state supervisor over its budget and joint control of transport. It also gained the parking fees of the whole city, to the anger of district mayors.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 1685342,
+        "unit": "inhabitants",
+        "year": 2025,
+        "source": 67
+      },
+      "sources": [
+        35,
+        36,
+        3,
+        67
+      ]
+    },
+    {
+      "id": "HUN:dk",
+      "name": "Democratic Coalition",
+      "short": "DK",
+      "kind": "party",
+      "base": "What remains of the electorate of the old Socialist governments",
+      "aim": "A social-liberal, federal European Hungary",
+      "status": "The leading party of the old opposition a few years ago, it won 1.1 percent in 2026 and lost all its seats. No party of the left sits in parliament.",
+      "since": null,
+      "weight": 1,
+      "arms": 0,
+      "size": {
+        "value": 70298,
+        "unit": "list votes",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "HUN:teachers",
+      "name": "Teachers’ unions (PSZ and PDSZ)",
+      "short": "Teachers’ unions",
+      "kind": "union or business",
+      "base": "Teachers in state schools",
+      "aim": "Better pay, and a right to strike that can be used",
+      "status": "The Strasbourg court ruled in October 2026 that the limits put on their strikes in 2022 were unlawful; the judgment is not yet final. The new government had already eased the rules in August.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        37
+      ]
+    },
+    {
+      "id": "HUN:contractors",
+      "name": "Mészáros group and other firms that grew on state contracts",
+      "short": "State contractors",
+      "kind": "union or business",
+      "base": "Owners of construction, energy and farming firms that prospered in the years of Fidesz rule",
+      "aim": "To keep what they built or bought, and to lose as little as possible to the wealth tax and the courts",
+      "status": "The government barred the Mészáros firms from state railway tenders in October 2026, citing conflicts of interest, and cancelled their share in the southern rail ring of Budapest. A tax of 1 percent on fortunes above a billion forints starts in 2027.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        41,
+        38,
+        3
+      ]
+    },
+    {
+      "id": "HUN:tv2-index",
+      "name": "TV2, Index and Blikk",
+      "short": "TV2 and Index",
+      "kind": "union or business",
+      "base": "Viewers and readers of every camp; TV2 is the most-watched channel by its own account, Index one of the most-read news sites",
+      "aim": "To stay profitable without state advertising and to be believed by voters who did not choose Fidesz",
+      "status": "Friendly to Fidesz under its governments. Direkt36 reported in December 2026 that the party counts on them to reach beyond its own voters, now that many titles living on state advertising have closed or shrunk. TV2 has a new code of ethics that rejects political influence, and Fidesz says it does not interfere in the media market.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        73
+      ]
+    },
+    {
+      "id": "HUN:batteries",
+      "name": "Samsung SDI Hungary and CATL Debrecen",
+      "short": "Battery makers",
+      "kind": "union or business",
+      "base": "Two Asian manufacturers that supply the European car industry",
+      "aim": "To produce at full capacity with few questions about solvents and water",
+      "status": "The Samsung plant at Göd reported a worker’s exposure to a toxic substance more than two hundred times the limit in 2023, according to Telex. The company says it meets every rule and has threatened legal action. CATL has its plant in Debrecen.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "id": "HUN:god-ert",
+      "name": "Göd-ÉRT Association and allied residents’ groups",
+      "short": "Göd-ÉRT",
+      "kind": "community organisation",
+      "base": "People who live beside battery plants, from Göd to Mikepércs near Debrecen",
+      "aim": "Independent measurements, public data and no more plants beside homes",
+      "status": "Brought several hundred people to the foreign ministry in February 2026, two months before the election, with other civil groups and Greenpeace.",
+      "since": null,
+      "weight": 1.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        33,
+        3
+      ]
+    },
+    {
+      "id": "HUN:roma-council",
+      "name": "National Roma Self-Government",
+      "short": "Roma Self-Government",
+      "kind": "community organisation",
+      "base": "Hungarians who identify as Roma, between 3 and 9 percent of the population depending on who counts",
+      "aim": "Mixed schools, work, and a voice in parliament",
+      "status": "Its list won 19,203 votes in 2026, short of the lowered quota. In January it protested against a minister who had said Roma should clean train toilets for want of migrants; he apologised.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 19203,
+        "unit": "list votes",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        26,
+        25
+      ]
+    },
+    {
+      "id": "HUN:catholic-church",
+      "name": "Catholic Church in Hungary",
+      "short": "Catholic Church",
+      "kind": "religious body",
+      "base": "The 29 percent of Hungarians who called themselves Catholic in 2022, and the families who use its many schools, whatever they believe",
+      "aim": "To keep its schools and its voice while its pews empty",
+      "status": "By 2020 it ran about a sixth of primary schools and a quarter of secondary schools, a share that had grown with the help of the Fidesz governments. In 2024 cases of abuse of minors by priests, some of them close to those governments, led the bishops to acknowledge the problem publicly and to side with the victims.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 29.2,
+        "unit": "percent of the population in the census",
+        "year": 2022,
+        "source": 76
+      },
+      "sources": [
+        76,
+        77,
+        78
+      ]
+    },
+    {
+      "id": "HUN:pride",
+      "name": "Budapest Pride",
+      "short": "Budapest Pride",
+      "kind": "movement",
+      "base": "Gay, lesbian, bisexual and transgender Hungarians and those who marched with them",
+      "aim": "Equal rights in marriage, adoption and school, and a parade that needs no lawyer",
+      "status": "Banned in 2025, it drew around 200,000 people. It marched again in June 2026, and in October parliament repealed most of the law used against it.",
+      "since": 1997,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 200000,
+        "unit": "people at the 2025 march",
+        "year": 2025,
+        "source": 29
+      },
+      "sources": [
+        28,
+        29,
+        30,
+        3
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "HUN:old-system",
+      "title": "The Fidesz years, and those who are taking them apart",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Fidesz, its allies and the firms and media that grew with it",
+          "actors": [
+            "HUN:fidesz",
+            "HUN:contractors",
+            "HUN:tv2-index"
+          ]
+        },
+        {
+          "name": "The Tisza government, the asset recovery office and the police",
+          "actors": [
+            "HUN:government",
+            "HUN:tisza",
+            "HUN:asset-office",
+            "HUN:police"
+          ]
+        }
+      ],
+      "about": "With two thirds of the seats, Tisza can rewrite the constitution alone, as Fidesz did before it. It has removed the president by constitutional amendment, limited prime ministers to eight years and deputies to twelve, and dissolved sixteen foundations holding 1,284 billion forints. Two former ministers and a former central bank governor have been taken into custody; none has been tried. Fidesz speaks of political prisoners and a political police; the government speaks of a mafia. Public television news went off the air in July while the broadcaster is rebuilt. Visitors from the European Parliament and Human Rights Watch welcomed much of the change and found some of it rushed.",
+      "regions": [
+        "Budapest",
+        "Whole country"
+      ],
+      "since": 2010,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "European Commission",
+          "iso3": null,
+          "side": 1,
+          "how": "Released frozen funds in return for reforms of courts, procurement and foundations",
+          "source": 20
+        },
+        {
+          "who": "United States administration",
+          "iso3": "USA",
+          "side": 0,
+          "how": "President Trump endorsed Viktor Orbán before the election and Vice-President Vance spoke at his rally",
+          "source": 3
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2006,
+          "what": "A leaked speech in which the prime minister admitted lying set off weeks of riots; the state television building was stormed and more than 700 people were hurt",
+          "source": 21
+        },
+        {
+          "year": 2010,
+          "what": "Fidesz won two thirds of the seats and the next year wrote a new constitution on its own votes",
+          "source": 6
+        },
+        {
+          "year": 2026,
+          "what": "A constitutional amendment ended the term of the president; Fidesz boycotted the election of his successor",
+          "source": 2
+        },
+        {
+          "year": 2026,
+          "what": "The new management took public television news off the air and put on the screen an apology for years of lies",
+          "source": 72
+        },
+        {
+          "year": 2026,
+          "what": "At the Fidesz gathering of 23 October, police had to protect counter-protesters from its supporters, and a news crew was attacked",
+          "source": 10
+        }
+      ],
+      "triggers": [
+        "An arrest or trial of the most senior figures of the Fidesz years",
+        "A new constitution passed on the votes of one party",
+        "A verdict or an acquittal that one half of the country cannot accept",
+        "A slump while European money still has to be spent"
+      ],
+      "restraints": [
+        "Fidesz conceded on election night in April 2026",
+        "European courts and money reward procedure",
+        "No side has an armed following",
+        "Free elections every four years"
+      ],
+      "settlement": "A constitution that both camps accept, trials that end in reasoned verdicts either way, and a change of government after which nobody is dismissed by amendment.",
+      "rupture": "Trials collapse or look ordered, one camp boycotts elections, crowds fight the police for the state broadcaster again, and each new majority dissolves the institutions of the last.",
+      "share": 0.42,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.5,
+            "protest": 0.27,
+            "split": 0.15,
+            "bargain": 0.08
+          },
+          "high": {
+            "protest": 0.5,
+            "campaign": 0.29,
+            "split": 0.13,
+            "fight": 0.05,
+            "bargain": 0.03
+          },
+          "because": "It conceded defeat at once, then went to court, boycotted votes and marched. Its crowds in 2026 were in the thousands, while well-known figures left. In 2006 its rallies ran beside the riots."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.42,
+            "bargain": 0.3,
+            "repress": 0.2,
+            "settle": 0.08
+          },
+          "high": {
+            "repress": 0.4,
+            "campaign": 0.34,
+            "bargain": 0.2,
+            "settle": 0.06
+          },
+          "because": "It uses law rather than force: amendments, dismissals, raids and arrests. The prime minister had his own immunity lifted, and clapped from a balcony at a march against him."
+        }
+      ],
+      "sources": [
+        2,
+        3,
+        13,
+        42,
+        18,
+        9,
+        10,
+        11,
+        12,
+        71,
+        70,
+        72,
+        73
+      ]
+    },
+    {
+      "id": "HUN:roma-far-right",
+      "title": "Roma communities, poor villages and the far right",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Mi Hazánk and the groups around it",
+          "actors": [
+            "HUN:mi-hazank",
+            "HUN:self-defence"
+          ]
+        },
+        {
+          "name": "Roma organisations, with the courts and police obliged to protect them",
+          "actors": [
+            "HUN:roma-council",
+            "HUN:police"
+          ]
+        }
+      ],
+      "about": "The villages of the north and east hold the poorest households in the country, many of them Roma. Many children still learn in separate schools or classes, although Hungarian and European courts have condemned it. Far-right groups made their name with campaigns and uniformed marches against what they called “gypsy crime”. A documentary of 2026 accused the last government of winning votes there through threats and dependency; it stressed that Roma were not the only targets, and offered no proof for some of its claims. The far right is growing again in the polls, now that Fidesz is weak.",
+      "regions": [
+        "Borsod-Abaúj-Zemplén",
+        "Szabolcs-Szatmár-Bereg",
+        "Heves",
+        "Nógrád"
+      ],
+      "since": 1990,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2007,
+          "what": "The Magyar Gárda, a uniformed guard tied to the Jobbik party, was founded; courts dissolved it in 2009",
+          "source": 23
+        },
+        {
+          "year": 2009,
+          "what": "Police arrested four neo-Nazis who had killed six Roma in a year of night attacks on villages",
+          "source": 24
+        },
+        {
+          "year": 2020,
+          "what": "The Supreme Court confirmed illegal segregation of Roma pupils in Gyöngyöspata",
+          "source": 25
+        }
+      ],
+      "triggers": [
+        "A violent crime that a party turns into a campaign",
+        "Patrols in uniform returning to a village",
+        "Cuts to public works or benefits in the poorest districts"
+      ],
+      "restraints": [
+        "Courts that banned uniformed guards and gave three of the four killers life sentences",
+        "Most parties now court Roma voters",
+        "The far right needs respectability to grow"
+      ],
+      "settlement": "Mixed schools become ordinary, work reaches the villages of the north-east, and the word Roma leaves the crime pages.",
+      "rupture": "Patrols return under a new name, the police look away, and houses at the edge of a village are attacked at night as in 2008.",
+      "share": 0.22,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.75,
+            "protest": 0.2,
+            "split": 0.04,
+            "arm": 0.01
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.35,
+            "arm": 0.08,
+            "fight": 0.05,
+            "split": 0.02
+          },
+          "because": "Its founders left Jobbik when that party turned moderate, and they set up a guard of their own. In parliament one of its leaders attacked a deputy for her Romanian ethnicity. The murders of 2008–2009 were the work of a separate cell."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.35,
+            "protest": 0.12,
+            "settle": 0.08
+          },
+          "high": {
+            "protest": 0.35,
+            "campaign": 0.27,
+            "repress": 0.2,
+            "bargain": 0.15,
+            "settle": 0.03
+          },
+          "because": "Roma organisations have mostly used courts, open letters and elections. The state banned the Gárda in 2009, two years after its founding."
+        }
+      ],
+      "sources": [
+        25,
+        24,
+        23,
+        22,
+        27,
+        8
+      ]
+    },
+    {
+      "id": "HUN:west-east",
+      "title": "Brussels, Kyiv and Moscow: which way the country faces",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Fidesz and Mi Hazánk",
+          "actors": [
+            "HUN:fidesz",
+            "HUN:mi-hazank"
+          ]
+        },
+        {
+          "name": "The Tisza government",
+          "actors": [
+            "HUN:government",
+            "HUN:tisza"
+          ]
+        }
+      ],
+      "about": "For years Budapest blocked European help to Ukraine and bought Russian gas. The new government lifted the veto on accession talks after a deal on the rights of more than 100,000 Hungarians in Transcarpathia, and expelled ten Russian diplomats. It still sends no weapons, keeps the border fence, refuses migrant quotas and wants a referendum before Ukraine joins. Its opponents marched against the migration pact and accuse it of obeying Brussels.",
+      "regions": [
+        "Budapest",
+        "Szabolcs-Szatmár-Bereg",
+        "Southern border"
+      ],
+      "since": 2015,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [
+        {
+          "who": "Russian intelligence services",
+          "iso3": "RUS",
+          "side": 0,
+          "how": "Prepared articles to discredit a Tisza politician before the 2026 election, according to documents published by the journalist Szabolcs Panyi",
+          "source": 47
+        },
+        {
+          "who": "European Parliament",
+          "iso3": null,
+          "side": 1,
+          "how": "Called in December 2026, in a resolution without legal force, for an end to the rule-of-law procedure opened against Hungary under Fidesz",
+          "source": 19
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2015,
+          "what": "During the migrant crisis Fidesz built its campaigns on opposition to immigration",
+          "source": 6
+        },
+        {
+          "year": 2026,
+          "what": "Hungary held up European sanctions and aid in a dispute over Russian oil through Ukraine",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "Hungary and Ukraine agreed on minority rights and accession talks began",
+          "source": 44
+        }
+      ],
+      "triggers": [
+        "A referendum on Ukraine’s membership of the European Union",
+        "A new wave of refugees at the southern or eastern border",
+        "A European budget that cuts funds for the poorer east",
+        "The end of Russian gas and a dear winter"
+      ],
+      "restraints": [
+        "Six Hungarians in ten call membership of the European Union a good thing, and 7 percent a bad one",
+        "European funds pay for roads, trains and schools",
+        "Government and opposition both reject migrant quotas"
+      ],
+      "settlement": "Hungary joins the euro, Hungarian schools in Transcarpathia are safe, and foreign policy becomes dull enough to leave the billboards.",
+      "rupture": "A government wins on a promise to defy Brussels, funds stop again, and vetoes and foreign money return to every campaign.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.72,
+            "protest": 0.2,
+            "bargain": 0.05,
+            "split": 0.03
+          },
+          "high": {
+            "campaign": 0.55,
+            "protest": 0.38,
+            "split": 0.04,
+            "bargain": 0.03
+          },
+          "because": "Both parties work through campaigns and marches. The joint march of June 2026 against the migration pact gathered around a thousand people by the prime minister’s count."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.33,
+            "settle": 0.12
+          },
+          "high": {
+            "bargain": 0.47,
+            "campaign": 0.42,
+            "settle": 0.06,
+            "repress": 0.05
+          },
+          "because": "It reached deals with Brussels and Kyiv within a month of taking office, and lifted a ban on Ukrainian newspapers."
+        }
+      ],
+      "sources": [
+        44,
+        45,
+        46,
+        2,
+        5,
+        11,
+        49,
+        3,
+        19,
+        74
+      ]
+    },
+    {
+      "id": "HUN:family",
+      "title": "Pride, women’s rights and what a Christian country is",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Fidesz–KDNP, Mi Hazánk and the Catholic bishops",
+          "actors": [
+            "HUN:fidesz",
+            "HUN:mi-hazank",
+            "HUN:catholic-church"
+          ]
+        },
+        {
+          "name": "Budapest Pride, City Hall and the Tisza majority",
+          "actors": [
+            "HUN:pride",
+            "HUN:budapest",
+            "HUN:tisza"
+          ]
+        }
+      ],
+      "about": "The constitution of 2011 honours the role of Christianity in building the nation. Fidesz restricted books, lessons and films about homosexuality for minors in 2021 and banned Pride in 2025; the city held the march as its own event. Tisza repealed most of the 2021 law, and plans to ratify the Istanbul Convention and end the rule that made women listen to a foetal heartbeat before an abortion. The Catholic bishops share the Fidesz view of marriage, though one of them has criticised its policy of free fertility treatment. Tisza is a conservative party with many liberal voters, and it avoids the subject when it can.",
+      "regions": [
+        "Budapest",
+        "Whole country"
+      ],
+      "since": 2021,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "Pride was banned and became the largest in its history, with around 200,000 people",
+          "source": 29
+        },
+        {
+          "year": 2026,
+          "what": "Charges against the mayor of Budapest over that march were dropped",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "Parliament repealed most of the 2021 law by 139 votes to 51",
+          "source": 30
+        }
+      ],
+      "triggers": [
+        "A vote on marriage or adoption by same-sex couples",
+        "An attack on a march",
+        "A return of Fidesz to power"
+      ],
+      "restraints": [
+        "Large parts of both electorates care more about prices and hospitals",
+        "European court rulings",
+        "A party in power that prefers other subjects"
+      ],
+      "settlement": "The parade becomes a traffic notice, and the constitution stops defining families for those who live in them.",
+      "rupture": "A new majority restores the ban, police use force at a march, and teachers and booksellers are prosecuted.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.88,
+            "protest": 0.1,
+            "bargain": 0.02
+          },
+          "high": {
+            "campaign": 0.65,
+            "protest": 0.27,
+            "repress": 0.07,
+            "fight": 0.01
+          },
+          "because": "Out of power it campaigns and votes against. In power it used bans, fines and police notices, not violence."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "protest": 0.25,
+            "bargain": 0.2
+          },
+          "high": {
+            "protest": 0.55,
+            "campaign": 0.35,
+            "bargain": 0.1
+          },
+          "because": "The ban of 2025 multiplied the march. City Hall called it a municipal event and led it through the streets."
+        }
+      ],
+      "sources": [
+        28,
+        29,
+        30,
+        31,
+        22,
+        5,
+        67,
+        6,
+        77,
+        78
+      ]
+    },
+    {
+      "id": "HUN:batteries",
+      "title": "Battery plants, water and the towns beside them",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Residents’ groups",
+          "actors": [
+            "HUN:god-ert"
+          ]
+        },
+        {
+          "name": "Battery makers and the state that invited them",
+          "actors": [
+            "HUN:batteries",
+            "HUN:government"
+          ]
+        }
+      ],
+      "about": "The last government bet its growth on Asian battery makers. In 2026 Telex reported that ministers had known since 2023 of severe exposure of workers to toxic substances at Göd. Samsung answers that it meets every rule, and the county office that the plant is no danger to its surroundings. Residents name 39 places where plants stand or are planned. After one of the driest summers since 1901 they add a second question: who gets the water. The new government inherited both the jobs and the files.",
+      "regions": [
+        "Göd",
+        "Debrecen",
+        "Komárom-Esztergom",
+        "Pest"
+      ],
+      "since": 2022,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1984,
+          "what": "The Danube Circle was founded against the dam at Nagymaros, and Hungary abandoned the works in 1989",
+          "source": 58
+        },
+        {
+          "year": 2026,
+          "what": "Several hundred people protested at the foreign ministry over the Göd plant",
+          "source": 33
+        }
+      ],
+      "triggers": [
+        "A serious accident or a new leak of measurements",
+        "Water restrictions for households while plants keep running",
+        "Mass layoffs if car makers stop buying"
+      ],
+      "restraints": [
+        "Thousands of jobs",
+        "A government that wants the investors and the residents",
+        "Protests led by local associations with lawyers and instruments"
+      ],
+      "settlement": "Measurements are public, the worst lines close, and the towns share in the tax and the decisions.",
+      "rupture": "An accident poisons a town after warnings were ignored, roads to the plants are blocked for weeks, and companies leave with the wells unusable.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "protest": 0.4,
+            "campaign": 0.42,
+            "bargain": 0.18
+          },
+          "high": {
+            "protest": 0.68,
+            "campaign": 0.25,
+            "bargain": 0.06,
+            "fight": 0.01
+          },
+          "because": "The groups have measured, sued, published and marched for years, always peacefully."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.35,
+            "settle": 0.15
+          },
+          "high": {
+            "bargain": 0.48,
+            "campaign": 0.27,
+            "repress": 0.1,
+            "settle": 0.15
+          },
+          "because": "The plant was fined several times and kept working. During the crisis of August 2026 the state asked large users to cut power, first voluntarily and then by decree."
+        }
+      ],
+      "sources": [
+        32,
+        33,
+        34,
+        54,
+        52
+      ]
+    },
+    {
+      "id": "HUN:purse",
+      "title": "Empty purses: wages, pensions and the tax on fortunes",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Teachers’ unions and public employees",
+          "actors": [
+            "HUN:teachers"
+          ]
+        },
+        {
+          "name": "Owners who must pay the new tax",
+          "actors": [
+            "HUN:contractors"
+          ]
+        },
+        {
+          "name": "The government that must save",
+          "actors": [
+            "HUN:government"
+          ]
+        }
+      ],
+      "about": "The deficit reached about 7 percent of output in 2026, after spending jumped in an election year. Tisza promised better hospitals, higher minimum pensions and lower taxes for low earners, together with a deficit of 4.9 percent in 2027; the European Commission expects 5.2. It counts on a 1 percent tax on fortunes above a billion forints, on cuts in every ministry and on European money. Unions wait for the pay, owners hire advisers.",
+      "regions": [
+        "Whole country"
+      ],
+      "since": null,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2022,
+          "what": "More than 20,000 teachers joined a two-hour strike; a decree then hollowed out the right to strike",
+          "source": 37
+        },
+        {
+          "year": 2006,
+          "what": "Austerity fed the protests that followed the leaked speech",
+          "source": 21
+        }
+      ],
+      "triggers": [
+        "Public pay that falls behind prices",
+        "A slump in the German car market",
+        "The end of the one-off European transfers",
+        "Capital leaving before the wealth tax"
+      ],
+      "restraints": [
+        "Unemployment below 5 percent",
+        "Ten billion euros of recovery funds",
+        "Wages still rising faster than prices"
+      ],
+      "settlement": "The deficit falls while hospitals and schools improve enough to be noticed, and the wealth tax yields what the budget says.",
+      "rupture": "The euro is postponed, wages are frozen, and schools and hospitals stop at the same time against a government elected to repair them.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.25,
+            "protest": 0.15
+          },
+          "high": {
+            "protest": 0.6,
+            "bargain": 0.25,
+            "campaign": 0.15
+          },
+          "because": "Unions struck in 2022, lost the right by decree, and spent four years winning it back in court."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.42,
+            "split": 0.03
+          },
+          "high": {
+            "campaign": 0.6,
+            "bargain": 0.35,
+            "split": 0.05
+          },
+          "because": "The prime minister said some owners lobbied against the tax and paid for articles about it. They work through advisers, not crowds."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.65,
+            "campaign": 0.27,
+            "settle": 0.08
+          },
+          "high": {
+            "bargain": 0.5,
+            "campaign": 0.42,
+            "repress": 0.05,
+            "settle": 0.03
+          },
+          "because": "It eased strike rules, raised minimum pensions and submitted a budget with spending cuts in the same half-year."
+        }
+      ],
+      "sources": [
+        39,
+        40,
+        38,
+        37,
+        2
+      ]
+    },
+    {
+      "id": "HUN:capital",
+      "title": "Budapest against the national treasury",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Budapest City Hall",
+          "actors": [
+            "HUN:budapest"
+          ]
+        },
+        {
+          "name": "The national government",
+          "actors": [
+            "HUN:government"
+          ]
+        }
+      ],
+      "about": "The capital elects green-left mayors and pays a solidarity levy meant for poorer towns. The mayor has blamed it for bringing the city to the edge of bankruptcy; the treasury says it cannot do without it. The city took the Fidesz governments to court. In October 2026 the new government paid 120 billion forints, took half the control of city transport and sent a supervisor. The levy is to be cut, by an amount still to be settled with all the towns, but it stays in the budget of 2027.",
+      "regions": [
+        "Budapest",
+        "Pest"
+      ],
+      "since": 2019,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2019,
+          "what": "The opposition won Budapest; the mayor later accused the government of declaring war on the city",
+          "source": 36
+        },
+        {
+          "year": 2026,
+          "what": "The last Fidesz government used emergency powers to end the lawsuits of cities over the levy",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "City and state settled their financial disputes",
+          "source": 35
+        }
+      ],
+      "triggers": [
+        "A city that cannot pay its bus drivers",
+        "A higher levy",
+        "Elections that give city and state to enemies again"
+      ],
+      "restraints": [
+        "A shared transport authority that needs both to sign",
+        "Commuters from the suburbs, who depend on the transport of the city"
+      ],
+      "settlement": "A fixed rule for the levy, written where one ministry cannot change it, and one ticket for the whole region.",
+      "rupture": "The city goes bankrupt, the state takes over its services by decree, and buses stop in a capital that feels occupied.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.35,
+            "protest": 0.05,
+            "settle": 0.05
+          },
+          "high": {
+            "campaign": 0.45,
+            "protest": 0.27,
+            "bargain": 0.26,
+            "settle": 0.02
+          },
+          "because": "The city sued the Fidesz governments over the levy and dropped the cases when it was paid."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.65,
+            "campaign": 0.25,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.35,
+            "repress": 0.17,
+            "settle": 0.03
+          },
+          "because": "Fidesz ended the lawsuits by decree in February 2026. Tisza paid most of the old claims and asked for control in exchange."
+        }
+      ],
+      "sources": [
+        35,
+        36,
+        3
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "RUS",
+      "about": "Hungary expelled ten Russian diplomats in September 2026 and plans to give up Russian gas, while a Russian company builds its new reactors and expects compensation if they are cancelled. In December a pro-Russian group took control of the pumps of a Hungarian irrigation system.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 48
+    },
+    {
+      "iso3": "UKR",
+      "about": "Years of dispute over Hungarian schools in Transcarpathia, conscription and Russian oil ended in a deal in June 2026. In October Ukraine passed the promised law on Hungarian schooling, and in November the two leaders laid wreaths together in Uzhhorod. The pace of accession remains open, since Hungary wants a referendum first.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 45
+    },
+    {
+      "iso3": "SVK",
+      "about": "Slovakia made it a crime to question the Beneš decrees, under which land was taken from Hungarians and Germans after the Second World War. Under Fidesz the two governments still stood together against Ukraine in the oil dispute of early 2026. The new Hungarian prime minister has attacked the law harshly, and the quarrel over the decrees goes on in politer words.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 66
+    },
+    {
+      "iso3": "ROU",
+      "about": "Hungarians are the largest minority in Romania, nearly 7 percent of its people. The two states are close partners, with tensions over history from time to time.",
+      "rung": 0,
+      "trend": "steady",
+      "source": 69
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.55,
+    "coup": 0.5,
+    "autocracy": 1.15,
+    "growth": 0.95,
+    "because": "No region wants to leave, no party has an armed following, and the army has stayed out of politics. In April 2026 the losing side conceded on election night. The weak point is the constitution: any party with about half the votes can win two thirds of the seats and rewrite the rules alone, which has now happened under two governments. European money and good governance could lift growth; a deficit near 7 percent, a shrinking workforce and dependence on the car industry hold it back."
+  },
+  "economy": {
+    "engines": [
+      "Car factories, with new assembly plants opening",
+      "Battery plants at Göd and Debrecen",
+      "Electronics, medicines and services in and around Budapest",
+      "European funds, 10 billion euros of them due on 23 December 2026",
+      "Tourism in Budapest and at Lake Balaton"
+    ],
+    "weakSpots": [
+      "A deficit of about 7 percent of output in 2026 and a rising public debt",
+      "A workforce that shrinks every year",
+      "One nuclear power station, cooled by a river that is getting lower",
+      "Farming in the driest part of the Danube basin",
+      "Exports that depend on the German and European car market"
+    ]
+  },
+  "threads": [
+    {
+      "id": "HUN:asset-verdict",
+      "title": "The asset recovery office gets a final verdict",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A court gave the first final verdict in a major case of the asset recovery office",
+      "aside": "The office had warned that nothing would be final within six years, and was the only institution of the period to be exactly on schedule.",
+      "earliest": 2028,
+      "latest": 2038,
+      "chance": 0.55,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "The office began work in September 2026. Its head has called it folly to expect binding verdicts in the major corruption cases during its first six-year term.",
+      "sources": [
+        2,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "HUN:right-reborn",
+      "title": "A new party takes over the right",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "A new conservative party overtook Fidesz and became the main voice of the right",
+      "aside": "Its founders had all left Fidesz on a point of principle, most of them in the same fortnight.",
+      "earliest": 2027,
+      "latest": 2040,
+      "chance": 0.42,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "In July 2026 a politician from the Fidesz camp called for a new political community outside the party. In November Fidesz turned its orange logo grey on social media and called it a technical change.",
+      "sources": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "HUN:no-russian-gas",
+      "title": "The last Russian gas",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "Hungary received its last delivery of Russian gas",
+      "aside": "The pipeline remained, and for some years carried mostly speeches about the pipeline.",
+      "earliest": 2027,
+      "latest": 2034,
+      "chance": 0.7,
+      "needs": [],
+      "stops": [],
+      "today": "The economy minister said in December 2026 that Hungary could stop importing Russian gas from November 2027, with supplies from Romania, Croatia and Austria.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "HUN:low-danube",
+      "title": "The river leaves the reactors dry",
+      "kind": "energy",
+      "tone": "bad",
+      "headline": "The Danube fell below the intake pipes, and all the reactors at Paks were shut down together",
+      "aside": "The longer pipes had been ordered in good time and were waiting on a barge.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [],
+      "today": "In summer 2026 the Danube fell 28 centimetres below its previous record at Paks. The plant, which supplies nearly half the country’s electricity, came within a step of a full shutdown because the pump intakes sit too high. The operator plans to lower them within a few years.",
+      "sources": [
+        51,
+        52,
+        41,
+        50
+      ]
+    },
+    {
+      "id": "HUN:new-constitution",
+      "title": "A constitution approved by the voters",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Voters approved a new constitution in a referendum",
+      "aside": "The preamble was half as long as the previous one and took twice as long to agree on.",
+      "earliest": 2027,
+      "latest": 2042,
+      "chance": 0.4,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "The Fundamental Law was written by one party in 2011 and has been amended seventeen times. The government promises a new constitution after public consultation, confirmed by a referendum. The president elected in August 2026 serves until it enters into force, and for five years at most.",
+      "sources": [
+        2,
+        6,
+        75,
+        70
+      ]
+    },
+    {
+      "id": "HUN:euro",
+      "title": "The forint retires",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Hungary adopted the euro, and the forint was withdrawn",
+      "aside": "Shopkeepers rounded the prices with great care, and always in the same direction.",
+      "earliest": 2030,
+      "latest": 2045,
+      "chance": 0.52,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "today": "The government has mentioned 2030 or 2031. An analyst of the Economist Intelligence Unit finds that too ambitious, a former deputy governor of the central bank finds it realistic. The deficit is about 7 percent of output, and the forint is not yet in the waiting room for the euro.",
+      "sources": [
+        59,
+        40
+      ]
+    },
+    {
+      "id": "HUN:ukraine-vote",
+      "title": "Hungarians vote on Ukraine",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Hungarians voted in a referendum to let Ukraine into the European Union",
+      "aside": "The ballot carried one question, and the campaign answered a number of others.",
+      "earliest": 2029,
+      "latest": 2047,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "Tisza wants a binding referendum before Ukraine joins. In its own survey of 2025, 58 percent of respondents were in favour. Accession talks opened in 2026 after a deal on Hungarian minority rights.",
+      "sources": [
+        2,
+        5,
+        44
+      ]
+    },
+    {
+      "id": "HUN:world-cup",
+      "title": "Back at a World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Hungary qualified for the football World Cup for the first time since the days of Kádár",
+      "aside": "They went out in the group stage, and the celebrations at home lasted longer than their tournament.",
+      "earliest": 2029,
+      "latest": 2050,
+      "chance": 0.7,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "Hungary last played at a World Cup in 1986. It reached the European Championships of 2016, 2020 and 2024.",
+      "sources": [
+        63
+      ]
+    },
+    {
+      "id": "HUN:nine-million",
+      "title": "Fewer than nine million",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "The population of Hungary fell below nine million",
+      "aside": "The statistical office published the figure on time, to the last inhabitant, which is more than can be said of any family policy.",
+      "earliest": 2036,
+      "latest": 2054,
+      "chance": 0.85,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "people",
+          "under": 9000000,
+          "first": true
+        }
+      ],
+      "today": "Hungary had 9,488,428 inhabitants on 1 January 2026. Deaths exceeded births by 42,474 in ten months, and fertility is estimated at 1.29 children per woman.",
+      "sources": [
+        60,
+        61
+      ]
+    },
+    {
+      "id": "HUN:paks-two",
+      "title": "Paks II produces power",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The first new reactor at Paks fed electricity into the grid",
+      "aside": "It was late by roughly the time it takes to build a power station.",
+      "earliest": 2033,
+      "latest": 2048,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "First concrete was poured in February 2026 under a Russian contract. Experts put the project 8 to 10 years behind schedule. The new government is deciding whether to go on; Rosatom says it cannot be cancelled without heavy damages.",
+      "sources": [
+        53,
+        50
+      ]
+    },
+    {
+      "id": "HUN:term-limit",
+      "title": "The two-term limit is removed",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "Parliament removed the limit of two terms for prime ministers",
+      "aside": "The debate lasted one afternoon, and nobody could recall having voted for the limit in the first place.",
+      "earliest": 2031,
+      "latest": 2062,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [],
+      "today": "Since June 2026 the constitution limits a prime minister to eight years in office. The leader of the Fidesz group has said that a future majority able to change the rule would open further possibilities.",
+      "sources": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "HUN:battery-exit",
+      "title": "The battery town looks for work",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The battery plant at Göd closed, and the town began to look for another employer",
+      "aside": "Residents who had campaigned for years to shut it were elected to the committee charged with replacing it.",
+      "earliest": 2032,
+      "latest": 2056,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "boom"
+      ],
+      "today": "Samsung SDI makes car batteries at Göd, where Telex reported severe toxic exposure of workers in 2023. The plant was fined repeatedly.",
+      "sources": [
+        32,
+        33
+      ]
+    },
+    {
+      "id": "HUN:segregated-class",
+      "title": "The last separate class",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The last school class kept apart for Roma children was closed",
+      "aside": "The courts had ordered it decades earlier, and the villages had asked for time.",
+      "earliest": 2042,
+      "latest": 2076,
+      "chance": 0.15,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "According to Amnesty International, 45 percent of Roma children attended segregated schools around 2016. Hungary’s highest court and the European Court of Human Rights have ruled against the practice.",
+      "sources": [
+        25
+      ]
+    },
+    {
+      "id": "HUN:danube-weir",
+      "title": "A dam on the Hungarian Danube",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "The first dam across the Hungarian Danube was inaugurated",
+      "aside": "The opening speech praised the engineers of the 1970s and passed quickly over the crowds of the 1980s.",
+      "earliest": 2038,
+      "latest": 2066,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The river bed sinks because dams upstream hold back the gravel, says the operator of Paks. In 2026 the prime minister asked for a sill on the bottom. A dam at Nagymaros was abandoned in 1989 after a large protest movement.",
+      "sources": [
+        51,
+        2,
+        58
+      ]
+    },
+    {
+      "id": "HUN:sand-ridge",
+      "title": "The sand ridge is given up",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The state stopped supporting crops on the driest part of the ridge between the Danube and the Tisza",
+      "aside": "The canals dug there to carry water away were maintained for many years after there was none.",
+      "earliest": 2044,
+      "latest": 2070,
+      "chance": 0.45,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The sand ridge covers about a tenth of Hungary. The FAO placed it among semi-desert zones in 2004. Most of its nearly 5,000 kilometres of canals have dried out, and the summer of 2026 was one of the driest since 1901.",
+      "sources": [
+        55,
+        54
+      ]
+    },
+    {
+      "id": "HUN:hungarian-school",
+      "title": "The last Hungarian class in Berehove",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "The last school class taught in Hungarian in Transcarpathia closed for lack of pupils",
+      "aside": "The rights won for it were by then among the most generous in Europe.",
+      "earliest": 2046,
+      "latest": 2082,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [],
+      "today": "More than 100,000 Hungarians live in Transcarpathia by the government’s count, 150,000 by older ones. Ukraine agreed in June 2026 to schools with their own status and passed a law on them in October.",
+      "sources": [
+        44,
+        46,
+        45,
+        2
+      ]
+    },
+    {
+      "id": "HUN:balaton-ice",
+      "title": "Balaton without ice",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Lake Balaton went ten winters in a row without freezing over",
+      "aside": "The skating clubs kept their statutes and took up rowing.",
+      "earliest": 2046,
+      "latest": 2076,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Ice normally covers Lake Balaton for 30 to 60 days in winter. The mean yearly temperature there has risen by half a degree since 1980, and dry years have become more frequent.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "HUN:roma-president",
+      "title": "A president from the Roma community",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Parliament elected the first Roma president of the Republic",
+      "aside": "Every party remembered having proposed it first, and the minutes supported none of them.",
+      "earliest": 2050,
+      "latest": 2090,
+      "chance": 0.15,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "The Roma list won 19,203 votes in 2026 and no seat. Estimates put Roma at up to 9 percent of the population, and a growing share of newborn children.",
+      "sources": [
+        0,
+        25,
+        60
+      ]
+    },
+    {
+      "id": "HUN:files-again",
+      "title": "The other secret files",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The security service files of the 2010s and 2020s were opened to the public",
+      "aside": "The search page failed on the first morning, which older readers recognised as a tradition.",
+      "earliest": 2060,
+      "latest": 2084,
+      "chance": 0.35,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "The files of the Communist secret police went online in November 2026, 36 years after the change of regime, and at first listed a politician by mistake. In December the prime minister said that the domestic security service had been used for political ends under his predecessor; the reports are classified.",
+      "sources": [
+        64,
+        3,
+        16
+      ]
+    },
+    {
+      "id": "HUN:tokaj",
+      "title": "The last aszú",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The estates of Tokaj declared their last vintage of sweet aszú",
+      "aside": "The cellars held enough for two generations, and the estates began to pour smaller glasses.",
+      "earliest": 2066,
+      "latest": 2099,
+      "chance": 0.3,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "Tokaji aszú depends on a mould that grows in the moist air of the Bodrog and Tisza rivers and shrivels the grapes. The region has been a World Heritage Site since 2002.",
+      "sources": [
+        57
+      ]
+    },
+    {
+      "id": "HUN:danube-treaty",
+      "title": "The Danube is shared out",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The Danube countries signed a treaty on how much water each must let through in a drought",
+      "aside": "The signing ceremony was moved to a hotel, since the ship could not reach the pier.",
+      "earliest": 2064,
+      "latest": 2092,
+      "chance": 0.2,
+      "needs": [
+        "peace",
+        "warming2"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "About 95 percent of the surface water of Hungary comes from abroad. During the drought of 2026, rumours spread that Austria and Slovakia were holding back the river. The prime minister denied them while officials of the three countries stayed in contact.",
+      "sources": [
+        52,
+        68
+      ]
+    },
+    {
+      "id": "HUN:ten-million-speakers",
+      "title": "Fewer than ten million speakers",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "The number of native speakers of Hungarian fell below ten million",
+      "aside": "The language kept all eighteen of its cases, and visitors went on declining to learn them.",
+      "earliest": 2062,
+      "latest": 2100,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [],
+      "today": "Hungarian has about 12 million native speakers. The population of Hungary has fallen at every count since the 1980s and lost another 120,000 between 2022 and 2026.",
+      "sources": [
+        62,
+        60
+      ]
+    },
+    {
+      "id": "HUN:old-paks-gone",
+      "title": "Old Paks is taken down",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The four old reactors at Paks were gone, and the site was handed back to the town",
+      "aside": "The visitors’ centre, built to explain the power station, stayed open to explain its absence.",
+      "earliest": 2070,
+      "latest": 2099,
+      "chance": 0.42,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The licences of the four Soviet-designed reactors end between 2032 and 2037. They have worked since the 1980s and still produce more than 45 percent of the electricity made in Hungary.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "HUN:golden-again",
+      "title": "The final is won at last",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Hungary won the football World Cup",
+      "aside": "The country rejoiced for a week and then resumed the argument about 1954.",
+      "earliest": 2054,
+      "latest": 2100,
+      "chance": 0.04,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "prize": "winner of the football tournament",
+      "after": [
+        "HUN:world-cup"
+      ],
+      "today": "Hungary lost the World Cup finals of 1938 and 1954. The team of Ferenc Puskás went unbeaten for 31 games over four years.",
+      "sources": [
+        63
+      ]
+    },
+    {
+      "id": "HUN:little-underground",
+      "title": "The little underground turns 200",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first underground line of Budapest carried passengers on its two hundredth birthday",
+      "aside": "It had outlived the emperor who opened it, most of the regimes above it and every model of ticket machine.",
+      "earliest": 2096,
+      "latest": 2096,
+      "chance": 0.85,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Line 1 opened on 2 May 1896 for the thousandth year of the Hungarian state and was named after Franz Joseph. It is a World Heritage Site and still runs.",
+      "sources": [
+        65
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 Hungarian parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Hungarian_parliamentary_election",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Magyar government",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Magyar_government",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Péter Magyar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/P%C3%A9ter_Magyar",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "2026 in Hungary",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Hungary",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "2030 Hungarian parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2030_Hungarian_parliamentary_election",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Tisza Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tisza_Party",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Fidesz",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fidesz",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Viktor Orbán",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Viktor_Orb%C3%A1n",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Tisza Party’s support declines but it still holds commanding lead, survey shows",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/12/16/tisza-party-s-support-declines-but-it-still-holds-commanding-lead-survey-shows",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "This is not just about the crisis of Fidesz; it also marks the end of many politicians’ careers",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/07/15/this-is-not-just-about-the-crisis-of-fidesz-it-also-spells-the-end-of-many-politicians-careers",
+      "date": "2026-07-15"
+    },
+    {
+      "title": "Betyárok, agresszorok, Gripenek és Párizs: mindenki máshogyan értette 1956-ot",
+      "publisher": "Telex",
+      "url": "https://telex.hu/belfold/2026/10/23/oktober-23-zaszlomenet-fidesz-magyar-peter-foto-osszefoglalo",
+      "date": "2026-10-23"
+    },
+    {
+      "title": "A migrációs paktum ellen tüntettek Budapesten, Magyar Péter az erkélyről tapsolta meg a résztvevőket",
+      "publisher": "Telex",
+      "url": "https://telex.hu/belfold/2026/06/05/tuntetes-a-migracios-paktum-ellen-magyar-peter-az-erkelyen-mi-hazank-fidesz",
+      "date": "2026-06-05"
+    },
+    {
+      "title": "Tiszás szlogenekkel, Tavaszi szelet énekelve álltak ki Sulyok Tamás mellett a Sándor-palotánál",
+      "publisher": "Telex",
+      "url": "https://telex.hu/belfold/2026/06/07/szimpatiatuntetes-az-allami-intezmenyvezetok-mellett-sandor-palota-sulyok-tamas-fidesz",
+      "date": "2026-06-07"
+    },
+    {
+      "title": "Minden fideszes beadványt elkaszált az Alkotmánybíróság",
+      "publisher": "444",
+      "url": "https://444.hu/2026/08/17/minden-fideszes-beadvanyt-elkaszalt-az-alkotmanybirosag",
+      "date": "2026-08-17"
+    },
+    {
+      "title": "Megválasztotta Unger Annát a Nemzeti Vagyonvisszaszerzési és Vagyonvédelmi Hivatal elnökének az Országgyűlés",
+      "publisher": "MTI",
+      "url": "https://mti.hu/hirek/2026/08/28/megvalasztotta-unger-annat-nemzeti-vagyonvisszaszerzesi-es-vagyonvedelmi-hivatal",
+      "date": "2026-08-28"
+    },
+    {
+      "title": "More than €17 million of cash found buried in forests, hidden in warehouses and safes in case of former Fidesz-era minister",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/11/14/more-than-eur17-million-in-cash-found-buried-in-forests-hidden-in-warehouses-and-safes-in-case-of-former-fidesz-era-minister",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "Magyar says Orbán used intelligence agency for political purposes",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/12/04/magyar-says-orban-used-intelligence-agency-for-political-purposes",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Former head of Hungarian Counterterrorism Center admits to having phoned Russian intelligence liaison on day of operation against Ukrainian cash convoy",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/12/16/former-head-of-hungarian-counter-terrorism-cengter-admits-to-having-phoned-russian-intelligence-liaison-on-day-of-operation-against-ukrainian-cash-convoy",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Head of EP delegation to Budapest speaks of palpable change, but shortcomings too",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/10/28/head-of-ep-delegation-to-budapest-speaks-of-palpable-change-but-shortcomings-too",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "European Parliament calls for terminating rule-of-law procedure against Hungary",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/12/15/european-parliament-calls-for-terminating-rule-of-law-procedure-against-hungary",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Magyar: Hungary to receive €10 billion in EU funding on December 23",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/12/17/magyar-hungary-to-receive-eur10-billion-in-eu-funding-on-december-23",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "2006 protests in Hungary",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2006_protests_in_Hungary",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Our Homeland Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Our_Homeland_Movement",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Magyar Gárda",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Magyar_G%C3%A1rda",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "2008–2009 neo-Nazi murders of Roma in Hungary",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2008%E2%80%932009_neo-Nazi_murders_of_Roma_in_Hungary",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "Romani people in Hungary",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Romani_people_in_Hungary",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Lázár János bocsánatot kért a cigányokkal kapcsolatos kijelentése miatt, Török Gábor szerint szokatlan, ami történt",
+      "publisher": "HVG",
+      "url": "https://hvg.hu/itthon/20260124_lazar-janos-bocsanatot-kert-a-ciganyokkal-kapcsolatos-kijelentese-miatt-torok-gabor-szerint-szokatlan-ami-tortent",
+      "date": "2026-01-24"
+    },
+    {
+      "title": "Independent documentary accuses Orbán government of mass voter intimidation",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/03/27/independent-documentary-accuses-orban-government-of-mass-voter-intimidation",
+      "date": "2026-03-27"
+    },
+    {
+      "title": "Budapest Pride",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Budapest_Pride",
+      "date": "2026-07-19"
+    },
+    {
+      "title": "Budapest mayor charged over Pride parade",
+      "publisher": "Deutsche Welle",
+      "url": "https://www.dw.com/en/budapest-mayor-charged-over-pride-parade/a-75702827",
+      "date": "2026-01-28"
+    },
+    {
+      "title": "Hungary: Lawmakers scrap Orban-era anti-LGBTQ+ provisions",
+      "publisher": "Deutsche Welle",
+      "url": "https://www.dw.com/en/hungarys-parliament-votes-to-reverse-anti-lgbtq-legislation-from-orban-era/a-79647826",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Hungary to ratify Istanbul Convention, Magyar announces",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/11/12/hungary-to-ratify-instanbul-convention-magyar-announces",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "„Szóltak, hogy Viktor levette a védelmet a gyárról” – olyan durván mérgezett a gödi Samsung, hogy Rogán rájuk küldte a titkosszolgálatot",
+      "publisher": "Telex",
+      "url": "https://telex.hu/komplex/2026/02/09/szoltak-hogy-a-viktor-levette-a-vedelmet-a-gyarrol-rogan-antal-rakuldte-a-titkosszolgalatot-a-samsung-godi-gyarara",
+      "date": "2026-02-09"
+    },
+    {
+      "title": "„Nem nátháról van szó, hanem rákról” – Szijjártó minisztériumánál tüntettek a gödi akkumérgezés ellen",
+      "publisher": "HVG",
+      "url": "https://hvg.hu/itthon/20260215_tuntetes-godi-akkumulatorgyar-szennyezes-mergezes-greenpeace-hungary-kulugyminiszterium-samsung-sdi",
+      "date": "2026-02-15"
+    },
+    {
+      "title": "CATL",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/CATL",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Megállapodott Budapest és a kormány: mostantól a főváros szedheti be a parkolási pénzeket, 120 milliárd forintot kap, hogy ne menjen csődbe",
+      "publisher": "Telex",
+      "url": "https://telex.hu/belfold/2026/10/01/budapest-fovaros-tisza-kormany-megallapodas-sajtotajekoztato-karacsony-gergely-magyar-peter-vitezy-david",
+      "date": "2026-10-01"
+    },
+    {
+      "title": "Gergely Karácsony",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gergely_Kar%C3%A1csony",
+      "date": "2026-10-31"
+    },
+    {
+      "title": "ECHR rules Orbán government’s restriction on teachers’ right to strike was unlawful",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/10/15/echr-rules-orban-government-s-restriction-on-teachers-right-to-strike-was-unlawful",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Magyar Péter bejelentette a vagyonadó és a kata részleteit",
+      "publisher": "Telex",
+      "url": "https://telex.hu/gazdasag/2026/10/06/magyar-peter-bejelentes-kata-bovites-vagyonado",
+      "date": "2026-10-06"
+    },
+    {
+      "title": "Benyújtották a 2027-es költségvetést",
+      "publisher": "HVG",
+      "url": "https://hvg.hu/gazdasag/20261031_koltsegvetes-2027-penzugyminiszterium-torveny-parlament",
+      "date": "2026-10-31"
+    },
+    {
+      "title": "Economic forecast for Hungary",
+      "publisher": "European Commission",
+      "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages/hungary/economic-forecast-hungary_en",
+      "date": null
+    },
+    {
+      "title": "A kormány felmondja a Déli Körvasút kivitelezési szerződését, felszólítják Mészárosékat, hogy vonuljanak le a területről",
+      "publisher": "Telex",
+      "url": "https://telex.hu/belfold/2026/10/09/kormanyzati-sajtotajekoztato-magyar-peter-vitezy-david",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Megszűnik 16 alapítvány: 1284 milliárd forintnyi közvagyon kerül vissza az államhoz",
+      "publisher": "Index",
+      "url": "https://index.hu/gazdasag/2026/08/31/kozvagyon-kekva-alapitvany-megszunes/",
+      "date": "2026-08-31"
+    },
+    {
+      "title": "Hungarian Defence Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hungarian_Defence_Forces",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Ukraine, Moldova To Start EU Accession Talks After Minority Rights Breakthrough",
+      "publisher": "RFE/RL",
+      "url": "https://www.rferl.org/a/ukraine-moldova-to-start-eu-accession-talks-after-breakthrough--minority-rights/33772673.html",
+      "date": "2026-06-04"
+    },
+    {
+      "title": "Zelensky and Magyar lay wreaths in Uzhhorod, Magyar speaks of historic day",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/11/24/zelensky-and-magyar-lay-wreaths-together-in-uzhhorod-magyar-says-it-is-a-historic-day",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Hungary–Ukraine relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hungary%E2%80%93Ukraine_relations",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Friends with benefits: Szijjártó coordinated with Kremlin about Russian agencies discrediting Tisza Party politicians",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/11/13/friends-with-benefits-szijjarto-coordinated-with-kremlin-about-russian-intelligence-agencies-discrediting-tisza-party-politicians",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "The first hacker attack against a Hungarian industrial system with physical consequences",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/12/17/the-first-hacker-attack-against-a-hungarian-industrial-system-with-physical-consequences",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Hungary may end Russian gas imports by November 2027, Kapitány says",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/12/04/hungary-may-end-russian-gas-imports-by-november-2027-kapitany-says",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Paks Nuclear Power Plant",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Paks_Nuclear_Power_Plant",
+      "date": "2026-08-26"
+    },
+    {
+      "title": "Szükségessé válik a Paksi Atomerőmű teljes leállítása",
+      "publisher": "MVM Paks Nuclear Power Plant",
+      "url": "https://atomeromu.mvm.hu/hu-HU/Rolunk/Hirek/20260730_leallas",
+      "date": "2026-07-30"
+    },
+    {
+      "title": "Magyar Péter rendkívüli bejelentése: korlátozzák a nagyfogyasztókat, már hétvégén leállíthatják Paksot",
+      "publisher": "Telex",
+      "url": "https://telex.hu/belfold/2026/08/01/magyar-peter-bejelentes-energia-krizishelyzet-paksi-atomeromu-hohullam",
+      "date": "2026-08-01"
+    },
+    {
+      "title": "Rosatom on Paks II: One shouldn’t change horses in midstream",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/11/30/rosatom-on-paks-ii-switching-horses-midstream-is-not-prudent",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Hungary may receive €6 million from EUSF for drought relief",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/12/01/hungary-may-receive-eur6-million-from-eusf-for-drought-relief",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Duna–Tisza közi homokhátság",
+      "publisher": "Wikipedia (Hungarian)",
+      "url": "https://hu.wikipedia.org/wiki/Duna%E2%80%93Tisza_k%C3%B6zi_Homokh%C3%A1ts%C3%A1g",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "Balaton",
+      "publisher": "Wikipedia (Hungarian)",
+      "url": "https://hu.wikipedia.org/wiki/Balaton",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Tokaj wine region",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tokaj_wine_region",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Gabčíkovo–Nagymaros Dams",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gab%C4%8D%C3%ADkovo%E2%80%93Nagymaros_Dams",
+      "date": "2026-08-25"
+    },
+    {
+      "title": "Hungary and the euro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hungary_and_the_euro",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Demographics of Hungary",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Hungary",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Vital events, October 2026",
+      "publisher": "Hungarian Central Statistical Office",
+      "url": "https://www.ksh.hu/en/first-releases/nep/enep2610.html",
+      "date": null
+    },
+    {
+      "title": "Hungarian language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hungarian_language",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Hungary national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hungary_national_football_team",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "What exactly are the communist-era secret service files now opened in Hungary?",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/11/05/what-exactly-are-the-communist-era-secret-service-files-now-opened-in-hungary",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "Budapest Metro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Budapest_Metro",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Hungary–Slovakia relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hungary%E2%80%93Slovakia_relations",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Hungary",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hungary",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Fresh water resources Hungary",
+      "publisher": "Climate Change Post",
+      "url": "https://www.climatechangepost.com/countries/hungary/fresh-water-resources/",
+      "date": null
+    },
+    {
+      "title": "Hungary–Romania relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hungary%E2%80%93Romania_relations",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Hungary - July 2026",
+      "publisher": "International IDEA",
+      "url": "https://www.idea.int/democracytracker/report/hungary/july-2026",
+      "date": null
+    },
+    {
+      "title": "Hungary: Rushed Constitutional Changes Undermine Rule of Law",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/06/25/hungary-rushed-constitutional-changes-undermine-rule-of-law",
+      "date": "2026-06-25"
+    },
+    {
+      "title": "Hungarian public media goes off air",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/07/07/hungarian-public-media-goes-off-air",
+      "date": "2026-07-07"
+    },
+    {
+      "title": "The inside story of how Orbán is restructuring Fidesz-friendly media outlets",
+      "publisher": "Direkt36 and Telex",
+      "url": "https://telex.hu/direkt36/2026/12/18/the-inside-story-of-how-orban-is-restructuring-fidesz-friendly-media-outlets",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Eurobarometer: Perception of EU measures in Hungary significantly improved",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/12/09/eurobarometer-perception-of-eu-measures-in-hungary-significantly-improved",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Hungarian Parliament adopts amendment to Fundamental Law which prevents Viktor Orbán from ever being PM again",
+      "publisher": "Telex",
+      "url": "https://telex.hu/english/2026/06/15/hungarian-parliament-adopts-amendment-to-fundamental-law-which-prevents-viktor-orban-from-being-pm-again",
+      "date": "2026-06-15"
+    },
+    {
+      "title": "Religion in Hungary",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Religion_in_Hungary",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "The Catholic Church in Hungary is deeply politicized—and shrinking",
+      "publisher": "America Magazine",
+      "url": "https://www.americamagazine.org/politics-society/2024/03/01/catholic-church-hungary-orban-lgbt-247393/",
+      "date": "2024-03-01"
+    },
+    {
+      "title": "Abuse in the Catholic Church: Is This Hungary’s 'Boston’ Moment?",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2024/12/16/abuse-in-the-catholic-church-is-this-hungarys-boston-moment/",
+      "date": "2024-12-16"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Turnout: the highest since free elections returned in 1990, not the highest of any free election in the history of the country, which the source does not say",
+      "What Fidesz says of the government now follows its own statement of August (arbitrary rule, brick by brick); \"the end of democracy\" was in no source",
+      "European Parliament: it called for an end to the rule-of-law procedure in a resolution without legal force; it did not end it",
+      "23 October 2026: police had to protect counter-protesters; the source does not describe a clash between two crowds",
+      "Budapest: the solidarity levy is to be cut and stays only for the budget of 2027; the file said that it stays. Parking fees added",
+      "Slovakia: the common front in the oil dispute was that of the Fidesz government; the new prime minister attacked the law on the Beneš decrees",
+      "Ukraine: the law on Hungarian schooling was passed in October 2026; the mention of grain, which no source supported, is gone",
+      "Self-Defence Movement: Wikipedia calls it the paramilitary wing of Mi Hazánk and also independent of the party; both are now said, and the date 2020 is gone",
+      "Defence Forces: the figure of 41,600 rested on a Wikipedia box without a source and was removed",
+      "Göd: the answers of Samsung and of the county office added",
+      "Euro: the opinion of a former deputy governor who finds the date realistic added beside the critical one",
+      "Budget: the planned deficit for 2027 (4.9 percent) and the forecast of the Commission (5.2) added",
+      "Restraint on support for the European Union now rests on a Eurobarometer figure; the claim about NATO had no source and is gone",
+      "New constitution: the promise of a referendum and the limited term of the president added, chance raised from 0.33 to 0.4",
+      "Two actors added: the Catholic Church, and the television channel and news sites once friendly to the government. Public television going off the air added",
+      "Chances lowered: all reactors stopped by a low Danube 0.28 to 0.2, last separate class 0.27 to 0.15, Roma president 0.25 to 0.15, Danube treaty 0.25 to 0.2. Raised: last Russian gas 0.65 to 0.7",
+      "Government side of the main divide: less weight on repression in its playbook, since it has acted through votes and courts",
+      "Aside of the new party on the right rewritten: it could not be understood without the text beside it"
+    ],
+    "unconfirmed": [
+      "The shared budget of web searches ran out: one search was made for this check. News of late December 2026 comes from the cited pages and the English front page of Telex, so something may be missing",
+      "No recent report on what the Self-Defence Movement does today was found",
+      "The number of active soldiers: no reliable figure found",
+      "The share of Roma pupils in separate schools dates from about 2016, and the census figure for Roma from 2011",
+      "The number of jobs at the battery plants: \"thousands\" has no figure behind it",
+      "Links: the checker opens all 79 pages at once and reports many as not answering within twenty seconds; opened a few at a time, all 79 answer (code 200)"
+    ]
+  }
+}

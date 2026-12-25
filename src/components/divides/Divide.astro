@@ -1,0 +1,60 @@
+---
+import { rungLabels, trendArrows, type DivideView } from '../../model/century/divides.ts'
+import Cites from './Cites.astro'
+import Rungs from './Rungs.astro'
+type Props = { divide: DivideView; open: boolean }
+const { divide, open } = Astro.props
+const { line, sides } = divide
+const facing = sides.length === 2
+const ladder = rungLabels.map((label, at) => ({ label, reached: at <= divide.rung, now: at === divide.rung })).reverse()
+const percent = (share: number): string => (share * 100).toFixed(1) + '%'
+---
+<details class="dv-divide" id={divide.slug} open={open}>
+  <summary>
+    <span class="dv-name">
+      <h3>{divide.title}</h3>
+      <small>{sides.map((side, at) => <Fragment>{at > 0 && <i aria-label="against"> ↔ </i>}{side.name}</Fragment>)}</small>
+    </span>
+    <Rungs rung={divide.rung}/>
+    <span class="dv-today">{rungLabels[divide.rung]} <small>{trendArrows[divide.trend]} {divide.trend}</small></span>
+  </summary>
+  <div class="dv-body">
+    <p class="dv-about">{divide.about} <Cites cites={divide.cites}/></p>
+    <p class="sub">{[divide.kind[0].toUpperCase() + divide.kind.slice(1), divide.since && 'since ' + divide.since, divide.regions.join(', ')].filter(Boolean).join(' · ')}</p>
+    <div class:list={['dv-sides', facing ? 'dv-facing' : 'dv-many']} style={'--sides:' + sides.length}>
+      <ol class={'dv-ladder rung-' + divide.rung} aria-label={'Today: ' + rungLabels[divide.rung] + ', ' + divide.trend}>
+        {ladder.map(({ label, reached, now }) => <li class:list={[{ on: reached, now }]}>{label}{now && <Fragment>&nbsp;{trendArrows[divide.trend]}</Fragment>}</li>)}
+      </ol>
+      {sides.map((side) => (
+        <section>
+          <h4>{side.name}</h4>
+          <div>
+            <ul>{side.organizations.map(({ slug, short, name, kind }) => <li><a href={'#org-' + slug} title={name}>{short}</a> <small>{kind}</small></li>)}</ul>
+            {side.backers.length > 0 && (
+              <div class="dv-backers">
+                <h5>Backed from abroad</h5>
+                {side.backers.map(({ who, how, cites }) => <p><b>{who}</b> · {how} <Cites cites={cites}/></p>)}
+              </div>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+    <div class="dv-past">
+      <div class="dv-line" aria-hidden="true">
+        <span>{line.from}</span>
+        <div><i style={'left:' + percent(line.begins)}/>{line.precedents.map(({ at, year }) => <b style={'left:' + percent(at)} title={String(year)}/>)}</div>
+        <span>{line.to}</span>
+      </div>
+      <ol style={'--precedents:' + line.precedents.length}>
+        {line.precedents.map(({ year, what, cites }) => <li><b>{year}</b><span>{what} <Cites cites={cites}/></span></li>)}
+      </ol>
+    </div>
+    <div class="dv-ways">
+      <section><h4>↗ Triggers</h4><ul>{divide.triggers.map((text) => <li>{text}</li>)}</ul></section>
+      <section><h4>↘ Restraints</h4><ul>{divide.restraints.map((text) => <li>{text}</li>)}</ul></section>
+      <section><h4>A rupture</h4><p>{divide.rupture}</p></section>
+      <section><h4>A settlement</h4><p>{divide.settlement}</p></section>
+    </div>
+  </div>
+</details>

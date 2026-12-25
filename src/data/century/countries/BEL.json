@@ -1,0 +1,2582 @@
+{
+  "iso3": "BEL",
+  "name": "Belgium",
+  "asOf": "2026-12-23",
+  "summary": "Belgium ends 2026 with a government that fell over ten billion euros, a King who has already refused one resignation, and lawyers drawing up a list of articles so that the country may vote again, perhaps in March. The polls show two countries: Flanders leans to parties whose final goal is independence, Wallonia and Brussels to socialists and Marxists who want the rich to pay. Strikes have emptied the airports, and drug networks shoot at one another in the capital. The country has been declared finished many times and has always found the matter needed further discussion.",
+  "government": {
+    "system": "Federal parliamentary democracy under a constitutional monarchy",
+    "since": 1831,
+    "lastElection": 2024,
+    "nextElection": 2027,
+    "everyYears": 5,
+    "rules": "BEL:nva"
+  },
+  "blocs": [
+    {
+      "actor": "BEL:nva",
+      "share": 0.16,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "BEL:vb",
+      "share": 0.133,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "BEL:mr",
+      "share": 0.133,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "BEL:ps",
+      "share": 0.107,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "BEL:ptb",
+      "share": 0.1,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "BEL:engages",
+      "share": 0.093,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "BEL:vooruit",
+      "share": 0.087,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "BEL:cdv",
+      "share": 0.073,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "BEL:greens",
+      "share": 0.06,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "BEL:anders",
+      "share": 0.047,
+      "year": 2024,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "BEL:federal",
+      "name": "Federal Government of Belgium",
+      "short": "Federal government",
+      "kind": "institution",
+      "base": "Everyone in Belgium; it holds the police, the army, justice, pensions and the public debt.",
+      "aim": "Bring the deficit down and keep pensions, health care and defence paid for.",
+      "status": "Caretaker since 12 December 2026, when the King accepted the resignation of Prime Minister Bart De Wever after five parties failed to agree on a budget. It handles current business while lawyers prepare a dissolution of parliament.",
+      "since": 1830,
+      "weight": 7,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "BEL:crown",
+      "name": "The Belgian monarchy",
+      "short": "The Crown",
+      "kind": "institution",
+      "base": "It speaks for the unity of the country, in its three languages, and answers to no voter.",
+      "aim": "Keep a government in being and stay above the quarrel.",
+      "status": "King Philippe refused the prime minister’s resignation in November 2026 and accepted it in December. The palace says it will step in again only if the preparation of elections drags on.",
+      "since": 1831,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "BEL:nva",
+      "name": "New Flemish Alliance (N-VA)",
+      "short": "N-VA",
+      "kind": "party",
+      "base": "Flemish nationalists and conservative, business-minded voters across Flanders.",
+      "aim": "Turn Belgium into a loose confederation, with an independent Flanders as the long-term goal, and cut public spending.",
+      "status": "Has held the post of prime minister since February 2025, for the first time, now as a caretaker, and leads the Flemish Government. At 22.2 percent in Flanders in the poll of December 2026, behind Vlaams Belang.",
+      "since": 2001,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 24,
+        "unit": "seats in the Chamber, of 150",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        5,
+        1,
+        6
+      ]
+    },
+    {
+      "id": "BEL:vb",
+      "name": "Vlaams Belang",
+      "short": "Vlaams Belang",
+      "kind": "party",
+      "base": "Voters in Flanders who want independence, far less immigration, or both.",
+      "aim": "An independent Flemish republic, reached peacefully, and a stop to most immigration.",
+      "status": "In opposition at every level but a few town halls. At 30 percent in Flanders in December 2026, its best score in that poll. It has tabled its own list of articles of the Constitution to revise.",
+      "since": 2004,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 20,
+        "unit": "seats in the Chamber, of 150",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        7,
+        6,
+        3
+      ]
+    },
+    {
+      "id": "BEL:mr",
+      "name": "Reformist Movement (MR)",
+      "short": "MR",
+      "kind": "party",
+      "base": "French-speaking liberals: the self-employed, employers and many middle-class voters in Wallonia and Brussels.",
+      "aim": "Lower taxes, less spending on benefits, and a united country with a strong federal level.",
+      "status": "Governs Wallonia, the French Community and Brussels in coalition. It refused new taxes in the budget talks, then blocked the first meeting on early elections and asked for the coalition to be restarted.",
+      "since": 2002,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 20,
+        "unit": "seats in the Chamber, of 150",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        8,
+        9,
+        3,
+        10,
+        11,
+        89
+      ]
+    },
+    {
+      "id": "BEL:ps",
+      "name": "Socialist Party (PS)",
+      "short": "PS",
+      "kind": "party",
+      "base": "French-speaking workers, pensioners and local councils of the old industrial towns of Wallonia, and part of Brussels.",
+      "aim": "Protect pensions, wages and social security, and keep the country together.",
+      "status": "Federal opposition after long years in government, but part of the Brussels government. First in Wallonia at 28.1 percent in December 2026. It wants early elections and has ruled out any vote for a new reform of the State.",
+      "since": 1978,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 16,
+        "unit": "seats in the Chamber, of 150",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        12,
+        6,
+        3,
+        10,
+        89
+      ]
+    },
+    {
+      "id": "BEL:ptb",
+      "name": "Workers’ Party of Belgium (PTB-PVDA)",
+      "short": "PTB-PVDA",
+      "kind": "party",
+      "base": "Workers and young voters who feel let down by the socialists; the one party of some size on both sides of the language border.",
+      "aim": "Tax the largest fortunes, reverse the pension reform and keep Belgium whole.",
+      "status": "Marxist opposition party. First in Brussels at 24 percent and second in Wallonia at 24.5 percent in December 2026, but at 6.9 percent in Flanders.",
+      "since": 1979,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 15,
+        "unit": "seats in the Chamber, of 150",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        13,
+        6,
+        14
+      ]
+    },
+    {
+      "id": "BEL:engages",
+      "name": "Les Engagés",
+      "short": "Les Engagés",
+      "kind": "party",
+      "base": "Centrist French speakers, many from the former Christian democratic party.",
+      "aim": "Reform with fewer cuts to health care, and a coalition that holds.",
+      "status": "Outgoing partner in the federal government and in office in Wallonia, the French Community and Brussels. Down three points in December 2026.",
+      "since": 1972,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 14,
+        "unit": "seats in the Chamber, of 150",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        15,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "id": "BEL:vooruit",
+      "name": "Vooruit",
+      "short": "Vooruit",
+      "kind": "party",
+      "base": "Flemish socialists: employees, union members and city voters.",
+      "aim": "Keep wages tied to prices and make the very rich pay a share of the budget.",
+      "status": "The one left-leaning party in the outgoing coalition. It walked out of the budget conclave in the night of 11 December 2026 and now prepares for elections, with better polls.",
+      "since": 1978,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 13,
+        "unit": "seats in the Chamber, of 150",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        16,
+        17,
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "BEL:cdv",
+      "name": "Christian Democratic and Flemish (CD&V)",
+      "short": "CD&V",
+      "kind": "party",
+      "base": "Flemish Christian democrats, strongest outside the large cities.",
+      "aim": "Protect families, care and the middle ground, and more autonomy inside Belgium.",
+      "status": "Outgoing federal partner and member of the Flemish Government, stable at 13 percent in Flanders.",
+      "since": 1968,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 11,
+        "unit": "seats in the Chamber, of 150",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        18,
+        19,
+        6
+      ]
+    },
+    {
+      "id": "BEL:greens",
+      "name": "Ecolo and Groen",
+      "short": "Ecolo and Groen",
+      "kind": "party",
+      "base": "Green voters, mostly in cities: two sister parties, one in each language.",
+      "aim": "Faster climate policy, and no blank cheque for old nuclear plants.",
+      "status": "Federal opposition after heavy losses in 2024. Together they fought the takeover of the reactors in committee in December 2026. Groen has a minister in Brussels.",
+      "since": 1980,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 9,
+        "unit": "seats in the Chamber, of 150",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        20,
+        21,
+        10
+      ]
+    },
+    {
+      "id": "BEL:anders",
+      "name": "Anders, the former Open Vld",
+      "short": "Anders",
+      "kind": "party",
+      "base": "Flemish voters who are liberal on the economy and on private life.",
+      "aim": "Lower taxes, private ownership and wide freedom in private life.",
+      "status": "Led the federal government until 2025 and took its new name in January 2026. At 3.8 percent in Flanders in December 2026. In November it offered to help the coalition out of its budget quarrel, and it holds the budget in the Brussels government.",
+      "since": 1992,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 7,
+        "unit": "seats in the Chamber, of 150",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        84,
+        6,
+        10,
+        88
+      ]
+    },
+    {
+      "id": "BEL:flanders",
+      "name": "Flemish Government",
+      "short": "Flemish Government",
+      "kind": "regional government",
+      "base": "The Dutch-speaking north of the country and, for schools and culture, the Dutch speakers of Brussels.",
+      "aim": "More powers and more of its own money for Flanders.",
+      "status": "Led by N-VA with Vooruit and CD&V, on a majority of 65 seats out of 124.",
+      "since": null,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        19
+      ]
+    },
+    {
+      "id": "BEL:french",
+      "name": "Governments of Wallonia and of the French Community",
+      "short": "Walloon and French Community",
+      "kind": "regional government",
+      "base": "Wallonia for its economy, roads and housing; French speakers there and in Brussels for schools, universities and culture.",
+      "aim": "Repair the public finances, with savings in schools and universities.",
+      "status": "Two cabinets, both of MR and Les Engagés since July 2024. The Community raised the yearly university fee from 835 to 1,194 euros in 2026 and faces strikes and blockades.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 43,
+        "unit": "seats behind it in the Parliament of Wallonia, of 75",
+        "year": 2024,
+        "source": 85
+      },
+      "sources": [
+        11,
+        22,
+        85,
+        86
+      ]
+    },
+    {
+      "id": "BEL:brussels",
+      "name": "Government of the Brussels-Capital Region",
+      "short": "Brussels Region",
+      "kind": "regional government",
+      "base": "The bilingual capital and its nineteen municipalities.",
+      "aim": "Repair its finances, keep the city safe and be treated as an equal of the two large regions.",
+      "status": "Seven parties, in office since 14 February 2026 after 613 days without a full government. A law of 2026 merges its six police zones into one on 1 January 2028; until then the nineteen mayors have agreed on a single command against drug violence.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        10,
+        23,
+        35
+      ]
+    },
+    {
+      "id": "BEL:fgtb",
+      "name": "General Labour Federation of Belgium (FGTB-ABVV)",
+      "short": "FGTB-ABVV",
+      "kind": "union or business",
+      "base": "Socialist trade union members in both language groups, strong in the Walloon industrial basin and the public services.",
+      "aim": "Save automatic indexation and pensions, and shift the bill to large fortunes.",
+      "status": "In a long campaign against the federal reforms, with large marches in March, May and October 2026 and a national strike in November. Its public service branch also struck alone in October.",
+      "since": null,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 1.5,
+        "unit": "million members",
+        "year": 2019,
+        "source": 24
+      },
+      "sources": [
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "BEL:csc",
+      "name": "Confederation of Christian Trade Unions (CSC-ACV)",
+      "short": "CSC-ACV",
+      "kind": "union or business",
+      "base": "Christian trade union members in both language groups, more than 1.6 million by one count.",
+      "aim": "Fair pensions and wages, through agreements with employers where it can.",
+      "status": "Marched with the socialist union in October and November 2026, while its public service branch chose an awareness campaign over the strike of 12 October.",
+      "since": 1904,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        28,
+        25
+      ]
+    },
+    {
+      "id": "BEL:students",
+      "name": "Federation of French-speaking Students (FEF) and Gen-Z contre-attaque",
+      "short": "FEF and Gen-Z collective",
+      "kind": "movement",
+      "base": "University and college students of the French Community, and pupils who joined them.",
+      "aim": "Cancel the rise in fees, cheaper transport and money for schools.",
+      "status": "Blocked part of the campus of the Université libre de Bruxelles in October 2026. Its largest marches bring a few thousand people; the metalworkers of the socialist union filed a strike notice in support.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 3500,
+        "unit": "demonstrators at one of its largest marches in ten years",
+        "year": 2026,
+        "source": 29
+      },
+      "sources": [
+        22,
+        29,
+        30
+      ]
+    },
+    {
+      "id": "BEL:army",
+      "name": "Belgian Armed Forces",
+      "short": "Armed forces",
+      "kind": "army",
+      "base": "The whole country, under civilian command; soldiers of both language groups.",
+      "aim": "Rebuild its strength, serve NATO and guard ports, bases and headquarters.",
+      "status": "Soldiers patrol with the police at Jewish sites since March 2026 and in Brussels stations since April. The chief of defence calls ports, bases, NATO headquarters and Euroclear likely targets for hybrid attacks. An order for eleven more F-35 aircraft is stuck in the caretaker cabinet.",
+      "since": null,
+      "weight": 3,
+      "arms": 4,
+      "size": {
+        "value": 26389,
+        "unit": "active personnel",
+        "year": 2025,
+        "source": 31
+      },
+      "sources": [
+        31,
+        32,
+        23,
+        33,
+        34,
+        3
+      ]
+    },
+    {
+      "id": "BEL:justice",
+      "name": "Police, prosecutors and the threat analysis body OCAM",
+      "short": "Police and prosecutors",
+      "kind": "institution",
+      "base": "The State; the judiciary is independent and the police are split between federal and local forces.",
+      "aim": "Break the drug networks and stop attacks before they happen.",
+      "status": "Keeps the terror threat at level three of four since October 2023. The chief prosecutor of Brussels lives under protection, and a judge in Antwerp had to spend months in a safe house.",
+      "since": null,
+      "weight": 5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        23,
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "id": "BEL:networks",
+      "name": "Cocaine trafficking networks of Antwerp and Brussels",
+      "short": "Cocaine networks",
+      "kind": "criminal group",
+      "base": "No one but themselves. They recruit young people online, and some leaders give orders from abroad or from prison.",
+      "aim": "Control the docks, the street corners and the people who could talk.",
+      "status": "Shooting at one another in Brussels: 102 shootings in 2025 and 69 more by the end of August 2026. A police station was fired on, and a judge says port workers are bought or threatened.",
+      "since": null,
+      "weight": 3,
+      "arms": 2,
+      "size": {
+        "value": 102,
+        "unit": "shootings in Brussels in the year",
+        "year": 2025,
+        "source": 35
+      },
+      "sources": [
+        35,
+        23,
+        37
+      ]
+    },
+    {
+      "id": "BEL:is",
+      "name": "Supporters of the Islamic State in Belgium",
+      "short": "Islamic State supporters",
+      "kind": "armed group",
+      "base": "Small circles and lone sympathisers, now mostly drawn in online; no recognised Muslim organisation backs them.",
+      "aim": "Strike the public in the name of the Islamic State.",
+      "status": "Of the 555 extremists followed as a priority in 2025, 86 percent were Islamists. An attack in October 2023 killed two Swedish football supporters in Brussels.",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 555,
+        "unit": "extremists of all kinds followed as a priority",
+        "year": 2025,
+        "source": 38
+      },
+      "sources": [
+        38,
+        39,
+        36
+      ]
+    },
+    {
+      "id": "BEL:hired",
+      "name": "Network behind the attacks on Jewish sites of 2026",
+      "short": "Network of 2026",
+      "kind": "armed group",
+      "base": "No base in the country. A group unknown until then, which seemed to align itself with Hezbollah, claimed the first attack.",
+      "aim": "Frighten Jewish communities in several European countries at the same time.",
+      "status": "Held responsible for an explosion at the synagogue of Liège and suspected of a car fire in the Jewish quarter of Antwerp in March 2026. No further strike is recorded since an arrest in Turkey.",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        36,
+        40
+      ]
+    },
+    {
+      "id": "BEL:euroclear",
+      "name": "Euroclear",
+      "short": "Euroclear",
+      "kind": "union or business",
+      "base": "Banks and States that leave their securities in its vaults in Brussels.",
+      "aim": "Obey European sanctions without being ruined by the answer from Moscow.",
+      "status": "Holds most of the Russian state assets frozen in Europe. A Moscow court ordered it to pay about 220 billion euros in May 2026, and it sued the Russian central bank in Belgium in June. The defence minister expects more hybrid attacks on the country.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        41,
+        42,
+        33
+      ]
+    },
+    {
+      "id": "BEL:refugees",
+      "name": "Refugee aid organisations around Vluchtelingenwerk Vlaanderen",
+      "short": "Refugee aid groups",
+      "kind": "community organisation",
+      "base": "Asylum seekers without shelter, and the volunteers and lawyers who help them.",
+      "aim": "A bed for every applicant and rules that hold in court.",
+      "status": "They count the people refused shelter and oppose the asylum laws of 2025, parts of which the Constitutional Court suspended in February 2026.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 7015,
+        "unit": "single men refused shelter in the year they count",
+        "year": 2025,
+        "source": 43
+      },
+      "sources": [
+        43
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "BEL:bill",
+      "title": "Who pays the bill: pensions, the index and the budget",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The unions and the parties that defend the index and tax the rich",
+          "actors": [
+            "BEL:fgtb",
+            "BEL:csc",
+            "BEL:ps",
+            "BEL:ptb",
+            "BEL:vooruit"
+          ]
+        },
+        {
+          "name": "The parties that want savings first",
+          "actors": [
+            "BEL:mr",
+            "BEL:nva",
+            "BEL:federal",
+            "BEL:anders"
+          ]
+        }
+      ],
+      "about": "The deficit stands above 5 percent of GDP and the debt above 110. The outgoing government cut pensions and unemployment benefit, then looked for ten billion euros more and broke on it: the French-speaking liberals refused new taxes, the Flemish socialists refused to touch the link between wages and prices. In the street, the unions have marched and stopped trains, planes and schools for almost two years.",
+      "regions": [
+        "Brussels",
+        "Liège and Hainaut",
+        "Port of Antwerp",
+        "Airports of Zaventem and Charleroi"
+      ],
+      "since": 1960,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1960,
+          "what": "The strike against the Unitary Law brought out 700,000 workers. It lasted weeks in Wallonia and days in Flanders; four strikers died, and the law was passed.",
+          "source": 44
+        },
+        {
+          "year": 2026,
+          "what": "On 12 March between 80,000 and 100,000 people marched in Brussels, and on 12 May between 40,000 and 70,000.",
+          "source": 26
+        },
+        {
+          "year": 2026,
+          "what": "On 23 November a national strike grounded every flight; police counted 50,000 marchers in Brussels.",
+          "source": 27
+        },
+        {
+          "year": 2026,
+          "what": "The five parties of the coalition failed to agree on a multi-year budget, and the government resigned on 12 December.",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "A cut in automatic wage indexation",
+        "A rise in VAT",
+        "A jump in the interest paid on the debt",
+        "A strike of air traffic controllers or dockers that lasts for weeks",
+        "A death on a picket line"
+      ],
+      "restraints": [
+        "Three unions that sit with employers on a joint committee in every industry",
+        "A coalition system in which every party may need the other next year",
+        "Pay that follows prices, which takes the edge off inflation"
+      ],
+      "settlement": "A multi-year budget signed by socialists and liberals, with a tax on large fortunes, a slower rise in health spending and an index that is trimmed but survives.",
+      "rupture": "Lenders lose patience with a caretaker government, benefits are cut within weeks, and a strike without end shuts the ports as in the winter of 1960.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.42,
+            "campaign": 0.3,
+            "protest": 0.25,
+            "settle": 0.03
+          },
+          "high": {
+            "protest": 0.62,
+            "campaign": 0.2,
+            "bargain": 0.12,
+            "split": 0.05,
+            "settle": 0.01
+          },
+          "because": "Unions announce strikes weeks ahead, march in tens of thousands and keep sitting at the table; in 1960 the Walloon and Flemish branches parted ways when the strike dragged on."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.52,
+            "campaign": 0.4,
+            "settle": 0.08
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.35,
+            "repress": 0.1,
+            "split": 0.12,
+            "settle": 0.03
+          },
+          "because": "These parties pass reforms by coalition agreement and rarely call the police on strikers; under pressure they fall out with one another first, as in December 2026."
+        }
+      ],
+      "sources": [
+        2,
+        45,
+        27,
+        46,
+        26,
+        25,
+        17,
+        44
+      ]
+    },
+    {
+      "id": "BEL:state",
+      "title": "Keep Belgium, loosen it or leave it",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Parties and institutions that want power moved to Flanders",
+          "actors": [
+            "BEL:nva",
+            "BEL:vb",
+            "BEL:flanders"
+          ]
+        },
+        {
+          "name": "Parties and institutions that want to keep the federal State",
+          "actors": [
+            "BEL:mr",
+            "BEL:ps",
+            "BEL:ptb",
+            "BEL:crown"
+          ]
+        }
+      ],
+      "about": "The country has two sets of parties and two public opinions, with a capital that belongs to both. Flemish parties want Flanders to run and fund more of its own affairs; most French-speaking parties refuse to open the file. In December 2026 the outgoing prime minister chose to go to elections through a list of articles of the Constitution, which would let the next parliament rebuild the State. Within days the MR blocked the first meeting and the PS ruled out any support.",
+      "regions": [
+        "Flanders",
+        "Wallonia",
+        "Brussels and the municipalities around it with language facilities",
+        "East Belgium"
+      ],
+      "since": 1830,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1950,
+          "what": "In the referendum on the return of King Leopold III, 72 percent said yes in Flanders and 42 percent in Wallonia. Police shot four workers dead near Liège, and the King gave way to his son.",
+          "source": 47
+        },
+        {
+          "year": 1962,
+          "what": "The language border was drawn by law: one language in the north, one in the south, two in Brussels, and facilities for some minorities.",
+          "source": 48
+        },
+        {
+          "year": 1983,
+          "what": "A court in Ghent condemned the Order of Flemish Militants, a paramilitary group on the fringe of the movement, as a private militia, and it was outlawed.",
+          "source": 82
+        },
+        {
+          "year": 2010,
+          "what": "After the election of June it took 541 days to form a government, while parties argued over a reform of the State and money for the regions.",
+          "source": 49
+        },
+        {
+          "year": 2019,
+          "what": "In a poll 37 percent of respondents in Flanders said they would vote for independence, against 14 percent in Wallonia and 17 percent in Brussels.",
+          "source": 48
+        }
+      ],
+      "triggers": [
+        "A Flemish majority for N-VA and Vlaams Belang that wants to use it",
+        "A year or two without a federal government",
+        "A bankruptcy of Brussels or of the French Community",
+        "French-speaking parties refusing to list any article for revision"
+      ],
+      "restraints": [
+        "Brussels, which neither side can take along or leave behind",
+        "A shared debt larger than a year of output",
+        "Rules that demand two-thirds of parliament, and often a majority in each language group",
+        "Most Flemish voters, who told pollsters in 2021 that they wanted more Belgium rather than less"
+      ],
+      "settlement": "A seventh reform of the State gives the regions health care and the taxes to pay for it, keeps the debt and the army federal, and makes Brussels a region with full rights.",
+      "rupture": "The Flemish Parliament declares that federal law no longer binds it, French-speaking parties draw up a country without Flanders, and both claim the capital.",
+      "share": 0.16,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.42,
+            "settle": 0.06,
+            "protest": 0.02
+          },
+          "high": {
+            "campaign": 0.5,
+            "bargain": 0.32,
+            "split": 0.08,
+            "protest": 0.08,
+            "settle": 0.02
+          },
+          "because": "Every reform since the 1970s was won by negotiation. The movement has had marches, and once a militia on its fringe, outlawed in 1983. Its two parties compete with each other more than they act together."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.5,
+            "settle": 0.05
+          },
+          "high": {
+            "campaign": 0.5,
+            "bargain": 0.38,
+            "settle": 0.07,
+            "split": 0.05
+          },
+          "because": "French-speaking parties say no for as long as they can, then trade powers for money, as they did at the end of the 541 days of 2010 and 2011."
+        }
+      ],
+      "sources": [
+        50,
+        51,
+        9,
+        3,
+        48,
+        14,
+        47,
+        49,
+        89,
+        90
+      ]
+    },
+    {
+      "id": "BEL:cordon",
+      "title": "Vlaams Belang and the parties that will not govern with it",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Vlaams Belang",
+          "actors": [
+            "BEL:vb"
+          ]
+        },
+        {
+          "name": "The parties that keep it out of government",
+          "actors": [
+            "BEL:vooruit",
+            "BEL:cdv",
+            "BEL:ps",
+            "BEL:mr",
+            "BEL:engages",
+            "BEL:greens",
+            "BEL:anders"
+          ]
+        }
+      ],
+      "about": "Since the late 1980s an agreement among the other parties has kept Vlaams Belang and its predecessor out of regional and federal power. It is now the first party of Flanders in the polls. No French-speaking party would sit with it in a federal cabinet. N-VA talked to it in 2019, governs without it and loses voters to it. Its supporters speak of ignored votes; its opponents point to the conviction of its predecessor for racism.",
+      "regions": [
+        "Flanders",
+        "Antwerp",
+        "Dender valley around Ninove"
+      ],
+      "since": 1989,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2004,
+          "what": "Vlaams Blok was convicted of breaking the law against racism, dissolved itself and came back as Vlaams Belang.",
+          "source": 7
+        },
+        {
+          "year": 2019,
+          "what": "After its breakthrough N-VA held talks with it on a Flemish government, which came to nothing.",
+          "source": 7
+        },
+        {
+          "year": 2024,
+          "what": "It won an absolute majority and its first mayor in Ninove, and local parties in Ranst broke the agreement by governing with it.",
+          "source": 7
+        }
+      ],
+      "triggers": [
+        "An election in which it and N-VA win half the seats of Flanders",
+        "An attack blamed on a migrant during a campaign",
+        "A court case to cut its public funding",
+        "A Flemish government that cannot be formed without it"
+      ],
+      "restraints": [
+        "Federal rules that require ministers from both language groups",
+        "Rivalry with N-VA for the same voters",
+        "Its own choice of a peaceful road to independence"
+      ],
+      "settlement": "It enters a Flemish coalition with a smaller partner that keeps justice and schools, loses votes in office like the others, and becomes an ordinary party.",
+      "rupture": "It wins Flanders outright, is shut out again by a coalition of all the others, and both the streets of Antwerp and the federal parliament stop working.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.8,
+            "protest": 0.12,
+            "bargain": 0.08
+          },
+          "high": {
+            "campaign": 0.66,
+            "protest": 0.24,
+            "bargain": 0.08,
+            "split": 0.02
+          },
+          "because": "It fights for votes, courts N-VA in public, seeks a peaceful secession by its own programme and has kept away from organised violence."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.4,
+            "settle": 0.05
+          },
+          "high": {
+            "campaign": 0.55,
+            "bargain": 0.25,
+            "protest": 0.12,
+            "split": 0.08
+          },
+          "because": "They renew the agreement at each election; it was a local list with members of CD&V that first broke it, in 2024."
+        }
+      ],
+      "sources": [
+        7,
+        6,
+        3,
+        19,
+        83
+      ]
+    },
+    {
+      "id": "BEL:drugs",
+      "title": "The cocaine networks against the State",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Cocaine networks",
+          "actors": [
+            "BEL:networks"
+          ]
+        },
+        {
+          "name": "Police, prosecutors and governments",
+          "actors": [
+            "BEL:justice",
+            "BEL:federal",
+            "BEL:brussels",
+            "BEL:army"
+          ]
+        }
+      ],
+      "about": "Antwerp is a main gate for cocaine into Europe, and the war over street corners has spread to Brussels. Shots are fired in Anderlecht, Saint-Gilles and Molenbeek, and the networks recruit young people online to fire them. An investigating judge in Antwerp says that bribes and threats open the port to them. The answer is slowed by nineteen mayors, six police zones and several ministers who share the blame; the zones are due to become one in 2028.",
+      "regions": [
+        "Brussels: Anderlecht, Saint-Gilles, Molenbeek",
+        "Port of Antwerp"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "Brussels counted about a hundred shootings, with eight people killed and 43 wounded.",
+          "source": 23
+        },
+        {
+          "year": 2025,
+          "what": "An investigating judge in Antwerp wrote in an open letter that Belgium had become a narco-state, after four months in a safe house.",
+          "source": 37
+        },
+        {
+          "year": 2025,
+          "what": "Eight men were arrested on suspicion of a plot against the chief prosecutor of Brussels; the main suspects had been convicted of drug trafficking before.",
+          "source": 91
+        },
+        {
+          "year": 2026,
+          "what": "Attackers fired on a police station in Anderlecht in August; the interior minister spoke of a national emergency.",
+          "source": 23
+        },
+        {
+          "year": 2026,
+          "what": "About fifty soldiers began to patrol the stations and metro of Brussels with the police in April.",
+          "source": 23
+        }
+      ],
+      "triggers": [
+        "The murder of a magistrate, a journalist or a minister",
+        "A split in a network after an arrest",
+        "A child killed by a stray bullet",
+        "Corruption proved high up in the port or the police"
+      ],
+      "restraints": [
+        "No territory that the State has left entirely",
+        "Prosecutors who seize money: some 203 million euros in Brussels since the start of 2025",
+        "Close work with Dutch and French police"
+      ],
+      "settlement": "One police force for Brussels, scanners for nearly every container, seized money spent in the neighbourhoods, and leaders extradited one by one until the shootings become rare.",
+      "rupture": "After the murder of a prosecutor, soldiers take over whole districts, trials are held behind closed doors, and the port loses its largest customers.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.3,
+            "arm": 0.35,
+            "fight": 0.3,
+            "split": 0.05
+          },
+          "high": {
+            "fight": 0.52,
+            "arm": 0.28,
+            "split": 0.12,
+            "bargain": 0.08
+          },
+          "because": "They buy or threaten people in the port when business is calm; when two networks fall out, retaliation can bring several shootings within a few days."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.55,
+            "campaign": 0.25,
+            "bargain": 0.2
+          },
+          "high": {
+            "repress": 0.8,
+            "campaign": 0.12,
+            "bargain": 0.08
+          },
+          "because": "Each wave brings more officers, joint sweeps and patrols with soldiers, then a debate on who should have acted."
+        }
+      ],
+      "sources": [
+        35,
+        23,
+        52,
+        53,
+        37,
+        91
+      ]
+    },
+    {
+      "id": "BEL:attacks",
+      "title": "Violent extremists against the public and Jewish communities",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Islamic State supporters, and a network said to act for Iran",
+          "actors": [
+            "BEL:is",
+            "BEL:hired"
+          ]
+        },
+        {
+          "name": "Police, prosecutors and the army",
+          "actors": [
+            "BEL:justice",
+            "BEL:army",
+            "BEL:federal"
+          ]
+        }
+      ],
+      "about": "Brussels was struck by a gunman in 2014, by suicide bombers in 2016 and by another gunman in 2023. Most people on the watch list are Islamists, and recruiting has moved online and to ever younger people. Since the United States and Israel went to war with Iran in 2026 another threat has appeared: attacks on Jewish sites which the head of the threat analysis body says were ordered from Tehran. A small number of far-right extremists are followed too.",
+      "regions": [
+        "Brussels",
+        "Antwerp",
+        "Liège"
+      ],
+      "since": 2014,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Iran",
+          "iso3": "IRN",
+          "side": 0,
+          "how": "The head of the Belgian threat analysis body says the attackers of March 2026 acted on orders from Tehran",
+          "source": 36
+        },
+        {
+          "who": "Islamic State",
+          "iso3": null,
+          "side": 0,
+          "how": "It claimed the bombings of 2016, carried out by its Brussels cell",
+          "source": 39
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2014,
+          "what": "A gunman killed four people at the Jewish Museum of Belgium in Brussels.",
+          "source": 81
+        },
+        {
+          "year": 2016,
+          "what": "Bombs at Brussels Airport and in the metro at Maelbeek killed 32 people and wounded more than 300.",
+          "source": 39
+        },
+        {
+          "year": 2021,
+          "what": "A soldier suspected of far-right extremism disappeared with rocket launchers and an automatic weapon after threatening the government; he was found dead a month later.",
+          "source": 54
+        },
+        {
+          "year": 2023,
+          "what": "A gunman killed two Swedish football supporters in Brussels; the threat level has been at three of four since.",
+          "source": 36
+        },
+        {
+          "year": 2025,
+          "what": "Three people were arrested in Antwerp on suspicion of planning attacks with drones on the prime minister and other politicians.",
+          "source": 87
+        },
+        {
+          "year": 2026,
+          "what": "An explosion damaged the synagogue of Liège on 9 March, and soldiers returned to the streets to guard Jewish sites.",
+          "source": 32
+        }
+      ],
+      "triggers": [
+        "A new war in the Middle East",
+        "A branch of the Islamic State with ground to train on",
+        "The release of convicted attackers",
+        "Provocations that spread online"
+      ],
+      "restraints": [
+        "Services that learned from the failures of 2016",
+        "Cells that are small and watched",
+        "Muslim and Jewish organisations that work with the authorities"
+      ],
+      "settlement": "The networks abroad lose their bases and paymasters, soldiers go back to barracks, and the threat level returns to two for good.",
+      "rupture": "Several cells strike on one day and kill hundreds; emergency powers follow, and revenge attacks hit mosques.",
+      "share": 0.24,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.58,
+            "arm": 0.32,
+            "fight": 0.1
+          },
+          "high": {
+            "campaign": 0.42,
+            "arm": 0.34,
+            "fight": 0.24
+          },
+          "because": "Most of the circle spreads propaganda; the few who acted, in 2014, 2016, 2023 and 2026, obtained weapons or explosives and struck without warning."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.6,
+            "campaign": 0.22,
+            "bargain": 0.18
+          },
+          "high": {
+            "repress": 0.85,
+            "campaign": 0.1,
+            "bargain": 0.05
+          },
+          "because": "After each attack came raids, soldiers in the street and longer lists of people to follow, with large public trials years later."
+        }
+      ],
+      "sources": [
+        38,
+        36,
+        39,
+        40,
+        32,
+        54,
+        81,
+        87
+      ]
+    },
+    {
+      "id": "BEL:asylum",
+      "title": "Who may stay, and who must find them a bed",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The federal asylum policy and the parties behind it",
+          "actors": [
+            "BEL:federal",
+            "BEL:nva",
+            "BEL:vb"
+          ]
+        },
+        {
+          "name": "Aid organisations and the Brussels Region",
+          "actors": [
+            "BEL:refugees",
+            "BEL:brussels",
+            "BEL:ps"
+          ]
+        }
+      ],
+      "about": "The federal State owes shelter to asylum seekers and has turned thousands of single men away. New laws of 2025 make applications, family reunion and citizenship harder and dearer. The rules were challenged in court, and in 2026 the Constitutional Court and the Council of State suspended several of them. The capital, where people end up when no bed is found, says it is left with the bill.",
+      "regions": [
+        "Brussels",
+        "Flanders"
+      ],
+      "since": 2021,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2022,
+          "what": "The federal State agreed to pay Brussels for 2,000 places for asylum seekers whom its own network could not house.",
+          "source": 55
+        },
+        {
+          "year": 2025,
+          "what": "Some 7,015 single men were refused shelter during the year; they waited 59 days on average.",
+          "source": 43
+        },
+        {
+          "year": 2026,
+          "what": "The Constitutional Court suspended parts of the asylum and family reunion laws in February, and the Council of State an instruction of the minister in March.",
+          "source": 43
+        }
+      ],
+      "triggers": [
+        "A new war near Europe that doubles arrivals",
+        "A death among people sleeping outside",
+        "An attack by a rejected applicant",
+        "A government that ignores a final court ruling"
+      ],
+      "restraints": [
+        "Falling numbers: applications dropped by 13 percent in 2025",
+        "Courts that both sides still use",
+        "Common European rules in force since June 2026"
+      ],
+      "settlement": "Decisions within six months, enough places in every region, and a yearly budget that follows arrivals.",
+      "rupture": "A large camp by the Brussels canal is cleared by force, a shelter in Flanders is burned, and the government tells its agency to disregard the courts.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.3,
+            "repress": 0.2
+          },
+          "high": {
+            "campaign": 0.42,
+            "repress": 0.4,
+            "bargain": 0.18
+          },
+          "because": "The minister answered court rulings with new instructions and cut a thousand places in Brussels in 2026; laws are written to discourage arrivals."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.35,
+            "protest": 0.1
+          },
+          "high": {
+            "campaign": 0.45,
+            "protest": 0.35,
+            "bargain": 0.2
+          },
+          "because": "Aid groups file cases and publish counts; the Region protests in the press and asks for money."
+        }
+      ],
+      "sources": [
+        43,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "BEL:school",
+      "title": "Students and teachers against the school cuts",
+      "kind": "generational",
+      "sides": [
+        {
+          "name": "Student movements and the unions beside them",
+          "actors": [
+            "BEL:students",
+            "BEL:fgtb"
+          ]
+        },
+        {
+          "name": "The French Community and the parties that govern it",
+          "actors": [
+            "BEL:french",
+            "BEL:mr",
+            "BEL:engages"
+          ]
+        }
+      ],
+      "about": "The French Community runs schools and universities, has no taxes of its own and is short of money. In 2026 it raised university fees by 43 percent and announced savings in schools. Students blocked campuses, teachers struck, and in Liège a protest ended with water cannon and tear gas while vandals looted shops. Many in the city had seen the same in 1995.",
+      "regions": [
+        "Liège",
+        "Brussels",
+        "Namur",
+        "Louvain-la-Neuve"
+      ],
+      "since": 1990,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1994,
+          "what": "More than 23,000 students marched against a reform of the colleges, and the decree was suspended.",
+          "source": 29
+        },
+        {
+          "year": 1995,
+          "what": "A student march in Liège against savings ended in violent clashes with mounted police.",
+          "source": 29
+        },
+        {
+          "year": 2026,
+          "what": "Water cannon and tear gas were used in Liège, where shops were looted by people whom the shopkeepers told apart from the marchers. In October a collective blocked part of the Brussels university.",
+          "source": 29
+        }
+      ],
+      "triggers": [
+        "A second rise in fees",
+        "A student badly hurt by police",
+        "Schools that merge or close",
+        "New crowd weapons for the police"
+      ],
+      "restraints": [
+        "Half of students work during term and have little time",
+        "Student federations with a seat at the table since the 1990s",
+        "Exams in January and June"
+      ],
+      "settlement": "The rise is spread by income, the reform of study rules is softened, and the Community gets a new share of federal money.",
+      "rupture": "A student dies in a charge, campuses stay occupied through the exams, and the unions call out the public services with them.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.45,
+            "protest": 0.35,
+            "bargain": 0.2
+          },
+          "high": {
+            "protest": 0.68,
+            "campaign": 0.18,
+            "bargain": 0.1,
+            "split": 0.04
+          },
+          "because": "They won the suspension of a decree in 1994 by marching and negotiating, and returned to blockades in 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.45,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.3,
+            "repress": 0.25,
+            "settle": 0.05
+          },
+          "because": "Ministers offer reviews and amendments and leave the street to the police; the savings of 1995 were carried out in the end."
+        }
+      ],
+      "sources": [
+        22,
+        29,
+        30,
+        11
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "RUS",
+      "about": "A Moscow court ordered Euroclear in Brussels to pay about 220 billion euros for freezing Russian state assets, and Euroclear has sued in Belgium. The Russian central bank has threatened to go after its assets outside the European Union.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 41
+    },
+    {
+      "iso3": "IRN",
+      "about": "The head of the threat analysis body says the attacks on Jewish sites in Liège and Antwerp in March 2026 were ordered from Tehran.",
+      "rung": 2,
+      "trend": "steady",
+      "source": 36
+    },
+    {
+      "iso3": "USA",
+      "about": "An ally that presses hard: in December 2026 its ambassador publicly urged a caretaker government to sign for eleven more F-35 aircraft, and the foreign minister answered that Belgium makes its own choices.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 3
+    },
+    {
+      "iso3": "RWA",
+      "about": "Rwanda and its former trustee renewed relations in September 2026, eighteen months after breaking them off.",
+      "rung": 0,
+      "trend": "easing",
+      "source": 40
+    },
+    {
+      "iso3": "COD",
+      "about": "Police searched properties linked to the Congolese president in October 2026 in a money laundering case. In March a Brussels court had ordered a trial over the killing of Patrice Lumumba in 1961, but the last man accused died in May.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 40
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.75,
+    "coup": 0.55,
+    "autocracy": 0.9,
+    "growth": 0.9,
+    "because": "The quarrel between language groups has been fought with laws, elections and very long talks, and it has cost few lives since the four strikers shot in 1950, so civil war is less likely than the divided map suggests. The army has stayed out of politics. Power is spread over a federal State, regions and communities, which makes any takeover hard, although a party outside the usual consensus leads the polls in Flanders. The European Commission expects growth of 0.7 percent in 2026, a deficit above 5 percent of GDP and a debt that keeps climbing."
+  },
+  "economy": {
+    "engines": [
+      "The port of Antwerp-Bruges and the chemical plants around it",
+      "Medicines and vaccines",
+      "European institutions, NATO and the offices that follow them",
+      "Clearing of securities at Euroclear",
+      "Cars and lorries built in Ghent",
+      "Beer, chocolate, frozen potatoes and other food for export"
+    ],
+    "weakSpots": [
+      "A public debt of 111 percent of GDP that rises every year",
+      "Interest that could pass 18 billion euros a year by 2029",
+      "Few people in work in Wallonia and Brussels, and vacancies in Flanders",
+      "Old reactors, and a takeover from Engie left unsigned",
+      "Governments that can take a year or more to form"
+    ]
+  },
+  "threads": [
+    {
+      "id": "BEL:no-government",
+      "title": "A new record without a government",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Belgium passed its own record of 541 days between an election and a government",
+      "aside": "Several departments reported that they had never got so much done, and asked whether it could go on.",
+      "earliest": 2028,
+      "latest": 2042,
+      "chance": 0.17,
+      "needs": [
+        "democracy",
+        "peace"
+      ],
+      "stops": [],
+      "today": "After the election of June 2010 it took 541 days to form a federal government, and after that of 2019 it took 494. Brussels went 613 days without a regional one after June 2024. The federal cabinet has been a caretaker since 12 December 2026.",
+      "sources": [
+        49,
+        80,
+        23,
+        1
+      ]
+    },
+    {
+      "id": "BEL:energy-island",
+      "title": "The energy island sends power ashore",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Wind power from the North Sea came ashore through Princess Elisabeth Island",
+      "aside": "Belgium had gained six hectares. For nearly a week, no language community claimed them.",
+      "earliest": 2029,
+      "latest": 2038,
+      "chance": 0.72,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Concrete caissons for the outer walls were sunk in 2025 and 2026, and the island is due in 2028. The cost of the whole project has risen several times, and its direct current link is suspended.",
+      "sources": [
+        57
+      ]
+    },
+    {
+      "id": "BEL:oosterweel",
+      "title": "Antwerp closes its ring",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Antwerp closed its ring road with a tunnel under the Scheldt",
+      "aside": "A plaque at the entrance quotes an early estimate, 0.59 billion euros and six years. Motorists take it for a joke.",
+      "earliest": 2031,
+      "latest": 2043,
+      "chance": 0.72,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Oosterweel Link was first proposed in 1996, was fought over as a viaduct, became a tunnel and is now estimated at 10 billion euros.",
+      "sources": [
+        58
+      ]
+    },
+    {
+      "id": "BEL:palace",
+      "title": "The scaffolding comes down",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The last scaffolding came off the Palace of Justice in Brussels",
+      "aside": "The scaffolding had itself needed restoration. A society of friends asked for one corner to be listed.",
+      "earliest": 2034,
+      "latest": 2048,
+      "chance": 0.62,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Renovation began in 1984. By 2013 the scaffolding was so rusted that it needed renovation too. The main façade was freed in August 2026; the rest is promised for 2035.",
+      "sources": [
+        59
+      ]
+    },
+    {
+      "id": "BEL:tour",
+      "title": "A Belgian wins the Tour de France",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "A Belgian won the Tour de France, after a wait longer than half a century",
+      "aside": "Within the hour, a grandmother of the winner had been found on each side of the language border.",
+      "earliest": 2027,
+      "latest": 2046,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "prize": "winner of the Tour de France",
+      "today": "The last Belgian to win was Lucien Van Impe in 1976. A Belgian, Remco Evenepoel, finished second in 2026.",
+      "sources": [
+        60,
+        61
+      ]
+    },
+    {
+      "id": "BEL:index",
+      "title": "The end of automatic indexation",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Parliament ended the automatic link between wages and prices",
+      "aside": "The law came with a schedule of fines, which were to rise each year with prices.",
+      "earliest": 2028,
+      "latest": 2050,
+      "chance": 0.2,
+      "needs": [
+        "debt"
+      ],
+      "stops": [
+        "boom"
+      ],
+      "today": "Many wages and benefits rise by law or agreement when prices go up 2 percent. Vooruit made the index a condition for staying in the coalition, and the government fell partly on it.",
+      "sources": [
+        17,
+        2,
+        45
+      ]
+    },
+    {
+      "id": "BEL:week-strike",
+      "title": "A strike that lasts a week",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "A general strike closed the ports, the airports and the schools for a full week",
+      "aside": "The compromise that ended it had been on the table since the Tuesday. Neither side had wished to be the first to pick it up.",
+      "earliest": 2027,
+      "latest": 2044,
+      "chance": 0.14,
+      "needs": [
+        "protest"
+      ],
+      "stops": [
+        "settlement"
+      ],
+      "today": "National actions disrupted transport in May and November 2026; the second grounded every flight. The strike of 1960 and 1961 lasted for weeks in Wallonia.",
+      "sources": [
+        27,
+        26,
+        44
+      ]
+    },
+    {
+      "id": "BEL:cordon",
+      "title": "Vlaams Belang takes office",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Vlaams Belang entered the Flemish Government, the first time it held a ministry",
+      "aside": "The word cordon stayed in use, for the tape that kept photographers off the stairs.",
+      "earliest": 2029,
+      "latest": 2049,
+      "chance": 0.31,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The party stood at 30 percent in Flanders in December 2026. Since the late 1980s the other parties have agreed not to govern with it; two parties in Ranst broke the agreement locally in 2024.",
+      "sources": [
+        7,
+        6,
+        83
+      ]
+    },
+    {
+      "id": "BEL:quiet-year",
+      "title": "A year without a shooting in Brussels",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Brussels went a whole year without a shooting",
+      "aside": "The prosecutor’s office had a template for every kind of bad news and none for this.",
+      "earliest": 2036,
+      "latest": 2066,
+      "chance": 0.13,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Prosecutors counted 102 shootings in 2025 and 69 more by the end of August 2026, most of them tied to the cocaine trade.",
+      "sources": [
+        35
+      ]
+    },
+    {
+      "id": "BEL:einstein",
+      "title": "A telescope under the pastures",
+      "kind": "science",
+      "tone": "good",
+      "headline": "The Einstein Telescope, built under the border country of Belgium, Germany and the Netherlands, heard its first black holes collide",
+      "aside": "Residents had been informed in four languages. The cows had been chosen for their quiet and were told nothing.",
+      "earliest": 2039,
+      "latest": 2056,
+      "chance": 0.28,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The rural area between Maastricht, Liège and Aachen is one of three candidate sites, with Sardinia and Lusatia. Governments are due to choose in the second half of 2027. Three years of preparation and seven of building would follow.",
+      "sources": [
+        62,
+        63
+      ]
+    },
+    {
+      "id": "BEL:reactor",
+      "title": "A new reactor on the Scheldt or the Meuse",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "A new reactor at an old Belgian nuclear site fed the grid for the first time",
+      "aside": "The law that had once ordered the end of nuclear power was by then a favourite question in the pub quizzes along the Scheldt.",
+      "earliest": 2040,
+      "latest": 2064,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war",
+        "cheapPower"
+      ],
+      "today": "Parliament repealed the ban on new reactors in 2025. The State has been negotiating to buy the seven reactors of Engie, two of which still run; the talks paused when the government fell, and the letter of intent expires in June 2027.",
+      "sources": [
+        64,
+        21,
+        65
+      ]
+    },
+    {
+      "id": "BEL:tintin",
+      "title": "Tintin belongs to everyone",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Tintin entered the public domain across Europe",
+      "aside": "By noon he had solved a murder, sold a mattress and been to Mars. Snowy had signed with someone else.",
+      "earliest": 2054,
+      "latest": 2054,
+      "chance": 0.93,
+      "needs": [],
+      "stops": [],
+      "today": "Hergé died in 1983, and copyright in the European Union lasts seventy years after the death of the author, to the end of the year.",
+      "sources": [
+        66,
+        67
+      ]
+    },
+    {
+      "id": "BEL:machine-coalition",
+      "title": "A machine forms the government",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Belgium formed a federal government in nine days with the help of a negotiating machine",
+      "aside": "It had asked each party president in confidence what he or she really wanted. All of them had wanted the ministry of transport to go to someone else.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.18,
+      "needs": [
+        "strongAI",
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Forming a government took 541 days after the election of 2010 and more than seven months after that of June 2024, with royal envoys going from party to party.",
+      "sources": [
+        49,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "BEL:fourth-region",
+      "title": "East Belgium becomes a region",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The German-speaking Community became the fourth region of Belgium",
+      "aside": "Belgium now had one more region and, by the count of its own auditors, the same number of problems.",
+      "earliest": 2033,
+      "latest": 2064,
+      "chance": 0.2,
+      "needs": [
+        "democracy",
+        "peace"
+      ],
+      "stops": [],
+      "today": "Nine municipalities around Eupen and Sankt Vith have their own parliament and government but remain part of the Walloon Region. Whether they should become a region has been argued for years.",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "id": "BEL:english",
+      "title": "English on the street signs of Brussels",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Brussels made English its third official language",
+      "aside": "The decree was drafted in French and in Dutch. The two versions could not be made to agree until someone translated both into English.",
+      "earliest": 2037,
+      "latest": 2068,
+      "chance": 0.18,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Dutch, French and German are the official languages. Already in 2006 about 41 percent of people in Brussels said they knew English, and its use in higher education keeps growing.",
+      "sources": [
+        69
+      ]
+    },
+    {
+      "id": "BEL:lambic",
+      "title": "The night air is too warm for lambic",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "A lambic brewer near Brussels cooled its beer with a machine for the first time, for want of cold nights",
+      "aside": "Purists tasted both versions blind and wrote a moving defence of the wrong one.",
+      "earliest": 2045,
+      "latest": 2076,
+      "chance": 0.46,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Lambic is left in the open overnight so that wild yeast can settle in it, which needs nights between minus 8 and 8 degrees. Brewers had about 165 such days a year in the early 1900s and about 140 by 2018.",
+      "sources": [
+        70
+      ]
+    },
+    {
+      "id": "BEL:vesdre",
+      "title": "The Meuse valleys flood again",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Flood water went through Pepinster and the valleys above Liège for the second time in living memory",
+      "aside": "This time the sirens came before the water. The report called it a success, and listed the names on the first page.",
+      "earliest": 2036,
+      "latest": 2078,
+      "chance": 0.32,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "In July 2021, 271 millimetres of rain fell in 48 hours on Jalhay in the province of Liège, a record for Belgium. The floods killed 39 people in the country.",
+      "sources": [
+        71
+      ]
+    },
+    {
+      "id": "BEL:horses",
+      "title": "The last shrimp fishers on horseback",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "The last shrimp fishers on horseback at Oostduinkerke rode out and came back with empty baskets",
+      "aside": "The horses retired early. They were the only ones with enough years of service.",
+      "earliest": 2046,
+      "latest": 2082,
+      "chance": 0.38,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Seventeen fishers still worked the surf on horseback in 2021. Boats off the Flemish coast caught up to 60 percent fewer shrimp than usual in 2026 and stopped before the season ended.",
+      "sources": [
+        72,
+        73
+      ]
+    },
+    {
+      "id": "BEL:last-post",
+      "title": "The fifty-thousandth Last Post",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The Last Post sounded under the Menin Gate in Ypres for the fifty-thousandth time",
+      "aside": "The buglers were volunteer firefighters, as custom requires. One of them left early, for a chimney.",
+      "earliest": 2069,
+      "latest": 2071,
+      "chance": 0.86,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Traffic stops at eight every evening for the bugle call, which has been played since 1928 with a break under the German occupation. The buglers belong to the local volunteer fire brigade.",
+      "sources": [
+        74,
+        75
+      ]
+    },
+    {
+      "id": "BEL:fens",
+      "title": "The peat grows back on the High Fens",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The bog of the High Fens was declared restored, two generations after the great fire",
+      "aside": "Peat moss grows about three centimetres a year. The ministry had asked for quarterly progress reports, and received them.",
+      "earliest": 2066,
+      "latest": 2096,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "warming3"
+      ],
+      "today": "A fire in August 2026 burned about a third of the reserve. Centuries of peat cutting, drainage and spruce plantations had already dried the bog, and restoration projects are under way.",
+      "sources": [
+        76,
+        40
+      ]
+    },
+    {
+      "id": "BEL:coast",
+      "title": "The sea crosses the dyke",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "A storm surge broke through the sea defences and flooded the polders behind Blankenberge",
+      "aside": "The inquiry found five authorities in charge of the same dyke. Each had written to the others.",
+      "earliest": 2058,
+      "latest": 2099,
+      "chance": 0.14,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The sea at Ostend was already 23.6 centimetres higher in 2024 than in 1951. The climate risk centre warns that homes, ports and roads are at risk at two degrees of warming, and that no one is clearly in charge.",
+      "sources": [
+        77
+      ]
+    },
+    {
+      "id": "BEL:devils",
+      "title": "The Red Devils win at last",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "The Red Devils won a great tournament for the first time since the Antwerp Olympics",
+      "aside": "The Dutch commentary reached the whistle two seconds before the French, and the country cheered twice.",
+      "earliest": 2028,
+      "latest": 2088,
+      "chance": 0.36,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football tournament",
+      "prize": "winner of the football tournament",
+      "today": "Belgium lost 2–1 to Spain in the quarter-final of the 2026 World Cup. Its best result there is third place, in 2018, and its one title is the Olympic gold of 1920.",
+      "sources": [
+        78
+      ]
+    },
+    {
+      "id": "BEL:crown",
+      "title": "The last King of the Belgians",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Belgium replaced its monarchy with a president chosen by parliament",
+      "aside": "The last audience was given to a party president, who asked for a little more time.",
+      "earliest": 2048,
+      "latest": 2099,
+      "chance": 0.09,
+      "needs": [
+        "democracy",
+        "peace"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "The King still names those who form governments and may refuse a resignation, as he did in November 2026. The palace insists that he must stay above the parties.",
+      "sources": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "BEL:flanders",
+      "title": "Flanders leaves",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Flanders became an independent state after a vote and five years of talks",
+      "aside": "The debt was divided in a weekend. The status of Brussels took four years, and the national football team was left as it was.",
+      "earliest": 2038,
+      "latest": 2098,
+      "chance": 0.05,
+      "needs": [
+        "democracy",
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "N-VA and Vlaams Belang both hold independence as their final goal and had just over half of voters in Flanders in the poll of December 2026. In a survey of 2021, 63 percent there wanted more Belgium rather than more Flanders.",
+      "sources": [
+        6,
+        48,
+        5,
+        7,
+        89
+      ]
+    },
+    {
+      "id": "BEL:judges",
+      "title": "The stolen panel is found",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The stolen panel of the Just Judges was found in Ghent and returned to the altarpiece",
+      "aside": "On the day after the theft, the police commissioner had left the cathedral early to look into a burglary at a cheese shop. History does not say whether the cheese was found.",
+      "earliest": 2032,
+      "latest": 2099,
+      "chance": 0.06,
+      "needs": [],
+      "stops": [],
+      "today": "The lower left panel of the Ghent Altarpiece was stolen in April 1934. The presumed thief died without saying where it was, and a Ghent detective is still assigned to the case.",
+      "sources": [
+        79
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2024 Belgian federal election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_Belgian_federal_election",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "De Wever government",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/De_Wever_government",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Crise gouvernementale : démission refusée, conclave raté, démission acceptée et le flou",
+      "publisher": "RTBF",
+      "url": "https://www.rtbf.be/article/crise-gouvernementale-demission-refuse-conclave-rate-demission-accepte-et-le-flou-comment-en-est-on-arrive-la-11831790",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Live: Premier De Wever grijpt waterkans op doorstart regering",
+      "publisher": "VRT NWS",
+      "url": "https://www.vrt.be/vrtnws/nl/liveblog/premier-de-wever-grijpt-waterkans-op-doorstart-regering-vicepre~1796023339820/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Crise politique : le rôle complexe du roi",
+      "publisher": "RTBF",
+      "url": "https://www.rtbf.be/article/crise-politique-le-role-complexe-du-roi-entre-tentation-d-intervenir-et-devoir-d-etre-au-dessus-de-la-melee-11832246",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "New Flemish Alliance",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/New_Flemish_Alliance",
+      "date": null
+    },
+    {
+      "title": "Un récent sondage confirme la faille qui divise la Belgique",
+      "publisher": "Paris Match Belgique",
+      "url": "https://www.parismatch.be/actualites/politique/2026/12/19/un-recent-sondage-confirme-la-faille-qui-divise-la-belgique-la-wallonie-et-la-flandre-diametralement-opposees-dans-leurs-intentions-de-vote-PTK5EJ24MRBANDKCCG54N3JITE/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Vlaams Belang",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vlaams_Belang",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Reformist Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Reformist_Movement",
+      "date": null
+    },
+    {
+      "title": "Chute du gouvernement : le MR privilégie toujours la relance du gouvernement Arizona",
+      "publisher": "RTBF",
+      "url": "https://www.rtbf.be/article/chute-du-gouvernement-le-mr-privilegie-toujours-la-relance-du-gouvernement-11833877",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Politics and government of the Brussels-Capital Region",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Politics_and_government_of_the_Brussels-Capital_Region",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Government of the French Community",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Government_of_the_French_Community",
+      "date": null
+    },
+    {
+      "title": "Socialist Party (Belgium)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Socialist_Party_(Belgium)",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Workers’ Party of Belgium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Workers%27_Party_of_Belgium",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Hypothetical partition of Belgium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hypothetical_partition_of_Belgium",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Les Engagés",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Les_Engag%C3%A9s",
+      "date": null
+    },
+    {
+      "title": "Vooruit (political party)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vooruit_(political_party)",
+      "date": null
+    },
+    {
+      "title": "PM De Wever’s coalition totters on the brink",
+      "publisher": "VRT NWS",
+      "url": "https://www.vrt.be/vrtnws/en/2026/11/26/pm-de-wever_s-coalition-totters-on-the-brink/",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Christian Democratic and Flemish",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Christian_Democratic_and_Flemish",
+      "date": null
+    },
+    {
+      "title": "Flemish Government",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Flemish_Government",
+      "date": null
+    },
+    {
+      "title": "Ecolo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ecolo",
+      "date": null
+    },
+    {
+      "title": "Prolongation du nucléaire : la Chambre donne mandat au gouvernement démissionnaire",
+      "publisher": "RTBF",
+      "url": "https://www.rtbf.be/article/prolongation-du-nucleaire-la-chambre-donne-mandat-au-gouvernement-demissionnaire-de-poursuivre-les-negociations-avec-engie-11831036",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Contestation dans l’enseignement : des étudiants bloquent le campus Solbosch de l’ULB",
+      "publisher": "RTBF",
+      "url": "https://www.rtbf.be/article/contestation-dans-l-enseignement-des-etudiants-bloquent-le-campus-solbosch-de-l-ulb-le-collectif-gen-z-contre-attaque-derriere-l-initiative-11804119",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Gun violence in Brussels outpaces the institutions meant to contain it",
+      "publisher": "Brussels Signal",
+      "url": "https://brusselssignal.eu/2026/08/gun-violence-in-brussels-outpaces-the-institutions-meant-to-contain-it/",
+      "date": "2026-08"
+    },
+    {
+      "title": "General Labour Federation of Belgium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/General_Labour_Federation_of_Belgium",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Manifestation et grève les 9 et 12 octobre : quelles perturbations ?",
+      "publisher": "RTBF",
+      "url": "https://www.rtbf.be/article/manifestation-et-greve-les-9-et-12-octobre-quelles-perturbations-dans-les-transports-et-les-services-publics-11796891",
+      "date": "2026-10-08"
+    },
+    {
+      "title": "General strike in Belgium against government reforms draws tens of thousands to the capital",
+      "publisher": "Euronews",
+      "url": "https://www.euronews.com/my-europe/2026/05/12/general-strike-in-belgium-against-government-reforms-draws-tens-of-thousands-to-the-capita",
+      "date": "2026-05-12"
+    },
+    {
+      "title": "Belgian unions lead protest against austerity policies",
+      "publisher": "Euronews",
+      "url": "https://www.euronews.com/2026/11/23/belgian-unions-lead-protest-against-austerity-policies-as-governments-future-hangs-in-bala",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Confederation of Christian Trade Unions",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Confederation_of_Christian_Trade_Unions",
+      "date": null
+    },
+    {
+      "title": "Manifestations étudiantes et affrontements avec la police : entre 1995 et 2026, une impression de déjà-vu à Liège ?",
+      "publisher": "RTBF",
+      "url": "https://www.rtbf.be/article/manifestations-etudiantes-et-affrontements-avec-la-police-entre-1995-et-2026-une-impression-de-deja-vu-a-liege-11801047",
+      "date": "2026-10-17"
+    },
+    {
+      "title": "La FGTB Métal dépose un préavis de grève pour le 17 novembre en soutien à la mobilisation étudiante",
+      "publisher": "RTBF",
+      "url": "https://www.rtbf.be/article/la-fgtb-metal-depose-un-preavis-de-greve-pour-le-17-novembre-en-soutien-a-la-mobilisation-etudiante-11806745",
+      "date": null
+    },
+    {
+      "title": "Belgian Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Belgian_Armed_Forces",
+      "date": null
+    },
+    {
+      "title": "Belgium deploys soldiers to reinforce security at Jewish sites",
+      "publisher": "Reuters via Al-Monitor",
+      "url": "https://www.al-monitor.com/originals/2026/03/belgium-deploys-soldiers-reinforce-security-jewish-sites",
+      "date": "2026-03-23"
+    },
+    {
+      "title": "Defence chief Vansina on fears Russia will overstep the line",
+      "publisher": "VRT NWS",
+      "url": "https://www.vrt.be/vrtnws/en/2026/09/29/vansina/",
+      "date": "2026-09-29"
+    },
+    {
+      "title": "Drone incursions in Belgium spark probes, NATO-EU response",
+      "publisher": "Arms Control Association",
+      "url": "https://www.armscontrol.org/act/2025-12/news/drone-incursions-belgium-spark-probes-nato-eu-response",
+      "date": "2025-12"
+    },
+    {
+      "title": "Gun violence tests Brussels security as drug trafficking fuels cycle of violence",
+      "publisher": "Xinhua via The Star",
+      "url": "https://www.thestar.com.my/news/world/2026/09/06/roundup-gun-violence-tests-brussels-security-as-drug-trafficking-fuels-cycle-of-violence",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Iran behind attacks of Jewish sites in Liège and Antwerp, says Belgian intelligence agency",
+      "publisher": "The Brussels Times",
+      "url": "https://www.brusselstimes.com/2333715/iran-behind-attacks-of-jewish-sites-in-liege-and-antwerp-says-belgian-intelligence-agency",
+      "date": "2026-09-25"
+    },
+    {
+      "title": "Belgium is turning into a narco-state, says judge in furious open letter",
+      "publisher": "The Brussels Times",
+      "url": "https://www.brusselstimes.com/1814839/belgium-is-turning-into-a-narco-state-says-judge-in-furious-open-letter",
+      "date": "2025-10-27"
+    },
+    {
+      "title": "Menace terroriste : comment la Belgique suit-elle l’évolution des profils fichés ?",
+      "publisher": "RTBF",
+      "url": "https://www.rtbf.be/article/menace-terroriste-comment-la-belgique-suit-elle-l-evolution-des-profils-fiches-11697835",
+      "date": "2026-03-21"
+    },
+    {
+      "title": "2016 Brussels bombings",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2016_Brussels_bombings",
+      "date": null
+    },
+    {
+      "title": "2026 in Belgium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Belgium",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Euroclear sues Russian central bank over €220 billion damages claim",
+      "publisher": "Reuters via Euronext",
+      "url": "https://live.euronext.com/en/financial-news/euroclear-sues-russian-central-bank-over-eu220-billion-damages-claim",
+      "date": "2026-06-30"
+    },
+    {
+      "title": "Belgium on increase in Russian hybrid attacks: “It will be a dark winter for Europe”",
+      "publisher": "European Pravda",
+      "url": "https://www.eurointegration.com.ua/eng/news/2026/09/30/7246610/",
+      "date": "2026-09-30"
+    },
+    {
+      "title": "Country report Belgium: overview of the main changes since the previous update",
+      "publisher": "AIDA, by Vluchtelingenwerk Vlaanderen",
+      "url": "https://asylumineurope.org/reports/country/belgium/overview-main-changes-previous-report-update/",
+      "date": "2026"
+    },
+    {
+      "title": "Belgian general strike of 1960–1961",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Belgian_general_strike_of_1960%E2%80%931961",
+      "date": "2026-10-21"
+    },
+    {
+      "title": "Economic forecast for Belgium, autumn 2026",
+      "publisher": "European Commission",
+      "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages/belgium/economic-forecast-belgium_en",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Anti-austerity strike spurs transport chaos across Belgium",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/23/anti-austerity-strike-spurs-transport-chaos-across-belgium",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Royal question",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Royal_question",
+      "date": "2026-11-08"
+    },
+    {
+      "title": "Flemish Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Flemish_Movement",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "2010–2011 Belgian government formation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2010%E2%80%932011_Belgian_government_formation",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Révision de la Constitution : les cabinets ministériels fédéraux entament leurs discussions",
+      "publisher": "RTBF",
+      "url": "https://www.rtbf.be/article/revision-de-la-constitution-les-cabinets-ministeriels-federaux-entament-leurs-discussions-ce-lundi-11833206",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Bart De Wever ouvre la voie à de nouvelles élections : quand pourraient-elles être organisées ?",
+      "publisher": "RTBF",
+      "url": "https://www.rtbf.be/article/bart-de-wever-n-exclut-pas-de-nouvelles-elections-quand-pourraient-elles-etre-organisees-11831815",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Shootings in Brussels: interior minister Quintin says everybody needs to step up to the plate",
+      "publisher": "VRT NWS",
+      "url": "https://www.vrt.be/vrtnws/en/2026/08/25/shootings-in-brussels-interior-minister-quentin-says-everybody/",
+      "date": "2026-08-25"
+    },
+    {
+      "title": "Interior Minister wants to expand army patrols to Brussels’ drugs hotspots",
+      "publisher": "The Brussels Times",
+      "url": "https://www.brusselstimes.com/2315729/interior-minister-wants-to-expand-army-patrols-to-brussels-drug-violence-hotspots",
+      "date": "2026-09-14"
+    },
+    {
+      "title": "Manhunt for Jürgen Conings",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Manhunt_for_J%C3%BCrgen_Conings",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Asylum minister is cutting 700 extra reception places in Brussels",
+      "publisher": "The Brussels Times",
+      "url": "https://www.brusselstimes.com/2232621/asylum-minister-is-cutting-700-extra-reception-places-in-brussels-tbtb",
+      "date": "2026-07-16"
+    },
+    {
+      "title": "Reception figures in 2025",
+      "publisher": "Fedasil",
+      "url": "https://fedasil.be/en/node/12901",
+      "date": "2026-01"
+    },
+    {
+      "title": "Princess Elisabeth Island",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Princess_Elisabeth_Island",
+      "date": null
+    },
+    {
+      "title": "Oosterweel Link",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oosterweel_Link",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "Palace of Justice, Brussels",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palace_of_Justice,_Brussels",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Lucien Van Impe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lucien_Van_Impe",
+      "date": null
+    },
+    {
+      "title": "Remco Evenepoel",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Remco_Evenepoel",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Einstein Telescope",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Einstein_Telescope",
+      "date": "2026-10-02"
+    },
+    {
+      "title": "Frequently asked questions",
+      "publisher": "Einstein Telescope Euregio Meuse-Rhine",
+      "url": "https://www.einsteintelescope-emr.eu/en/faq/",
+      "date": null
+    },
+    {
+      "title": "Belgian government in talks to take over nuclear power plants",
+      "publisher": "World Nuclear News",
+      "url": "https://world-nuclear-news.org/articles/belgian-government-in-talks-to-take-over-nuclear-power-plants",
+      "date": "2026-04-30"
+    },
+    {
+      "title": "Nuclear power in Belgium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nuclear_power_in_Belgium",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "The Adventures of Tintin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Tintin",
+      "date": null
+    },
+    {
+      "title": "Copyright",
+      "publisher": "European Union, Your Europe",
+      "url": "https://europa.eu/youreurope/business/running-business/intellectual-property/copyright/index_en.htm",
+      "date": null
+    },
+    {
+      "title": "German-speaking Community of Belgium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/German-speaking_Community_of_Belgium",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Languages of Belgium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Belgium",
+      "date": null
+    },
+    {
+      "title": "Lambic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lambic",
+      "date": null
+    },
+    {
+      "title": "2021 European floods",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2021_European_floods",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Oostduinkerke",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oostduinkerke",
+      "date": null
+    },
+    {
+      "title": "Flemish shrimp fishers suspend operations for now due to low catches and high fuel prices",
+      "publisher": "VRT NWS",
+      "url": "https://www.vrt.be/vrtnws/en/2026/11/17/flemish-shrimp-fishers-suspend-operations-for-now-due-to-low-cat/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Menin Gate",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Menin_Gate",
+      "date": null
+    },
+    {
+      "title": "About the Last Post",
+      "publisher": "Last Post Association",
+      "url": "https://lastpost.be/about/",
+      "date": null
+    },
+    {
+      "title": "High Fens",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/High_Fens",
+      "date": null
+    },
+    {
+      "title": "Flemish coastline vulnerable to rising sea levels: “Even with just 2 degrees of warming, homes will be at risk”",
+      "publisher": "VRT NWS",
+      "url": "https://www.vrt.be/vrtnws/en/2026/11/09/flemish-coastline-vulnerable-to-rising-sea-levels-even-with-jus/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Belgium national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Belgium_national_football_team",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "The Just Judges",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Just_Judges",
+      "date": "2026-06-12"
+    },
+    {
+      "title": "2019–2020 Belgian government formation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2019%E2%80%932020_Belgian_government_formation",
+      "date": "2026-09-16"
+    },
+    {
+      "title": "Jewish Museum of Belgium shooting",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jewish_Museum_of_Belgium_shooting",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Order of Flemish Militants",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Order_of_Flemish_Militants",
+      "date": "2026-10-02"
+    },
+    {
+      "title": "Cordon sanitaire (politics)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cordon_sanitaire_(politics)",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Anders (political party)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Anders_(political_party)",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Government of Wallonia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Government_of_Wallonia",
+      "date": "2026-10-18"
+    },
+    {
+      "title": "Parliament of the French Community",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Parliament_of_the_French_Community",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "2025 in Belgium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_in_Belgium",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "Flemish socialist Vooruit ups the ante in budget talks",
+      "publisher": "VRT NWS",
+      "url": "https://www.vrt.be/vrtnws/en/2026/11/25/flemish-socialist-vooruit-ups-the-ante-in-budget-talks/",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "French-speaking parties rule out Belgian state reform amid deadlock",
+      "publisher": "Brussels Signal",
+      "url": "https://brusselssignal.eu/2026/12/french-speaking-parties-rule-out-belgian-state-reform-amid-deadlock/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Belgian PM De Wever opens door to state reform and snap elections",
+      "publisher": "Brussels Signal",
+      "url": "https://brusselssignal.eu/2026/12/belgian-pm-de-wever-opens-door-to-state-reform-and-snap-elections/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Eight Albanian suspects arrested over alleged plot to kill Brussels prosecutor",
+      "publisher": "Brussels Signal",
+      "url": "https://brusselssignal.eu/2025/11/eight-albanian-suspects-arrested-over-alleged-plot-to-kill-brussels-prosecutor/",
+      "date": "2025-11-18"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Record without a government: the 589 days were counted from the resignation of April 2010 and stood on a page that gives no such figure. Replaced by 541 days from the election to the government, with a source, in one divide and two threads; the 494 days after the election of 2019 added",
+      "Police zones of Brussels: the file said their merger had no date. A law of 2026 merges the six zones on 1 January 2028; the agreement of the mayors covers operations against drug violence",
+      "French-speaking governments: the 43 seats are those of the Walloon majority in the Parliament of Wallonia, and the Walloon Government was missing. The actor now covers both cabinets",
+      "Anders, the former Open Vld, added as an actor and a bloc: 7 seats in 2024, 3.8 percent in Flanders in December 2026",
+      "Flemish movement: \"no armed wing\" was wrong. The Order of Flemish Militants, outlawed as a private militia in 1983, added",
+      "State reform: the refusals of the MR and the PS on 21 and 22 December 2026 added",
+      "Attacks: the shooting at the Jewish Museum of 2014 and the arrests in Antwerp of October 2025 added; \"a foreign state\" now reads as what officials say about Iran",
+      "Drugs: \"passers-by have been hit\" and \"automatic weapons\" removed for want of a source; the suspected plot of 2025 against the chief prosecutor of Brussels added",
+      "Liège: the shops were looted by vandals, according to the shopkeepers, and not by the marchers",
+      "Asylum: the shortage of places dates from October 2021, not 2022; \"the two highest courts\" are named",
+      "Congo: the case over the killing of Lumumba was a trial ordered in March 2026, and the accused died in May",
+      "Russia: a sentence that its source did not carry removed",
+      "Tour de France: a living person taken out of the headline",
+      "Einstein Telescope: a source that gives the schedule; the first signal can come no earlier than about 2039, not 2036",
+      "Oosterweel: 0.59 billion euros was an early estimate, not the first",
+      "Red Devils: the Olympic gold of 1920 was a first title, so the headline now counts from it",
+      "Shares of the divides: more to attacks, the divide with the deadliest day in the file, less to the budget, asylum and schools",
+      "Chances lowered for 16 threads, among them a week of general strike, a year without a shooting, a machine that forms the government, the end of the monarchy and Flemish independence"
+    ],
+    "unconfirmed": [
+      "No poll on Flemish independence later than 2021 was found. Few web searches were possible, so some news of 2026 may be missing",
+      "No date is fixed for the next election; 2027 is what the outgoing prime minister prepares",
+      "The start of the agreement against Vlaams Belang is given by its source as the late 1980s; 1989 is from general knowledge",
+      "That many institutional laws need a majority in each language group is from general knowledge",
+      "The fifty-thousandth Last Post falls in 2070 by arithmetic from the thirty-thousandth on 9 July 2015, at one a day",
+      "That Tehran ordered the attacks of March 2026 is the statement of one Belgian official",
+      "Euronews refuses robots (one address answers 406) but both pages opened and their figures were read. The link checker opens all 92 addresses at once and most timed out on a busy network; opened four at a time, every one answered"
+    ]
+  }
+}

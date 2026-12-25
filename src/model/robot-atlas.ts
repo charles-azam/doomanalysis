@@ -79,7 +79,7 @@ export const engineeringTests = [
     result: '50 mm → 10 mm',
     math: 'At 1 m/s an object travels 50 mm in 50 ms. A 10 ms sensing-to-motion delay leaves 10 mm of travel. Both delays are assumptions.',
     fix: 'A faster camera only shortens part of the delay. Timestamp each image, predict contact and measure where the gripper actually lands.' },
-  { id: 'gears', name: 'Tool alignment', fact: 'Harmonic Drive • miniature gears', source: 'mini',
+  { id: 'gears', name: 'Tool alignment', fact: 'Harmonic Drive • miniature gears', source: 'gear',
     result: (reachMm*Math.sin(twistDegrees*Math.PI/180)).toFixed(2) + ' mm',
     math: 'Assume a loaded joint twists 0.1°. At 600 mm reach, sideways error = 600 × sin(0.1°). This alone exceeds a 0.5 mm tolerance.',
     fix: 'The motor can reach its target while the tool misses. Measure the output under load and correct with vision or contact force.' },

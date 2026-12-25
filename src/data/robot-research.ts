@@ -53,8 +53,8 @@ export const partHistory = {
     ['2025', 'Figure reports twice the actuator speed on Figure 03. Sustained torque at that speed remains unclear.', 'figure'],
   ],
   gears: [
-    ['1957', 'Musser announced strain wave gearing. A flexing gear makes large reductions compact.', 'gearHistory'],
-    ['Current', 'Harmonic Drive packages a size 3 reducer as a miniature unit. Size alone says little about stiffness.', 'mini'],
+    ['1955', 'Musser applied for a patent on strain wave gearing. A flexing gear makes large reductions compact.', 'gearHistory'],
+    ['Current', 'Harmonic Drive packages a size 3 reducer as a miniature unit. Size alone says little about stiffness.', 'gear'],
   ],
   training: [
     ['2022', 'RT-1 collected over 130,000 episodes on a fleet of 13 robots.', 'rt1'],

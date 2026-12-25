@@ -1,0 +1,2239 @@
+{
+  "iso3": "URY",
+  "name": "Uruguay",
+  "asOf": "2026-12-23",
+  "summary": "Uruguay ranks first in Latin America for the rule of law, votes at almost 90% and hands over power on the appointed day. It also locks up more of its people than any country in South America and had counted 400 murders in 2026 by 21 December, close to its record, as drug groups fight over the places of leaders now in prison. The left-wing government of Yamandú Orsi, elected by 52% to 48%, is unpopular before the end of its second year. It lacks a majority in the lower house, kept its health minister in December only because parliament tied 65 to 65, and is criticised by unions that expected more of it. The country argues over soldiers on patrol, retirement at sixty, a dam that would keep Montevideo in water, oil under the Atlantic and the 205 people who disappeared under the dictatorship. Behind all of it stands a quieter fact: six thousand more deaths than births in a year.",
+  "government": {
+    "system": "Unitary presidential republic with a Senate of 30 and a Chamber of 99 deputies, under the constitution of 1967; the president is elected in two rounds for five years and cannot serve two terms in a row",
+    "since": 1967,
+    "lastElection": 2024,
+    "nextElection": 2029,
+    "everyYears": 5,
+    "rules": "URY:frente-amplio"
+  },
+  "blocs": [
+    {
+      "actor": "URY:frente-amplio",
+      "share": 0.4612,
+      "year": 2024,
+      "source": 4
+    },
+    {
+      "actor": "URY:partido-nacional",
+      "share": 0.282,
+      "year": 2024,
+      "source": 4
+    },
+    {
+      "actor": "URY:partido-colorado",
+      "share": 0.1689,
+      "year": 2024,
+      "source": 4
+    },
+    {
+      "actor": "URY:identidad-soberana",
+      "share": 0.0283,
+      "year": 2024,
+      "source": 4
+    },
+    {
+      "actor": "URY:cabildo-abierto",
+      "share": 0.0261,
+      "year": 2024,
+      "source": 4
+    }
+  ],
+  "actors": [
+    {
+      "id": "URY:presidency",
+      "name": "Presidency of the Republic",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "The national executive in Montevideo and its ministries, which also direct the state companies for water, power and oil",
+      "aim": "Bring growth and murders under control before the election of October 2029, and build the Casupá dam",
+      "status": "Held since 1 March 2025 by Yamandú Orsi of the Broad Front, who cannot stand in 2029. Late in 2026 the pollster Factum found 26% approval and 52% disapproval; Equipos found 28% and 46%. The government has the Senate and must look for votes in the lower house.",
+      "since": null,
+      "weight": 8,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "URY:frente-amplio",
+      "name": "Broad Front",
+      "short": "Broad Front",
+      "kind": "party",
+      "base": "A coalition of left and centre-left parties, strongest in Montevideo and Canelones and among union members",
+      "aim": "Win back its own disappointed voters and keep the government in 2029",
+      "status": "In government since March 2025. It holds 16 of 30 senators and 48 of 99 deputies, two short of a majority. A poll of late 2026 gave it 29%, behind the National Party.",
+      "since": 1971,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 48,
+        "unit": "deputies out of 99",
+        "year": 2024,
+        "source": 4
+      },
+      "sources": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "URY:mpp",
+      "name": "Movement of Popular Participation",
+      "short": "MPP",
+      "kind": "party",
+      "base": "The largest group inside the Broad Front, founded in 1989 by former Tupamaro guerrillas and other left groups",
+      "aim": "Stay the leading voice of the left after the death of José Mujica in 2025",
+      "status": "The president’s own group, with nine of the front’s sixteen senators. The guerrillas of its past collapsed in 1972, were freed by an amnesty in 1985 and have worked through elections since.",
+      "since": 1989,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 9,
+        "unit": "senators out of 30",
+        "year": 2024,
+        "source": 7
+      },
+      "sources": [
+        7,
+        0,
+        85
+      ]
+    },
+    {
+      "id": "URY:partido-nacional",
+      "name": "National Party",
+      "short": "Blancos",
+      "kind": "party",
+      "base": "Liberal and conservative voters, strongest in the departments outside the capital and among farmers",
+      "aim": "Return to the presidency in 2029",
+      "status": "The largest opposition party, with nine senators and 29 deputies. In 2025 it won 13 of the 19 departments under its own name. A poll late in 2026 put it first, with 35%.",
+      "since": 1836,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 29,
+        "unit": "deputies out of 99",
+        "year": 2024,
+        "source": 4
+      },
+      "sources": [
+        8,
+        4,
+        9,
+        6
+      ]
+    },
+    {
+      "id": "URY:partido-colorado",
+      "name": "Colorado Party",
+      "short": "Colorados",
+      "kind": "party",
+      "base": "Urban liberal and conservative voters, heirs of the party that built the welfare state",
+      "aim": "Avoid being absorbed by its larger ally",
+      "status": "Third party, with five senators and 17 deputies, and part of the Republican Coalition. The same poll gave it 6%, against almost 17% of valid votes in 2024.",
+      "since": 1836,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 17,
+        "unit": "deputies out of 99",
+        "year": 2024,
+        "source": 4
+      },
+      "sources": [
+        10,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "URY:cabildo-abierto",
+      "name": "Cabildo Abierto",
+      "short": "Cabildo Abierto",
+      "kind": "party",
+      "base": "Nationalist and conservative voters, strongest at first in the northern departments of Rivera, Artigas and Cerro Largo",
+      "aim": "Win concessions from both blocs for its votes, and stop the trials of former officers",
+      "status": "Founded in 2019 and led by a former commander of the army. It fell from eleven deputies to two, but no side has a majority without help. In August 2026 it voted for the government’s budget bill in return for money and pay for the armed forces; in December it voted with the opposition to censure the health minister.",
+      "since": 2019,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 2,
+        "unit": "deputies out of 99",
+        "year": 2024,
+        "source": 4
+      },
+      "sources": [
+        11,
+        4,
+        3,
+        71,
+        72
+      ]
+    },
+    {
+      "id": "URY:identidad-soberana",
+      "name": "Sovereign Identity",
+      "short": "Identidad Soberana",
+      "kind": "party",
+      "base": "Voters who reject both large blocs, vaccines and international agendas",
+      "aim": "Break the hold of the established parties and of foreign companies on the state",
+      "status": "Two deputies since 2024, and about 3% in the polls. Observers place it on the far right; the party says that it is neither left nor right. In late 2026 its leader brought the whole opposition together for a motion of censure against the health minister, which failed by a tie.",
+      "since": 2022,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 2,
+        "unit": "deputies out of 99",
+        "year": 2024,
+        "source": 4
+      },
+      "sources": [
+        12,
+        3,
+        6,
+        72
+      ]
+    },
+    {
+      "id": "URY:pit-cnt",
+      "name": "PIT-CNT",
+      "short": "PIT-CNT",
+      "kind": "union or business",
+      "base": "The single trade union confederation, for workers in industry, building, meat plants, schools and the state",
+      "aim": "Retirement at sixty, higher wages and a tax on the wealth of the richest one per cent",
+      "status": "Critical of a left-wing government from which it had expected a turn in economic policy. In November 2026 it lost the workers’ seat on the social security board, which it had held since 1992, to a list backed by the opposition, and promised “deep self-criticism”. Its port union won a five-year agreement in October after a dispute of four months.",
+      "since": 1964,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 400000,
+        "unit": "members, at least",
+        "year": 2015,
+        "source": 13
+      },
+      "sources": [
+        13,
+        14,
+        15,
+        16,
+        71
+      ]
+    },
+    {
+      "id": "URY:armed-forces",
+      "name": "Armed Forces of Uruguay",
+      "short": "Armed forces",
+      "kind": "army",
+      "base": "The army, navy and air force, under the defence minister",
+      "aim": "Keep their budget and their missions abroad, and have any new task at home set out in law",
+      "status": "Under civilian command since 1985. They guard prisons and the land border and have 900 to 1,000 people abroad, on United Nations missions such as those in Congo and the Golan. Since June 2026 soldiers have also driven army vehicles on patrol in parts of Montevideo, under police supervision. The president is open to discussing further tasks; the interior minister and several legislators of the president’s own party are not.",
+      "since": 1828,
+      "weight": 4,
+      "arms": 4,
+      "size": {
+        "value": 900,
+        "unit": "troops abroad, at least",
+        "year": 2026,
+        "source": 17
+      },
+      "sources": [
+        17,
+        18,
+        19,
+        71,
+        21,
+        82
+      ]
+    },
+    {
+      "id": "URY:police",
+      "name": "Interior Ministry and National Police",
+      "short": "Interior Ministry",
+      "kind": "institution",
+      "base": "The national police, the Republican Guard and the prisons",
+      "aim": "Bring murders down and hold the gang leaders it has arrested",
+      "status": "More than thirty leaders of drug groups are in prison, says the minister, who had expected consequences on the street. In December 2026 he created a Metropolitan Command of sixty officers to check cars around the capital. The same month three policemen were charged with homicide over a death during a call for domestic violence, in which an officer was stabbed. An opposition senator speaks of a national emergency.",
+      "since": null,
+      "weight": 6,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        20,
+        21,
+        41,
+        84
+      ]
+    },
+    {
+      "id": "URY:fiscalia",
+      "name": "Attorney General’s Office",
+      "short": "Prosecutors",
+      "kind": "institution",
+      "base": "Prosecutors in all nineteen departments, with special offices for drugs and for crimes of the dictatorship",
+      "aim": "Convict the heads of the drug networks and close the cases of the 1970s",
+      "status": "In September 2025 gunmen fired at the house of Mónica Ferrero, the acting head of the office, and set off a grenade in the yard; she was unhurt, and eight people have been convicted. The post has no permanent holder, because government and opposition cannot agree on one. The relatives of the disappeared say that she is weakening the unit for crimes of the dictatorship; she answers that it has few cases while others are overloaded.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        73,
+        22,
+        23,
+        88,
+        89,
+        90
+      ]
+    },
+    {
+      "id": "URY:montevideo-groups",
+      "name": "Local drug groups of Montevideo",
+      "short": "Montevideo drug groups",
+      "kind": "criminal group",
+      "base": "Rival networks that sell drugs in Montevideo and the towns around it; they speak for nobody",
+      "aim": "Hold and widen their points of sale",
+      "status": "Their best-known leaders are in prison and the violence goes on. The ministry believes that they are behind the rise in murders of December 2026 and worries about the minors they recruit.",
+      "since": null,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        21,
+        20
+      ]
+    },
+    {
+      "id": "URY:pcu",
+      "name": "Primer Cartel Uruguayo",
+      "short": "PCU",
+      "kind": "criminal group",
+      "base": "A network that moves cocaine from Peru, Colombia and Bolivia to western Europe; it speaks for nobody",
+      "aim": "Move cocaine to Europe and protect its people",
+      "status": "US prosecutors describe an organisation that shipped tonnes of cocaine between 2018 and March 2026, when its alleged leader was arrested. His trial in Virginia is set for 11 January 2027. The prosecutors say that he has admitted ordering threats against a Uruguayan prosecutor; he rejects a plea deal and his lawyers dispute the evidence.",
+      "since": 2018,
+      "weight": 3,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        22,
+        74
+      ]
+    },
+    {
+      "id": "URY:familiares",
+      "name": "Mothers and Relatives of the Detained-Disappeared",
+      "short": "Familiares",
+      "kind": "community organisation",
+      "base": "Families of people who disappeared under the dictatorship of 1973–1985",
+      "aim": "Find the remains and learn who was responsible",
+      "status": "Every 20 May since 1996 it has called the March of Silence in Montevideo. The official count is 205 disappeared, and many of their fates are still unknown. On 22 December 2026 the state handed over digitised files of the former police intelligence directorate, with more promised for early 2027.",
+      "since": 1983,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        23,
+        75
+      ]
+    },
+    {
+      "id": "URY:federacion-rural",
+      "name": "Rural Federation",
+      "short": "Federación Rural",
+      "kind": "union or business",
+      "base": "Farmers’ associations of the interior",
+      "aim": "Lower costs for farms, and an independent study before any dam at Casupá",
+      "status": "It backed a protest that Casupá residents called in Montevideo in August 2026, spoke at a stormy meeting in the town in December, and wrote to the president asking for an independent international study to compare the options, the dam among them.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        24,
+        25,
+        80
+      ]
+    },
+    {
+      "id": "URY:mar-libre",
+      "name": "Mar Libre de Petroleras",
+      "short": "Mar Libre",
+      "kind": "movement",
+      "base": "Environmental groups and residents of the Atlantic coast",
+      "aim": "Cancel the contracts between the state and the oil companies",
+      "status": "With other associations it went to court against the offshore contracts. On 16 December 2026 a judge suspended seismic surveys until the main case is decided. The state oil company Ancap is appealing, and a group of marine scientists asks that the pause be used for research.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        26,
+        27,
+        28,
+        86
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "URY:drug-groups",
+      "title": "Drug groups against the state around Montevideo",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "The Interior Ministry and the prosecutors",
+          "actors": [
+            "URY:police",
+            "URY:fiscalia",
+            "URY:presidency"
+          ]
+        },
+        {
+          "name": "The drug groups of Montevideo and the PCU",
+          "actors": [
+            "URY:montevideo-groups",
+            "URY:pcu"
+          ]
+        }
+      ],
+      "about": "Police had counted 400 murders by 21 December 2026, 8% more than a year earlier, and the year is on course to be the second worst on record. The minister says that the arrest of more than thirty leaders changed the competition between groups: killings fell from September to November and jumped in December. Two fourteen-year-olds were among the dead that month, in a town outside the capital. Four in ten released prisoners return to prison within a year. InSight Crime finds that no group controls territory.",
+      "regions": [
+        "Montevideo",
+        "Canelones",
+        "San José"
+      ],
+      "since": 2018,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Took custody of the alleged head of the PCU in March 2026 and will try him in Virginia",
+          "source": 22
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "Uruguay counted 420 murders, still the record",
+          "source": 21
+        },
+        {
+          "year": 2020,
+          "what": "A grenade went off at the headquarters of the anti-drug police in Montevideo; US prosecutors say that the alleged leader of the PCU arranged it",
+          "source": 74
+        },
+        {
+          "year": 2025,
+          "what": "Gunmen attacked the house of the acting attorney general before dawn, and in November shots were fired at the headquarters of the prison service; nobody was hurt",
+          "source": 71
+        }
+      ],
+      "triggers": [
+        "The arrest or death of a group’s leader",
+        "An attack on a prosecutor, a judge or a police station",
+        "A riot in an overcrowded prison",
+        "Another double or triple murder in the towns around the capital"
+      ],
+      "restraints": [
+        "The groups fight over street corners, not over the government",
+        "The strongest rule of law in Latin America, by an international index",
+        "Leaders in prison, and prosecutors who also charge policemen"
+      ],
+      "settlement": "Fewer young recruits, prisons that people do not return to, and a police presence that stays in the neighbourhoods after the cameras have gone.",
+      "rupture": "The groups join forces inside the prisons, order attacks on officials outside them, and soldiers take over parts of Montevideo.",
+      "share": 0.46,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.15,
+            "campaign": 0.35,
+            "repress": 0.5
+          },
+          "high": {
+            "repress": 0.7,
+            "fight": 0.2,
+            "campaign": 0.1
+          },
+          "because": "It answered the rise of 2026 with arrests of leaders, army vehicles on patrol, a joint command and road checks, together with talks on children who leave school."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "split": 0.35,
+            "arm": 0.2,
+            "fight": 0.05
+          },
+          "high": {
+            "fight": 0.45,
+            "split": 0.3,
+            "arm": 0.25
+          },
+          "because": "The minister says that arrests of leaders moved the fighting to new rivals. Attacks on the state itself, in 2020 and 2025, have been rare."
+        }
+      ],
+      "sources": [
+        21,
+        20,
+        22,
+        71,
+        73,
+        74,
+        84,
+        29,
+        30,
+        91
+      ]
+    },
+    {
+      "id": "URY:who-pays",
+      "title": "Who pays: pensions, wages and the richest one per cent",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The PIT-CNT",
+          "actors": [
+            "URY:pit-cnt"
+          ]
+        },
+        {
+          "name": "The government’s economic team",
+          "actors": [
+            "URY:presidency",
+            "URY:frente-amplio"
+          ]
+        },
+        {
+          "name": "The National and Colorado parties",
+          "actors": [
+            "URY:partido-nacional",
+            "URY:partido-colorado"
+          ]
+        }
+      ],
+      "about": "The unions want workers to be able to retire at sixty and want the wealth of the richest one per cent to pay for poor children. The government sent parliament a softer version of the first. The opposition says that retiring at sixty means a poor pension. The economy grew by only 0.6% over the first nine months of 2026, and the secretary-general of the PIT-CNT says that the government has looked for money on the side of labour, not of capital. A dispute at the container terminal of Montevideo lasted four months and ended in October. Industrial unions reject the terms on which the government is negotiating entry to the trans-Pacific trade pact. Meat workers have called strikes for the days before and after Christmas.",
+      "regions": [
+        "Montevideo",
+        "Whole country"
+      ],
+      "since": 2023,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1973,
+          "what": "The union confederation answered the coup with a general strike and was dissolved",
+          "source": 13
+        },
+        {
+          "year": 2024,
+          "what": "A plan backed by the unions to lower the retirement age and end private pension funds won 40.8% in a referendum and failed",
+          "source": 31
+        },
+        {
+          "year": 2026,
+          "what": "The PIT-CNT lost the workers’ seat on the social security board for the first time since 1992",
+          "source": 14
+        },
+        {
+          "year": 2026,
+          "what": "A four-month dispute at the port of Montevideo ended with an agreement for five years",
+          "source": 71
+        }
+      ],
+      "triggers": [
+        "A budget that cuts posts",
+        "Defeat of the bill on retirement at sixty",
+        "A year without growth",
+        "A wage round that ends without agreement"
+      ],
+      "restraints": [
+        "Wage councils where unions, employers and the state sit together",
+        "Referendums, which unions and parties have both used and both accepted",
+        "A left government that shares voters with the unions"
+      ],
+      "settlement": "An early pension that people can live on, paid for by a tax that both blocs keep when they change places in government.",
+      "rupture": "A recession, a wage freeze and a general strike without an end date, with ports and meat plants closed and police sent to open them.",
+      "share": 0.15,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.35,
+            "protest": 0.2
+          },
+          "high": {
+            "protest": 0.65,
+            "campaign": 0.2,
+            "bargain": 0.15
+          },
+          "because": "It negotiates in the wage councils, collects signatures for referendums and calls strikes of a day or two when talks stall."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.3,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.55,
+            "campaign": 0.25,
+            "settle": 0.2
+          },
+          "because": "It opened a social dialogue in its first months and sent the pension bill that came out of it to parliament."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.4
+          },
+          "high": {
+            "campaign": 0.75,
+            "bargain": 0.25
+          },
+          "because": "They opposed the referendum of 2024 and the bill of 2026 with speeches and votes, and backed a rival list against the unions."
+        }
+      ],
+      "sources": [
+        32,
+        33,
+        16,
+        15,
+        14,
+        34,
+        35,
+        31,
+        71,
+        79,
+        65
+      ]
+    },
+    {
+      "id": "URY:two-blocs",
+      "title": "The Broad Front against the Republican Coalition",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The Broad Front",
+          "actors": [
+            "URY:frente-amplio",
+            "URY:mpp"
+          ]
+        },
+        {
+          "name": "The Republican Coalition",
+          "actors": [
+            "URY:partido-nacional",
+            "URY:partido-colorado"
+          ]
+        },
+        {
+          "name": "Cabildo Abierto and Sovereign Identity",
+          "actors": [
+            "URY:cabildo-abierto",
+            "URY:identidad-soberana"
+          ]
+        }
+      ],
+      "about": "The country is split almost in half: 52 to 48 in the runoff of 2024. Power changed sides in 2020 and again in 2025. No bloc has a majority in the lower house, where a few deputies of two small parties can save a budget or censure a minister. They did both in 2026: in December the house censured the health minister with 51 votes of 99, over a doctor’s shortened penalty after a patient’s death, and the full parliament tied, 65 to 65, so she stayed. Analysts say that the government was also worn down by a cancelled contract for patrol ships and by a discount on the president’s own car. In a poll of late 2026 a National Party candidate would win a runoff by 56% to 33%.",
+      "regions": [
+        "Montevideo",
+        "Whole country"
+      ],
+      "since": 1971,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1904,
+          "what": "The last civil war between Blancos and Colorados ended with the battle of Masoller",
+          "source": 36
+        },
+        {
+          "year": 1973,
+          "what": "The president and the armed forces closed parliament; the Broad Front was banned until 1984",
+          "source": 5
+        },
+        {
+          "year": 2026,
+          "what": "The lower house censured the health minister; the full parliament tied, and she stayed. No such debate had been held for 38 years",
+          "source": 72
+        }
+      ],
+      "triggers": [
+        "A contested count in a close runoff",
+        "A corruption case that reaches a president or a former president",
+        "A minister censured by a single vote"
+      ],
+      "restraints": [
+        "Two peaceful changes of government in five years",
+        "Former presidents who still stand beside their rival at state ceremonies",
+        "Compulsory voting and turnout near 90%"
+      ],
+      "settlement": "Both blocs agree on rules for contracts and appointments, and the loser of 2029 concedes as plainly as the loser of 2024.",
+      "rupture": "A runoff decided by a few hundred votes, a loser who does not accept it, and rival crowds in front of the Electoral Court.",
+      "share": 0.14,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.45
+          },
+          "high": {
+            "campaign": 0.5,
+            "bargain": 0.3,
+            "protest": 0.2
+          },
+          "because": "Without a majority in the lower house it has made agreements and passed its budgets with votes from Cabildo Abierto."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.65,
+            "bargain": 0.35
+          },
+          "high": {
+            "campaign": 0.75,
+            "protest": 0.1,
+            "bargain": 0.15
+          },
+          "because": "It wears governments down with summonses, censure and the press, and has handed over power on the day set by law."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.45
+          },
+          "high": {
+            "campaign": 0.6,
+            "bargain": 0.2,
+            "protest": 0.2
+          },
+          "because": "Cabildo Abierto trades its votes one bill at a time; Sovereign Identity speaks against both blocs, and in 2026 brought one of them behind its motion."
+        }
+      ],
+      "sources": [
+        4,
+        3,
+        6,
+        1,
+        37,
+        72,
+        71
+      ]
+    },
+    {
+      "id": "URY:army-and-past",
+      "title": "The dead of the dictatorship and the army’s place",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The families, the unions and the Broad Front",
+          "actors": [
+            "URY:familiares",
+            "URY:pit-cnt",
+            "URY:frente-amplio"
+          ]
+        },
+        {
+          "name": "Cabildo Abierto and the armed forces",
+          "actors": [
+            "URY:cabildo-abierto",
+            "URY:armed-forces"
+          ]
+        }
+      ],
+      "about": "The state counts 205 people who disappeared, most of them in Argentina. By May 2024 the remains of seven had been found in Uruguay. An amnesty of 1986 was upheld by voters in 1989 and 2009 and undone by parliament in 2011. Trials convict some officers and acquit others: nine men were sentenced in December 2025 for the kidnapping and torture of thirty people at San Javier, and a year later the Supreme Court confirmed the acquittal of a retired officer who had been sentenced to 22 years. The forces obey civilians and are revising their training under an international judgment. The newer quarrel is how far soldiers may go at home. Since June 2026 they have driven army vehicles on police patrols in parts of Montevideo; after a weekend of six murders in December a National Party senator asked for more, the president was open to it, and his interior minister was not.",
+      "regions": [
+        "Montevideo"
+      ],
+      "since": 1973,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1973,
+          "what": "The armed forces and the elected president closed parliament and began almost twelve years of dictatorship",
+          "source": 19
+        },
+        {
+          "year": 1980,
+          "what": "Voters rejected the constitution proposed by the military, with 57% against",
+          "source": 19
+        },
+        {
+          "year": 1986,
+          "what": "Parliament passed an amnesty for crimes of the dictatorship; voters kept it in 1989 and in 2009",
+          "source": 38
+        },
+        {
+          "year": 2011,
+          "what": "Parliament undid the amnesty; the Supreme Court later struck down two articles of the new law",
+          "source": 38
+        },
+        {
+          "year": 2019,
+          "what": "A reform that would have created a military national guard and allowed night raids won just under 47% in a referendum and failed",
+          "source": 87
+        },
+        {
+          "year": 2026,
+          "what": "Army vehicles driven by soldiers were sent into parts of Montevideo under police supervision",
+          "source": 71
+        }
+      ],
+      "triggers": [
+        "Orders to soldiers to patrol on foot, or a death at the hands of a patrol",
+        "A sentence against a well-known officer",
+        "New files or remains found in barracks",
+        "Cuts to military pensions"
+      ],
+      "restraints": [
+        "Forty years of obedience to civilian governments",
+        "Officers of the 1970s are now few and old",
+        "Missions with the United Nations, which the forces do not want to lose"
+      ],
+      "settlement": "The remaining files are opened, the remains that can be found are returned, and the law says exactly when soldiers may leave their barracks.",
+      "rupture": "Soldiers patrol the capital for years, someone is killed by a patrol, and commanders refuse to hand their men to civilian courts.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.25,
+            "protest": 0.2
+          },
+          "high": {
+            "protest": 0.55,
+            "campaign": 0.35,
+            "bargain": 0.1
+          },
+          "because": "For four decades it has worked with petitions, two referendums, court cases and a yearly march in silence, without violence."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.55
+          },
+          "high": {
+            "campaign": 0.55,
+            "bargain": 0.25,
+            "repress": 0.2
+          },
+          "because": "Cabildo Abierto fights the trials in parliament and in elections; the forces have followed orders since 1985, though they ruled by force before that."
+        }
+      ],
+      "sources": [
+        23,
+        38,
+        39,
+        40,
+        18,
+        41,
+        11,
+        21,
+        75,
+        76,
+        71,
+        19,
+        87,
+        90
+      ]
+    },
+    {
+      "id": "URY:casupa",
+      "title": "Water for Montevideo, land in Casupá",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The government and the Broad Front",
+          "actors": [
+            "URY:presidency",
+            "URY:frente-amplio"
+          ]
+        },
+        {
+          "name": "The Rural Federation, the National Party and residents against the dam",
+          "actors": [
+            "URY:federacion-rural",
+            "URY:partido-nacional"
+          ]
+        }
+      ],
+      "about": "In 2023 the reservoirs of the capital ran almost dry and salt water came out of the taps. The government wants a dam on the Casupá stream that would more than double the reserve; four groups of companies have bid to build it, and the environmental permit is still to come. Farmers would lose land, and a protected area of some 45,000 hectares is proposed around it; the project itself put the native forest to be lost at 426 hectares, writes a critic. The government before this one had chosen a plant on the Río de la Plata at Arazatí instead, which the present one dropped as too salty. The quarrel has become one of interior against capital, with a lawsuit, a protest in Montevideo and a stormy meeting in the town, which two ministers did not attend because, one of them said, it was meant for technical questions. Another group of residents campaigns for the dam.",
+      "regions": [
+        "Florida",
+        "Lavalleja",
+        "Montevideo",
+        "Canelones"
+      ],
+      "since": 2025,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2023,
+          "what": "Salty tap water in Montevideo led to protests in the streets",
+          "source": 42
+        },
+        {
+          "year": 2026,
+          "what": "The Independent Party went to court against the dam, backed by other opposition parties and farmers’ groups, and residents called a protest in Montevideo",
+          "source": 25
+        },
+        {
+          "year": 2026,
+          "what": "Horses, tractors and about 200 people came to a meeting with officials in Casupá",
+          "source": 80
+        }
+      ],
+      "triggers": [
+        "The first expropriations",
+        "The first trees felled",
+        "Another dry summer in the capital",
+        "A court ruling against the tender"
+      ],
+      "restraints": [
+        "More than half the population would drink from it",
+        "Opponents ask for a study, not for the capital to go dry",
+        "Courts that both sides use"
+      ],
+      "settlement": "An independent comparison of the options, fair prices for the land, and repairs to the leaking pipes of the city at the same time.",
+      "rupture": "Machines arrive under police guard, tractors block the roads into Montevideo, and a second dry winter finds no dam and no agreement.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.35,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.35,
+            "repress": 0.2
+          },
+          "because": "It opened the tender, sent technicians to meet the farmers and made the proposed protected area smaller. The Broad Front calls the dam a national goal."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.5,
+            "protest": 0.1
+          },
+          "high": {
+            "protest": 0.55,
+            "campaign": 0.35,
+            "bargain": 0.1
+          },
+          "because": "It has written letters, gone to court, called a protest in the capital and filled the town club of Casupá."
+        }
+      ],
+      "sources": [
+        43,
+        44,
+        25,
+        24,
+        42,
+        45,
+        78,
+        80,
+        83
+      ]
+    },
+    {
+      "id": "URY:oil-at-sea",
+      "title": "Oil in the Atlantic",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The government and its oil company Ancap",
+          "actors": [
+            "URY:presidency"
+          ]
+        },
+        {
+          "name": "Mar Libre de Petroleras and allied groups",
+          "actors": [
+            "URY:mar-libre"
+          ]
+        }
+      ],
+      "about": "Uruguay makes almost all its electricity without oil and imports the petroleum it burns. Since 2022 the state company Ancap has let foreign companies look for oil at sea, and it says that a single field could bring the state billions of dollars and speed up the energy transition. Coastal groups marched in the streets and on the beaches, collected signatures and sued to cancel the contracts; more than 1,700 comments arrived before the hearing on a new well. In December 2026 a judge stopped the seismic surveys, and Ancap is appealing.",
+      "regions": [
+        "Rocha",
+        "Maldonado",
+        "Montevideo"
+      ],
+      "since": 2022,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2016,
+          "what": "The Raya-1 well was drilled far off the coast in 3,400 metres of water, then a world record; Uruguay still imports its petroleum",
+          "source": 81
+        },
+        {
+          "year": 2025,
+          "what": "The environment ministry let four companies carry out seismic surveys; the national human rights institution went to court two months later",
+          "source": 71
+        },
+        {
+          "year": 2026,
+          "what": "A civil court suspended all seismic surveys until the case on the contracts is decided",
+          "source": 27
+        }
+      ],
+      "triggers": [
+        "A permit for the exploration well",
+        "A ruling by the appeal court",
+        "A find, or a spill"
+      ],
+      "restraints": [
+        "A dispute that both sides have taken to hearings and judges",
+        "Slow oil: even a find in 2027 would give nothing before 2036, by Ancap’s own account"
+      ],
+      "settlement": "A court or a referendum decides on the contracts, and any money goes into a fund that no single government can empty.",
+      "rupture": "A well leaks on a summer weekend, boats surround the platform and the coast guard is sent to clear them.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.5
+          },
+          "high": {
+            "campaign": 0.55,
+            "bargain": 0.3,
+            "settle": 0.15
+          },
+          "because": "It defends the contracts at hearings and in court and has not used force against the protests."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.75,
+            "protest": 0.25
+          },
+          "high": {
+            "protest": 0.55,
+            "campaign": 0.45
+          },
+          "because": "It has relied on lawsuits, signatures and marches in the streets and on the beaches."
+        }
+      ],
+      "sources": [
+        27,
+        26,
+        46,
+        28,
+        47,
+        48,
+        77,
+        71,
+        81
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "ARG",
+      "about": "The two share a river, a dam and a dredged channel. The governor of Entre Ríos objected in March 2026 to the synthetic fuel plant planned at Paysandú, on the opposite bank, which recalls the bridge blockades over the pulp mills between 2005 and 2010. In January 2026 the two approved the terms for dredging the Martín García channel.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 0
+    },
+    {
+      "iso3": "BRA",
+      "about": "Uruguay claims Rincón de Artigas and a small river island, both held by Brazil. In June 2025 it sent a note of protest over a Brazilian wind farm in the area. The governments are otherwise close and plan a shared waterway through Laguna Merín.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 0
+    },
+    {
+      "iso3": "USA",
+      "about": "Washington put a tariff of 12.5% on Uruguayan goods in July 2026, citing alleged forced labour in supply chains. The two still work together against drug traffickers.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 64
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.55,
+    "coup": 0.6,
+    "autocracy": 0.6,
+    "growth": 0.9,
+    "because": "No armed group has challenged the government since the Tupamaros collapsed in 1972, the army has obeyed civilians since 1985, and power changed sides peacefully in 2020 and 2025. The country ranks 22nd in the world and first in Latin America for the rule of law. Against that, democracy did fall here in 1973, and murders linked to drugs are near their record. Growth is set below average: 1.3% to 1.4% expected for 2026, high costs for exporters and a population that has begun to shrink."
+  },
+  "economy": {
+    "engines": [
+      "Beef, dairy and wood pulp, sold first of all to China",
+      "Electricity that is almost entirely renewable",
+      "Data centres: Google’s, worth 850 million dollars, opened in November 2026, and Solaria has announced a larger one",
+      "Summer tourism on the Atlantic coast",
+      "Trade with Europe under the agreement in force since May 2026, and talks to join the trans-Pacific pact that the government hoped to close by the end of the year"
+    ],
+    "weakSpots": [
+      "Growth of only 0.6% on average over the first three quarters of 2026",
+      "More deaths than births, and 11% fewer children in public nurseries and primary schools than in 2020",
+      "Droughts: the one of 2022–2023 cost more than a billion dollars, and a farm drought was declared in parts of eight departments in December 2026",
+      "High costs for exporters and fifty days of interruptions at the port of Montevideo; sales of goods abroad grew by only 1% up to November 2026",
+      "Prisons with about 17,000 people, far above their capacity"
+    ]
+  },
+  "threads": [
+    {
+      "id": "URY:centenario",
+      "title": "The World Cup comes home for one night",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "The Centenario opened a World Cup again, a hundred years after the first",
+      "aside": "Montevideo had staged the whole of the first tournament and was given one match of this one. It sent FIFA a letter of thanks, two lines long.",
+      "earliest": 2030,
+      "latest": 2030,
+      "chance": 0.92,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "once": "football World Cup 2030",
+      "today": "A centenary match and ceremony of the 2030 World Cup are planned at the Estadio Centenario, where the first final was played in 1930.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "URY:blancos-return",
+      "title": "The presidency changes sides again",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Blancos won back the presidency, and power changed sides for the third time running",
+      "aside": "The two teams had breakfast together. Foreign reporters, who had flown in for a story, wrote about the breakfast.",
+      "earliest": 2029,
+      "latest": 2030,
+      "chance": 0.56,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "A poll of late 2026 gave the National Party 35% and the Broad Front 29%, with about a quarter of voters undecided or choosing none, and showed it winning a runoff by 56% to 33%.",
+      "sources": [
+        6,
+        1
+      ],
+      "power": {
+        "to": [
+          "URY:partido-nacional"
+        ]
+      }
+    },
+    {
+      "id": "URY:retire-sixty",
+      "title": "Retirement at sixty",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Parliament let workers go on retiring at sixty, with a smaller pension",
+      "aside": "Most of those who qualified did the sum at the kitchen table one evening, and went to work the next morning.",
+      "earliest": 2027,
+      "latest": 2031,
+      "chance": 0.42,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Under the present law the minimum age of sixty holds for those who retire up to 2032. A bill of October 2026 would keep an early exit at that age; the opposition says that it means a poor pension.",
+      "sources": [
+        32,
+        33,
+        50
+      ]
+    },
+    {
+      "id": "URY:casupa-full",
+      "title": "The Casupá dam",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The Casupá reservoir filled for the first time, and Montevideo more than doubled its reserve of water",
+      "aside": "The party that had built the dam and the party that had fought it each sent a speaker. It rained on both.",
+      "earliest": 2031,
+      "latest": 2040,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "The planned dam would store 118 million cubic metres, on top of the 85 million of the two existing reservoirs. It has a loan of 130 million dollars and four bids from builders; it still lacks an environmental permit and faces a lawsuit.",
+      "sources": [
+        43,
+        80,
+        78
+      ]
+    },
+    {
+      "id": "URY:soldiers-patrol",
+      "title": "Soldiers in the streets",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Soldiers joined the police on foot patrol in the streets of Montevideo",
+      "aside": "The decree was for ninety days. By the eleventh renewal somebody had ordered a rubber stamp.",
+      "earliest": 2027,
+      "latest": 2038,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "Since June 2026 soldiers have driven army vehicles on patrol in parts of Montevideo, under police supervision, with very few results by the president’s own account. In December a former defence minister asked for soldiers to help with public security. The president said that he was more open to the idea than before, provided that the interior ministry stays in charge; the interior minister and several of the government’s legislators are against it. In 2019 voters had turned down a reform that included a military national guard.",
+      "sources": [
+        41,
+        18,
+        71,
+        21,
+        82,
+        87
+      ]
+    },
+    {
+      "id": "URY:murders-record",
+      "title": "The worst year",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "Uruguay counted more than 450 murders in one year, the most ever recorded",
+      "aside": "The ministry published the figure in a table by district. In some districts people could put names to the lines.",
+      "earliest": 2027,
+      "latest": 2042,
+      "chance": 0.27,
+      "needs": [],
+      "stops": [
+        "livingWell"
+      ],
+      "today": "The record is 420 murders, in 2018. By 21 December 2026 the year stood at 400, up 8%.",
+      "sources": [
+        21
+      ]
+    },
+    {
+      "id": "URY:vilardebo",
+      "title": "The end of the Vilardebó",
+      "kind": "health",
+      "tone": "good",
+      "headline": "The Vilardebó psychiatric hospital closed its last ward",
+      "aside": "The law had promised care closer to home. On the last day somebody thought to ask the patients where that was.",
+      "earliest": 2028,
+      "latest": 2036,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "The hospital opened in 1880. A law of 2017 orders such institutions closed by 2029, and after a patient was killed there in December 2026 the health ministry asked for a closing plan within 120 days.",
+      "sources": [
+        51,
+        52
+      ]
+    },
+    {
+      "id": "URY:dry-well",
+      "title": "A well in the Atlantic",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The exploration well in the deep Atlantic came up dry, and the oil companies sailed away",
+      "aside": "A plan for spending the money, on the Norwegian model, had been ready before the drill was wet.",
+      "earliest": 2027,
+      "latest": 2034,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [
+        "war",
+        "oilDecline"
+      ],
+      "today": "APA Exploration has asked for a permit to drill off the coast, and Ancap has already told parliament that Norway’s fund is the example to follow. An earlier well, in 2016, set a world record for the depth of the water. A court has suspended the seismic surveys.",
+      "sources": [
+        46,
+        53,
+        27,
+        81
+      ]
+    },
+    {
+      "id": "URY:synthetic-fuel",
+      "title": "Fuel from the wind of Paysandú",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The first tanker of synthetic fuel left the port of Paysandú",
+      "aside": "It had been announced as a hydrogen plant, then as a wind farm, then as a hydrogen plant. The union had asked each time for a copy of the contract.",
+      "earliest": 2031,
+      "latest": 2044,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "In December 2026 the government and HIF Global signed an agreement that starts with a wind farm. The company will decide on the plant itself in the coming years.",
+      "sources": [
+        54,
+        55
+      ]
+    },
+    {
+      "id": "URY:two-centuries",
+      "title": "Two parties turn two hundred",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The Blancos and the Colorados both turned two hundred, five weeks apart",
+      "aside": "Each sent the other a wreath and a list of corrections to its history book.",
+      "earliest": 2036,
+      "latest": 2036,
+      "chance": 0.9,
+      "needs": [],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "The National Party dates its birth to 10 August 1836 and the Colorado Party to 17 September of the same year. Both still sit in parliament.",
+      "sources": [
+        8,
+        10
+      ]
+    },
+    {
+      "id": "URY:salt-taps",
+      "title": "Salt in the tap water",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The reservoirs of Montevideo ran dry again, and the tap water turned salty for a whole winter",
+      "aside": "The commission asked to draw the lessons began by requesting the minutes of the last one.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [],
+      "today": "In 2023 the reservoirs that serve the capital ran almost completely dry and brackish water was sent through the pipes. The proposed Casupá dam is still a tender.",
+      "sources": [
+        42,
+        43
+      ]
+    },
+    {
+      "id": "URY:night-raids",
+      "title": "The house at night",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Voters lifted the ban on police raids at night, which was as old as the constitution",
+      "aside": "The rule came from a time when night was dark. It had outlived the candle, the gas lamp and two referendums.",
+      "earliest": 2034,
+      "latest": 2062,
+      "chance": 0.34,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "The ban was taken almost word for word from the constitution of 1830. Lifting it was part of a reform that failed in 2019, and an amendment on it alone won 41.4% in October 2024 and failed.",
+      "sources": [
+        31,
+        87
+      ]
+    },
+    {
+      "id": "URY:one-percent",
+      "title": "The tax on the one per cent",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Parliament taxed the fortunes of the richest one per cent to pay for poor children",
+      "aside": "On the day the form came out, a surprising number of people turned out to belong to the two per cent.",
+      "earliest": 2030,
+      "latest": 2056,
+      "chance": 0.24,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "The PIT-CNT proposes an extra tax on the wealth of the richest one per cent against child poverty. Its secretary-general complains that the left-wing government has kept to the economic line of the one before.",
+      "sources": [
+        16,
+        15
+      ]
+    },
+    {
+      "id": "URY:charrua",
+      "title": "The Charrúa recognised",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Parliament recognised the Charrúa as an Indigenous people of Uruguay",
+      "aside": "Generations of schoolbooks had declared them gone. The correction appeared in the next edition, on the same page.",
+      "earliest": 2032,
+      "latest": 2064,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The army killed many Charrúa at Salsipuedes in 1831. Since 1989 associations of descendants have worked for recognition, and since 2005 through a national council.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "URY:found",
+      "title": "Ten more names",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Ten more of the disappeared were identified and returned to their families",
+      "aside": "The papers that led to them had been in the archives of the state from the beginning.",
+      "earliest": 2030,
+      "latest": 2058,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "autocracy",
+        "war"
+      ],
+      "today": "The state lists 205 disappeared, most of them taken in Argentina; by May 2024 the remains of seven had been found in Uruguay. In December 2026 the state gave investigators digitised files of the former police intelligence directorate, with more to follow.",
+      "sources": [
+        23,
+        76,
+        19
+      ]
+    },
+    {
+      "id": "URY:rincon-de-artigas",
+      "title": "The corner on the map",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Uruguay and Brazil settled the border at Rincón de Artigas, and the dotted line came off the maps",
+      "aside": "Each country’s maps had been right for generations. The mistake had always been in the other one’s.",
+      "earliest": 2042,
+      "latest": 2086,
+      "chance": 0.14,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Brazil administers the area, about 235 square kilometres, which Uruguay claims. In June 2025 Montevideo protested in a diplomatic note at a Brazilian wind farm there and asked to reopen the question.",
+      "sources": [
+        57,
+        0
+      ]
+    },
+    {
+      "id": "URY:machine-murga",
+      "title": "A murga without singers",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "A murga written and sung by machines came last in the Carnival contest",
+      "aside": "The jury found every voice in tune, and took points off for it.",
+      "earliest": 2034,
+      "latest": 2062,
+      "chance": 0.3,
+      "needs": [
+        "strongAI"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The murga, a chorus of up to seventeen people that mocks the year’s politics with loud, nasal voices, is performed on the Carnival stages of Montevideo.",
+      "sources": [
+        58
+      ]
+    },
+    {
+      "id": "URY:fewer-prisoners",
+      "title": "The prisons empty",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The number of prisoners fell below ten thousand for the first time in decades",
+      "aside": "The empty wing was offered to three ministries. Each asked for one with more windows.",
+      "earliest": 2044,
+      "latest": 2078,
+      "chance": 0.22,
+      "needs": [
+        "livingWell"
+      ],
+      "stops": [
+        "autocracy",
+        "war"
+      ],
+      "today": "About 17,000 people are in prison, more than twice as many as twenty years ago and, for the population, more than anywhere else in South America. Four in ten return within a year of release.",
+      "sources": [
+        29
+      ]
+    },
+    {
+      "id": "URY:three-million",
+      "title": "Fewer than three million",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The census counted fewer than three million Uruguayans",
+      "aside": "The country had described itself as three million people for as long as anyone could remember. For about a week it was exact.",
+      "earliest": 2054,
+      "latest": 2082,
+      "chance": 0.58,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "people",
+          "under": 3000000,
+          "first": true
+        }
+      ],
+      "today": "The census of 2023 counted 3.5 million people. In 2025 there were 28,884 births and 34,860 deaths, and women had 1.16 children on average.",
+      "sources": [
+        59
+      ]
+    },
+    {
+      "id": "URY:fifth-star",
+      "title": "A fifth star",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Uruguay won the World Cup and sewed a fifth star on the shirt",
+      "aside": "FIFA made it the third. The correspondence fills two archives, one on each side of the argument.",
+      "earliest": 2046,
+      "latest": 2098,
+      "chance": 0.16,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "prize": "winner of the football tournament",
+      "today": "Uruguay counts four world titles: the World Cups of 1930 and 1950 and the Olympic tournaments of 1924 and 1928.",
+      "sources": [
+        60
+      ]
+    },
+    {
+      "id": "URY:retire-seventy",
+      "title": "Work until seventy",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The retirement age rose to seventy, and the unions stopped the country for a day",
+      "aside": "Several of the marchers had walked down the same avenue when they were young, to keep it at sixty.",
+      "earliest": 2055,
+      "latest": 2088,
+      "chance": 0.42,
+      "needs": [
+        "ageing"
+      ],
+      "stops": [
+        "robots"
+      ],
+      "today": "The reform in force moves the ordinary age towards 65, and unions and opposition already argue over an exit at sixty. Deaths have overtaken births.",
+      "sources": [
+        50,
+        59
+      ]
+    },
+    {
+      "id": "URY:rocha-village",
+      "title": "A village steps back from the sea",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The first seaside village in Rocha was moved back behind the dunes",
+      "aside": "The building permits had promised a view of the sea. On that point there were no complaints.",
+      "earliest": 2056,
+      "latest": 2092,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "A study of 38 beaches in Rocha and Maldonado from 1995 to 2024 found 26% of them losing sand and 5% gaining it, for natural and human reasons.",
+      "sources": [
+        61
+      ]
+    },
+    {
+      "id": "URY:rambla",
+      "title": "The Rambla goes up",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "Montevideo raised the Rambla by a metre, all twenty-two kilometres of it",
+      "aside": "People went on walking at the old level until the river settled the matter.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.28,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "today": "The coastal avenue of the capital runs for more than 22 kilometres without a break along the Río de la Plata.",
+      "sources": [
+        62
+      ]
+    },
+    {
+      "id": "URY:mill-closes",
+      "title": "The mill at Fray Bentos",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The pulp mill at Fray Bentos shut down, long after the quarrel over it had been forgotten",
+      "aside": "On the Argentine bank somebody recalled that there had once been a roadblock, and went to look for the sign.",
+      "earliest": 2064,
+      "latest": 2096,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "Argentine protesters blocked the bridge to Fray Bentos from 2005, and Argentina took Uruguay to The Hague. In 2010 the court let the mill go on working. It now belongs to UPM.",
+      "sources": [
+        63
+      ]
+    },
+    {
+      "id": "URY:last-slaughterhouse",
+      "title": "The last slaughterhouse",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The last large slaughterhouse in Uruguay closed, and the barbecues went on with meat grown in tanks",
+      "aside": "The national meat institute voted on whether it was meat. The motion passed by one vote.",
+      "earliest": 2068,
+      "latest": 2099,
+      "chance": 0.12,
+      "needs": [
+        "rich"
+      ],
+      "stops": [],
+      "today": "The meat industry expects to slaughter more than 2.4 million animals a year from 2027 to 2029, and its workers have called strikes around Christmas 2026.",
+      "sources": [
+        34
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Presidency of Yamandú Orsi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Presidency_of_Yamand%C3%BA_Orsi",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "2029 Uruguayan general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2029_Uruguayan_general_election",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Imagen de Lacalle Pou cayó ocho puntos, según encuesta de Factum",
+      "publisher": "Búsqueda",
+      "url": "https://www.busqueda.com.uy/politica/imagen-lacalle-pou-cayo-ocho-puntos-segun-encuesta-factum-n5420600",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Un gobierno que pierde imagen y una oposición que aún no se muestra como alternativa: balances políticos de 2026",
+      "publisher": "Búsqueda",
+      "url": "https://www.busqueda.com.uy/politica/un-gobierno-que-pierde-imagen-y-una-oposicion-que-aun-no-se-muestra-como-alternativa-balances-politicos-2026-n5420517",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "2024 Uruguayan general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_Uruguayan_general_election",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Broad Front (Uruguay)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Broad_Front_(Uruguay)",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Coalición republicana celebra su intención de voto y le quita presión a la idea de un lema único",
+      "publisher": "Búsqueda",
+      "url": "https://www.busqueda.com.uy/politica/coalicion-republicana-celebra-su-intencion-voto-y-le-quita-presion-la-idea-un-lema-unico-n5420589",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Movement of Popular Participation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Movement_of_Popular_Participation",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "National Party (Uruguay)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Party_(Uruguay)",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "2025 Uruguayan municipal elections",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Uruguayan_municipal_elections",
+      "date": "2026-09-22"
+    },
+    {
+      "title": "Colorado Party (Uruguay)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Colorado_Party_(Uruguay)",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Cabildo Abierto",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cabildo_Abierto",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Sovereign Identity",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sovereign_Identity",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Plenario Intersindical de Trabajadores – Convención Nacional de Trabajadores",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Plenario_Intersindical_de_Trabajadores_%E2%80%93_Convenci%C3%B3n_Nacional_de_Trabajadores",
+      "date": "2026-09-30"
+    },
+    {
+      "title": "Tras revés electoral en el BPS, el Pit-Cnt anunció que abrirá “un proceso de autocrítica profunda y reflexión”",
+      "publisher": "El País (Montevideo)",
+      "url": "https://www.elpais.com.uy/informacion/sindicales/tras-reves-electoral-en-el-bps-el-pit-cnt-anuncio-que-abrira-un-proceso-de-autocritica-profunda-y-reflexion",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Secretario general del PIT-CNT cuestionó la “continuidad” económica del gobierno de Orsi",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/nacional/secretario-general-del-pit-cnt-cuestiono-la-continuidad-economica-del-gobierno-orsi-habia-expectativa-un-vuelco-la-izquierda-n6068042",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Comisión consultiva del PIT-CNT sobre el impuesto al 1% prevé “ampliar el trabajo hacia otras propuestas programáticas”",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/trabajo/articulo/2026/12/comision-consultiva-del-pit-cnt-sobre-el-impuesto-al-1-preve-ampliar-el-trabajo-hacia-otras-propuestas-programaticas/",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Armed Forces of Uruguay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Armed_Forces_of_Uruguay",
+      "date": "2026-09-25"
+    },
+    {
+      "title": "Orsi atribuyó homicidios al “corrimiento de enfrentamientos complicados” y se mostró abierto a discutir propuesta sobre militares",
+      "publisher": "Subrayado",
+      "url": "https://www.subrayado.com.uy/orsi-atribuyo-homicidios-al-corrimiento-enfrentamientos-complicados-y-se-mostro-abierto-discutir-propuesta-militares-n1026580",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Civic-military dictatorship of Uruguay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Civic-military_dictatorship_of_Uruguay",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "El ministro Negro instaló un Comando Metropolitano tras los homicidios de los últimos días",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/justicia/articulo/2026/12/el-ministro-negro-instalo-un-comando-metropolitano-tras-los-homicidios-de-los-ultimos-dias/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Negro anunció “Comando Metropolitano” de acciones que controlará vehículos en los accesos a Montevideo",
+      "publisher": "El País (Montevideo)",
+      "url": "https://www.elpais.com.uy/informacion/politica/negro-se-reune-con-jefes-de-policia-de-montevideo-san-jose-y-canelones-tras-seis-homicidios-el-fin-de-semana",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "A 20 días del juicio en EE. UU., Fiscalía presentó su acusación ampliada contra Marset",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/nacional/a-20-dias-del-juicio-ee-uu-fiscalia-presento-su-acusacion-ampliada-contra-marset-narcoterrorismo-una-granada-montevideo-y-us-4-millones-cripto-n6068027",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "SDH entregó archivos digitalizados de la ex Dirección de Inteligencia e Información para investigaciones de detenidos-desaparecidos",
+      "publisher": "Presidencia de la República",
+      "url": "https://www.gub.uy/presidencia/comunicacion/noticias/sdh-entrego-archivos-digitalizados-ex-direccion-inteligencia-informacion-para",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "La carta que la Federación Rural envió a Orsi con un planteo sobre la Represa de Casupá",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/agro/la-carta-que-la-federacion-rural-envio-orsi-un-planteo-la-represa-casupa-n6067426",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Con el apoyo de la Federación Rural, un grupo de vecinos de Casupá se movilizará en Montevideo en rechazo al proyecto del gobierno",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/8/con-el-apoyo-de-la-federacion-rural-un-grupo-de-vecinos-de-casupa-se-movilizara-en-montevideo-en-rechazo-al-proyecto-del-gobierno/",
+      "date": "2026-08-04"
+    },
+    {
+      "title": "“Es una decisión histórica para nuestro mar”: organizaciones ambientales celebraron la suspensión de las prospecciones sísmicas",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/ambiente/articulo/2026/12/es-una-decision-historica-para-nuestro-mar-organizaciones-ambientales-celebraron-la-suspension-de-las-prospecciones-sismicas/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Justicia ordenó suspensión de prospección sísmica como medida cautelar",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/justicia/articulo/2026/12/justicia-ordeno-suspension-de-prospeccion-sismica-como-medida-cautelar/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Ancap apelará este miércoles la sentencia que suspendió la prospección sísmica",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/justicia/articulo/2026/12/ancap-apelara-este-miercoles-la-sentencia-que-suspendio-la-prospeccion-sismica/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Si la cárcel fuera un hospital",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/opinion/si-la-carcel-fuera-un-hospital-n6067285",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Uruguay ocupa el primer puesto de América Latina y el Caribe en un índice internacional sobre el Estado de derecho",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/justicia/articulo/2026/11/uruguay-ocupa-el-primer-puesto-de-america-latina-y-el-caribe-en-un-indice-internacional-sobre-el-estado-de-derecho/",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "2024 Uruguayan constitutional referendum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_Uruguayan_constitutional_referendum",
+      "date": "2026-09-02"
+    },
+    {
+      "title": "Proyecto que crea causal jubilatoria a los 60 años prevé “gasto previsional” sin “desvío relevante” a reforma de Lacalle Pou",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/10/proyecto-que-crea-causal-jubilatoria-a-los-60-anos-preve-gasto-previsional-sin-desvio-relevante-a-reforma-de-lacalle-pou/",
+      "date": "2026-10-17"
+    },
+    {
+      "title": "Retiro a los 60: BPS reafirmó que no habrá “aumento del gasto”",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/12/retiro-a-los-60-bps-reafirmo-que-no-habra-aumento-del-gasto-y-para-la-oposicion-es-una-condena-a-tener-una-jubilacion-indigna/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "La medida de la FOICA rodeando la Navidad: dos paros nacionales de 24 horas en los frigoríficos",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/agro/la-medida-la-foica-rodeando-la-navidad-dos-paros-nacionales-24-horas-los-frigorificos-n6067908",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "La economía uruguaya se recuperó en el tercer trimestre con crecimiento de 1,1%",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/economia-y-empresas/la-economia-uruguaya-se-recupero-el-tercer-trimestre-crecimiento-1-n6067313",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Masoller",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Masoller",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "Visit by Pope Leo XIV to Uruguay, Argentina, and Peru",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Visit_by_Pope_Leo_XIV_to_Uruguay,_Argentina,_and_Peru",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Law on the Expiration of the Punitive Claims of the State",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Law_on_the_Expiration_of_the_Punitive_Claims_of_the_State",
+      "date": "2026-06-12"
+    },
+    {
+      "title": "La Suprema Corte de Justicia confirmó la absolución del militar retirado Alexis Grajales",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/justicia/articulo/2026/12/la-suprema-corte-de-justicia-confirmo-la-absolucion-del-militar-retirado-alexis-grajales-por-el-asesinato-de-hugo-de-los-santos/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Secretaría de Derechos Humanos propone incluir contenidos de derechos humanos en los cursos de ingreso de todo el personal militar",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/12/secretaria-de-derechos-humanos-propone-incluir-contenidos-de-derechos-humanos-en-los-cursos-de-ingreso-de-todo-el-personal-militar/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "García aseguró que Uruguay está “en una emergencia nacional” e instó a convocar “a militares a participar en tareas de seguridad”",
+      "publisher": "Subrayado",
+      "url": "https://www.subrayado.com.uy/garcia-aseguro-que-uruguay-esta-en-una-emergencia-nacional-e-insto-convocar-a-militares-participar-tareas-seguridad-n1026556",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "2022–2023 Uruguay drought",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2022%E2%80%932023_Uruguay_drought",
+      "date": "2026-10-14"
+    },
+    {
+      "title": "Casupá: qué implica la represa que impulsa el gobierno, cuántos productores afecta y por qué genera resistencia en la zona",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/verifica/articulo/2026/12/casupa-que-implica-la-represa-que-impulsa-el-gobierno-cuantos-productores-afecta-y-por-que-genera-resistencia-en-la-zona/",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Tras la polémica en Casupá, Ortuño dijo que hay vecinos a favor de la represa que “no tienen prensa”",
+      "publisher": "El País (Montevideo)",
+      "url": "https://www.elpais.com.uy/informacion/politica/tras-la-polemica-en-casupa-ortuno-dijo-que-hay-vecinos-a-favor-de-la-represa-que-no-tienen-prensa",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "¿Cuánto valen 426 hectáreas de monte nativo?",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/opinion/cuanto-valen-426-hectareas-monte-nativo-n6067768",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Audiencia pública por pozo petrolero: Ambiente recibió más de 1.700 comentarios",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/ambiente/articulo/2026/12/audiencia-publica-por-pozo-petrolero-ambiente-recibio-mas-de-1700-comentarios-y-23-documentos-durante-la-puesta-de-manifiesto/",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Ancap afirma que producción petrolera implicaría mayor “soberanía” y “podría ser un catalizador de la transición energética”",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/11/ancap-afirma-que-produccion-petrolera-implicaria-mayor-soberania-y-podria-ser-un-catalizador-de-la-transicion-energetica/",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Energy in Uruguay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Energy_in_Uruguay",
+      "date": "2026-10-10"
+    },
+    {
+      "title": "2030 FIFA World Cup",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2030_FIFA_World_Cup",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Ante las críticas a la causal jubilatoria anticipada, la presidenta del BPS sostuvo que su “viabilidad financiera quedó despejada”",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/7/ante-las-criticas-a-la-causal-jubilatoria-anticipada-la-presidenta-del-bps-sostuvo-que-su-viabilidad-financiera-quedo-despejada/",
+      "date": "2026-07-07"
+    },
+    {
+      "title": "“Lo de Vilardebó debo admitir que me avergüenza”, dijo Orsi sobre situación del hospital psiquiátrico tras homicidio",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/nacional/lo-vilardebo-debo-admitir-que-me-averguenza-dijo-orsi-situacion-del-hospital-psiquiatrico-homicidio-n6067970",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Hospital Vilardebó",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hospital_Vilardeb%C3%B3",
+      "date": "2026-02-27"
+    },
+    {
+      "title": "Ancap ve al modelo noruego como “un ejemplo a seguir” en el manejo de los ingresos petroleros",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/11/ancap-ve-al-modelo-noruego-como-un-ejemplo-a-seguir-en-el-manejo-de-los-ingresos-petroleros/",
+      "date": "2026-11-22"
+    },
+    {
+      "title": "Inversiones, crecimiento económico y una encuesta alegran al gobierno en el final del año",
+      "publisher": "Búsqueda",
+      "url": "https://www.busqueda.com.uy/politica/inversiones-crecimiento-economico-y-una-encuesta-alegran-al-gobierno-el-final-del-ano-n5420593",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "AUTE cuestiona el acuerdo con HIF Global: “En 15 días dejó de ser una planta de hidrógeno y pasó a ser un parque eólico”",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/12/aute-cuestiona-el-acuerdo-con-hif-global-en-15-dias-dejo-de-ser-una-planta-de-hidrogeno-y-paso-a-ser-un-parque-eolico/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Charrúa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Charr%C3%BAa",
+      "date": "2026-11-15"
+    },
+    {
+      "title": "Foreign relations of Uruguay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Foreign_relations_of_Uruguay",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Murga",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Murga",
+      "date": "2026-08-08"
+    },
+    {
+      "title": "Demographics of Uruguay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Uruguay",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Uruguay national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uruguay_national_football_team",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "26% de las playas oceánicas de Uruguay se están erosionando",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/ciencia/articulo/2026/12/26-de-las-playas-oceanicas-de-uruguay-se-estan-erosionando-culpa-del-cambio-climatico-la-naturaleza-o-el-ser-humano/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Rambla of Montevideo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rambla_of_Montevideo",
+      "date": "2026-03-04"
+    },
+    {
+      "title": "Uruguay River pulp mill dispute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uruguay_River_pulp_mill_dispute",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 in Uruguay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Uruguay",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Los exportadores vislumbran un 2027 “alentador” tras un año “tremendamente difícil”",
+      "publisher": "Búsqueda",
+      "url": "https://www.busqueda.com.uy/economia/los-exportadores-vislumbran-un-2027-alentador-un-ano-tremendamente-dificil-n5420551",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Conaprole, UPM y el Frigorífico Tacuarembó fueron distinguidas como las tres mayores empresas exportadoras de bienes",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/trabajo/articulo/2026/12/conaprole-upm-y-el-frigorifico-tacuarembo-fueron-distinguidas-como-las-tres-mayores-empresas-exportadoras-de-bienes/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Era El Niño lluvioso pero llegó la sequía agropecuaria: el MGAP habilitó el pastoreo en la vía pública",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/agro/era-el-nino-lluvioso-pero-llego-la-sequia-agropecuaria-el-mgap-habilito-el-pastoreo-la-via-publica-n6068045",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Menos niños, ¿la misma escuela?",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/opinion/menos-ninos-la-misma-escuela-n6067153",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Centro de datos de Google en Canelones empezó a operar en noviembre",
+      "publisher": "Búsqueda",
+      "url": "https://www.busqueda.com.uy/politica/centro-datos-google-canelones-empezo-operar-noviembre-autorizacion-del-ministerio-ambiente-n5420591",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Solaria y HIF Global: Oddone advirtió sobre un “debate fiscal interesante”",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/12/solaria-y-hif-global-oddone-advirtio-sobre-un-debate-fiscal-interesante-ante-eventual-necesidad-de-aumento-de-inversion-en-ute/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Gobierno de Yamandú Orsi",
+      "publisher": "Wikipedia (Spanish)",
+      "url": "https://es.wikipedia.org/wiki/Gobierno_de_Yamand%C3%BA_Orsi",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Frente Amplio evitó la censura a la ministra de Salud, aunque la oposición advierte que seguirá con las críticas",
+      "publisher": "Búsqueda",
+      "url": "https://www.busqueda.com.uy/politica/frente-amplio-evito-la-censura-la-ministra-salud-aunque-la-oposicion-advierte-que-seguira-las-criticas-n5420340",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Qué se sabe del atentado contra la fiscal Mónica Ferrero: vecinos escucharon una explosión en la madrugada y disparos",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/nacional/que-se-sabe-ahora-del-atentado-contra-la-fiscal-monica-ferrero-vecinos-escucharon-una-explosion-la-madrugada-y-disparos-n6018784",
+      "date": "2025-09-28"
+    },
+    {
+      "title": "Marset pagó coimas en Uruguay y otros tres países y admitió haber ordenado amenazas contra la fiscal Mónica Ferrero, según fiscales de EEUU",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/nacional/marset-pago-coimas-uruguay-y-otros-tres-paises-y-admitio-haber-ordenado-amenazas-contra-la-incorruptible-fiscal-monica-ferrero-segun-fiscales-eeuu-n6063570",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Madres y Familiares de Uruguayos Detenidos Desaparecidos",
+      "publisher": "Wikipedia (Spanish)",
+      "url": "https://es.wikipedia.org/wiki/Madres_y_Familiares_de_Uruguayos_Detenidos_Desaparecidos",
+      "date": "2026-03-15"
+    },
+    {
+      "title": "Con la identificación de Amelia Sanjurjo, son siete los restos de detenidos desaparecidos encontrados hasta el momento en Uruguay",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2024/5/con-la-identificacion-de-amelia-sanjurjo-son-siete-los-restos-de-detenidos-desaparecidos-encontrados-hasta-el-momento-en-uruguay/",
+      "date": "2024-05-28"
+    },
+    {
+      "title": "Alerta por firma de contrato entre Ancap y empresa petrolera que explorará yacimientos de hidrocarburos en plataforma marina",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/ambiente/articulo/2022/6/alerta-por-firma-de-contrato-entre-ancap-y-empresa-petrolera-que-explorara-yacimientos-de-hidrocarburos-en-plataforma-marina/",
+      "date": "2022-06-08"
+    },
+    {
+      "title": "El Partido Independiente presentó una demanda civil contra OSE para suspender la construcción de la represa de Casupá",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/7/el-partido-independiente-presento-una-demanda-civil-contra-ose-para-suspender-la-construccion-de-la-represa-de-casupa/",
+      "date": "2026-07-28"
+    },
+    {
+      "title": "El gobierno aspira a concluir antes de fin de año las negociaciones para adherir al Acuerdo Transpacífico",
+      "publisher": "Búsqueda",
+      "url": "https://www.busqueda.com.uy/politica/el-gobierno-aspira-concluir-antes-fin-ano-lasnegociaciones-adherir-al-acuerdo-transpacifico-n5419627",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "“No tienen vergüenza. ¿Dónde están los ministros?”: crónica de un acalorado encuentro en Casupá por la represa",
+      "publisher": "El País (Montevideo)",
+      "url": "https://www.elpais.com.uy/informacion/politica/no-tienen-verguenza-donde-estan-los-ministros-cronica-de-un-acalorado-encuentro-en-casupa-por-la-represa",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Oil platform",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oil_platform",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "“Un eslogan” y “fuegos artificiales”: legisladores del FA contra pedido de García de recurrir al Ejército por la inseguridad",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/12/un-eslogan-y-fuegos-artificiales-legisladores-del-fa-contra-pedido-de-garcia-de-recurrir-al-ejercito-por-la-inseguridad/",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Colectivo de vecinos defiende construcción de represa en el arroyo Casupá y busca “preparar al pueblo” ante la obra",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/12/colectivo-de-vecinos-defiende-construccion-de-represa-en-el-arroyo-casupa-y-busca-preparar-al-pueblo-ante-la-obra/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Imputaron por homicidio a los tres policías por el procedimiento en el que un hombre fue abatido en Las Acacias",
+      "publisher": "Subrayado",
+      "url": "https://www.subrayado.com.uy/imputaron-homicidio-los-tres-policias-el-procedimiento-el-que-un-hombre-fue-abatido-las-acacias-n1026674",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Tupamaros",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tupamaros",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Prospección sísmica: científicos ven la pausa como “una oportunidad para formular las preguntas que no han encontrado respuesta”",
+      "publisher": "la diaria",
+      "url": "https://ladiaria.com.uy/politica/articulo/2026/12/prospeccion-sismica-cientificos-ven-la-pausa-como-una-oportunidad-para-formular-las-preguntas-que-no-han-encontrado-respuesta/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2019 Uruguayan constitutional referendum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2019_Uruguayan_constitutional_referendum",
+      "date": "2026-08-14"
+    },
+    {
+      "title": "Cabildo propone que el cargo de fiscal de Corte sea rotativo cada seis meses",
+      "publisher": "Montevideo Portal",
+      "url": "https://www.montevideo.com.uy/Noticias/Cabildo-propone-que-el-cargo-de-fiscal-de-Corte-sea-rotativo-cada-seis-meses-uc967654",
+      "date": "2026-07-08"
+    },
+    {
+      "title": "Condenaron al octavo involucrado en el atentado a la fiscal de Corte, Mónica Ferrero, ocurrido en 2025",
+      "publisher": "Subrayado",
+      "url": "https://www.subrayado.com.uy/condenaron-al-octavo-involucrado-el-atentado-la-fiscal-corte-monica-ferrero-ocurrido-2025-n1023944",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Mónica Ferrero trasladó a fiscal del equipo de Lesa Humanidad y Familiares de Desaparecidos cuestionó la medida",
+      "publisher": "Subrayado",
+      "url": "https://www.subrayado.com.uy/monica-ferrero-traslado-fiscal-del-equipo-lesa-humanidad-y-familiares-desaparecidos-cuestiono-la-medida-n1018212",
+      "date": "2026-09-16"
+    },
+    {
+      "title": "Uruguay Profile",
+      "publisher": "InSight Crime",
+      "url": "https://insightcrime.org/uruguay-organized-crime-news/uruguay/",
+      "date": "2025-05-30"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Soldiers at home: the file presented patrols by soldiers as a proposal. Army vehicles driven by soldiers have been out in parts of Montevideo since June 2026. Corrected in the armed forces, the divide on the army, the drug groups and the thread, with the interior minister’s opposition added.",
+      "Censure of the health minister: the file stopped at the motion. The lower house passed it with 51 votes of 99 on 9 December 2026, the full parliament tied 65 to 65 and she stayed. Added to the summary, two parties and the divide between the blocs.",
+      "Armed forces: removed “keep their officers out of court” as their aim, which no source supports and which is the position of Cabildo Abierto, and “most of them in Congo”.",
+      "Amnesty: the file did not say that parliament undid it in 2011. Added, with the sentences of December 2025 on San Javier.",
+      "Missing: the March of Silence, held every 20 May since 1996. Added to the relatives’ association; its founding year (1983) added, and the number of disappeared no longer given as its size.",
+      "Disappeared: the file said most had not been found. It now says that most disappeared in Argentina and that seven had been found in Uruguay by May 2024.",
+      "Missing: the four-month port dispute that ended in October 2026, and the talks on the trans-Pacific pact. Added to the divide on who pays and to the economy.",
+      "Attack on the prosecutor: she was the acting head of the office and unhurt. Better sources, and the shots at the prison service in November 2025 added.",
+      "PCU: added what US prosecutors say its alleged leader admitted, marked as their claim.",
+      "Oil: the dispute began in 2022, not 2026. Added the well of 2016 and the permits of December 2025. “Has never produced a barrel” had no source and is now “imports the petroleum it burns”. Rung from 2 to 1: the marches were earlier and the case is in court.",
+      "Casupá: the source was written before the march it was cited for, so the file now says that a protest was called. Added the bids, the missing permit, the meeting of December 2026 and the residents who campaign for the dam. “Preferred to miss” now gives the minister’s reason. Rung from 2 to 1: about 200 people at the largest gathering reported.",
+      "Cabildo Abierto “sells its votes” is now “trades”, with what it obtained in August 2026. Sovereign Identity: how observers and the party itself place it.",
+      "Restraints: “three former presidents from two rival parties” misled, since both parties are now in opposition together.",
+      "Police: added the homicide charges against three officers in December 2026.",
+      "Centenario: the aside said that Montevideo had invented the World Cup; it staged the first one.",
+      "Chances lowered: return of the Blancos, retirement at sixty, Casupá dam, synthetic fuel, record murders, remains found, Rocha, the Rambla. Five asides rewritten.",
+      "A second checker read the same sources separately and added the points that follow.",
+      "Missing: the referendum of 2019, in which voters rejected a military national guard and night raids. Added to the divide on the army and two threads; the aside on night raids counted one referendum, and there were two.",
+      "Attorney General’s Office: added that the post has no permanent holder, the eight convictions for the attack, and the relatives’ complaint about the unit for crimes of the dictatorship, with her answer.",
+      "Casupá: the forest figure was given as the critics’ own; it comes from the project. Added the plan at Arazatí that the dam replaced.",
+      "Drug groups: added that none controls territory, by InSight Crime. Polls: about a quarter of voters had not chosen a party. The secretary-general of the PIT-CNT was called its head.",
+      "Vilardebó: the aside was true only of a closure in 2029, and joked about a deadline at a hospital where a patient had just been killed; rewritten."
+    ],
+    "unconfirmed": [
+      "Web search was not available to the checker: news of 2026 comes from pages opened directly, so a recent event may be missing.",
+      "la diaria was read only in its free opening paragraphs.",
+      "Every source opened. El País (Montevideo) refuses some automated clients, and opening all addresses at once makes a few time out; each of these opened when tried alone.",
+      "Prison, school and forest figures come from opinion columns in El Observador.",
+      "What is said of the PCU is the accusation of US prosecutors before trial.",
+      "Two totals of the 2023 census are in circulation, 3,444,263 and 3,499,451; the file says 3.5 million.",
+      "No source opened says how many people came to the Casupá protest in Montevideo in August 2026, or what the well of 2016 found.",
+      "Some restraints and triggers are general knowledge. Rungs, shares, tilt, playbooks and chances are judgements."
+    ]
+  }
+}

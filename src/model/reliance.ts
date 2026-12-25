@@ -55,8 +55,18 @@ export type Output = {
   reporters: number
   share?: number
   prior?: number
+  /** FAO filled in the figure. No country reported it. */
+  imputed?: true
 }
-export type Summary = { code: string; title: string; unit: string; series: Record<number, Supply>; path?: string }
+export type Summary = {
+  code: string
+  title: string
+  unit: string
+  series: Record<number, Supply>
+  path?: string
+  /** Years whose output FAO filled in. */
+  imputed?: number[]
+}
 export type SeaRoute = { name: string; gate: string; value: number; share: number; all: number }
 export type Reliance = { food: Summary[]; inputs: Summary[]; earlier: BackSeries; sea: Record<Side, SeaRoute[]> }
 export function netRatio(r?: Supply) {

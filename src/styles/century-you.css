@@ -1,0 +1,288 @@
+/* Your life: one line to fill in, then a ruler of ages with what happened beside it. */
+.century-main .you { --age: 5.6rem; --road: 8.5rem; --apart: 1.7rem; --tick: 13px; padding-top: clamp(1.6rem, 4.4vw, 3.6rem); }
+.century-main .you h1.you-ask, .century-main .you h2.you-ask { font-size: clamp(2.35rem, 6vw, 4.8rem); line-height: 1.12; letter-spacing: -.025em; font-weight: 500; max-width: none; margin: 0; text-wrap: balance; }
+.century-main .you .you-blank { text-decoration-thickness: 2px; text-underline-offset: .15em; }
+.you-waits .you { visibility: hidden; }
+.you .you-missing:not(:empty) { margin-top: 1.2rem; font-size: 1.25rem; }
+.you .you-strange { margin-top: 1.4rem; font-size: 1.35rem; line-height: 1.4; }
+.you .you-gist { margin-top: 1.3rem; font-size: 1.25rem; line-height: 1.45; }
+.you .you-gist .act { margin-right: .6rem; }
+.you .you-number { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.you .you-again { white-space: nowrap; }
+
+.you .you-life { display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); gap: clamp(1.6rem, 4vw, 3.4rem); align-items: start; margin-top: clamp(2.2rem, 4.6vw, 3.8rem); scroll-margin-top: 5.5rem; }
+.you[aria-busy='true'] .you-line { opacity: .5; transition: opacity .25s .12s; }
+/* Somebody else's life, while the reader's own is being dealt. */
+.you.other .you-told, .you.other .you-gist, .you.other .you-beside, .you.other .you-odds, .you.other .you-card { opacity: .06; transition: none; }
+
+/* The world of the year that is being read, beside the line of ages */
+.you .you-beside { position: sticky; top: 5.2rem; }
+.you .you-now .ball { width: 100%; }
+.you .you-when { display: flex; align-items: baseline; gap: .7rem; margin-top: .7rem; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-when b { font-weight: 500; font-size: 2.45rem; line-height: 1; letter-spacing: -.02em; }
+.you .you-when span { font-size: 1.25rem; }
+.you .you-state { margin-top: .4rem; font-size: 1.05rem; line-height: 1.35; }
+.you .you-state i, .you .you-key i { display: inline-block; width: .72rem; height: .72rem; margin-right: .38rem; vertical-align: -.02rem; }
+.you .held { white-space: nowrap; }
+.you .you-now dl { margin-top: .7rem; font-size: 1rem; line-height: 1.35; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-now dl div { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding: .26rem 0 .3rem; border-top: 1px solid var(--hair); }
+.you .you-now dt { color: #55554f; }
+.you .you-now dd { white-space: nowrap; }
+.you .you-dealt { display: grid; gap: .8rem; margin-top: 1.5rem; }
+.you .you-dealt li button { display: block; width: 100%; text-align: left; color: var(--quiet); font-size: .9rem; line-height: 1.25; }
+.you .you-dealt li button:hover, .you .you-dealt li button[aria-current='true'] { color: #111; }
+.you .you-dealt-head { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-dealt svg { display: block; width: 100%; height: 12px; margin: .15rem 0 .22rem; }
+.you .you-dealt li button[aria-current='true'] svg { outline: 1px solid #111; outline-offset: 1px; }
+.you .you-dealt-gist { display: block; }
+
+/* The line of ages: the ages, a band as wide as the income and in the colour of the life score, and what happened */
+.you .you-told { min-width: 0; }
+.you .you-key { max-width: 44rem; margin-bottom: 1.6rem; font-size: 1rem; line-height: 1.45; color: #3c3c38; }
+.you .you-key .held { margin-right: .7rem; }
+.you .you-key i.thin, .you .you-key i.once { background: #111; }
+.you .you-key i.thin { width: 4px; height: .95em; vertical-align: -.12em; }
+.you .you-key i.once { width: 1.1em; height: 4px; vertical-align: .22em; }
+.you .you-line { position: relative; min-width: 0; }
+.you .you-at { position: relative; display: grid; grid-template-columns: var(--age) var(--road) var(--apart) minmax(0, 33rem); align-items: baseline; }
+.you .you-at::before, .you .you-gap::before { content: ''; position: absolute; z-index: 1; left: var(--age); top: 0; bottom: 0; border-left: 1px solid #111; }
+/* A thread from the age across its year to what is said of it. */
+.you .you-at::after { content: ''; position: absolute; left: calc(var(--age) - .45rem); top: 1.06rem; width: calc(var(--road) + var(--apart)); border-top: 1px solid #111; }
+.you .you-at.size-2::after { top: 1.22rem; }
+.you .you-at.size-3::after { top: 1.62rem; border-top-width: 2px; }
+.you svg.you-road, .you i.you-road, .you .you-was { position: absolute; left: var(--age); top: 0; height: 100%; }
+.you svg.you-road { width: var(--road); overflow: visible; }
+.you svg.you-road path { stroke: #fff; stroke-width: 1px; vector-effect: non-scaling-stroke; shape-rendering: crispEdges; }
+.you svg.you-road .was { shape-rendering: auto; fill: none; stroke: #111; stroke-width: 1.2px; stroke-dasharray: 3 3; }
+.you i.you-road, .you i.you-mark { width: calc(var(--road) * var(--wide)); }
+.you svg.you-road .mark { fill: #111; stroke: none; }
+.you i.you-mark { position: absolute; z-index: 1; left: var(--age); top: 0; height: 100%; background: #111; }
+.you i.you-mark.year { height: .5rem; }
+.you .you-first > i.you-mark { top: .5rem; height: calc(100% - .5rem); }
+.you .you-last > i.you-mark.war { height: 2.7rem; }
+.you .you-was { width: calc(var(--road) * var(--wide)); border-right: 1.2px dashed #111; }
+.you .you-first > i.you-road { top: .5rem; height: calc(100% - .5rem); }
+.you .you-first::before { top: .5rem; }
+.you .you-last::before { bottom: auto; height: 2.7rem; }
+.you .you-last > i.you-road { height: 2.7rem; }
+.you .you-age { grid-column: 1; padding-right: .85rem; text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-age b { display: block; font-weight: 500; font-size: 1.5rem; line-height: 1.4; }
+.you .you-age span { display: block; font-size: .9rem; line-height: 1.2; color: #55554f; }
+.you .size-2 .you-age b { font-size: 2.1rem; line-height: 1.15; }
+.you .size-3 .you-age b { font-size: 3.4rem; line-height: .95; letter-spacing: -.03em; }
+.you .you-income { position: absolute; left: calc(var(--age) + var(--road) * var(--wide) + .4rem); top: 1.2rem; font-size: 1rem; line-height: 1.3; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-income.within { left: auto; right: calc(100% - var(--age) - var(--road) * var(--wide) + .45rem); }
+.you .you-income.within.on-dark { color: #fff; }
+.you .size-2 .you-income { top: 1.34rem; }
+.you .size-3 .you-income { top: 1.78rem; }
+.you .you-said { grid-column: 4; font-size: 1.06rem; line-height: 1.5; text-wrap: pretty; }
+.you .you-said p + p { margin-top: .3rem; }
+.you .you-said .act { font-size: .95rem; }
+.you .you-text { font-size: 1.12rem; line-height: 1.4; }
+.you .size-2 .you-text { font-size: 1.36rem; line-height: 1.3; }
+.you .size-3 .you-text { font-size: 1.85rem; line-height: 1.18; letter-spacing: -.01em; }
+.you .you-at .you-text ~ p { color: #2e2e2b; }
+.you .you-turn { color: #55554f; }
+.you .you-ledger { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin-top: .4rem; font-size: 1rem; line-height: 1.4; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-ledger span { color: #55554f; }
+.you .you-ledger button { font: inherit; color: inherit; text-align: left; padding: .2rem 0; text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: .22em; }
+.you .you-ledger button:hover, .you .you-ledger button[aria-expanded='true'] { text-decoration-color: currentColor; }
+.you .you-base { max-width: 38rem; margin: .3rem 0 .5rem; font-size: 1rem; line-height: 1.42; color: #55554f; }
+.you .you-at:not(.you-first) .you-ledger .income { display: none; }
+.you .you-last .you-said p + p { margin-top: 1rem; }
+.you .you-last .you-said, .you .you-first .you-said { font-size: 1.18rem; line-height: 1.5; }
+.you .you-last .you-said .grey { margin-top: .3rem; font-size: 1.06rem; }
+.you .you-gap { position: relative; display: grid; align-content: center; min-height: max(1.1rem, calc(var(--years) * var(--tick))); }
+.you .you-ten { position: absolute; top: calc(100% * var(--from) / var(--years)); right: calc(100% - var(--age) + .85rem); transform: translateY(-50%); font-size: .9rem; line-height: 1; color: #55554f; font-variant-numeric: tabular-nums lining-nums; }
+/* A stretch without news is as long as its years, and longer where its sentence needs the room. */
+.you .you-gap em { max-width: 33rem; margin-left: calc(var(--age) + var(--road) + var(--apart)); padding: .5rem 0; line-height: 1.4; color: var(--quiet); }
+
+/* What became of the century after a life: the years that somebody else saw */
+.you .you-others { color: #2e2e2b; }
+.you .you-after { margin: 2.6rem 0 0 calc(var(--age) + var(--road) + var(--apart)); max-width: 33rem; padding-top: 1.1rem; border-top: 1px solid var(--hair); font-size: 1.06rem; line-height: 1.5; text-wrap: pretty; }
+.you .you-after > p:first-child { font-size: 1.18rem; }
+.you .you-after ol { margin: .9rem 0 1.1rem; }
+.you .you-after li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: baseline; padding: .4rem 0; }
+.you .you-after li b { font-weight: 500; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-after > p + p { margin-top: .4rem; }
+.you .you-short { font-size: 1.36rem; line-height: 1.45; max-width: 38rem; }
+.you .you-short p + p { margin-top: 1.1rem; font-size: 1.12rem; }
+.you .you-short .act { margin-right: .8rem; }
+
+/* Two lives on one line of years: a band with a country on either side, the ages beside it, the words outside */
+.century-main .you.pair .you-ask { font-size: clamp(1.7rem, 4vw, 3.2rem); }
+.century-main .you.pair .you-ask + .you-ask { margin-top: .12em; }
+.you .you-together { max-width: 44rem; margin-bottom: 1rem; font-size: 1.1rem; line-height: 1.42; }
+.you .you-together b { display: block; font-weight: 500; font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; }
+.you .you-together + .you-key { margin-top: 2rem; }
+.you .you-two { --half: 6.4rem; --tick: 11px; margin-top: clamp(2.2rem, 4.6vw, 3.8rem); }
+.you .you-heads { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; padding-bottom: .7rem; font-size: 1.35rem; line-height: 1.25; }
+.you .you-heads h3 { font: inherit; }
+.you .you-heads h3:first-child { text-align: right; }
+.you .you-row { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.you .you-row > div { position: relative; min-height: 2.6rem; padding-bottom: .7rem; line-height: 1.42; text-wrap: pretty; }
+.you .you-row > .left { padding-right: calc(var(--half) + 4.4rem); text-align: right; }
+.you .you-row > .right { padding-left: calc(var(--half) + 4.4rem); }
+.you .you-row div > b { position: absolute; top: 0; font-weight: 500; font-size: 2.1rem; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-row div > b.quiet { font-weight: 400; font-size: 1.3rem; line-height: 1.55; color: #55554f; }
+.you .you-row .left b { right: calc(var(--half) + .8rem); }
+.you .you-row .right b { left: calc(var(--half) + .8rem); }
+.you .you-row div p { font-size: 1.1rem; padding-top: .28rem; }
+.you .you-row .you-what { grid-column: 1 / -1; justify-self: center; max-width: 34rem; padding: .3rem 1rem .5rem; text-align: center; font-size: 1.25rem; line-height: 1.35; text-wrap: balance; }
+.you .you-row .you-what b { position: static; display: block; font-size: 1.05rem; line-height: 1.4; font-weight: 400; color: #55554f; }
+.you .you-row div p span { color: #55554f; }
+.you .you-between { position: relative; height: calc(var(--years) * var(--tick)); min-height: 1.1rem; }
+.you .you-two i.you-road, .you .you-two i.you-mark { width: calc(var(--half) * var(--wide)); }
+.you .you-two svg.you-road { width: var(--half); }
+.you .you-two .you-road.left { left: auto; right: 50%; }
+.you .you-two .you-road.right { left: 50%; }
+.you .you-row .you-road.left { right: 0; }
+.you .you-two .you-mark.left { left: auto; right: calc(var(--half) * var(--near)); }
+.you .you-two .you-mark.right { left: calc(var(--half) * var(--near)); }
+.you .you-row .you-road.right { left: 0; }
+/* Three lives: a strip for each on one scale of years, then the years. */
+.you .you-three { margin-top: clamp(2.2rem, 4.6vw, 3.8rem); }
+.you .you-strips { display: grid; gap: 1.1rem; margin-top: 1.2rem; }
+.you .you-strips h3 { font: inherit; font-size: 1.25rem; line-height: 1.3; }
+.you .you-strips div { display: grid; grid-template-columns: 1fr 1fr; padding-left: calc(100% * var(--from)); padding-right: calc(100% * var(--to)); font-variant-numeric: tabular-nums lining-nums; }
+.you .you-strips svg { grid-column: 1 / -1; grid-row: 1; display: block; width: 100%; height: 26px; margin: .25rem 0 .1rem; }
+.you .you-strips b { font-weight: 500; font-size: 1.15rem; line-height: 1.3; grid-row: 2; }
+.you .you-strips b + b { text-align: right; }
+.you .you-years { position: relative; height: 1.6rem; margin-top: .3rem; border-top: 1px solid var(--hair); color: #55554f; font-size: .95rem; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-years span { position: absolute; left: calc(100% * var(--from)); padding: .15rem 0 0 .3rem; border-left: 1px solid var(--hair); }
+.you .you-rows { max-width: 46rem; margin-top: 2rem; }
+.you .you-rows li { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: .2rem 1rem; padding: .75rem 0 .85rem; border-top: 1px solid var(--hair); }
+.you .you-rows li > b { font-weight: 500; font-size: 1.35rem; line-height: 1.25; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-rows p { font-size: 1.1rem; line-height: 1.42; text-wrap: pretty; }
+.you .you-rows .you-what { font-size: 1.22rem; line-height: 1.36; }
+.you .you-send { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid #111; font-size: 1.1rem; }
+.you .you-last .go { padding: .5rem 1.1rem .6rem; background: var(--act); color: #fff; font-size: 1.5rem; line-height: 1.2; text-align: left; text-wrap: balance; }
+.you .you-last .go:hover { background: #014a43; }
+.you .you-ages b { font-weight: 500; }
+
+/* What was taken out of the century, where it stood, and what its absence did */
+.you .you-struck .you-age b { color: #70706a; }
+.you .you-struck del, .you .you-last del { color: #70706a; text-decoration-color: var(--mark); text-decoration-thickness: .08em; }
+.you .you-without::after { display: none; }
+.you .you-without { padding-block: .9rem .6rem; }
+.you .you-without .you-said { padding: .85rem 1.1rem 1rem; background: var(--paper); border-top: 2px solid var(--mark); }
+.you .you-without .grey { display: block; font-size: 1rem; }
+.you .you-without b { display: block; margin: .15rem 0 .35rem; font-weight: 400; font-size: 2.6rem; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+.you .you-fresh .you-age b { color: var(--gain); }
+.you .you-new { color: var(--gain); font-size: .95rem; }
+.you .you-own .you-text { font-size: 1.2rem; line-height: 1.4; }
+
+/* Why */
+.you .you-why { margin: .8rem 0 .5rem; padding-left: 1.1rem; border-left: 1px solid var(--hair); font-size: .98rem; line-height: 1.45; }
+.you .you-why h3 { font-size: .84rem; font-weight: 500; color: var(--quiet); }
+.you .you-why h3:not(:first-child) { margin-top: .75rem; }
+.you .you-why ul ul { margin-left: .3rem; padding-left: .8rem; border-left: 1px solid var(--hair); }
+.you .you-why .grey { font-variant-numeric: tabular-nums lining-nums; }
+
+/* All the futures */
+.you .you-odds { margin-top: clamp(4.5rem, 10vw, 8rem); padding-top: 1.6rem; border-top: 1px solid #111; }
+.you .you-odds > p { margin: .5rem 0 1.2rem; line-height: 1.4; }
+.you .you-odds > p span { display: inline-block; }
+.you .you-odds i { display: inline-block; width: .5rem; height: .8rem; margin: 0 .15rem 0 .2rem; vertical-align: -.05rem; }
+.you .you-odds .done { fill: #111; background: #111; }
+.you .you-odds .later { fill: #a9a79b; background: #a9a79b; }
+.you .you-odds table { width: 100%; border-collapse: collapse; margin-bottom: clamp(2.6rem, 6vw, 4.2rem); font-size: 15px; line-height: 1.35; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-odds th { font-weight: 400; text-align: left; white-space: nowrap; }
+.you .you-odds :is(th, td) { padding: .34rem 0; }
+.you .you-odds th small { font-size: 12px; color: var(--quiet); }
+.you .you-odds tr :is(th, td):nth-child(n + 3) { min-width: 5rem; padding-left: 1.4rem; text-align: right; white-space: nowrap; }
+.you .you-odds thead :is(th, td) { color: var(--quiet); }
+.you .you-odds tbody tr { border-top: 1px solid var(--hair); }
+.you .you-odds .you-hundred { width: 100%; padding-left: 1.6rem; padding-right: .4rem; }
+.you .you-odds .you-hundred svg { width: 100%; fill: #e6e4db; }
+.you .you-odds svg { display: block; overflow: visible; font-size: 15px; font-family: inherit; fill: #111; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-odds svg text { paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.you .you-odds .you-head, .you .you-odds .you-soft { fill: var(--quiet); }
+.you .you-odds .you-note { fill: var(--quiet); font-size: 12px; }
+.you .you-odds .you-words { font-size: 14px; font-style: italic; }
+.you .you-odds .you-end { font-weight: 700; }
+.you .you-odds .you-area { fill: #dfddd3; }
+.you .you-odds .you-base { stroke: #111; stroke-width: 1; }
+.you .you-odds .you-cut { stroke: var(--hair); stroke-dasharray: 1 4; stroke-linecap: round; stroke-width: 1.5; }
+.you .you-odds .you-middle { fill: none; stroke: #97958a; stroke-width: 1; }
+.you .you-odds .you-own { fill: none; stroke: #111; stroke-width: 1.8; stroke-linejoin: round; }
+.you .you-odds .you-axis line { stroke: #111; }
+
+/* The lives already read */
+.you .you-past { margin-top: clamp(3rem, 7vw, 5rem); padding-top: 1.2rem; border-top-color: #111; font-size: 1.05rem; }
+
+/* The card */
+.you .you-card { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); align-items: start; gap: 1.6rem 3rem; margin-top: clamp(4.5rem, 10vw, 8rem); padding-top: 1.6rem; border-top: 1px solid #111; }
+.you .you-card canvas { width: 100%; height: auto; border: 1px solid var(--hair); }
+.you .you-card h2 + p { margin-top: .5rem; }
+.you .you-card ul { margin-top: .5rem; }
+.you .you-card li button { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .5rem; align-items: baseline; width: 100%; padding: .5rem .5rem .55rem 0; border-top: 1px solid var(--hair); text-align: left; font-size: 1.06rem; line-height: 1.38; color: #55554f; }
+.you .you-card.several li button { grid-template-columns: minmax(0, 1fr); padding-left: .8rem; }
+.you .you-card li b { font-weight: 500; font-size: 1.3rem; text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+.you .you-card li button:hover, .you .you-card li button[aria-pressed='true'] { color: #111; }
+.you .you-card li button[aria-pressed='true'] { box-shadow: inset 4px 0 0 var(--act); }
+.you .you-ways { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 1.4rem; font-size: 1.15rem; }
+.you .you-link { width: min(100%, 24rem); font: inherit; font-size: 1rem; border: 0; border-bottom: 1px solid var(--hair); background: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .you .dealt .you-at > * { animation: you-dealt .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(min(var(--at, 0), 9) * 45ms); }
+  @keyframes you-dealt { from { opacity: 0; translate: 0 .7rem; } }
+}
+@media (max-width: 1080px) {
+  .century-main .you { --road: 6.5rem; --age: 4.8rem; --apart: 1.3rem; }
+  .you .you-life { grid-template-columns: 12rem minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .century-main .you { --age: 2.95rem; --road: 2.5rem; --apart: .75rem; --tick: 10px; }
+  .you .you-gist { font-size: 1.12rem; }
+  .you .you-life { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  /* The world of the year is a strip over the text, as in the book. */
+  .you .you-beside { display: contents; }
+  .you .you-now { position: sticky; top: 3rem; z-index: 5; display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 0 .8rem; align-items: center; height: 66px; margin: 0 calc(50% - 50vw); padding: 0 calc(50vw - 50%); background: #fff; border-bottom: 1px solid var(--hair); }
+  .you .you-when { margin: 0; gap: .5rem; }
+  .you .you-when b { font-size: 1.4rem; }
+  .you .you-when span { font-size: 1.1rem; }
+  .you .you-state { margin-top: .05rem; font-size: .95rem; line-height: 1.15; }
+  .you .you-now dl { display: none; }
+  .you .you-dealt { display: none; }
+  .you .you-after { margin-left: 0; }
+  .you .you-key { margin-bottom: 1rem; }
+  .you .you-age { padding-right: .5rem; }
+  .you .you-age b { font-size: 1.4rem; }
+  .you .you-unborn .you-age b { font-size: 1.15rem; line-height: 1.8; }
+  .you .you-ten { right: calc(100% - var(--age) + .5rem); }
+  .you .size-2 .you-age b { font-size: 1.7rem; line-height: 1.38; }
+  .you .size-3 .you-age b { font-size: 2.15rem; line-height: 1.08; letter-spacing: -.04em; }
+  .you .you-at::after { left: calc(var(--age) - .3rem); }
+  .you .you-at.size-3::after { top: 1.2rem; }
+  .you .you-income { display: none; }
+  .you .you-at:not(.you-first) .you-ledger .income { display: block; }
+  .you .you-without b { font-size: 1.9rem; }
+  .you .size-3 .you-text { font-size: 1.55rem; }
+  .you .size-2 .you-text { font-size: 1.25rem; }
+  .you .you-card { grid-template-columns: minmax(0, 1fr); }
+  .you .you-two { --half: 1.75rem; --tick: 9px; }
+  .you .you-two svg.you-road .mark.war { stroke: #111; stroke-width: 1px; }
+  .you .you-heads { font-size: 1.05rem; }
+  .you .you-row > .left { padding-right: calc(var(--half) + .55rem); }
+  .you .you-row > .right { padding-left: calc(var(--half) + .55rem); }
+  .you .you-row div > b { position: static; display: block; font-size: 1.6rem; }
+  .you .you-row div > b.quiet { font-size: 1.15rem; line-height: 1.4; }
+  .you .you-row .you-what { font-size: 1.12rem; padding: .4rem 0 .6rem; }
+  .you .you-row div p { font-size: .98rem; line-height: 1.36; padding-top: .1rem; }
+  }
+@media (max-width: 760px) {
+  .you .you-odds tr { display: grid; grid-template-columns: minmax(0, 1fr) 3.6rem 3.6rem; }
+  .you .you-odds .holds tr { grid-template-columns: minmax(0, 1fr) 3.6rem 3.1rem 5rem; }
+  .you .you-odds .you-words { font-size: 13px; }
+  .you .you-odds .you-hundred { grid-row: 2; grid-column: 1 / -1; padding: 0 0 .5rem; }
+  .you .you-odds thead td:empty { display: none; }
+  .you .you-odds tbody th { padding-right: .6rem; white-space: normal; }
+  .you .you-odds th small { display: block; line-height: 1.2; }
+  .you .you-odds tbody tr { align-items: end; }
+  .you .you-odds tr :is(th, td):nth-child(n + 3) { min-width: 0; padding-left: 0; }
+}
+@media (max-width: 700px) {
+  .you .you-rows li { grid-template-columns: minmax(0, 1fr); }
+  .you .you-strips svg { height: 20px; }
+}

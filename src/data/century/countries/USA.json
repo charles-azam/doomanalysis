@@ -1,0 +1,2288 @@
+{
+  "iso3": "USA",
+  "name": "United States",
+  "asOf": "2026-12-23",
+  "summary": "The richest and best-armed state in the world is deeply split over how much its president may do alone. Donald Trump, a Republican, has governed since January 2025 largely by executive order, with mass deportations, tariffs, soldiers sent to several cities run by his opponents and, since February 2026, a war with Iran. On 3 November 2026 voters gave both houses of Congress to the Democrats, with the widest lead in votes for the House since 1974, so for two years a president with large powers will face a Congress that wants some of them back. Political violence is at a level not seen since the 1970s, most of it the work of people acting alone. Courts, elections run locally and an army that has taken no side have held so far, although federal agents seized old ballots and the Justice Department sued thirty states for their lists of voters.",
+  "government": {
+    "system": "Federal presidential republic of fifty states. The president is elected every four years (last in 2024), the House and a third of the Senate every two (last on 3 November 2026)",
+    "since": 1789,
+    "lastElection": 2024,
+    "nextElection": 2028,
+    "everyYears": 4,
+    "rules": "USA:republicans"
+  },
+  "blocs": [
+    {
+      "actor": "USA:democrats",
+      "share": 0.563,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "USA:republicans",
+      "share": 0.421,
+      "year": 2026,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "USA:presidency",
+      "name": "The presidency and the White House",
+      "short": "White House",
+      "kind": "institution",
+      "base": "The national electorate; claims to act for the country as a whole",
+      "aim": "Control the executive branch directly, deport on a large scale, tax imports and use force abroad without waiting for Congress",
+      "status": "Held since January 2025 by Donald Trump, a Republican. Commander-in-chief in the war with Iran. Can still veto the laws of the Congress that sits from 3 January 2027",
+      "since": 1789,
+      "weight": 10,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        4,
+        3,
+        37,
+        0
+      ]
+    },
+    {
+      "id": "USA:republicans",
+      "name": "Republican Party",
+      "short": "Republicans",
+      "kind": "party",
+      "base": "Voters mostly in the South, the plains and rural areas; conservative and evangelical voters first",
+      "aim": "Lower taxes, strict immigration control, conservative courts and wide powers for a Republican president",
+      "status": "Holds the White House; lost both houses of Congress on 3 November 2026 with 175 House seats and 44 senators. House members chose Jim Jordan to lead the minority",
+      "since": 1854,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 175,
+        "unit": "House seats",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "USA:democrats",
+      "name": "Democratic Party",
+      "short": "Democrats",
+      "kind": "party",
+      "base": "Voters mostly in large cities, suburbs and the coastal states, with a coalition across races",
+      "aim": "Limit the president, restrain immigration raids, protect voting rights and health coverage",
+      "status": "Won 260 House seats and, with two independents, 56 Senate seats. Takes over Congress on 3 January 2027, 30 House seats and 11 Senate votes short of the two thirds that override a veto",
+      "since": 1828,
+      "weight": 9,
+      "arms": 0,
+      "size": {
+        "value": 260,
+        "unit": "House seats",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        18
+      ]
+    },
+    {
+      "id": "USA:supreme-court",
+      "name": "Supreme Court",
+      "short": "Supreme Court",
+      "kind": "institution",
+      "base": "The Constitution, as nine judges with life tenure read it",
+      "aim": "Have the last word on the powers of the president, Congress and the states",
+      "status": "In 2026 it struck down emergency tariffs and the order against birthright citizenship and stopped a federal screening of mail ballots, but let the president dismiss the heads of most independent agencies and narrowed the Voting Rights Act",
+      "since": 1789,
+      "weight": 8,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        2,
+        16,
+        18,
+        54
+      ]
+    },
+    {
+      "id": "USA:ice",
+      "name": "Immigration and Customs Enforcement and the Border Patrol",
+      "short": "ICE and Border Patrol",
+      "kind": "institution",
+      "base": "The federal government; claims to protect citizens from illegal immigration and crime",
+      "aim": "Arrest, detain and deport people without legal status in numbers never reached before",
+      "status": "The best-funded federal police: in June 2026 Congress paid for it and the Border Patrol to the end of the president’s term. Two of its officers face state charges in Minnesota; the department calls the cases unconstitutional",
+      "since": 2003,
+      "weight": 7,
+      "arms": 2,
+      "size": {
+        "value": 75,
+        "unit": "billion dollars granted over four years",
+        "year": 2025,
+        "source": 15
+      },
+      "sources": [
+        15,
+        6,
+        14,
+        4,
+        2
+      ]
+    },
+    {
+      "id": "USA:armed-forces",
+      "name": "United States Armed Forces",
+      "short": "Armed forces",
+      "kind": "army",
+      "base": "The Constitution, to which every member swears an oath; under the civilian command of the president",
+      "aim": "Defend the country and carry out lawful orders",
+      "status": "About 1.3 million on active duty. Fighting Iran on and off since February 2026. The Army’s chief of staff and two other generals were dismissed in April 2026 without a stated reason; soldiers told to prepare for Minnesota in January 2026 were stood down",
+      "since": 1775,
+      "weight": 7,
+      "arms": 5,
+      "size": {
+        "value": 1300000,
+        "unit": "active members",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        3,
+        37,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "USA:fbi",
+      "name": "Federal Bureau of Investigation and the Justice Department",
+      "short": "FBI and Justice",
+      "kind": "institution",
+      "base": "The federal government; claims to apply the law to everyone",
+      "aim": "Investigate terrorism and federal crimes, on priorities set by the administration",
+      "status": "Investigates attacks by lone gunmen and small groups. In 2026 agents seized the 2020 ballots of Fulton County, Georgia, and the department sued thirty states for their lists of voters. Critics accuse the administration of using both against its opponents",
+      "since": 1908,
+      "weight": 5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        2,
+        8,
+        4,
+        54
+      ]
+    },
+    {
+      "id": "USA:blue-states",
+      "name": "Democratic-led state governments",
+      "short": "Democratic-led states",
+      "kind": "regional government",
+      "base": "Voters of states such as California, Illinois, Minnesota, New Jersey and New York",
+      "aim": "Keep federal agents and troops out of their cities and keep their own rules on immigration, abortion and climate",
+      "status": "Sue the administration, limit cooperation with ICE and, in Minnesota, prosecute federal officers. Six more governorships won in 2026, Texas, Ohio and Georgia among them, put three quarters of the population under Democratic governors",
+      "since": null,
+      "weight": 8,
+      "arms": 1,
+      "size": {
+        "value": 30,
+        "unit": "governorships of 50 after the election",
+        "year": 2026,
+        "source": 55
+      },
+      "sources": [
+        13,
+        14,
+        38,
+        6,
+        55
+      ]
+    },
+    {
+      "id": "USA:red-states",
+      "name": "Republican-led state governments",
+      "short": "Republican-led states",
+      "kind": "regional government",
+      "base": "Voters of states such as Florida, Tennessee, Louisiana and Alabama",
+      "aim": "Support federal deportations, restrict abortion and draw electoral maps that keep Republican majorities",
+      "status": "Sent National Guard troops to Washington and received others at home; several redrew their congressional maps in 2026. Lost six governorships in November",
+      "since": null,
+      "weight": 8,
+      "arms": 1,
+      "size": {
+        "value": 20,
+        "unit": "governorships of 50 after the election",
+        "year": 2026,
+        "source": 55
+      },
+      "sources": [
+        5,
+        19,
+        16,
+        55
+      ]
+    },
+    {
+      "id": "USA:no-kings",
+      "name": "50501 and the No Kings coalition",
+      "short": "No Kings",
+      "kind": "movement",
+      "base": "Opponents of the administration in every state, most of them outside any party organisation",
+      "aim": "Peaceful mass protest against what it calls one-man rule, and against deportations and the Iran war",
+      "status": "Its third day of action, on 28 March 2026, had more than 2,400 demonstrations, the most in one day since ACLED began counting in 2020. Over 99% of them were peaceful",
+      "since": 2025,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 8000000,
+        "unit": "marchers on one day, by the organisers’ count",
+        "year": 2026,
+        "source": 52
+      },
+      "sources": [
+        7,
+        9,
+        12,
+        52
+      ]
+    },
+    {
+      "id": "USA:dsa",
+      "name": "Democratic Socialists of America",
+      "short": "Democratic Socialists",
+      "kind": "movement",
+      "base": "Left-wing activists, mostly in large cities; works mainly inside Democratic primaries",
+      "aim": "Public housing and health care, stronger unions, and the abolition of ICE",
+      "status": "The largest socialist organisation in the country’s history by membership. One member is mayor of New York, two were elected in 2026 as mayors of Los Angeles and Washington, and several more won seats in the House",
+      "since": 1982,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 130000,
+        "unit": "members",
+        "year": 2026,
+        "source": 25
+      },
+      "sources": [
+        25
+      ]
+    },
+    {
+      "id": "USA:unions",
+      "name": "United Auto Workers and allied unions",
+      "short": "Auto workers and unions",
+      "kind": "union or business",
+      "base": "Car workers and, by its appeal, all organised labour: 14.7 million union members, one worker in ten",
+      "aim": "Higher pay, pensions, a say over automation, and one common strike date",
+      "status": "Has asked other unions to end their contracts around 30 April 2028 and strike together on May Day",
+      "since": 1935,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 14700000,
+        "unit": "union members in the country, all unions",
+        "year": 2025,
+        "source": 26
+      },
+      "sources": [
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "id": "USA:ai-companies",
+      "name": "The large artificial intelligence companies",
+      "short": "AI companies",
+      "kind": "union or business",
+      "base": "Shareholders of firms such as Nvidia, Microsoft, Google, Meta, OpenAI and Anthropic",
+      "aim": "Build data centres and more capable models quickly, under few and uniform rules",
+      "status": "Their investment lifts national growth. Four state attorneys general sued nine American and Chinese firms in December 2026 to impose safety checks",
+      "since": null,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        29,
+        2,
+        10
+      ]
+    },
+    {
+      "id": "USA:data-centre-opponents",
+      "name": "Local committees against data centres",
+      "short": "Data centre opponents",
+      "kind": "community organisation",
+      "base": "Residents of both parties worried about power bills, water, noise and land, often in rural areas",
+      "aim": "Stop or tax new data centres near their homes",
+      "status": "About 75 demonstrations in the first four months of 2026; voters in Festus, Missouri, removed four councillors over one project; New York State has a moratorium",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        10,
+        2,
+        65
+      ]
+    },
+    {
+      "id": "USA:catholic-bishops",
+      "name": "United States Conference of Catholic Bishops",
+      "short": "Catholic bishops",
+      "kind": "religious body",
+      "base": "The Catholic Church in the country, whose parishes include many immigrants",
+      "aim": "Oppose both abortion and what it calls indiscriminate mass deportation",
+      "status": "Condemned the plan for detention centres of 7,000 to 10,000 people each",
+      "since": 2001,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        22,
+        63
+      ]
+    },
+    {
+      "id": "USA:southern-baptists",
+      "name": "Southern Baptist Convention",
+      "short": "Southern Baptists",
+      "kind": "religious body",
+      "base": "Evangelical churches, strongest in the South",
+      "aim": "Keep abortion illegal and give conservative Christian morals a larger place in public life",
+      "status": "The largest Protestant denomination in the country, though it has been losing members since 2006",
+      "since": 1845,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 12331954,
+        "unit": "members",
+        "year": 2025,
+        "source": 21
+      },
+      "sources": [
+        21,
+        20
+      ]
+    },
+    {
+      "id": "USA:naacp",
+      "name": "NAACP and allied voting-rights groups",
+      "short": "NAACP",
+      "kind": "community organisation",
+      "base": "Claims to speak for Black Americans and for minority voters",
+      "aim": "Restore federal protection of minority voters and fight electoral maps that dilute them",
+      "status": "In April 2026 the Supreme Court weakened its main legal tool, the Voting Rights Act; it now relies more on turnout and state law",
+      "since": 1909,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        17,
+        16
+      ]
+    },
+    {
+      "id": "USA:proud-boys",
+      "name": "Proud Boys",
+      "short": "Proud Boys",
+      "kind": "armed group",
+      "base": "Far-right activists organised in local chapters; calls itself “Western chauvinist”",
+      "aim": "Confront the left in the street and support Donald Trump",
+      "status": "Its leaders, convicted for the attack on the Capitol, received clemency in January 2025, and its leader joined a small counter-demonstration in Dallas in March 2026. Extremist groups as a whole were less active in 2025 than in any year since the count began in 2020",
+      "since": 2016,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        23,
+        9,
+        52
+      ]
+    },
+    {
+      "id": "USA:oath-keepers",
+      "name": "Oath Keepers",
+      "short": "Oath Keepers",
+      "kind": "armed group",
+      "base": "Says it speaks for veterans and police officers faithful to the Constitution",
+      "aim": "Rebuild an armed national network that would resist governments it judges unconstitutional",
+      "status": "Dissolved after its founder was sentenced in 2023; he announced its return in November 2025 and joined a counter-demonstration in Dallas in March 2026. Its real size is unknown",
+      "since": 2009,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        24,
+        9,
+        52
+      ]
+    },
+    {
+      "id": "USA:antifa",
+      "name": "Anti-fascist and black bloc networks",
+      "short": "Anti-fascist networks",
+      "kind": "movement",
+      "base": "Local far-left circles without a national organisation",
+      "aim": "Stop far-right gatherings and immigration raids by physical confrontation",
+      "status": "Named a domestic terrorist group by the administration in September 2025. Black bloc protesters blocked ICE vehicles in Newark in 2026",
+      "since": null,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        8,
+        7,
+        5
+      ]
+    },
+    {
+      "id": "USA:texas-nationalists",
+      "name": "Texas Nationalist Movement",
+      "short": "Texas Nationalists",
+      "kind": "movement",
+      "base": "Texans who want the state to leave the Union, most of them Republican voters",
+      "aim": "Hold a referendum on the independence of Texas",
+      "status": "Wrote to the Democratic governor-elect in November 2026 asking for a vote. No referendum bill has passed",
+      "since": 2005,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        35,
+        34,
+        62
+      ]
+    },
+    {
+      "id": "USA:lower-basin",
+      "name": "Lower Basin states: Arizona, California and Nevada",
+      "short": "Lower Basin states",
+      "kind": "regional government",
+      "base": "Cities and farms that draw on Lake Mead, from Phoenix and Las Vegas to Los Angeles and the Imperial Valley",
+      "aim": "Share the cuts with the states upstream",
+      "status": "Close to a two-year agreement among themselves on cuts; Nevada is suing over the federal ten-year plan",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        32,
+        33,
+        64
+      ]
+    },
+    {
+      "id": "USA:upper-basin",
+      "name": "Upper Basin states: Colorado, New Mexico, Utah and Wyoming",
+      "short": "Upper Basin states",
+      "kind": "regional government",
+      "base": "Ranches, farms and towns upstream of Lake Powell",
+      "aim": "Keep the right to use river water they were promised and never fully took",
+      "status": "The federal rules for 2027 and 2028 order cuts in the states downstream only. A pact between the two halves of the river is still missing",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        32,
+        60,
+        64
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "USA:one-man-power",
+      "title": "How much one president may decide alone",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The White House and congressional Republicans",
+          "actors": [
+            "USA:presidency",
+            "USA:republicans"
+          ]
+        },
+        {
+          "name": "Democrats in Congress and the No Kings coalition",
+          "actors": [
+            "USA:democrats",
+            "USA:no-kings"
+          ]
+        }
+      ],
+      "about": "Whether a president may dismiss officials, impose tariffs, direct prosecutions, reach into the running of elections and go to war on his own authority. The Supreme Court has given ground on some of it and refused the rest. From January 2027 the president faces a Congress held by the other party, and the presidential election of 2028 decides who inherits the powers.",
+      "regions": [
+        "Washington, D.C.",
+        "Swing states",
+        "Large cities"
+      ],
+      "since": 2017,
+      "rung": 2,
+      "trend": "steady",
+      "precedents": [
+        {
+          "year": 2021,
+          "what": "A crowd of Trump supporters stormed the Capitol to stop the count of the 2020 election",
+          "source": 3
+        },
+        {
+          "year": 2025,
+          "what": "Hands Off and No Kings protests in all fifty states, the most demonstrations since 2020",
+          "source": 9
+        },
+        {
+          "year": 2026,
+          "what": "Federal agents seized about 600 boxes of ballots and records of the 2020 election in Fulton County, Georgia, and the Justice Department sued thirty states for their lists of voters",
+          "source": 54
+        },
+        {
+          "year": 2026,
+          "what": "The third No Kings day brought more than 2,400 demonstrations, the most ACLED has counted in one day",
+          "source": 52
+        },
+        {
+          "year": 2026,
+          "what": "Both houses overrode a veto, by 415 to 5 and 98 to 1, to have more of the Epstein files published",
+          "source": 2
+        },
+        {
+          "year": 2026,
+          "what": "The Senate failed to advance the yearly defence law for the first time in 65 years, over limits on the war with Iran",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "A presidential election whose result is contested, or votes that federal agents seize before they are counted",
+        "Impeachment, or an open refusal to obey a court",
+        "A budget shutdown that lasts for months",
+        "A failed or successful assassination"
+      ],
+      "restraints": [
+        "Elections are run by thousands of counties, not by Washington",
+        "The Supreme Court ruled against the president on tariffs, on citizenship by birth and on screening mail ballots",
+        "The armed forces have taken no side between the parties",
+        "Republicans lost Congress in 2026 and prepared to hand it over"
+      ],
+      "settlement": "New laws on emergency powers, war powers and election certification, voted by both parties because each fears the other in office",
+      "rupture": "Two people claim to have won the presidency, and parts of the state obey one and parts the other",
+      "share": 0.28,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.45,
+            "repress": 0.15,
+            "split": 0.1
+          },
+          "high": {
+            "bargain": 0.12,
+            "campaign": 0.33,
+            "repress": 0.4,
+            "split": 0.12,
+            "settle": 0.03
+          },
+          "because": "Governs by decree and sent troops to cities run by opponents in 2025. When the Supreme Court struck down his tariffs in 2026, the president imposed others under other laws; he gave up some of the deployments. Republicans in Congress seldom break ranks, though nearly all did over the Epstein files."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.45,
+            "protest": 0.15,
+            "split": 0.05
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.33,
+            "protest": 0.42,
+            "split": 0.05
+          },
+          "because": "Uses lawsuits, elections, shutdowns and very large marches, almost all of them peaceful in 2025 and 2026."
+        }
+      ],
+      "sources": [
+        4,
+        2,
+        18,
+        9,
+        0,
+        54,
+        52
+      ],
+      "backers": []
+    },
+    {
+      "id": "USA:federal-agents",
+      "title": "Federal agents in states that do not want them",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The White House, ICE and the Republican-led states",
+          "actors": [
+            "USA:presidency",
+            "USA:ice",
+            "USA:red-states"
+          ]
+        },
+        {
+          "name": "Democratic-led states and those who march with them",
+          "actors": [
+            "USA:blue-states",
+            "USA:no-kings",
+            "USA:catholic-bishops"
+          ]
+        }
+      ],
+      "about": "Mass deportation is carried out by federal agents in cities whose governors and mayors oppose it. Agents have shot citizens and immigrants. States answer with lawsuits, limits on cooperation and criminal charges against federal officers. Both sides have armed police, and both say the Constitution is theirs.",
+      "regions": [
+        "Minnesota",
+        "California",
+        "Illinois",
+        "New Jersey",
+        "Oregon",
+        "Washington, D.C."
+      ],
+      "since": 2017,
+      "rung": 3,
+      "trend": "steady",
+      "precedents": [
+        {
+          "year": 1861,
+          "what": "Eleven southern states left the Union to keep slavery, and the Civil War began",
+          "source": 3
+        },
+        {
+          "year": 1962,
+          "what": "Federal marshals faced riots at the University of Mississippi when they enforced the admission of a Black student; at least two people were killed",
+          "source": 13
+        },
+        {
+          "year": 2025,
+          "what": "The president sent the National Guard and Marines to Los Angeles against the governor’s will; a judge ruled it illegal",
+          "source": 5
+        },
+        {
+          "year": 2026,
+          "what": "Agents killed two citizens in Minneapolis during protests against raids; tens of thousands marched and hundreds of businesses closed",
+          "source": 7
+        },
+        {
+          "year": 2026,
+          "what": "Immigration officers shot dead two drivers they had pulled over, in Texas and in Maine; an order to stop most such checks lasted one day",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "Agents kill another citizen on camera",
+        "State police arrest a federal officer on duty",
+        "The Insurrection Act is used against a state",
+        "A governor and the president both give orders to the same National Guard"
+      ],
+      "restraints": [
+        "The Supreme Court refused the deployment of the Guard in Chicago",
+        "Guard troops left Los Angeles, Portland and Chicago in January 2026",
+        "A Congress of the other party can hold hearings and refuse new money from 2027, though the deportation force is already paid until the end of the term",
+        "States and Washington need each other’s money and police every day"
+      ],
+      "settlement": "An immigration law that legalises long-settled residents, funds judges and sets rules for raids, warrants and masks",
+      "rupture": "State and federal officers point their guns at each other and a governor tells the National Guard to ignore the president",
+      "share": 0.25,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.2,
+            "campaign": 0.35,
+            "repress": 0.42,
+            "settle": 0.03
+          },
+          "high": {
+            "bargain": 0.1,
+            "campaign": 0.18,
+            "repress": 0.62,
+            "arm": 0.07,
+            "settle": 0.03
+          },
+          "because": "Answers resistance with more agents, as in Los Angeles, Chicago and Minneapolis, and withdraws when courts and opinion turn, as it did in all three."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.34,
+            "campaign": 0.4,
+            "protest": 0.23,
+            "settle": 0.03
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.3,
+            "protest": 0.45,
+            "arm": 0.02,
+            "settle": 0.03
+          },
+          "because": "Governors go to court, prosecutors charge officers, and crowds film and block the raids. Fewer than one in a hundred of these protests turned violent in 2025."
+        }
+      ],
+      "sources": [
+        5,
+        6,
+        7,
+        13,
+        14,
+        9,
+        22,
+        2
+      ],
+      "backers": []
+    },
+    {
+      "id": "USA:armed-fringes",
+      "title": "Lone gunmen, militias and the state",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Far-right armed groups",
+          "actors": [
+            "USA:proud-boys",
+            "USA:oath-keepers"
+          ]
+        },
+        {
+          "name": "Anti-fascist and black bloc networks",
+          "actors": [
+            "USA:antifa"
+          ]
+        },
+        {
+          "name": "Federal and state police",
+          "actors": [
+            "USA:fbi",
+            "USA:blue-states",
+            "USA:red-states"
+          ]
+        }
+      ],
+      "about": "Attacks on politicians, judges and officials have grown since 2016, from the left as well as the right. Most are the work of one person with a gun and no organisation. The militias are weaker than in 2021 but their leaders are free again, and weapons are easy to buy.",
+      "regions": [
+        "Nationwide",
+        "Texas",
+        "Arizona",
+        "Pacific Northwest"
+      ],
+      "since": 1995,
+      "rung": 3,
+      "trend": "rising",
+      "precedents": [
+        {
+          "year": 1970,
+          "what": "The Weather Underground and similar groups set off hundreds of small bombs during the decade",
+          "source": 8
+        },
+        {
+          "year": 1995,
+          "what": "A bomb in Oklahoma City killed 168 people",
+          "source": 8
+        },
+        {
+          "year": 2025,
+          "what": "Shootings of Minnesota legislators and their spouses, and the assassination of the activist Charlie Kirk",
+          "source": 8
+        },
+        {
+          "year": 2026,
+          "what": "Two teenagers with neo-Nazi symbols on their weapons killed three people at a mosque in San Diego",
+          "source": 53
+        },
+        {
+          "year": 2026,
+          "what": "A gunman tried to reach the president at the White House correspondents’ dinner",
+          "source": 10
+        }
+      ],
+      "triggers": [
+        "The murder of a national leader",
+        "A disputed election",
+        "Clashes between armed demonstrators",
+        "A violent police raid on a rural compound"
+      ],
+      "restraints": [
+        "Extremist groups took part in fewer events in 2025 than in any year since the count began in 2020",
+        "Lone attackers do not make an army",
+        "The FBI and local police watch the groups closely",
+        "About 97% of demonstrations in 2025 saw no violence or police intervention"
+      ],
+      "settlement": "Both parties condemn violence by their own side, and states agree on laws that take guns from people who make threats",
+      "rupture": "A cycle of assassinations and reprisals, with militias guarding rallies and polling places",
+      "share": 0.22,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.45,
+            "protest": 0.3,
+            "split": 0.2,
+            "arm": 0.05
+          },
+          "high": {
+            "campaign": 0.25,
+            "protest": 0.35,
+            "split": 0.12,
+            "arm": 0.2,
+            "fight": 0.08
+          },
+          "because": "Provided the organised core of the attack on the Capitol in 2021, then broke up under prosecution. Pardons brought few of them back to the street in 2025."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.4,
+            "protest": 0.55,
+            "split": 0.05
+          },
+          "high": {
+            "campaign": 0.2,
+            "protest": 0.69,
+            "arm": 0.03,
+            "fight": 0.08
+          },
+          "because": "Appears at far-right rallies and detention centres, blocks vehicles and fights with police, and has no structure that could wage a campaign."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.35,
+            "repress": 0.35
+          },
+          "high": {
+            "bargain": 0.15,
+            "campaign": 0.2,
+            "repress": 0.65
+          },
+          "because": "Prosecuted more than 1,500 people for the attack on the Capitol; the next administration released them and named “antifa” a terrorist group instead."
+        }
+      ],
+      "sources": [
+        8,
+        11,
+        9,
+        10,
+        12,
+        24,
+        53
+      ],
+      "backers": []
+    },
+    {
+      "id": "USA:maps-and-race",
+      "title": "Race, electoral maps and the right to vote",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Republican-led southern states",
+          "actors": [
+            "USA:red-states",
+            "USA:republicans"
+          ]
+        },
+        {
+          "name": "Voting-rights groups and Democrats",
+          "actors": [
+            "USA:naacp",
+            "USA:democrats"
+          ]
+        }
+      ],
+      "about": "In April 2026 the Supreme Court narrowed the law that had protected minority voters since the 1960s. Six southern states redrew their maps within months and removed districts where minority voters were a majority. Black turnout rose sharply, and in four of the six states Republicans gained less than they had planned. Democratic states redraw maps too, and more states are expected to before 2028.",
+      "regions": [
+        "Louisiana",
+        "Alabama",
+        "Mississippi",
+        "Georgia",
+        "Texas",
+        "Florida"
+      ],
+      "since": 1870,
+      "rung": 1,
+      "trend": "rising",
+      "precedents": [
+        {
+          "year": 1921,
+          "what": "A white mob destroyed the Black district of Greenwood in Tulsa; estimates of the dead run from 39 to 300",
+          "source": 8
+        },
+        {
+          "year": 1963,
+          "what": "The March on Washington asked for civil rights and jobs",
+          "source": 3
+        },
+        {
+          "year": 2020,
+          "what": "The Black Lives Matter protests: ACLED counted more demonstrations that year than in any of the five that followed",
+          "source": 9
+        },
+        {
+          "year": 2026,
+          "what": "Mississippi elected its first Black senator since 1874",
+          "source": 2
+        },
+        {
+          "year": 2026,
+          "what": "A judge disqualified a Democrat who had won a seat in the Georgia House, which cut his party’s majority to 91 against 89; he has appealed",
+          "source": 56
+        }
+      ],
+      "triggers": [
+        "New maps before the elections of 2028",
+        "A state that refuses to seat an elected official",
+        "A police killing filmed in full",
+        "The end of what remains of the Voting Rights Act"
+      ],
+      "restraints": [
+        "High turnout still wins seats, as in Mississippi in 2026",
+        "Independent commissions draw the maps in several states",
+        "Courts in some states apply their own constitutions"
+      ],
+      "settlement": "A federal law that gives every state an independent commission and the same rules for drawing districts",
+      "rupture": "Whole regions stop recognising the majority in Congress as fairly elected",
+      "share": 0.12,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.25,
+            "campaign": 0.65,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.12,
+            "campaign": 0.68,
+            "repress": 0.18,
+            "settle": 0.02
+          },
+          "because": "Redrew maps as soon as the court allowed it, without waiting for the next census."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.25,
+            "campaign": 0.6,
+            "protest": 0.15
+          },
+          "high": {
+            "bargain": 0.12,
+            "campaign": 0.5,
+            "protest": 0.38
+          },
+          "because": "Sues, registers voters and marches; since 1909 the NAACP has worked by law and pressure, not by force."
+        }
+      ],
+      "sources": [
+        16,
+        2,
+        17,
+        0,
+        53,
+        56
+      ],
+      "backers": []
+    },
+    {
+      "id": "USA:machines-and-work",
+      "title": "Who gains from the machines",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Unions, socialists and neighbours of data centres",
+          "actors": [
+            "USA:unions",
+            "USA:dsa",
+            "USA:data-centre-opponents"
+          ]
+        },
+        {
+          "name": "The large AI companies",
+          "actors": [
+            "USA:ai-companies"
+          ]
+        }
+      ],
+      "about": "Investment in artificial intelligence drives growth and share prices. Its costs land on towns that must supply power and water, and on workers who fear for their jobs. Wealth is among the most unequal of the rich countries. The quarrel cuts across both parties.",
+      "regions": [
+        "Virginia",
+        "Texas",
+        "Michigan",
+        "Indiana",
+        "New York",
+        "California"
+      ],
+      "since": 2023,
+      "rung": 2,
+      "trend": "rising",
+      "precedents": [
+        {
+          "year": 2023,
+          "what": "The car workers’ union struck all three Detroit companies at once and won",
+          "source": 28
+        },
+        {
+          "year": 2024,
+          "what": "The head of a large health insurer was shot dead in New York, an attack described as politically motivated",
+          "source": 8
+        },
+        {
+          "year": 2026,
+          "what": "A gunman fired 13 shots at the home of an Indianapolis councillor and left a note against data centres",
+          "source": 10
+        }
+      ],
+      "triggers": [
+        "A sudden wave of office lay-offs",
+        "Power cuts or high bills blamed on data centres",
+        "A crash of technology shares paid for by pensions",
+        "The common strike date of May 2028"
+      ],
+      "restraints": [
+        "The economy grew at an annual rate of 3.4% in the summer of 2026",
+        "Only 5.9% of private employees belong to a union",
+        "States can stop projects by law",
+        "Many workers hold shares through their pensions"
+      ],
+      "settlement": "A tax on computing or its profits that pays for wages, power lines and retraining",
+      "rupture": "Strikes and sabotage close plants and data centres, and companies hire their own guards",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.35,
+            "protest": 0.25
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.25,
+            "protest": 0.53,
+            "fight": 0.02
+          },
+          "because": "Strikes when contracts end, packs town meetings and votes councillors out. Violence has come from isolated people."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.45,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.4,
+            "repress": 0.1,
+            "settle": 0.1
+          },
+          "because": "Lobbies, funds campaigns, promises jobs and pays for power lines; moves the project to the next county when refused."
+        }
+      ],
+      "sources": [
+        10,
+        29,
+        26,
+        3,
+        2,
+        28,
+        8,
+        65
+      ],
+      "backers": []
+    },
+    {
+      "id": "USA:faith-and-law",
+      "title": "Abortion, schools and a Christian nation",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Southern Baptists and Republican-led states",
+          "actors": [
+            "USA:southern-baptists",
+            "USA:red-states"
+          ]
+        },
+        {
+          "name": "Democratic-led states and Democrats",
+          "actors": [
+            "USA:blue-states",
+            "USA:democrats"
+          ]
+        }
+      ],
+      "about": "Since 2022 each state decides whether abortion is legal; thirteen ban it. Texas and Louisiana require the Ten Commandments in classrooms, and the Supreme Court let the laws stand in December 2026. About a third of Americans agree with most ideas of Christian nationalism; two thirds do not.",
+      "regions": [
+        "Texas",
+        "Louisiana",
+        "Tennessee",
+        "Oklahoma",
+        "California",
+        "New York"
+      ],
+      "since": 1973,
+      "rung": 1,
+      "trend": "steady",
+      "precedents": [
+        {
+          "year": 2022,
+          "what": "The Supreme Court ended the constitutional right to abortion",
+          "source": 19
+        },
+        {
+          "year": 2026,
+          "what": "The Supreme Court left in place state laws that put the Ten Commandments in public classrooms",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "A national ban or a national right voted by Congress",
+        "A state that prosecutes a doctor in another state",
+        "A new vacancy on the Supreme Court"
+      ],
+      "restraints": [
+        "Each side already has its own laws in its own states",
+        "People travel or order pills",
+        "Support for Christian nationalism has barely moved since it was first measured in 2022"
+      ],
+      "settlement": "States keep different laws and agree in a compact not to prosecute one another’s residents and doctors",
+      "rupture": "States refuse to extradite, block one another’s court rulings and arrest travellers",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.2,
+            "campaign": 0.75,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.1,
+            "campaign": 0.68,
+            "protest": 0.08,
+            "repress": 0.14
+          },
+          "because": "Works through elections, state laws and judges, with fifty years of patience."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.2,
+            "campaign": 0.7,
+            "protest": 0.1
+          },
+          "high": {
+            "bargain": 0.1,
+            "campaign": 0.6,
+            "protest": 0.3
+          },
+          "because": "Writes abortion rights into state laws, shields its doctors and turns each court defeat into an election theme."
+        }
+      ],
+      "sources": [
+        19,
+        20,
+        2,
+        21
+      ],
+      "backers": []
+    },
+    {
+      "id": "USA:colorado-river",
+      "title": "The water of the Colorado River",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Lower Basin: Arizona, California, Nevada",
+          "actors": [
+            "USA:lower-basin"
+          ]
+        },
+        {
+          "name": "Upper Basin: Colorado, New Mexico, Utah, Wyoming",
+          "actors": [
+            "USA:upper-basin"
+          ]
+        }
+      ],
+      "about": "Forty million people and millions of acres of farmland depend on a river that carries less water than was promised to them. Lakes Powell and Mead together hold less than at any time since Powell began to fill in 1963. The seven states failed to agree, so Washington set the rules in August 2026. Thirty Native nations live in the basin; the compact of 1922 left their rights unsettled, and twelve are still trying to have theirs recognised in full.",
+      "regions": [
+        "Arizona",
+        "California",
+        "Nevada",
+        "Colorado",
+        "Utah",
+        "New Mexico",
+        "Wyoming"
+      ],
+      "since": 1922,
+      "rung": 1,
+      "trend": "rising",
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "The federal government imposed rules for 2027 and 2028 after the states failed to agree",
+          "source": 32
+        },
+        {
+          "year": 2026,
+          "what": "Nevada sued to overturn the federal plan for the next ten years",
+          "source": 33
+        }
+      ],
+      "triggers": [
+        "Lake Powell falls too low for its turbines",
+        "A state closes a canal or refuses a federal order",
+        "The first city to run short"
+      ],
+      "restraints": [
+        "The federal government owns the dams",
+        "Farms can be paid to leave fields dry",
+        "Southern California offered large cuts in December 2026"
+      ],
+      "settlement": "A new compact that shares the water that exists, tribes included, and pays farmers to use less",
+      "rupture": "The Supreme Court divides the river state by state, and cities cut off farms by order",
+      "share": 0.01,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.25,
+            "settle": 0.15
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.4,
+            "protest": 0.05,
+            "settle": 0.1
+          },
+          "because": "Accepts cuts late, in exchange for money, as in 2023 and again in December 2026, while Nevada fights the federal ten-year plan in court."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.35,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.52,
+            "settle": 0.08
+          },
+          "because": "Bound by the compact to let a fixed amount flow downstream, it guards its unused share and joined no agreement on cuts in 2026."
+        }
+      ],
+      "sources": [
+        32,
+        33,
+        60,
+        64
+      ],
+      "backers": []
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "IRN",
+      "about": "At war since 28 February 2026: air strikes, a naval blockade and a fight over the Strait of Hormuz. A ceasefire collapsed in July; in December each side still struck at the other’s forces, and no peace is signed",
+      "rung": 5,
+      "trend": "steady",
+      "source": 37
+    },
+    {
+      "iso3": "CHN",
+      "about": "Trade, advanced chips and Taiwan. The leaders met in Beijing, Washington and Shenzhen in 2026, but in September they prolonged their trade truce by only two months",
+      "rung": 1,
+      "trend": "steady",
+      "source": 2
+    },
+    {
+      "iso3": "RUS",
+      "about": "Ukraine, sanctions, and nuclear weapons without limits since the New START treaty expired in February 2026, while the two presidents negotiate",
+      "rung": 1,
+      "trend": "easing",
+      "source": 2
+    },
+    {
+      "iso3": "CUB",
+      "about": "A blockade of the island’s fuel since early 2026 and, in December, a reported demand that its leaders go into exile or risk an attack. Five people on a boat from the United States died in a shoot-out with Cuban guards in February",
+      "rung": 3,
+      "trend": "rising",
+      "source": 58
+    },
+    {
+      "iso3": "VEN",
+      "about": "American forces bombed the country and seized its president in January 2026; the acting president in Caracas now works with Washington, which claims a say over much of the oil",
+      "rung": 1,
+      "trend": "easing",
+      "source": 2
+    },
+    {
+      "iso3": "YEM",
+      "fighter": "YEM:houthis",
+      "about": "The Houthi movement, an ally of Iran, which American forces bombed in 2025 until it agreed to spare their ships. In 2026 Washington refused to join Saudi strikes on it but gave the Saudi army intelligence",
+      "rung": 2,
+      "trend": "steady",
+      "source": 59
+    },
+    {
+      "iso3": "CAN",
+      "about": "Tariffs of 50% since August 2026 on about 20 billion dollars of Canadian goods, which Ottawa has matched, and American bans on some Canadian products",
+      "rung": 1,
+      "trend": "rising",
+      "source": 57
+    },
+    {
+      "iso3": "DNK",
+      "about": "Threats to take Greenland, ended for now by an agreement of September 2026 that recognises Danish sovereignty and allows more American bases",
+      "rung": 1,
+      "trend": "easing",
+      "source": 2
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.3,
+    "coup": 0.95,
+    "autocracy": 1.25,
+    "growth": 1.12,
+    "because": "Among rich democracies this one has by far the most guns, a rising number of attacks on politicians and a president who tried to stop a transfer of power in 2021; federal and state officials now confront each other in court. Presidential power has grown and watchdogs have been dismissed. Against that, the governing party lost the elections of 2026 heavily and is handing over Congress, courts blocked tariffs, troop deployments and the screening of ballots, and the army has never tried to rule. Growth has long outrun other rich countries, helped by energy, capital and technology, and is held back by debt."
+  },
+  "economy": {
+    "engines": [
+      "Artificial intelligence, chips and software: business investment grew at an annual rate of 12.7% in the summer of 2026",
+      "Household spending, the largest consumer market in the world",
+      "Oil and gas: the largest exporter of oil in 2026",
+      "Finance and the dollar",
+      "Universities, medicine and research",
+      "Farming on a continental scale"
+    ],
+    "weakSpots": [
+      "Federal debt held by the public at about 100% of a year’s output, heading for 120% by 2036",
+      "Prices and interest rates rising again because of tariffs and the war with Iran",
+      "Share prices that depend on a few technology companies",
+      "Very unequal wealth and costly health care",
+      "Water in the West, storms and rising seas in the South",
+      "Fewer immigrants and an ageing population"
+    ]
+  },
+  "threads": [
+    {
+      "id": "USA:popular-vote",
+      "title": "The most votes win the presidency",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The compact reaches 270 electors: the candidate with the most votes now wins the White House",
+      "aside": "Diners in the swing states reported a sharp fall in senators ordering pie.",
+      "earliest": 2028,
+      "latest": 2042,
+      "chance": 0.25,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Eighteen states and Washington, D.C., with 222 of the 270 electors needed, have joined the compact. Democrats gained full control of five more states in 2026.",
+      "sources": [
+        38
+      ]
+    },
+    {
+      "id": "USA:social-security",
+      "title": "The pension fund runs dry",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Congress saves Social Security days before the pension cheques were due to shrink",
+      "aside": "The date had been printed in official reports for so long that several members took it for part of the letterhead.",
+      "earliest": 2031,
+      "latest": 2034,
+      "chance": 0.8,
+      "needs": [],
+      "stops": [],
+      "today": "The Congressional Budget Office expects the Social Security retirement fund to run out in 2032, which would cut benefits automatically.",
+      "sources": [
+        30
+      ]
+    },
+    {
+      "id": "USA:moon",
+      "title": "Back on the Moon",
+      "kind": "science",
+      "tone": "good",
+      "headline": "Americans walk on the Moon again",
+      "aside": "It was filmed from every angle in perfect resolution and convinced exactly as many doubters as the first time.",
+      "earliest": 2028,
+      "latest": 2036,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [],
+      "before": [
+        "moon-base"
+      ],
+      "today": "Artemis II flew around the Moon in April 2026. NASA plans the first landing for 2028.",
+      "sources": [
+        39
+      ]
+    },
+    {
+      "id": "USA:may-day",
+      "title": "The May Day strike",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Car plants, ports and schools stop together in the largest strike in living memory",
+      "aside": "May Day began in Chicago, went round the world, and took well over a century to clear customs on the way back.",
+      "earliest": 2028,
+      "latest": 2033,
+      "chance": 0.12,
+      "needs": [],
+      "stops": [],
+      "today": "The United Auto Workers have asked all unions to end their contracts around 30 April 2028 and strike together.",
+      "sources": [
+        27,
+        28
+      ]
+    },
+    {
+      "id": "USA:river-compact",
+      "title": "A new deal for the Colorado",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Seven states sign a compact for the river they have, not the one they were promised",
+      "aside": "The compact of 1922 had divided more water than the river held; its successor opened, cautiously, with a subtraction.",
+      "earliest": 2027,
+      "latest": 2040,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "The seven states failed to agree in 2026 and Washington now sets the rules two years at a time, with both great reservoirs at record lows.",
+      "sources": [
+        32,
+        33
+      ]
+    },
+    {
+      "id": "USA:data-centre-ban",
+      "title": "States say no to data centres",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "A tenth state halts new data centres as power bills climb",
+      "aside": "The petitions against the machines were unusually well written.",
+      "earliest": 2028,
+      "latest": 2036,
+      "chance": 0.18,
+      "needs": [],
+      "stops": [
+        "cheapPower"
+      ],
+      "today": "New York became the first state to impose a moratorium on data centres in July 2026; hundreds of bills are before other legislatures.",
+      "sources": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "USA:measles",
+      "title": "Measles, again",
+      "kind": "health",
+      "tone": "good",
+      "headline": "The country is declared free of measles for the second time",
+      "aside": "The remedy turned out to be the one that had worked the first time.",
+      "earliest": 2029,
+      "latest": 2045,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "before": [
+        "measles-eradication"
+      ],
+      "today": "The United States lost its measles elimination status in November 2026, after more than 5,000 cases in the year.",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "USA:war-powers",
+      "title": "Who may start a war",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Congress takes back the power to start wars, over a veto",
+      "aside": "It had held the power since 1789 and had merely put it down somewhere.",
+      "earliest": 2027,
+      "latest": 2045,
+      "chance": 0.12,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "In 2026 the House voted to end the war with Iran, without effect, and in December the yearly defence law failed in the Senate for the first time in 65 years, in a dispute over restricting that war.",
+      "sources": [
+        2,
+        37
+      ]
+    },
+    {
+      "id": "USA:dc-statehood",
+      "title": "The fifty-first state",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Washington, D.C., becomes the fifty-first state",
+      "aside": "The hardest negotiation concerned where, on a flag of fifty stars, to put one more.",
+      "earliest": 2029,
+      "latest": 2065,
+      "chance": 0.2,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "About 700,000 people live in the District, more than in Vermont or Wyoming. They pay federal taxes and have no vote in Congress.",
+      "sources": [
+        40
+      ]
+    },
+    {
+      "id": "USA:court-terms",
+      "title": "Judges with an end date",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Supreme Court justices lose their seats for life",
+      "aside": "The first question was whether the justices could rule on it. They ruled that they could.",
+      "earliest": 2031,
+      "latest": 2065,
+      "chance": 0.15,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Democrats who won Congress in 2026 discuss fixed terms or more seats for the court, but lack the votes to pass them.",
+      "sources": [
+        18
+      ]
+    },
+    {
+      "id": "USA:fast-train",
+      "title": "The California train",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The fast train links San Francisco and Los Angeles at last",
+      "aside": "Many of those who had voted for it as students travelled at the senior rate.",
+      "earliest": 2042,
+      "latest": 2070,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Crews began laying track in the Central Valley in December 2026. The first section, Merced to Bakersfield, is expected in 2033 or 2034; the money for the way to the two great cities has not been found.",
+      "sources": [
+        41
+      ]
+    },
+    {
+      "id": "USA:salt-lake-dust",
+      "title": "The lake that named the city",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The Great Salt Lake is reduced to brine pools, and its dust closes schools",
+      "aside": "The city kept its name, and the marina its opening hours.",
+      "earliest": 2040,
+      "latest": 2080,
+      "chance": 0.25,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The lake fell to its lowest level on record in 2022. In December 2026 the governor of Utah stopped new claims on water near it.",
+      "sources": [
+        43
+      ]
+    },
+    {
+      "id": "USA:debt-reckoning",
+      "title": "Washington asks its creditors for time",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The Treasury delays payments on its debt for the first time in the modern era",
+      "aside": "Economists had called it unthinkable, and produced a large literature on the subject.",
+      "earliest": 2035,
+      "latest": 2075,
+      "chance": 0.06,
+      "needs": [
+        "debt",
+        "slump"
+      ],
+      "stops": [],
+      "today": "The national debt passed 40 trillion dollars in August 2026, about 125% of a year’s output, and interest takes more than a trillion a year.",
+      "sources": [
+        31,
+        30
+      ]
+    },
+    {
+      "id": "USA:party-dies",
+      "title": "The end of the two old parties",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "One of the two old parties holds its last convention",
+      "aside": "The surviving party celebrated until it noticed that it had been defined entirely by the other one.",
+      "earliest": 2036,
+      "latest": 2075,
+      "chance": 0.1,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "A record 45% of adults called themselves independents in 2025, more than either party can claim.",
+      "sources": [
+        44
+      ]
+    },
+    {
+      "id": "USA:guns-halve",
+      "title": "Half as many deaths by gunfire",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Deaths by gunfire fall to half of what they were",
+      "aside": "No single law explains it. Several laws have claimed it.",
+      "earliest": 2036,
+      "latest": 2065,
+      "chance": 0.25,
+      "needs": [
+        "livingWell"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Guns killed 44,447 people in 2024, most of them by suicide. It was the third yearly fall in a row.",
+      "sources": [
+        45
+      ]
+    },
+    {
+      "id": "USA:plains-aquifer",
+      "title": "The wells of the high plains",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last big irrigation wells of western Kansas and Texas are switched off",
+      "aside": "The water had been stored over thousands of years and was spent in little more than one hundred.",
+      "earliest": 2065,
+      "latest": 2095,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "By 2019 the High Plains aquifer had lost about 286 million acre-feet of water since large-scale pumping began around 1950.",
+      "sources": [
+        46
+      ]
+    },
+    {
+      "id": "USA:new-orleans",
+      "title": "The sea at the levees",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last marsh east of New Orleans is gone, and the open Gulf reaches the levees",
+      "aside": "Every master plan had shown the map, each in better colours than the one before.",
+      "earliest": 2062,
+      "latest": 2100,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Louisiana is on its fourth coastal plan against land loss. The average sea level around the country could rise by two to seven feet this century.",
+      "sources": [
+        47,
+        48
+      ]
+    },
+    {
+      "id": "USA:second-convention",
+      "title": "A second Philadelphia",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The states call a second constitutional convention, the first since Philadelphia",
+      "aside": "The delegates had a choice of climate control, live broadcast and agreement, and were able to secure the first two.",
+      "earliest": 2060,
+      "latest": 2100,
+      "chance": 0.07,
+      "needs": [],
+      "stops": [
+        "livingWell"
+      ],
+      "today": "Only 17% of Americans trusted the federal government to do what is right most of the time in 2025.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "USA:population-peak",
+      "title": "Fewer Americans",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The census counts fewer Americans than ten years before, for the first time",
+      "aside": "Towns that proudly posted their population on the way in began to round it up.",
+      "earliest": 2060,
+      "latest": 2100,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "people",
+          "under": 1,
+          "against": 10,
+          "first": true
+        }
+      ],
+      "cycle": "census in years ending in 0",
+      "today": "The Census Bureau expects the population to peak near 370 million around 2080 and then decline; with little immigration the peak comes in the 2040s.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "USA:recruit-immigrants",
+      "title": "Wanted: immigrants",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Washington begins to pay immigrants to come",
+      "aside": "The agency once charged with keeping them out won the contract, as it already had the forms.",
+      "earliest": 2062,
+      "latest": 2098,
+      "chance": 0.3,
+      "needs": [
+        "ageing"
+      ],
+      "stops": [],
+      "today": "In 2025 Congress gave Immigration and Customs Enforcement 75 billion dollars over four years to find, hold and deport people.",
+      "sources": [
+        15,
+        49
+      ]
+    },
+    {
+      "id": "USA:mens-world-cup",
+      "title": "The other World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "The American men win the football World Cup, and briefly call it football",
+      "aside": "The women, who had been winning theirs since the last century, sent flowers and an invoice.",
+      "earliest": 2060,
+      "latest": 2098,
+      "chance": 0.17,
+      "needs": [],
+      "stops": [],
+      "cycle": "football World Cup",
+      "prize": "winner of the football tournament",
+      "today": "As hosts in 2026, the men lost 4–1 to Belgium in the round of sixteen. The women have won the World Cup four times.",
+      "sources": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "USA:exit-vote",
+      "title": "A state votes to leave",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "A state votes to leave the Union, and nobody can find the form",
+      "aside": "The Supreme Court had answered the question in 1869; the voters had asked it again, louder.",
+      "earliest": 2055,
+      "latest": 2100,
+      "chance": 0.05,
+      "needs": [],
+      "stops": [
+        "livingWell"
+      ],
+      "today": "The Texas Nationalist Movement asks for a referendum, and a Californian group has tried to collect the signatures for one. A state has no right to leave on its own, by a ruling of 1869.",
+      "sources": [
+        35,
+        34,
+        36
+      ]
+    },
+    {
+      "id": "USA:metric",
+      "title": "Kilometres",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The country goes metric, road signs and all",
+      "aside": "Opponents fought it every inch of the way, and lost on the unit.",
+      "earliest": 2065,
+      "latest": 2100,
+      "chance": 0.15,
+      "needs": [],
+      "stops": [],
+      "today": "By law the metric system has been the country’s “preferred” system since 1988. Roads, kitchens and thermometers have not been told.",
+      "sources": [
+        51
+      ]
+    },
+    {
+      "id": "USA:nuclear-waste",
+      "title": "A home for the waste",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The country buries its first reactor fuel for good",
+      "aside": "The waste, with several hundred thousand years ahead of it, had been the only party in no hurry.",
+      "earliest": 2055,
+      "latest": 2098,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The country has no permanent home for its spent reactor fuel, which waits in casks at 76 reactor sites. In December 2026 New Mexico revoked the permit of the only deep repository, which takes waste from weapons.",
+      "sources": [
+        2,
+        61
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 United States House of Representatives elections",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1392474155",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2026 United States Senate elections",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_Senate_elections&oldid=1392842624",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 in the United States",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_the_United_States&oldid=1392888720",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "United States",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=United_States&oldid=1392697736",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Second presidency of Donald Trump",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Second_presidency_of_Donald_Trump&oldid=1392729939",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Domestic military deployments by the second Trump administration",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Domestic_military_deployments_by_the_second_Trump_administration&oldid=1392277552",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Operation Metro Surge",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Operation_Metro_Surge&oldid=1392892869",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Protests against the second Trump administration",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Protests_against_the_second_Trump_administration&oldid=1391572284",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Political violence in the United States",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Political_violence_in_the_United_States&oldid=1391864211",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "United States and Canada Overview: January 2026",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/update/united-states-and-canada-overview-january-2026",
+      "date": "2026-01"
+    },
+    {
+      "title": "United States and Canada Overview: May 2026",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/update/united-states-and-canada-overview-may-2026",
+      "date": "2026-05"
+    },
+    {
+      "title": "Political Violence in the U.S.",
+      "publisher": "Carnegie Endowment for International Peace",
+      "url": "https://carnegieendowment.org/posts/2026/06/political-violence-in-the-us",
+      "date": "2026-06"
+    },
+    {
+      "title": "New data from Princeton SPIA initiative shows political violence in the U.S. on the rise",
+      "publisher": "Princeton School of Public and International Affairs",
+      "url": "https://spia.princeton.edu/news/new-data-princeton-spia-initiative-shows-political-violence-us-rise",
+      "date": "2026"
+    },
+    {
+      "title": "Federalism and State Responses to ICE",
+      "publisher": "Stanford Law School",
+      "url": "https://law.stanford.edu/2026/06/22/federalism-and-state-responses-to-ice/",
+      "date": "2026-06-22"
+    },
+    {
+      "title": "Top DHS Lawyer Slams States Prosecuting ICE Agents: 'Unconstitutional'",
+      "publisher": "Newsweek",
+      "url": "https://newsweek.com/top-dhs-lawyer-slams-states-prosecuting-ice-agents-unconstitutional-12776733",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Big Budget Act Creates a \"Deportation-Industrial Complex\"",
+      "publisher": "Brennan Center for Justice",
+      "url": "https://www.brennancenter.org/our-work/analysis-opinion/big-budget-act-creates-deportation-industrial-complex",
+      "date": "2025"
+    },
+    {
+      "title": "WashU Expert: Callais’ impact on voting rights extends beyond 2026 midterms",
+      "publisher": "Washington University in St. Louis",
+      "url": "https://source.washu.edu/2026/11/washu-expert-callais-impact-on-voting-rights-extends-beyond-2026-midterms/",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "Our History",
+      "publisher": "NAACP",
+      "url": "https://naacp.org/about/our-history",
+      "date": null
+    },
+    {
+      "title": "Democrats could dust off plans for Supreme Court reforms after capturing House and Senate",
+      "publisher": "CBS News",
+      "url": "https://www.cbsnews.com/news/democrats-house-senate-supreme-court-reforms",
+      "date": "2026-11"
+    },
+    {
+      "title": "Abortion in the United States Dashboard",
+      "publisher": "KFF",
+      "url": "https://www.kff.org/womens-health-policy/dashboard/abortion-in-the-u-s-dashboard/",
+      "date": "2026"
+    },
+    {
+      "title": "Mapping Christian Nationalism Across the 50 States: Insights from PRRI’s 2025 American Values Atlas",
+      "publisher": "PRRI",
+      "url": "https://prri.org/research/mapping-christian-nationalism-across-the-50-states-insights-from-prris-2025-american-values-atlas/",
+      "date": "2026"
+    },
+    {
+      "title": "Southern Baptist Convention",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Southern_Baptist_Convention&oldid=1392848485",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Thought of Holding Thousands of Families in Massive Warehouses Should Challenge the Conscience of Every American",
+      "publisher": "United States Conference of Catholic Bishops",
+      "url": "https://www.usccb.org/news/2026/thought-holding-thousands-families-massive-warehouses-should-challenge-conscience-every",
+      "date": "2026-02-20"
+    },
+    {
+      "title": "Proud Boys",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Proud_Boys&oldid=1391414482",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "The Oath Keepers are coming back",
+      "publisher": "Salon / The Conversation",
+      "url": "https://www.salon.com/2025/12/30/the-oath-keepers-are-coming-back_partner/",
+      "date": "2025-12-30"
+    },
+    {
+      "title": "Democratic Socialists of America",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Democratic_Socialists_of_America&oldid=1391983731",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Union Members, 2025",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/news.release/archives/union2_02182026.htm",
+      "date": "2026-02-18"
+    },
+    {
+      "title": "What is the May Day 2028 Strike?",
+      "publisher": "United Auto Workers",
+      "url": "https://may1.uaw.org/",
+      "date": null
+    },
+    {
+      "title": "The Prospects for a 2028 May Day Mass Strike",
+      "publisher": "Jacobin",
+      "url": "https://jacobin.com/2026/09/fain-may-day-contracts-trump",
+      "date": "2026-09-19"
+    },
+    {
+      "title": "U.S. economy grows at brisk 3.4% pace in third quarter on strong consumer spending and AI investment",
+      "publisher": "PBS News / Associated Press",
+      "url": "https://www.pbs.org/newshour/economy/u-s-economy-grows-at-brisk-3-4-pace-in-third-quarter-on-strong-consumer-spending-and-ai-investment",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "CBO’s February 2026 Budget and Economic Outlook",
+      "publisher": "Committee for a Responsible Federal Budget",
+      "url": "https://www.crfb.org/papers/cbos-february-2026-budget-and-economic-outlook",
+      "date": "2026-02"
+    },
+    {
+      "title": "National debt of the United States",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_debt_of_the_United_States&oldid=1392580629",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Interior Department Finalizes Plans for 2027-2028 Colorado River Operations",
+      "publisher": "U.S. Department of the Interior",
+      "url": "https://www.doi.gov/pressreleases/interior-department-finalizes-plans-2027-2028-colorado-river-operations",
+      "date": "2026-08"
+    },
+    {
+      "title": "States’ Colorado River Water Cut Deal Imminent: California Brief",
+      "publisher": "Bloomberg Government",
+      "url": "https://news.bgov.com/california-brief/states-colorado-river-water-cut-deal-imminent-california-brief",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Secession in the United States",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Secession_in_the_United_States&oldid=1390729581",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Texas Nationalists Urge Gina Hinojosa to Back Independence Referendum",
+      "publisher": "Newsweek",
+      "url": "https://newsweek.com/texas-nationalists-urge-gina-hinojosa-back-independence-referendum-12738501",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Leaders of Calexit petition plan to start over, refile ballot initiative",
+      "publisher": "CBS News Bay Area",
+      "url": "https://www.cbsnews.com/sacramento/news/calexit-california-secede-petition-leaders-start-over-refile-ballot-initiative",
+      "date": "2025-07-15"
+    },
+    {
+      "title": "2026 Iran war",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Iran_war&oldid=1392869404",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "National Popular Vote Interstate Compact",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Popular_Vote_Interstate_Compact&oldid=1391949019",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Artemis",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/humans-in-space/artemis/",
+      "date": "2026"
+    },
+    {
+      "title": "About DC Statehood",
+      "publisher": "Government of the District of Columbia",
+      "url": "https://statehood.dc.gov/page/about-dc-statehood",
+      "date": null
+    },
+    {
+      "title": "California High-Speed Rail",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=California_High-Speed_Rail&oldid=1392540844",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "What is the probability that an earthquake will occur in the Los Angeles Area? In the San Francisco Bay area?",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://www.usgs.gov/faqs/what-probability-earthquake-will-occur-los-angeles-area-san-francisco-bay-area",
+      "date": null
+    },
+    {
+      "title": "Great Salt Lake",
+      "publisher": "State of Utah",
+      "url": "https://greatsaltlake.utah.gov/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Party Affiliation",
+      "publisher": "Gallup",
+      "url": "https://news.gallup.com/poll/15370/party-affiliation.aspx",
+      "date": "2026"
+    },
+    {
+      "title": "What the data says about gun deaths in the U.S.",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/short-reads/2025/03/05/what-the-data-says-about-gun-deaths-in-the-us/",
+      "date": "2026-05-01"
+    },
+    {
+      "title": "Water-Level and Recoverable Water in Storage Changes, High Plains Aquifer, Predevelopment to 2019 and 2017 to 2019",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://pubs.usgs.gov/publication/sir20235143",
+      "date": "2024"
+    },
+    {
+      "title": "2023 Coastal Master Plan",
+      "publisher": "Louisiana Coastal Protection and Restoration Authority",
+      "url": "https://coastal.la.gov/our-plan/2023-coastal-master-plan/",
+      "date": "2023"
+    },
+    {
+      "title": "Climate Change: Global Sea Level",
+      "publisher": "NOAA Climate.gov",
+      "url": "https://www.climate.gov/news-features/understanding-climate/climate-change-global-sea-level",
+      "date": "2023-08-22"
+    },
+    {
+      "title": "U.S. Population Projected to Begin Declining in Second Half of Century",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www.census.gov/newsroom/press-releases/2023/population-projections.html",
+      "date": "2023-11-09"
+    },
+    {
+      "title": "Public Trust in Government: 1958-2025",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/politics/2025/12/04/public-trust-in-government-1958-2025/",
+      "date": "2025-12-04"
+    },
+    {
+      "title": "Metrication in the United States",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Metrication_in_the_United_States&oldid=1391875127",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "United States and Canada Overview: April 2026",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/update/united-states-and-canada-overview-april-2026",
+      "date": "2026-04"
+    },
+    {
+      "title": "United States and Canada Overview: June 2026",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/update/united-states-and-canada-overview-june-2026",
+      "date": "2026-06"
+    },
+    {
+      "title": "2026 United States elections",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_elections&oldid=1392915044",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "2026 United States gubernatorial elections",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_gubernatorial_elections&oldid=1392869968",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Judge’s ruling flips Georgia midterm House election to Republican incumbent, narrows Democratic majority",
+      "publisher": "CBS News Atlanta",
+      "url": "https://www.cbsnews.com/atlanta/news/judges-ruling-flips-georgia-midterm-house-election-to-republican-incumbent-narrows-democratic-majority/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2025–present Canada–United States trade war",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025%E2%80%93present_Canada%E2%80%93United_States_trade_war&oldid=1392133066",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "2026 United States fuel blockade on Cuba",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_fuel_blockade_on_Cuba&oldid=1392822739",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 Yemen offensives",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Yemen_offensives&oldid=1392776437",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Colorado River Compact",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Colorado_River_Compact&oldid=1381654951",
+      "date": "2026-10-23"
+    },
+    {
+      "title": "Yucca Mountain nuclear waste repository",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yucca_Mountain_nuclear_waste_repository&oldid=1391277089",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Texas Nationalist Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Texas_Nationalist_Movement&oldid=1389038135",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "United States Conference of Catholic Bishops",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=United_States_Conference_of_Catholic_Bishops&oldid=1387340219",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Colorado River",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Colorado_River&oldid=1392073100",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Data center",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Data_center&oldid=1392159428",
+      "date": "2026-12-18"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Iran moved from rung 4 to 5: the cited page reports strikes by both sides up to 22 December 2026, not only limited strikes in November",
+      "Cuba moved from rung 2 to 3, with the December ultimatum to its leaders added and a source on the blockade itself",
+      "Canada: the 50% tariffs cover about 20 billion dollars of goods, not all Canadian exports",
+      "China: the trade truce was prolonged by two months only; trend from easing to steady",
+      "Yemen: reworded on what Washington did in 2025 and 2026; trend from easing to steady",
+      "Added federal action on elections in 2026 (ballots seized in Georgia, thirty states sued for voter lists, mail ballots), which the file did not mention",
+      "Removed “Congress will control the budget from 2027” as a restraint on deportations: a law of June 2026 funds ICE and the Border Patrol to the end of the term",
+      "No Kings: the record day is 28 March 2026, not October 2025",
+      "Armed forces: dismissals of 2025 had no support in the cited pages; replaced by those of April 2026",
+      "State governments: governorships after the election of 2026 (30 and 20) added",
+      "Added the mosque attack in San Diego, two fatal shootings by immigration officers in July, the veto overridden in December and the disputed seat in the Georgia House",
+      "Democratic Socialists: mayors-elect of Los Angeles and Washington added",
+      "Catholic bishops: founded in its present form in 2001, not 1966",
+      "Restraint on the share of Christians replaced: its source did not say it",
+      "Native nations of the Colorado basin added to the river quarrel; claims on the Upper Basin cut back to what the sources say",
+      "Nuclear waste: the New Mexico repository takes weapons waste, not reactor fuel; source added",
+      "Riot of 1962: at least two killed; train: 2033 or 2034; five source dates filled in",
+      "Summary no longer says the country is split almost down the middle: the House vote was 56% to 42%",
+      "Shares: race and maps from 0.08 to 0.12, the presidency from 0.27 to 0.28; federal agents, machines and river lowered",
+      "Tilt lowered: civil war 1.4 to 1.3, coup 1.15 to 0.95, autocracy 1.35 to 1.25",
+      "Chances lowered for the popular vote compact, data-centre bans, war powers, court terms and the end of a party; the population peak may come from 2060",
+      "One flat aside rewritten (Great Salt Lake)",
+      "“A legal gun” cut to “a gun”: the sources speak only of easy access to firearms"
+    ],
+    "unconfirmed": [
+      "The shared web-search budget was used up, so late 2026 was checked only on pages opened directly: Wikipedia pinned to December 2026, ACLED, CBS News, PBS and others",
+      "Weights, shares, playbooks, tilts and chances are judgements; no source gives them",
+      "No count of the present members of the Oath Keepers or the Proud Boys was found",
+      "Founding years of the old parties and agencies (1828, 1854, 1908, 1935) are common knowledge, not stated in the cited pages",
+      "Nevada’s reasons for suing over the ten-year river plan are not given in the cited page",
+      "Worth adding with their sentences in the telling file: Mexico as a rival (American pressure to strike cartels there), Turning Point USA and the Navajo Nation as actors",
+      "Opened one at a time, 65 of the 66 sources answer; usccb.org sometimes refuses scripts (403) but its page was read. The check of all links at once times out on this network, each time on other addresses"
+    ]
+  }
+}

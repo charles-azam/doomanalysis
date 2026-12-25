@@ -1,0 +1,2224 @@
+{
+  "iso3": "ETH",
+  "name": "Ethiopia",
+  "asOf": "2026-12-23",
+  "summary": "Ethiopia ends 2026 with one of Africa’s fastest-growing economies and three wars at home. In September an alliance that counts seven armed groups, some of them enemies four years ago, set out to bring down the government; within three weeks the federal army held every large town of Tigray, though not the countryside of Amhara. In December parliament gave the country its first constitutional amendment, which creates an executive president, removes the right of regions to secede and prolongs the sitting parliament to 2033. Behind each quarrel is the same question, open since 1991: is this one country with many languages, or many nations with one airline? The answer now also interests Eritrea, Sudan and Egypt, over a port, a border and a dam.",
+  "government": {
+    "system": "Federal republic of twelve regions and two chartered cities under the constitution of 1995, governed by a prime minister. From April 2027 the head of government is to be a president chosen by parliament. The amendment of December 2026 lengthens terms from five to six years, and keeps the parliament elected in 2026 until April 2033.",
+    "since": 1995,
+    "lastElection": 2026,
+    "nextElection": 2033,
+    "everyYears": 6,
+    "rules": "ETH:prosperity"
+  },
+  "blocs": [
+    {
+      "actor": "ETH:prosperity",
+      "share": 0.9012,
+      "year": 2026,
+      "source": 1
+    },
+    {
+      "actor": "ETH:ezema",
+      "share": 0.0267,
+      "year": 2026,
+      "source": 1
+    },
+    {
+      "actor": "ETH:nama",
+      "share": 0.0123,
+      "year": 2026,
+      "source": 1
+    },
+    {
+      "actor": "ETH:ofc",
+      "share": 0.0062,
+      "year": 2026,
+      "source": 1
+    },
+    {
+      "actor": "ETH:onlf",
+      "share": 0.0021,
+      "year": 2026,
+      "source": 1
+    }
+  ],
+  "actors": [
+    {
+      "id": "ETH:presidency",
+      "name": "Office of the Prime Minister (a presidency from April 2027)",
+      "short": "Head of government",
+      "kind": "institution",
+      "base": "The federal executive in Addis Ababa, chosen by the lower house and in command of the army",
+      "aim": "A stronger centre, a port on the Red Sea, large public works and a market opened to private capital",
+      "status": "Held since 2018 by Abiy Ahmed, sworn in for another term on 5 October 2026. Under amendments passed on 3 December 2026 he is due to become president on 9 April 2027, chosen by parliament for six years, renewable once.",
+      "since": 1995,
+      "weight": 10,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        18,
+        20,
+        27,
+        44
+      ]
+    },
+    {
+      "id": "ETH:prosperity",
+      "name": "Prosperity Party",
+      "short": "Prosperity Party",
+      "kind": "party",
+      "base": "Party members and officials in every region except Tigray; it merged the regional parties of the former ruling coalition, without the TPLF",
+      "aim": "National unity above ethnic politics, economic reform and a strong national executive",
+      "status": "Won 438 of the 486 seats filled in June 2026. No vote took place in Tigray or in 23 constituencies elsewhere, and opposition parties said that their leaders were arrested and their work obstructed.",
+      "since": 2019,
+      "weight": 9,
+      "arms": 0,
+      "size": {
+        "value": 438,
+        "unit": "seats in the House of Peoples’ Representatives",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        1,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "ETH:endf",
+      "name": "Ethiopian National Defence Force",
+      "short": "Federal army",
+      "kind": "army",
+      "base": "An army without formal conscription, recruited in all regions and enlarged since 2023 by former regional special forces; forced recruitment has been alleged",
+      "aim": "Keep the federation whole, defeat the armed groups and hold the Eritrean and Sudanese borders",
+      "status": "Fighting in Tigray, Amhara and Oromia at once, with drones and aircraft as its main advantage. Crisis Group puts ground troops near 600,000; other counts are far lower.",
+      "since": 1996,
+      "weight": 8,
+      "arms": 5,
+      "size": {
+        "value": 600000,
+        "unit": "ground troops, by Crisis Group’s count",
+        "year": 2026,
+        "source": 14
+      },
+      "sources": [
+        14,
+        8,
+        24,
+        15
+      ]
+    },
+    {
+      "id": "ETH:tplf",
+      "name": "Tigray People’s Liberation Front and the Tigray Defence Forces",
+      "short": "TPLF",
+      "kind": "armed group",
+      "base": "Claims the mandate of Tigray’s 2020 regional vote; its support there has eroded with infighting and war",
+      "aim": "Regain the regional government, recover Western Tigray and see the federal government replaced",
+      "status": "Deregistered as a party in May 2025, back in office in Mekelle in May 2026, driven out in early October. Fights on in the countryside and near the Eritrean border; several thousand of its fighters are based in eastern Sudan.",
+      "since": 1975,
+      "weight": 6,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        5,
+        24,
+        30,
+        14
+      ]
+    },
+    {
+      "id": "ETH:tigray-interim",
+      "name": "Interim administration of Tigray",
+      "short": "Tigray interim government",
+      "kind": "regional government",
+      "base": "Tigrayan officials named by the federal government, most of whom had left the TPLF",
+      "aim": "Restore services and prepare a regional election within six months",
+      "status": "Installed on 16 October 2026, with a chair that rotates; it answers to Addis Ababa, and imposed a night curfew in November.",
+      "since": 2026,
+      "weight": 3,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        22,
+        0
+      ]
+    },
+    {
+      "id": "ETH:tpf",
+      "name": "Tigray Peace Force and the Simret party",
+      "short": "Tigray Peace Force",
+      "kind": "armed group",
+      "base": "Fighters who left the Tigray Defence Forces in 2025, strongest in southern Tigray and on the Afar boundary",
+      "aim": "Remove the TPLF leadership and govern Tigray in agreement with the federal government",
+      "status": "Entered Mekelle beside federal troops in October 2026. Estimates of its size run from several hundred to a few thousand.",
+      "since": 2025,
+      "weight": 3,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        14,
+        27,
+        30,
+        17
+      ]
+    },
+    {
+      "id": "ETH:afnm",
+      "name": "Amhara Fano National Movement",
+      "short": "Fano movement (AFNM)",
+      "kind": "armed group",
+      "base": "Volunteer militias of Gojjam, Gondar, Wollo and Shewa, joined by men of the disbanded regional forces; it claims to defend Amhara people across the country",
+      "aim": "Bring down the government, end ethnic federalism and keep Welkait and Raya in Amhara",
+      "status": "Created in January 2026 from rival militias. Holds much of the countryside while the army keeps the cities and main roads; its chairman also heads the September rebel alliance.",
+      "since": 2026,
+      "weight": 6,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        15,
+        3,
+        23
+      ]
+    },
+    {
+      "id": "ETH:ola",
+      "name": "Oromo Liberation Army",
+      "short": "OLA",
+      "kind": "armed group",
+      "base": "Fighters who refused the 2018 peace of the Oromo Liberation Front, mainly in western, central and southern Oromia",
+      "aim": "Self-determination for Oromia and a transitional government",
+      "status": "Listed as terrorist since 2021. A central faction gave up arms in December 2024; the rest joined the alliance of September 2026. The government has spoken of 8,000 fighters, the group of 80,000.",
+      "since": 2018,
+      "weight": 5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        4,
+        16,
+        23
+      ]
+    },
+    {
+      "id": "ETH:onlf",
+      "name": "Ogaden National Liberation Front",
+      "short": "ONLF",
+      "kind": "movement",
+      "base": "Supporters among the Ogaden clan of the Somali Region and the diaspora",
+      "aim": "Self-determination for the Somali Region and a say over its gas",
+      "status": "Split since 2025: a registered faction in Jijiga keeps to politics and denies any part in the rebel alliance; the faction led from abroad joined it and calls the loss of Article 39 a betrayal.",
+      "since": 1984,
+      "weight": 3,
+      "arms": 1,
+      "size": {
+        "value": 1,
+        "unit": "seat in the House of Peoples’ Representatives",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        7,
+        2,
+        34,
+        32,
+        1
+      ]
+    },
+    {
+      "id": "ETH:ofc",
+      "name": "Oromo Federalist Congress",
+      "short": "OFC",
+      "kind": "party",
+      "base": "Oromo voters, many of them young, who want federalism kept and applied",
+      "aim": "Real self-rule for Oromia, free elections and a negotiated transition",
+      "status": "Left the 2021 race and fielded only a token list in 2026, to avoid losing its registration. Its 206 branches of 2021 were down to three. Medrek, the front it belongs to, holds three seats. It wants the amendment of December 2026 suspended and put to a referendum.",
+      "since": 2012,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 3,
+        "unit": "seats held by its front, Medrek",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        17,
+        1,
+        45,
+        16
+      ]
+    },
+    {
+      "id": "ETH:olf",
+      "name": "Oromo Liberation Front",
+      "short": "OLF",
+      "kind": "party",
+      "base": "The older Oromo nationalist movement and its networks in Oromia and abroad",
+      "aim": "Self-determination for Oromia by political means, independence not excluded",
+      "status": "Legal since its return in 2018. Seven of its leaders were released in 2024 after four years in detention, and its headquarters reopened in 2025. It fielded 163 candidates in June 2026, won no seat, and asks for talks that include the armed groups.",
+      "since": 1973,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        16,
+        1,
+        31
+      ]
+    },
+    {
+      "id": "ETH:ezema",
+      "name": "Ethiopian Citizens for Social Justice (Ezema)",
+      "short": "Ezema",
+      "kind": "party",
+      "base": "Urban and southern voters who prefer citizenship to ethnic politics",
+      "aim": "A federation that is not drawn along ethnic lines, reached by staying inside the institutions",
+      "status": "The largest opposition group with 13 seats, though its members have held government posts since 2021 and many founders have left.",
+      "since": 2019,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 13,
+        "unit": "seats in the House of Peoples’ Representatives",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        1,
+        17
+      ]
+    },
+    {
+      "id": "ETH:nama",
+      "name": "National Movement of Amhara",
+      "short": "NaMA",
+      "kind": "party",
+      "base": "Amhara nationalist voters who stay in legal politics",
+      "aim": "Protection of Amhara people in all regions, and Welkait and Raya kept in Amhara",
+      "status": "Six seats in 2026, one more than in 2021, in a region where eight constituencies could not vote.",
+      "since": 2018,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 6,
+        "unit": "seats in the House of Peoples’ Representatives",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        1,
+        17,
+        15
+      ]
+    },
+    {
+      "id": "ETH:oromia",
+      "name": "Oromia regional government",
+      "short": "Oromia government",
+      "kind": "regional government",
+      "base": "The state of some 40 million people around the capital, run by the regional branch of the ruling party",
+      "aim": "Defeat or absorb the OLA, extend its influence in Addis Ababa and hold its boundary with the Somali Region",
+      "status": "The strongest regional branch of the ruling party. Its police and allied militias fought the Somali regional police around Moyale from October 2026 until federal troops moved in.",
+      "since": 1995,
+      "weight": 6,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        26,
+        25,
+        11,
+        4,
+        49
+      ]
+    },
+    {
+      "id": "ETH:amhara-gov",
+      "name": "Amhara regional government",
+      "short": "Amhara government",
+      "kind": "regional government",
+      "base": "The regional administration in Bahir Dar and the local militias that stayed loyal to it",
+      "aim": "Survive the insurgency beside the federal army and keep Welkait",
+      "status": "Governs the cities and highways with the army, and administers Western Tigray, taken in the war of 2020–2022.",
+      "since": 1995,
+      "weight": 5,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        15,
+        14,
+        23
+      ]
+    },
+    {
+      "id": "ETH:somali-gov",
+      "name": "Somali regional government",
+      "short": "Somali Region government",
+      "kind": "regional government",
+      "base": "The administration in Jijiga, run by the regional branch of the ruling party",
+      "aim": "Keep the region stable, develop its gas and win the disputed districts towards Moyale",
+      "status": "Opened an office under its flag in a disputed part of Moyale in October 2026, which began the latest fighting. In 2025 it created 14 districts and four zones that Oromo and Afar politicians contest.",
+      "since": 1995,
+      "weight": 4,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        25,
+        34,
+        32,
+        51
+      ]
+    },
+    {
+      "id": "ETH:synod",
+      "name": "Holy Synod of the Ethiopian Orthodox Tewahedo Church",
+      "short": "Orthodox Holy Synod",
+      "kind": "religious body",
+      "base": "Bishops of a church with 38 to 51 million members in Ethiopia",
+      "aim": "Protection of its faithful, one synod for the whole country and no interference by the state",
+      "status": "Asked in October 2026 for protection after at least 60 of its faithful were killed in Arsi. It ended a split with bishops in Oromia in 2023, and one with the Tigrayan archbishops on 9 December 2026.",
+      "since": null,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        6,
+        26,
+        48
+      ]
+    },
+    {
+      "id": "ETH:islamic-council",
+      "name": "Ethiopian Islamic Affairs Supreme Council",
+      "short": "Islamic Affairs Council",
+      "kind": "religious body",
+      "base": "Recognised by a law of 2020 as representing the country’s Muslims, 31.5% of the population in 2024",
+      "aim": "Unify and serve the Muslim community, and speak for it to the state",
+      "status": "Founded in 1975 after the revolution. Its president was elected in July 2022 at a meeting of 261 delegates.",
+      "since": 1975,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        59,
+        60
+      ]
+    },
+    {
+      "id": "ETH:eritrea",
+      "name": "State of Eritrea and its defence forces",
+      "short": "Eritrea",
+      "kind": "foreign force",
+      "base": "The government in Asmara, which gained independence from Ethiopia in 1993",
+      "aim": "Keep Assab and its coast, and a friendly or at least a weak neighbour in Tigray",
+      "status": "Sent troops into Tigray in October 2026 and drew back under drone strikes. Both sides exchanged fire at Badme in November. It denies backing the rebels.",
+      "since": 1993,
+      "weight": 5,
+      "arms": 4,
+      "size": null,
+      "sources": [
+        0,
+        9,
+        22,
+        14
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "ETH:tigray",
+      "title": "Who governs Tigray: the federal government or the TPLF",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Federal government, its interim administration and the Tigray Peace Force",
+          "actors": [
+            "ETH:presidency",
+            "ETH:endf",
+            "ETH:tigray-interim",
+            "ETH:tpf"
+          ]
+        },
+        {
+          "name": "The TPLF, its army and Eritrea",
+          "actors": [
+            "ETH:tplf",
+            "ETH:eritrea"
+          ]
+        }
+      ],
+      "about": "The TPLF led the national coalition for 27 years, lost power in 2018 and fought the federal army from 2020 to 2022. The Pretoria agreement stopped that war without settling who rules Tigray, what becomes of its army or who holds Western Tigray. In 2026 the TPLF took back the regional government and allied with other rebels. In September, after weeks of federal drone strikes, they attacked, in what the TPLF calls a defensive war; by mid-October it had lost every main town. Eritrea, which fought it in 2020, has moved to its side, though it denies backing the rebels.",
+      "regions": [
+        "Tigray",
+        "northern Afar",
+        "North Wollo",
+        "the Eritrean border from Badme to Zalambessa"
+      ],
+      "since": 2020,
+      "rung": 5,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Eritrea",
+          "iso3": "ERI",
+          "side": 1,
+          "how": "Troops seen in Tigray in October 2026 and, by Ethiopia’s account, money and arms; Eritrea denies backing the rebels",
+          "source": 0
+        },
+        {
+          "who": "Sudan’s army",
+          "iso3": "SDN",
+          "side": 1,
+          "how": "Shelters several thousand Tigrayan fighters who fought beside it; Khartoum denies backing the rebellion",
+          "source": 30
+        },
+        {
+          "who": "United Arab Emirates",
+          "iso3": "ARE",
+          "side": 0,
+          "how": "Close political ally of the federal government",
+          "source": 30
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "War began in November 2020; an African Union mediator later put the dead near 600,000, other estimates are lower",
+          "source": 23
+        },
+        {
+          "year": 2022,
+          "what": "The Pretoria agreement ended large-scale fighting and promised disarmament, elections and constitutional order",
+          "source": 30
+        },
+        {
+          "year": 2025,
+          "what": "The TPLF’s main faction drove out the interim president it had accused of siding with Addis Ababa",
+          "source": 5
+        },
+        {
+          "year": 2026,
+          "what": "A rebel offensive in September failed; federal troops took Mekelle in early October",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "Federal shelling killed at least 50 civilians in Alamata and Maichew, Human Rights Watch says; it wants TPLF shelling investigated too",
+          "source": 24
+        }
+      ],
+      "triggers": [
+        "A regional election held without the TPLF, or postponed again",
+        "A federal advance on Assab",
+        "Salaries, fuel or food cut off again",
+        "The killing or capture of the TPLF’s leaders",
+        "An Eritrean return to the border towns"
+      ],
+      "restraints": [
+        "Exhaustion after two wars in six years",
+        "Federal control of the air",
+        "The TPLF’s loss of heavy weapons and of part of its public",
+        "African Union, American and Chinese pressure on both capitals"
+      ],
+      "settlement": "A regional election that a legal TPLF or its successor may contest, its fighters pensioned or enlisted, and the displaced taken home with federal money.",
+      "rupture": "A long guerrilla war fed from Eritrea and Sudan, which draws the federal army across the border and turns into a war between states.",
+      "share": 0.29,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.25,
+            "repress": 0.3,
+            "campaign": 0.1,
+            "fight": 0.35
+          },
+          "high": {
+            "fight": 0.6,
+            "repress": 0.2,
+            "arm": 0.12,
+            "bargain": 0.08
+          },
+          "because": "It signed at Pretoria in 2022 when its rival was near defeat, then withheld budgets, backed the TPLF’s armed opponents, struck with drones and in 2026 retook the cities in under three weeks."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.15,
+            "arm": 0.25,
+            "split": 0.15,
+            "fight": 0.15
+          },
+          "high": {
+            "fight": 0.55,
+            "arm": 0.2,
+            "split": 0.12,
+            "bargain": 0.08,
+            "settle": 0.05
+          },
+          "because": "The TPLF has gone to war rather than cede the region in 2020 and 2026, settled in 2022 when it was losing, and split over that settlement in 2024–2025."
+        }
+      ],
+      "sources": [
+        0,
+        30,
+        23,
+        14,
+        24,
+        5,
+        28
+      ]
+    },
+    {
+      "id": "ETH:amhara",
+      "title": "The Fano insurgency in Amhara",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Federal army and the Amhara regional government",
+          "actors": [
+            "ETH:presidency",
+            "ETH:endf",
+            "ETH:amhara-gov"
+          ]
+        },
+        {
+          "name": "Amhara Fano National Movement",
+          "actors": [
+            "ETH:afnm"
+          ]
+        }
+      ],
+      "about": "Fano militias fought beside the federal army against the TPLF. They turned on it in 2023, when the government dissolved the regional special forces after a peace that Amhara nationalists had no part in. Three years on they hold much of the countryside, and since January 2026 they have had one name and one chairman. Their programme is to end ethnic federalism, which some of their new allies fight to defend.",
+      "regions": [
+        "Gojjam",
+        "Gondar",
+        "Wollo",
+        "North Shewa"
+      ],
+      "national": true,
+      "since": 2023,
+      "rung": 5,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Eritrea",
+          "iso3": "ERI",
+          "side": 1,
+          "how": "Accused by Ethiopia of sending ammunition through Tigray; Eritrea denies it",
+          "source": 14
+        },
+        {
+          "who": "Amhara diaspora groups",
+          "iso3": null,
+          "side": 1,
+          "how": "Money for arms, sent from the United States and Europe, by a research centre’s account; also advocacy and war bulletins",
+          "source": 15
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2019,
+          "what": "The region’s security chief led a failed attempt to seize power in Bahir Dar",
+          "source": 3
+        },
+        {
+          "year": 2023,
+          "what": "Fano fighters seized Lalibela and parts of Gondar in August; a state of emergency followed",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "Fano briefly entered Debre Tabor in February; the June vote was cancelled in eight constituencies",
+          "source": 15
+        }
+      ],
+      "triggers": [
+        "A decision on Welkait against Amhara claims",
+        "A drone strike that kills many civilians",
+        "New killings of Amhara civilians in Oromia",
+        "Army units moved away to another front"
+      ],
+      "restraints": [
+        "Rivalry between commanders of the four provinces",
+        "No common political plan beyond grievances",
+        "Drones",
+        "A public tired of road closures, ransom and closed schools"
+      ],
+      "settlement": "A ceasefire province by province, Fano units taken into a restored regional force, and Welkait’s status put to an agreed procedure.",
+      "rupture": "Fano takes and keeps a large city such as Gondar or Dessie, and the regional government exists only behind army lines.",
+      "share": 0.26,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.22,
+            "repress": 0.33,
+            "fight": 0.35,
+            "campaign": 0.1
+          },
+          "high": {
+            "fight": 0.6,
+            "repress": 0.25,
+            "arm": 0.1,
+            "bargain": 0.05
+          },
+          "because": "It answered the 2023 revolt with a state of emergency, mass arrests and drones, declared a “final operation” in 2024, and signed only with a commander whose own group disowned him."
+        },
+        {
+          "side": 1,
+          "low": {
+            "fight": 0.45,
+            "arm": 0.2,
+            "split": 0.2,
+            "bargain": 0.1,
+            "campaign": 0.05
+          },
+          "high": {
+            "fight": 0.68,
+            "arm": 0.17,
+            "split": 0.1,
+            "bargain": 0.05
+          },
+          "because": "It attacked in February 2026 as federal units moved north, joined its former Tigrayan enemy in September, and disowned a commander who had signed a separate peace."
+        }
+      ],
+      "sources": [
+        15,
+        3,
+        23,
+        14
+      ]
+    },
+    {
+      "id": "ETH:oromia",
+      "title": "The Oromo Liberation Army against the state",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Federal army and the Oromia regional government",
+          "actors": [
+            "ETH:presidency",
+            "ETH:endf",
+            "ETH:oromia"
+          ]
+        },
+        {
+          "name": "Oromo Liberation Army",
+          "actors": [
+            "ETH:ola"
+          ]
+        }
+      ],
+      "about": "The Oromo Liberation Front came home in 2018 under a peace that part of its army rejected. The Oromo Liberation Army has fought since then, first in Wellega, later in Shewa, Arsi and Guji. It says that it fights a centralising ideology and repression in Oromia; the government calls its demands unrealistic. Two rounds of talks in Tanzania failed in 2023. One faction settled in December 2024 and clashes fell by more than half.",
+      "regions": [
+        "Wellega",
+        "North and West Shewa",
+        "East Arsi",
+        "Guji and Borana"
+      ],
+      "since": 2018,
+      "rung": 4,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Kenya",
+          "iso3": "KEN",
+          "side": 0,
+          "how": "Announced an operation against the group along the shared border in early 2025",
+          "source": 4
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "Peace between the government and the Oromo Liberation Front; part of its armed wing refused to disarm",
+          "source": 4
+        },
+        {
+          "year": 2023,
+          "what": "Two rounds of talks in Tanzania ended without agreement",
+          "source": 4
+        },
+        {
+          "year": 2024,
+          "what": "The central faction signed with the regional government and more than 800 fighters gave up",
+          "source": 4
+        }
+      ],
+      "triggers": [
+        "Troops moved to the northern front",
+        "A massacre blamed on either side",
+        "Arrest or killing of an Oromo leader",
+        "Evictions around Addis Ababa, the new airport or a mine"
+      ],
+      "restraints": [
+        "Thousands of Oromo officials with posts to lose",
+        "Distrust of Fano among the group’s own supporters",
+        "No fixed territory or foreign base",
+        "Earlier surrender deals that remain on offer"
+      ],
+      "settlement": "A third round of talks that gives the group seats in the regional government, a legal party and places in the regional police.",
+      "rupture": "The regional branch of the ruling party breaks with Addis Ababa and part of its police goes over to the rebels.",
+      "share": 0.17,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "repress": 0.35,
+            "fight": 0.25,
+            "campaign": 0.05
+          },
+          "high": {
+            "fight": 0.48,
+            "repress": 0.35,
+            "bargain": 0.12,
+            "arm": 0.05
+          },
+          "because": "It has alternated talks (2018, 2023, the faction deal of 2024) with arrests, village militias and operations, and called the group’s demands unrealistic."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.28,
+            "fight": 0.35,
+            "split": 0.17,
+            "arm": 0.15,
+            "settle": 0.05
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.2,
+            "bargain": 0.12,
+            "split": 0.08
+          },
+          "because": "It grew when the army left for Tigray in 2020–2021, went to Tanzania twice in 2023, and lost its central command to a separate deal in 2024."
+        }
+      ],
+      "sources": [
+        4,
+        16,
+        23
+      ]
+    },
+    {
+      "id": "ETH:welkait",
+      "title": "Welkait or Western Tigray: one fertile strip, two maps",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Amhara regional government, NaMA and Fano commanders near the area",
+          "actors": [
+            "ETH:amhara-gov",
+            "ETH:nama",
+            "ETH:afnm"
+          ]
+        },
+        {
+          "name": "The TPLF and the interim administration of Tigray",
+          "actors": [
+            "ETH:tplf",
+            "ETH:tigray-interim"
+          ]
+        }
+      ],
+      "about": "The fertile lowlands beside Sudan and Eritrea were governed as part of Tigray until Amhara forces took them in 2020; Amhara authorities say that they were theirs before. Tigrayan parties of every colour ask for their return and for that of tens of thousands of displaced people. Amhara parties of every colour refuse. The federal government has promised a referendum and set no date. The quarrel cuts across all the others: Fano and the TPLF are allies and left it out of their founding statement.",
+      "regions": [
+        "Welkait",
+        "Humera",
+        "Tsegede",
+        "Tselemti",
+        "Raya"
+      ],
+      "since": 2020,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "Amhara forces took the area at the start of the Tigray war and have administered it since",
+          "source": 30
+        },
+        {
+          "year": 2022,
+          "what": "The Pretoria agreement promised “constitutional order” and left the area’s status open",
+          "source": 14
+        },
+        {
+          "year": 2026,
+          "what": "Tigrayan forces entered Tselemti in January and fought federal troops and Amhara militias",
+          "source": 14
+        }
+      ],
+      "triggers": [
+        "A date for the referendum",
+        "A dispute over who may vote in it",
+        "The return of displaced families under escort",
+        "A Tigrayan attack from Sudan"
+      ],
+      "restraints": [
+        "Federal troops stationed between the two sides",
+        "Both sides need the same road to Sudan",
+        "The sesame harvest, which needs both workers and calm"
+      ],
+      "settlement": "A joint or federal administration for a fixed number of years, return of the displaced, and only then a vote.",
+      "rupture": "One side expels the other’s last residents, and the reprisals spread to Raya and to the towns where both live.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.4,
+            "protest": 0.15,
+            "bargain": 0.15,
+            "arm": 0.25,
+            "fight": 0.05
+          },
+          "high": {
+            "fight": 0.45,
+            "arm": 0.3,
+            "campaign": 0.15,
+            "protest": 0.05,
+            "bargain": 0.05
+          },
+          "because": "Its militias took the land in 2020, have settled an administration there since, and joined federal troops in the fighting at Tselemti in January 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.4,
+            "bargain": 0.35,
+            "arm": 0.2,
+            "protest": 0.05
+          },
+          "high": {
+            "fight": 0.45,
+            "arm": 0.25,
+            "campaign": 0.2,
+            "bargain": 0.1
+          },
+          "because": "The TPLF put the return of the area first in every negotiation since 2022, and tried force in January and August 2026."
+        }
+      ],
+      "sources": [
+        14,
+        15,
+        23,
+        30
+      ]
+    },
+    {
+      "id": "ETH:federation",
+      "title": "One Ethiopia or a federation of nations",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The ruling party and those who want a stronger centre",
+          "actors": [
+            "ETH:presidency",
+            "ETH:prosperity",
+            "ETH:ezema"
+          ]
+        },
+        {
+          "name": "Parties that defend self-determination",
+          "actors": [
+            "ETH:ofc",
+            "ETH:olf",
+            "ETH:onlf",
+            "ETH:tplf"
+          ]
+        }
+      ],
+      "about": "The constitution of 1995 gave every nation in the country a government and, on paper, the right to leave. In December 2026 parliament removed that right, made the head of government a president, opened land to private ownership and gave federal status to five languages. It also lengthened its own term to 2033. Supporters see a country at last named in the singular. Opponents say it was decided without Tigray, without a published draft and after an election that they could not contest.",
+      "regions": [
+        "Addis Ababa",
+        "Oromia",
+        "Somali Region",
+        "Tigray",
+        "the southern regions"
+      ],
+      "since": 1991,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1995,
+          "what": "The constitution made the regions ethnic and wrote in a right to secede",
+          "source": 21
+        },
+        {
+          "year": 2014,
+          "what": "Protests against the enlargement of Addis Ababa into Oromia began; the plan was withdrawn in 2016 after some 140 deaths",
+          "source": 11
+        },
+        {
+          "year": 2019,
+          "what": "A referendum gave Sidama its own regional state; by 2023 the old southern region had become four",
+          "source": 17
+        },
+        {
+          "year": 2026,
+          "what": "The first amendment of the constitution, voted by 11 of 12 regional councils",
+          "source": 21
+        },
+        {
+          "year": 2026,
+          "what": "The Oromo Liberation Front called the amendment a “constitutional coup d’état”, passed without a referendum",
+          "source": 31
+        }
+      ],
+      "triggers": [
+        "The swearing-in of the president in April 2027",
+        "First sales of farmland to investors",
+        "A ruling on who owns the outskirts of Addis Ababa",
+        "A regional election without its main parties",
+        "The autumn of 2031, when the parliament’s first mandate would have ended"
+      ],
+      "restraints": [
+        "Regional officials owe their posts to the ruling party",
+        "Five federal working languages where there was one",
+        "Opposition parties with few offices left and leaders often in detention"
+      ],
+      "settlement": "A constitutional court whose rulings stand, regional budgets fixed by law, and the 100 new proportional seats opened to regional parties, which are shut out of them today.",
+      "rupture": "A regional council repeals the amendment on its own territory, is dissolved, and its police refuse the order.",
+      "share": 0.09,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.35,
+            "repress": 0.3
+          },
+          "high": {
+            "repress": 0.6,
+            "campaign": 0.2,
+            "bargain": 0.2
+          },
+          "because": "It gathered 4,000 people for a national dialogue before the amendment, and closed offices, detained opponents and removed the TPLF from the register before the vote."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.4,
+            "protest": 0.25,
+            "bargain": 0.25,
+            "split": 0.1
+          },
+          "high": {
+            "protest": 0.42,
+            "campaign": 0.2,
+            "arm": 0.15,
+            "split": 0.13,
+            "bargain": 0.1
+          },
+          "because": "Oromo parties filled the streets from 2014 to 2018 and boycotted in 2021; the ONLF left the national dialogue in 2024, and in 2025 its chairman called for a return to arms, which split it."
+        }
+      ],
+      "sources": [
+        19,
+        21,
+        18,
+        17,
+        34,
+        33,
+        7,
+        23,
+        44,
+        45,
+        31
+      ]
+    },
+    {
+      "id": "ETH:moyale",
+      "title": "The boundary between Oromia and the Somali Region",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Oromia regional government and allied Borana militias",
+          "actors": [
+            "ETH:oromia"
+          ]
+        },
+        {
+          "name": "Somali regional government and allied militias",
+          "actors": [
+            "ETH:somali-gov"
+          ]
+        }
+      ],
+      "about": "Two regional governments of the same ruling party dispute wells, pasture and customs revenue along a boundary that a vote in 2004 left unfinished. Moyale, the main crossing to Kenya, has two administrations and one main road. A flag raised over a new office in October 2026 led to more than a month of fighting between the two police forces. Nearly 700,000 people were uprooted inside Ethiopia and about 50,000 fled to Kenya before federal troops moved in and a ceasefire was announced.",
+      "regions": [
+        "Moyale",
+        "Borana",
+        "Arero and Wachile",
+        "Liban"
+      ],
+      "since": 1991,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2004,
+          "what": "A referendum in 463 small communities along the boundary did not settle Moyale",
+          "source": 25
+        },
+        {
+          "year": 2017,
+          "what": "Fighting along the same boundary from late 2016 to 2018 killed hundreds and drove more than a million from their homes",
+          "source": 50
+        },
+        {
+          "year": 2025,
+          "what": "The Somali regional council created 14 districts and four zones; Oromo groups and an Afar party objected",
+          "source": 51
+        },
+        {
+          "year": 2026,
+          "what": "Regional police forces and militias fought around Moyale from 18 October; elders’ agreements failed and the army stepped in",
+          "source": 49
+        }
+      ],
+      "triggers": [
+        "A new office, flag or tax post in a disputed district",
+        "Drought that drives herds to the same wells",
+        "An election in the disputed districts",
+        "Gas or road money whose route favours one region",
+        "Federal troops called away to the north"
+      ],
+      "restraints": [
+        "Elders with a long practice of truces",
+        "Federal troops who can separate the police forces",
+        "Trade that needs the Kenyan road open",
+        "Kenyan pressure"
+      ],
+      "settlement": "A federal demarcation with shared wells and markets, and a single administration for Moyale.",
+      "rupture": "Fighting spreads along the whole boundary to Dire Dawa and Harar, with expulsions on both sides.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.2,
+            "protest": 0.2,
+            "arm": 0.15
+          },
+          "high": {
+            "fight": 0.45,
+            "arm": 0.25,
+            "bargain": 0.2,
+            "protest": 0.1
+          },
+          "because": "In October 2026 residents blocked the road and elders obtained the removal of the flag; within days its police were in the fighting."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.25,
+            "arm": 0.15,
+            "protest": 0.15
+          },
+          "high": {
+            "fight": 0.45,
+            "arm": 0.25,
+            "bargain": 0.2,
+            "protest": 0.1
+          },
+          "because": "It opened an office in a disputed quarter, agreed to suspend it, and its police clashed with Oromia’s on 22 October 2026."
+        }
+      ],
+      "sources": [
+        25,
+        49,
+        50,
+        51,
+        52
+      ]
+    },
+    {
+      "id": "ETH:synod-oromia",
+      "title": "The Orthodox synod and the authorities of Oromia",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Holy Synod of the Orthodox Church",
+          "actors": [
+            "ETH:synod"
+          ]
+        },
+        {
+          "name": "Oromia regional government",
+          "actors": [
+            "ETH:oromia"
+          ]
+        }
+      ],
+      "about": "The synod asks who protects its parishes in Oromia, and who appoints their bishops. In 2023 dissident bishops formed a synod of their own there, and regional forces were reported to have killed people during the dispute. The Ethiopian Human Rights Council counts at least 432 civilians killed in East Arsi since 2021. Nobody at first claimed the October 2026 killings; a local official accused the rebel alliance that includes the OLA, which has denied attacking civilians before.",
+      "regions": [
+        "East Arsi",
+        "Shashemene",
+        "western Shewa"
+      ],
+      "since": 2023,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2021,
+          "what": "The Tigrayan bishops broke away during the war and were excommunicated",
+          "source": 47
+        },
+        {
+          "year": 2023,
+          "what": "A rival synod was proclaimed in Oromia; deaths were reported at Shashemene in February before an agreement",
+          "source": 6
+        },
+        {
+          "year": 2026,
+          "what": "At least 60 Orthodox Christians were killed in Arsi on 20 and 24 October, by the church’s count",
+          "source": 26
+        },
+        {
+          "year": 2026,
+          "what": "The four Tigrayan archbishops returned to the synod in December, without conditions",
+          "source": 48
+        }
+      ],
+      "triggers": [
+        "Another attack on a parish",
+        "Appointment of bishops without agreement",
+        "Demolition of a church for a building project",
+        "The succession to the patriarch"
+      ],
+      "restraints": [
+        "A patriarchate that has called off demonstrations in return for talks",
+        "Services and clergy in Afaan Oromo",
+        "Muslim, Protestant and Orthodox elders who live in the same districts",
+        "A synod that has now ended two splits by talks"
+      ],
+      "settlement": "More bishops and services in Afaan Oromo, and a permanent police and inquiry commission for Arsi.",
+      "rupture": "Parishes form their own armed guards and the dispute joins the war between Fano and the OLA.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.35,
+            "protest": 0.1
+          },
+          "high": {
+            "protest": 0.45,
+            "campaign": 0.3,
+            "bargain": 0.25
+          },
+          "because": "In 2023 it excommunicated the dissidents and called a national protest, then cancelled it after an agreement with the prime minister."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.25,
+            "repress": 0.25
+          },
+          "high": {
+            "repress": 0.55,
+            "bargain": 0.3,
+            "campaign": 0.15
+          },
+          "because": "Its special forces were accused of firing on worshippers in 2023; in October 2026 it promised to pursue the killers."
+        }
+      ],
+      "sources": [
+        6,
+        26,
+        47,
+        48
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "ERI",
+      "about": "Assab, the unmarked border and the war in Tigray. They fought in 1998–2000, made peace in 2018 and fought side by side in 2020. In October 2026 they broke off relations; in November they exchanged drones and artillery at Badme.",
+      "rung": 4,
+      "trend": "rising",
+      "source": 0
+    },
+    {
+      "iso3": "SDN",
+      "about": "Each accuses the other of sheltering its rebels: Khartoum speaks of drones and Rapid Support Forces launched from Ethiopia, Addis Ababa of Tigrayan fighters based in Sudan. Both deny it. The farmland of al-Fashaga is also disputed.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 28
+    },
+    {
+      "iso3": "EGY",
+      "about": "The Renaissance Dam on the Blue Nile, opened without a treaty. Egypt has built military ties with Eritrea, Somalia and Sudan, and in December 2026 warned against any attack on Sudan.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 29
+    },
+    {
+      "iso3": "SOM",
+      "about": "Ethiopia’s 2024 port agreement with Somaliland, which Somalia rejected, and Ethiopian troops in Somalia. Turkish mediation calmed the port quarrel in December 2024. Two years later a deputy speaker in Mogadishu accused Ethiopia of interference, days before the two leaders met in Addis Ababa.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 53
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.4,
+    "coup": 0.9,
+    "autocracy": 1.2,
+    "growth": 1.15,
+    "because": "Three insurgencies at once, a rebel alliance and a hostile neighbour put it above countries with a similar past, though the rebels distrust one another and the army holds the air and the cities. The army overthrew the emperor in 1974 but has served the ruling party since 1991; the attempt of 2019 stayed regional. Elections without real rivals, a parliament that lengthened its own term and a stronger executive point to a closed system. Growth of about 9% and a completed debt deal are real, and exposed to the war."
+  },
+  "economy": {
+    "engines": [
+      "Farming, about 70% of the workforce, with coffee as a leading export",
+      "Ethiopian Airlines and the Addis Ababa hub",
+      "Hydropower from the Renaissance Dam, sold to neighbours",
+      "Gold",
+      "Public works: dams, roads, the new airport"
+    ],
+    "weakSpots": [
+      "Three armed conflicts and the budget they take",
+      "Nearly all trade depends on one neighbour’s ports, Djibouti",
+      "Poverty rose from 27% to 32% between 2016 and 2021",
+      "About 15 million people rely on food aid",
+      "Drought, for farms and for reservoirs",
+      "About 1.8 million new job seekers a year"
+    ]
+  },
+  "threads": [
+    {
+      "id": "ETH:cop32",
+      "title": "Addis Ababa hosts the climate summit",
+      "kind": "climate",
+      "tone": "neutral",
+      "headline": "The world’s climate negotiators meet in Addis Ababa",
+      "aside": "The final text was agreed a day late, which delegates described as early.",
+      "earliest": 2027,
+      "latest": 2027,
+      "chance": 0.8,
+      "needs": [],
+      "stops": [],
+      "today": "Ethiopia is to host COP32 in November 2027 and expects more than 100,000 delegates.",
+      "sources": [
+        38
+      ]
+    },
+    {
+      "id": "ETH:tigray-vote",
+      "title": "Tigray elects a council that Addis Ababa recognises",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Tigray votes, and both sides accept the count",
+      "aside": "It was the first regional election in a long while that two governments agreed had taken place.",
+      "earliest": 2027,
+      "latest": 2034,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "The interim administration named in October 2026 was given six months to prepare an election. Tigray has not voted in a national election since 2015.",
+      "sources": [
+        22,
+        1
+      ]
+    },
+    {
+      "id": "ETH:assab-war",
+      "title": "Ethiopian troops cross into Eritrea for a port",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "Ethiopian troops enter Assab",
+      "aside": "The port was reached in days. The road behind it was fought over for years.",
+      "earliest": 2027,
+      "latest": 2042,
+      "chance": 0.08,
+      "needs": [
+        "neighbourWar"
+      ],
+      "stops": [],
+      "before": [
+        "Assab open to Ethiopia"
+      ],
+      "today": "Ethiopia calls access to the Red Sea vital; Eritrea fears an attack on Assab. The two armies exchanged fire at Badme in November 2026.",
+      "sources": [
+        27,
+        0,
+        14
+      ]
+    },
+    {
+      "id": "ETH:five-languages",
+      "title": "Parliament works in five languages",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Parliament opens its session in five languages",
+      "aside": "The speeches grew no shorter, but the interpreters became the best-informed people in the capital.",
+      "earliest": 2028,
+      "latest": 2040,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "The amendments of December 2026 raise the number of federal working languages from one to five: Afaan Oromo, Amharic, Tigrinya, Somali and Afar.",
+      "sources": [
+        19,
+        46
+      ]
+    },
+    {
+      "id": "ETH:land-titles",
+      "title": "Farmers may sell their land",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Ethiopian farmers receive deeds they are free to sell",
+      "aside": "The first advertisement appeared the same afternoon, and the first lawsuit the next morning.",
+      "earliest": 2029,
+      "latest": 2045,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "For half a century land could belong only to the state and the public. The amendment of December 2026 lets rural and urban land be held privately; a later law must say how it passes into private hands.",
+      "sources": [
+        44,
+        46,
+        19
+      ]
+    },
+    {
+      "id": "ETH:census",
+      "title": "The census that was put off for decades",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Ethiopia counts itself for the first time in a generation",
+      "aside": "Every region accepted the total and disputed its own line.",
+      "earliest": 2028,
+      "latest": 2042,
+      "chance": 0.5,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The last census was held in 2007. Seats, budgets and arguments between regions still rest on projections from it.",
+      "sources": [
+        15,
+        11
+      ]
+    },
+    {
+      "id": "ETH:bishoftu",
+      "title": "The new airport at Bishoftu opens",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Africa’s largest airport opens on the plain of Bishoftu",
+      "aside": "Bole, which it replaced, was kept open for one more year, eleven times.",
+      "earliest": 2031,
+      "latest": 2041,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "debt"
+      ],
+      "today": "Work began in January 2026 on a hub planned for 110 million passengers a year, at 12.7 billion dollars. About 2,500 farmers had already been moved.",
+      "sources": [
+        37
+      ]
+    },
+    {
+      "id": "ETH:zalambessa",
+      "title": "The Eritrean border reopens",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Traders cross at Zalambessa as the Eritrean border reopens",
+      "aside": "The first lorry was held for two hours over a missing stamp, which both sides took as a sign of normal relations.",
+      "earliest": 2031,
+      "latest": 2056,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "The two states opened their border in 2018 and closed it again. Local activists reopened the crossing at Zalambessa in June 2025, without a formal agreement; in October 2026 the front passed through the town and relations were broken off.",
+      "sources": [
+        9,
+        0
+      ]
+    },
+    {
+      "id": "ETH:ola-peace",
+      "title": "The Oromo Liberation Army signs a last agreement",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The Oromo Liberation Army hands in its weapons",
+      "aside": "It was the third agreement of its kind and the first in which someone had budgeted for the salaries.",
+      "earliest": 2030,
+      "latest": 2052,
+      "chance": 0.4,
+      "needs": [
+        "settlement"
+      ],
+      "stops": [],
+      "quits": [
+        "ETH:ola"
+      ],
+      "today": "Part of the group refused the peace of 2018, talks in Tanzania failed in 2023, and one faction signed in December 2024.",
+      "sources": [
+        4,
+        16
+      ]
+    },
+    {
+      "id": "ETH:welkait",
+      "title": "A shared administration for Welkait",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Amhara and Tigray agree to govern Welkait together",
+      "aside": "Each side’s maps still showed the district as its own, in a slightly paler colour.",
+      "earliest": 2034,
+      "latest": 2062,
+      "chance": 0.2,
+      "needs": [
+        "settlement"
+      ],
+      "stops": [],
+      "today": "Amhara authorities have administered Western Tigray since 2020 and Tigray claims it. A promised referendum has no date.",
+      "sources": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "ETH:assab-lease",
+      "title": "A port by treaty",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Ethiopian cargo lands at Assab under a treaty",
+      "aside": "The agreement ran to several hundred pages, of which four concerned ships.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "once": "Assab open to Ethiopia",
+      "today": "More than 95% of Ethiopia’s trade by volume passes through Djibouti. In February 2026 Ethiopia offered in writing to negotiate access through Assab.",
+      "sources": [
+        30,
+        27
+      ]
+    },
+    {
+      "id": "ETH:nile-treaty",
+      "title": "A binding agreement on the Nile dam",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Egypt, Ethiopia and Sudan sign a treaty on the Renaissance Dam",
+      "aside": "The delegations had met so often that several members had attended one another’s retirements.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "once": "Nile dam treaty",
+      "today": "The dam opened in September 2025 without an agreement on how it is filled and run in dry years. Egypt depends on the Nile for about 90% of its water. In December 2026 Ethiopia asked Egypt for 22.5 billion dollars, for obstructing its water projects.",
+      "sources": [
+        10,
+        29,
+        58
+      ]
+    },
+    {
+      "id": "ETH:reactor",
+      "title": "The first nuclear reactor",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "Ethiopia’s first nuclear reactor joins the grid",
+      "aside": "The feasibility study had taken longer to set than the concrete.",
+      "earliest": 2038,
+      "latest": 2060,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [
+        "debt"
+      ],
+      "today": "The government plans two Russian reactors of 1,200 megawatts for 2032–2034 and admits that such a project takes at least ten years. The site is not chosen.",
+      "sources": [
+        39
+      ]
+    },
+    {
+      "id": "ETH:maqdala",
+      "title": "The treasures of Maqdala come home",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "British museums send the treasures of Maqdala back to Ethiopia",
+      "aside": "They had left on fifteen elephants and came home in the hold of a scheduled flight.",
+      "earliest": 2032,
+      "latest": 2064,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "British troops looted the fortress of Maqdala in 1868, down to church tabots that only priests may see. A few objects have been returned; an association has campaigned for the rest since 1999.",
+      "sources": [
+        12,
+        6
+      ]
+    },
+    {
+      "id": "ETH:handover",
+      "title": "A governing party loses an election and leaves",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Ethiopia’s governing party loses an election and leaves office",
+      "aside": "No government had ever left that way before, so the protocol office had to telephone Ghana.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.35,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "Power changed hands by force in 1974 and 1991 and inside the ruling coalition in 2018. The governing party took 438 of the 486 seats filled in 2026. The next vote is due in 2033.",
+      "sources": [
+        1,
+        18,
+        8,
+        44
+      ],
+      "power": {
+        "from": [
+          "ETH:prosperity"
+        ]
+      }
+    },
+    {
+      "id": "ETH:second-default",
+      "title": "Another missed bond payment",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Ethiopia stops paying its foreign bonds again",
+      "aside": "The previous settlement had given lenders a warrant to buy the next bond. It was the only part of the deal that worked as designed.",
+      "earliest": 2036,
+      "latest": 2062,
+      "chance": 0.35,
+      "needs": [
+        "debt"
+      ],
+      "stops": [
+        "rich"
+      ],
+      "today": "Ethiopia defaulted on its one-billion-dollar Eurobond in December 2023. In December 2026 holders of 98% of it accepted a 12% cut, and the exchange was completed.",
+      "sources": [
+        36,
+        54
+      ]
+    },
+    {
+      "id": "ETH:coffee-moves",
+      "title": "Coffee leaves its old districts",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Coffee climbs out of Ethiopia’s oldest growing districts",
+      "aside": "The export board went on selling three coffees under the names of hills where none had grown for years.",
+      "earliest": 2055,
+      "latest": 2088,
+      "chance": 0.5,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "About 15 million Ethiopians live from coffee. A 2017 study found that 39% to 59% of the present growing area could become unsuitable, while higher ground becomes suitable.",
+      "sources": [
+        40
+      ]
+    },
+    {
+      "id": "ETH:wolf",
+      "title": "The last wild Ethiopian wolves",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The Ethiopian wolf is declared extinct in the wild",
+      "aside": "Vaccines had kept out rabies. Nothing had kept out the barley.",
+      "earliest": 2060,
+      "latest": 2100,
+      "chance": 0.2,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "About 450 Ethiopian wolves are left, in six populations above 3,400 metres, threatened by the loss of their habitat and by disease.",
+      "sources": [
+        41
+      ]
+    },
+    {
+      "id": "ETH:malaria-end",
+      "title": "The end of malaria",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Ethiopia records its last local case of malaria",
+      "aside": "The national malaria office celebrated by applying for a new mandate.",
+      "earliest": 2055,
+      "latest": 2092,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "poor"
+      ],
+      "before": [
+        "malaria-eradication"
+      ],
+      "today": "More than 7.3 million cases were reported between January and October 2024, the most in seven years. Three-quarters of the country’s land is exposed.",
+      "sources": [
+        42
+      ]
+    },
+    {
+      "id": "ETH:last-aid",
+      "title": "The last shipment of food aid",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The last ship of food aid for Ethiopia is unloaded",
+      "aside": "The sacks bore the name of an agency that had closed some years earlier.",
+      "earliest": 2058,
+      "latest": 2092,
+      "chance": 0.45,
+      "needs": [
+        "livingWell"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "About 15 million people still rely on food aid.",
+      "sources": [
+        35
+      ]
+    },
+    {
+      "id": "ETH:second-cup",
+      "title": "A second Africa Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Ethiopia wins the Africa Cup of Nations again",
+      "aside": "The first title dated from a tournament of four teams, a detail that Egypt had never stopped mentioning.",
+      "earliest": 2044,
+      "latest": 2096,
+      "chance": 0.12,
+      "needs": [],
+      "stops": [],
+      "cycle": "Africa Cup of Nations",
+      "prize": "winner of the Africa Cup of Nations",
+      "today": "Ethiopia won its only Africa Cup of Nations at home in 1962, against the team of Egypt, and in 2013 qualified for the first time in 31 years. It is bidding to host the tournament of 2028.",
+      "sources": [
+        13,
+        57
+      ]
+    },
+    {
+      "id": "ETH:lava-road",
+      "title": "An eruption closes the Djibouti road",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Lava from Afar cuts the road to Djibouti",
+      "aside": "Geologists called it the early stage of a new ocean. The truck drivers asked how early.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.1,
+      "needs": [],
+      "stops": [],
+      "today": "In November 2025 Hayli Gubbi, a volcano in Afar with no earlier recorded eruption, sent ash 14 kilometres up; it drifted as far as India and China. A continent is slowly breaking apart there, and the road to Djibouti, which carries most of Ethiopia’s trade, crosses the region.",
+      "sources": [
+        55,
+        43,
+        0
+      ]
+    },
+    {
+      "id": "ETH:empty-schools",
+      "title": "Schools without pupils",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Ethiopia closes schools for want of children",
+      "aside": "Many had been built to be used in shifts. In the end the shifts went first.",
+      "earliest": 2076,
+      "latest": 2100,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "children",
+          "under": 1,
+          "against": 10
+        }
+      ],
+      "today": "Ethiopia has about 136 million people and some 1.8 million new job seekers a year.",
+      "sources": [
+        35
+      ]
+    },
+    {
+      "id": "ETH:dam-refit",
+      "title": "The Renaissance Dam is refitted",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The Renaissance Dam gets new turbines, and Egypt is told in advance",
+      "aside": "Cairo lodged an objection out of habit and withdrew it out of courtesy.",
+      "earliest": 2068,
+      "latest": 2098,
+      "chance": 0.5,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The dam, completed in 2026 with thirteen turbines and 5,150 megawatts, is the largest hydroelectric plant in Africa. Machines of that kind are rebuilt after several decades.",
+      "sources": [
+        10
+      ]
+    },
+    {
+      "id": "ETH:twelfth-church",
+      "title": "A new church in the rock at Lalibela",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "A twelfth church is cut from the rock at Lalibela",
+      "aside": "The old chronicle says that angels helped the king to carve the first eleven. The twelfth had a contractor, and was finished later.",
+      "earliest": 2070,
+      "latest": 2100,
+      "chance": 0.08,
+      "needs": [
+        "peace",
+        "livingWell"
+      ],
+      "stops": [],
+      "today": "The eleven churches of Lalibela are the best known of Ethiopia’s many rock-cut churches. Fano and federal troops fought over the town in 2023.",
+      "sources": [
+        56,
+        6,
+        3
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 Ethiopian offensive",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Ethiopian_offensive",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 Ethiopian general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Ethiopian_general_election",
+      "date": "2026-11-08"
+    },
+    {
+      "title": "Ethiopian Peoples’ Forces Coalition for Survival (Tsimdo)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ethiopian_Peoples%27_Forces_Coalition_for_Survival",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Amhara war",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Amhara_war",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Oromo Liberation Army",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oromo_Liberation_Army",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Tigray People’s Liberation Front",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tigray_People%27s_Liberation_Front",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Ethiopian Orthodox Tewahedo Church",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ethiopian_Orthodox_Tewahedo_Church",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Ogaden National Liberation Front",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ogaden_National_Liberation_Front",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Ethiopian National Defense Force",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ethiopian_National_Defense_Force",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Eritrea–Ethiopia relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Eritrea%E2%80%93Ethiopia_relations",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Grand Ethiopian Renaissance Dam",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Grand_Ethiopian_Renaissance_Dam",
+      "date": "2026-10-04"
+    },
+    {
+      "title": "Addis Ababa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Addis_Ababa",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "British expedition to Abyssinia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/British_expedition_to_Abyssinia",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Ethiopia national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ethiopia_national_football_team",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Ethiopia, Eritrea and Tigray: A Powder Keg in the Horn of Africa (Africa Briefing 210)",
+      "publisher": "International Crisis Group",
+      "url": "https://www.ecoi.net/en/file/local/2137710/b210-ehtioipia-eritrea-tigray.pdf",
+      "date": "2026-02-18"
+    },
+    {
+      "title": "Ethiopia: Security situation in Amhara Region",
+      "publisher": "ACCORD",
+      "url": "https://www.ecoi.net/en/file/local/2147615/ACCORD_Amhara_November2026.pdf",
+      "date": "2026-11"
+    },
+    {
+      "title": "Country policy and information note: Oromos, the OLF and the OLA, Ethiopia",
+      "publisher": "UK Home Office",
+      "url": "https://assets.publishing.service.gov.uk/media/69b2c75b97f6fef21f687af8/ETH_CPIN_Oromos__OLF_and_OLA.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "Une élection dans les crises. Quelles perspectives pour les élections générales éthiopiennes de 2026 ?",
+      "publisher": "Ifri",
+      "url": "https://www.ifri.org/sites/default/files/2026-03/ifri_bach_elections_ethiopie_2026.pdf",
+      "date": "2026-03"
+    },
+    {
+      "title": "Ethiopia’s PM Abiy Ahmed to become president amid constitutional overhaul",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/3/ethiopias-pm-abiy-ahmed-to-become-president-amid-constitutional-overhaul",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Explainer: Constitutional amendments rename head of government and head of state “President”, redefine national identity, alter land ownership",
+      "publisher": "Addis Standard, via allAfrica",
+      "url": "https://allafrica.com/stories/202612040040.html",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Ethiopia’s Abiy Ahmed to become president after constitutional changes",
+      "publisher": "Daba Finance, via allAfrica",
+      "url": "https://allafrica.com/stories/202612040621.html",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Ethiopia overhauls 1995 constitution: secession clause reportedly dropped",
+      "publisher": "The Reporter, via allAfrica",
+      "url": "https://allafrica.com/stories/202612040102.html",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Ethiopia announces instalment of interim government in Tigray",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/10/16/ethiopia-announces-instalment-of-interim-government-in-tigray",
+      "date": "2026-10-16"
+    },
+    {
+      "title": "Can Ethiopia’s seven-group rebel alliance challenge Abiy Ahmed?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/9/23/can-ethiopias-seven-group-rebel-alliance-challenge-abiy-ahmed",
+      "date": "2026-09-23"
+    },
+    {
+      "title": "Human Rights Watch urges probe into alleged war crimes in Ethiopia’s Tigray",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/11/human-rights-watch-urges-probe-into-alleged-war-crimes-in-ethiopias-tigray",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Ethiopia Moyale clashes disrupt livelihoods as territorial dispute deepens",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/17/ethiopia-moyale-clashes-disrupt-livelihoods-as-territorial-dispute-deepens",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Sixty Christians killed in Ethiopia’s Oromia region",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/10/27/sixty-christians-killed-in-ethiopias-oromia-region",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "Ethiopian PM Abiy demands Red Sea access as tensions with neighbours rise",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/10/5/ethiopias-pm-insists-on-access-to-red-sea-despite-regional-conflict-threat",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "Could Sudan’s war spill into a wider conflict in the Horn of Africa?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/15/could-sudans-war-spill-into-a-wider-conflict-in-the-horn-of-africa",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Egypt issues warning after reports of Ethiopian military build-up on Sudan border",
+      "publisher": "The National",
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/08/egypt-issues-warning-after-reports-of-ethiopian-military-build-up-on-sudan-border/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "The Rivalry Between Ethiopia and Eritrea Is Reshaping Tigray",
+      "publisher": "African Arguments",
+      "url": "https://africanarguments.org/2026/09/the-rivalry-between-ethiopia-and-eritrea-is-reshaping-tigray/",
+      "date": "2026-09-20"
+    },
+    {
+      "title": "News analysis: OLF demands withdrawal of Ethiopia’s constitutional overhaul, warns of deepening political crisis",
+      "publisher": "Addis Standard, via allAfrica",
+      "url": "https://allafrica.com/stories/202612220507.html",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "ONLF condemns Ethiopia’s “unilateral” launch of Ogaden Gas project",
+      "publisher": "Geeska",
+      "url": "https://www.geeska.com/en/onlf-condemns-ethiopias-unilateral-launch-ogaden-gas-project-colonial-exploitation",
+      "date": "2025-10-07"
+    },
+    {
+      "title": "Dialogue Commission to submit consolidated recommendations to parliament",
+      "publisher": "The Reporter, via allAfrica",
+      "url": "https://allafrica.com/stories/202610020060.html",
+      "date": "2026-10-01"
+    },
+    {
+      "title": "Why the ONLF’s Article 39 Defense Fails Against Regional Evidence",
+      "publisher": "Horn Review",
+      "url": "https://hornreview.org/2026/12/04/why-the-onlfs-article-39-defense-fails-against-regional-evidence/",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Ethiopia: overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/country/ethiopia/overview",
+      "date": "2026"
+    },
+    {
+      "title": "Ethiopia secures bondholder approval for $1b debt restructuring",
+      "publisher": "Daba Finance, via allAfrica",
+      "url": "https://allafrica.com/stories/202612160438.html",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Ethiopia begins construction of Africa’s biggest airport",
+      "publisher": "Arab News",
+      "url": "https://www.arabnews.com/node/2628857/world",
+      "date": "2026-01-10"
+    },
+    {
+      "title": "Ethiopia ramps up preparation to host over 100,000 delegates for COP32",
+      "publisher": "The Star / Xinhua",
+      "url": "https://www.thestar.com.my/news/world/2026/11/29/ethiopia-ramps-up-preparation-to-host-over-100000-delegates-for-cop32",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Ethiopia targets two Russian reactors",
+      "publisher": "Nuclear Engineering International",
+      "url": "https://www.neimagazine.com/news/ethiopia-targets-two-russian-reactors/",
+      "date": "2026-11-02"
+    },
+    {
+      "title": "Resilience potential of the Ethiopian coffee sector under climate change",
+      "publisher": "Nature Plants",
+      "url": "https://www.nature.com/articles/nplants201781",
+      "date": "2017-06-19"
+    },
+    {
+      "title": "The Ethiopian Wolf Conservation Programme",
+      "publisher": "EWCP",
+      "url": "https://www.ethiopianwolf.org/",
+      "date": "2026"
+    },
+    {
+      "title": "Malaria: Ethiopia (Disease Outbreak News)",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2024-DON542",
+      "date": "2024-10-31"
+    },
+    {
+      "title": "Mantle upwelling at Afar triple junction shaped by overriding plate dynamics",
+      "publisher": "Nature Geoscience",
+      "url": "https://www.nature.com/articles/s41561-025-01717-0",
+      "date": "2025-06-25"
+    },
+    {
+      "title": "Ethiopia’s new constitution puts Abiy Ahmed in the presidency, but its quieter changes may matter more",
+      "publisher": "The Conversation, via allAfrica",
+      "url": "https://allafrica.com/stories/202612070078.html",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "“Reject this unlawful amendment”: OFC calls constitutional overhaul “dismemberment”, demands halt to implementation",
+      "publisher": "Addis Standard, via allAfrica",
+      "url": "https://allafrica.com/stories/202612220029.html",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Ethiopia’s constitutional amendments: grounds, key revisions and national significance",
+      "publisher": "Ethiopian News Agency, via allAfrica",
+      "url": "https://allafrica.com/stories/202612220031.html",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Tigrayan Orthodox Tewahedo Church",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tigrayan_Orthodox_Tewahedo_Church",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Tigray archbishops rejoin Ethiopian Orthodox Tewahedo Church Holy Synod",
+      "publisher": "Fidel Post",
+      "url": "https://fidelpost.com/tigray-archbishops-rejoin-ethiopian-orthodox-tewahedo-church-holy-synod/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Beyond territorial disputes: confronting the human cost of Moyale’s conflict",
+      "publisher": "Addis Standard, via allAfrica",
+      "url": "https://allafrica.com/stories/202612160318.html",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Oromo–Somali clashes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oromo%E2%80%93Somali_clashes",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Territorial disputes, drought and dwindling resources fuel renewed fighting and displacement along Ethiopia’s Afar–Somali border",
+      "publisher": "Addis Standard, via allAfrica",
+      "url": "https://allafrica.com/stories/202611250074.html",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Moyale and the limits of Kenya’s silence on Ethiopia",
+      "publisher": "African Arguments, via allAfrica",
+      "url": "https://allafrica.com/stories/202611260048.html",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Somali deputy speaker accuses Ethiopia, UAE and Israel of interference",
+      "publisher": "Addis Standard, via allAfrica",
+      "url": "https://allafrica.com/stories/202612180303.html",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Ethiopia secures IMF sixth review deal, seeks climate facility worth 150% of quota",
+      "publisher": "The Reporter, via allAfrica",
+      "url": "https://allafrica.com/stories/202612220079.html",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Hayli Gubbi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hayli_Gubbi",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Lalibela",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lalibela",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Ethiopia dismisses reports of 2028 AFCON bid withdrawal, awaits CAF verdict",
+      "publisher": "The Reporter, via allAfrica",
+      "url": "https://allafrica.com/stories/202612170109.html",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Ethiopia seeks $22.5bn compensation from Egypt over Nile projects",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/ethiopia-seeks-22-5bn-compensation-from-egypt-over-nile-projects",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Ethiopian Islamic Affairs Supreme Council",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ethiopian_Islamic_Affairs_Supreme_Council",
+      "date": "2026-11-02"
+    },
+    {
+      "title": "Islam in Ethiopia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Islam_in_Ethiopia",
+      "date": "2026-12-21"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Next election: 2031 was wrong. The amendment of December 2026 lengthens terms to six years and keeps the parliament elected in June 2026 until April 2033; government, summary, tilt and the federation divide say so.",
+      "Orthodox Church: the Tigrayan split was described as current. The four archbishops rejoined the synod on 9 December 2026.",
+      "Proportional seats: the 100 new seats were called a concession to regional parties. They are reserved for parties that are not built on one ethnic group; restraint and settlement rewritten.",
+      "Arsi killings: the file said that the regional government blamed the OLA. The source says that a local official accused the rebel alliance, that nobody claimed the attacks, and that the 432 dead are the Ethiopian Human Rights Council’s count.",
+      "Moyale: the regional government, not its police, opened the office. Added the ceasefire, the 700,000 displaced, the clashes of 2016–2018 and the new Somali districts of 2025; trend from rising to steady; share from .07 to .08 (synod and Oromia .03).",
+      "Tigray: added the federal drone strikes that preceded the September attack, the TPLF’s name for it (a defensive war) and the civilians killed by shelling.",
+      "Rebel alliance: “seven groups allied” is the alliance’s own count; the Gumuz movement and one ONLF faction deny membership.",
+      "OLF and OFC: replaced a source that opens only for subscribers; added 163 candidates and no seat, the reopened headquarters and the call for a referendum. ONLF: one seat.",
+      "OLA: removed a rebel argument about the prime minister’s origin that no source gives; their stated grievance and the government’s answer stand in its place.",
+      "Fano backers: the diaspora sends money for arms, not only advocacy. Federal army: “volunteer” now mentions alleged forced recruitment.",
+      "Prosperity Party: its aim was written in its opponents’ words.",
+      "Somalia: “easing” was out of date after the accusations of December 2026; now steady, with the leaders’ meeting.",
+      "Eurobond: the exchange is completed, no longer awaited. Land: the approved text covers rural and urban land.",
+      "Added the Islamic Affairs Supreme Council: no Muslim body was listed.",
+      "Chances lowered: Tigray vote .4 to .3, Nile treaty .3 to .25, Maqdala .4 to .3, election handover .4 to .35, second Africa Cup .2 to .12, lava on the road .15 to .1. Lava now rests on the eruption of November 2025; the Lalibela aside follows the chronicle its source reports."
+    ],
+    "unconfirmed": [
+      "Web search was not available to the checker (shared limit reached): news after October 2026 comes from Wikipedia and from the Al Jazeera and allAfrica pages on Ethiopia, so an event may be missing.",
+      "The amended constitution was read only through press and academic summaries, not in its own text.",
+      "Army strength: 600,000 ground troops is Crisis Group’s figure; Wikipedia gives 162,000 active personnel.",
+      "OLA strength ranges from 3,000 to 80,000 according to who counts; no figure is used as its size.",
+      "The Moyale ceasefire and the 700,000 displaced rest on two Addis Standard articles, one of them an opinion piece.",
+      "Islamic Affairs Supreme Council: the source is thin and may miss a vote held after 2022.",
+      "Not covered as divides for lack of named sides: the killings in Gambella, the Afar–Somali border fighting of November 2026 and the attacks on Koore villages in the south."
+    ]
+  }
+}

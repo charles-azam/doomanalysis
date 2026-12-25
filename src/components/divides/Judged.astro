@@ -1,0 +1,32 @@
+---
+/** The only place where a number judged by Claude is shown. */
+import type { Judged } from '../../model/century/divides.ts'
+type Props = { judged: Judged; name: string }
+const { judged, name } = Astro.props
+const tilts = [['Civil war', judged.tilt.civilWar], ['Coup', judged.tilt.coup], ['Autocracy', judged.tilt.autocracy], ['Growth', judged.tilt.growth]] as const
+---
+<details class="dv-judged" id="judged">
+  <summary>Judged by Claude, used by the century engine</summary>
+  <p class="sub">Judgements, with no source. Shares add up to 100% over the divides. Risks are against countries of similar income, regime and history (1 is the same).</p>
+  <div class="dv-judgements">
+    <section>
+      <h4>Where large violence would start, and how each side moves</h4>
+      {judged.divides.map(({ title, share, playbook }) => (
+        <div class="dv-play">
+          <p><b>{title}</b> <span>{Math.round(share * 100)}%</span></p>
+          {playbook.map(({ side, low, high, because }) => <p><i>{side}</i> Calm: {low}. Under pressure: {high}. <small>{because}</small></p>)}
+        </div>
+      ))}
+    </section>
+    <section>
+      <h4>{name} against similar countries</h4>
+      <dl>{tilts.map(([label, value]) => <div><dt>{label}</dt><dd>× {value}</dd></div>)}</dl>
+      <p><small>{judged.tilt.because}</small></p>
+      <h4>Organizations</h4>
+      <table>
+        <thead><tr><th>Name</th><th>Weight, of 10</th><th>Arms, of 5</th></tr></thead>
+        <tbody>{judged.organizations.map(({ name: who, weight, arms }) => <tr><td>{who}</td><td>{weight}</td><td>{arms}</td></tr>)}</tbody>
+      </table>
+    </section>
+  </div>
+</details>

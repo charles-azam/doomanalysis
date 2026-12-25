@@ -38,7 +38,7 @@ export const inputs = [
   ['oil', 'Oil', 'oil', undefined],
   ['natural-gas', 'Natural gas', 'natural-gas', 'gasProd'],
 ] as const
-export const uses = ['Construction', 'Transport', 'Power grids', 'Packaging', 'Agriculture'] as const
+export const uses = ['Construction', 'Transport', 'Power grids', 'Packaging', 'Agriculture', 'Health care'] as const
 export const powerInputs = [
   ['uranium', 'Uranium', 'nuclear', 'uranium'],
   ['tower', 'Steel', 'steel', 'crudeSteel'],
@@ -61,7 +61,16 @@ const mobilityInputs = [
 ] as const
 const mobilityUses = ['Containers', 'Bulk goods', 'Passengers', 'Vehicles carried'] as const
 type Link = {
-  slug: TransportSector | PowerSector | 'steel' | 'cement' | 'aluminium' | 'copper' | 'plastics' | 'fertilizers'
+  slug:
+    | TransportSector
+    | PowerSector
+    | 'steel'
+    | 'cement'
+    | 'aluminium'
+    | 'copper'
+    | 'plastics'
+    | 'fertilizers'
+    | 'medicine'
   metric: Metric
   feed: (typeof inputs | typeof powerInputs | typeof mobilityInputs)[number][0][]
   uses: (typeof uses | typeof powerUses | typeof mobilityUses)[number][]
@@ -105,9 +114,17 @@ export const routes: Link[] = [
     slug: 'plastics',
     metric: 'resinOut',
     feed: ['oil', 'natural-gas'],
-    uses: ['Construction', 'Packaging', 'Power grids'],
+    uses: ['Construction', 'Packaging', 'Power grids', 'Health care'],
     note: 'Crackers turn oil-derived naphtha or gas-derived ethane into building blocks for plastics.',
     source: studies.cracker,
+  },
+  {
+    slug: 'medicine',
+    metric: 'medOut',
+    feed: ['oil'],
+    uses: ['Health care'],
+    note: 'Many drug substances are built from petrochemical intermediates, and bags, pens and blisters from polymers.',
+    source: 'https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines/quality-guidelines',
   },
   {
     slug: 'fertilizers',
@@ -238,13 +255,18 @@ export const applications: Record<
     'Plants use nitrogen to grow. Fertilizer producers supply it in compounds made from ammonia.',
     studies.ammonia,
   ],
+  'Health care': [
+    'medicine',
+    'Medicines, vaccines and devices reach patients through hospitals and pharmacies.',
+    'https://www.who.int/publications/i/item/B09474',
+  ],
   Packaging: [
     'plastics',
     'Plastic containers and aluminium foil are separate markets. Compare packaging trade with foil exports.',
     studies.aluminium,
   ],
   Construction: [
-    'cement',
+    'housing',
     'Cement binds concrete. Steel reinforces it. Buildings also need wiring, fittings and pipes.',
     studies.concrete,
   ],

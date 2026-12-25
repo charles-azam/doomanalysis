@@ -8,8 +8,6 @@ import {
   lastAccount,
   branches,
   labels,
-  companies,
-  fortune,
   workbook,
   gdpAccount,
   netTaxes,
@@ -22,8 +20,12 @@ import {
 } from '../data/atlas/france.ts'
 import history from '../data/atlas/france-branches.json'
 import type { Account } from '../model/economy.ts'
+import { activities, companyRows, companySource, global500 } from '../model/company-profile.ts'
 
 const series: Record<string, { current: number[]; real: number[] }> = history
+// The same 2026 edition as the Companies table of the economic profile, in world rank order.
+const french = companyRows({ id: 'FRA' })
+const companies = french.slice(0, 10)
 const end = lastAccount - baseYear
 const euros = (v: number) =>
   '€' + v.toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + 'bn'
@@ -337,7 +339,7 @@ function Capacity({ data }: { data: Account }) {
     initial: 2,
     columns: [
       ['Group', (r) => r[1]],
-      ['Activity', (r) => r[2]],
+      ['Activity', (r) => activities[r[2]]],
       ['Revenue', (r) => r[3]],
       ['World', (r) => r[0], 'World rank'],
     ],
@@ -367,15 +369,18 @@ function Capacity({ data }: { data: Account }) {
       <section>
         <div className="fr-cap">
           <h3>French companies</h3>
-          <a href={fortune}>Fortune Global 500 · 2025 ↗</a>
+          <span>
+            <a href="/economy/profile/?country=FRA#companies">All {french.length} →</a> ·{' '}
+            <a href={global500}>Fortune Global 500 · 2026 ↗</a>
+          </span>
         </div>
         <div className="fr-firm fr-head" role="group" aria-label="Sort French companies">
           {firms.headers}
         </div>
-        {firms.ordered.map(([rank, name, sector, millions]) => (
-          <a href={fortune} key={rank} className="fr-firm">
+        {firms.ordered.map(([rank, name, activity, millions]) => (
+          <a href={companySource({ name })} key={rank} className="fr-firm">
             <span>{name}</span>
-            <small>{sector}</small>
+            <small>{activities[activity]}</small>
             <b>{usd(millions * 1e6)}</b>
             <span>#{rank}</span>
           </a>
@@ -411,8 +416,9 @@ export function FranceProfile({ state }: { state?: Account | null }) {
         </p>
         <p>
           Production ranks compare reporting countries in each linked industry table. Company ranks use consolidated
-          worldwide revenue in the <a href={fortune}>2025 Fortune Global 500</a>, including operations abroad. Revenue
-          is distinct from domestic value added.
+          worldwide revenue for fiscal 2025 in the <a href={global500}>2026 Fortune Global 500</a>, including operations
+          abroad. The table shows the ten largest French groups of the {french.length} listed. Revenue is distinct from
+          domestic value added.
         </p>
       </details>
     </section>

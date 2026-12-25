@@ -2,6 +2,11 @@ export const productYear = 2024
 export const baci = 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37'
 export const release = 'https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip'
 export const classification = 'https://comtradeapi.un.org/files/v1/app/reference/H6.json'
+// BACI has no entry named Taiwan. UN Comtrade reports its trade under code 490, “Other Asia, not elsewhere specified”.
+export const asiaNes = 'S19'
+export const taiwan = 'TWN'
+export const taiwanEntry = 'https://uncomtrade.org/docs/taiwan-province-of-china-trade-data/'
+export const baciPlace = (code: string) => (code === asiaNes ? taiwan : code)
 export type Purchases = Record<string, [origin: string, usd: number][]>
 
 export function flows({ purchases, seller }: { purchases: Purchases; seller: string }) {
@@ -75,6 +80,8 @@ export function industryFor(code: string) {
   if (code === '2603') return 'copper'
   if (['2510', '2814', '3102', '3103', '3104', '3105'].includes(code)) return 'fertilizers'
   if (code === '2606' || code === '2818') return 'aluminium'
+  if (code.startsWith('30') || ['2937', '2941', '3822', '9018', '9021', '9022'].includes(code.slice(0, 4)))
+    return 'medicine'
   const chapter = Number(code.slice(0, 2))
   if (chapter <= 24 || chapter === 31) return 'agriculture'
   if (chapter === 27) return 'oil-gas-coal'

@@ -1,0 +1,2330 @@
+{
+ "iso3": "ARG",
+ "name": "Argentina",
+ "asOf": "2026-12-23",
+ "summary": "Argentina is an urban, well-schooled democracy that has gone from crisis to crisis for most of a century. In 2026 the government of Javier Milei has inflation down and a balanced budget, with a recession, rising poverty and an election in October 2027. The country argues in Congress, in the courts and in the street: over who pays for stability, over Peronism, over land and water in the Andes and Patagonia. Its army is small and has stayed out of politics since the mutinies of 1987–1990. Oil, gas, copper and lithium promise a boom far from the suburbs where most people live.",
+ "government": {
+  "system": "Federal presidential republic with a two-chamber Congress; half the deputies and a third of the senators are renewed every two years. President and deputies are chosen by compulsory vote.",
+  "since": 2023,
+  "lastElection": 2023,
+  "nextElection": 2027,
+  "everyYears": 4,
+  "rules": "ARG:lla"
+ },
+ "blocs": [
+  {
+   "actor": "ARG:lla",
+   "share": 0.37,
+   "year": 2025,
+   "source": 3
+  },
+  {
+   "actor": "ARG:pj",
+   "share": 0.362,
+   "year": 2025,
+   "source": 3
+  },
+  {
+   "actor": "ARG:governors",
+   "share": 0.086,
+   "year": 2025,
+   "source": 3
+  },
+  {
+   "actor": "ARG:pro",
+   "share": 0.047,
+   "year": 2025,
+   "source": 4
+  },
+  {
+   "actor": "ARG:ucr",
+   "share": 0.023,
+   "year": 2025,
+   "source": 4
+  },
+  {
+   "actor": "ARG:left",
+   "share": 0.016,
+   "year": 2025,
+   "source": 3
+  }
+ ],
+ "actors": [
+  {
+   "id": "ARG:government",
+   "name": "National executive (Casa Rosada)",
+   "short": "National government",
+   "kind": "institution",
+   "base": "The federal state in Buenos Aires, elected by the whole country every four years.",
+   "aim": "Keep the budget balanced, bring inflation down and open mining, energy and labour law to private capital.",
+   "status": "Javier Milei has been president since December 2023 and is running again in October 2027. Recent polls put disapproval at or near 60%.",
+   "since": null,
+   "weight": 9,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "ARG:lla",
+   "name": "La Libertad Avanza",
+   "short": "La Libertad Avanza",
+   "kind": "party",
+   "base": "Anti-Peronist voters, many young men and private-sector workers; strongest in the interior provinces and the city of Buenos Aires.",
+   "aim": "A smaller state, lower taxes, deregulation and alignment with the United States.",
+   "status": "Largest bloc in the lower house without a majority in either chamber. On 22 December 2026 its allies helped it pass the 2027 budget and, the same day, left it without a quorum in the Senate for the US trade deal.",
+   "since": 2021,
+   "weight": 8,
+   "arms": 0,
+   "size": {
+    "value": 95,
+    "unit": "seats in the Chamber of Deputies (of 257)",
+    "year": 2025,
+    "source": 3
+   },
+   "sources": [
+    3,
+    5,
+    7,
+    65,
+    1,
+    75,
+    74
+   ]
+  },
+  {
+   "id": "ARG:pj",
+   "name": "Justicialist Party and allies (Unión por la Patria / Fuerza Patria)",
+   "short": "Peronists",
+   "kind": "party",
+   "base": "Urban workers, public employees, the poor suburbs of Buenos Aires and most northern provinces.",
+   "aim": "Defend wages, pensions, public services and national industry; return to government in 2027.",
+   "status": "Second-largest bloc in the lower house and main opposition, with no agreed candidate for 2027. Party chair Cristina Kirchner is under house arrest for corruption and barred from office for life.",
+   "since": 1946,
+   "weight": 8,
+   "arms": 0,
+   "size": {
+    "value": 93,
+    "unit": "seats in the Chamber of Deputies (of 257)",
+    "year": 2025,
+    "source": 3
+   },
+   "sources": [
+    3,
+    17,
+    18,
+    67
+   ]
+  },
+  {
+   "id": "ARG:campora",
+   "name": "La Cámpora",
+   "short": "La Cámpora",
+   "kind": "movement",
+   "base": "Activists loyal to the Kirchner governments of 2003–2015, mostly in Buenos Aires Province.",
+   "aim": "Keep Peronism on the left and free Cristina Kirchner.",
+   "status": "Led by deputy Máximo Kirchner. In open conflict with the governor of Buenos Aires Province over who leads Peronism.",
+   "since": 2006,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    16,
+    71,
+    69
+   ]
+  },
+  {
+   "id": "ARG:pba",
+   "name": "Government of Buenos Aires Province",
+   "short": "Buenos Aires Province",
+   "kind": "regional government",
+   "base": "The province around the capital, home to about 38% of the population.",
+   "aim": "Protect provincial funds and services, and make its governor the Peronist candidate.",
+   "status": "Governor Axel Kicillof won the provincial vote of September 2025 and leads his own current, Movimiento Derecho al Futuro.",
+   "since": null,
+   "weight": 7,
+   "arms": 2,
+   "size": {
+    "value": 17500000,
+    "unit": "inhabitants",
+    "year": 2022,
+    "source": 59
+   },
+   "sources": [
+    59,
+    16,
+    5
+   ]
+  },
+  {
+   "id": "ARG:pro",
+   "name": "Republican Proposal (PRO)",
+   "short": "PRO",
+   "kind": "party",
+   "base": "Middle-class and business voters, with its historical base in the city of Buenos Aires.",
+   "aim": "Market reform with stronger institutions; survive beside La Libertad Avanza.",
+   "status": "Shrunk to a small bloc after many of its voters and leaders moved to the president’s side. It still votes with the government on most laws, among them the 2027 budget.",
+   "since": 2005,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 12,
+    "unit": "seats in the Chamber of Deputies (of 257)",
+    "year": 2025,
+    "source": 4
+   },
+   "sources": [
+    4,
+    8,
+    66,
+    77,
+    75
+   ]
+  },
+  {
+   "id": "ARG:ucr",
+   "name": "Radical Civic Union (UCR)",
+   "short": "Radicals (UCR)",
+   "kind": "party",
+   "base": "The middle class, long its main support, and the five provinces it governs.",
+   "aim": "Survive the contest of 2027, for some of its leaders as the president’s partner and for others as an independent centre.",
+   "status": "The country’s second-oldest party has few deputies left but ten senators and five governors, two of whom are allies of the president. Three of its senators stayed away in December 2026 and helped sink the vote on the US trade deal.",
+   "since": 1891,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 6,
+    "unit": "seats in the Chamber of Deputies (of 257)",
+    "year": 2025,
+    "source": 4
+   },
+   "sources": [
+    73,
+    4,
+    74,
+    88
+   ]
+  },
+  {
+   "id": "ARG:governors",
+   "name": "Provincias Unidas and allied governors",
+   "short": "Provincias Unidas",
+   "kind": "party",
+   "base": "Voters of the productive interior: Córdoba, Santa Fe and other provinces with their own governors’ parties.",
+   "aim": "More federal money and public works for the provinces; a centre between the president and Kirchnerism.",
+   "status": "Joint bloc with 22 deputies that can make or break a majority.",
+   "since": 2025,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 22,
+    "unit": "seats in the Chamber of Deputies (joint bloc)",
+    "year": 2025,
+    "source": 3
+   },
+   "sources": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "ARG:left",
+   "name": "Workers’ Left Front – Unity",
+   "short": "Left Front",
+   "kind": "party",
+   "base": "Factory delegates, students and teachers, mostly in greater Buenos Aires and Jujuy.",
+   "aim": "A workers’ government and a break with the IMF.",
+   "status": "Alliance of Trotskyist parties: few seats, constant presence in street protests.",
+   "since": 2011,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 4,
+    "unit": "seats in the Chamber of Deputies (of 257)",
+    "year": 2025,
+    "source": 3
+   },
+   "sources": [
+    3,
+    13,
+    68
+   ]
+  },
+  {
+   "id": "ARG:cgt",
+   "name": "Confederación General del Trabajo",
+   "short": "CGT",
+   "kind": "union or business",
+   "base": "Registered workers in industry, transport, trade and services.",
+   "aim": "Overturn the 2026 labour law, recover wages and keep collective bargaining.",
+   "status": "Stopped work for four hours on 21 December 2026, with uneven support in transport, after a 24-hour general strike in February. Its constitutional case against the labour law is still open.",
+   "since": 1930,
+   "weight": 7,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    10,
+    11,
+    64,
+    76
+   ]
+  },
+  {
+   "id": "ARG:utep",
+   "name": "Union of Workers of the Popular Economy (UTEP) and allied social movements",
+   "short": "UTEP",
+   "kind": "community organisation",
+   "base": "Informal workers, soup kitchens and poor neighbourhoods on the edge of the large cities.",
+   "aim": "Food for the kitchens, a social wage and legal status for informal work.",
+   "status": "The government has stopped sending food to soup kitchens and scrapped the social wage paid to the women who run them. UTEP marches with unions and pensioners.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    13,
+    9
+   ]
+  },
+  {
+   "id": "ARG:church",
+   "name": "Catholic Church in Argentina",
+   "short": "Catholic Church",
+   "kind": "religious body",
+   "base": "Parishes in every province, with priests working in the poorest neighbourhoods.",
+   "aim": "Social peace, and protection of the poor from the costs of adjustment.",
+   "status": "Pope Leo XIV visited in November 2026 and asked the president to consider the most vulnerable.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    38,
+    9
+   ]
+  },
+  {
+   "id": "ARG:army",
+   "name": "Armed Forces of the Argentine Republic",
+   "short": "Armed Forces",
+   "kind": "army",
+   "base": "A volunteer force under the elected president.",
+   "aim": "Recover equipment, pay and standing after four decades of small budgets.",
+   "status": "A general, Carlos Presti, has been defence minister since December 2025, the first officer in the post since 1983. Twelve second-hand F-16 fighters have arrived since that month, while low pay had officers resigning in unusual numbers in 2025. A tenth of privatisation income is set aside for equipment.",
+   "since": 1810,
+   "weight": 4,
+   "arms": 4,
+   "size": null,
+   "sources": [
+    22,
+    24,
+    23,
+    70,
+    81,
+    82
+   ]
+  },
+  {
+   "id": "ARG:forces",
+   "name": "Federal and provincial security forces (Gendarmerie, Federal Police, Prefecture, Santa Fe police)",
+   "short": "Security forces",
+   "kind": "institution",
+   "base": "Federal forces under the Security Ministry and the police of each province.",
+   "aim": "Hold the streets, the borders and the neighbourhoods where drug gangs operate.",
+   "status": "They police marches with tear gas and rubber bullets and patrol Rosario jointly under the Plan Bandera. Santa Fe officers themselves revolted over pay in February 2026.",
+   "since": null,
+   "weight": 5,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    12,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "ARG:gangs",
+   "name": "Los Menores, Los Monos and other Rosario gangs",
+   "short": "Rosario gangs",
+   "kind": "criminal group",
+   "base": "Local drug markets in Rosario; Los Menores also have ties to the organised fans of one of its football clubs.",
+   "aim": "Control of retail drug sales, illegal betting and protection money.",
+   "status": "Los Menores have become one of the strongest groups as Los Monos and the Alvarado clan weakened. A raid in March 2026 did not break them.",
+   "since": null,
+   "weight": 2,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    26,
+    27
+   ]
+  },
+  {
+   "id": "ARG:mining",
+   "name": "Governments of the Andean mining provinces (San Juan, Mendoza, Catamarca, Salta, Jujuy)",
+   "short": "Mining provinces",
+   "kind": "regional government",
+   "base": "Five provinces along the cordillera that own the minerals under their soil.",
+   "aim": "Royalties and jobs from copper, gold and lithium, and the right to decide on their own glaciers.",
+   "status": "They backed the April 2026 reform of the Glacier Law, which gives them that decision.",
+   "since": null,
+   "weight": 5,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    32,
+    33,
+    83
+   ]
+  },
+  {
+   "id": "ARG:water",
+   "name": "Water assemblies of Mendoza and environmental organisations",
+   "short": "Water assemblies",
+   "kind": "community organisation",
+   "base": "Residents of Uspallata, Las Heras and other irrigated valleys, joined by national environmental groups.",
+   "aim": "Stop open-pit mining near rivers and glaciers.",
+   "status": "They marched more than 100 km to the Mendoza legislature in December 2025 and lost the vote. Since May 2026 assemblies and environmental groups have been challenging the new glacier law in federal court.",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 2000,
+    "unit": "marchers",
+    "year": 2025,
+    "source": 33
+   },
+   "sources": [
+    33,
+    62,
+    34
+   ]
+  },
+  {
+   "id": "ARG:indigenous",
+   "name": "Pluriversidad Indígena Puelmapu and Indigenous community organisations",
+   "short": "Indigenous organisations",
+   "kind": "community organisation",
+   "base": "Mapuche communities of Neuquén, Río Negro and Chubut, and Kolla and other communities of Jujuy and Salta that belong to them.",
+   "aim": "Title to community land, prior consultation and an end to evictions.",
+   "status": "Since the land emergency was ended by decree in December 2024 they say some 1,300 communities can be evicted. Women marched from the north to Buenos Aires in August 2026.",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 1300,
+    "unit": "communities they say are exposed to eviction",
+    "year": 2026,
+    "source": 30
+   },
+   "sources": [
+    30
+   ]
+  },
+  {
+   "id": "ARG:ram",
+   "name": "Resistencia Ancestral Mapuche",
+   "short": "RAM",
+   "kind": "armed group",
+   "base": "A small militant network in Chubut and Río Negro. Two Mapuche leaders have publicly rejected its actions, and Mapuche communities and the bishop of Bariloche have doubted that it exists.",
+   "aim": "A separate Mapuche territory across the Andes.",
+   "status": "Declared a terrorist organisation by the government in February 2025, after its best-known member defended sabotage and armed struggle in a speech and denied any part in that summer’s forest fires. He was still in detention in September 2026.",
+   "since": 2014,
+   "weight": 1,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    31,
+    30,
+    79,
+    80
+   ]
+  },
+  {
+   "id": "ARG:rights",
+   "name": "Grandmothers of the Plaza de Mayo and human rights organisations",
+   "short": "Human rights groups",
+   "kind": "community organisation",
+   "base": "Families of people who disappeared under the 1976–1983 dictatorship, and a wide public that marches with them.",
+   "aim": "Find the children taken from their parents, and keep the trials and the memory of the period alive.",
+   "status": "In July 2025 they announced the 140th grandchild found, out of an estimated 500.",
+   "since": 1977,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 140,
+    "unit": "grandchildren found",
+    "year": 2025,
+    "source": 72
+   },
+   "sources": [
+    25,
+    20,
+    72
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "ARG:austerity",
+   "title": "Who pays for stability: the government against unions and the informal poor",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "The national government and its party",
+     "actors": [
+      "ARG:government",
+      "ARG:lla",
+      "ARG:forces"
+     ]
+    },
+    {
+     "name": "CGT, UTEP, students, pensioners’ groups and the left",
+     "actors": [
+      "ARG:cgt",
+      "ARG:utep",
+      "ARG:left",
+      "ARG:pj"
+     ]
+    }
+   ],
+   "about": "Inflation has fallen from over 200% a year to about 30%, while the economy slipped into recession, industry shed jobs and official poverty rose to 32% in the first half of 2026. Unions and social movements say the workers and the poor carry the cost; the government says a balanced budget is the only way out of a century of crises.",
+   "regions": [
+    "Greater Buenos Aires",
+    "Córdoba",
+    "Rosario",
+    "Neuquén"
+   ],
+   "since": 2023,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "United States Treasury",
+     "iso3": "USA",
+     "side": 0,
+     "how": "A 20-billion-dollar currency swap line renewed until the month of the 2027 election.",
+     "source": 15
+    },
+    {
+     "who": "International Monetary Fund",
+     "iso3": null,
+     "side": 0,
+     "how": "A 48-month loan programme that sets targets for the budget and the reserves.",
+     "source": 0
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2001,
+     "what": "Riots and a state of siege ended with 39 people killed and the president leaving office by helicopter.",
+     "source": 14
+    },
+    {
+     "year": 2026,
+     "what": "A 24-hour general strike in February did not stop the labour law, which a court first suspended in part and another restored.",
+     "source": 11
+    },
+    {
+     "year": 2026,
+     "what": "A march for university funding in October ended in clashes with police outside Congress and at least 25 arrests.",
+     "source": 12
+    }
+   ],
+   "triggers": [
+    "A run on the peso before or after an election",
+    "Bank deposits frozen or pensions paid late",
+    "A protester killed by police"
+   ],
+   "restraints": [
+    "Provinces, unions and the Church all have channels to negotiate",
+    "Child allowances and food cards that the IMF programme requires the government to keep up",
+    "The memory of 2001 on every side"
+   ],
+   "settlement": "A pact between government, unions and employers on wages, informal work and pensions that survives a change of president.",
+   "rupture": "A currency collapse brings looting and a state of siege, and the government falls before its term.",
+   "share": 0.34,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.45,
+      "campaign": 0.35,
+      "repress": 0.2
+     },
+     "high": {
+      "repress": 0.45,
+      "bargain": 0.25,
+      "campaign": 0.2,
+      "settle": 0.1
+     },
+     "because": "It takes its reforms through Congress and the courts, but fought the university law up to the Supreme Court and answers marches with tear gas and rubber bullets."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.4,
+      "campaign": 0.25,
+      "protest": 0.35
+     },
+     "high": {
+      "protest": 0.7,
+      "campaign": 0.15,
+      "bargain": 0.1,
+      "split": 0.05
+     },
+     "because": "The CGT alternates court cases and talks with short general strikes; in 2001 pot-banging crowds and strikes brought a government down."
+    }
+   ],
+   "sources": [
+    9,
+    0,
+    10,
+    11,
+    12,
+    14,
+    89,
+    76
+   ]
+  },
+  {
+   "id": "ARG:peronism",
+   "title": "Peronism against anti-Peronism",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "La Libertad Avanza and its allies in Congress",
+     "actors": [
+      "ARG:lla",
+      "ARG:pro",
+      "ARG:ucr",
+      "ARG:government"
+     ]
+    },
+    {
+     "name": "The Peronist parties and movements",
+     "actors": [
+      "ARG:pj",
+      "ARG:campora",
+      "ARG:pba"
+     ]
+    }
+   ],
+   "about": "For eighty years politics has turned on support for or rejection of Peronism. The 2027 election repeats the contest while the Peronist side is itself divided between the governor of Buenos Aires Province, La Cámpora and a more moderate wing, and its best-known leader is serving a corruption sentence that her supporters campaign against.",
+   "regions": [
+    "Buenos Aires Province",
+    "City of Buenos Aires",
+    "Whole country"
+   ],
+   "since": 1946,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1955,
+     "what": "Navy and Air Force planes bombed the Plaza de Mayo and killed more than 300 people; three months later a coup overthrew President Perón.",
+     "source": 87
+    },
+    {
+     "year": 2022,
+     "what": "A man pointed a pistol at the vice president’s head outside her home; it did not fire.",
+     "source": 19
+    }
+   ],
+   "triggers": [
+    "A presidential runoff decided by a few thousand votes",
+    "A leading candidate barred by a court",
+    "An attack on a politician"
+   ],
+   "restraints": [
+    "Compulsory voting and accepted counts since 1983",
+    "Governors who deal with whoever is in office",
+    "Courts that rule against both camps"
+   ],
+   "settlement": "Two camps that alternate in power and agree to keep the budget rules and the social benefits of the other.",
+   "rupture": "One side refuses an election result and calls its supporters, the province of Buenos Aires and the unions into the street.",
+   "share": 0.22,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.6,
+      "bargain": 0.4
+     },
+     "high": {
+      "campaign": 0.6,
+      "repress": 0.2,
+      "bargain": 0.2
+     },
+     "because": "It passed its 2026 laws by trading with governors, suspended the primaries, and runs against the memory of Kirchnerism."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.25,
+      "split": 0.25
+     },
+     "high": {
+      "campaign": 0.4,
+      "protest": 0.4,
+      "split": 0.2
+     },
+     "because": "It fights in Congress and in marches, and it split into three candidacies in 2003, as its current leaders could do again."
+    }
+   ],
+   "sources": [
+    1,
+    2,
+    16,
+    17,
+    18,
+    71,
+    20,
+    87,
+    75
+   ]
+  },
+  {
+   "id": "ARG:rosario",
+   "title": "Drug gangs against the state in Rosario",
+   "kind": "criminal",
+   "sides": [
+    {
+     "name": "Federal forces and the Santa Fe provincial government",
+     "actors": [
+      "ARG:forces",
+      "ARG:government"
+     ]
+    },
+    {
+     "name": "Los Menores, Los Monos and rival gangs",
+     "actors": [
+      "ARG:gangs"
+     ]
+    }
+   ],
+   "about": "Rosario was the centre of drug violence in the country for more than a decade. Joint federal and provincial operations brought killings in 2024 to their lowest level on record, and in 2025 the rate was about a third of the average of the decade before. Gangs still shoot at homes and schools on the outskirts and reorganise in loose cells, and a triple murder blamed on a drug gang shocked Greater Buenos Aires in 2025.",
+   "regions": [
+    "Rosario",
+    "Santa Fe Province"
+   ],
+   "since": 2013,
+   "rung": 3,
+   "trend": "easing",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2024,
+     "what": "Homicides in Rosario fell to the lowest number since records began ten years earlier.",
+     "source": 27
+    },
+    {
+     "year": 2025,
+     "what": "Two young women and a girl of 15 were tortured and murdered in Florencio Varela, outside the capital; the provincial minister blamed a drug-trafficking gang.",
+     "source": 84
+    },
+    {
+     "year": 2026,
+     "what": "Santa Fe police blocked an avenue for three days over pay and mental health, and won a raise.",
+     "source": 29
+    }
+   ],
+   "triggers": [
+    "Federal forces withdrawn for lack of money",
+    "Harder prison conditions for gang leaders",
+    "Larger foreign gangs taking over the river ports"
+   ],
+   "restraints": [
+    "A national homicide rate among the lowest in Latin America",
+    "Cooperation between federal and provincial governments of different parties"
+   ],
+   "settlement": "Killings stay low after the federal forces leave, because the police, the prisons and the port are clean.",
+   "rupture": "Gangs with foreign partners buy police and judges and fight for the export route along the Paraná.",
+   "share": 0.2,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.75,
+      "campaign": 0.25
+     },
+     "high": {
+      "repress": 0.9,
+      "arm": 0.1
+     },
+     "because": "The answer since 2024 has been joint patrols, stricter prisons and raids."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.35,
+      "arm": 0.25,
+      "split": 0.2,
+      "fight": 0.2
+     },
+     "high": {
+      "fight": 0.55,
+      "arm": 0.25,
+      "split": 0.2
+     },
+     "because": "They regroup in cells when leaders are jailed, and have shot at buildings to press for better prison conditions."
+    }
+   ],
+   "sources": [
+    26,
+    27,
+    28,
+    29,
+    61,
+    84
+   ]
+  },
+  {
+   "id": "ARG:land",
+   "title": "Community land in Patagonia and the north",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "National government and provincial authorities",
+     "actors": [
+      "ARG:government",
+      "ARG:forces",
+      "ARG:mining"
+     ]
+    },
+    {
+     "name": "Indigenous community organisations",
+     "actors": [
+      "ARG:indigenous"
+     ]
+    },
+    {
+     "name": "Resistencia Ancestral Mapuche",
+     "actors": [
+      "ARG:ram"
+     ]
+    }
+   ],
+   "about": "A land emergency declared by law in 2006 suspended evictions of Indigenous communities; the government ended it by decree in December 2024. Evictions followed near Villa La Angostura and in Humahuaca, and a bill for faster evictions passed the Senate in August 2026. Community organisations use courts and marches; the government points to a small militant network it has listed as terrorist.",
+   "regions": [
+    "Neuquén",
+    "Río Negro",
+    "Chubut",
+    "Jujuy",
+    "Salta"
+   ],
+   "since": 1885,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1885,
+     "what": "The army’s campaigns of the 1870s and 1880s took Patagonia from its Indigenous inhabitants.",
+     "source": 30
+    },
+    {
+     "year": 2017,
+     "what": "Rafael Nahuel, 22, was killed by a coastguard unit during the eviction of the Lafken Winkul Mapu community.",
+     "source": 31
+    }
+   ],
+   "triggers": [
+    "A death during an eviction",
+    "A summer of fires blamed on activists",
+    "Oil, lithium or data centres on claimed land"
+   ],
+   "restraints": [
+    "Mapuche leaders who have publicly rejected the RAM’s actions",
+    "Organisations that work through courts and marches",
+    "Few people and great distances"
+   ],
+   "settlement": "A community property law with surveyed titles and a rule for consultation before projects.",
+   "rupture": "Repeated deaths in evictions, and arson and road blocks that spread along the cordillera.",
+   "share": 0.08,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.4,
+      "campaign": 0.3,
+      "bargain": 0.3
+     },
+     "high": {
+      "repress": 0.75,
+      "campaign": 0.15,
+      "bargain": 0.1
+     },
+     "because": "It ended the land emergency, carried out evictions with large police operations and listed the RAM as terrorist."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.5,
+      "protest": 0.35,
+      "bargain": 0.15
+     },
+     "high": {
+      "protest": 0.65,
+      "campaign": 0.35
+     },
+     "because": "They have marched to the capital, held press conferences and gone to court."
+    },
+    {
+     "side": 2,
+     "low": {
+      "campaign": 0.6,
+      "arm": 0.2,
+      "split": 0.2
+     },
+     "high": {
+      "fight": 0.45,
+      "arm": 0.25,
+      "campaign": 0.3
+     },
+     "because": "Attacks on trucks and ranches were claimed in its name or attributed to it around 2017; its best-known member defends sabotage but denies setting the 2025 forest fires."
+    }
+   ],
+   "sources": [
+    30,
+    31,
+    79,
+    80
+   ]
+  },
+  {
+   "id": "ARG:water",
+   "title": "Copper against water in the Andes",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "Mining provinces and the national government",
+     "actors": [
+      "ARG:mining",
+      "ARG:government"
+     ]
+    },
+    {
+     "name": "Water assemblies and environmental organisations",
+     "actors": [
+      "ARG:water"
+     ]
+    }
+   ],
+   "about": "The dry western provinces live on meltwater. The 2026 reform of the Glacier Law leaves it to each province to decide which ice is protected, and large copper projects in San Juan and Mendoza have been approved. Assemblies in the irrigated valleys have stopped a mine before, and are challenging the new law in court with environmental groups. So is La Pampa, a province downstream.",
+   "regions": [
+    "Mendoza",
+    "San Juan",
+    "Catamarca",
+    "Jujuy"
+   ],
+   "since": 2010,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "Lundin Mining and BHP",
+     "iso3": null,
+     "side": 0,
+     "how": "An 8.7-billion-dollar first stage of the Vicuña copper project in San Juan.",
+     "source": 35
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2011,
+     "what": "Mendoza’s senate rejected the San Jorge mine after large protests.",
+     "source": 34
+    },
+    {
+     "year": 2025,
+     "what": "The same project won approval while a march of some 2,000 people reached the fenced-off legislature.",
+     "source": 33
+    }
+   ],
+   "triggers": [
+    "A spill into an irrigation river",
+    "Water rationed in a year when a mine starts up",
+    "A court ruling on the Glacier Law"
+   ],
+   "restraints": [
+    "Provincial votes on every mine in Mendoza",
+    "Jobs and royalties in poor districts",
+    "Courts"
+   ],
+   "settlement": "A basin authority with public measurements, a cap on mine water and a share of royalties for irrigators.",
+   "rupture": "A dry decade in which towns block mine roads and provinces send in police year after year.",
+   "share": 0.04,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.5
+     },
+     "high": {
+      "repress": 0.4,
+      "campaign": 0.35,
+      "bargain": 0.25
+     },
+     "because": "Governors passed the law and the mine by vote, behind fences and 500 police."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.55,
+      "protest": 0.45
+     },
+     "high": {
+      "protest": 0.8,
+      "campaign": 0.2
+     },
+     "because": "Long marches and road protests have beaten a mine once already."
+    }
+   ],
+   "sources": [
+    32,
+    62,
+    33,
+    34,
+    35,
+    83
+   ]
+  },
+  {
+   "id": "ARG:provinces",
+   "title": "Buenos Aires against the provinces",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "National government",
+     "actors": [
+      "ARG:government"
+     ]
+    },
+    {
+     "name": "Governors of the interior",
+     "actors": [
+      "ARG:governors",
+      "ARG:mining",
+      "ARG:ucr"
+     ]
+    },
+    {
+     "name": "Government of Buenos Aires Province",
+     "actors": [
+      "ARG:pba"
+     ]
+    }
+   ],
+   "about": "Taxes are collected mostly by the nation and shared out by rules every governor contests. Provinces rich in oil, gas and copper want to keep more, farm provinces resent export taxes, and Buenos Aires Province, with 38% of the people, is governed by the president’s main rival. A gap is also opening between booming Neuquén and the industrial suburbs of the capital.",
+   "regions": [
+    "Whole country"
+   ],
+   "since": null,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2008,
+     "what": "Farm organisations blocked roads for weeks against higher export taxes on soybeans.",
+     "source": 37
+    },
+    {
+     "year": 2026,
+     "what": "The Supreme Court struck down a clause that would have let Formosa’s governor run for a ninth term.",
+     "source": 36
+    }
+   ],
+   "triggers": [
+    "Provinces unable to pay wages",
+    "Higher taxes on farm, oil or copper exports",
+    "A new rule for sharing taxes"
+   ],
+   "restraints": [
+    "The Senate gives every province three votes",
+    "Governors need the treasury and presidents need the Senate"
+   ],
+   "settlement": "A new tax-sharing law that every province signs.",
+   "rupture": "Provinces issue their own money and hold back taxes, and the federation stops working.",
+   "share": 0.04,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.7,
+      "campaign": 0.3
+     },
+     "high": {
+      "bargain": 0.6,
+      "campaign": 0.4
+     },
+     "because": "It trades funds and electoral truces for votes in Congress."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.8,
+      "campaign": 0.2
+     },
+     "high": {
+      "bargain": 0.5,
+      "campaign": 0.3,
+      "protest": 0.2
+     },
+     "because": "Most governors avoid breaking with the presidency and sell their votes law by law; in December 2026 three of them kept their senators at home and the US trade deal lost its quorum."
+    },
+    {
+     "side": 2,
+     "low": {
+      "campaign": 0.6,
+      "bargain": 0.4
+     },
+     "high": {
+      "campaign": 0.5,
+      "protest": 0.4,
+      "bargain": 0.1
+     },
+     "because": "Its governor campaigns against the national government as a presidential contender."
+    }
+   ],
+   "sources": [
+    7,
+    59,
+    47,
+    37,
+    36,
+    74
+   ]
+  },
+  {
+   "id": "ARG:military",
+   "title": "The armed forces’ place in a democracy",
+   "kind": "military",
+   "sides": [
+    {
+     "name": "The government and the armed forces",
+     "actors": [
+      "ARG:government",
+      "ARG:army"
+     ]
+    },
+    {
+     "name": "Human rights organisations, Peronists and the left",
+     "actors": [
+      "ARG:rights",
+      "ARG:pj",
+      "ARG:left"
+     ]
+    }
+   ],
+   "about": "Since 1983 the armed forces have been kept small and out of police work. A 2024 decree rewrote the rules of the defence law and an officer now heads the ministry. The government speaks of ending the demonisation of the military. Left-wing groups objected to the appointment, and human rights organisations defend the trials and the memory of the dictatorship.",
+   "regions": [
+    "Whole country"
+   ],
+   "since": 1983,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1976,
+     "what": "A coup opened a dictatorship under which an estimated 13,000 to 30,000 people were killed or disappeared.",
+     "source": 20
+    },
+    {
+     "year": 1990,
+     "what": "The last of four army mutinies was put down within 36 hours, with several dead and 300 arrested.",
+     "source": 21
+    }
+   ],
+   "triggers": [
+    "Troops used against a protest",
+    "A pardon for officers convicted of crimes of the dictatorship",
+    "A breakdown of order like 2001"
+   ],
+   "restraints": [
+    "Public memory of the dictatorship and its trials",
+    "Convictions of the junta and its officers",
+    "Small forces without political allies"
+   ],
+   "settlement": "A defence law backed by both camps that fixes what soldiers may and may not do at home.",
+   "rupture": "In a collapse of public order the army is called in, stays, and starts choosing sides.",
+   "share": 0.08,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.6,
+      "bargain": 0.4
+     },
+     "high": {
+      "repress": 0.35,
+      "campaign": 0.35,
+      "arm": 0.3
+     },
+     "because": "It changed the rules by decree, bought fighter jets and named an officer minister, without sending troops against civilians."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.6,
+      "protest": 0.4
+     },
+     "high": {
+      "protest": 0.75,
+      "campaign": 0.25
+     },
+     "because": "They have used vigils in the street, evidence and trials since 1977."
+    }
+   ],
+   "sources": [
+    22,
+    23,
+    24,
+    20,
+    21,
+    25,
+    81
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "GBR",
+   "about": "Sovereignty over the Falkland Islands (Malvinas), over which the two fought in 1982, and oil drilling around them. The lower house voted tougher sanctions on oil companies on 16 December 2026; the bill awaits the Senate, and London is preparing countermeasures.",
+   "rung": 1,
+   "trend": "rising",
+   "source": 77
+  },
+  {
+   "iso3": "CHL",
+   "about": "The Strait of Magellan, an undrawn stretch of border on the Southern Ice Field, and a Chilean cargo ship bound for the Falklands that led to a cancelled energy summit in December 2026. The border treaties of 1881 and 1984 hold.",
+   "rung": 1,
+   "trend": "rising",
+   "source": 41
+  },
+  {
+   "iso3": "IRN",
+   "about": "The bombings of the Israeli embassy in 1992 and the AMIA Jewish centre in 1994, which killed 107 people in Buenos Aires and which Argentine courts attribute to Iran. In April 2026, having backed the United States and Israel in the war, Argentina listed the Revolutionary Guards as terrorists and expelled Iran’s envoy.",
+   "rung": 1,
+   "trend": "rising",
+   "source": 78
+  }
+ ],
+ "tilt": {
+  "civilWar": 0.65,
+  "coup": 0.7,
+  "autocracy": 0.9,
+  "growth": 0.85,
+  "because": "No armed conflict at home since the 1970s, a homicide rate among the lowest in Latin America, a small army that has obeyed civilians since 1990 and courts that rule against presidents and governors. Growth is marked down for repeated currency crises and defaults, in spite of the energy and copper boom."
+ },
+ "economy": {
+  "engines": [
+   "Soybeans, maize, wheat and beef from the Pampas, shipped down the Paraná",
+   "Shale oil and gas from Vaca Muerta",
+   "Copper, gold and lithium in the Andes",
+   "A trained workforce in nuclear, satellite and software work"
+  ],
+  "weakSpots": [
+   "Low reserves against more than 27 billion dollars due in 2027",
+   "Inflation still near 30% a year and savings kept in dollars",
+   "About 45% of workers in the informal economy",
+   "Industrial jobs in greater Buenos Aires lost to imports",
+   "Harvests and river traffic exposed to drought",
+   "Births down by almost half in ten years"
+  ]
+ },
+ "threads": [
+  {
+   "id": "ARG:sea-lion",
+   "title": "First oil from the Falklands",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "First tanker leaves the Sea Lion field off the Falklands as Buenos Aires protests",
+   "aside": "The protest note was filed under the same reference number as the previous ones, to save time.",
+   "earliest": 2028,
+   "latest": 2034,
+   "chance": 0.75,
+   "needs": [],
+   "stops": [
+    "oilDecline"
+   ],
+   "today": "An international tribunal refused in November 2026 to halt the Sea Lion project. London has promised no extraction before March 2028; the islands expect first oil that year. Argentina’s lower house has voted sanctions on the companies.",
+   "sources": [
+    39,
+    40,
+    77
+   ]
+  },
+  {
+   "id": "ARG:ice-dam",
+   "title": "The ice dam of Perito Moreno",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "Park service stops forecasting the rupture of the Perito Moreno ice dam",
+   "aside": "The viewing platforms, built for a wall of ice, later offered an excellent view of the lake.",
+   "earliest": 2029,
+   "latest": 2045,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [],
+   "today": "The Perito Moreno glacier has been retreating on its northern front since 2022. The last listed rupture of its ice dam was in 2019.",
+   "sources": [
+    50
+   ]
+  },
+  {
+   "id": "ARG:lng",
+   "title": "A gas exporter at last",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "First cargo of Argentine LNG sails from the Gulf of San Matías",
+   "aside": "A country that had imported gas by ship every winter kept the old terminal as a precaution.",
+   "earliest": 2027,
+   "latest": 2033,
+   "chance": 0.85,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "A first consortium, Southern Energy, plans to export from the Gulf of San Matías from late 2027. YPF, Eni and XRG took the final decision in late 2026 on a far larger project there, for 51 billion dollars, with first exports planned for 2030.",
+   "sources": [
+    42,
+    0,
+    85
+   ]
+  },
+  {
+   "id": "ARG:fourth-star",
+   "title": "A fourth World Cup",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Argentina win their fourth World Cup and the obelisk disappears under the crowd",
+   "aside": "The government declared a holiday after noticing that everyone had already taken it.",
+   "earliest": 2030,
+   "latest": 2058,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "football World Cup",
+   "prize": "winner of the football tournament",
+   "today": "Argentina, winners in 1978, 1986 and 2022, lost the 2026 final to Spain 1–0 after extra time.",
+   "sources": [
+    51,
+    63
+   ]
+  },
+  {
+   "id": "ARG:default",
+   "title": "Another default",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "Argentina misses a payment and enters default once more",
+   "aside": "The lawyers’ children, who had joined the firm, were able to reuse the filings.",
+   "earliest": 2028,
+   "latest": 2045,
+   "chance": 0.42,
+   "needs": [
+    "debt"
+   ],
+   "stops": [],
+   "today": "More than 27 billion dollars fall due in 2027. The country defaulted in 2001 and again in May 2020; the last lawsuits over 2001 were settled only in 2026.",
+   "sources": [
+    15,
+    52,
+    0
+   ]
+  },
+  {
+   "id": "ARG:shrinking",
+   "title": "A population that starts to fall",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "Statistics office reports more deaths than births over a full year",
+   "aside": "A maternity ward in Avellaneda became a home for the elderly, and two of its first residents had been born in it.",
+   "earliest": 2028,
+   "latest": 2042,
+   "chance": 0.85,
+   "needs": [],
+   "stops": [],
+   "levels": [
+    {
+     "of": "natural",
+     "under": 0,
+     "first": true
+    }
+   ],
+   "today": "Births fell from 777,012 in 2014 to 413,135 in 2024. The social security office expects the population to start falling in the 2030s.",
+   "sources": [
+    45,
+    46
+   ]
+  },
+  {
+   "id": "ARG:ice-field",
+   "title": "The last undrawn border with Chile",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Argentina and Chile finish drawing their border across the Southern Ice Field",
+   "aside": "Surveyors placed the final marker on a glacier that had left by the time the treaty was ratified.",
+   "earliest": 2030,
+   "latest": 2060,
+   "chance": 0.35,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "About 64 km of border between Mount Fitz Roy and Murallón have been left undrawn since a 1998 agreement, and came up again in a quarrel in December 2026.",
+   "sources": [
+    41,
+    60
+   ]
+  },
+  {
+   "id": "ARG:fees",
+   "title": "The end of free university",
+   "kind": "politics",
+   "tone": "bad",
+   "headline": "Public universities charge tuition for the first time in generations",
+   "aside": "The fee was described as symbolic, then updated every quarter for inflation.",
+   "earliest": 2030,
+   "latest": 2055,
+   "chance": 0.18,
+   "needs": [],
+   "stops": [
+    "livingWell"
+   ],
+   "today": "Public university is free. The Supreme Court ordered the government in June 2026 to apply the law that restores university funding, a judge began fining it in October, and the 2027 budget sets aside more money.",
+   "sources": [
+    12,
+    89,
+    75
+   ]
+  },
+  {
+   "id": "ARG:land-law",
+   "title": "Titles for Indigenous communities",
+   "kind": "conflict",
+   "tone": "good",
+   "headline": "Congress passes the community property law and hands over the first titles",
+   "aside": "The survey had been given a few years, and the maps were handed to the grandchildren of the people who had asked for them.",
+   "earliest": 2032,
+   "latest": 2062,
+   "chance": 0.25,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "The emergency that suspended evictions was ended by decree in December 2024, and organisations say some 1,300 communities can now be evicted.",
+   "sources": [
+    30
+   ]
+  },
+  {
+   "id": "ARG:reactor",
+   "title": "An Argentine reactor of its own design",
+   "kind": "science",
+   "tone": "good",
+   "headline": "Locally designed ACR-300 reactor delivers its first power at Atucha",
+   "aside": "It was the first of its kind for so long that the brochure never needed changing.",
+   "earliest": 2036,
+   "latest": 2055,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "A private firm offered in July 2026 to build the first ACR-300 reactor, designed by the Argentine company INVAP, at the Atucha site.",
+   "sources": [
+    44
+   ]
+  },
+  {
+   "id": "ARG:grandchildren",
+   "title": "The search of the Grandmothers",
+   "kind": "society",
+   "tone": "good",
+   "headline": "Genetic bank identifies the last of the children it was able to trace",
+   "aside": "The match was made with blood that a grandmother had left in the bank, in case she was not there on the day.",
+   "earliest": 2040,
+   "latest": 2065,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [
+    "coup"
+   ],
+   "today": "In July 2025 the Grandmothers of the Plaza de Mayo announced the 140th grandchild found, out of an estimated 500 taken during the dictatorship.",
+   "sources": [
+    25,
+    72
+   ]
+  },
+  {
+   "id": "ARG:imf-last",
+   "title": "The last IMF instalment",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "Argentina pays its last instalment to the IMF",
+   "aside": "A ceremony was held; the resident representative asked whether he should keep the office lease.",
+   "earliest": 2038,
+   "latest": 2062,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [
+    "debt"
+   ],
+   "today": "The IMF’s December 2026 report shows repayments on the current programme running to 2035 and beyond.",
+   "sources": [
+    0
+   ]
+  },
+  {
+   "id": "ARG:low-parana",
+   "title": "A season without the Paraná",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Grain ships wait through the harvest as the Paraná falls too low to load",
+   "aside": "The dredging contract had foreseen every depth except the absence of water.",
+   "earliest": 2035,
+   "latest": 2065,
+   "chance": 0.4,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "About 80% of exports leave by the Paraná waterway, whose dredging was let for 25 years in June 2026. In 2021 the river fell to a 77-year low.",
+   "sources": [
+    43,
+    56
+   ]
+  },
+  {
+   "id": "ARG:jaguars",
+   "title": "Jaguars beyond Iberá",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Jaguar born in the Iberá wetlands is filmed raising cubs in the Chaco",
+   "aside": "She had crossed two provinces, a motorway and four conservation jurisdictions, none of which was told.",
+   "earliest": 2033,
+   "latest": 2062,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [],
+   "today": "Jaguars have been brought back to the Iberá wetlands of Corrientes, where they had been wiped out.",
+   "sources": [
+    54
+   ]
+  },
+  {
+   "id": "ARG:chagas",
+   "title": "The end of the vinchuca",
+   "kind": "health",
+   "tone": "good",
+   "headline": "Health ministry certifies that Chagas is no longer transmitted in Argentine homes",
+   "aside": "The disease of poor houses ended when there were fewer poor houses, as its doctors had said for a century.",
+   "earliest": 2040,
+   "latest": 2068,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [
+    "poor"
+   ],
+   "today": "Around 3.6% of people in Argentina carry the parasite, among the highest rates in the world. Neighbouring Chile and Uruguay have eliminated its main insect carrier.",
+   "sources": [
+    57
+   ]
+  },
+  {
+   "id": "ARG:guarani-school",
+   "title": "Guaraní in the classroom",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "Corrientes makes Guaraní the first language of its primary schools",
+   "aside": "Three generations of teachers had forbidden it in the playground, in excellent Guaraní.",
+   "earliest": 2042,
+   "latest": 2075,
+   "chance": 0.22,
+   "needs": [],
+   "stops": [],
+   "today": "Guaraní has been an official language of Corrientes since 2004, and the town of Caá Catí adopted it as co-official in 2026.",
+   "sources": [
+    58
+   ]
+  },
+  {
+   "id": "ARG:rosario-back",
+   "title": "Rosario slides back",
+   "kind": "conflict",
+   "tone": "bad",
+   "headline": "Federal forces return to Rosario as gang killings climb again",
+   "aside": "The record low of the 2020s stayed on the ministry’s website for some years after it had stopped being true.",
+   "earliest": 2030,
+   "latest": 2055,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "livingWell"
+   ],
+   "today": "Killings in Rosario fell in 2024 to their lowest since records began and stayed low in 2025, but InSight Crime reports that Los Menores have grown stronger and that the causes of the violence remain.",
+   "sources": [
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "ARG:riachuelo",
+   "title": "A clean Riachuelo",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Swimmers race in the Riachuelo for the first time in two centuries",
+   "aside": "The clean-up budget approved in the 1990s had been a three-year plan.",
+   "earliest": 2060,
+   "latest": 2098,
+   "chance": 0.3,
+   "needs": [
+    "rich"
+   ],
+   "stops": [],
+   "today": "The Matanza-Riachuelo, on the southern edge of the capital, is among the most polluted rivers in Latin America. About 3.5 million people live in its basin.",
+   "sources": [
+    55
+   ]
+  },
+  {
+   "id": "ARG:malbec",
+   "title": "Malbec moves south",
+   "kind": "climate",
+   "tone": "neutral",
+   "headline": "Patagonia bottles more Malbec than Mendoza",
+   "aside": "Mendoza kept the festival, the queen and the parade, and bought in the grapes.",
+   "earliest": 2066,
+   "latest": 2098,
+   "chance": 0.2,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "Mendoza makes more than 60% of Argentine wine, much of it on land irrigated with Andean snowmelt. River flows in the dry west have fallen, and more warming is expected to cut them further.",
+   "sources": [
+    49,
+    34,
+    86
+   ]
+  },
+  {
+   "id": "ARG:islands-treaty",
+   "title": "A treaty on the islands",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "London, Buenos Aires and the islanders sign a shared arrangement for the Falklands",
+   "aside": "Each side published the text with a different name for the place on the cover.",
+   "earliest": 2055,
+   "latest": 2100,
+   "chance": 0.12,
+   "needs": [
+    "peace",
+    "democracy"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Argentina claims the islands and went to war over them in 1982. The islanders reject its claim, and both governments threatened each other with sanctions in December 2026.",
+   "sources": [
+    39,
+    77
+   ]
+  },
+  {
+   "id": "ARG:capital",
+   "title": "A capital outside Buenos Aires",
+   "kind": "infrastructure",
+   "tone": "neutral",
+   "headline": "Congress holds its first session in a new capital on the edge of Patagonia",
+   "aside": "The ministries moved in one summer; the ministers followed on Tuesdays and Wednesdays.",
+   "earliest": 2065,
+   "latest": 2100,
+   "chance": 0.07,
+   "needs": [
+    "rich"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Congress voted in 1987 to move the capital to Viedma, in Río Negro. The project was dropped for lack of money.",
+   "sources": [
+    53
+   ]
+  },
+  {
+   "id": "ARG:last-well",
+   "title": "After the boom in Neuquén",
+   "kind": "energy",
+   "tone": "bad",
+   "headline": "Last oil well in Vaca Muerta is sealed and a third of the houses around it stand empty",
+   "aside": "The provincial savings fund had been created by unanimous vote and spent the same way.",
+   "earliest": 2066,
+   "latest": 2100,
+   "chance": 0.4,
+   "needs": [
+    "oilDecline"
+   ],
+   "stops": [],
+   "today": "Vaca Muerta gives about two-thirds of the country’s oil and gas. National crude output reached a record of around 974,000 barrels a day in September 2026.",
+   "sources": [
+    0,
+    47
+   ]
+  },
+  {
+   "id": "ARG:lost-forest",
+   "title": "Forests that do not grow back",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Survey finds that scrub has replaced most of the burned beech forest of northern Patagonia",
+   "aside": "A forester’s notebook gave the height of every tree in one valley, and became the only place to see them.",
+   "earliest": 2070,
+   "latest": 2100,
+   "chance": 0.35,
+   "needs": [
+    "warming3"
+   ],
+   "stops": [],
+   "today": "More than 60,000 hectares burned in Patagonia in early 2026. A national researcher expects fires to become four to seven times as likely by the end of the century.",
+   "sources": [
+    48
+   ]
+  },
+  {
+   "id": "ARG:storm-barrier",
+   "title": "A gate against the sudestada",
+   "kind": "climate",
+   "tone": "neutral",
+   "headline": "Buenos Aires closes its river barrier against a storm surge for the first time",
+   "aside": "It was finished late, over budget, and forty minutes before the water.",
+   "earliest": 2068,
+   "latest": 2100,
+   "chance": 0.22,
+   "needs": [
+    "warming2",
+    "rich"
+   ],
+   "stops": [],
+   "today": "South-easterly storms push the Río de la Plata into low districts such as La Boca. Higher seas are expected to make these surges more frequent in Buenos Aires.",
+   "sources": [
+    49,
+    55
+   ]
+  },
+  {
+   "id": "ARG:split-province",
+   "title": "Buenos Aires Province divided",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Buenos Aires Province is split in three and the suburbs elect their own governor",
+   "aside": "Each of the three left the debt to the other two, and all three claimed the football clubs.",
+   "earliest": 2066,
+   "latest": 2100,
+   "chance": 0.1,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "Buenos Aires Province holds about 38% of the population, more than any other province by far, and its governor is often a contender for the presidency.",
+   "sources": [
+    59,
+    1
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Argentina: Third Review Under the Extended Arrangement, Country Report No. 26/317",
+   "publisher": "International Monetary Fund",
+   "url": "https://www.rionegro.com.ar/wp-content/uploads/2026/12/Tercera-revision-FMI.pdf",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Milei enters final year in office with disapproval near 60%, polls show",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2026/12/11/milei-enters-final-year-in-office-with-disapproval-near-60-polls-show",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Argentina suspends 2027 primaries, boosting Milei’s re-election prospects",
+   "publisher": "Al Jazeera",
+   "url": "https://aljazeera.com/news/2026/12/17/argentina-suspends-2027-primaries-boosting-mileis-reelection-prospects",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "La nueva Cámara de Diputados: dos interbloques y 19 bancadas",
+   "publisher": "Letra P",
+   "url": "https://www.letrap.com.ar/politica/la-camara-diputados-que-viene-dos-interbloques-y-19-bancadas-pujaran-las-leyes-javier-milei-n5420609/amp",
+   "date": "2025-12-04"
+  },
+  {
+   "title": "Argentine Chamber of Deputies",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Argentine_Chamber_of_Deputies",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "2025 Argentine legislative election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025_Argentine_legislative_election",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "2027 Argentine general election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2027_Argentine_general_election",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Javier Milei ordenó el plano legislativo, pero la economía definirá su futuro",
+   "publisher": "Letra P",
+   "url": "https://www.letrap.com.ar/congreso/javier-milei-ordeno-el-plano-legislativo-pero-la-economia-definira-su-futuro-n5428781/amp",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "Blow for Milei as Senate session on US trade deal fails to get going",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/economy/blow-for-milei-as-senate-session-on-us-trade-deal-fails-to-get-going.phtml",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "One in three Argentines is poor as recession widens gap between macro figures and households",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2026/12/07/one-in-three-argentines-is-poor-as-recession-widens-gap-between-macro-figures-and-households",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "CGT union confederation calls four-hour strike, challenging Milei",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/cgt-union-confederation-calls-four-hour-strike-challenging-milei.phtml",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Argentine court reinstates full force of Milei’s labor reform",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2026/05/09/argentine-court-reinstates-full-force-of-milei-s-labor-reform",
+   "date": "2026-05-09"
+  },
+  {
+   "title": "Argentine students protest on campus over Milei’s austerity",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/10/16/argentine-students-protest-on-campus-over-mileis-austerity",
+   "date": "2026-10-16"
+  },
+  {
+   "title": "Tensions on rise in Milei’s Argentina as unions, movements confront government",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/tensions-on-rise-in-mileis-argentina-as-unions-movements-confront-government.phtml",
+   "date": "2025-03-19"
+  },
+  {
+   "title": "December 2001 riots in Argentina",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/December_2001_riots_in_Argentina",
+   "date": null
+  },
+  {
+   "title": "US renews $20 billion swap line with Argentina through 2027 election",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2026/12/18/us-renews-20-billion-swap-line-with-argentina-through-2027-election",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Kicillof y Máximo: una pelea sin vuelta atrás, aunque se vuelva a sellar una unidad electoral",
+   "publisher": "Perfil",
+   "url": "https://www.perfil.com/noticias/politica/kicillof-y-maximo-una-pelea-sin-vuelta-atras-aunque-se-vuelva-a-sellar-una-unidad-electoral.phtml",
+   "date": "2026-07-11"
+  },
+  {
+   "title": "Interrogantes y fragilidades que persisten tras la señal de unidad que dio el peronismo",
+   "publisher": "Infobae",
+   "url": "https://infobae.com/politica/2026/08/16/interrogantes-y-fragilidades-que-persisten-tras-la-senal-de-unidad-que-dio-el-peronismo/",
+   "date": "2026-08-16"
+  },
+  {
+   "title": "Argentine court orders removal of Cristina Kirchner’s electronic ankle tag",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2026/12/18/argentine-court-orders-removal-of-cristina-kirchner-s-electronic-ankle-tag",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Attempted assassination of Cristina Fernández de Kirchner",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Attempted_assassination_of_Cristina_Fern%C3%A1ndez_de_Kirchner",
+   "date": null
+  },
+  {
+   "title": "Dirty War",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dirty_War",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Carapintadas",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Carapintadas",
+   "date": "2026-09-03"
+  },
+  {
+   "title": "Milei picks Army officer as Defense Minister",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2025/11/24/milei-picks-army-officer-as-defense-minister",
+   "date": "2025-11-24"
+  },
+  {
+   "title": "Decreto 1112/2024, Sistema de Defensa Nacional",
+   "publisher": "Argentina.gob.ar",
+   "url": "https://www.argentina.gob.ar/normativa/nacional/norma-407456/texto",
+   "date": "2024-12-20"
+  },
+  {
+   "title": "Argentina to use part of revenue from privatisations to ‘modernise’ Armed Forces",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/argentina-to-use-part-of-revenue-from-privatisations-to-modernise-armed-forces.phtml",
+   "date": "2026-05-04"
+  },
+  {
+   "title": "Grandmothers of the Plaza de Mayo",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Grandmothers_of_the_Plaza_de_Mayo",
+   "date": null
+  },
+  {
+   "title": "Los Menores se fortalecen pese a operativos en Argentina",
+   "publisher": "InSight Crime",
+   "url": "https://insightcrime.org/es/noticias/los-menores-mantienen-poder-rosario-pese-operativos-en-contra/",
+   "date": "2026-09-16"
+  },
+  {
+   "title": "Caen homicidios en Rosario, Argentina, pero sigue la violencia en la periferia",
+   "publisher": "InSight Crime",
+   "url": "https://insightcrime.org/es/noticias/caen-homicidios-en-rosario-argentina-pero-sigue-la-violencia-en-la-periferia/",
+   "date": "2025-07-08"
+  },
+  {
+   "title": "Monteoliva: “Rosario tiene otro rostro”",
+   "publisher": "Argentina.gob.ar",
+   "url": "https://www.argentina.gob.ar/node/491403",
+   "date": "2026-02-03"
+  },
+  {
+   "title": "Rosario police end revolt over pay, mental health demands",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/rosario-police-revolt-over-pay-mental-health-demands.phtml",
+   "date": "2026-02-11"
+  },
+  {
+   "title": "Milei impulsa una ola de desalojos exprés en comunidades indígenas",
+   "publisher": "El Salto",
+   "url": "https://www.elsaltodiario.com/pueblos-originarios/milei-impulsa-una-ola-desalojos-express-comunidades-indigenas",
+   "date": "2026-09-17"
+  },
+  {
+   "title": "Resistencia Ancestral Mapuche",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Resistencia_Ancestral_Mapuche",
+   "date": null
+  },
+  {
+   "title": "Argentina approves glacier law reform, opens previously protected areas to mining",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2026/04/09/argentina-approves-glacier-law-reform-opens-previously-protected-areas-to-mining",
+   "date": "2026-04-09"
+  },
+  {
+   "title": "Thousands protest as Milei-backed mining bill wins approval in Mendoza",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/thousands-protest-as-milei-backed-mining-bill-wins-approval-in-mendoza.phtml",
+   "date": "2025-12-10"
+  },
+  {
+   "title": "Argentina’s cradle of Malbec wine is warming up to copper mining",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/economy/argentinas-cradle-of-malbec-wine-is-warming-up-to-copper-mining.phtml",
+   "date": "2025-12-18"
+  },
+  {
+   "title": "Lundin Mining and BHP Sanction Vicuña Stage 1",
+   "publisher": "Lundin Mining, via Cantech Letter",
+   "url": "https://www.cantechletter.com/newswires/lundin-mining-and-bhp-sanction-vicuna-stage-1-construction-activities-to-ramp-up-in-the-first-quarter-of-2027/",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Supreme Court blocks Insfrán’s bid for ninth term in Formosa",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/supreme-court-blocks-insfrans-bid-for-ninth-term-in-formosa.phtml",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "2008 Argentine agrarian strike",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2008_Argentine_agrarian_strike",
+   "date": null
+  },
+  {
+   "title": "Pope Leo says he urged Milei to consider Argentina’s most vulnerable",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/pope-leo-said-he-urged-milei-to-consider-argentinas-most-vulnerable.phtml",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "UK draws up retaliation plans against Argentina over Falklands oil sanctions",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2026/12/13/uk-draws-up-retaliation-plans-against-argentina-over-falklands-oil-sanctions",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Falklands names Steve Robbie Director of Mineral Resources ahead of first oil",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2026/12/22/falklands-names-steve-robbie-director-of-mineral-resources-ahead-of-first-oil",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Falklands ship row derails Chile-Argentina energy summit",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2026/12/21/falklands-ship-row-derails-chile-argentina-energy-summit",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Eni, YPF, XRG Green-Light $51 Billion Argentina LNG Megaproject",
+   "publisher": "Journal of Petroleum Technology",
+   "url": "https://jpt.spe.org/eni-ypf-xrg-green-light-51-billion-argentina-lng-megaproject",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Milei cerró la mayor privatización de su mandato: quién se quedó con la Hidrovía",
+   "publisher": "El Economista",
+   "url": "https://eleconomista.com.ar/economia/la-privatizacion-mas-grande-era-milei-ya-tiene-dueno-cambia-ahora-hidrovia-n95924",
+   "date": "2026-06-19"
+  },
+  {
+   "title": "Argentine government announces private project to build nuclear reactor",
+   "publisher": "Buenos Aires Herald",
+   "url": "https://buenosairesherald.com/?p=1085013",
+   "date": "2026-07-03"
+  },
+  {
+   "title": "Los nacimientos cayeron casi 50% en 10 años",
+   "publisher": "Chequeado",
+   "url": "https://chequeado.com/nota/los-nacimientos-cayeron-casi-50-en-10-anos-como-cambio-la-maternidad-en-argentina-y-que-desafios-plantea",
+   "date": "2026-09-02"
+  },
+  {
+   "title": "Serie Seguridad Social en Perspectiva: natalidad y proyecciones de población",
+   "publisher": "Secretaría de Seguridad Social, Argentina",
+   "url": "https://argentina.gob.ar/sites/default/files/informe_serie_seguridad_social_en_perspectiva.pdf",
+   "date": null
+  },
+  {
+   "title": "Milei’s boom-and-bust economy sparks exodus from Buenos Aires",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/economy/mileis-boom-and-bust-economy-sparks-exodus-from-buenos-aires.phtml",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Patagonia wildfires intensifying, expert warns",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/large-forest-fires-the-new-normal-in-patagonia-according-to-expert.phtml",
+   "date": "2026-02-10"
+  },
+  {
+   "title": "Climate change in Argentina",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Climate_change_in_Argentina",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Perito Moreno Glacier",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Perito_Moreno_Glacier",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "2026 FIFA World Cup final",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Argentine debt restructuring",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Argentine_debt_restructuring",
+   "date": null
+  },
+  {
+   "title": "Viedma",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Viedma,_R%C3%ADo_Negro",
+   "date": null
+  },
+  {
+   "title": "Iberá Wetlands",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Iber%C3%A1_Wetlands",
+   "date": null
+  },
+  {
+   "title": "Matanza River",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Matanza_River",
+   "date": null
+  },
+  {
+   "title": "Paraná River",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Paran%C3%A1_River",
+   "date": null
+  },
+  {
+   "title": "Chagas disease",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chagas_disease",
+   "date": null
+  },
+  {
+   "title": "Guarani language",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guarani_language",
+   "date": null
+  },
+  {
+   "title": "Buenos Aires Province",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Buenos_Aires_Province",
+   "date": null
+  },
+  {
+   "title": "Southern Patagonian Ice Field dispute",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Southern_Patagonian_Ice_Field_dispute",
+   "date": null
+  },
+  {
+   "title": "Crime in Argentina",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Crime_in_Argentina",
+   "date": "2025-11-12"
+  },
+  {
+   "title": "Glaciares en disputa: de la reforma del Congreso a los tribunales",
+   "publisher": "Greenpeace Argentina",
+   "url": "https://www.greenpeace.org/static/planet4-argentina-stateless/2026/07/16218132-resumenejec-glaciares.pdf",
+   "date": "2026-07"
+  },
+  {
+   "title": "Argentina at the FIFA World Cup",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Argentina_at_the_FIFA_World_Cup",
+   "date": null
+  },
+  {
+   "title": "General Confederation of Labour (Argentina)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/General_Confederation_of_Labour_(Argentina)",
+   "date": null
+  },
+  {
+   "title": "La Libertad Avanza",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/La_Libertad_Avanza",
+   "date": null
+  },
+  {
+   "title": "Republican Proposal",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Republican_Proposal",
+   "date": null
+  },
+  {
+   "title": "Justicialist Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Justicialist_Party",
+   "date": null
+  },
+  {
+   "title": "Workers’ Left Front",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Workers%27_Left_Front",
+   "date": null
+  },
+  {
+   "title": "La Cámpora",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/La_C%C3%A1mpora",
+   "date": null
+  },
+  {
+   "title": "Armed Forces of the Argentine Republic",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Armed_Forces_of_the_Argentine_Republic",
+   "date": null
+  },
+  {
+   "title": "Con Máximo al frente, el kirchnerismo ya se mueve para pelear en 2027",
+   "publisher": "La Nación",
+   "url": "https://www.lanacion.com.ar/politica/con-maximo-al-frente-el-kirchnerismo-ya-se-mueve-para-pelear-en-2027-en-un-escenario-de-ruptura-con-nid19062026/",
+   "date": "2026-06-19"
+  },
+  {
+   "title": "Quién es el nieto 140: nació en cautiverio y su hermana lo buscó toda la vida",
+   "publisher": "La Capital",
+   "url": "https://www.lacapital.com.ar/politica/quien-es-el-nieto-140-nacio-cautiverio-y-su-hermana-lo-busco-toda-la-vida-n10205779.html",
+   "date": "2025-07-07"
+  },
+  {
+   "title": "Radical Civic Union",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radical_Civic_Union",
+   "date": null
+  },
+  {
+   "title": "Duro golpe para Javier Milei: Sáenz, Jaldo, Llaryora y la UCR rebelde bloquearon el acuerdo con Estados Unidos",
+   "publisher": "Letra P",
+   "url": "https://www.letrap.com.ar/congreso/duro-golpe-javier-milei-saenz-jaldo-llaryora-y-la-ucr-rebelde-bloquearon-el-acuerdo-estados-unidos-n5429201",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Presupuesto 2027: el Gobierno logró la sanción con las nuevas partidas a universidades y aisló al peronismo",
+   "publisher": "Letra P",
+   "url": "https://www.letrap.com.ar/politica/presupuesto-2027-el-gobierno-logro-la-sancion-las-nuevas-partidas-universidades-y-aislo-al-peronismo-n5429207",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Paro de la CGT en vivo: las últimas noticias de hoy 21 de diciembre",
+   "publisher": "Infobae",
+   "url": "https://www.infobae.com/politica/2026/12/21/paro-de-la-cgt-en-vivo-las-ultimas-noticias-de-hoy-21-de-diciembre-minuto-a-minuto/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Argentina moves closer to sanctions on firms exploiting Falklands resources",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2026/12/17/argentina-moves-closer-to-sanctions-on-firms-exploiting-falklands-resources",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Argentina expels Iran’s top diplomatic envoy",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/argentina-expels-irans-top-diplomatic-envoy-for-xxx.phtml",
+   "date": "2026-04-02"
+  },
+  {
+   "title": "Argentina to declare Mapuche group RAM a ‘terrorist organisation’",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/argentina-to-declare-mapuche-group-ram-a-terrorist-organisation.phtml",
+   "date": "2025-02-05"
+  },
+  {
+   "title": "Resistencia Ancestral Mapuche",
+   "publisher": "Wikipedia (es)",
+   "url": "https://es.wikipedia.org/wiki/Resistencia_Ancestral_Mapuche",
+   "date": null
+  },
+  {
+   "title": "Argentine Air Force",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Argentine_Air_Force",
+   "date": null
+  },
+  {
+   "title": "Crisis in Argentina’s Armed Forces as poor salaries lead to exodus",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/crisis-in-argentinas-armed-forces-as-poor-salaries-lead-to-exodus.phtml",
+   "date": "2025-08-30"
+  },
+  {
+   "title": "Milei’s controversial glacier law reform approved by Congress",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/mileis-controversial-glacier-reform-bill-approved-by-congress.phtml",
+   "date": "2026-04-09"
+  },
+  {
+   "title": "Argentina in shock over murders of three women by suspected narcos",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/argentina-in-shock-over-murders-of-three-women-by-suspected-narcos.phtml",
+   "date": "2025-09-26"
+  },
+  {
+   "title": "Vaca Muerta LNG project secures US$900-million international loan",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/economy/vaca-muerta-lng-project-secures-us900-million-international-loan.phtml",
+   "date": "2026-08-29"
+  },
+  {
+   "title": "Argentine wine",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Argentine_wine",
+   "date": null
+  },
+  {
+   "title": "Bombing of Plaza de Mayo",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bombing_of_Plaza_de_Mayo",
+   "date": null
+  },
+  {
+   "title": "UCR enters a critical moment with the party’s future at stake",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/ucr-enters-a-critical-moment-with-the-partys-future-at-stake.phtml",
+   "date": "2025-11-24"
+  },
+  {
+   "title": "Supreme Court orders Milei government to fund universities",
+   "publisher": "Buenos Aires Times",
+   "url": "https://batimes.com.ar/news/argentina/supreme-court-orders-milei-government-to-fund-universities.phtml",
+   "date": "2026-06-25"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Grandmothers of the Plaza de Mayo: the file still gave 133 grandchildren found (July 2023); it is 140 since July 2025. Corrected in the actor and in the thread, with a source",
+   "Missing actor added: the Radical Civic Union (UCR), with six deputies, ten senators and five governors, in the blocs and on two divides",
+   "Missing rival added: Iran, blamed by Argentine courts for the bombings of 1992 and 1994, whose envoy was expelled in April 2026",
+   "Union stoppage of 21 December 2026: it took place, with uneven support in transport; the file only said that it had been called",
+   "PRO: removed the claim that it withheld its votes on the US trade deal; Letra P names three Radical senators and the governors of Salta, Tucumán and Córdoba. La Libertad Avanza now carries both the budget passed and the quorum lost on 22 December",
+   "Falklands: the vote of 16 December on sanctions now rests on an article that reports it, and says that the Senate has still to vote",
+   "Gas exports: a first consortium plans to ship from the Gulf of San Matías from late 2027, so the thread’s window moves from 2030–2037 to 2027–2033 and its chance from 0.72 to 0.85",
+   "Rosario: the record low belongs to 2024; the rate of 2025 and the triple murder of Florencio Varela added",
+   "Bombing of the Plaza de Mayo in 1955: Navy and Air Force planes, more than 300 dead, with its own source",
+   "RAM: “traditional authorities have rejected its methods” is now the statement of two leaders, beside the doubts that it exists and what its best-known member said of sabotage and of the fires",
+   "Land: the 2006 law and the decree that ended the emergency are now told apart; “most communities reject violence” had no source and was replaced",
+   "Armed forces: the F-16s now have a source, and the resignations over low pay in 2025 are added",
+   "UTEP: “lost most state funding” replaced by what the source says, the end of food deliveries and of the social wage",
+   "University funding: the Supreme Court’s order of June 2026 and the 2027 budget added",
+   "Water: La Pampa’s own case against the glacier law added, and a source for the mining provinces’ support of it",
+   "Malbec: Mendoza’s share corrected from nearly two-thirds to more than 60%, with a source",
+   "Chances lowered: default 0.50 to 0.42, World Cup 0.60 to 0.50, reactor 0.35 to 0.25, Rosario 0.35 to 0.30, land titles 0.28 to 0.25",
+   "Five asides rewritten: shrinking population, land titles, grandchildren, lost forest, divided province"
+  ],
+  "unconfirmed": [
+   "Homicides in Rosario for the whole of 2026 were not found; the file uses 2024 and 2025",
+   "Whether the lower house has taken up the bill on faster evictions that the Senate passed in August 2026 was not established",
+   "Seats are those of the chamber formed in December 2025; Wikipedia pages differ by one or two seats since then",
+   "The IMF report is cited from the copy published by the newspaper Río Negro",
+   "The checker opens all the sources at once and many of the sites do not answer it that way; asked for one at a time, with the same user agent, every one of them opened",
+   "Rungs, shares, tilt, playbooks and chances are judgements"
+  ]
+ }
+}

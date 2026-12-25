@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { atlasCategories } from '../src/model/atlas.ts'
 import type { Chain } from '../src/model/chain.ts'
-import { chainTableSpecs, readTable, type TableSpec, type WorldTable } from '../src/model/tables.ts'
+import { chainTableSpecs, readTable, reportingYears, type TableSpec, type WorldTable } from '../src/model/tables.ts'
 import { countryCode, placeOf } from '../src/data/places.ts'
 
 /** A mock article as the cache writes it: a table whose header spans two lines, then a list of companies with a table of their countries. */
@@ -124,6 +124,26 @@ test('mock article: a box quoted from one row gets its whole table, a list of co
       ['Japan', 1, 0.33],
     ],
   )
+
+  // A table whose last column is "Year" gives every row its own year. Other tables carry none.
+  const dated = readTable({
+    text: 'Widgets by country\nCountry | Widgets | Year\nChile | 900 | 2024\nPeru | 700 | 2025[2]\nJapan | 100 | 2022/24\nNorway | 50 | n/a',
+    spec: { ...specs[0], anchor: undefined, header: 'Country | Widgets | Year', total: 'sum' },
+    iso3Of: iso3Of,
+  })
+  assert.deepEqual(
+    dated.rows.map((row) => [row.iso3, row.year]),
+    [
+      ['CHL', '2024'],
+      ['PER', '2025'],
+      ['JPN', '2022/24'],
+      ['NOR', undefined],
+    ],
+  )
+  assert.ok(mine.rows.every((row) => !('year' in row)))
+  assert.deepEqual(reportingYears({ rows: dated.rows }), [2022, 2024, 2025])
+  const mixed = atlasCategories({ chains: [mock], tables: [{ ...mine, rows: dated.rows }], placeOf: (iso3) => placeOf({ iso3: iso3 }) })
+  assert.equal(mixed[0].line, "Share of world widgetite mine production, 2024 · each country's latest year, 2022–2025")
 
   // The world page: the table under its box with the box's own words; the company list replaces the sentence that quotes it.
   const categories = atlasCategories({ chains: [mock], tables: [mine, companies], placeOf: (iso3) => placeOf({ iso3: iso3 }) })

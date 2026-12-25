@@ -1,0 +1,19 @@
+---
+import type { Risk } from '../../../model/century/replay.ts'
+import { came, percent } from '../../../model/century/replay-words.ts'
+
+/** One line per country: the chance the engine gave, and what came. */
+type Props = { rows: readonly Risk[]; names: ReadonlyMap<string, string>; ranked?: boolean }
+const { rows, names, ranked = false } = Astro.props
+---
+
+<ol class="risk-rows">
+  {rows.map((risk, at) => (
+    <li>
+      <span class="name">{ranked && <em class="figures">{at + 1}</em>}{names.get(risk.iso3) ?? risk.name}</span>
+      <span class="track" aria-hidden="true"><i style={`width:${(100 * risk.chance).toFixed(1)}%`} /></span>
+      <span class="chance figures">{percent(risk.chance)}</span>
+      <span class:list={['came figures', risk.began === null && 'nothing']}>{risk.began !== null && <i class="dot came" />}{came({ risk: risk })}</span>
+    </li>
+  ))}
+</ol>

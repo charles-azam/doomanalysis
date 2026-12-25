@@ -1,4 +1,10 @@
-import { faithNames, labelSets, type Faith, type NamedFaith } from '../../data/atlas/society/affiliation.ts'
+import {
+  faithNames,
+  labelSets,
+  placeLabels,
+  type Faith,
+  type NamedFaith,
+} from '../../data/atlas/society/affiliation.ts'
 import { unTable, type CensusBook } from './communities.ts'
 import { figure, keyedScale, share } from './figures.ts'
 
@@ -40,7 +46,18 @@ export type Affiliations = {
 const lookup = new Map<string, NamedFaith>()
 for (const key of Object.keys(labelSets) as NamedFaith[])
   for (const name of labelSets[key]) lookup.set(name.toLowerCase(), key)
-export const family = (name: string) => lookup.get(name.toLowerCase())
+// A country’s own reading of a label comes before the shared list.
+const local = new Map<string, NamedFaith>()
+for (const [place, groups] of Object.entries(placeLabels))
+  for (const { faith, labels } of groups) for (const name of labels) local.set(place + '|' + name.toLowerCase(), faith)
+export const family = ({ name, place }: { name: string; place: string }) =>
+  local.get(place + '|' + name.toLowerCase()) ?? lookup.get(name.toLowerCase())
+export function labelNotes({ place, selected, faith }: { place: string; selected: Row[]; faith: Faith }) {
+  const names = selected.map((row) => row.name)
+  return (placeLabels[place] ?? []).filter(
+    (group) => group.faith === faith && group.labels.some((label) => names.includes(label)),
+  )
+}
 
 // Numeric rows are a selection of named categories. Do not silently roll
 // subgroups into totals already published in the same table.
@@ -61,7 +78,7 @@ function nationalProfiles({ census }: { census: CensusBook }) {
       name,
       count,
       pct: share({ count, total: base }),
-      faith: family(name),
+      faith: family({ name, place: id }),
     }))
     const record: Profile = { href: unTable('religion'), year: report.year, date: report.date, rows, base, scope }
     if (nested[id]) {
@@ -92,8 +109,8 @@ export function affiliations({ census, archive }: { census: CensusBook; archive:
       href: archiveRoot + '/blob/' + archive.version + '/' + url,
       rows: rows.map(([name, point]) =>
         typeof point === 'number'
-          ? { name, faith: family(name), pct: point }
-          : { name, faith: family(name), bounded: point + '%' },
+          ? { name, faith: family({ name, place: id }), pct: point }
+          : { name, faith: family({ name, place: id }), bounded: point + '%' },
       ),
     }
   }

@@ -1,6 +1,11 @@
 import { useState } from 'react'
-import { firstYear, sourceFor, type Economy, type Series } from '../data/atlas/metrics.ts'
-import { amount, ranked, years } from '../model/atlas-present.ts'
+import { breaksFor, breakSource } from '../data/atlas/breaks.ts'
+import { firstYear, historyStart, lastYear, sourceFor, type Economy, type Series } from '../data/atlas/metrics.ts'
+import { axisYears, recordYears, type SeriesFile } from '../model/atlas-history.ts'
+import { amount, ranked } from '../model/atlas-present.ts'
+import { YearSlider } from './YearSlider.tsx'
+
+const colors = ['#036452', '#966936']
 
 export function IndicatorHistory({
   country,
@@ -13,6 +18,11 @@ export function IndicatorHistory({
   select,
   rows,
   world,
+  from,
+  file,
+  early,
+  failed,
+  retry,
 }: {
   country: Economy
   other?: Economy
@@ -22,15 +32,36 @@ export function IndicatorHistory({
   unit: string
   year: number
   select: (y: number) => void
+  /** Every place, with its series from 1960. */
   rows: Economy[]
   world?: Series
+  /** The first year of the axis: the first with any observation, in any place. */
+  from: number
+  file?: SeriesFile
+  early: boolean
+  failed: boolean
+  retry: () => void
 }) {
   const [hover, inspect] = useState<number>()
   const when = hover ?? year
-  const active = when - firstYear
-  const places = other ? [country, other] : [country]
-  const values = places.flatMap((p) => p.series[code] ?? []).filter((v): v is number => v != null)
-  if (!values.length) return <p className="sub">No observations for {title} in this period.</p>
+  const places = [country, ...(other ? [other] : [])].map((p) => ({
+    ...p,
+    line: rows.find((row) => row.id === p.id)?.series[code] ?? [],
+  }))
+  const waiting = early && !file
+  const values = places.flatMap((p) => p.line).filter((v): v is number => v != null)
+  const retryButton = failed && (
+    <button type="button" className="history-retry" onClick={retry}>
+      {from}–{firstYear - 1} did not load · Retry
+    </button>
+  )
+  if (!values.length)
+    return (
+      <p className="sub">
+        {waiting && !failed ? 'Loading ' + from + '–' + (firstYear - 1) + '…' : 'No observations for ' + title + '.'}{' '}
+        {retryButton}
+      </p>
+    )
   const low = Math.min(...values),
     high = Math.max(...values)
   const raw = (high - low || Math.abs(high) * 0.1 || 1) / 4
@@ -39,16 +70,20 @@ export function IndicatorHistory({
   const bottom = Math.floor(low / step) - (low === high ? 2 : 0)
   const top = Math.ceil(high / step) + (low === high ? 2 : 0)
   const y = (value: number) => (100 * (top - value / step)) / (top - bottom)
-  const x = (index: number) => (index * 100) / (years.length - 1)
-  const ranks = ranked({ rows, code, year: when })
+  const x = (yr: number) => ((yr - from) * 100) / (lastYear - from)
+  const years = recordYears.filter((yr) => yr >= from)
+  const dense = years.length > 20
+  const ranks = ranked({ rows, code, year: when, start: historyStart })
   const label = (v?: number | null) => amount({ value: v, unit })
-  const total = world?.[active]
+  const total = world?.[when - historyStart]
+  const at = (line: Series, yr: number) => line[yr - historyStart] ?? undefined
+  const notes = places.flatMap((p) => breaksFor({ id: p.id, code, from }).map((note) => ({ ...note, name: p.name })))
   return (
     <section className="indicator-history">
       <div className="series-readout">
         <b>{when}</b>
         {places.map((p) => {
-          const value = p.series[code]?.[active]
+          const value = at(p.line, when)
           const rank = ranks.findIndex((r) => r.id === p.id)
           return (
             <a
@@ -65,7 +100,15 @@ export function IndicatorHistory({
                     : ''}
                 </small>
               ) : (
-                <small>No data</small>
+                <small>
+                  {when < firstYear && waiting
+                    ? failed
+                      ? 'Not loaded'
+                      : 'Loading'
+                    : file?.withheld[p.id]?.includes(when)
+                      ? 'Withheld · see sources'
+                      : 'No data'}
+                </small>
               )}
             </a>
           )
@@ -75,7 +118,7 @@ export function IndicatorHistory({
           {unit === 'USD' ? 'current US$' : unit} ↗
         </a>
       </div>
-      <div className="history-plot" onPointerLeave={() => inspect(undefined)}>
+      <div className="history-plot">
         {Array.from({ length: top - bottom + 1 }, (_, i) => (
           <span key={i} className="series-line" style={{ top: (100 * i) / (top - bottom) + '%' }}>
             <span>{label(Number(((top - i) * step).toPrecision(10)))}</span>
@@ -85,59 +128,84 @@ export function IndicatorHistory({
           width="100%"
           height="100%"
           role="img"
-          aria-label={title + ' · ' + places.map((p) => p.name).join(' and ') + ' · ' + years[0] + '–' + years.at(-1)}
+          aria-label={title + ' · ' + places.map((p) => p.name).join(' and ') + ' · ' + from + '–' + lastYear}
         >
-          <line x1={x(active) + '%'} x2={x(active) + '%'} y1="0%" y2="100%" stroke="#8ba49a" />
-          {places.map((p, n) => (
-            <g key={p.id} color={n ? '#966936' : '#036452'}>
-              {years.map((yr, j) => {
-                const s = p.series[code],
-                  v = s?.[j],
-                  previous = s?.[j - 1]
-                if (v == null) return null
-                return (
-                  <g key={yr}>
-                    {previous != null && (
-                      <line
-                        x1={x(j - 1) + '%'}
-                        y1={y(previous) + '%'}
-                        x2={x(j) + '%'}
-                        y2={y(v) + '%'}
-                        stroke="currentColor"
-                        strokeDasharray={n ? '5 3' : undefined}
-                        strokeWidth="2"
-                      />
-                    )}
-                    <circle
-                      cx={x(j) + '%'}
-                      cy={y(v) + '%'}
-                      r={active === j ? 5 : 3}
-                      fill="currentColor"
-                      stroke="white"
-                    />
-                  </g>
-                )
-              })}
-            </g>
-          ))}
+          <line x1={x(when) + '%'} x2={x(when) + '%'} y1="0%" y2="100%" stroke="#8ba49a" />
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%">
+            {places.map((p, n) => (
+              <path
+                key={p.id}
+                d={years
+                  .flatMap((yr) => {
+                    const v = at(p.line, yr)
+                    if (v == null) return []
+                    return (at(p.line, yr - 1) == null ? 'M' : 'L') + x(yr).toFixed(3) + ' ' + y(v).toFixed(3)
+                  })
+                  .join('')}
+                fill="none"
+                stroke={colors[n]}
+                strokeWidth="2"
+                strokeLinejoin="round"
+                strokeDasharray={n ? '5 3' : undefined}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </svg>
+          {places.map((p, n) =>
+            years.map((yr) => {
+              const v = at(p.line, yr)
+              if (v == null) return null
+              const alone = at(p.line, yr - 1) == null && at(p.line, yr + 1) == null
+              if (dense && !alone && when !== yr) return null
+              return (
+                <circle
+                  key={p.id + yr}
+                  cx={x(yr) + '%'}
+                  cy={y(v) + '%'}
+                  r={when === yr ? 5 : 3}
+                  fill={colors[n]}
+                  stroke="white"
+                />
+              )
+            }),
+          )}
         </svg>
-        {years.map((yr, i) => (
-          <button
-            type="button"
-            key={yr}
-            className="series-year"
-            style={{ left: x(i) + '%' }}
-            aria-pressed={year === yr}
-            aria-label={yr + ' · ' + places.map((p) => p.name + ' ' + label(p.series[code]?.[i])).join(' · ')}
-            onPointerEnter={() => inspect(yr)}
-            onFocus={() => inspect(yr)}
-            onBlur={() => inspect(undefined)}
-            onClick={() => select(yr)}
-          >
-            <span>{yr}</span>
-          </button>
-        ))}
+        {waiting && (
+          <span className="history-wait" style={{ width: x(firstYear) + '%' }}>
+            {!failed && <span role="status">Loading {from}–{firstYear - 1}…</span>}
+          </span>
+        )}
+        <div className="history-years" aria-hidden="true">
+          {axisYears({ from, to: lastYear, selected: when }).map(({ year: yr, close }) => (
+            <span key={yr} className={yr === when ? 'current' : close ? 'close' : undefined} style={{ left: x(yr) + '%' }}>
+              {yr}
+            </span>
+          ))}
+        </div>
+        <YearSlider
+          label={'Year · ' + title}
+          years={years}
+          from={from}
+          to={lastYear}
+          year={year}
+          text={year + ' · ' + places.map((p) => p.name + ' ' + label(at(p.line, year))).join(' · ')}
+          inspect={inspect}
+          select={select}
+        />
       </div>
+      {retryButton}
+      {notes.length > 0 && (
+        <p className="history-notes">
+          {notes.map((note) => (
+            <span key={note.id + note.text}>
+              {note.name} · {note.text}{' '}
+              <a href={breakSource({ id: note.id })} aria-label={'World Bank metadata for ' + note.name}>
+                ↗
+              </a>
+            </span>
+          ))}
+        </p>
+      )}
     </section>
   )
 }

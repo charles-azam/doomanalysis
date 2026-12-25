@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro'
+import { Hinges } from '../../components/century/Hinges.tsx'
+import { cases, opening } from '../../components/century/hinges-open.ts'
+import { from, heaviest, hinges, listedLow, slow, spots, spread, surprise } from '../../data/century/hinges.ts'
+import '../../styles/century.css'
+import '../../styles/century-hinges.css'
+
+const count = (value: number): string => value.toLocaleString('en-US')
+const calm = spread.find((entry) => entry.id === 'no events'), came = spread[0]
+---
+
+<Base title="The hinges" description={`The same future with and without one event, and what moves the end of the century most over ${count(hinges.futures)} simulated futures.`} active="hinges">
+  <section class="hinge-first" id="try">
+    <h1>What if one event had never happened?</h1>
+    <p class="lead">Take it out, and the same century runs again without it.</p>
+    <Hinges client:load cases={cases} spots={spots} opening={opening.at} first={opening.pair} from={from}>
+      {surprise && <><h2>{surprise.title}</h2><p class="finding">{surprise.text}</p></>}
+      <h2>What builds up slowly weighs more than most events</h2>
+      <p class="finding">How the living live has a score from 0 to 100. {calm && <>Take out every war, coup, disaster, pandemic, escaped AI, slump and shortage of a century at once, and the middle future scores {Math.round(calm.middle)} in 2100 instead of {Math.round(came.middle)}. </>}{slow[0] && <>{slow[0].title}, slow or fast, moves it by {(slow[0].high.value - slow[0].low.value).toFixed(0)}.</>}</p>
+      <section class="hinge-last">
+        <h2>Most events change almost nothing</h2>
+        <p>A century holds about {count(Math.round(hinges.events / 10) * 10)} wars, coups, slumps, disasters and turns like them. Take out any one, and {Math.round(100 * hinges.still)} times in 100 the year 2100 hardly moves.</p>
+        <p class="grey">Hardly: by less than a million lives, and less than a tenth of a point in how people live. What does move it: {listedLow(heaviest)}. <a class="act" href="/century/method/#hinges">What each kind of event costs</a></p>
+      </section>
+    </Hinges>
+  </section>
+</Base>

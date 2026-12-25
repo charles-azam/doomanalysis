@@ -1,0 +1,75 @@
+{
+  "what": "What others expect of incomes and cereals in sub-Saharan Africa. scripts/century/africa.ts holds the engine against it in research/century/africa.md. No century reads it.",
+  "checked": "2026-12-23",
+  "record": {
+    "said": "World Bank, the whole region",
+    "path": { "1960": 1163.5, "1965": 1285.2, "2000": 1207.5, "2015": 1658.5, "2025": 1630.8 },
+    "best": { "from": 1994, "to": 2019, "growth": 1.4 },
+    "source": { "title": "World Development Indicators, NY.GDP.PCAP.KD, update of 16 December 2026", "publisher": "World Bank", "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD?locations=ZG", "date": "2026-12-16",
+      "how": "Income per person in constant dollars of 2015, series SSF. The growth is worked out from it, and the best 25 years are the best of all in the series." }
+  },
+  "outlooks": [
+    { "said": "SSP1, a sustainable world", "dollars": "2017", "path": { "2025": 3965, "2050": 9447, "2100": 48983 }, "source": "ssp" },
+    { "said": "SSP2, the middle of the road", "dollars": "2017", "path": { "2025": 3965, "2050": 7806, "2100": 34761 }, "source": "ssp" },
+    { "said": "SSP3, rivalry between regions", "dollars": "2017", "path": { "2025": 3965, "2050": 6073, "2100": 10493 }, "source": "ssp" },
+    { "said": "SSP4, inequality", "dollars": "2017", "path": { "2025": 3965, "2050": 6484, "2100": 16409 }, "source": "ssp" },
+    { "said": "SSP5, growth on fossil fuels", "dollars": "2017", "path": { "2025": 3965, "2050": 11109, "2100": 81060 }, "source": "ssp" },
+    { "said": "African Futures, current path", "dollars": "2017", "path": { "2019": 3897, "2043": 5671 }, "source": "iss" },
+    { "said": "African Futures, current path, all of Africa", "dollars": "year not given", "path": { "2023": 4850, "2043": 6210 }, "source": "iss-africa" },
+    { "said": "World Bank, 2027 to 2028", "stated": 2, "source": "bank" },
+    { "said": "Africa 2050, business as usual, to 2050, all of Africa, written in 2013", "stated": 1.9, "source": "centennial" }
+  ],
+  "sources": {
+    "ssp": {
+      "title": "SSP Scenario Database, basic drivers, release 3.2 beta: OECD ENV-Growth 2025 and IIASA-WiC population 2025",
+      "publisher": "IIASA and OECD", "url": "https://data.ece.iiasa.ac.at/ssp", "date": "2025-06",
+      "how": "Worked out: the output at purchasing power of the 46 countries of the region in the engine, added up, over their people. Read from the copy of the GCAM project, https://github.com/JGCRI/gcam-core/blob/master/input/gcamdata/inst/extdata/socioeconomics/SSP/SSP_database_2025.csv.gz."
+    },
+    "iss": {
+      "title": "Sub-Saharan Africa Development Futures", "publisher": "Institute for Security Studies, African Futures", "url": "https://futures.issafrica.org/geographic/regions/sub-saharan-africa/", "date": "2026-05-28",
+      "how": "Stated, from the International Futures model. The summary of the same page gives $5,996 for 2043, which makes 1.8% a year."
+    },
+    "iss-africa": {
+      "title": "Africa Development Futures", "publisher": "Institute for Security Studies, African Futures", "url": "https://futures.issafrica.org/geographic/regions/africa/", "date": "2026-06-12",
+      "how": "Stated, at purchasing power. The page gives the growth itself as 1.2% a year."
+    },
+    "bank": {
+      "title": "The World Bank in Africa, regional outlook", "publisher": "World Bank", "url": "https://www.worldbank.org/afr/", "date": "2026",
+      "how": "Stated: 1.6% in 2025, 1.8% in 2026, 2% a year in 2027 and 2028. No outlook of the World Bank or the African Development Bank to 2050 was found that could be opened."
+    },
+    "centennial": {
+      "title": "Africa 2050, chapter 3: 2050 scenarios", "publisher": "Centennial Group, on the site of the JICA Research Institute", "url": "https://www.jica.go.jp/jica-ri/publication/booksandreports/jrft3q00000029i2-att/TICAD_Africa_2050-Chapter3-v2.pdf", "date": "2013-05",
+      "how": "Stated. Its two other cases are 4.6% a year (convergence) and less than 1% (downside)."
+    }
+  },
+  "critic": {
+    "said": "In 2019 Buhaug and Vestby judged an earlier edition of these five scenarios: their steady catching up breaks with the history of poor countries, and even the lowest is too hopeful",
+    "source": { "title": "On Growth Projections in the Shared Socioeconomic Pathways, Global Environmental Politics 19(4), 118–132", "publisher": "Halvard Buhaug and Jonas Vestby", "url": "https://econpapers.repec.org/RePEc:tpr:glenvp:v:19:y:2019:i:4:p:118-132", "date": "2019" }
+  },
+  "cereals": {
+    "grown": { "before": 78.6, "now": 77.9 },
+    "pace": { "past": 20, "needed": 58 },
+    "rows": [
+      { "said": "Grown, for 100 used, in 40 countries", "cells": ["78.6 (2010–12)", "77.9 (2022–24)", "–"], "source": "fao" },
+      { "said": "Grown, for 100 used, in the ten countries of the study", "cells": ["84.3 (2010–12)", "85.6 (2022–24)", "–"], "source": "fao" },
+      { "said": "The same ten, by the study", "cells": ["84", "92 (2020)", "46 if yields and fields stay as they are, 65 if yields go on as from 2010 to 2020"], "source": "study" },
+      { "said": "Tonnes a hectare, the whole region", "cells": ["1.35 (2010–12)", "1.54 (2022–24)", "–"], "source": "yields" },
+      { "said": "Tonnes a hectare, the ten countries", "cells": ["–", "1.5 (2020)", "3.2 to grow all they use on today’s fields, 2.3 if fields spread as from 2010 to 2020"], "source": "study" },
+      { "said": "Kilograms a hectare gained each year, the ten countries", "cells": ["–", "20 (2010–20)", "58 to grow all they use on today’s fields"], "source": "study" }
+    ],
+    "sources": {
+      "fao": {
+        "title": "Food Balances, cereals without beer, Africa", "publisher": "FAOSTAT", "url": "https://www.fao.org/faostat/en/#data/FBS", "date": "2026-12-15",
+        "how": "Worked out: production over domestic supply, both added up over countries and three years. Six countries of the region have no food balance: Burundi, the Central African Republic, Equatorial Guinea, Eritrea, Somalia and South Sudan. The 40 others hold 96% of its people."
+      },
+      "yields": {
+        "title": "World Development Indicators, AG.YLD.CREL.KG, from FAO", "publisher": "World Bank", "url": "https://data.worldbank.org/indicator/AG.YLD.CREL.KG?locations=ZG", "date": "2026-12-16",
+        "how": "Worked out: the average of three years."
+      },
+      "study": {
+        "title": "Prospects for cereal self-sufficiency in sub-Saharan Africa, PNAS", "publisher": "van Ittersum and others", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12184333/", "date": "2025",
+        "how": "Stated, for Burkina Faso, Ethiopia, Ghana, Kenya, Mali, Niger, Nigeria, Tanzania, Uganda and Zambia. Its 2010 and 2020 are averages of the ten years up to them, and its cereals are counted as maize of the same energy. They do not compare with the FAO’s."
+      }
+    }
+  }
+}

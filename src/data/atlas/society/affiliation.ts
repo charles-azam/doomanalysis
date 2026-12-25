@@ -19,6 +19,7 @@ export type NamedFaith = Exclude<Faith, 'largest'>
 export const labelSets: Record<NamedFaith, string[]> = {
   christian: [
     'Adventist',
+    'African Instituted Churches',
     'African Methodist Episcopal Church',
     'Aglipay',
     'All Nations Baptist',
@@ -144,9 +145,11 @@ export const labelSets: Record<NamedFaith, string[]> = {
     'Full Gospel Church',
     'Fundamental Grace Gospel Church Of Christ',
     'General Baptist Churches',
+    'God is Love',
     'Good News Christian Churches',
     'Greek Catholic',
     'Greek Orthodox',
+    'Harriste',
     'I Am Redeemer and Master Evangelical Church Inc.',
     'Iglesia Evangelista Methodista en Las Filipinas',
     'Iglesia Filipina Independiente',
@@ -180,6 +183,7 @@ export const labelSets: Record<NamedFaith, string[]> = {
     'Missionary Church',
     'Moravian',
     'Mormon',
+    "Mo'ui Fo'ou 'ia Kalaisi",
     'Nazarene',
     'New Apostolic',
     'New Testament Church of God',
@@ -302,5 +306,145 @@ export const labelSets: Record<NamedFaith, string[]> = {
     'undeclared',
     'undeclared/no answer',
     'unspecified/no answer',
+  ],
+}
+
+// Labels that need their own country’s source. “Revived” is Protestant in Jamaica
+// and one of the Hindu groups in Mauritius. The note appears beside the subtotal.
+export type PlaceLabels = {
+  faith: NamedFaith
+  labels: string[]
+  note: string
+  source: string
+  href: string
+}
+const factbook = (file: string) => ({
+  source: 'The World Factbook',
+  href: 'https://github.com/factbook/factbook.json/blob/783ed27f7a1116663c10e7b39d162d0c4500505d/' + file,
+})
+const stateReport = ({ path, year }: { path: string; year: number }) => ({
+  source: 'US State Department · ' + year,
+  href: 'https://web.archive.org/web/' + path,
+})
+const mauritius = {
+  source: 'Statistics Mauritius · 2022 census, Table D6',
+  href: 'https://statsmauritius.govmu.org/Documents/Census_and_Surveys/Census2022/HPC_TR_Vol2_Demography_Yr22.pdf#page=154',
+}
+export const placeLabels: Record<string, PlaceLabels[]> = {
+  // Other Christian, 9.1%, is Non-denominational, Lutheran and Ethiopian Orthodox: 5,813 of 64,237.
+  BMU: [
+    {
+      faith: 'christian',
+      labels: ['Non-denominational'],
+      note: 'Non-denominational falls under “other Christian” in the Factbook.',
+      ...factbook('north-america/bd.json#L126-L128'),
+    },
+  ],
+  CIV: [
+    {
+      faith: 'christian',
+      labels: ['Celestial'],
+      note: 'Celestial is the Celestial Church of Christ.',
+      ...stateReport({
+        path: '20231207204153/https://www.state.gov/reports/2022-report-on-international-religious-freedom/cote-divoire/',
+        year: 2022,
+      }),
+    },
+  ],
+  CYM: [
+    {
+      faith: 'christian',
+      labels: ['Non-denominational'],
+      note: 'Non-denominational falls under Protestant in the Factbook.',
+      ...factbook('central-america-n-caribbean/cj.json#L128-L130'),
+    },
+  ],
+  JAM: [
+    {
+      faith: 'christian',
+      labels: ['Revived'],
+      note: 'Revived falls under Protestant in the Factbook.',
+      ...factbook('central-america-n-caribbean/jm.json#L133-L135'),
+    },
+  ],
+  // 820,744 people in both the 2010 UN table and INEGI’s “Protestante histórica o reformada”.
+  MEX: [
+    {
+      faith: 'christian',
+      labels: ['Historics'],
+      note: 'Historics are the historic Protestant churches, Presbyterian and Baptist among them.',
+      source: 'INEGI · 2010 census, page 3',
+      href: 'https://web.archive.org/web/20151021230003/http://www.inegi.org.mx/prod_serv/contenidos/espanol/bvinegi/productos/censos/poblacion/2010/panora_religion/religiones_2010.pdf#page=10',
+    },
+  ],
+  MOZ: [
+    {
+      faith: 'christian',
+      labels: ['Saio/Zione'],
+      note: 'Saio/Zione are Zionist Christians.',
+      ...stateReport({
+        path: '20221205161642/https://www.state.gov/reports/2021-report-on-international-religious-freedom/mozambique/',
+        year: 2021,
+      }),
+    },
+  ],
+  // Table D6 gives the groups. Hindu adds five of its columns: Marathi, Tamil, Telugu, Vedic & Aryan, Hindu.
+  // The Factbook’s 2011 shares, Hindu 48.5%, Muslim 17.3% and other Christian 6.4%, come out of the
+  // 2011 rows only with the same grouping.
+  MUS: [
+    {
+      faith: 'hindu',
+      labels: [
+        'Arya Samajist',
+        'Arya Samajist, Other',
+        'Aryan',
+        'Bengali',
+        'Gujrati',
+        'Kabir Panthis',
+        'Marathi',
+        'Marathi & Marathi Hindu',
+        'Puranic',
+        'Rajput',
+        'Revived',
+        'Sanatanist',
+        'Tamil and Tamil Hindu',
+        'Telegu and Telegu Hindu',
+        'Vedic',
+      ],
+      note: 'Includes Tamil, Telugu, Marathi and Vedic answers, separate rows in the census.',
+      ...mauritius,
+    },
+    {
+      faith: 'muslim',
+      labels: ['Ahmadhya'],
+      note: 'The census groups Ahmadhya with Islam and Muslim.',
+      ...mauritius,
+    },
+    {
+      faith: 'christian',
+      labels: ['La Voix de la Delivrance', 'Mission Salut et Guerison', 'Peniel Tabernacle'],
+      note: 'The census groups La Voix de la Delivrance, Mission Salut et Guérison and Peniel Tabernacle with other churches.',
+      ...mauritius,
+    },
+  ],
+  STP: [
+    {
+      faith: 'christian',
+      labels: ['Maná', 'Mana'],
+      note: 'Maná is a Protestant church of Portuguese origin.',
+      ...stateReport({
+        path: '20231207203841/https://www.state.gov/reports/2022-report-on-international-religious-freedom/sao-tome-and-principe/',
+        year: 2022,
+      }),
+    },
+  ],
+  // The remaining small churches add up to the Factbook’s other Protestant 2.3% and other Christian 3.6%.
+  WSM: [
+    {
+      faith: 'christian',
+      labels: ['Aoga Tusi Paia', 'CCCJS', 'Elim', 'Peace Chapel', 'Worship Centre'],
+      note: 'Worship Centre and the smaller churches count as Christian, as in the Factbook.',
+      ...factbook('australia-oceania/ws.json#L127-L129'),
+    },
   ],
 }

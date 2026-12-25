@@ -234,7 +234,7 @@ const Representation = lazy(() => import('./Representation.tsx'))
 const Switzerland = lazy(() => import('./Switzerland.tsx'))
 const Coalitions = lazy(() => import('./Coalitions.tsx'))
 
-export default function Politics({ id, choose, countries }: DeskProps) {
+export default function Politics({ id, choose, countries, divides }: DeskProps) {
   const [measure, pick] = useState(() =>
     stringChoice<PoliticalMeasure>({
       key: 'measure',
@@ -367,6 +367,7 @@ export default function Politics({ id, choose, countries }: DeskProps) {
           </button>
         ))}
         {Boolean(coalitions.data?.polls.length) && <a href="#coalitions">Votes to office ↓</a>}
+        {divides && <a href={divides}>{name} · Divides →</a>}
         <a href={id === 'CHE' ? '#swiss' : '/societies/politics/?country=CHE#swiss'}>Swiss federal votes →</a>
         {published.includes('lebanon') && (id === 'LBN' || id === 'CHE') && (
           <a href="/societies/lebanon/">Lebanon and Switzerland →</a>

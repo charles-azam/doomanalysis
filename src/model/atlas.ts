@@ -1,5 +1,5 @@
 import { nodeFigures, weakestFirst, type Chain, type ChainId } from './chain.ts'
-import type { WorldTable } from './tables.ts'
+import { reportingYears, type WorldTable } from './tables.ts'
 import { revisionUrl, type MapPlace } from './world.ts'
 
 /**
@@ -67,11 +67,14 @@ export function atlasCategories({ chains, tables, placeOf }: { chains: Chain[]; 
       return { name: row.name, country: companies ? (place?.name ?? null) : null, numeric: place?.numeric ?? null, share: row.share, value: row.value }
     })
     const named = rows.reduce((sum, row) => sum + (row.share ?? 0), 0)
+    const line = table.spec.anchor === undefined || node.holderLabel === undefined ? table.spec.line : `Share of ${node.holderLabel}`
+    // The line names the year of the world total. Some tables give each country its own latest year.
+    const years = reportingYears({ rows: table.rows })
     categories.push({
       key: table.spec.id,
       chain: chain.id,
       title: table.spec.anchor === undefined ? table.spec.title : node.name,
-      line: table.spec.anchor === undefined || node.holderLabel === undefined ? table.spec.line : `Share of ${node.holderLabel}`,
+      line: years.length > 1 ? `${line} · each country's latest year, ${years[0]}–${years.at(-1)}` : line,
       unit: table.spec.unit,
       rows: rows,
       rest: Math.max(0, 1 - named),

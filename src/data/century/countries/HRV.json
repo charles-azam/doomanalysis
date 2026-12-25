@@ -1,0 +1,2330 @@
+{
+  "iso3": "HRV",
+  "name": "Croatia",
+  "asOf": "2026-12-23",
+  "summary": "Croatia joined the clubs it had aimed for, the Union, NATO, the euro and Schengen, and then turned back to argue about 1941 and 1991. In December 2026 a memorial for a murdered Serb girl broke the governing coalition, and within a week the prime minister had assembled a new majority of 77 votes out of 151. The largest party has governed for ten years and polls a quarter of the vote, while two parties of the left have signed a coalition agreement for 2028. The president commands the army and quarrels with the cabinet that equips it. Hazardous waste in the karst of Lika brought tens of thousands into the streets of Zagreb without any party’s call. The country is old, prosperous by its own standards and short of hands, and lives from a summer that grows hotter each year. Political violence is rare and mostly comes with a scarf and a mask.",
+  "government": {
+    "system": "Parliamentary republic under the constitution of 1990, with a directly elected president who commands the army",
+    "since": 1990,
+    "lastElection": 2024,
+    "nextElection": 2028,
+    "everyYears": 4,
+    "rules": "HRV:hdz"
+  },
+  "blocs": [
+    {
+      "actor": "HRV:hdz",
+      "share": 0.3442,
+      "year": 2024,
+      "source": 6
+    },
+    {
+      "actor": "HRV:sdp",
+      "share": 0.254,
+      "year": 2024,
+      "source": 6
+    },
+    {
+      "actor": "HRV:dp",
+      "share": 0.0956,
+      "year": 2024,
+      "source": 6
+    },
+    {
+      "actor": "HRV:mozemo",
+      "share": 0.091,
+      "year": 2024,
+      "source": 6
+    },
+    {
+      "actor": "HRV:most",
+      "share": 0.0802,
+      "year": 2024,
+      "source": 6
+    },
+    {
+      "actor": "HRV:ids",
+      "share": 0.0225,
+      "year": 2024,
+      "source": 6
+    }
+  ],
+  "actors": [
+    {
+      "id": "HRV:hdz",
+      "name": "Croatian Democratic Union (HDZ)",
+      "short": "HDZ",
+      "kind": "party",
+      "base": "Conservative and Catholic voters, Slavonia, Lika and the Dalmatian hinterland, many war veterans, and Croats abroad",
+      "aim": "Stay the party of the state: in the European mainstream abroad, first among patriots at home",
+      "status": "In government since 2016 under prime minister Andrej Plenković. It lost its partner on 16 December 2026 and announced a new majority of 77 out of 151 six days later. The latest poll gives it 24.7%.",
+      "since": 1989,
+      "weight": 9,
+      "arms": 0,
+      "size": {
+        "value": 58,
+        "unit": "members of its group in parliament, out of 151",
+        "year": 2026,
+        "source": 4
+      },
+      "sources": [
+        0,
+        4,
+        9,
+        8
+      ]
+    },
+    {
+      "id": "HRV:sdp",
+      "name": "Social Democratic Party of Croatia (SDP)",
+      "short": "SDP",
+      "kind": "party",
+      "base": "Social-democratic and secular voters of Rijeka, the north and the large towns",
+      "aim": "Replace the HDZ, with housing, health care and clean courts as its programme",
+      "status": "Largest party of the opposition, at 18.2% in the latest poll. On 20 December 2026 it signed a coalition agreement with Možemo! and named its leader, Siniša Hajdaš Dončić, as candidate for prime minister.",
+      "since": 1990,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 42,
+        "unit": "seats out of 151 won by its coalition",
+        "year": 2024,
+        "source": 6
+      },
+      "sources": [
+        3,
+        8,
+        6
+      ]
+    },
+    {
+      "id": "HRV:mozemo",
+      "name": "We Can! (Možemo!)",
+      "short": "Možemo!",
+      "kind": "party",
+      "base": "Green and left-wing voters, above all in Zagreb",
+      "aim": "Clean public contracts, public housing, protection of the environment, the right to abortion in the constitution, and no place for Ustaša symbols",
+      "status": "Governs Zagreb, where its mayor was re-elected in 2025. It bars the singer Thompson from the city’s halls after his use of the salute, and polls 11.8%.",
+      "since": 2019,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 10,
+        "unit": "seats out of 151",
+        "year": 2024,
+        "source": 6
+      },
+      "sources": [
+        3,
+        21,
+        31,
+        8,
+        79
+      ]
+    },
+    {
+      "id": "HRV:dp",
+      "name": "Homeland Movement (Domovinski pokret, DP)",
+      "short": "Homeland Movement",
+      "kind": "party",
+      "base": "National-conservative voters, strongest in Slavonia and around Vukovar",
+      "aim": "A stricter national line on war memory, minorities, migration and the family",
+      "status": "Junior partner in the government from 2024 until December 2026, when it broke with the HDZ over a memorial to murdered Serbs. Its parliamentary group split at once and it polls 1.4%. Balkan Insight describes it as far-right.",
+      "since": 2020,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 7,
+        "unit": "members of parliament before the split",
+        "year": 2026,
+        "source": 4
+      },
+      "sources": [
+        4,
+        1,
+        10,
+        8
+      ]
+    },
+    {
+      "id": "HRV:vukovar-bloc",
+      "name": "The Vukovar coalition: DOMiNO, Croatian Sovereignists, Croatian Party of Rights, Bloc for Croatia",
+      "short": "Vukovar coalition",
+      "kind": "party",
+      "base": "Voters to the right of the HDZ, including former supporters of the Homeland Movement",
+      "aim": "Make itself necessary to the next government, and take the ministry of culture first",
+      "status": "Four small parties that signed a pact in Vukovar in December 2025. They hold four seats and were still looking for a name in October 2026.",
+      "since": 2025,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 4,
+        "unit": "seats out of 151",
+        "year": 2026,
+        "source": 7
+      },
+      "sources": [
+        25,
+        7
+      ]
+    },
+    {
+      "id": "HRV:most",
+      "name": "The Bridge (Most)",
+      "short": "Most",
+      "kind": "party",
+      "base": "Conservative voters tired of the HDZ; it was founded in Metković, in the far south of Dalmatia",
+      "aim": "Break the HDZ’s hold on public jobs without handing the country to the left",
+      "status": "In opposition and rising: 10.2% in the poll of 6 December 2026, up from 7.7% in July. It calls the new majority a deal to stay in power.",
+      "since": 2012,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 7,
+        "unit": "seats out of 151",
+        "year": 2026,
+        "source": 7
+      },
+      "sources": [
+        8,
+        2,
+        7,
+        36,
+        80
+      ]
+    },
+    {
+      "id": "HRV:sdss",
+      "name": "Independent Democratic Serb Party (SDSS) and the Serb National Council",
+      "short": "SDSS and Serb Council",
+      "kind": "party",
+      "base": "Citizens of Serb nationality, 123,892 at the census of 2021, for whom three seats are reserved",
+      "aim": "Safety, return, the language rights in the law, and a place for Serb victims in public memory",
+      "status": "Partner of the HDZ in earlier cabinets, outside the government since 2024. According to the prime minister it does not intend to join the new majority. Masked men stormed a performance of the Days of Serbian Culture in Split in November 2025.",
+      "since": 1997,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 32846,
+        "unit": "votes",
+        "year": 2024,
+        "source": 11
+      },
+      "sources": [
+        11,
+        12,
+        24,
+        26,
+        0
+      ]
+    },
+    {
+      "id": "HRV:government",
+      "name": "Government of Croatia",
+      "short": "The Government",
+      "kind": "institution",
+      "base": "The state, a member of the European Union, of NATO, of the euro and of Schengen",
+      "aim": "Finish the list of clubs with the OECD, keep the deficit under 3% and hold until the election of 2028",
+      "status": "Rests on 77 votes out of 151, among them three former members of the Homeland Movement and three independents. The ministry of demography is vacant and that of agriculture has an acting minister. Parliament returns on 18 January 2027. Washington is holding up the country’s entry into the OECD.",
+      "since": 1990,
+      "weight": 8,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        0,
+        1,
+        55,
+        53,
+        54,
+        14,
+        81
+      ]
+    },
+    {
+      "id": "HRV:president",
+      "name": "Office of the President of the Republic",
+      "short": "The President",
+      "kind": "institution",
+      "base": "All citizens; elected directly for five years, at most twice",
+      "aim": "Keep command of the army and a voice in foreign policy that differs from the government’s",
+      "status": "Zoran Milanović was re-elected in January 2025 with 74.7% and serves until 2030. He has forbidden the army any cooperation with the Israeli army while the government buys Israeli equipment.",
+      "since": 1990,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 1122859,
+        "unit": "votes in the second round",
+        "year": 2025,
+        "source": 22
+      },
+      "sources": [
+        22,
+        14,
+        37
+      ]
+    },
+    {
+      "id": "HRV:army",
+      "name": "Armed Forces of the Republic of Croatia",
+      "short": "The army",
+      "kind": "army",
+      "base": "The state; heir to the army that won the war of 1991–1995 and widely respected for it",
+      "aim": "Defence within NATO, new French jets and German tanks, and enough recruits to use them",
+      "status": "Has 12 Rafale fighters and more than 40 Leopard 2 tanks on order. Conscription returned on 9 March 2026 with the first 800 recruits, for two months. It takes orders from the president and money from the government.",
+      "since": 1991,
+      "weight": 5,
+      "arms": 5,
+      "size": {
+        "value": 13814,
+        "unit": "active personnel",
+        "year": 2024,
+        "source": 13
+      },
+      "sources": [
+        13,
+        39,
+        71,
+        37
+      ]
+    },
+    {
+      "id": "HRV:church",
+      "name": "Catholic Church in Croatia",
+      "short": "Catholic Church",
+      "kind": "religious body",
+      "base": "The 79% of residents who declared themselves Catholic in 2021, and Croats in Bosnia and abroad",
+      "aim": "Protection of life from conception, a nation that keeps its Christian roots, and the example of cardinal Stepinac",
+      "status": "Preparing the visit of Pope Leo XIV on 15 and 16 May 2027. In his Christmas message of 2026 the archbishop of Zagreb warned against acknowledging only the pain of one’s own side.",
+      "since": null,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 3215177,
+        "unit": "declared members",
+        "year": 2021,
+        "source": 18
+      },
+      "sources": [
+        18,
+        78,
+        15,
+        92
+      ]
+    },
+    {
+      "id": "HRV:torcida",
+      "name": "Torcida and other organised football supporters",
+      "short": "Torcida",
+      "kind": "community organisation",
+      "base": "Young supporters of Hajduk in Split and Dalmatia, founded in 1950",
+      "aim": "The club first; for part of its members, also the public return of nationalist songs and salutes",
+      "status": "Antisemitic, Nazi and Ustaša slogans were chanted in its procession before a match with Ajax in October 2026, and the police identified 23 suspects. The police also opened an inquiry into threats against journalists who reported it.",
+      "since": 1950,
+      "weight": 3,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        29,
+        30,
+        24,
+        68,
+        84
+      ]
+    },
+    {
+      "id": "HRV:gospic",
+      "name": "Gospić Is Our Home, Eko Kvarner and other residents’ and environmental initiatives",
+      "short": "Residents’ initiatives",
+      "kind": "movement",
+      "base": "Residents of Lika, of the islands and of coastal towns, whatever party they vote for",
+      "aim": "Removal of the buried waste, clean wells, and a say before the next marina or landfill",
+      "status": "Tens of thousands walked for Lika in Zagreb on 5 September 2026. In November a resident of Gospić took the case to the European Parliament.",
+      "since": 2025,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        32,
+        19,
+        50
+      ]
+    },
+    {
+      "id": "HRV:uskok",
+      "name": "State Attorney’s Office and its anti-corruption bureau, USKOK",
+      "short": "USKOK",
+      "kind": "institution",
+      "base": "The law, and a public that sees corruption as widespread",
+      "aim": "Take senior officials, companies and smuggling networks to court",
+      "status": "In March 2026 it had nineteen people arrested, two of them senior officials of the power company, and it investigates the waste at Gospić. The European Commission notes more investigations and says corruption is still seen as widespread. The opposition doubts the independence of the chief state attorney.",
+      "since": 2001,
+      "weight": 5,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        14,
+        34,
+        19,
+        32,
+        35,
+        6
+      ]
+    },
+    {
+      "id": "HRV:entrepreneurs",
+      "name": "Voice of Entrepreneurs and the associations of small landlords",
+      "short": "Entrepreneurs, landlords",
+      "kind": "union or business",
+      "base": "Small firms, restaurants and families who let rooms on the coast",
+      "aim": "Lower levies on work, fewer daily price lists, and no more rules for the apartment upstairs",
+      "status": "Called the protest “Enough of the levies” in Zagreb in October 2026. A bill before parliament tightens the control of some 60,000 holiday flats in residential buildings, and landlords’ minimum tax rises in January 2027.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "id": "HRV:ids",
+      "name": "Istrian Democratic Assembly (IDS)",
+      "short": "IDS",
+      "kind": "party",
+      "base": "Voters of Istria, Croatian and Italian speakers alike",
+      "aim": "More powers for the region, two languages on its signs, and its antifascist tradition",
+      "status": "The regional party of Istria since 1990, in opposition. At the local elections of 2025 it lost its last county prefect.",
+      "since": 1990,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 2,
+        "unit": "seats out of 151 won with its ally in Kvarner",
+        "year": 2024,
+        "source": 6
+      },
+      "sources": [
+        16,
+        6,
+        21
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "HRV:salute",
+      "title": "The salute: what may be sung about 1941 and 1991",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Nationalist right and supporters’ groups",
+          "actors": [
+            "HRV:dp",
+            "HRV:vukovar-bloc",
+            "HRV:torcida"
+          ]
+        },
+        {
+          "name": "Zagreb’s left, the social democrats and the Serb minority’s party",
+          "actors": [
+            "HRV:mozemo",
+            "HRV:sdp",
+            "HRV:sdss"
+          ]
+        }
+      ],
+      "about": "“For the homeland, ready” was the salute of the Ustaša regime of 1941–1945, under which Serbs, Jews, Roma and opponents were murdered. Some Croatian units used it again in 1991, and part of the public hears only the second war in it. The Constitutional Court says it conflicts with the constitution, yet it was sung in Zagreb in July 2025 before half a million people, by the organisers’ count. In December 2026 a deputy on whom the new majority rests proposed bringing home the remains of the Ustaša leader. The left accuses the government of tolerating all this; the parties to its right question the government’s patriotism.",
+      "regions": [
+        "Zagreb",
+        "Split",
+        "Knin",
+        "Vukovar"
+      ],
+      "since": 1991,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "The singer Thompson drew about half a million people to the Zagreb hippodrome, by its organisers’ count the best-attended ticketed concert on record.",
+          "source": 17
+        },
+        {
+          "year": 2025,
+          "what": "About fifty masked men stormed a folk performance of the Days of Serbian Culture in Split; president and prime minister condemned it.",
+          "source": 24
+        },
+        {
+          "year": 2025,
+          "what": "Some 10,000 people marched against the far right in four cities on 30 November; nine people were arrested after clashes in Rijeka.",
+          "source": 20
+        },
+        {
+          "year": 2026,
+          "what": "A deputy of the Homeland Movement was filmed singing in praise of the Ustaša leader, and a liberal partner threatened to leave the government.",
+          "source": 85
+        },
+        {
+          "year": 2026,
+          "what": "After slogans at a match with Ajax, photographs of eleven journalists and an analyst circulated with comments wishing them dead, and police opened an inquiry.",
+          "source": 30
+        }
+      ],
+      "triggers": [
+        "A death or grave injury at a match, a concert or a cultural evening",
+        "A ban on the salute in the criminal code, or a law that permits it",
+        "A state funeral, a grave moved or a square renamed for a figure of 1941–1945"
+      ],
+      "restraints": [
+        "President, prime minister and opposition all condemned the attack in Split",
+        "The far-right parties have never passed 10 to 15% of the vote",
+        "Membership of the European Union and a tourist season that everyone lives on"
+      ],
+      "settlement": "One law for every totalitarian salute, applied in the stadium as in parliament, and a schoolbook that both historians’ associations can sign.",
+      "rupture": "A masked group kills someone, half of the country calls it a provocation, and the marches that follow no longer stay on their own side of the square.",
+      "share": 0.34,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.72,
+            "protest": 0.22,
+            "bargain": 0.06
+          },
+          "high": {
+            "campaign": 0.42,
+            "protest": 0.4,
+            "arm": 0.03,
+            "fight": 0.05,
+            "split": 0.1
+          },
+          "because": "The parties live from anniversaries, concerts and votes in parliament. Masked men went as far as storming a hall, and a banner showed journalists hanged; the Homeland Movement condemned the chants in Split, and then the police and the press for making so much of them."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.66,
+            "protest": 0.2,
+            "bargain": 0.14
+          },
+          "high": {
+            "campaign": 0.42,
+            "protest": 0.43,
+            "bargain": 0.15
+          },
+          "because": "Zagreb refused its halls to the singer, thousands marched in November 2025, and the Serb minority’s party answered insults in Knin with a press conference and the articles of the constitution."
+        }
+      ],
+      "sources": [
+        28,
+        17,
+        31,
+        24,
+        29,
+        25,
+        30,
+        15,
+        83,
+        84,
+        85,
+        86,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "HRV:serb-memory",
+      "title": "The Serb minority and the war of the 1990s",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The Serb minority’s party and council",
+          "actors": [
+            "HRV:sdss"
+          ]
+        },
+        {
+          "name": "The national-conservative parties that oppose its demands",
+          "actors": [
+            "HRV:dp",
+            "HRV:vukovar-bloc"
+          ]
+        }
+      ],
+      "about": "In 1991 and 1992 more than 220,000 people, most of them Croats, were driven from the areas that rebel Serbs held; in 1995 between 150,000 and 200,000 Serbs fled before the Croatian army, and only a small minority came back to stay. The missing still number 1,725. What remains is a quarrel over schools, over Cyrillic signs and over whose dead may have a bench and a path. In December 2026 the refusal of a memorial park for twelve-year-old Aleksandra Zec, a Serb murdered with her parents by a police reserve unit in 1991, ended the governing coalition. In Vukovar, children still go to separate schools.",
+      "regions": [
+        "Vukovar",
+        "Knin",
+        "Zagreb",
+        "Eastern Slavonia",
+        "Lika and Banija"
+      ],
+      "since": 1990,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1990,
+          "what": "Local Serb leaders blocked the roads around Knin with logs, which a year later had become the war for Croatia.",
+          "source": 23
+        },
+        {
+          "year": 1991,
+          "what": "Vukovar fell to the Yugoslav army and Serb paramilitaries after three months; about 2,700 people died, and 260 taken from its hospital were murdered.",
+          "source": 27
+        },
+        {
+          "year": 1995,
+          "what": "Operation Storm ended the breakaway Krajina; between 150,000 and 200,000 Serbs fled, and hundreds of mainly elderly civilians were killed in its aftermath.",
+          "source": 82
+        },
+        {
+          "year": 2013,
+          "what": "Protesters opposed signs in Serbian Cyrillic on public buildings in Vukovar.",
+          "source": 12
+        },
+        {
+          "year": 2026,
+          "what": "Nineteen years after the first indictment, a court in Zagreb confirmed seven years in prison for Osijek’s wartime commander over the killing of Serb civilians in 1991.",
+          "source": 87
+        }
+      ],
+      "triggers": [
+        "An attack on a Serb village, a church or returnees",
+        "A pardon, extradition or acquittal for a crime of 1991–1995",
+        "A change to the three reserved seats that decide close majorities"
+      ],
+      "restraints": [
+        "There has been no killing between the two communities in Vukovar since its return, as a political scientist recalls",
+        "The minority is 3.2% of the population and has no armed organisation",
+        "The largest party has governed with the Serb party and says it wants an inclusive Croatia"
+      ],
+      "settlement": "The missing are found or their files opened, the murdered of both sides have their names in stone, and Vukovar’s children share a school.",
+      "rupture": "Reserved seats are abolished after a close election, Serb councillors leave their posts, and returnees’ houses burn in a dry summer that nobody can explain.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.35,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.38,
+            "protest": 0.17
+          },
+          "because": "The party joined cabinets of the HDZ, attended the anniversary of Operation Storm in 2020, and gave up laying wreaths on the Danube in 2024 when opposition grew."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.75,
+            "protest": 0.15,
+            "bargain": 0.1
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.38,
+            "split": 0.12
+          },
+          "because": "They fought bilingual signs in the street and minority funds in the budget debate, and in 2026 the Homeland Movement preferred to lose its ministries, and three of its deputies, to signing."
+        }
+      ],
+      "sources": [
+        5,
+        4,
+        27,
+        15,
+        66,
+        12,
+        61,
+        82,
+        87
+      ]
+    },
+    {
+      "id": "HRV:one-party-state",
+      "title": "Ten years of one party, held by one vote",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The HDZ and its cabinet",
+          "actors": [
+            "HRV:hdz",
+            "HRV:government"
+          ]
+        },
+        {
+          "name": "The left alliance and Most",
+          "actors": [
+            "HRV:sdp",
+            "HRV:mozemo",
+            "HRV:most"
+          ]
+        }
+      ],
+      "about": "The HDZ has governed for most of the years since 1990, and without a break since 2016. Its opponents say that a party card counts for more than a diploma in hospitals, forests and town halls; the party answers with growth, the euro and Schengen, and with elections won. A motion of no confidence in the prime minister failed in October 2026 by 55 votes to 79. His majority now consists of 77 deputies, some of whom were elected against him, and two parties of the left have already signed their agreement for 2028.",
+      "regions": [
+        "Zagreb",
+        "Split",
+        "Rijeka",
+        "Slavonia"
+      ],
+      "since": 2016,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2014,
+          "what": "A court found the HDZ and its former leader guilty of draining public companies; the Supreme Court confirmed a conviction of the party in 2021.",
+          "source": 9
+        },
+        {
+          "year": 2024,
+          "what": "Eleven parties of the left and centre rallied in Zagreb, and later in five cities at once, against the choice of a chief state attorney and for an early election.",
+          "source": 6
+        },
+        {
+          "year": 2024,
+          "what": "The Constitutional Court barred the president from running for prime minister while in office; the HDZ stayed in power with the Homeland Movement.",
+          "source": 6
+        }
+      ],
+      "triggers": [
+        "A defection that takes the majority below 76 when parliament returns in January 2027",
+        "An indictment of a serving minister",
+        "A result in 2028 decided by the reserved seats or the vote abroad"
+      ],
+      "restraints": [
+        "Power has changed hands by the ballot, as in 2000, 2003 and 2011",
+        "The opposition has a signed agreement and a candidate, and nothing to gain from the street",
+        "European money comes with European auditors"
+      ],
+      "settlement": "An election decides, the loser telephones the winner the same evening, and directors of public companies are chosen by competition.",
+      "rupture": "A government without a clear majority postpones, buys and dismisses for a year, and the squares fill with people who no longer wait for 2028.",
+      "share": 0.19,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.45
+          },
+          "high": {
+            "bargain": 0.52,
+            "campaign": 0.32,
+            "repress": 0.08,
+            "split": 0.08
+          },
+          "because": "It answers each crisis by finding other deputies: Most in 2016, the liberals and minorities in 2020, the Homeland Movement in 2024 and its remains in 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.8,
+            "bargain": 0.2
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.36,
+            "bargain": 0.14
+          },
+          "because": "It tables motions and holds rallies such as those of early 2024. Most signed the call for an early election at that time and stayed away from the square."
+        }
+      ],
+      "sources": [
+        0,
+        2,
+        3,
+        36,
+        32,
+        8,
+        15,
+        81,
+        6
+      ]
+    },
+    {
+      "id": "HRV:foreign-workers",
+      "title": "A shrinking country and the workers it imports",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Employers and the government that issues the permits",
+          "actors": [
+            "HRV:entrepreneurs",
+            "HRV:government"
+          ]
+        },
+        {
+          "name": "The parties that want fewer and stricter quotas",
+          "actors": [
+            "HRV:vukovar-bloc",
+            "HRV:dp",
+            "HRV:most"
+          ]
+        }
+      ],
+      "about": "Croatia lost about 400,000 inhabitants between the censuses of 2011 and 2021 and now hires in Bosnia, Serbia, Nepal, the Philippines and India. One insured worker in twelve is a foreigner. In a survey only 3% of citizens were satisfied with their presence. From 2027 they must show a few dozen phrases of Croatian to renew a permit. At the Bosnian border, meanwhile, police are accused by Human Rights Watch of driving migrants back with violence.",
+      "regions": [
+        "Zagreb",
+        "Dalmatia",
+        "Istria and Kvarner",
+        "The Bosnian border"
+      ],
+      "since": 2021,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2015,
+          "what": "More than 700,000 refugees and migrants crossed Croatia after Hungary closed its border with Serbia.",
+          "source": 15
+        },
+        {
+          "year": 2026,
+          "what": "Human Rights Watch, after more than 80 interviews, reported routine and often violent pushbacks to Bosnia, also of children.",
+          "source": 44
+        }
+      ],
+      "triggers": [
+        "A crime by or against a foreign worker that fills the front pages",
+        "A recession that leaves citizens and newcomers competing for the same jobs",
+        "A family law that lets workers bring their children"
+      ],
+      "restraints": [
+        "Hotels, building sites and buses would stop without them",
+        "Croats remember their own relatives in Germany, whose money still weighs more here than anywhere in the Union",
+        "Arrivals already slowed in 2026"
+      ],
+      "settlement": "Long permits, language lessons in working hours and a vote in the town council after some years, in exchange for enforced wages.",
+      "rupture": "Hostels of delivery riders are attacked in several cities in one week, and a government saves itself by promising to send them home.",
+      "share": 0.14,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.8,
+            "campaign": 0.2
+          },
+          "high": {
+            "bargain": 0.62,
+            "campaign": 0.18,
+            "repress": 0.2
+          },
+          "because": "Employers ask for permits and the state grants them, then tightens the rules when opinion sours, as with the language test of 2027."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.88,
+            "bargain": 0.12
+          },
+          "high": {
+            "campaign": 0.64,
+            "protest": 0.33,
+            "fight": 0.03
+          },
+          "because": "They have made it a theme of parliament and of elections; the parties have organised no violence."
+        }
+      ],
+      "sources": [
+        40,
+        42,
+        43,
+        41,
+        44,
+        10,
+        36,
+        56,
+        57
+      ]
+    },
+    {
+      "id": "HRV:karst-and-coast",
+      "title": "Who may bury, build and rent on the karst and the coast",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Residents’ and environmental initiatives",
+          "actors": [
+            "HRV:gospic"
+          ]
+        },
+        {
+          "name": "The state that signs the permits and those who live from them",
+          "actors": [
+            "HRV:government",
+            "HRV:entrepreneurs"
+          ]
+        }
+      ],
+      "about": "About 44,000 tonnes of waste, most of it hazardous, lie at Gospić, in porous rock from which it reaches private wells; the papers called it recyclable plastic. On the coast the quarrel is over marinas, embankments and one more floor. The country receives five visitors for each inhabitant. Residents want clean wells and a flat they can afford; many families live from letting that flat in July.",
+      "regions": [
+        "Lika",
+        "Dubrovnik",
+        "Split and Omiš",
+        "Istria",
+        "Trgovska Gora"
+      ],
+      "since": 2025,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "Police announced the discovery of the illegal waste at Gospić and arrested thirteen people.",
+          "source": 32
+        },
+        {
+          "year": 2026,
+          "what": "Residents of Zaprešić refused the waste of Gospić, the tender was cancelled, and two cement works were asked to burn a first 650 tonnes.",
+          "source": 33
+        },
+        {
+          "year": 2026,
+          "what": "Tens of thousands walked in Zagreb over the waste in Lika, one of three mass demonstrations since 1991 organised by neither party nor union.",
+          "source": 32
+        }
+      ],
+      "triggers": [
+        "Illness traced to a well",
+        "The first lorry of radioactive waste for Čerkezovac",
+        "A summer without water on the islands"
+      ],
+      "restraints": [
+        "Brussels can fine, and reads petitions",
+        "The same families are on both sides of the quarrel",
+        "The government answered the pressure with money and a deputy prime minister"
+      ],
+      "settlement": "The pits are emptied under public measurement, and towns may cap beds, boats and floors by their own vote.",
+      "rupture": "Barricades close the road to a landfill in August, the police clear it, and the coastal councils stop answering letters from Zagreb.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.65,
+            "protest": 0.25,
+            "bargain": 0.1
+          },
+          "high": {
+            "campaign": 0.4,
+            "protest": 0.52,
+            "bargain": 0.08
+          },
+          "because": "They petitioned, measured wells and went to Brussels; when the full analysis came out they filled the centre of Zagreb."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.75,
+            "campaign": 0.25
+          },
+          "high": {
+            "bargain": 0.62,
+            "campaign": 0.18,
+            "settle": 0.12,
+            "repress": 0.08
+          },
+          "because": "The government cancelled a tender when a town objected and put a deputy prime minister in charge; its bill on tourism leaves 15,000 landlords without full papers four more years."
+        }
+      ],
+      "sources": [
+        32,
+        33,
+        50,
+        49,
+        46,
+        48,
+        63,
+        19
+      ]
+    },
+    {
+      "id": "HRV:two-commanders",
+      "title": "Two offices with a hand on the army",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The president, commander-in-chief",
+          "actors": [
+            "HRV:president"
+          ]
+        },
+        {
+          "name": "The government, which makes defence policy",
+          "actors": [
+            "HRV:government",
+            "HRV:hdz"
+          ]
+        }
+      ],
+      "about": "The constitution gives the president command of the army and asks him and the government to shape foreign policy and the secret services together. President and cabinet have quarrelled in public for years. The intelligence agency has had no permanent director since September 2024, embassies wait for ambassadors, and in 2026 the minister visited Israel to buy equipment while the president forbade the army to work with its army.",
+      "regions": [
+        "Zagreb"
+      ],
+      "since": 2020,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2024,
+          "what": "The president refused to send officers to NATO’s programme of help for Ukraine; the government sought a two-thirds vote in parliament to overrule him.",
+          "source": 90
+        },
+        {
+          "year": 2025,
+          "what": "The president ordered an end to all cooperation between the Croatian and Israeli armed forces; the government continued to buy Israeli systems.",
+          "source": 37
+        }
+      ],
+      "triggers": [
+        "A NATO request for troops that one approves and the other refuses",
+        "A contradictory order in a crisis at sea or at a border",
+        "A dispute over who appoints the chief of the general staff"
+      ],
+      "restraints": [
+        "The army has kept out of the quarrel",
+        "Both supported the return of conscription",
+        "The president’s last term ends in 2030"
+      ],
+      "settlement": "An amendment says in one sentence who decides, and the director’s chair is filled.",
+      "rupture": "Two orders reach the same general on the same night, and he asks for a third signature.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.7,
+            "bargain": 0.3
+          },
+          "high": {
+            "campaign": 0.72,
+            "bargain": 0.28
+          },
+          "because": "He uses press statements, refusals to sign and direct orders to the army within his powers."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.45
+          },
+          "high": {
+            "campaign": 0.6,
+            "bargain": 0.4
+          },
+          "because": "It goes round him, through its ministries and through parliament, where in 2024 it hoped that a visiting NATO official would win over the deputies."
+        }
+      ],
+      "sources": [
+        37,
+        14,
+        39,
+        38,
+        6,
+        90
+      ]
+    },
+    {
+      "id": "HRV:squares-and-wards",
+      "title": "Prayers in the square, abortion and marriage in the law",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The bishops and the national-conservative right",
+          "actors": [
+            "HRV:church",
+            "HRV:dp"
+          ]
+        },
+        {
+          "name": "The parties of the left, with women’s and civil rights organisations",
+          "actors": [
+            "HRV:mozemo",
+            "HRV:sdp"
+          ]
+        }
+      ],
+      "about": "Abortion is legal up to ten weeks under a law of 1978, but in 2018 some 59% of medical staff used their right to refuse it. Voters wrote marriage between a woman and a man into the constitution in 2013; a law and the courts have since given same-sex couples nearly everything but the word. On the first Saturday of each month conservative Catholics pray in the squares for male authority in the family, and others pray outside hospitals. In November 2026 a liberal deputy proposed to ban such gatherings within a hundred metres of the entrances.",
+      "regions": [
+        "Zagreb",
+        "Split",
+        "Hospital towns across the country"
+      ],
+      "since": 2013,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2013,
+          "what": "A Catholic citizens’ group gathered over 700,000 signatures; 66% of voters, at a turnout of 38%, then defined marriage in the constitution as between a woman and a man.",
+          "source": 92
+        },
+        {
+          "year": 2017,
+          "what": "The Constitutional Court upheld the law that allows abortion on request and asked parliament to write a new one within two years.",
+          "source": 93
+        },
+        {
+          "year": 2022,
+          "what": "A final court judgement opened adoption to same-sex couples.",
+          "source": 94
+        }
+      ],
+      "triggers": [
+        "A bill to replace the abortion law of 1978",
+        "A woman turned away by every hospital within reach, and harmed by the delay",
+        "A second referendum by signatures"
+      ],
+      "restraints": [
+        "Abortion has stayed legal since before independence, under governments of both camps",
+        "In a survey of 2020, 81% said that the choice belongs to the woman, in a country where 79% call themselves Catholic",
+        "The quarrel has so far been fought with signatures, lawsuits and prayer"
+      ],
+      "settlement": "Every public hospital has a doctor who is willing, those who pray do so across the road, and neither side asks for another referendum.",
+      "rupture": "A referendum by signatures forbids abortion, and the early buses to Ljubljana and Trieste have to run in pairs.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.76,
+            "protest": 0.14,
+            "bargain": 0.1
+          },
+          "high": {
+            "campaign": 0.58,
+            "protest": 0.33,
+            "bargain": 0.09
+          },
+          "because": "They gather signatures, hold vigils and an annual Walk for Life, and vote; in 2013 they changed the constitution that way."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.78,
+            "protest": 0.12,
+            "bargain": 0.1
+          },
+          "high": {
+            "campaign": 0.56,
+            "protest": 0.34,
+            "bargain": 0.1
+          },
+          "because": "They table amendments and go to court, and women’s organisations stood in seventeen towns in September 2026 to ask for a law against violence."
+        }
+      ],
+      "sources": [
+        91,
+        92,
+        93,
+        94,
+        95,
+        79,
+        10,
+        18
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "SRB",
+      "about": "The two states dispute the missing of the war and its memory. In November 2026 the European Parliament asked Serbia to open its archives on the war; the students who had just won the Serbian election replied that crimes against Serbs in Croatia were left out.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 60
+    },
+    {
+      "iso3": "MNE",
+      "about": "Croatia has blocked a chapter of Montenegro’s talks with the European Union and wants the land border confirmed first. It also asks about fourteen missing persons, seized property and the training ship Jadran, now in Tivat. Montenegro wants the borders on land and at sea settled together.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 88
+    },
+    {
+      "iso3": "SVN",
+      "about": "An arbitration tribunal drew the sea border in the Bay of Piran in 2017. Slovenia applies the award; Croatia left the procedure and calls it non-existent. Fishermen and police boats of two members of the Union have argued about it since.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 62
+    },
+    {
+      "iso3": "BIH",
+      "about": "Croatia prepares a store for radioactive waste at Čerkezovac, close to the border, over the objections of the Bosnian state. In July 2026 its parliament also backed a separate electoral unit for the Croat member of Bosnia’s presidency.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 89
+    },
+    {
+      "iso3": "HUN",
+      "about": "Hungary’s MOL runs the oil company INA, and a Croatian court convicted its chief executive of bribery, which Hungarian courts do not recognise. In September 2026 the new Hungarian prime minister promised a new chapter; his country needs the Adriatic pipeline.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 64
+    },
+    {
+      "iso3": "RUS",
+      "about": "Zagreb summoned the Russian ambassador in September 2026 over threats and sabotage in countries of the European Union. The embassy called the accusations a coordinated provocation.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 65
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.65,
+    "coup": 0.6,
+    "autocracy": 0.85,
+    "growth": 1,
+    "because": "Croatia fought a war on its own soil thirty years ago, but the armed side of that war is gone, the Serb minority is 3% of the population, and NATO and the Union surround it: safer than its history suggests. Soldiers have never moved against a government, though two offices claim to command them. Power has changed hands by the ballot several times, courts have convicted the ruling party itself, and voters are about to be asked again; clientelism and one long rule keep the risk from being lower. Growth above the Union’s average is expected until 2028, on European funds, imported labour and a tourism whose real income per guest is falling."
+  },
+  "economy": {
+    "engines": [
+      "Tourism on the Adriatic: 20.2 million arrivals in 2024, more than five for each inhabitant",
+      "European funds and public building",
+      "Energy transit: the gas terminal on Krk, the Adriatic oil pipeline and the refinery at Rijeka",
+      "Money from emigrants and seasonal workers, the highest share of GDP in the Union",
+      "Arms and technology firms that grew with Europe’s rearmament"
+    ],
+    "weakSpots": [
+      "A population that has fallen by a fifth since 1991 and one of the oldest in the world",
+      "Inflation above 4% in 2026, in a country that uses the euro and cannot devalue",
+      "A short season that heat and prices are eating into",
+      "Party appointments in public companies, and European money to be repaid when procurement fails",
+      "Housing bought to be let, out of reach for the young"
+    ]
+  },
+  "threads": [
+    {
+      "id": "HRV:hdz-out",
+      "title": "The HDZ leaves government",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The HDZ handed over the government of Croatia",
+      "aside": "The ministers left in an afternoon; the deputy directors of the public companies took two years.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.66,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The party has governed since 2016 and holds 77 of 151 votes. In the poll of 6 December 2026 it had 24.7%, against 30.0% for the two parties of the left together.",
+      "sources": [
+        0,
+        3,
+        8
+      ],
+      "power": {
+        "from": [
+          "HRV:hdz"
+        ]
+      }
+    },
+    {
+      "id": "HRV:spy-chief",
+      "title": "A director for the intelligence agency",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Croatia appointed a permanent director of its intelligence agency",
+      "aside": "The agency had managed for years without one, a fact it regarded as an operational secret.",
+      "earliest": 2027,
+      "latest": 2032,
+      "chance": 0.82,
+      "needs": [],
+      "stops": [],
+      "today": "President and government must agree on the name. The Security and Intelligence Agency has had no permanent director since September 2024.",
+      "sources": [
+        37
+      ]
+    },
+    {
+      "id": "HRV:zec-park",
+      "title": "A memorial park on Sljeme",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The memorial park for Aleksandra Zec opened on Sljeme",
+      "aside": "It has benches, a path and the names, which was all that had been asked for.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The city of Zagreb and the Serb National Council put up a plaque in 2023. The ministry of agriculture refused the park in December 2026, and the coalition broke up over it.",
+      "sources": [
+        5,
+        4,
+        0
+      ]
+    },
+    {
+      "id": "HRV:hajduk-title",
+      "title": "Hajduk Split win the league",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Hajduk Split won the Croatian championship",
+      "aside": "The newspapers of Split had kept the front page ready since 2005 and had only to change the typeface.",
+      "earliest": 2027,
+      "latest": 2042,
+      "chance": 0.74,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The club last won the title in 2005 and finished second in 2025–26.",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "id": "HRV:prevlaka",
+      "title": "The border at Prevlaka",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Croatia and Montenegro signed a treaty on their border at Prevlaka",
+      "aside": "The two maps differed by at most 220 metres, a distance the negotiators had covered in rather more than thirty years.",
+      "earliest": 2027,
+      "latest": 2042,
+      "chance": 0.62,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "An interim regime has applied since 2002. Zagreb links the land border to Montenegro’s entry into the European Union, and Podgorica proposes to make the interim regime permanent.",
+      "sources": [
+        59,
+        58,
+        88
+      ]
+    },
+    {
+      "id": "HRV:pantheon",
+      "title": "The data centre at Topusko",
+      "kind": "science",
+      "tone": "neutral",
+      "headline": "A data centre opened in the fields of Topusko, at a fraction of the size announced",
+      "aside": "It had been presented at fifty billion euros; the municipality said it was very happy with the road.",
+      "earliest": 2029,
+      "latest": 2040,
+      "chance": 0.32,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In April 2026 investors presented Project Pantheon, a one-gigawatt centre in this small municipality south of Zagreb. They promised to start building in 2027 and to open in 2029.",
+      "sources": [
+        69
+      ]
+    },
+    {
+      "id": "HRV:gospic-clean",
+      "title": "The waste leaves Gospić",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The last lorry of hazardous waste left Gospić",
+      "aside": "To the end, the accompanying papers described the load as recyclable plastic.",
+      "earliest": 2029,
+      "latest": 2046,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "About 44,000 tonnes were found there, more than 33,000 of them hazardous and buried in porous karst. Wells nearby exceed the limits for lasting chemicals.",
+      "sources": [
+        32
+      ]
+    },
+    {
+      "id": "HRV:old-town-ticket",
+      "title": "Tickets for Dubrovnik",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Dubrovnik began to sell tickets for its Old Town",
+      "aside": "Residents entered free of charge, and it was noted how little this cost the city.",
+      "earliest": 2028,
+      "latest": 2050,
+      "chance": 0.42,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The city counted more than 1.3 million arrivals in 2025, and commuters from the next village can need two hours for five kilometres.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "HRV:airport-pipes",
+      "title": "Fuel for Dubrovnik’s aircraft",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Aircraft at Dubrovnik were at last refuelled through the airport’s own pipes",
+      "aside": "The first set had been a perfectly good set of pipes, for sewage.",
+      "earliest": 2029,
+      "latest": 2046,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The rebuilt airport must return about 22 million euros to the European Union for faulty tenders. According to the mayor, sewage pipes were laid where aviation fuel should flow, and the system does not work.",
+      "sources": [
+        73
+      ]
+    },
+    {
+      "id": "HRV:cerkezovac",
+      "title": "The store at Čerkezovac",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The first radioactive waste arrived at Čerkezovac",
+      "aside": "The objections of the neighbouring state filled more shelves than the waste.",
+      "earliest": 2031,
+      "latest": 2052,
+      "chance": 0.52,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "once": "waste store at Čerkezovac",
+      "today": "Croatia must take half of the lower-level waste of the reactor at Krško. A law of December 2025 prepares a store on Trgovska Gora, three kilometres from Bosnia.",
+      "sources": [
+        63,
+        67,
+        89
+      ]
+    },
+    {
+      "id": "HRV:lowland-railway",
+      "title": "A fast line to the sea",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Trains reached the Croatian coast from Zagreb in under two hours",
+      "aside": "The decade of the railway had lasted about thirty years.",
+      "earliest": 2038,
+      "latest": 2064,
+      "chance": 0.38,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "The state calls these years its decade of the railway and plans six billion euros for tracks and trains. Travellers have so far noticed mostly the works.",
+      "sources": [
+        71
+      ]
+    },
+    {
+      "id": "HRV:krsko-off",
+      "title": "The shared reactor closes",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The nuclear reactor owned by Slovenia and Croatia was switched off at Krško",
+      "aside": "Two countries had shared it for sixty years, with one nationalisation and two lawsuits, which jurists consider a happy marriage.",
+      "earliest": 2043,
+      "latest": 2062,
+      "chance": 0.78,
+      "needs": [],
+      "stops": [],
+      "once": "end of Krško",
+      "today": "The plant covers some 16% of Croatia’s electricity use. Its operation has been extended to 2043, and a Slovenian referendum on a second reactor was announced and then cancelled.",
+      "sources": [
+        67,
+        63
+      ]
+    },
+    {
+      "id": "HRV:one-school",
+      "title": "One school in Vukovar",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Vukovar opened a school for all of its children",
+      "aside": "The first petition signed by both halves of the class concerned the food.",
+      "earliest": 2036,
+      "latest": 2066,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "neighbourWar"
+      ],
+      "today": "Thirty-five years after the siege the town has been rebuilt, and Croatian and Serbian pupils still attend separate schools.",
+      "sources": [
+        27
+      ]
+    },
+    {
+      "id": "HRV:piran",
+      "title": "The Bay of Piran",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Croatia and Slovenia settled their border in the Bay of Piran",
+      "aside": "The treaty resembled an award that Croatia had declared non-existent, and took care not to mention it.",
+      "earliest": 2034,
+      "latest": 2066,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "once": "Bay of Piran",
+      "today": "An international tribunal drew the line in 2017. Slovenia applies it, and Croatia left the arbitration after a scandal over its secrecy.",
+      "sources": [
+        62
+      ]
+    },
+    {
+      "id": "HRV:istriot",
+      "title": "The language of Rovinj",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "The last person to have learned Istriot from her mother died in Rovinj",
+      "aside": "She had complained that the linguists only ever asked her for words she had not needed since childhood.",
+      "earliest": 2040,
+      "latest": 2074,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [],
+      "today": "About 400 people spoke this Romance language in 2007, in Rovinj, Vodnjan and a few villages. UNESCO lists it as severely endangered.",
+      "sources": [
+        72
+      ]
+    },
+    {
+      "id": "HRV:july-lost",
+      "title": "The season moves out of July",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Hotels on the Dalmatian coast closed for July and August",
+      "aside": "The brochures kept the word sun, in smaller letters, next to October.",
+      "earliest": 2045,
+      "latest": 2078,
+      "chance": 0.22,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "In August 2026, a summer of record heat on the coast, a fire near Omiš killed one person and drove some 2,500 from their homes. Tourism carries the economy.",
+      "sources": [
+        19,
+        52,
+        51
+      ]
+    },
+    {
+      "id": "HRV:nepali-deputy",
+      "title": "A child of the kitchens in parliament",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The daughter of two Nepalese cooks was elected to the Croatian parliament",
+      "aside": "Her parents had been required to know some thirty phrases of Croatian; she used rather more in her first speech.",
+      "earliest": 2044,
+      "latest": 2076,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "One insured worker in twelve is a foreigner, many of them from Nepal, India and the Philippines. From 2027 a renewed permit requires a beginner’s test of Croatian.",
+      "sources": [
+        40,
+        43
+      ]
+    },
+    {
+      "id": "HRV:gas-ship-leaves",
+      "title": "The gas terminal leaves Krk",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The gas terminal ship left the island of Krk for good",
+      "aside": "The island had protested when it came, and a committee was formed to protest its leaving.",
+      "earliest": 2052,
+      "latest": 2084,
+      "chance": 0.62,
+      "needs": [
+        "oilDecline"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The floating terminal has worked since 2021 and was once feared by its neighbours. An energy consultant expects it to become a hub of the region, and a pipeline to Bosnia was agreed in 2026.",
+      "sources": [
+        70,
+        19
+      ]
+    },
+    {
+      "id": "HRV:under-three-million",
+      "title": "Fewer than three million",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "A census counted fewer than three million people in Croatia",
+      "aside": "Never had there been so many rooms per head, nearly all of them with a sea view and a key box.",
+      "earliest": 2058,
+      "latest": 2092,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "people",
+          "under": 3000000,
+          "first": true
+        }
+      ],
+      "cycle": "census in years ending in 1",
+      "today": "The population peaked at 4.7 million in 1991 and is now below 3.9 million. In the first ten months of 2026 there were 27,963 births and 41,837 deaths.",
+      "sources": [
+        57,
+        15
+      ]
+    },
+    {
+      "id": "HRV:last-defender",
+      "title": "The last veteran of the Homeland War",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The last veteran of Croatia’s war of independence was buried with military honours",
+      "aside": "The guard of honour had been born after the peace, as had its parents.",
+      "earliest": 2074,
+      "latest": 2096,
+      "chance": 0.92,
+      "needs": [],
+      "stops": [],
+      "today": "About 97,000 people received pensions linked to the armed forces in 2024, at a cost of 1.14 billion euros. The youngest soldiers of 1995 are now nearly fifty.",
+      "sources": [
+        13
+      ]
+    },
+    {
+      "id": "HRV:catholics-minority",
+      "title": "Catholics below one half",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "For the first time a census found fewer than half of Croatia’s residents to be Catholic",
+      "aside": "The parliament confirmed on the same day that all the holidays would be kept.",
+      "earliest": 2061,
+      "latest": 2098,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "cycle": "census in years ending in 1",
+      "today": "At the census of 2021, 79.0% declared themselves Catholic, after 86.3% ten years earlier. A poll of 2017 found 27% at mass regularly.",
+      "sources": [
+        18,
+        15
+      ]
+    },
+    {
+      "id": "HRV:world-champions",
+      "title": "Champions of the world",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Croatia won the World Cup",
+      "aside": "The museum shows the trophy beside the ball of a seven–nil defeat by England, to keep the visitor calm.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.13,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "prize": "winner of the football tournament",
+      "today": "The country was third in 1998, second in 2018 and third in 2022. In October 2026, in Rijeka, it lost 0–7 to England, its heaviest defeat.",
+      "sources": [
+        75,
+        15
+      ]
+    },
+    {
+      "id": "HRV:pen-shells",
+      "title": "The noble pen shells return",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Noble pen shells covered the sea floor off Cres again",
+      "aside": "When there were only a few dozen, each had a cage and a first name; the new ones had to manage without.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.24,
+      "needs": [],
+      "stops": [
+        "warming3"
+      ],
+      "today": "A parasite reached the Croatian Adriatic in 2019 and nearly wiped the great shell out. In December 2026 divers found thirteen live young ones in one bay of Cres.",
+      "sources": [
+        74
+      ]
+    },
+    {
+      "id": "HRV:zagreb-quake",
+      "title": "Another earthquake",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "A strong earthquake damaged Zagreb and Sisak",
+      "aside": "The houses rebuilt after the last one stood, which had been the argument for the years of paperwork.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [],
+      "today": "In December 2020 a quake of magnitude 6.4 near Petrinja killed nine people, counting two during repairs, and did damage of about five billion euros, after another had struck the capital.",
+      "sources": [
+        76,
+        6
+      ]
+    },
+    {
+      "id": "HRV:plitvice-dry",
+      "title": "Plitvice without water",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The lower waterfalls of Plitvice fell silent from July to October",
+      "aside": "Visitors were refunded half of the ticket and lent headphones with the sound of water.",
+      "earliest": 2067,
+      "latest": 2100,
+      "chance": 0.18,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The lakes exist because their water builds barriers of tufa as it flows. Almost 1.5 million people came to see them in 2024.",
+      "sources": [
+        77
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Plenković Secures New Parliamentary Majority of 77 MPs",
+      "publisher": "HRT, The Voice of Croatia",
+      "url": "https://glashrvatske.hrt.hr/en/politics/plenkovic-secures-new-parliamentary-majority-of-77-mps-13074655",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Croatian PM Secures New Allies for Parliamentary Majority",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/12/22/croatian-pm-secures-new-allies-for-parliamentary-majority/bi/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Opposition Slams New Parliamentary Majority",
+      "publisher": "HRT, The Voice of Croatia",
+      "url": "https://glashrvatske.hrt.hr/en/politics/opposition-slams-new-parliamentary-majority-13074666",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "SDP and Možemo Sign Coalition Deal Ahead of 2028 Parliamentary Elections",
+      "publisher": "HRT, The Voice of Croatia",
+      "url": "https://glashrvatske.hrt.hr/en/politics/sdp-and-mozemo-sign-coalition-deal-ahead-of-2028-parliamentary-elections-13071219",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Row Over Serb War Victims’ Memorial Splits Croatia’s Ruling Coalition",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/12/16/row-over-serb-war-victims-memorial-splits-croatias-ruling-coalition/bi/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Croatia’s Government Hit by Dispute Over Murdered Serb Girl’s Memorial",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/12/09/croatias-government-hit-by-dispute-over-murdered-serb-girls-memorial/btj/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "2024 Croatian parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2024_Croatian_parliamentary_election&oldid=1389659799",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Next Croatian parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Next_Croatian_parliamentary_election&oldid=1392522651",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Opinion polling for the next Croatian parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Opinion_polling_for_the_next_Croatian_parliamentary_election&oldid=1392118500",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Croatian Democratic Union",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Croatian_Democratic_Union&oldid=1392114719",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Homeland Movement (Croatia)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Homeland_Movement_(Croatia)&oldid=1391510599",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Independent Democratic Serb Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Independent_Democratic_Serb_Party&oldid=1388968177",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Serbs of Croatia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Serbs_of_Croatia&oldid=1387711576",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Armed Forces of Croatia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Armed_Forces_of_Croatia&oldid=1390142238",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Politics of Croatia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Politics_of_Croatia&oldid=1391507221",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Croatia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Croatia&oldid=1392537960",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Istrian Democratic Assembly",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Istrian_Democratic_Assembly&oldid=1391622491",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Marko Perković",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Marko_Perkovi%C4%87&oldid=1389894929",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Catholic Church in Croatia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Catholic_Church_in_Croatia&oldid=1391840956",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "2026 in Croatia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Croatia&oldid=1392051289",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "2025 in Croatia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025_in_Croatia&oldid=1392209261",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "2025 Croatian local elections",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025_Croatian_local_elections&oldid=1388866099",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "2024–25 Croatian presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2024%E2%80%9325_Croatian_presidential_election&oldid=1385547665",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Log Revolution",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Log_Revolution&oldid=1391223658",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Croatian Leaders Condemn Far-Right Disruption of Serbian Cultural Event",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/11/04/croatian-leaders-condemn-far-right-disruption-of-serbian-cultural-event/bi/",
+      "date": "2025-11-04"
+    },
+    {
+      "title": "Far-Right Parties in Croatia Unite to Fight Next Elections",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/12/09/far-right-parties-in-croatia-unite-to-fight-next-elections/bi/",
+      "date": "2025-12-09"
+    },
+    {
+      "title": "Croatian Serb Leader Deplores Hate Speech at Operation Storm Commemoration",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/08/07/croatian-serb-leader-deplores-hate-speech-at-operation-storm-commemoration/btj/",
+      "date": "2026-08-07"
+    },
+    {
+      "title": "In Croatia, 35 Years On, Vukovar is Restored, But Still Divided",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/11/18/in-croatia-35-years-on-vukovar-is-restored-but-still-divided/btj/",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Croatia’s PM Should Know Fascist Salutes Don’t Have ‘Dual Connotations’ (opinion; opening paragraphs)",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/12/18/croatias-pm-should-know-fascist-salutes-dont-have-dual-connotations/bi/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Former Mayor Claims Split Has Been “Disgraced” Worldwide",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/mayor-split/",
+      "date": "2026-10-19"
+    },
+    {
+      "title": "SafeJournalists Demands Official Croatian Reaction After Threats to Media",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/safejournalists-croatian-media/",
+      "date": "2026-10-21"
+    },
+    {
+      "title": "Row Over Far-Right Singer Overshadows Croatian Handball Celebration",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/02/03/row-over-far-right-singer-overshadows-croatian-handball-celebration/bi/",
+      "date": "2026-02-03"
+    },
+    {
+      "title": "Croatian Waste Scandal Turns Environment into Political Battleground",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/11/11/croatian-waste-scandal-turns-environment-into-political-battleground/bi/",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "Croatian Government Puts Forward Plan to Handle Lika Waste Scandal",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/croatian-government-lika-waste-scandal/",
+      "date": "2026-09-11"
+    },
+    {
+      "title": "European Commission: Corruption Remains Widespread in Croatia",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/corruption-widespread-croatia/",
+      "date": "2026-07-19"
+    },
+    {
+      "title": "Croatia Arrests 45 in Raids Targeting Drug-Smuggling Gangs",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/04/10/croatia-arrests-45-in-raids-targeting-drug-smuggling-gangs/bi/",
+      "date": "2025-04-10"
+    },
+    {
+      "title": "Hungary Bins Orbán and Serbia Bins Vučić, Is Croatia Next?",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/hungary-serbia-croatia/",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "Croatian President and Govt Wrangle over Israel Arms Sales",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/02/23/croatian-president-and-govt-wrangle-over-israel-arms-sales/bi/",
+      "date": "2026-02-23"
+    },
+    {
+      "title": "Croatia Unveils Bill Restoring Mandatory Military Service",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/06/04/croatia-unveils-bill-restoring-mandatory-military-service/bi/",
+      "date": "2025-06-04"
+    },
+    {
+      "title": "Croatia Resumes Compulsory Military Service After Almost 20-Year Break",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/03/09/croatia-resumes-compulsory-military-service-after-almost-20-year-break/bi/",
+      "date": "2026-03-09"
+    },
+    {
+      "title": "1 in Every 12 Workers Paying Contributions in Croatia is Now Foreign",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/contributions-croatia-foreign/",
+      "date": "2026-07-12"
+    },
+    {
+      "title": "Fewer Foreigners Moving to Croatia as Immigration Slows in Early 2026",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/foreigners-croatia-2026/",
+      "date": "2026-07-20"
+    },
+    {
+      "title": "BIRN Reality Check: Public Opposition to Foreign Workers Growing in Croatia",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/01/07/birn-reality-check-public-opposition-to-foreign-workers-growing-in-croatia/bi/",
+      "date": "2026-01-07"
+    },
+    {
+      "title": "New Law for Foreign Workers in Croatia Faces Criticism",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/new-law-foreign-workers-croatia/",
+      "date": "2026-09-22"
+    },
+    {
+      "title": "Croatian Border Police ‘Doing Europe’s Dirty Work’ with Migrants: Report",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/11/24/croatian-border-police-doing-europes-dirty-work-with-migrants-report/bi/",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Croatian Protest Against Rising Taxes and Levies Announced",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/croatian-protest/",
+      "date": "2026-10-07"
+    },
+    {
+      "title": "Croatia Introduces Tougher Rules and Surveillance for Short-Term Rentals",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/croatia-rules-rentals/",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "New Rules for Croatian Private Landlords Start Soon: Who Will Pay More?",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/new-rules-croatian-landlords/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Croatian Government Gives 15,000 Unlicensed Apartments 4 More Years",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/croatian-government-unlicensed-apartments/",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "‘Not Normal’: The People Paying the Price of Overtourism, From Croatia to Spain",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/05/19/not-normal-the-people-paying-the-price-of-overtourism-from-croatia-to-spain/bi/",
+      "date": "2026-05-19"
+    },
+    {
+      "title": "Destruction of Croatia’s Coastal Biodiversity Intensifies – With the State’s Blessing",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/10/17/destruction-of-croatias-coastal-biodiversity-intensifies-with-the-states-blessing/rd/",
+      "date": "2025-10-17"
+    },
+    {
+      "title": "Croatia Needs 20% More Tourists Just to Match Past Revenues, Economist Warns",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/croatia-tourists-revenues/",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Thousands Flee, 14 Hospitalised as Wildfire Menaces Croatian Coastal Town",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/08/14/thousands-flee-14-hospitalised-as-wildfire-menaces-croatian-coastal-town/bi/",
+      "date": "2026-08-14"
+    },
+    {
+      "title": "Economic forecast for Croatia, Autumn 2026",
+      "publisher": "European Commission",
+      "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages/croatia/economic-forecast-croatia_en",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Collateral Damage: Why the US Is Blocking Croatia’s OECD Entry",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/us-croatia-oecd/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "What Can We Expect of the Croatian Economy in 2027?",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/croatian-economy-2027/",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "No EU Country Relies on Money From Abroad as Much as Croatia",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/money-from-abroad-croatia/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Demographics of Croatia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Demographics_of_Croatia&oldid=1392050424",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Croatia Sets Eight Conditions for Backing Montenegro’s EU Accession",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/10/15/croatia-sets-eight-conditions-for-backing-montenegros-eu-accession/bi/",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Montenegro Writes to Brussels Over Prevlaka, Proposes Permanent Demarcation",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/montenegro-brussels-prevlaka/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "European Parliament Backs Vukovar Anniversary Resolution Criticising Serbia",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/11/26/european-parliament-backs-vukovar-anniversary-resolution-criticising-serbia/btj/",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Will New Dawn in Serbia Result in a Change of Relations With Croatia?",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/serbia-relations-croatia/",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Croatia–Slovenia border disputes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Croatia%E2%80%93Slovenia_border_disputes&oldid=1391704101",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Croatian Nuclear Waste Storage Plan Dismays Bosnian Activists",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/12/15/croatian-nuclear-waste-storage-plan-dismays-bosnian-activists/bi/",
+      "date": "2025-12-15"
+    },
+    {
+      "title": "Hungary Needs Oil from Croatia: Can the Two Sides Bury the Hatchet?",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/09/16/hungary-needs-oil-from-croatia-can-the-two-sides-bury-the-hatchet/rd/",
+      "date": "2026-09-16"
+    },
+    {
+      "title": "Russian Ambassador Summoned for Talks in Croatia Following Russia’s Threats",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/russian-ambassador-croatia/",
+      "date": "2026-09-17"
+    },
+    {
+      "title": "Bitter Land: Croatia’s Unfinished Search for its Wartime Mass Graves",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/11/20/bitter-land-croatias-unfinished-search-for-its-wartime-mass-graves/btj/",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Krško Nuclear Power Plant",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kr%C5%A1ko_Nuclear_Power_Plant&oldid=1392656491",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "HNK Hajduk Split",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=HNK_Hajduk_Split&oldid=1392234395",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Croatia Unveils Plan for Massive ‘Pantheon’ AI Data Centre",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/04/28/croatia-unveils-plan-for-massive-pantheon-ai-data-centre/bi/",
+      "date": "2026-04-28"
+    },
+    {
+      "title": "Coming Year ‘Pivotal’ for Croatia’s Regional Energy Importance (opening paragraphs)",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/12/16/coming-year-pivotal-for-croatias-regional-energy-importance/bi/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Croatian Railway Ambitions Tie in With European Defence Efforts",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/croatian-railway-european-defence/",
+      "date": "2026-08-25"
+    },
+    {
+      "title": "Istriot",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Istriot&oldid=1391353396",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Dubrovnik Airport Scandal – Wrong Pipes Used, €22 Million Must be Returned",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/dubrovnik-airport-scandal/",
+      "date": "2026-11-03"
+    },
+    {
+      "title": "Rare Discovery off Cres: 13 Live Noble Pen Shells Found",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/cres-noble-pen-shells/",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Croatia national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Croatia_national_football_team&oldid=1392416434",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "2020 Petrinja earthquake",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2020_Petrinja_earthquake&oldid=1385035737",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "Plitvice Lakes National Park",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Plitvice_Lakes_National_Park&oldid=1391549415",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Zagreb Archbishop Warns of Eroding Trust, Social Divisions in Christmas Message",
+      "publisher": "HRT, The Voice of Croatia",
+      "url": "https://glashrvatske.hrt.hr/en/domestic/zagreb-archbishop-warns-of-eroding-trust-social-divisions-in-christmas-message-13074646",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "We Can! (Croatia)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=We_Can!_(Croatia)&oldid=1392384198",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "The Bridge (Croatia)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Bridge_(Croatia)&oldid=1389229006",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Cabinet of Andrej Plenković III",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cabinet_of_Andrej_Plenkovi%C4%87_III&oldid=1392509056",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Operation Storm",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Operation_Storm&oldid=1390986810",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Za dom spremni",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Za_dom_spremni&oldid=1387437500",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Journalists Targeted in Row over Croatian Football Fans’ Nazi Slogans",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/10/20/journalists-targeted-in-row-over-croatian-football-fans-nazi-slogans/bi/",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Far-Right Croatian MP Sparks Crisis by Singing About Fascist Leader",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/02/19/far-right-croatian-mp-sparks-crisis-by-singing-about-fascist-leader/bi/",
+      "date": "2026-02-19"
+    },
+    {
+      "title": "Croatian MP Calls for Repatriating Ante Pavelić’s Remains",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/josip-dabro-ante-pavelic/",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Just a Kid: Witness to Croatia War Crime Vindicated 35 Years Later",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/06/18/just-a-kid-witness-to-croatia-war-crime-vindicated-35-years-later/btj/",
+      "date": "2026-06-18"
+    },
+    {
+      "title": "Croatia Will Block Montenegro’s EU Entry Until Border Dispute Is Settled",
+      "publisher": "Total Croatia News",
+      "url": "https://total-croatia-news.com/news/croatia-block-montenegro/",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Bosnia and Herzegovina–Croatia relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bosnia_and_Herzegovina%E2%80%93Croatia_relations&oldid=1386615283",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "NATO Official Steps Into Croatia’s Internal Dispute Over Ukraine",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2024/10/30/nato-official-steps-into-croatias-internal-dispute-over-ukraine/bi/",
+      "date": "2024-10-30"
+    },
+    {
+      "title": "Croatian MP Seeks to Ban Anti-Abortion Prayers Near Hospitals",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/11/11/croatian-mp-seeks-to-ban-anti-abortion-prayers-near-hospitals/bi/",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "2013 Croatian constitutional referendum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2013_Croatian_constitutional_referendum&oldid=1390879279",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Abortion in Croatia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Abortion_in_Croatia&oldid=1279158488",
+      "date": "2025-03-06"
+    },
+    {
+      "title": "LGBTQ rights in Croatia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=LGBTQ_rights_in_Croatia&oldid=1390522099",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Across Croatia, Protesters Demand Tougher Response to Violence Against Women",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/09/21/across-croatia-protesters-demand-tougher-response-to-violence-against-women/bi/",
+      "date": "2026-09-21"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Serb return: the file said that about half of the 200,000 Serbs who fled in 1995 had come back. Its own source says a small minority; the census counted 581,663 Serbs in 1991 and 123,892 in 2021.",
+      "The same divide did not say that more than 220,000 people, most of them Croats, had been driven out of the Serb-held areas in 1991 and 1992; added, with the verdict of June 2026 on Osijek’s wartime commander.",
+      "The side opposed to the Serb party was named by its feelings, as parties that see an insult; now named by what it does.",
+      "A divide was missing: abortion, marriage and public prayer. Added with the referendum of 2013, the rulings of 2017 and 2022 and the proposal of November 2026; the Church stood on no side of anything before.",
+      "One-party rule moved from rung 2 to 1: the march of September 2026 was called by no party and now stands under the waste divide; the parties’ own rallies of 2024 replace it.",
+      "Left alliance: a coalition agreement was signed, not a common programme.",
+      "No-confidence motion: the vote of 21 October 2026 is now given, 55 to 79. No source read says that it was about the waste at Gospić, and none says that Most votes with the left.",
+      "Government: agriculture has an acting minister; only demography is vacant.",
+      "The salute: half a million is the organisers’ count, and the right questions the government’s patriotism rather than calling it ashamed. Added a deputy’s song about the Ustaša leader in February and his proposal of December to bring home the remains.",
+      "Split: a banner showed journalists hanged; the file spoke of a drawing on a gallows. Added the 23 suspects and the Homeland Movement’s criticism of police and press.",
+      "Holiday flats: the new rules, and the four more years for 15,000 landlords, are in a bill, not yet a law in the sources.",
+      "President and army: the Constitutional Court was presented as a tool of the government; removed. Added the dispute of 2024 over NATO’s help for Ukraine.",
+      "Montenegro: Croatia’s other demands and the blocked chapter added. Bosnia: the state objects too, not only campaigners, and the resolution of July 2026 on Bosnia’s Croats was missing. Serbia: no source says that the European resolution was a Croatian initiative.",
+      "Istrian party: two seats is the result of 2024, and it lost its last county prefect in 2025.",
+      "Sources added for the founding of Možemo! in 2019 and of Most in 2012, in Metković.",
+      "Krk: the regional hub is the view of one consultant, not of the government.",
+      "Chances lowered for hotels closed in summer, a dry Plitvice, tickets for Dubrovnik, one school in Vukovar, the fast railway, a Nepalese cooks’ daughter in parliament and an earthquake. Two asides rewritten."
+    ],
+    "unconfirmed": [
+      "Web search was not available: late 2026 was read on the pages of Balkan Insight, HRT, Total Croatia News and Wikipedia, so an event they do not mention may be missing.",
+      "Three Balkan Insight articles, on the salute, on foreign workers and on energy, are open only in their first paragraphs, and only those were read.",
+      "Whether the bill on tourism has passed its final vote.",
+      "An editor’s note on Wikipedia says that the leader of the Istrian party has left it; no other source read confirms it, so the file does not say so.",
+      "The majority of 77 has not been tested by a vote; parliament returns on 18 January 2027.",
+      "The checker opens all addresses at once and many then time out; opened four at a time, all 96 answered."
+    ]
+  }
+}

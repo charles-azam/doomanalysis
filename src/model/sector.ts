@@ -15,6 +15,13 @@ export const transportIndicators = {
   departures: 'IS.AIR.DPRT',
   containers: 'IS.SHP.GOOD.TU',
 } as const
+export const healthIndicators = {
+  healthSpend: 'SH.XPD.CHEX.PC.CD',
+  oopShare: 'SH.XPD.OOPC.CH.ZS',
+  vaccinated: 'SH.IMM.IDPT',
+  childRate: 'SH.DYN.MORT',
+  lifeYears: 'SP.DYN.LE00.IN',
+} as const
 const wb = 'https://data.worldbank.org/indicator/'
 export const sources = {
   OICA: 'https://oica.net/wp-content/uploads/2025/10/By-country-region-2024.pdf#page=1',
@@ -22,6 +29,7 @@ export const sources = {
   'Rail km': wb + transportIndicators.railKm,
   'Rail freight': wb + transportIndicators.railFreight,
   'Rail passengers': wb + transportIndicators.railPassengers,
+  UIC: 'https://uic.org/media-files/2026-10/Table_2024.pdf',
   'ICAO · passengers': wb + transportIndicators.airPassengers,
   'ICAO · freight': wb + transportIndicators.airFreight,
   'ICAO · departures': wb + transportIndicators.departures,
@@ -34,6 +42,11 @@ export const sources = {
   'USGS Vol. III': yearbook,
   'USGS Yearbook': yearbook,
   BACI: baci,
+  'Health spending': wb + healthIndicators.healthSpend,
+  'Out-of-pocket': wb + healthIndicators.oopShare,
+  'DTP3 coverage': wb + healthIndicators.vaccinated,
+  'Child mortality': wb + healthIndicators.childRate,
+  'Life expectancy': wb + healthIndicators.lifeYears,
   'IRENA · solar': 'https://ourworldindata.org/grapher/installed-solar-pv-capacity',
   'IRENA · wind': 'https://ourworldindata.org/grapher/cumulative-installed-wind-energy-capacity-gigawatts',
 }
@@ -192,6 +205,13 @@ export const sectors = {
     goods: ['810520', '2822', '2604', '283691', '2603', '7403', '2504', '2846', '7502', '282520'],
     links: ['copper', 'aluminium', 'batteries', 'semiconductors', 'electricity', 'automotive'],
   },
+  medicine: {
+    name: 'Medicine',
+    summary: 'Medicines · Vaccines · Devices · Spending & outcomes',
+    metrics: ['medOut', 'medIn', 'vaccineOut', 'healthSpend', 'oopShare', 'vaccinated', 'childRate', 'lifeYears'],
+    goods: ['3004', '3002', '3003', '3006', '3005', '3001', '2941', '2937', '9018', '9021', '9022', '3822'],
+    links: ['plastics', 'agriculture', 'nuclear', 'semiconductors', 'oil'],
+  },
   semiconductors: {
     name: 'Semiconductors',
     summary: 'Chip design · Foundries · Memory · Equipment · AI accelerators',
@@ -206,12 +226,28 @@ export const isTransportSector = (slug: string): slug is TransportSector => tran
 export const transportProducts: Product[] = transportSectors
   .flatMap((k) => [...sectors[k].goods] as Product[])
   .filter((code) => code !== '850760')
+export const medicineProducts: Product[] = [...sectors.medicine.goods]
+// World Bank rail series end in 2021, but China has no freight after 2019 and South Korea, Japan and
+// Germany drop out of passenger traffic. Countries are compared in the last year with the large networks.
 export const metricYear = (metric: Metric) =>
-  ['railKm', 'railFreight', 'railPassengers'].includes(metric)
+  metric === 'railKm'
     ? 2021
-    : ['airPassengers', 'airFreight', 'departures'].includes(metric)
-      ? 2023
-      : 2024
+    : ['railFreight', 'railPassengers'].includes(metric)
+      ? 2019
+      : ['airPassengers', 'airFreight', 'departures', 'healthSpend', 'oopShare'].includes(metric)
+        ? 2023
+        : 2024
+type WorldTotal = { source: keyof typeof sources; from: number; year: number; countriesTo: number; gap: string }
+const uic = { source: 'UIC', from: 2004, year: 2024, countriesTo: 2021 } as const
+// Measures whose world total has its own publisher. Adding up the reporting countries
+// would show a fall each time a large network leaves the series.
+export const worldTotals: Partial<Record<Metric, WorldTotal>> = {
+  railKm: { ...uic, gap: 'Japan, Brazil and Australia are missing.' },
+  railFreight: { ...uic, gap: 'Later years lack China.' },
+  railPassengers: { ...uic, gap: 'Later years lack South Korea, then Japan and Germany.' },
+}
+export const measureYear = ({ metric, id }: { metric: Metric; id: string }) =>
+  (id === 'WLD' ? worldTotals[metric]?.year : undefined) ?? metricYear(metric)
 export const powerSectors = ['nuclear', 'solar', 'wind', 'batteries'] as const
 export type PowerSector = (typeof powerSectors)[number]
 export const isPowerSector = (slug: string): slug is PowerSector => powerSectors.some((k) => k === slug)
@@ -343,6 +379,18 @@ export const products: Record<Product, string> = {
   '2846': 'Rare-earth compounds',
   '283691': 'Lithium carbonate',
   '282520': 'Lithium oxide & hydroxide',
+  '3004': 'Medicines in doses or retail packs',
+  '3002': 'Vaccines, blood & cultures',
+  '3003': 'Medicines in bulk, unpackaged',
+  '3006': 'Sutures, contrast media & kits',
+  '3005': 'Dressings & bandages',
+  '3001': 'Glands, organ extracts & heparin',
+  '2941': 'Antibiotics in bulk',
+  '2937': 'Hormones & analogues in bulk',
+  '9018': 'Medical & surgical instruments',
+  '9021': 'Orthopaedic & prosthetic appliances',
+  '9022': 'X-ray & other radiation apparatus',
+  '3822': 'Diagnostic & laboratory reagents',
   '8542': 'Integrated circuits',
   '854231': 'Processors & controllers',
   '854232': 'Memory chips',
@@ -381,14 +429,9 @@ export const series: Record<Metric, [title: string, unit: string, definition: st
   jetFuel: ['Aviation fuel', 'PJ', 'Petroleum products supplied to international aviation', 'UN'],
   planeOut: ['Aircraft exports', 'USD', 'Aircraft over 15 t unladen exported · HS 880240', 'BACI'],
   planeIn: ['Aircraft imports', 'USD', 'Aircraft over 15 t unladen imported · HS 880240', 'BACI'],
-  railKm: ['Network', 'km', 'Rail route length · Reporting networks only', 'Rail km'],
-  railFreight: ['Rail freight', 'bn t-km', 'Billion tonne-kilometres · Reporting networks only', 'Rail freight'],
-  railPassengers: [
-    'Passengers',
-    'bn p-km',
-    'Billion passenger-kilometres · Reporting networks only',
-    'Rail passengers',
-  ],
+  railKm: ['Network', 'km', 'Rail route length', 'Rail km'],
+  railFreight: ['Rail freight', 'bn t-km', 'Billion tonne-kilometres', 'Rail freight'],
+  railPassengers: ['Passengers', 'bn p-km', 'Billion passenger-kilometres', 'Rail passengers'],
   railOut: ['Railcar exports', 'USD', 'Self-propelled railcar and tram exports · HS 8603', 'BACI'],
   railIn: ['Railcar imports', 'USD', 'Self-propelled railcar and tram imports · HS 8603', 'BACI'],
   railParts: ['Parts exports', 'USD', 'Rail vehicle parts exported · HS 8607', 'BACI'],
@@ -397,7 +440,7 @@ export const series: Record<Metric, [title: string, unit: string, definition: st
   cementIn: ['Cement imports', 'Mt', 'Hydraulic cement imports, excluding clinker', 'BACI'],
   cementOut: ['Cement exports', 'Mt', 'Hydraulic cement exports, excluding clinker', 'BACI'],
   aluminium: ['Primary metal', 'Mt', 'Primary aluminium production, excluding recycled metal', 'USGS Yearbook'],
-  bauxite: ['Bauxite', 'Mt', 'Bauxite mine output · Wet-only reports omitted', 'USGS Yearbook'],
+  bauxite: ['Bauxite', 'Mt', 'Bauxite mine output · Dry weight where reported', 'USGS Yearbook'],
   alumina: ['Alumina', 'Mt', 'Alumina refinery output', 'USGS Yearbook'],
   alScrapIn: ['Scrap imports', 'Mt', 'Aluminium waste and scrap imports', 'BACI'],
   alOut: ['Metal exports', 'Mt', 'Unwrought aluminium exports, including alloys', 'BACI'],
@@ -413,7 +456,7 @@ export const series: Record<Metric, [title: string, unit: string, definition: st
   ppOut: ['Propylene group out', 'Mt', 'Propylene and other olefin polymer exports · Primary forms', 'BACI'],
   plasticScrapIn: ['Scrap imports', 'Mt', 'Plastic waste and scrap imports', 'BACI'],
   crudeSteel: ['Crude steel', 'Mt', 'Steel output before rolling or finishing', 'worldsteel'],
-  ironOre: ['Iron ore', 'Mt', 'Iron ore production by actual weight', 'worldsteel 2026'],
+  ironOre: ['Iron ore', 'Mt', 'Usable iron ore mined, actual weight', 'USGS Yearbook'],
   scrapIn: ['Scrap imports', 'Mt', 'Imported ferrous scrap', 'worldsteel'],
   steelPower: ['Mill power', 'TWh', 'Electricity consumed in iron and steel production', 'UN'],
   steelUse: ['Steel use', 'Mt', 'Apparent use of finished steel products', 'worldsteel'],
@@ -487,6 +530,19 @@ export const series: Record<Metric, [title: string, unit: string, definition: st
   refCopper: ['Refined Cu', 'kt', 'Refined copper output', 'USGS'],
   graphite: ['Graphite', 'kt', 'Natural graphite production', 'USGS'],
   rareEarth: ['Rare earths', 'kt', 'Mine output · Rare-earth oxide equivalent', 'USGS'],
+  medOut: ['Medicine exports', 'USD', 'Pharmaceutical exports · HS chapter 30', 'BACI'],
+  medIn: ['Medicine imports', 'USD', 'Pharmaceutical imports · HS chapter 30', 'BACI'],
+  vaccineOut: ['Vaccines & blood', 'USD', 'Exports of blood products, vaccines and cultures · HS 3002', 'BACI'],
+  healthSpend: ['Health spending', 'USD', 'Current health spending per person · Current US dollars', 'Health spending'],
+  oopShare: ['Paid out of pocket', '%', 'Household out-of-pocket share of current health spending', 'Out-of-pocket'],
+  vaccinated: [
+    'DTP3 coverage',
+    '%',
+    'Children aged 12–23 months immunised against diphtheria, tetanus and pertussis',
+    'DTP3 coverage',
+  ],
+  childRate: ['Child deaths', 'per 1,000', 'Deaths before age five per 1,000 live births', 'Child mortality'],
+  lifeYears: ['Life expectancy', 'years', 'Life expectancy at birth, both sexes', 'Life expectancy'],
   '8542': ['All ICs', 'USD', 'Integrated circuit exports, including parts · HS 8542', 'BACI'],
   '854231': ['Processors', 'USD', 'Processor and controller exports · Subset of ICs', 'BACI'],
   '854232': ['Memory', 'USD', 'Memory chip exports · Subset of ICs', 'BACI'],
@@ -499,7 +555,13 @@ export type Annual = Record<number, Row>
 export type TradeRow = [id: string, usd: number]
 export type Market = { imports: TradeRow[]; exports: TradeRow[] }
 export type SectorTrade = Partial<Record<Product, Market>>
-export type Dataset = { history: Record<string, Annual>; trade: Record<string, SectorTrade> }
+// FAOSTAT marks each value A official, E estimated, I imputed, P provisional or X external. One letter per year from 2000.
+export const firstFlag = 2000
+export type Dataset = {
+  history: Record<string, Annual>
+  trade: Record<string, SectorTrade>
+  flags?: Record<string, Record<string, string>>
+}
 export const sectorFile = (id: string) => '/atlas/sectors/' + id + '.json'
 export function sectorName(slug: string) {
   return (
@@ -511,6 +573,7 @@ export function sectorName(slug: string) {
         transport: 'Transport',
         robotics: 'Robotics',
         defense: 'Defence',
+        housing: 'Housing',
         oil: 'Oil',
       } as Record<string, string>
     )[slug]
@@ -583,6 +646,10 @@ export function marketMetric({ slug, product }: { slug: Sector; product: Product
     return product === '3104' ? 'kProd' : 'nProd'
   }
   if (slug === 'semiconductors') return sectors.semiconductors.metrics.find((m) => m === product)
+  if (slug === 'medicine') {
+    if (product === '3002') return 'vaccineOut'
+    return product.startsWith('30') ? 'medOut' : undefined
+  }
   if (slug === 'critical-minerals') {
     const byProduct: Partial<Record<Product, Metric>> = {
       '810520': 'cobalt',

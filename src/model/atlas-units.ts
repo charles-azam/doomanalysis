@@ -130,13 +130,22 @@ for (const [key, spec] of Object.entries(absolute)) if (spec.compute) spec.code 
 // Preserve direct World Bank series, including zero and negative values. A calculation
 // requires every input for this country and year, except the explicit prior-year differences.
 export type Supplement = Record<string, Record<string, Series>>
-export function withTotals({ row, extra }: { row: Economy; extra?: Record<string, Series> }): Economy {
+// Inputs in `extra` begin one year before the row, for the differences.
+export function withTotals({
+  row,
+  extra,
+  span = lastYear - firstYear + 1,
+}: {
+  row: Economy
+  extra?: Record<string, Series>
+  span?: number
+}): Economy {
   const series = { ...row.series }
   if (extra) for (const [code, values] of Object.entries(extra)) series[code] ??= values.slice(1)
   for (const spec of Object.values(absolute)) {
     const { compute, inputs } = spec
     if (!compute || !inputs) continue
-    series[spec.code] = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => {
+    series[spec.code] = Array.from({ length: span }, (_, i) => {
       const args: number[] = []
       for (const key of inputs) {
         const val = key.startsWith('prior:')

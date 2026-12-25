@@ -5,11 +5,11 @@ import { gzipSync } from 'node:zlib'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import iso from 'i18n-iso-countries'
-import { buyers } from '../src/data/atlas/product-routes.ts'
+import { economyBuyers } from '../src/data/atlas/product-routes.ts'
 import observations from '../src/data/atlas/observations.json' with { type: 'json' }
 import { nationalAccounts } from '../src/model/economy.ts'
 import { foodArchive, balanceYear, lead, type Books, type Supply } from '../src/model/reliance.ts'
-import { release, productYear } from '../src/model/trade-products.ts'
+import { baciPlace, release, productYear } from '../src/model/trade-products.ts'
 
 const cache = process.env.ATLAS_CACHE ?? join(tmpdir(), 'doom-atlas')
 mkdirSync(cache, { recursive: true })
@@ -72,9 +72,9 @@ const codes = new Map(
     .trim()
     .split(/\r?\n/)
     .slice(1)
-    .map((l) => [l.split(',')[0], l.split(',').at(-1)!]),
+    .map((l) => [l.split(',')[0], baciPlace(l.split(',').at(-1)!)]),
 )
-const accounts = nationalAccounts({ countries: ids, buyers: buyers() })
+const accounts = nationalAccounts({ countries: ids, buyers: economyBuyers() })
 // HS22 starts in 2022. On each pass only keep the flows needed for the current leading relationships.
 for (const year of [2022, 2023]) {
   const totals = new Map<string, { peer: string; amount: number; total: number }>()

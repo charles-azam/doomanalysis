@@ -5,6 +5,7 @@ import '../styles/atlas.css'
 import { AtlasDesk } from '../components/AtlasDesk.tsx'
 import { books, chapters, type Chapter } from '../model/atlas-sections.ts'
 import observations from '../data/atlas/observations.json'
+import { dossiers } from '../data/century/files.ts'
 type Props = { chapter: Chapter }
 const { chapter } = Astro.props
 const [book, name, , description] = chapters[chapter]
@@ -12,6 +13,6 @@ const countries = observations.rows.map(({id, name, point, numeric}) => ({id, na
 ---
 <Base active="world" title={name + ' · ' + books[book]} description={description}>
   <article class="today">
-    <AtlasDesk chapter={chapter} countries={countries} client:load/>
+    <AtlasDesk chapter={chapter} countries={countries} studied={dossiers.map(({iso3}) => iso3)} client:load/>
   </article>
 </Base>

@@ -1,0 +1,669 @@
+/* The pages of the century: a printed book beside a globe. Black serif on white, thin rules, the green of the tabs for what a reader can press, red for deaths, war and what is struck out, blue for lives that go on. */
+.century-main {
+  font-family: 'CMU Serif', 'Latin Modern Roman', Georgia, serif;
+  font-size-adjust: .475;
+  --quiet: #6d6d68;
+  --hair: #dcdcd6;
+  --act: #025f56;
+  --mark: #a8322c;
+  --gain: #1f569f;
+  --paper: #fbfaf6;
+}
+.century-main h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.04; letter-spacing: -.02em; font-weight: 400; text-wrap: balance; }
+.century-main h2 { font-size: clamp(1.45rem, 2.4vw, 1.95rem); line-height: 1.12; letter-spacing: -.01em; font-weight: 400; text-wrap: balance; }
+.century-main .grey { color: var(--quiet); }
+.century-main .small { font-size: .9rem; line-height: 1.4; }
+.century-main .figures { font-variant-numeric: tabular-nums lining-nums; }
+.century-main a.source { text-decoration: underline; text-decoration-color: #b9b9b1; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.century-main a.source:hover { text-decoration-color: currentColor; }
+.century-main button { cursor: pointer; }
+.century-main .act { border-bottom: 1px solid var(--act); color: var(--act); line-height: 1.25; }
+.century-main .act:hover { border-bottom-width: 2px; }
+.century-main :focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+
+/* The two blanks of "I was born in … in …", on Your life and at the head of the book. */
+.century-main .you-blank { font: inherit; letter-spacing: inherit; color: var(--act); background: none; border: 0; border-radius: 0; padding: 0; line-height: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-skip-ink: none; }
+.century-main .you-blank::placeholder { color: var(--act); opacity: 1; }
+/* Empty, the year is a ruled blank with a small word in it that nobody takes for something typed. */
+.century-main .you-year:placeholder-shown { text-align: center; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - .27em) / 100% 2px no-repeat; }
+.century-main .you-year::placeholder { font-size: max(.36em, .72rem); font-style: italic; letter-spacing: 0; }
+/* An input cuts off what hangs below its line: it is given room for the tail of a y, and takes none of it from the page. */
+.century-main .you-year { width: 3.95ch; margin: -.1em -.06em -.3em 0; padding-block: .1em .3em; font-variant-numeric: tabular-nums lining-nums; }
+.century-main .you-year:placeholder-shown { width: 3.5ch; margin-right: 0; }
+/* As wide as the year in it, where the browser can: a 1 is narrow here. */
+@supports (field-sizing: content) { .century-main .you-year:not(:placeholder-shown) { width: auto; field-sizing: content; } }
+.century-main .you-place { position: relative; display: inline; }
+.century-main .you-place select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem; }
+/* A bar under the blank: a box around it would cut through the line above. */
+.century-main .you-place:focus-within, .century-main .you-year:focus { outline: none; }
+.century-main .you-place:focus-within .you-blank, .century-main .you-year:focus { color: #111; text-decoration-color: #111; text-decoration-thickness: .09em; }
+
+/* While the address asks for another history than the one in the page. */
+.century-wait { display: none; margin-top: 2rem; }
+.century-waits .century-wait { display: block; }
+.century-waits .century-book, .century-waits .century-shelf-note, .century-waits .century-cover figure { visibility: hidden; }
+.century-direct :is(.century-cover, .century-one, .century-days, .century-ways) { display: none; }
+
+/* The front: the birth line, and a globe on which the century of the day goes by. */
+.century-cover { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: clamp(2rem, 6vw, 5.5rem); align-items: start; padding: 1.2rem 0 2.4rem; }
+.century-cover:not(.open) > div { align-self: stretch; display: grid; }
+.century-cover:not(.open) .mine { display: flex; flex-direction: column; }
+.century-cover figure { position: sticky; top: 4.6rem; }
+/* The globe is drawn by the script: until then its disc holds the place. */
+.century-cover .ball { aspect-ratio: 1; background: radial-gradient(closest-side, #f7f7f5 95.5%, transparent 96%); }
+.century-cover figcaption { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: .8rem; min-height: 4.1rem; margin-top: .3rem; }
+.century-cover figcaption b { min-width: 1.98em; font-size: 2.45rem; line-height: 1; font-weight: 400; letter-spacing: -.04em; font-variant-numeric: tabular-nums lining-nums; }
+.century-cover figcaption p { padding-top: .2rem; font-size: 1.05rem; line-height: 1.2; }
+.century-cover figcaption .act { white-space: nowrap; }
+.century-main .film { display: inline-flex; align-items: center; justify-content: flex-end; gap: .35rem; min-width: 4rem; min-height: 2.1rem; color: var(--act); font-size: 1rem; line-height: 1; }
+.century-main .film svg { width: .8rem; height: .8rem; fill: currentColor; overflow: visible; }
+.century-main .film:hover { text-decoration: underline; text-underline-offset: .2em; }
+.century-cover .held { white-space: nowrap; }
+.century-cover .whose { margin-bottom: .5rem; font-size: 1.05rem; line-height: 1.3; color: #55554f; }
+.century-cover .whose b { font-weight: 400; color: #111; }
+.century-cover .scale, .century-book .scale { display: flex; flex-wrap: wrap; gap: .1rem .85rem; margin-top: .5rem; font-size: .84rem; color: #55554f; }
+.century-cover .scale li, .century-book .scale li { display: inline-flex; align-items: center; gap: .32rem; }
+.century-cover .scale i, .century-book .scale i { flex: none; width: .62rem; height: .62rem; }
+.century-main .scale .dark i { background: linear-gradient(90deg, #8fb8ec, #16304f); }
+.century-main .scale .dark.not { visibility: hidden; }
+.century-main .scale i.war { width: 0; height: 0; border: .34rem solid transparent; border-top: 0; border-bottom: .6rem solid #111; }
+.century-main .scale i.ring { width: calc(var(--globe) * .07); height: calc(var(--globe) * .07); margin-block: -.3rem; border: 1.7px solid var(--mark); border-radius: 50%; background: rgb(168 50 44 / .2); }
+.century-cover { --globe: 23rem; }
+.century-book { --high: min(36vh, 19rem); --globe: var(--high); }
+.century-cover .counts { margin-top: .4rem; font-size: .88rem; line-height: 1.35; color: var(--quiet); }
+
+/* One event taken out of one history: a moment of the book as it is, and beside it the same moment without the event. */
+.century-one { margin-bottom: 2.4rem; padding-top: 1.1rem; border-top: 1px solid #111; }
+.century-one > p:not(.grey) { max-width: 46rem; margin-top: .5rem; font-size: 1.14rem; line-height: 1.5; text-wrap: pretty; }
+.century-one > div { display: grid; grid-template-columns: 17rem minmax(0, 1fr); align-items: center; gap: 1.4rem clamp(2rem, 5vw, 4rem); margin-top: 1.2rem; }
+.century-one header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .1rem 1.4rem; }
+.century-one h3 { font-size: 1.75rem; font-weight: 400; line-height: 1.2; }
+.century-one h3 span { background: linear-gradient(var(--mark), var(--mark)) 0 58% / 0 .08em no-repeat; transition: background-size .5s ease-out, color .5s; }
+.century-one.out h3 span { background-size: 100% .08em; color: #70706a; }
+.century-one .go { min-width: 9.5rem; padding: .5rem 1.1rem .55rem; border: 1px solid var(--act); background: var(--act); color: #fff; font-size: 1.12rem; line-height: 1.2; }
+.century-one .go[aria-pressed='true'] { background: none; color: var(--act); }
+.century-one header p { grid-column: 1 / -1; font-size: 1.2rem; line-height: 1.35; color: var(--mark); }
+.century-one.out header p { color: var(--gain); }
+.century-one .both { display: grid; margin-top: .8rem; }
+.century-one blockquote { grid-area: 1 / 1; margin: 0; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; transition: opacity .45s .15s; }
+.century-one blockquote[aria-hidden='true'] { visibility: hidden; opacity: 0; transition: none; }
+.century-one .both + .grey { margin-top: .9rem; font-size: 1rem; line-height: 1.45; }
+/* The way to the game of 2000. */
+.century-play { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; align-items: center; gap: 1.8rem; margin: 2.4rem 0; padding: .9rem 0; border-top: 1px solid #111; }
+.century-play b { display: block; font-size: 1.45rem; font-weight: 400; line-height: 1.22; text-wrap: balance; }
+.century-play small { display: block; margin-top: .3rem; font-size: 1rem; line-height: 1.4; color: #55554f; }
+.century-play .go { padding: .5rem 2rem .55rem; background: var(--act); color: #fff; font-size: 1.12rem; line-height: 1.2; }
+.century-play:hover .go { background: #014a43; }
+.century-play .sea { fill: #fff; }
+.century-play .defined { position: absolute; }
+.century-one .act, .century-ways .act, .century-book .next .act { white-space: nowrap; }
+/* A small still world (pictures/World.tsx). */
+.world { display: block; width: 100%; height: auto; }
+.world path { stroke: #fff; stroke-width: .5; stroke-linejoin: round; }
+.world .sea { fill: #f7f7f5; }
+.world .net { fill: none; stroke: #e9e9e6; }
+.world .rim { fill: none; stroke: #c9c9c4; stroke-width: 1.4; }
+
+/* Where a stranger begins: one history with its first sentence set large, two beside it, and a short one. */
+.century-ways { margin: 3.4rem 0 2.6rem; padding-top: 1.1rem; border-top: 1px solid #111; }
+.century-ways ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem clamp(1.6rem, 4vw, 3.4rem); margin: 1.1rem 0 1.8rem; }
+.century-ways a:not(.act) { display: block; }
+.century-ways .kind { font-style: italic; font-size: 1rem; }
+.century-ways b { display: block; margin: .1rem 0 .5rem; color: var(--act); font-size: 1.6rem; font-weight: 400; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
+.century-ways .lead { display: block; font-size: 1.14rem; line-height: 1.45; text-wrap: pretty; }
+.century-ways a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
+.century-ways .grey { margin-top: .55rem; font-size: 1rem; line-height: 1.45; }
+.century-ways > p { font-size: 1.14rem; line-height: 1.45; }
+/* Under the book of the day: the one before it and the one after. */
+.century-days { margin-top: 2.6rem; padding-top: .8rem; border-top: 1px solid var(--hair); font-size: 1.14rem; line-height: 1.45; }
+
+/* The first lines of a life, on the front and at the head of a book. */
+.mine .go { display: inline-block; padding: .62rem 1.15rem .68rem; background: var(--act); color: #fff; font-size: 1.3rem; line-height: 1.2; text-align: left; transition: background-color .15s; }
+.mine .go:hover { background: #014a43; }
+.mine .go:disabled { opacity: .75; cursor: default; }
+.mine .you-ask { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1.2rem; }
+.mine .you-ask p { line-height: 1.35; }
+.mine.front h1 { max-width: 31rem; font-size: 1.45rem; line-height: 1.35; letter-spacing: 0; text-wrap: pretty; }
+.mine.front .you-ask { display: block; margin-top: 1.3rem; }
+.mine.front .you-ask p { font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+.mine.front .you-blank { text-decoration-thickness: 2px; text-underline-offset: .14em; }
+.mine.front .you-ask .go { margin-top: 1.6rem; font-size: 1.5rem; }
+.mine.front .you-lack { margin-top: .7rem; font-size: 1.2rem; }
+/* How a history begins, at the foot of the first screen. */
+.mine .opens { display: block; max-width: 44rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid #111; }
+.mine .opens span { display: block; font-size: 1.55rem; line-height: 1.32; letter-spacing: -.005em; text-wrap: pretty; }
+.mine .opens small { display: block; margin-top: .55rem; font-size: 1.05rem; line-height: 1.4; color: #55554f; }
+.mine .opens b { font-weight: 400; color: var(--act); }
+.mine .opens:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.mine.front.open .you-ask { margin-top: .5rem; }
+.mine.front.open .you-ask p { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+.mine.front.open h1 { display: none; }
+.mine .life { max-width: 42rem; margin-top: .5rem; font-size: 1.12rem; line-height: 1.42; }
+.mine .life:focus { outline: none; }
+.mine .life > .grey { font-size: 1rem; }
+.mine .life.waits li { opacity: .55; transition: opacity .25s .15s; }
+.mine .life ol { margin: .9rem 0 1.1rem; }
+.mine .life li { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0 1.1rem; align-items: baseline; }
+.mine .life li + li { margin-top: .62rem; }
+.mine .life .age { text-align: right; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+.mine .life .age b { display: block; font-size: 1.9rem; font-weight: 400; letter-spacing: -.02em; }
+.mine .life .age span { display: block; margin-top: .12rem; font-size: .88rem; color: var(--quiet); }
+.mine .life .age:hover b { text-decoration: underline; text-decoration-color: var(--act); text-decoration-thickness: 1px; text-underline-offset: .12em; }
+.mine .life .more { color: #55554f; }
+.mine .life li .act { font-size: .95rem; white-space: nowrap; }
+.mine .life del { color: #70706a; text-decoration-color: var(--mark); text-decoration-thickness: .08em; }
+.mine .life .struck .age b { color: #70706a; }
+.mine .life ins, .you ins { color: var(--gain); text-decoration: none; }
+.mine .life del.over { display: block; margin-bottom: .3rem; }
+.mine .life b.ages { display: block; margin: .15rem 0; font-size: 1.35rem; font-weight: 400; }
+.mine .life .cut p, .mine .life .elsewhere { padding: .75rem .95rem .85rem; background: var(--paper); border-top: 2px solid var(--mark); }
+.mine .life .cut b, .mine .life .elsewhere b { display: block; margin: .1rem 0 .25rem; font-weight: 400; font-size: 2.15rem; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.mine .life .cut .grey, .mine .life .elsewhere .grey { display: block; font-size: 1rem; }
+.mine .life .elsewhere { margin-bottom: .9rem; border-top-color: #111; }
+.mine .life .elsewhere .act { font-size: .95rem; white-space: nowrap; }
+.mine .you-strange { font-size: 1.2rem; line-height: 1.4; color: #111; }
+.mine.front .you-ask .you-strange { margin-top: .9rem; font-size: 1.2rem; line-height: 1.4; letter-spacing: 0; }
+.mine .life .fresh .age b { color: var(--gain); }
+.mine .ways { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: 1rem; }
+.mine .ways + .ways { margin-top: .4rem; }
+.century-cover ~ .century-book { margin-top: 2.4rem; padding-top: 1.1rem; border-top: 1px solid #111; }
+/* The folded book: its last lines fade, and the button stands where they go on. */
+.century-book .read-on { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.1rem; margin-top: 1.6rem; }
+.century-book .read-on .go { padding: .55rem 1.6rem .62rem; background: var(--act); color: #fff; font-size: 1.3rem; line-height: 1.2; }
+.century-book .read-on .go:hover { background: #014a43; }
+.century-book .read-on span { font-size: 1.05rem; color: #55554f; }
+@media (prefers-reduced-motion: no-preference) {
+  .mine .life li { animation: told .45s both; animation-delay: calc(var(--at) * 70ms); }
+  .mine .life li.cut { animation-delay: 0ms; }
+  .mine .life li.fresh { animation-delay: calc(.25s + var(--at) * 25ms); }
+}
+@keyframes told { from { opacity: 0; transform: translateY(.4rem); } }
+
+/* The book: a globe that stays, a text that passes. */
+.century-book { display: grid; grid-template-columns: minmax(0, 24.6rem) minmax(0, 1fr); gap: 4rem 7.3rem; align-items: start; }
+.century-book .room { align-self: stretch; }
+.century-book .text { display: contents; }
+.century-book .beside { position: sticky; top: 4.1rem; }
+/* The box keeps its height when a country opens in it, so that the chart below stays where it is. */
+.century-book .sky { position: relative; height: var(--high); }
+.century-book .sky figure { position: relative; width: var(--high); margin-inline: auto; }
+.century-book .ball { position: relative; }
+/* The countries of Europe are a few pixels wide: a name finds them. */
+.century-book .find { position: absolute; left: 0; top: 0; z-index: 1; }
+.century-book .find input { width: 6.5rem; padding: .3rem 0 .15rem; font: inherit; font-size: .88rem; color: #111; background: none; border: 0; border-bottom: 1px solid var(--act); border-radius: 0; }
+.century-book .find input::placeholder { color: var(--act); opacity: 1; }
+.century-book .find input::-webkit-calendar-picker-indicator { display: none !important; }
+.century-book .picked .find { display: none; }
+.century-book .year { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 0 .8rem; min-height: 2.75rem; margin-top: .4rem; }
+.century-book .year > b { min-width: 1.98em; font-size: 2.45rem; line-height: 1; font-weight: 400; letter-spacing: -.04em; font-variant-numeric: tabular-nums lining-nums; }
+/* Three lines at most, and always the room for them: nothing below moves while the film runs. */
+.century-book .said { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; height: 3.75rem; padding-top: .1rem; font-size: 1rem; line-height: 1.2; }
+.century-book .said button { display: inline; text-align: left; line-height: inherit; }
+/* Three lines on the narrowest screen, for the longest of film-lines.json. */
+.century-book .figures { position: relative; }
+.century-book .quoted { position: absolute; inset: auto 0 0; font-size: 1.05rem; font-style: italic; line-height: 1.24; text-wrap: balance; }
+.century-book .quoted:not(:empty) + dl { visibility: hidden; }
+.century-book .said .act { border: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.century-book .said button:not(.act) { text-decoration: underline; text-decoration-color: #b9b9b1; text-underline-offset: .18em; }
+.century-book .said button:not(.act):hover { text-decoration-color: var(--act); }
+.century-book .said span { display: block; color: #55554f; }
+.century-book dl { display: flex; justify-content: space-between; gap: 0 .8rem; margin-top: .6rem; font-size: .8rem; line-height: 1.3; white-space: nowrap; }
+.century-book dt { color: var(--quiet); }
+.century-book dd { font-size: .95rem; font-variant-numeric: tabular-nums lining-nums; }
+.century-book .killed dt, .century-book .killed dd { color: #111; font-weight: 700; }
+
+/* Everyone alive over a century, and a life score as stripes (src/components/century/pictures). The box around them gives the height. */
+.people { position: relative; height: 100%; }
+.people svg, .stripes svg { display: block; width: 100%; height: 100%; }
+.people .loss { fill: #111; stroke: #111; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.people polyline { fill: none; stroke: #111; vector-effect: non-scaling-stroke; }
+.people .war { stroke-width: 3.5; }
+.people .before { stroke-width: 1.3; stroke-dasharray: 3 3; }
+.people line.ten { stroke: #111; stroke-width: 1; stroke-opacity: .28; vector-effect: non-scaling-stroke; }
+.people span.ten { position: absolute; right: 100%; margin: 0 .3rem -.55em 0; font-size: .8rem; line-height: 1; color: var(--quiet, #6d6d68); }
+.people span.zero { bottom: 0; margin-bottom: -.1em; }
+/* Above the line of the year, which would run through the words. */
+.people .toll { position: absolute; z-index: 1; width: 8px; margin-left: -4px; }
+.people .toll b { position: absolute; bottom: 2px; padding: 0 2px; background: rgb(255 255 255 / .96); font-size: .8rem; font-weight: 400; line-height: 1.1; white-space: nowrap; }
+/* A loss that could hardly be seen has a sign over it. */
+.people .toll.small::before { content: ''; position: absolute; bottom: 1px; width: 8px; height: 7px; background: #111; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.people .toll.small b { bottom: 10px; }
+.people .void { position: absolute; bottom: .3rem; font-size: .8rem; line-height: 1.2; color: var(--quiet, #6d6d68); }
+.stripes { position: relative; height: 100%; }
+.stripes i { position: absolute; top: 100%; width: 8px; height: 6px; margin: 2px 0 0 -4px; background: #111; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.stripes i:has(span) { clip-path: none; background: none; }
+.stripes i span { position: absolute; left: 50%; font-size: .8rem; font-style: normal; line-height: 1.2; white-space: nowrap; translate: -50% 0; }
+.stripes b { position: absolute; inset-block: -3px; width: 0; margin-left: -1px; border-left: 2px solid #111; outline: 1px solid #fff; }
+
+/* The year chart, which a hand can drag. */
+.century-book .course { margin-top: .6rem; user-select: none; -webkit-user-select: none; }
+.century-book .course figcaption { display: flex; justify-content: space-between; gap: .8rem; font-size: .92rem; line-height: 1.3; }
+.century-book .course figcaption span { display: inline-flex; align-items: center; gap: .35rem; color: #55554f; white-space: nowrap; }
+.century-book .course .cut-out::before { content: ''; width: .62rem; height: .62rem; background: #111; }
+.century-book .course .as-was::before { content: ''; width: 1.1rem; border-top: 1.5px dashed #111; }
+.century-book .plot { position: relative; height: 7.4rem; margin: 1.3rem 0 0 1.25rem; border-bottom: 1px solid #111; cursor: ew-resize; touch-action: pan-y; }
+/* A hand can take hold from above the chart down to the years under it. */
+.century-book .plot::before { content: ''; position: absolute; inset: -.5rem -.5rem -1.7rem; }
+.century-book .plot .tick { position: absolute; top: 100%; width: 1px; height: 4px; background: #8a8a83; pointer-events: none; }
+.century-book .plot .now { position: absolute; top: -6px; bottom: -5px; width: 0; border-left: 1.5px solid #111; pointer-events: none; }
+.century-book .plot .now::before { content: ''; position: absolute; left: -2.5px; top: 0; bottom: 0; width: 1px; border-inline: 1px solid #fff; width: 3.5px; }
+.century-book .plot .now::after { content: ''; position: absolute; left: -7px; bottom: -5px; width: 13px; height: 13px; border-radius: 50%; background: #111; box-shadow: 0 0 0 2px #fff; }
+.century-book .plot:focus-visible { outline: none; }
+.century-book .plot:focus-visible .now::after { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #111; }
+.century-book .years { position: relative; height: 1.5rem; margin-left: 1.25rem; font-size: .8rem; color: var(--quiet); font-variant-numeric: tabular-nums lining-nums; pointer-events: none; }
+.century-book .years span { position: absolute; top: .5rem; }
+.century-book .grade i, .century-book .reader i { display: inline-block; width: .62rem; height: .62rem; }
+
+/* The chapters, beside the text while there is room for them, and folded at its head on a phone. */
+.century-book .chapters li button { display: flex; gap: .7rem; width: 100%; text-align: left; }
+.century-book .chapters li span { flex: none; color: var(--quiet); font-variant-numeric: tabular-nums lining-nums; }
+.century-book .chapters li button:hover { text-decoration: underline; text-decoration-color: var(--act); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.century-book nav.chapters button { color: #55554f; }
+.century-book .chapters [aria-current], .century-book .chapters [aria-current] span { color: #111; }
+.century-book nav.chapters { margin-top: .9rem; font-size: .92rem; line-height: 1.38; }
+.century-book nav.chapters li button { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.century-book nav.chapters li span { margin-right: .5rem; }
+.century-book details.chapters { display: none; }
+
+/* One country, opened from the globe: its state beside a smaller globe, what happens there below. */
+/* The facts beside the small globe, the stripe of the years, what happens. Where the facts need more lines, the list below gives way. */
+.century-book .place { position: absolute; inset: 0; display: flex; flex-direction: column; font-size: .95rem; line-height: 1.4; pointer-events: none; }
+.century-book .place > * { pointer-events: auto; }
+.century-book .place .facts { position: relative; flex: none; align-self: flex-end; width: max(9.6rem, calc(100% - var(--high) + 9.3rem)); min-height: calc(var(--high) - 9.9rem); }
+.century-book .place .close { position: absolute; right: 0; top: -.2rem; width: 1.8rem; height: 1.8rem; font-size: 1.4rem; line-height: 1; text-align: right; }
+.century-book .place .name { position: relative; display: block; margin-right: 1.9rem; padding-bottom: .1rem; }
+/* A list to choose from, and not a link: the arrow says so. */
+.century-book .place .facts .name span { font-size: 1.3rem; line-height: 1.12; }
+.century-book .place .facts .name span::after { content: ''; display: inline-block; width: .42em; height: .42em; margin: 0 .1em .16em .38em; border: solid var(--act); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.century-book .place .facts .name:hover span { color: var(--act); }
+.century-book .place .facts .name:focus-within { outline: 2px solid #111; outline-offset: 3px; }
+.century-book .place .grade { margin-top: .25rem; }
+.century-book .place .grade i { margin-right: .4rem; }
+.century-book .place .grade b { font-weight: 400; font-variant-numeric: tabular-nums lining-nums; }
+.century-book .place .facts .act { display: inline-block; margin-top: .3rem; }
+.century-book .place .stripes { position: relative; flex: none; height: .8rem; }
+.century-book .place > ul { flex: 0 1 auto; min-height: 0; margin-top: .4rem; --line: 1.3rem; max-height: calc(6 * var(--line) + .45rem); overflow-y: auto; scroll-snap-type: y mandatory; padding-top: .3rem; background: #fff; line-height: var(--line); }
+.century-book .place li { scroll-snap-align: start; scroll-margin-top: .3rem; }
+.century-book .place li button { display: grid; grid-template-columns: 2.7rem 1fr; width: 100%; text-align: left; }
+.century-book .place li button span + span { text-decoration: underline; text-decoration-color: #b9b9b1; text-underline-offset: .18em; }
+.century-book .place li button:hover span + span { text-decoration-color: var(--act); }
+/* What stands behind a line, under the list and over the chart. The legend, whose ring is wider than the column, goes meanwhile. */
+.century-book .beside:has(.place .behind) .scale { visibility: hidden; }
+.century-book .place .behind { position: absolute; top: 100%; left: 0; right: 0; z-index: 3; min-height: 19.7rem; max-height: max(19.7rem, min(24rem, 52vh)); overflow-y: auto; margin: .2rem 0 0; }
+.century-book .place .when { color: var(--quiet); font-variant-numeric: tabular-nums lining-nums; }
+
+.century-book article { max-width: 38rem; font-size: 1.16rem; line-height: 1.55; }
+.century-book.busy article { opacity: .6; transition: opacity .2s .15s; }
+.century-book header .title { margin: .45rem 0 .8rem; font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.04; letter-spacing: -.02em; }
+.century-book header .subject { margin: 0 0 .7rem; font-size: 1.05rem; line-height: 1.42; text-wrap: pretty; }
+.century-book header .lead { margin: 0 0 .7rem; font-size: 1.3rem; line-height: 1.42; text-wrap: pretty; }
+/* Who is who, for a book with more than four people. */
+.century-book header .people { max-width: 36rem; margin: 0 0 .7rem; font-size: 1rem; line-height: 1.45; color: #63635e; }
+.century-book header .people b { font-weight: 500; color: #111; }
+.century-book .tools .plain { margin: 0 0 .7rem; font-size: 1.12rem; line-height: 1.5; }
+.century-book .tools .plain .act { white-space: nowrap; }
+.century-book .tools .act[aria-pressed='true'] { border-color: transparent; color: #111; }
+.century-book .tools .small .act { margin-right: .5rem; }
+.century-book .mine { margin-top: 1.2rem; padding: .6rem 0 .65rem; border-block: 1px solid #111; }
+.century-book .mine .you-ask { font-size: 1.3rem; }
+.century-book .mine.open { padding-bottom: 1.2rem; }
+.century-book .left { margin: 1.05rem 0 1.6rem; }
+.century-book .left .without { margin-bottom: .5rem; }
+.century-book del { color: #70706a; text-decoration-color: var(--mark); text-decoration-thickness: .08em; }
+.century-book ins { margin-left: .22em; color: var(--gain); text-decoration: none; }
+.century-book .struck { color: #70706a; }
+.century-book .short { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.century-book .hand > p, .century-book p.hand { padding-left: .9rem; border-left: 1px solid #a3a199; }
+
+/* What taking an event out changed: lives, what happens instead, and the two worlds. */
+.century-book .outcome { margin-top: .9rem; padding: 1rem 1.2rem 1.1rem; background: var(--paper); border-top: 2px solid #111; font-size: 1.05rem; line-height: 1.42; }
+/* The people alive in 2100 first, in the size they have on the page of the hinges. */
+.century-book .twice + .outcome { margin-top: 1.8rem; }
+.century-book .outcome .alive { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 .8rem; line-height: 1.3; }
+.century-book .outcome .alive b { font-size: clamp(2.7rem, 4.6vw, 3.7rem); font-weight: 400; line-height: 1.05; letter-spacing: -.03em; white-space: nowrap; }
+.century-book .outcome .alive span { padding-bottom: .2rem; }
+.century-book .outcome .alive + p { margin-top: .4rem; }
+.century-book .outcome .end { margin-top: .6rem; color: #55554f; }
+.century-book .outcome .still, .century-book .outcome .returns { font-size: 1.35rem; line-height: 1.35; text-wrap: pretty; }
+.century-book .outcome > * + .returns, .century-book .outcome > * + .alive, .century-book .outcome > * + .lives { margin-top: .9rem; }
+/* The new last words of the book, over the old ones struck out. */
+.century-book .outcome h3 { font-size: .95rem; font-weight: 400; color: var(--quiet); }
+.century-book .outcome blockquote { margin: .15rem 0 0; font-size: 1.6rem; line-height: 1.32; text-wrap: pretty; }
+.century-book .outcome .words p { margin-top: .6rem; }
+.century-book .outcome .words del { color: #70706a; text-decoration-color: var(--mark); }
+.century-book .outcome .words .act { margin-top: .5rem; }
+.century-book .outcome .nearby { font-size: 1.15rem; line-height: 1.4; }
+.century-book .outcome .nearby li + li { margin-top: .3rem; }
+.century-book .outcome .nearby b { font-weight: 700; margin-right: .3em; }
+.century-book .outcome .lives { font-size: 1.25rem; line-height: 1.25; }
+.century-book .outcome .lives b { font-size: 1.85rem; font-weight: 400; letter-spacing: -.01em; }
+.century-book .outcome .lives + .lives { margin-top: .2rem; }
+.century-book .good, .century-book .good b { color: var(--gain); }
+.century-book .bad, .century-book .bad b { color: var(--mark); }
+.century-book .outcome ul { margin-top: .7rem; }
+.century-book .outcome li + li { margin-top: .15rem; }
+.century-book .outcome li button { display: inline; text-align: left; line-height: inherit; text-decoration: underline; text-decoration-color: #b9b9b1; text-underline-offset: .18em; }
+.century-book .outcome li button:hover { text-decoration-color: var(--act); }
+.century-book .outcome .count { margin-top: .5rem; font-size: .92rem; color: var(--quiet); }
+.century-book .outcome .sum { margin-top: .5rem; border-top: 1px solid var(--hair); }
+.century-book .outcome .sum li { display: grid; grid-template-columns: 9.2rem 1fr; gap: 0 .9rem; margin: 0; padding: .28rem 0 .3rem; border-bottom: 1px solid var(--hair); }
+.century-book .outcome .sum li b { font-weight: 400; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.century-book .outcome .sum li.more b { color: var(--mark); }
+.century-book .outcome .chance { margin-top: .6rem; }
+/* The room of the answer is kept while it is worked out. */
+.century-book .outcome .chance[aria-busy='true'] { min-height: 3lh; }
+.century-book .outcome .twins { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1.8rem; max-width: 27rem; margin-top: .9rem; }
+.century-book .outcome .twins p { font-size: .92rem; line-height: 1.3; }
+.century-book .outcome .twins p b { font-weight: 400; }
+.century-book .outcome .twins p span { display: block; color: var(--quiet); }
+.century-book .outcome .acts { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .9rem; }
+.century-book .hinge-shapes { position: absolute; }
+.century-book .hinge-globe { display: block; width: 100%; height: auto; cursor: grab; touch-action: pan-y; user-select: none; overflow: visible; }
+.century-book .hinge-globe .sea { fill: #fff; }
+.century-book .hinge-globe .net { fill: none; stroke: #ecece6; stroke-width: .7; }
+.century-book .hinge-globe .land { stroke: #fff; stroke-width: .6; }
+.century-book .hinge-globe .other { fill: none; stroke: #111; stroke-width: 2.4; stroke-linejoin: round; }
+.century-book .hinge-globe .rim { fill: none; stroke: #cfcfc8; stroke-width: 1.4; }
+
+.century-book .opening { margin-top: 1.5rem; }
+/* The capital stands on the third line. Its box is no taller than that, or the fourth line would be set in too. */
+/* Under a date the first letter of the letter itself is the large one. */
+.century-book .opening:not(:has(.head))::first-letter, .century-book .opening .head + .line::first-letter { float: left; font-size: 4.05em; line-height: .72; padding: .05em .07em 0 0; margin-bottom: -.12em; }
+.century-book section:not(.place, .mine) { margin-top: 3.6rem; }
+.century-book h2 span { display: block; font-size: 1.05rem; letter-spacing: 0; margin-bottom: .15rem; font-variant-numeric: lining-nums; }
+.century-book h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.century-book .in-which { margin-top: .5rem; font-style: italic; line-height: 1.4; color: #333; }
+.century-book .reader { margin-top: .7rem; font-size: .98rem; line-height: 1.4; color: var(--act); }
+.century-book .told { position: relative; display: flow-root; margin-top: 1.05rem; }
+.century-book .told.grave { margin-top: 1.7rem; }
+.century-book .told.grave + .told.grave { margin-top: .8rem; }
+.century-book .told.grave + .told:not(.grave) { margin-top: 1.9rem; }
+.century-book .told.small { font-size: 1.02rem; line-height: 1.45; }
+/* Beside the passage, which is never shorter than its margin. */
+.century-book .told > .when { float: left; margin: .28rem 1rem 0 -7rem; width: 6rem; text-align: right; font-size: .9rem; line-height: 1.25; color: var(--quiet); font-variant-numeric: tabular-nums lining-nums; }
+.century-book .told.small > .when { margin-top: .1rem; }
+.century-book .told > .when span { display: block; }
+/* The number is that of the note in the text: the country is where that event happens, not where the letter was written. */
+.century-book .told > .when i { margin-right: .22em; vertical-align: super; font-size: .72em; font-style: normal; line-height: 0; color: var(--act); }
+/* A letter as a letter: its head apart, a line of its own for each part, and whoever answers indented. */
+.century-book .line { display: block; }
+.century-book .line + .line { margin-top: .4rem; }
+.century-book .line.head { color: #55554f; }
+.century-book .line.head + .line { margin-top: .55rem; }
+/* Whoever breaks in with a line of their own writes with another pen. */
+.century-book .line.other { margin-left: 1.5rem; font-style: italic; color: #2b4a7d; }
+.century-book .ink .line.other { color: inherit; }
+/* Whose voice it is, where one comes in: before its words, and beside the book in the margin. */
+.century-book .who { margin-right: .5em; font-size: .82em; font-style: normal; color: var(--quiet); }
+@media (min-width: 900px) {
+  .century-book :is(.told, .last) .line { position: relative; }
+  .century-book :is(.told, .last) .who { position: absolute; right: calc(100% + 2.5rem); top: .3em; margin: 0; white-space: nowrap; }
+}
+.century-book .otherwise { margin-top: .5rem; font-size: .95rem; }
+/* The short reading: a quiet rule before each decade, and its title only where what is kept bears it out. */
+.century-book .shortened { margin-top: 2rem; }
+.century-book .shortened section:not(.place, .mine) { margin-top: 2.2rem; padding-top: .7rem; border-top: 1px solid var(--hair); }
+.century-book .shortened h2.span { font-size: 1.05rem; line-height: 1.2; }
+.century-book .shortened h2.span + .told { margin-top: .5rem; }
+.century-book .told > .when .aged { color: var(--act); }
+.century-book .anew:not(.hand) > .when { color: var(--gain); }
+.century-book .told.home { box-shadow: -3px 0 0 var(--act); padding-left: .8rem; margin-left: -.8rem; }
+.century-book .told > p { transition: background-color .6s; }
+.century-book .told.found > p { background: #f6ecd6; box-shadow: 0 0 0 .3rem #f6ecd6; transition: none; }
+/* The inks of a book in several hands (inks.ts). */
+.ink.blue { color: #1f4f9c; }
+.ink.green { color: #17683a; }
+.ink.black { color: #111; }
+.ink.red { color: #a4262a; }
+.ink.pencil { color: #63635e; }
+.ink.violet { color: #6b2f8f; }
+.century-book .when .ink { font-style: italic; }
+.century-book .held { white-space: nowrap; }
+.century-book .mark { position: relative; vertical-align: super; font-size: .68em; line-height: 0; color: var(--act); padding: .5em .18em; margin: 0 -.02em; font-variant-numeric: lining-nums; }
+/* Two notes after one word are two numbers. */
+.century-book .held.more + .held .mark { margin-left: .2em; }
+.century-book .held.more .mark::before { content: ','; position: absolute; left: 100%; margin-left: -.25em; color: var(--quiet); }
+.century-book .mark:hover, .century-book .mark[aria-expanded='true'] { text-decoration: underline; }
+.century-book .behind { margin: .7rem 0 1rem; padding: .8rem 1rem .9rem; background: var(--paper); border-top: 1px solid #111; font-size: .98rem; line-height: 1.42; }
+.century-book .behind .name { font-weight: 700; }
+.century-book .behind .name .act { float: right; font-weight: 400; }
+.century-book .behind .when { margin-right: .6rem; color: var(--quiet); font-weight: 400; font-variant-numeric: tabular-nums lining-nums; }
+.century-book .behind .says { margin-top: .3rem; }
+.century-book .behind details { margin-top: .5rem; }
+.century-book .behind summary { width: max-content; color: var(--act); cursor: pointer; }
+.century-book .behind h3 { margin-top: .55rem; color: var(--quiet); font-size: .88rem; }
+.century-book .behind li button { text-align: left; text-decoration: underline; text-decoration-color: #b9b9b1; text-underline-offset: .18em; }
+.century-book .behind li button:hover { text-decoration-color: currentColor; }
+.century-book .behind > .act { margin-top: .7rem; }
+/* The last page of the text, beside the globe. */
+.century-book .last { margin-top: 3.6rem; padding-top: 1.4rem; border-top: 1px solid #111; }
+.century-book .last > p + p { margin-top: .8rem; }
+.century-book .last .whole { margin-top: 2.4rem; padding-top: .9rem; border-top: 1px solid var(--hair); font-size: 1.05rem; }
+/* After it, over the whole width: the world at both ends, the other endings, and where to go next. */
+.century-book footer { grid-column: 1 / -1; font-size: 1.16rem; line-height: 1.55; }
+.century-book .worlds, .century-book .twice > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem clamp(2rem, 5vw, 4.4rem); }
+.century-book .worlds { padding-top: 1.1rem; border-top: 1px solid #111; }
+.century-book footer figure h3 { font-size: 1.95rem; font-weight: 400; line-height: 1.15; letter-spacing: -.01em; }
+.century-book footer figure figcaption p { margin: .1rem 0 .8rem; font-size: 1.05rem; line-height: 1.4; color: #55554f; }
+.century-book .twice { scroll-margin-top: 4.6rem; padding-top: 1.1rem; border-top: 1px solid #111; }
+.century-book .twice > div { margin-top: 1.4rem; }
+.century-book .twice > div p:not(figcaption p) { margin-top: .9rem; text-wrap: pretty; }
+.century-book .twice figure + p { margin-top: 1.3rem; }
+.century-book mark { padding: .05em .12em; margin: 0 -.12em; background: #f6ecd6; color: inherit; }
+.century-book .twice .small { margin-top: 1.2rem; }
+.century-book .twice .acts { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 1rem; font-size: 1.05rem; }
+/* The other endings its author wrote, once the last page has been read. */
+.century-book .finale { margin: 4rem 0 0; }
+.century-book .finale > p { color: var(--quiet); }
+.century-book .finale ul + p { margin-top: 1.6rem; }
+.century-book .finale ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem clamp(1.6rem, 3vw, 2.8rem); margin-top: .5rem; }
+.century-book .finale li { display: grid; align-content: start; justify-items: start; padding-top: .5rem; border-top: 1px solid var(--hair); font-size: 1.1rem; line-height: 1.3; }
+.century-book .finale .first li { border-top-color: #111; font-size: 1.45rem; line-height: 1.22; }
+.century-book .finale li b { margin-top: .2rem; font-size: 1rem; font-weight: 400; line-height: 1.4; color: #55554f; }
+.century-book .finale li span { font-size: .95rem; color: var(--quiet); }
+.century-book .finale button { color: var(--act); text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.century-book .finale button:hover { text-decoration-line: line-through; text-decoration-color: var(--mark); }
+.century-book footer .next { margin-top: 4rem; }
+.century-book footer .next ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem clamp(2rem, 5vw, 4.4rem); }
+.century-book footer .next li { padding-top: .6rem; border-top: 1px solid #111; }
+.century-book footer .next li b { display: block; color: var(--act); font-size: 1.35rem; font-weight: 400; line-height: 1.15; text-wrap: balance; }
+.century-book footer .next li a:hover b { text-decoration: underline; text-decoration-color: var(--act); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.century-book footer .next .lead { display: block; margin-top: .35rem; font-size: 1.02rem; line-height: 1.45; }
+.century-book footer .next .grey { margin-top: .4rem; font-size: .95rem; line-height: 1.45; }
+.century-book footer .next > p { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 1.6rem 0 1.4rem; }
+
+/* The shelf: futures from the worst to the best, one spine each. A future whose record stops is black and as tall as the years it holds. */
+.century-shelf { display: flex; align-items: flex-end; height: 9.2rem; margin: .1rem 0 0; padding-top: .5rem; border-bottom: 3px solid #2c2a26; }
+.century-shelf a { position: relative; display: flex; align-items: flex-end; flex: 1 1 0; min-width: 0; height: 100%; transition: transform .18s; }
+.century-shelf a i { display: block; width: 100%; height: var(--tall); background: linear-gradient(90deg, rgb(0 0 0 / .16), rgb(255 255 255 / .22) 26%, rgb(0 0 0 / .04) 85%, rgb(0 0 0 / .2)) var(--cloth); }
+.century-shelf a.titled { flex: 0 0 var(--wide); }
+.century-shelf a.titled i { background: linear-gradient(90deg, rgb(0 0 0 / .16), transparent 10%, transparent 92%, rgb(0 0 0 / .18)) var(--cloth); }
+.century-shelf a.cut-short i, .century-shelf a.titled.cut-short i { background: var(--cloth); border-inline: 1px solid #fff; }
+/* The title stands above the foot, which the page paints red, or above the black of a century that breaks off. */
+.century-shelf a.titled span { position: absolute; inset: .35rem 0 .85rem; writing-mode: vertical-rl; transform: rotate(180deg); display: flex; flex-direction: column; justify-content: center; font-size: .82rem; line-height: 1.07; color: var(--ink); }
+.century-shelf a.titled span b { font-weight: 400; white-space: nowrap; }
+.century-shelf a.titled.cut-short span { inset: 0 0 calc(var(--tall) + .35rem); }
+.century-shelf a.out { transform: translateY(-.35rem); }
+.century-shelf a[aria-current] { flex-grow: 1.6; }
+.century-shelf a.read i { box-shadow: inset 0 -7px 0 #8fb9b2, inset 0 -9px 0 rgb(255 255 255 / .7); }
+.century-shelf a[aria-current] i { box-shadow: inset 0 -7px 0 var(--act), inset 0 -9px 0 rgb(255 255 255 / .7); }
+.century-shelf-ends span + span { flex: none; }
+.century-shelf-ends { display: flex; justify-content: space-between; gap: 1rem; margin-top: .3rem; font-size: .92rem; line-height: 1.3; color: #111; }
+.century-shelf-note { display: flex; justify-content: space-between; gap: 2rem; min-height: 2.7rem; margin: .1rem 0 .9rem; font-size: .92rem; line-height: 1.45; color: var(--quiet); }
+.century-shelf-note p { min-width: 0; }
+.century-shelf-note > .act { flex: none; align-self: flex-start; }
+.century-shelf-note .says { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: #111; }
+.century-shelf-note .town { margin-inline: .5rem; color: var(--quiet); }
+/* The page of all the histories. */
+.century-page.books > h1 { margin: 1.2rem 0 1.4rem; font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 400; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.century-titles { margin: 1.6rem 0 2.4rem; font-size: 1.08rem; line-height: 1.4; }
+.century-titles section { padding-top: 1.1rem; border-top: 1px solid #111; }
+.century-titles section + section { margin-top: 2.4rem; }
+.century-titles ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem clamp(2rem, 5vw, 4.4rem); margin-top: 1rem; }
+.century-titles li > a { font-size: 1.4rem; line-height: 1.2; }
+.century-titles li > a i { display: inline-block; width: .5em; height: .95em; margin-right: .4em; vertical-align: -.1em; }
+/* On the first page the list is what one chooses from. */
+.century-titles p { margin: .25rem 0 .3rem; text-wrap: pretty; }
+.century-titles a { text-decoration: underline; text-decoration-color: #b9b9b1; text-underline-offset: .18em; }
+.century-titles a:hover { text-decoration-color: var(--act); }
+.century-titles .read > a { text-decoration-color: var(--act); }
+.century-titles span { display: block; font-size: 1rem; line-height: 1.35; color: var(--quiet); }
+.century-titles span a { color: var(--act); }
+
+@media (min-width: 900px) {
+  .century-book .picked .sky figure { position: absolute; left: 0; top: 0; width: calc(var(--high) - 10.3rem); }
+}
+@media (max-height: 819px) { .century-book nav.chapters { display: none; } }
+@media (max-width: 899px) {
+  /* What a thumb can press reaches past the last word of a line, and must not make the page wider than the window. */
+  .century-main { overflow-x: clip; }
+  /* The text first: its title, who writes, its first lines. Then its tools, the birth line, the globe, and the rest. The shelf of a history opened by its own address stands after it. */
+  .century-book { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .century-book .text, .century-book article { display: contents; }
+  .century-book .opening, .century-book article > .left { order: 1; }
+  .century-book .tools { order: 2; margin-top: 1.3rem; }
+  .century-book article > .mine { order: 3; }
+  .century-book .room { order: 4; margin-top: 1.2rem; }
+  .century-book article > section:not(.mine), .century-book .shortened, .century-book .read-on, .century-book .last { order: 5; }
+  .century-book footer { order: 6; margin-top: 2.4rem; }
+  .century-book footer > :first-child { margin-top: 0; }
+  .century-book .twice { scroll-margin-top: 7.4rem; }
+  .century-page.own { display: flex; flex-direction: column; }
+  .century-page.own > .century-rack { order: 1; margin-top: 3rem; min-width: 0; }
+  .century-book .worlds, .century-book .twice > div, .century-book .finale ul { grid-template-columns: minmax(0, 1fr); }
+  /* The whole globe, where it stands and again, under the bar of the site, while the film runs or after a touch. */
+  .century-book .beside { position: relative; top: auto; z-index: 5; display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0 .9rem; margin: 0 calc(50% - 50vw); padding: .5rem calc(50vw - 50%) .5rem; background: #fff; border-bottom: 1px solid var(--hair); }
+  .century-book .beside.away { position: fixed; top: 3rem; left: 0; right: 0; margin: 0; padding-inline: 1rem; }
+  .century-book { --globe: 11.5rem; }
+  .century-cover { --globe: 17rem; }
+  /* Room for the way to a country under the button of the film, a thumb apart. */
+  .century-book .sky { height: 12.8rem; }
+  .century-book .sky figure { width: 11.5rem; margin: 0; }
+  .century-book .find { left: calc(100% + .9rem); top: auto; bottom: .2rem; }
+  .century-book .find input { width: calc(100vw - 2rem - 12.4rem); font-size: 1rem; }
+  .century-book .picked .find { display: block; }
+  .century-book .year { display: block; margin: 0; }
+  .century-book .said { height: 4.9rem; -webkit-line-clamp: 4; }
+  .century-book .film { justify-content: flex-start; min-height: 2.75rem; }
+  .century-book dl { display: none; }
+  .century-book .course, .century-book .scale { grid-column: 1 / -1; }
+  .century-book .scale { margin-top: .1rem; gap: 0 .75rem; }
+  .century-book .course figcaption { font-size: .88rem; }
+  .century-book .plot { height: 5.2rem; margin-top: 1.1rem; }
+  .century-book .plot::before { inset: -.6rem -1rem -1.5rem; }
+  .century-book .plot .now::after { left: -9px; bottom: -6px; width: 17px; height: 17px; }
+  .century-book .years { height: 1.4rem; }
+  /* While one reads: a strip. A touch brings the globe back. */
+  .century-book .beside.tiny { grid-template-columns: 52px minmax(0, 1fr); align-items: center; height: 60px; padding-block: 0; }
+  .century-book .beside.tiny :is(.find, .course, .scale) { display: none; }
+  .century-book .tiny .sky, .century-book .tiny .sky figure { width: 52px; height: 52px; }
+  .century-book .tiny .year { display: grid; align-items: center; min-height: 0; }
+  .century-book .tiny .year > b { font-size: 1.6rem; }
+  .century-book .tiny .said span { display: none; }
+  .century-book .tiny .said { height: auto; padding: 0; font-size: .92rem; -webkit-line-clamp: 2; }
+  .century-book .tiny .film { position: relative; z-index: 2; justify-content: flex-end; min-width: 3.9rem; }
+  .century-book .widen, .century-cover .widen { position: absolute; inset: 0; z-index: 1; }
+  .century-book nav.chapters { display: none; }
+  .century-book .figures { display: contents; }
+  .century-book .quoted { position: static; order: 1; grid-column: 1 / -1; min-height: 4rem; margin-top: .6rem; }
+  .century-book .beside.tiny .quoted { display: none; }
+  .century-book details.chapters { display: block; margin-top: .45rem; font-size: .95rem; }
+  .century-book details.chapters summary { display: inline; list-style: none; cursor: pointer; }
+  .century-book details.chapters ol { margin-top: .4rem; }
+  .century-book details.chapters li button { padding: .4rem 0; line-height: 1.3; }
+  /* A country opens as a sheet at the foot of the window. */
+  .century-book .place { display: block; position: fixed; inset: auto 0 0; z-index: 8; max-height: 46vh; overflow-y: auto; padding: .8rem 1rem 1rem; background: #fff; border-top: 2px solid #111; font-size: 1rem; pointer-events: auto; }
+  .century-book .place .facts { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; width: auto; min-height: 0; }
+  .century-book .place .name { flex-basis: 100%; margin-right: 3rem; }
+  .century-book .place .close { width: 2.75rem; height: 2.75rem; top: -.5rem; font-size: 1.7rem; }
+  .century-book .place .facts .act { margin-top: 0; }
+  .century-book .place .stripes { margin-top: .7rem; }
+  .century-book .place > ul { margin-top: .5rem; overflow: visible; }
+  .century-book .place li button { padding: .35rem 0; }
+  .century-book .place > ul { max-height: none; }
+  .century-book .place .behind { position: static; min-height: 0; max-height: none; }
+  .century-book .text { font-size: 1.1rem; line-height: 1.55; }
+  .century-book footer { font-size: 1.1rem; }
+  .century-book article > header > p:first-child { font-size: .95rem; line-height: 1.35; }
+  .century-book header .title { font-size: 2rem; margin: .25rem 0 .4rem; }
+  .century-book .opening { margin-top: 1rem; }
+  .century-book .mine .you-ask { font-size: 1.2rem; }
+  .century-cover { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding: .2rem 0 1rem; }
+  .century-cover figure { position: static; }
+  .century-cover .ball { width: min(100%, 17rem); margin-inline: auto; }
+  /* The line of the film over the whole width, with room for two lines: nothing below moves. */
+  .century-cover:not(.open) figcaption { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 .8rem; min-height: 5.4rem; }
+  .century-cover:not(.open) figcaption p { grid-area: 2 / 1 / auto / -1; align-self: start; min-height: 2.8rem; }
+  .century-cover .film { grid-area: 1 / 2; justify-self: end; min-height: 2.75rem; }
+  /* Once a life is open the globe is a small one over it, as in the book. */
+  .century-cover.open { gap: .8rem; }
+  .century-cover.open figure { order: -1; position: sticky; top: 3rem; z-index: 5; display: flex; align-items: center; gap: 1rem; width: auto; margin: -.2rem calc(50% - 50vw) 0; padding: 3px calc(50vw - 50%) 4px; background: #fff; border-bottom: 1px solid var(--hair); }
+  .century-cover.open .ball { flex: none; width: 52px; }
+  .century-cover.open figcaption { grid-template-columns: auto minmax(0, 1fr); align-items: center; min-height: 0; margin: 0; }
+  .century-cover.open figcaption b { min-width: 0; font-size: 1.6rem; }
+  .century-cover.open figcaption p { padding: 0; font-size: .92rem; }
+  .century-cover.open .wide .ball { width: 11.5rem; }
+  .century-cover.open .wide figcaption { display: block; }
+  .century-cover.open .wide figcaption b { display: block; font-size: 2.45rem; }
+  .century-cover.open .scale, .century-cover.open .counts, .century-cover.open .whose { display: none; }
+  .century-one { margin-bottom: 1.8rem; }
+  .century-one > div { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .century-one > div > .world { width: 11rem; margin-inline: auto; }
+  .century-one header { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+  .century-one h3 { font-size: 1.45rem; }
+  .century-one .go { order: 3; min-height: 2.75rem; }
+  .century-one header p { font-size: 1.1rem; }
+  .century-one blockquote { font-size: 1.14rem; }
+  .century-play { grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; margin-bottom: 1.8rem; }
+  .century-play b { font-size: 1.3rem; }
+  .century-play .go { grid-column: 1 / -1; padding: .7rem 0 .75rem; text-align: center; }
+  .century-one .act { white-space: normal; }
+  .century-ways { margin: 2.6rem 0 1.8rem; }
+  .century-ways ul { grid-template-columns: minmax(0, 1fr); }
+  .mine.front h1 { font-size: 1.2rem; }
+  .mine.front .you-ask { margin-top: .8rem; }
+  .mine.front .you-ask .go { margin-top: 1.1rem; font-size: 1.35rem; }
+  .mine .opens { margin-top: 1.2rem; padding-top: .7rem; }
+  .mine .opens span { font-size: 1.2rem; }
+  .mine .opens small { margin-top: .35rem; font-size: 1rem; }
+  .mine .life { font-size: 1.08rem; }
+  .mine .life li { grid-template-columns: 3rem minmax(0, 1fr); gap: 0 .8rem; }
+  .mine .life .age b { font-size: 1.6rem; }
+  .mine .life .go { width: 100%; }
+  .mine .life .cut b, .mine .life .elsewhere b { font-size: 1.75rem; }
+  .century-book .outcome { margin-inline: -.6rem; padding: .8rem .9rem 1rem; }
+  .century-book .outcome .lives b { font-size: 1.6rem; }
+  .century-book .outcome .sum li { grid-template-columns: 7.9rem 1fr; }
+  .century-book .outcome .chance[aria-busy='true'] { min-height: 4lh; }
+  .century-book .outcome .twins { gap: .3rem 1rem; }
+  .century-book .hinge-globe .other { stroke-width: 3.4; }
+  .century-book .told > .when, .century-book .told.small > .when { float: none; display: block; width: auto; text-align: left; margin: 0 0 .05rem; }
+  .century-book .told > .when span { display: inline; margin-left: .45rem; }
+  .century-book footer .next ul { grid-template-columns: 1fr; }
+  .century-book .finale { margin-top: 4rem; }
+  .century-book .finale .first li { font-size: 1.3rem; }
+  .century-book .outcome blockquote { font-size: 1.35rem; }
+  .century-book .line.other { margin-left: 1.1rem; }
+  .century-book .told > .when i { font-size: .92em; }
+  /* A thumb needs 44 pixels; the number stays small. */
+  .century-book .mark::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+  .century-book .held.more .mark::after { left: auto; right: -.1em; transform: translateY(-50%); }
+  .century-book .held.more + .held .mark::after { left: -.1em; right: auto; transform: translateY(-50%); }
+  /* The shelf is a picture as wide as the page: the list under it opens the books. */
+  .century-shelf { height: 5.6rem; pointer-events: none; }
+  .century-shelf a.titled { flex: 2.4 1 0; }
+  .century-shelf a.titled span { display: none; }
+  .century-shelf-note { display: block; min-height: 5.2rem; margin: .35rem 0 .3rem; line-height: 1.38; }
+  .century-shelf-note p { display: inline; }
+  .century-shelf-note .says { display: -webkit-box; -webkit-line-clamp: 4; }
+  .century-shelf-note .says a { text-decoration: underline; text-decoration-color: var(--act); text-underline-offset: .18em; }
+  .century-shelf-note p + .act { display: block; width: fit-content; }
+  .century-titles ul { grid-template-columns: minmax(0, 1fr); }
+  .century-titles span a { display: inline-block; padding: .35rem 0; }
+}
+@media (prefers-reduced-motion: reduce) { .century-shelf a, .century-book .told > p { transition: none; } }
+/* What else happened, after a history told by the program. */
+.century-book .besides { margin: 5rem 0 0; }
+.century-book .besides h2 { font-size: 1.7rem; }
+.century-book .besides > ul { margin-top: .6rem; }
+.century-book .besides > ul > li { padding: .42rem 0 .46rem; border-bottom: 1px solid var(--hair); font-size: 1.05rem; line-height: 1.4; }

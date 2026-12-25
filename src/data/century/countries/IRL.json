@@ -1,0 +1,2458 @@
+{
+  "iso3": "IRL",
+  "name": "Ireland",
+  "asOf": "2026-12-23",
+  "summary": "Ireland is rich, fully employed and short of everything that takes long to build: homes, pipes, power lines, trains. Two parties born on opposite sides of a civil war have governed together since 2020, and both have shrunk. Asylum housing, diesel and rent have filled the streets or the ballot boxes in turn. One euro in three of tax comes from company profits, and three groups pay over two fifths of that. The oldest question, whether the island should be one country, is on its way back to the cabinet table, while a small armed group sends bombs by post in Northern Ireland and England.",
+  "government": {
+    "system": "Parliamentary republic with an elected president and proportional elections",
+    "since": 2025,
+    "lastElection": 2024,
+    "nextElection": 2029,
+    "everyYears": 5,
+    "rules": "IRL:fianna-fail"
+  },
+  "blocs": [
+    {
+      "actor": "IRL:fianna-fail",
+      "share": 0.2186,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IRL:fine-gael",
+      "share": 0.208,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IRL:sinn-fein",
+      "share": 0.1901,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IRL:social-democrats",
+      "share": 0.0481,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IRL:labour",
+      "share": 0.0465,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IRL:aontu",
+      "share": 0.0391,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IRL:independent-ireland",
+      "share": 0.0355,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IRL:pbp",
+      "share": 0.0284,
+      "year": 2024,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "IRL:government",
+      "name": "Government of Ireland",
+      "short": "Government",
+      "kind": "institution",
+      "base": "Everyone in the state; it rests on Fianna Fáil, Fine Gael and a group of independent members from mostly rural constituencies",
+      "aim": "To build homes and infrastructure faster, tighten asylum and citizenship rules, keep multinationals in the country and avoid new taxes",
+      "status": "In office since January 2025. It won a confidence vote by 92 to 78 in April 2026 after the fuel blockades, and in December the Dáil voted confidence in its embattled health minister. The office of Taoiseach is due to pass from Fianna Fáil to Fine Gael in November 2027.",
+      "since": 1922,
+      "weight": 10,
+      "arms": 2,
+      "size": {
+        "value": 92,
+        "unit": "votes in the confidence motion of April, of 174 seats",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        2,
+        3,
+        14,
+        66,
+        67
+      ]
+    },
+    {
+      "id": "IRL:fianna-fail",
+      "name": "Fianna Fáil",
+      "short": "Fianna Fáil",
+      "kind": "party",
+      "base": "Voters of the centre in towns and countryside, more of them old than young; heir of the side that rejected the treaty of 1921",
+      "aim": "To hold the centre, build homes with the state and the market together, and leave a border poll for later",
+      "status": "Largest party in the Dáil and holder of the office of Taoiseach. Its polls fell from 22 percent at the election to between 15 and 18 in late 2026, and factions discuss the next leader.",
+      "since": 1926,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 48,
+        "unit": "seats of 174",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        5,
+        14
+      ]
+    },
+    {
+      "id": "IRL:fine-gael",
+      "name": "Fine Gael",
+      "short": "Fine Gael",
+      "kind": "party",
+      "base": "Business owners, larger farmers and the professional middle class; heir of the side that accepted the treaty of 1921",
+      "aim": "Low taxes on work, careful budgets, close ties with the European Union and with foreign investors",
+      "status": "Junior by ten seats in the coalition, holds finance and foreign affairs, and is due to lead the government from November 2027. Polls at 15 to 18 percent in late 2026.",
+      "since": 1933,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 38,
+        "unit": "seats of 174",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "IRL:sinn-fein",
+      "name": "Sinn Féin",
+      "short": "Sinn Féin",
+      "kind": "party",
+      "base": "Working-class and younger voters in the Republic, and most nationalist voters in Northern Ireland, where it holds the post of First Minister",
+      "aim": "A date for a border poll and a united Ireland, public housing on a large scale, and a first term in office in Dublin",
+      "status": "Leads the opposition and most polls, at 19 to 22 percent in late 2026. In July 2026 it tabled a law for a citizens’ assembly on unity.",
+      "since": 1970,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 39,
+        "unit": "seats of 174",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        7,
+        3
+      ]
+    },
+    {
+      "id": "IRL:social-democrats",
+      "name": "Social Democrats",
+      "short": "Social Democrats",
+      "kind": "party",
+      "base": "Younger urban voters, many of them renters and graduates in and around Dublin",
+      "aim": "Public services on the Nordic model, tens of thousands of affordable homes and freer access to abortion",
+      "status": "Won 4.8 percent in 2024 and polls at 9 to 12 percent in late 2026. It took the Dublin Central by-election in May 2026.",
+      "since": 2015,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 12,
+        "unit": "seats of 174",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        0,
+        1,
+        8,
+        3,
+        44
+      ]
+    },
+    {
+      "id": "IRL:labour",
+      "name": "Labour Party",
+      "short": "Labour",
+      "kind": "party",
+      "base": "Trade union members and older voters of the centre-left",
+      "aim": "Stronger workers’ rights, public housing and a kinder reception for people who apply for citizenship",
+      "status": "Eleven seats, and 3 to 4 percent in the polls of late 2026. It opposes the end of the Triple Lock and says citizenship applicants are caught in a contest inside Fianna Fáil.",
+      "since": 1912,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 11,
+        "unit": "seats of 174",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        14,
+        16,
+        77
+      ]
+    },
+    {
+      "id": "IRL:pbp",
+      "name": "People Before Profit–Solidarity",
+      "short": "People Before Profit",
+      "kind": "party",
+      "base": "Left-wing activists and some working-class districts of Dublin",
+      "aim": "Public housing for all, neutrality without exceptions and sanctions against Israel",
+      "status": "Three seats. It pushed the Dáil to act on trade with Israeli settlements. One of its deputies tried to join a fuel protest in April 2026 and was shouted at by people he described as far-right agitators.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 3,
+        "unit": "seats of 174",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        48,
+        21
+      ]
+    },
+    {
+      "id": "IRL:aontu",
+      "name": "Aontú",
+      "short": "Aontú",
+      "kind": "party",
+      "base": "Socially conservative republicans, many of them practising Catholics and former Sinn Féin voters",
+      "aim": "A united Ireland, limits on abortion, stricter immigration rules and left-wing economics",
+      "status": "Two seats, but 7 to 9 percent in the polls of late 2026. It expelled six youth members in 2025 over racist and antisemitic messages.",
+      "since": 2019,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 3.91,
+        "unit": "percent of first preferences",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        12
+      ]
+    },
+    {
+      "id": "IRL:independent-ireland",
+      "name": "Independent Ireland",
+      "short": "Independent Ireland",
+      "kind": "party",
+      "base": "Farmers, hauliers and small businesses in the west, the midlands and west Cork",
+      "aim": "A frozen carbon tax, fewer rules for farms and fishing boats, and tighter immigration",
+      "status": "Four seats, one seat in the European Parliament and 5 to 8 percent in the polls of late 2026.",
+      "since": 2023,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 4,
+        "unit": "seats of 174",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        13,
+        17
+      ]
+    },
+    {
+      "id": "IRL:presidency",
+      "name": "President of Ireland",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "Elected by all voters for seven years, with few powers beyond referring a bill to the Supreme Court and speaking in public",
+      "aim": "To guard the constitution; the president elected in 2025 also speaks for neutrality and peacemaking",
+      "status": "Won by an independent backed by the whole left with 63 percent of valid votes; 12.9 percent of ballots were spoiled. She has until 25 December 2026 to sign the Triple Lock bill or send it to the Supreme Court.",
+      "since": 1937,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 914143,
+        "unit": "first-preference votes",
+        "year": 2025,
+        "source": 4
+      },
+      "sources": [
+        4,
+        15,
+        16,
+        69
+      ]
+    },
+    {
+      "id": "IRL:garda",
+      "name": "An Garda Síochána",
+      "short": "Gardaí",
+      "kind": "institution",
+      "base": "The whole state; a national police force whose members mostly carry no guns",
+      "aim": "To keep order with consent, and to break the drug networks and republican armed groups",
+      "status": "Every member was ordered to work for three days during the blockades of April 2026. It brought the suspected leader of the Kinahan group home from Dubai in August.",
+      "since": 1922,
+      "weight": 5,
+      "arms": 2,
+      "size": {
+        "value": 14525,
+        "unit": "sworn members",
+        "year": 2025,
+        "source": 41
+      },
+      "sources": [
+        41,
+        21,
+        36,
+        37,
+        19
+      ]
+    },
+    {
+      "id": "IRL:defence-forces",
+      "name": "Irish Defence Forces",
+      "short": "Defence Forces",
+      "kind": "army",
+      "base": "The state; a small army, navy and air corps under civilian command",
+      "aim": "To keep peace abroad, help the police at home and watch a large sea area with few ships",
+      "status": "Has 7,767 members where 9,739 are planned, and no jets able to intercept an aircraft. It lent recovery vehicles to clear the blockades of 2026. Its troops in Lebanon, there for almost half a century, are on their last tour.",
+      "since": 1924,
+      "weight": 2,
+      "arms": 3,
+      "size": {
+        "value": 7767,
+        "unit": "active members",
+        "year": 2026,
+        "source": 42
+      },
+      "sources": [
+        42,
+        43,
+        21,
+        73
+      ]
+    },
+    {
+      "id": "IRL:new-ira",
+      "name": "New Irish Republican Army",
+      "short": "New IRA",
+      "kind": "armed group",
+      "base": "Claims to act for republicans who reject the 1998 agreement; it has cells in Derry, Tyrone and Belfast and supporters in the Republic",
+      "aim": "To end British rule in Northern Ireland by force and to prevent normal policing there",
+      "status": "Claimed two bombs at police stations in spring 2026 and a series of letter bombs from October. Gardaí stopped a car carrying a bomb in County Monaghan in July; the group is alleged to be behind it, and the case is before the courts.",
+      "since": 2012,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 250,
+        "unit": "members at least, by a police estimate",
+        "year": 2012,
+        "source": 31
+      },
+      "sources": [
+        31,
+        32,
+        3
+      ]
+    },
+    {
+      "id": "IRL:anti-immigration",
+      "name": "National Party, allied independents and local anti-immigration committees",
+      "short": "Anti-immigration groups",
+      "kind": "movement",
+      "base": "Say they speak for districts that were not consulted before asylum seekers were housed there; the committees began in north Dublin and appeared in many counties",
+      "aim": "To close asylum centres, stop most immigration and make deportation the rule",
+      "status": "Loosely organised and divided. A march in April 2025 drew over 10,000 people. The National Party reportedly lost its only councillor in October 2026, and in June the Electoral Commission said the Irish Freedom Party would come off the register after a leadership dispute. Independents with the same message sit on councils in and around Dublin. Riots and arson around asylum housing have been the work of a fringe.",
+      "since": 2022,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 10000,
+        "unit": "people at the national march of April",
+        "year": 2025,
+        "source": 18
+      },
+      "sources": [
+        18,
+        9,
+        19,
+        70,
+        21
+      ]
+    },
+    {
+      "id": "IRL:convoys",
+      "name": "Fuel protest convoys",
+      "short": "Fuel convoys",
+      "kind": "movement",
+      "base": "Farm contractors, hauliers and rural drivers who depend on diesel",
+      "aim": "A cap on fuel prices, an end to the carbon tax and the departure of the Taoiseach",
+      "status": "Has no single leader and organises on WhatsApp and Facebook. It blocked the only oil refinery, several ports and central Dublin in April 2026. Some 100 people came to its November march.",
+      "since": 2026,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 60000,
+        "unit": "followers of its largest page",
+        "year": 2026,
+        "source": 21
+      },
+      "sources": [
+        21,
+        3
+      ]
+    },
+    {
+      "id": "IRL:ifa",
+      "name": "Irish Farmers’ Association",
+      "short": "Farmers’ Association",
+      "kind": "union or business",
+      "base": "Farm families in every county and every branch of farming",
+      "aim": "To protect farm incomes, the size of the herd and the name of Irish beef and milk",
+      "status": "Negotiated with ministers during the blockades instead of leading them. Its members sat for four weeks in the state food agency in early 2026 over Brazilian beef and won a review.",
+      "since": 1955,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 72000,
+        "unit": "members",
+        "year": 2026,
+        "source": 10
+      },
+      "sources": [
+        10,
+        22,
+        21
+      ]
+    },
+    {
+      "id": "IRL:unions",
+      "name": "Public service unions, among them INTO, Fórsa, INMO and SIPTU",
+      "short": "Public service unions",
+      "kind": "union or business",
+      "base": "Teachers, nurses, civil servants and other state employees",
+      "aim": "Pay that keeps up with prices, and more staff in schools and hospitals",
+      "status": "Held the largest strike in almost 20 years on 14 October 2026, then ratified a deal in December worth 10.75 percent that runs to March 2029.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 300000,
+        "unit": "workers on strike on 14 October, at least",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        3,
+        47,
+        18,
+        74
+      ]
+    },
+    {
+      "id": "IRL:bishops",
+      "name": "Irish Catholic Bishops’ Conference",
+      "short": "Catholic bishops",
+      "kind": "religious body",
+      "base": "Practising Catholics on the whole island; 69 percent of residents called themselves Catholic in 2022, and 31 percent of Catholics go to Mass weekly",
+      "aim": "To keep the faith taught in schools, oppose abortion and win back the young",
+      "status": "Far weaker than a generation ago. Its own study found young attendance rising again after a long fall, while one religious order discusses selling famous schools, partly to meet its obligations to survivors of abuse.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 31,
+        "unit": "percent of Catholics at Mass every week",
+        "year": 2024,
+        "source": 45
+      },
+      "sources": [
+        45,
+        46
+      ]
+    },
+    {
+      "id": "IRL:kinahan",
+      "name": "Kinahan Organised Crime Group and rival drug networks",
+      "short": "Kinahan network",
+      "kind": "criminal group",
+      "base": "No political base; it began among dealers in Dublin’s inner city and worked from Spain and Dubai",
+      "aim": "To control the import of cocaine and collect its debts",
+      "status": "Its suspected leader was extradited from Dubai in August 2026. He is charged with directing a criminal organisation, his lawyers contest the case, and the trial is set for January 2028. Smaller gangs supply every county.",
+      "since": 1990,
+      "weight": 2,
+      "arms": 1.5,
+      "size": null,
+      "sources": [
+        36,
+        37,
+        38
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "IRL:asylum",
+      "title": "Asylum housing: who may come, and who was told",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The government, its two parties and the gardaí",
+          "actors": [
+            "IRL:government",
+            "IRL:fianna-fail",
+            "IRL:fine-gael",
+            "IRL:garda"
+          ]
+        },
+        {
+          "name": "The National Party, allied independents and local committees",
+          "actors": [
+            "IRL:anti-immigration"
+          ]
+        },
+        {
+          "name": "Aontú and Independent Ireland",
+          "actors": [
+            "IRL:aontu",
+            "IRL:independent-ireland"
+          ]
+        },
+        {
+          "name": "The left parties, unions and migrant groups of the “Ireland for All” march",
+          "actors": [
+            "IRL:social-democrats",
+            "IRL:labour",
+            "IRL:pbp",
+            "IRL:unions"
+          ]
+        },
+        {
+          "name": "Sinn Féin",
+          "actors": [
+            "IRL:sinn-fein"
+          ]
+        }
+      ],
+      "about": "A country that people left for two centuries now receives more than 100,000 a year. The quarrel is seldom about the nurses and builders among them. It starts when a closed hotel or factory fills with asylum seekers and the neighbours learn of it last. Applications fell 29 percent in 2025 and four in five first decisions were refusals, though over a quarter of these were overturned later. A bill that passed its first vote in December 2026 would make people wait eight years for citizenship instead of five. The last large riot was in October 2025. The figures have fallen; the mistrust has not.",
+      "regions": [
+        "Dublin",
+        "Saggart and Citywest",
+        "Coolock",
+        "Drogheda",
+        "Rosslare Harbour"
+      ],
+      "since": 2018,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "Buildings meant for asylum seekers in Moville and Roosky were firebombed in a wave of protest that began in November",
+          "source": 18
+        },
+        {
+          "year": 2023,
+          "what": "After a man stabbed children outside a Dublin school, about 500 people rioted, burned buses and a tram and attacked some 60 gardaí",
+          "source": 18
+        },
+        {
+          "year": 2023,
+          "what": "Around 50,000 people marched in Dublin for “Ireland for All”",
+          "source": 18
+        },
+        {
+          "year": 2024,
+          "what": "Petrol bombs and repeated arson at a former paint factory in Coolock; 21 arrests in one weekend",
+          "source": 18
+        },
+        {
+          "year": 2025,
+          "what": "Up to 2,000 people gathered outside the Citywest centre before a riot; days later an occupied centre in Drogheda was set alight and four children were rescued",
+          "source": 18
+        },
+        {
+          "year": 2026,
+          "what": "An Irish citizen born in Congo died after security guards held him down outside a Dublin department store. The Taoiseach asked for a full investigation, and the inquest is open",
+          "source": 75
+        }
+      ],
+      "triggers": [
+        "A grave crime whose suspect is an asylum seeker, and a rumour that travels faster than the gardaí",
+        "A large centre opened in a poor district without notice",
+        "A recession that ends full employment while rents stay high",
+        "A fire that kills residents of a centre"
+      ],
+      "restraints": [
+        "Hospitals, hotels and building sites that depend on workers from abroad",
+        "The National Party and its rivals have split, and none holds a seat in the Dáil",
+        "Convictions: 41 people so far for the riot of 2023",
+        "Falling applications since 2024"
+      ],
+      "settlement": "Claims decided within months, centres spread over all counties with notice given to neighbours, and enough homes that nobody is bidding against anybody",
+      "rupture": "Several centres burn in one week after a killing, people die inside, and patrols from both sides appear in the same streets",
+      "share": 0.32,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.25,
+            "repress": 0.25
+          },
+          "high": {
+            "bargain": 0.3,
+            "campaign": 0.15,
+            "repress": 0.55
+          },
+          "because": "It meets residents and tightens laws. When riots come it sends public order units; in 2023 it borrowed water cannon from Northern Ireland, and courts have convicted 41 people so far."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.35,
+            "protest": 0.5,
+            "split": 0.15
+          },
+          "high": {
+            "campaign": 0.13,
+            "protest": 0.6,
+            "fight": 0.15,
+            "split": 0.12
+          },
+          "because": "Marches, road blocks and pickets are its habit. A fringe has burned buildings and fought gardaí, and the small parties compete with each other for the same crowd."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.75,
+            "bargain": 0.25
+          },
+          "high": {
+            "campaign": 0.7,
+            "protest": 0.2,
+            "split": 0.1
+          },
+          "because": "Both work in the Dáil and in elections and gain in the polls without the riots. Aontú expelled young members over racist messages."
+        },
+        {
+          "side": 3,
+          "low": {
+            "campaign": 0.65,
+            "protest": 0.25,
+            "bargain": 0.1
+          },
+          "high": {
+            "campaign": 0.4,
+            "protest": 0.55,
+            "bargain": 0.05
+          },
+          "because": "Filled the centre of Dublin with a peaceful march in 2023 and otherwise argues in the Dáil and the courts."
+        },
+        {
+          "side": 4,
+          "low": {
+            "campaign": 0.8,
+            "bargain": 0.2
+          },
+          "high": {
+            "campaign": 0.7,
+            "bargain": 0.2,
+            "protest": 0.1
+          },
+          "because": "Its members joined the “Ireland for All” march of 2023, and its deputies voted for the stricter citizenship bill of December 2026 while criticising parts of it. In a poll of 2023, 83 percent of its supporters said the country was taking in too many refugees."
+        }
+      ],
+      "sources": [
+        18,
+        19,
+        20,
+        17,
+        26,
+        67,
+        75,
+        9
+      ]
+    },
+    {
+      "id": "IRL:unity",
+      "title": "A united Ireland: when to ask, and the few who will not wait",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The government, Fianna Fáil and Fine Gael",
+          "actors": [
+            "IRL:government",
+            "IRL:fianna-fail",
+            "IRL:fine-gael"
+          ]
+        },
+        {
+          "name": "Sinn Féin",
+          "actors": [
+            "IRL:sinn-fein"
+          ]
+        },
+        {
+          "name": "The New IRA",
+          "actors": [
+            "IRL:new-ira"
+          ]
+        }
+      ],
+      "about": "Every large party in Dublin wants unity, and they disagree on when. Under the 1998 agreement only the British minister for Northern Ireland can call the vote there, if a majority looks likely, and nobody has written down what “likely” means. Sinn Féin wants a citizens’ assembly now. The governing parties have written first papers and expect a cabinet discussion within weeks. Unionists across the border say they would be overwhelmed. A small armed group rejects the whole procedure and sends bombs. Most of its attacks are in the north; in July gardaí stopped a bomb on its way there.",
+      "regions": [
+        "Dublin",
+        "Monaghan",
+        "Louth",
+        "Donegal",
+        "Northern Ireland"
+      ],
+      "local": true,
+      "since": 1921,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Members of the US Congress from both parties",
+          "iso3": "USA",
+          "side": 1,
+          "how": "Twenty-one of them asked London in December 2026 to say exactly what would trigger a border poll and to prepare for a vote for unity",
+          "source": 33
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1922,
+          "what": "The treaty with Britain split Sinn Féin and the IRA, and civil war followed",
+          "source": 5
+        },
+        {
+          "year": 1974,
+          "what": "Loyalist car bombs killed 34 civilians in Dublin and Monaghan during a strike against power-sharing in the north",
+          "source": 35
+        },
+        {
+          "year": 1998,
+          "what": "The Good Friday Agreement made unity depend on a majority on each side of the border",
+          "source": 34
+        },
+        {
+          "year": 2026,
+          "what": "Gardaí stopped a car carrying a bomb near Carrickmacross that was meant to cross the border",
+          "source": 31
+        },
+        {
+          "year": 2026,
+          "what": "Ten letter bombs were found in Northern Ireland and England between October and December, and the New IRA claimed them",
+          "source": 32
+        }
+      ],
+      "triggers": [
+        "A date for a border poll, or a refusal to name the conditions",
+        "A Sinn Féin government in Dublin while it also leads in Belfast",
+        "A bomb that kills a police officer",
+        "Loyalist groups that decide Dublin should feel the cost"
+      ],
+      "restraints": [
+        "The 1998 agreement, which both governments guarantee",
+        "Gardaí and the northern police who work as one against the armed groups",
+        "Republican districts that have disowned them since 2019",
+        "The bill for pensions and hospitals, which cools enthusiasm in the south"
+      ],
+      "settlement": "A vote on both sides of the border after years of public preparation, with British identity protected by the constitution and both governments bound to accept the result",
+      "rupture": "Unity is carried in the north by a few thousand votes with no plan agreed; loyalist groups bomb southern towns, republican groups answer, and the border fills with soldiers again",
+      "share": 0.41,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.65,
+            "campaign": 0.3,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.5,
+            "campaign": 0.2,
+            "repress": 0.2,
+            "settle": 0.1
+          },
+          "because": "Taoisigh of both parties have said the time has not come, paid for railways across the border and left the decision to London. Against armed groups the state uses its court without a jury."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.35,
+            "settle": 0.05
+          },
+          "high": {
+            "campaign": 0.5,
+            "bargain": 0.25,
+            "protest": 0.2,
+            "settle": 0.05
+          },
+          "because": "It tables bills, governs with unionists in Belfast and asks for a date in every campaign. It has called on the armed groups to stop."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.15,
+            "arm": 0.45,
+            "fight": 0.28,
+            "split": 0.12
+          },
+          "high": {
+            "campaign": 0.07,
+            "arm": 0.35,
+            "fight": 0.48,
+            "split": 0.1
+          },
+          "because": "It has attacked police since 2012, said in 2018 that it had no plan for a ceasefire, and changed from car bombs to letter bombs within one year. Arrests on both sides of the border set it back each time."
+        }
+      ],
+      "sources": [
+        34,
+        33,
+        14,
+        3,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "IRL:gangs",
+      "title": "The drug trade against the state",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Gardaí and the government",
+          "actors": [
+            "IRL:garda",
+            "IRL:government"
+          ]
+        },
+        {
+          "name": "The Kinahan group and rival networks",
+          "actors": [
+            "IRL:kinahan"
+          ]
+        }
+      ],
+      "about": "Cocaine is sold in every county, and so is the fear of owing money for it. A national project recorded 1,027 cases of intimidation over drug debts in 2024 and 2025 and found that fear keeps many more from being reported. The feud between the Kinahan and Hutch groups killed 18 people. In October 2026 a firebomb at a family home in Waterford killed two parents and three children. Drug intimidation was a main line of the inquiry, and two people are charged with manslaughter and with helping a criminal organisation. The extradition of the man said to lead the largest group is the state’s best result in years. The market has not noticed.",
+      "regions": [
+        "Dublin’s north inner city",
+        "Waterford",
+        "Limerick",
+        "West Cork landing places"
+      ],
+      "since": 1990,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2015,
+          "what": "The feud between the Kinahan and Hutch groups began; it had killed 18 people by August 2021",
+          "source": 36
+        },
+        {
+          "year": 2023,
+          "what": "An attempt to land more than two tonnes of cocaine from Venezuela failed; it was the largest seizure in the country’s history",
+          "source": 36
+        },
+        {
+          "year": 2026,
+          "what": "An arson attack on a house in Waterford killed five members of one family",
+          "source": 40
+        }
+      ],
+      "triggers": [
+        "A trial that collapses",
+        "A struggle for the routes that the Kinahan group leaves open",
+        "Guns carried by teenagers who owe money",
+        "An attack on a garda or a judge"
+      ],
+      "restraints": [
+        "A court without a jury, which witnesses and jurors cannot be frightened out of",
+        "Police forces abroad that now cooperate",
+        "Gangs that want customers more than power"
+      ],
+      "settlement": "Leading figures in prison, debts that families can report without fear, and treatment places that take the customers away",
+      "rupture": "Networks fight for the ports with automatic weapons and begin to threaten councillors, journalists and prison staff",
+      "share": 0.12,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.15,
+            "campaign": 0.2,
+            "repress": 0.65
+          },
+          "high": {
+            "campaign": 0.12,
+            "repress": 0.88
+          },
+          "because": "It answers with a court without a jury, long prison terms, a programme for families under threat and, in 2026, an extradition from Dubai."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.45,
+            "fight": 0.25,
+            "split": 0.2,
+            "settle": 0.1
+          },
+          "high": {
+            "arm": 0.35,
+            "fight": 0.45,
+            "split": 0.17,
+            "settle": 0.03
+          },
+          "because": "It buys and sells quietly until a debt or an insult has to be answered, then shoots and burns, and breaks into rival groups when a leader is taken."
+        }
+      ],
+      "sources": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        71
+      ]
+    },
+    {
+      "id": "IRL:fuel",
+      "title": "The country roads against Dublin: diesel, carbon and cattle",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The government, Fianna Fáil and Fine Gael",
+          "actors": [
+            "IRL:government",
+            "IRL:fianna-fail",
+            "IRL:fine-gael"
+          ]
+        },
+        {
+          "name": "The fuel convoys and Independent Ireland",
+          "actors": [
+            "IRL:convoys",
+            "IRL:independent-ireland"
+          ]
+        },
+        {
+          "name": "The Farmers’ Association",
+          "actors": [
+            "IRL:ifa"
+          ]
+        }
+      ],
+      "about": "Where there is no train, the price of diesel is the price of living. When the war with Iran raised it by more than a quarter, tractors and lorries closed the refinery, several ports and the middle of Dublin for most of a week in April 2026. The government found 505 million euro and lost a minister. It has since stopped raising the carbon tax for three years, while emissions are on course to fall 25 percent by 2030 where the law says 51. The tax cuts on fuel end between March and June 2027.",
+      "regions": [
+        "Midlands",
+        "West Cork",
+        "Kerry",
+        "Galway",
+        "Dublin’s M50 ring road"
+      ],
+      "since": 2026,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "British and Canadian far-right activists",
+          "iso3": "GBR",
+          "side": 1,
+          "how": "Took up the blockades of April 2026 online and in person and accused the Irish government of treason",
+          "source": 21
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "Members of the Farmers’ Association occupied the lobby of the state food agency for four weeks",
+          "source": 22
+        },
+        {
+          "year": 2026,
+          "what": "Convoys blocked Whitegate refinery, Galway and Foynes ports, the M50 and O’Connell Street from 7 to 13 April",
+          "source": 21
+        },
+        {
+          "year": 2026,
+          "what": "A minister of state from Kerry resigned during the confidence debate, saying the government had lost the people",
+          "source": 3
+        }
+      ],
+      "triggers": [
+        "The end of the fuel tax cuts in spring 2027",
+        "A new shock to the price of oil",
+        "European limits on manure or a smaller herd",
+        "Fish quotas lost for a third year"
+      ],
+      "restraints": [
+        "Independent rural members on whom the government depends",
+        "Farm organisations that prefer a meeting with the minister",
+        "A budget large enough to buy peace, for now"
+      ],
+      "settlement": "Support tied to electric tractors, warmer houses and payment for restored land, agreed with farm organisations before the taxes rise",
+      "rupture": "The refinery is blocked for a month, ambulances run dry, soldiers drive the tankers and a rural party makes the government fall",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.3,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.45,
+            "repress": 0.35,
+            "settle": 0.2
+          },
+          "because": "It waited three days, called out every garda, cleared the roads at night and announced 505 million euro the same weekend."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.6,
+            "protest": 0.35,
+            "split": 0.05
+          },
+          "high": {
+            "campaign": 0.15,
+            "protest": 0.75,
+            "fight": 0.03,
+            "split": 0.07
+          },
+          "because": "With no leader to negotiate, it went from a Facebook page to a national blockade in two weeks, and its demands grew by the day."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.35,
+            "protest": 0.05
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.2,
+            "protest": 0.35
+          },
+          "because": "It sat in with five people for a month in 2026 and got its review, and it talked to ministers while others blocked the roads."
+        }
+      ],
+      "sources": [
+        21,
+        3,
+        14,
+        22,
+        52,
+        11,
+        10
+      ]
+    },
+    {
+      "id": "IRL:housing",
+      "title": "Those who own a home and those who wait for one",
+      "kind": "generational",
+      "sides": [
+        {
+          "name": "The government, Fianna Fáil and Fine Gael",
+          "actors": [
+            "IRL:government",
+            "IRL:fianna-fail",
+            "IRL:fine-gael"
+          ]
+        },
+        {
+          "name": "Sinn Féin, the left parties and the unions",
+          "actors": [
+            "IRL:sinn-fein",
+            "IRL:social-democrats",
+            "IRL:labour",
+            "IRL:pbp",
+            "IRL:unions"
+          ]
+        }
+      ],
+      "about": "The country is short of about 250,000 homes and should build more than 50,000 a year. It will finish about 40,000 in 2026, a tenth more than last year, and each takes about twice as long to build as it used to. More than 18,000 people sleep in emergency accommodation; a slightly earlier count found 5,830 children among them. The rent support that 60,000 people rely on has not risen in ten years while rents doubled. Some of the young vote for the opposition. Others leave for Sydney, where they have no vote to cast.",
+      "regions": [
+        "Dublin",
+        "Cork",
+        "Galway",
+        "Commuter towns of Kildare and Meath"
+      ],
+      "since": 2008,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "A by-election in Dublin Central went to the Social Democrats",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "More than 300,000 public workers struck for a day over pay, the largest strike in almost 20 years",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "The number of people in emergency accommodation passed 18,000 for the first time",
+          "source": 29
+        }
+      ],
+      "triggers": [
+        "A crash that stops building sites, as in 2008",
+        "Rents that rise faster than wages for another ten years",
+        "Water and power connections that run out around Dublin"
+      ],
+      "restraints": [
+        "Two parties whose voters mostly own their homes",
+        "A state with the money to build, if not the builders",
+        "Emigration, which removes many of the angriest"
+      ],
+      "settlement": "Sixty thousand homes a year for a decade, many of them public, until a rent is once more a bill and not a fate",
+      "rupture": "A slump leaves half-built estates and evictions together, tenants refuse to pay in several cities and the two old parties lose their majority for good",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.45
+          },
+          "high": {
+            "bargain": 0.6,
+            "campaign": 0.3,
+            "settle": 0.1
+          },
+          "because": "It publishes plans, targets and frameworks, subsidises buyers and relaxes planning rules, and spends more when the figures are at their worst."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.75,
+            "protest": 0.15,
+            "bargain": 0.1
+          },
+          "high": {
+            "campaign": 0.55,
+            "protest": 0.4,
+            "bargain": 0.05
+          },
+          "because": "It fights on housing in every election and debate. The unions strike over pay and then sign."
+        }
+      ],
+      "sources": [
+        25,
+        28,
+        29,
+        30,
+        24,
+        1,
+        26
+      ]
+    },
+    {
+      "id": "IRL:neutrality",
+      "title": "Neutrality after the Triple Lock",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The government, Fianna Fáil and Fine Gael",
+          "actors": [
+            "IRL:government",
+            "IRL:fianna-fail",
+            "IRL:fine-gael"
+          ]
+        },
+        {
+          "name": "Sinn Féin, the left parties, Aontú and Independent Ireland",
+          "actors": [
+            "IRL:sinn-fein",
+            "IRL:social-democrats",
+            "IRL:labour",
+            "IRL:pbp",
+            "IRL:aontu",
+            "IRL:independent-ireland"
+          ]
+        }
+      ],
+      "about": "For decades more than twelve soldiers could go abroad only if the government, the Dáil and the United Nations all agreed. In December 2026 parliament voted to remove the third key, by 89 votes to 76 in the Dáil and 33 to 17 in the Seanad. Missions that enforce a peace by arms would still need it. The government says Russia and others should not hold a veto over Irish peacekeepers. The opposition says the veto was the point. The president, who campaigned to keep it, has until 25 December to sign the bill or send it to the Supreme Court. Meanwhile Russian ships study the cables off the coast, and there is little to send after them.",
+      "regions": [
+        "Dublin",
+        "Shannon Airport",
+        "The Atlantic cable routes"
+      ],
+      "since": 2003,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2003,
+          "what": "American military flights to Iraq refuelled at Shannon, and a citizen challenged the government in the High Court",
+          "source": 43
+        },
+        {
+          "year": 2022,
+          "what": "Russia moved a naval exercise further from the Irish coast after protests by fishermen and a request from the government",
+          "source": 43
+        },
+        {
+          "year": 2026,
+          "what": "Parliament voted to end the Triple Lock while protesters demonstrated against it",
+          "source": 66
+        }
+      ],
+      "triggers": [
+        "A first mission without a United Nations mandate, and a first coffin",
+        "A cut cable or pipeline in Irish waters",
+        "A European defence treaty that needs a referendum"
+      ],
+      "restraints": [
+        "A public attached to the word neutrality, whatever it means this year",
+        "Referendums on every large European treaty",
+        "An army of fewer than 8,000"
+      ],
+      "settlement": "A definition of neutrality in the constitution, voted by the people, that allows peacekeeping and radar and excludes alliances",
+      "rupture": "Troops are sent on a mission that half the country opposes, and the president and the government state different foreign policies",
+      "share": 0.02,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.55
+          },
+          "high": {
+            "bargain": 0.5,
+            "campaign": 0.4,
+            "settle": 0.1
+          },
+          "because": "It gave its own doubting deputies three amendments, passed the bill before Christmas in the face of protests and complaints about curtailed debate, and presents it as a way to keep peacekeeping alive."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.7,
+            "protest": 0.3
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.45,
+            "bargain": 0.05
+          },
+          "because": "It voted against, marched and says the campaign will not end with the vote."
+        }
+      ],
+      "sources": [
+        15,
+        16,
+        43,
+        4,
+        66,
+        68,
+        69
+      ]
+    },
+    {
+      "id": "IRL:church",
+      "title": "Church, abortion and who owns the school",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The Catholic bishops and Aontú",
+          "actors": [
+            "IRL:bishops",
+            "IRL:aontu"
+          ]
+        },
+        {
+          "name": "The Social Democrats, Labour and People Before Profit",
+          "actors": [
+            "IRL:social-democrats",
+            "IRL:labour",
+            "IRL:pbp"
+          ]
+        }
+      ],
+      "about": "The referendum of 2018 settled whether abortion is legal and left the details to be fought over. In May 2026 the Dáil rejected a bill to widen the law by 85 to 30; in June it voted 86 to 70 to drop the three-day wait. Religious orders still own famous schools, and one of them is discussing their sale, partly to meet its obligations to people it failed to protect as children. The loudest voices are fewer each year on one side and less interested on the other.",
+      "regions": [
+        "The whole state"
+      ],
+      "since": 1983,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1983,
+          "what": "A referendum put the equal right to life of the unborn into the constitution",
+          "source": 44
+        },
+        {
+          "year": 2018,
+          "what": "A referendum removed it, and abortion became legal in the first twelve weeks",
+          "source": 44
+        },
+        {
+          "year": 2026,
+          "what": "The Dáil voted 86 to 70 to end the mandatory three-day wait",
+          "source": 3
+        }
+      ],
+      "triggers": [
+        "A death in a hospital blamed on the wording of the law",
+        "Schools sold or closed by religious orders",
+        "A referendum on assisted dying or on God in the constitution"
+      ],
+      "restraints": [
+        "Referendums whose results both sides accept",
+        "A church that no longer tells most voters how to vote"
+      ],
+      "settlement": "A law on abortion that is reviewed by doctors more than by parties, and a choice of school in every town",
+      "rupture": "A government that depends on conservative votes reopens the referendum of 2018, and large marches return to Dublin every spring",
+      "share": 0.02,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.75,
+            "bargain": 0.25
+          },
+          "high": {
+            "campaign": 0.6,
+            "protest": 0.35,
+            "bargain": 0.05
+          },
+          "because": "The bishops commission studies and make statements; Aontú campaigns in referendums, as it did against the two of March 2024, and argues in the Dáil."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.75,
+            "bargain": 0.25
+          },
+          "high": {
+            "campaign": 0.55,
+            "protest": 0.4,
+            "bargain": 0.05
+          },
+          "because": "It brought a bill in May 2026, lost it by 85 to 30, and saw the Dáil accept one part of it in June."
+        }
+      ],
+      "sources": [
+        44,
+        3,
+        45,
+        46,
+        12
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "GBR",
+      "about": "Northern Ireland. London alone decides whether a border poll is held and has not said what would trigger one. The two governments otherwise work closely, and British jets watch Irish skies.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 33
+    },
+    {
+      "iso3": "RUS",
+      "about": "Russian ships believed to map undersea cables and pipelines off the Irish coast, and bombers that flew near it with their transponders off. Ireland is not in an alliance and has little to send after them.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 43
+    },
+    {
+      "iso3": "ISR",
+      "about": "Gaza and the West Bank. In 2026 Ireland banned two Israeli ministers and goods from the settlements. Israel restored full diplomatic ties on 13 December.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 3
+    },
+    {
+      "iso3": "USA",
+      "about": "A friend with a grip on the budget: American companies pay much of the corporation tax. Members of Congress asked in 2025 to list Ireland as a country that boycotts Israel over its settlement law.",
+      "rung": 0,
+      "trend": "steady",
+      "source": 48
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.7,
+    "coup": 0.5,
+    "autocracy": 0.7,
+    "growth": 1.05,
+    "because": "The army is small and under civilian command, power changes hands by the ballot and close votes are accepted. Against that stand a small republican armed group that also moves explosives through the state, arson around asylum centres, and a border that may one day be put to a vote with loyalist groups on the other side. Growth has been fast and employment is at a record, but it rests on a few American companies and on workers from abroad."
+  },
+  "economy": {
+    "engines": [
+      "American technology and drug companies that book profits, and hire, in Ireland",
+      "Workers from abroad: over 100,000 arrivals a year for five years",
+      "Beef, milk and whiskey sold to the world",
+      "Data centres and the cables that feed them",
+      "Tourism, returning emigrants and a wet, green landscape"
+    ],
+    "weakSpots": [
+      "Three corporate groups pay about 43 percent of corporation tax",
+      "A shortage of about 250,000 homes",
+      "Water, sewage and power connections that hold back building",
+      "Spending up almost 10 percent a year since 2022",
+      "Diesel, gas and one oil refinery"
+    ]
+  },
+  "threads": [
+    {
+      "id": "IRL:gaa-merger",
+      "title": "One association for the Gaelic games",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Football, hurling and camogie came under one association, for men and women alike",
+      "aside": "The question of who had the pitch on Sunday mornings was referred to a subcommittee, which still meets.",
+      "earliest": 2028,
+      "latest": 2042,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [],
+      "today": "The former president who chaired the merger of the three associations resigned in September 2026 after four years, saying she suspected that some people were not entirely happy to include women in decisions at the top.",
+      "sources": [
+        3
+      ]
+    },
+    {
+      "id": "IRL:rugby-quarter-final",
+      "title": "The quarter-final",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Ireland’s men won a quarter-final at the rugby World Cup",
+      "aside": "The team had prepared for every kind of quarter-final except this one, and nobody had booked a hotel for the following week.",
+      "earliest": 2027,
+      "latest": 2047,
+      "chance": 0.72,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Rugby World Cup",
+      "today": "Ireland has lost all eight World Cup quarter-finals it has played, the last in 2023 by four points to New Zealand.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "IRL:tax-tower",
+      "title": "The tax tower wobbles",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "A few multinational companies moved their profits, and the state lost a tenth of its income",
+      "aside": "The Fiscal Council had called the budget Jenga. Successive ministers had read this as praise for the height.",
+      "earliest": 2027,
+      "latest": 2046,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "One euro in three of tax is corporation tax, and three corporate groups paid about 43 percent of it in 2025. The government plans to spend 90 percent of what it expects from 2028 to 2030.",
+      "sources": [
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": "IRL:whitefish",
+      "title": "The last whitefish boat at Kilmore Quay",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The last whitefish trawler left Kilmore Quay for the breaker’s yard",
+      "aside": "Its hold was empty, in full compliance with the quota.",
+      "earliest": 2029,
+      "latest": 2046,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "In December 2026 other member states blocked Ireland’s extra quota for the second year running. An owner in Kilmore Quay said it meant “lights out” and asked for a scrapping scheme.",
+      "sources": [
+        63
+      ]
+    },
+    {
+      "id": "IRL:sinn-fein-taoiseach",
+      "title": "Sinn Féin leads a government in Dublin",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Dáil elected its first Taoiseach from Sinn Féin",
+      "aside": "Fianna Fáil and Fine Gael moved to the opposition benches together and were asked to decide which of them would sit on the other’s left.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Sinn Féin leads most polls but has never governed the Republic. The two older parties, once enemies in a civil war, have shared power since 2020 to stay ahead of it.",
+      "sources": [
+        1,
+        2,
+        7,
+        5
+      ],
+      "power": {
+        "to": [
+          "IRL:sinn-fein"
+        ]
+      }
+    },
+    {
+      "id": "IRL:curlew",
+      "title": "The curlew’s last nest",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "For the first time on record, no curlew nested in Ireland",
+      "aside": "The survey teams walked the bogs for the whole season and handed in an empty sheet.",
+      "earliest": 2029,
+      "latest": 2048,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [],
+      "today": "The number of breeding curlews in Ireland fell by more than 90 percent between 1996 and 2016.",
+      "sources": [
+        64
+      ]
+    },
+    {
+      "id": "IRL:metro",
+      "title": "The first metro in Dublin",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Dublin’s first metro ran from Swords by the airport to the city",
+      "aside": "An earlier plan had promised the opening for 2027. It was mentioned in none of the speeches and on several of the banners.",
+      "earliest": 2036,
+      "latest": 2047,
+      "chance": 0.68,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "First recommended in 2005, shelved in 2011 and approved again in October 2025, the line is to break ground in 2027 and take eight to ten years.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "IRL:shannon-water",
+      "title": "Shannon water for Dublin",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "Water from the Shannon ran from taps in Dublin",
+      "aside": "The anglers of Lough Derg, who had objected in writing, went on measuring the lake every morning and sending in the results.",
+      "earliest": 2034,
+      "latest": 2054,
+      "chance": 0.58,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Dublin runs short in long dry spells. The water utility has asked for permission to pump water from the Shannon through a pipeline to the capital. In 2026 the planning commission took in objections, some from anglers of Lough Derg, and the utility’s replies.",
+      "sources": [
+        61,
+        72
+      ]
+    },
+    {
+      "id": "IRL:nuclear-ban",
+      "title": "The ban on nuclear power goes",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The Dáil lifted the ban on nuclear power",
+      "aside": "The country had been buying the stuff by cable for years, on the understanding that it was French.",
+      "earliest": 2029,
+      "latest": 2050,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "The Taoiseach said in April 2026 that he was open to nuclear energy; a junior minister said the law forbids it. A cable that will bring electricity from France is due in 2028.",
+      "sources": [
+        51,
+        50
+      ]
+    },
+    {
+      "id": "IRL:under-5000",
+      "title": "The emergency hotels empty",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Fewer than five thousand people were left in emergency accommodation",
+      "aside": "The framework that did it was the ninth. The first eight had been frameworks too.",
+      "earliest": 2033,
+      "latest": 2060,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "slump",
+        "war"
+      ],
+      "today": "The count published in November 2026 passed 18,000 people for the first time. A new national framework was published in December.",
+      "sources": [
+        29,
+        30
+      ]
+    },
+    {
+      "id": "IRL:gaeltacht",
+      "title": "The last Irish-speaking village",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "No district was left where most people spoke Irish every day",
+      "aside": "The road signs remained in Irish only, and visitors continued to be lost there.",
+      "earliest": 2031,
+      "latest": 2060,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "cycle": "Irish census",
+      "today": "Only 20,261 people in the Gaeltacht spoke Irish daily outside school in 2022. A researcher found in 2026 that no Gaeltacht area still belonged to the strongest category, with two thirds speaking it daily.",
+      "sources": [
+        54,
+        55
+      ]
+    },
+    {
+      "id": "IRL:arms-beyond-use",
+      "title": "The New IRA lays down its arms",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The New IRA destroyed its weapons in front of foreign witnesses",
+      "aside": "There was less to count than the gardaí had feared. Everyone present signed for all of it.",
+      "earliest": 2031,
+      "latest": 2064,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "before": [
+        "GBR:paramilitaries-gone"
+      ],
+      "quits": [
+        "IRL:new-ira",
+        "GBR:new-ira"
+      ],
+      "today": "The group said in 2018 that it had no plan for a ceasefire. It claimed bombs at two police stations in spring 2026 and a series of letter bombs that began in October.",
+      "sources": [
+        31,
+        32
+      ]
+    },
+    {
+      "id": "IRL:maynooth",
+      "title": "Maynooth closes its seminary",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The national seminary at Maynooth closed after more than two centuries",
+      "aside": "The Christmas carol service went ahead as usual. For some years the chapel had been full on that night and quiet on the others.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "Founded in 1795 for up to 500 students and once among the largest seminaries in the world, it had 40 to 60 residents by 2016. The only other one, in Belfast, closed in 2018.",
+      "sources": [
+        65,
+        45
+      ]
+    },
+    {
+      "id": "IRL:defence-treaty",
+      "title": "Ireland signs a defence treaty",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Voters allowed Ireland to join a European defence treaty",
+      "aside": "The treaty described the country as neutral, in a footnote that had taken longer to negotiate than the treaty.",
+      "earliest": 2032,
+      "latest": 2066,
+      "chance": 0.17,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Parliament voted in December 2026 to end the rule that required a United Nations mandate for missions of more than twelve soldiers. The government says neutrality is unchanged.",
+      "sources": [
+        15,
+        43
+      ]
+    },
+    {
+      "id": "IRL:eurovision-eight",
+      "title": "An eighth Eurovision",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Ireland won the Eurovision Song Contest for the eighth time",
+      "aside": "RTÉ congratulated the singer, remembered that the winner has to hold the next contest, and rang the Department of Finance.",
+      "earliest": 2029,
+      "latest": 2072,
+      "chance": 0.42,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "prize": "winner of Eurovision",
+      "today": "Ireland has won seven times, a record it shares with Sweden, but not since 1996. RTÉ stayed away in 2026 and will do so again in 2027 over Israel’s participation.",
+      "sources": [
+        57,
+        3
+      ]
+    },
+    {
+      "id": "IRL:atlantic-wind",
+      "title": "Wind for export",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Ireland sold more electricity from its winds than it used itself",
+      "aside": "For generations visitors had been told that the wind was the price of the scenery. It turned out to be the more valuable of the two.",
+      "earliest": 2044,
+      "latest": 2076,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Wind gave 32 percent of electricity in 2025. Data centres took 22.5 percent and may take 35 percent by 2035, and the first cable to the continent opens in 2028.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "IRL:before-the-famine",
+      "title": "As many people as before the Famine",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The island counted more people than before the Great Famine",
+      "aside": "It had taken two centuries. Some western counties were still smaller than in 1841.",
+      "earliest": 2045,
+      "latest": 2080,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "levels": [
+        {
+          "of": "people",
+          "over": 6300000,
+          "first": true
+        }
+      ],
+      "cycle": "Irish census",
+      "today": "The island had 8.18 million people in 1841 and about 7.2 million in 2024. The state’s own population passed 5.5 million in 2026 and is projected at 5.7 to 7 million for 2057.",
+      "sources": [
+        62,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "IRL:unity-constitution",
+      "title": "A constitution for the whole island",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Voters in the Republic approved a constitution written for a united Ireland",
+      "aside": "The commission on the flag had asked for more time and was granted it.",
+      "earliest": 2036,
+      "latest": 2088,
+      "chance": 0.22,
+      "needs": [
+        "democracy",
+        "peace"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "after": [
+        "GBR:irish-unity"
+      ],
+      "today": "Unity needs a majority on both sides of the border. Fianna Fáil and Fine Gael produced first papers on it in autumn 2026, and Sinn Féin asks for a citizens’ assembly.",
+      "sources": [
+        34,
+        14,
+        3
+      ]
+    },
+    {
+      "id": "IRL:irish-revival",
+      "title": "Irish comes back from the cities",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "A quarter of a million people spoke Irish every day outside school",
+      "aside": "The Department of Education claimed some of the credit. The complaints it received about this were in excellent Irish.",
+      "earliest": 2055,
+      "latest": 2096,
+      "chance": 0.12,
+      "needs": [],
+      "stops": [],
+      "today": "In 2022, 1.87 million people said they could speak Irish and 71,968 did so daily outside school. Pupils excused from learning it doubled to 14 percent between 2017 and 2026.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "IRL:data-centre-homes",
+      "title": "A data centre becomes an estate",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The largest data centre in west Dublin was turned into two thousand homes",
+      "aside": "It had been built without windows, and the estate agents presented the new ones as a feature.",
+      "earliest": 2062,
+      "latest": 2098,
+      "chance": 0.15,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Data centres caused 78 percent of the growth in electricity demand between 2015 and 2025. The Central Bank reports that new building of them in Dublin has slowed sharply.",
+      "sources": [
+        50,
+        24
+      ]
+    },
+    {
+      "id": "IRL:skellig-closed",
+      "title": "Skellig Michael closes",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Storms broke the monks’ steps on Skellig Michael, and the island closed to visitors for good",
+      "aside": "The monks had left eight centuries earlier, and one theory held that they had not cared for the weather either.",
+      "earliest": 2058,
+      "latest": 2097,
+      "chance": 0.25,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Up to 180 people a day climb the stone steps in season. Parts are in very poor condition, and heavier rain, swell and storms are reported around the rock.",
+      "sources": [
+        58
+      ]
+    },
+    {
+      "id": "IRL:ardnacrusha-150",
+      "title": "Ardnacrusha at 150",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The power station at Ardnacrusha turned 150 and was still running",
+      "aside": "In its youth it had lit most of the country. It now lit the exhibition about its youth, and sold the rest.",
+      "earliest": 2079,
+      "latest": 2079,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Opened on the Shannon in 1929, the plant produced 80 percent of the country’s electricity by 1935. Its first three turbines are still listed as its equipment.",
+      "sources": [
+        60
+      ]
+    },
+    {
+      "id": "IRL:kinsale-wine",
+      "title": "A protected name for Cork wine",
+      "kind": "climate",
+      "tone": "neutral",
+      "headline": "Red wine from the hills above Kinsale received its own protected name",
+      "aside": "The jury praised its honesty.",
+      "earliest": 2066,
+      "latest": 2099,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "A few small vineyards work in the south and east. Rondo grapes have been grown commercially near Kinsale since the 1980s.",
+      "sources": [
+        59,
+        53
+      ]
+    },
+    {
+      "id": "IRL:cork-barrier",
+      "title": "Cork shuts out the sea",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Cork closed a barrier across its harbour against the sea for the first time",
+      "aside": "The name of the city means marsh. The engineers had put this on the first page of their report.",
+      "earliest": 2064,
+      "latest": 2100,
+      "chance": 0.24,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [
+        "poor"
+      ],
+      "today": "The sea at Cork has risen by about 40 centimetres since 1842. About 70,000 Irish addresses are at risk of coastal flooding by 2050.",
+      "sources": [
+        53,
+        76
+      ]
+    },
+    {
+      "id": "IRL:belfast-sittings",
+      "title": "The Dáil sits in Belfast",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Dáil held its first sitting in Belfast",
+      "aside": "The members agreed on the catering in an hour and on the seating plan in a year.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.12,
+      "needs": [
+        "democracy",
+        "peace"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "A united Ireland would need new common institutions. In Belfast the largest party is Sinn Féin, and unionists say their identity would be overwhelmed in an all-Ireland state.",
+      "sources": [
+        34,
+        7
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2024 Irish general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2024_Irish_general_election&oldid=1392110867",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Next Irish general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Next_Irish_general_election&oldid=1389812634",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Government of the 34th Dáil",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Government_of_the_34th_Dáil&oldid=1391057354",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "2026 in Ireland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Ireland&oldid=1392373073",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "2025 Irish presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025_Irish_presidential_election&oldid=1390476600",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Fianna Fáil",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fianna_Fáil&oldid=1391708607",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Fine Gael",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fine_Gael&oldid=1388965367",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Sinn Féin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sinn_Féin&oldid=1392869799",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Social Democrats (Ireland)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Social_Democrats_(Ireland)&oldid=1389020931",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "National Party (Ireland, 2016)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Party_(Ireland,_2016)&oldid=1389007256",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Irish Farmers’ Association",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irish_Farmers'_Association&oldid=1381467815",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Call for Govt to reverse move not to increase Carbon Tax",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/environment/2026/1117/1599504-carbon-tax-ireland/",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Aontú",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Aontú&oldid=1390339402",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Independent Ireland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Independent_Ireland&oldid=1389055081",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Govt to face potentially defining challenges next year",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/2026/1219/1603461-lehane-politics-analysis/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "President to consider Council of State views on bill",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/politics/2026/1222/1603714-council-state-triple-lock/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Council of State to examine bill to remove Triple Lock",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/politics/2026/1218/1603360-triple-lock-ireland/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Key labour sectors criticise citizenship changes",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/1219/1603496-labour-sectors-citizenship-bill/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Irish anti-immigration protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irish_anti-immigration_protests&oldid=1379377721",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Over 100 arrested after Dublin riots, more before courts",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/1116/1599420-dublin-riots/",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Immigration down 12%, Ireland’s population rises - report",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/1208/1602038-european-migration-network/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "2026 Irish fuel protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Irish_fuel_protests&oldid=1390377193",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "IFA members end sit-in protest at Bord Bia offices",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/0302/1561115-bord-bia-protest/",
+      "date": "2026-03-02"
+    },
+    {
+      "title": "Fiscal Assessment Report, December 2026",
+      "publisher": "Irish Fiscal Advisory Council",
+      "url": "https://www.fiscalcouncil.ie/fiscal-assessment-report-december-2026/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Central Bank warns of excessive reliance on corporate tax",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/2026/1218/1603313-corporate-tax-warning/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Ireland 'extremely exposed’ to risks of AI bubble - ESRI",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/business/2026/1217/1603158-esri-economy-ai-bubble/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Population and Migration Estimates, April 2026: key findings",
+      "publisher": "Central Statistics Office",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-pme/populationandmigrationestimatesapril2026/keyfindings/",
+      "date": "2026-08-24"
+    },
+    {
+      "title": "Population and Labour Force Projections 2023 - 2057",
+      "publisher": "Central Statistics Office",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-plfp/populationandlabourforceprojections2023-2057/",
+      "date": "2024-07-16"
+    },
+    {
+      "title": "Housing construction timelines doubled - BPFI",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/business/2026/1217/1603166-bpfi-housing-q3-2026/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "No increase in HAP limit under new Govt homeless strategy",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/1222/1603727-government-homelessness-framework/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Govt launches child and family homelessness action plan",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/1111/1598840-homeless-action-plan/",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "New Irish Republican Army",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=New_Irish_Republican_Army&oldid=1390625124",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Latest letter bomb device was 'intended for PSNI station'",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/regional/2026/1219/1603502-letter-bomb-strabane/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Govt welcomes support of US politicians on NI future",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/1218/1603433-us-good-friday-agreement/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "United Ireland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=United_Ireland&oldid=1388729791",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Dublin and Monaghan bombings",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dublin_and_Monaghan_bombings&oldid=1383107448",
+      "date": null
+    },
+    {
+      "title": "Kinahan Organised Crime Group",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kinahan_Organised_Crime_Group&oldid=1371051144",
+      "date": "2026-08-24"
+    },
+    {
+      "title": "Kinahan further remanded, trial date set for January 2028",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/courts/2026/1221/1603648-daniel-kinahan-court/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Drug-related intimidation 'pervasive’ in every county",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/2026/1015/1595490-drug-intimidation/",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Extreme violence in criminal gang attack on family home",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/analysis-and-comment/2026/1013/1595276-waterford-arson-attack/",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Two men arrested in relation to Waterford arson attack",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/2026/1123/1600344-waterford-fire-arrests/",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Garda Síochána",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Garda_Síochána&oldid=1389945529",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Defence Forces (Ireland)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Defence_Forces_(Ireland)&oldid=1392495082",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Irish neutrality",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irish_neutrality&oldid=1392392638",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Abortion in the Republic of Ireland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Abortion_in_the_Republic_of_Ireland&oldid=1380036301",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Irish Catholics among Europe’s 'more practising'",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/0303/1561501-catholic-bishops/",
+      "date": "2026-03-03"
+    },
+    {
+      "title": "Spiritans discuss potential sale of Dublin schools",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/1204/1601654-school-ownership-blackrock-willow-park/",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Two more unions vote to accept new public sector pay deal",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/1209/1602299-into-inmo-pay-deal/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Occupied Territories Bill",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Occupied_Territories_Bill&oldid=1382349808",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "MetroLink (Dublin)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=MetroLink_(Dublin)&oldid=1384195918",
+      "date": "2026-11-07"
+    },
+    {
+      "title": "Energy in Ireland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Energy_in_Ireland&oldid=1391477826",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Nuclear power in Ireland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nuclear_power_in_Ireland&oldid=1374000087",
+      "date": "2026-09-09"
+    },
+    {
+      "title": "Govt publishes Climate Action Plan, NGOs express concerns",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/1216/1603181-climate-action-plan/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Climate change in the Republic of Ireland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Climate_change_in_the_Republic_of_Ireland&oldid=1378437561",
+      "date": "2026-10-04"
+    },
+    {
+      "title": "Gaeltacht",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gaeltacht&oldid=1391506158",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Irish language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irish_language&oldid=1392545693",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Ireland national rugby union team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ireland_national_rugby_union_team&oldid=1388803115",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Ireland in the Eurovision Song Contest",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ireland_in_the_Eurovision_Song_Contest&oldid=1390412328",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Skellig Michael",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Skellig_Michael&oldid=1388377740",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Irish wine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irish_wine&oldid=1354651131",
+      "date": "2026-05-17"
+    },
+    {
+      "title": "Shannon hydroelectric scheme",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shannon_hydroelectric_scheme&oldid=1369001393",
+      "date": "2026-08-12"
+    },
+    {
+      "title": "Water supply and sanitation in the Republic of Ireland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Water_supply_and_sanitation_in_the_Republic_of_Ireland&oldid=1331878048",
+      "date": "2026-01-08"
+    },
+    {
+      "title": "Historical population of Ireland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Historical_population_of_Ireland&oldid=1387811502",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "'Lights out’ for whitefish sector after Irish quota block",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/2026/1216/1603078-fish-quotas/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Eurasian curlew",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Eurasian_curlew&oldid=1390590858",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "St Patrick’s Pontifical University, Maynooth",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=St_Patrick's_Pontifical_University,_Maynooth&oldid=1361852246",
+      "date": "2026-06-30"
+    },
+    {
+      "title": "Two key wins for Coalition in its most testing week of 2026",
+      "publisher": "The Irish Times",
+      "url": "https://www.irishtimes.com/politics/2026/12/10/two-key-wins-for-coalition-in-its-most-testing-week-of-2026/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "‘Anxious for a break’: Government limps over Christmas finishing line after bruising few weeks",
+      "publisher": "The Irish Times",
+      "url": "https://www.irishtimes.com/politics/2026/12/19/anxious-for-a-break-government-limps-over-christmas-finishing-line-after-bruising-few-weeks/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Opposition divided on whether President should refer triple lock Bill to Supreme Court",
+      "publisher": "The Irish Times",
+      "url": "https://www.irishtimes.com/politics/2026/12/21/opposition-divided-on-whether-president-should-refer-triple-lock-bill-to-supreme-court/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "President considers triple lock referral after four-hour Council of State meeting",
+      "publisher": "The Irish Times",
+      "url": "https://www.irishtimes.com/politics/2026/12/22/president-considers-triple-lock-referral-after-four-hour-council-of-state-meeting/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Irish Freedom Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irish_Freedom_Party&oldid=1392729363",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Man, woman charged with manslaughter over Waterford arson",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/1222/1603794-waterford-courts/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Case 323980: Water Supply Project for the Eastern and Midlands Region",
+      "publisher": "An Coimisiún Pleanála",
+      "url": "https://www.pleanala.ie/en-ie/case/323980",
+      "date": "2026"
+    },
+    {
+      "title": "'Tough being away’ for Irish in Lebanon at Christmas",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/ireland/2026/1222/1603769-christmas-lebanon/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Trade unions ratify public sector pay deal",
+      "publisher": "RTÉ News",
+      "url": "https://www.rte.ie/news/business/2026/1218/1603401-siptu-votes-in-favour-of-public-sector-pay-deal/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Death of Yves Sakila",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Death_of_Yves_Sakila&oldid=1389218548",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Cork (city)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cork_(city)&oldid=1391031653",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Labour Party (Ireland)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Labour_Party_(Ireland)&oldid=1392563738",
+      "date": "2026-12-20"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Triple Lock: the Dáil vote was 89 to 76, not 79; missions that enforce a peace still need a United Nations mandate; the president has until 25 December to decide; four new sources",
+      "Triple Lock: Aontú and Independent Ireland added to the opposing side, since every opposition party opposed the bill",
+      "Anti-immigration groups: the Irish Freedom Party is no longer named as a live party (the Electoral Commission said in June 2026 that it would come off the register) and the National Party has reportedly lost its only councillor; the actor, the side and a restraint were renamed",
+      "Asylum: the citizenship bill has passed its first vote only, so it “would make” people wait; added that over a quarter of refusals were overturned later",
+      "Asylum: Sinn Féin added as a side of its own, as it marched with one camp and voted for the stricter bill; migrant groups named among the marchers; death of a Congolese-born citizen held down by security guards added",
+      "Asylum: the fires of Moville and Roosky are dated to the wave that began in November 2018",
+      "Drug trade: the 1,027 cases were recorded by a national project, not by gardaí; manslaughter charges of 22 December in the Waterford case added",
+      "New IRA: “has never declared a ceasefire” replaced by what the source says, that in 2018 it had no plan for one; the bomb stopped in Monaghan is alleged to be its work and is before the courts",
+      "Unity: said that most of the attacks are in the north; the summary now says that letter bombs also went to England",
+      "Government: added the confidence vote in the health minister in December 2026",
+      "People Before Profit: 2.84 percent, not 2.80; its deputy was shouted at, not driven out",
+      "Gardaí founded in 1922, not 1923; Labour founded in 1912",
+      "Defence Forces: the troops in Lebanon are on their last tour",
+      "Unions: the pay deal is now ratified; Aontú and Independent Ireland: poll figures are those of late 2026",
+      "Housing: the 5,830 children come from an earlier count than the 18,000 people",
+      "Gaelic games: the chair who resigned said she suspected resistance to women, not that there was",
+      "Shannon pipeline: today’s state taken from the planning file instead of studies of 2006 and 2007",
+      "Shares: unity raised from 0.30 to 0.41 and asylum lowered from 0.42 to 0.32, because armed groups on both sides of the border have killed over the first and nobody is organised to fight over the second; drug trade 0.12",
+      "Chances lowered: Sinn Féin Taoiseach, wind for export, Irish revival, data centre homes, Skellig closed, Cork barrier, unity constitution",
+      "Headline on the constitution reworded so that it stays true whether or not the north has voted for unity",
+      "Seven asides rewritten: Shannon water, Maynooth, defence treaty, Eurovision, wind, Irish revival, data centre homes"
+    ],
+    "unconfirmed": [
+      "The president’s decision on the Triple Lock bill was still open on 23 December 2026",
+      "Few web searches were available: no riot or arson around asylum housing was found for 2026, so the trend is left at steady, but one reported only locally may be missing",
+      "Size of the New IRA: a police estimate of 2012, the only one found",
+      "Departure of the National Party’s councillor: reported by Wikipedia as “reportedly”",
+      "Shannon pipeline: the planning file shows no decision, but its page gives no date for one",
+      "Links: all 78 addresses answered when opened three at a time; opened all at once, as the checker does, many time out, and none is reported gone",
+      "This file and that of the United Kingdom each draw their own event on Irish unity, so a future may hold one without the other; a first sitting in Belfast has the same limit",
+      "Weights, shares, tilts, playbooks and chances are judgements"
+    ]
+  }
+}

@@ -132,7 +132,7 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
         </button>
         <span className="sub">
           {transport ? (
-            'Rail 2021 · Aviation 2023 · Other figures 2024'
+            <>{id === 'WLD' ? '' : 'Rail 2021 · '}Aviation 2023 · Other figures 2024</>
           ) : (
             <>{power ? 'Generation and Li-ion exports' : 'Output unless marked'} · 2024</>
           )}{' '}
@@ -167,7 +167,7 @@ export function IndustryNetwork({ places }: { places: Place[] }) {
                   {unit === 'USD' ? amount({ value: n, unit }) : sectorQuantity(n, unit)}
                   {n == null
                     ? ''
-                    : slug === 'plastics' || slug === 'batteries'
+                    : slug === 'plastics' || slug === 'batteries' || slug === 'medicine'
                       ? ' exports'
                       : slug === 'fertilizers'
                         ? ' N'

@@ -1,0 +1,70 @@
+---
+import Bars from './IndustryBars.astro'
+import {snapshot} from '../data/atlas/sectors.ts'
+const fda='https://www.accessdata.fda.gov/scripts/cder/drls/default.cfm'
+const edqm='https://extranet.edqm.eu/publications/recherches_CEP.shtml'
+const gvmr='https://cdn.who.int/media/docs/default-source/immunization/tag-mvac/2026-who-global-vaccine-market-report_vpublic.pdf#page=10'
+const oecd='https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_MED_TECH/all?startPeriod=2017'
+const varex='https://www.vareximaging.com/wp-content/uploads/2025/11/Varex-10K-2025-FINAL-AS-FILED.pdf#page=5'
+const wna='https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine'
+const centrient='https://centrient.com/media/lets-not-wait-next-crisis-act-medicine-supply-security'
+// Registered sites and valid certificates counted once each, from the published registers.
+const sites=2528
+const apiSites:[string,number][]=[['India',579],['China',548],['United States',525],['Italy',90],['Germany',86],['Japan',84],['France',64],['Spain',57],['South Korea',46],['United Kingdom',46]]
+const ceps=7184
+const holders:[string,number][]=[['India',3094],['China',1394],['Italy',504],['Germany',312],['Spain',312],['Netherlands',243],['France',169],['United States',133],['Switzerland',120],['Japan',103]]
+// The ten monographs with the most valid certificates. No substance is chosen by hand.
+const substances:[name:string,total:number,india:number,china:number][]=[
+ ['Rivaroxaban',68,42,13],['Rosuvastatin calcium',57,40,11],['Clopidogrel hydrogen sulfate',50,30,16],
+ ['Pantoprazole sodium',49,38,1],['Sodium hyaluronate',48,0,20],['Quetiapine fumarate',44,29,4],
+ ['Sitagliptin phosphate',43,29,8],['Venlafaxine hydrochloride',42,28,7],['Atorvastatin calcium',42,26,8],
+ ['Olmesartan medoxomil',41,26,9]]
+const doses:[string,number][]=[['Serum Institute of India',23],['Biological E',11],['Bio Farma',9],['Bharat Biotech',8],['Sanofi',6],['GSK',5],['Pfizer',5],['China National Biotec',3],['Haffkine',3],['Panacea Biotec',2]]
+const value:[string,number][]=[['Pfizer',21],['GSK',20],['Merck/MSD',18],['Sanofi',15],['Moderna',3],['Serum Institute of India',3],['CSL',2],['Bavarian Nordic',1],['AstraZeneca',1],['Novavax',1]]
+const scanners:[string,number,string][]=[['Japan',119.8,'2023'],['Australia',80,'2025'],['South Korea',46.7,'2024'],['United States',42.6,'2021'],['Italy',42.5,'2024'],['Germany',38,'2024'],['Brazil',28,'2021'],['Spain',22,'2024'],['France',21.9,'2024'],['Netherlands',17.5,'2024'],['Canada',14.2,'2022'],['United Kingdom',10.9,'2025'],['Mexico',7.2,'2024'],['Colombia',6,'2020']]
+const places=snapshot('medicine')
+const rank=(key:string,n=8)=>places.filter(p=>p.current[key]>0&&p.point).sort((a,b)=>b.current[key]-a.current[key]).slice(0,n)
+const spend=rank('healthSpend').map(p=>[p.name,p.current.healthSpend] as [string,number])
+const deaths=rank('childRate').map(p=>[p.name,p.current.childRate] as [string,number])
+---
+<div class="chapter"><h2>Active ingredients</h2><a href={fda}>FDA register · 22 December 2026 ↗</a></div>
+<div class="en-pair">
+ <Bars title="Sites making active ingredients" caption={'Registered with the FDA · Share of '+sites.toLocaleString('en-US')+' sites'} source={fda} unit="%" rows={apiSites.map(([name,n])=>[name,100*n/sites,String(n)])}/>
+ <Bars title="Certificates of suitability" caption={'Valid chemical certificates · Share of '+ceps.toLocaleString('en-US')} source={edqm} unit="%" rows={holders.map(([name,n])=>[name,100*n/ceps,n.toLocaleString('en-US')])}/>
+</div>
+<p class="sub">A site is counted once, wherever it stands, if its registration lists API manufacture. A certificate of suitability says a maker’s substance meets the European Pharmacopoeia; the country is the holder’s, which need not be the factory’s. Neither register measures tonnes.</p>
+<div class="sector-concentration" data-sort-columns="text number - number number">
+ <div data-sort-head><span>Substance</span><span>Certificates</span><span></span><span>India</span><span>China</span></div>
+ {substances.map(([name,total,india,china])=><div data-sort-row>
+  <a href={edqm}>{name}</a>
+  <span data-sort-value={total}>{total}</span>
+  <i><em style={'width:'+100*(india+china)/total+'%'}></em><em style={'width:'+100*india/total+'%'}></em></i>
+  <a data-sort-value={100*india/total} href={edqm}>{(100*india/total).toFixed(0)}%</a>
+  <a data-sort-value={100*china/total} href={edqm}>{(100*china/total).toFixed(0)}%</a>
+ </div>)}
+</div>
+<p class="sub">The ten substances with the most valid certificates. Dark bar: holders in India. Pale bar: India and China together. Of the 515 substances with five or more certificates, Indian holders hold more than half for 210 and Chinese holders for 48.</p>
+<div class="en-pair en-notes">
+ <p><a href="#make-antibiotic-2">Fermentation → 6-APA</a>. Centrient’s chief executive puts <a href={centrient}>over 60% of world penicillin capacity and over 80% of intermediate production in China</a>. A certificate counts a licence to sell in Europe, not the volume sold.</p>
+ <p><a href="#make-tablet-1">Intermediate → paracetamol</a>. The registers show how many firms may supply a substance, not how fast one could replace another.</p>
+</div>
+<div class="chapter"><h2>Vaccines</h2><a href={gvmr}>WHO · Global Vaccine Market Report 2026 ↗</a></div>
+<div class="en-pair">
+ <Bars title="Doses" caption="Share of 2025 volume · 6.7 billion doses" source={gvmr} unit="%" rows={doses}/>
+ <Bars title="Money" caption="Share of 2025 value · US$61.6 billion" source={gvmr} unit="%" rows={value}/>
+</div>
+<p class="sub">The ten largest makers by volume supplied 75% of doses; the ten largest by value took 84% of the money. India produced about half of the world’s doses in 2025; less than 1% of doses bought in the WHO African Region came from manufacturers based there.</p>
+<div class="chapter"><h2>Hospital equipment</h2><a href={oecd}>OECD · Medical technology availability ↗</a></div>
+<div class="en-pair">
+ <Bars title="CT scanners" caption="Per million people · Latest year reported" source={oecd} digits={1} rows={scanners.map(([name,v,year])=>[name,v,year])}/>
+ <section class="en-read">
+  <h3><a href="#make-scanner-2">Anode → X-ray tube</a></h3>
+  <p><a href={varex}>Varex makes over 27,000 X-ray tubes a year</a> and counts an installed base above 160,000; CT tubes are <a href={varex}>replaced every two to six years, and in China as often as every 10 to 20 months</a>.</p>
+  <p><a href={wna}>About 95% of the molybdenum-99 behind technetium scans comes from six reactors, five of them over 50 years old</a>. Its half-life is 66 hours, so none of it can be stockpiled.</p>
+ </section>
+</div>
+<div class="chapter"><h2>Spending and outcomes</h2><a href="https://data.worldbank.org/indicator/SH.XPD.CHEX.PC.CD">World Bank ↗</a></div>
+<div class="en-pair">
+ <Bars title="Health spending per person" caption="Current health spending · 2023 · US$ · Highest reported" source="https://data.worldbank.org/indicator/SH.XPD.CHEX.PC.CD" digits={0} rows={spend}/>
+ <Bars title="Deaths before five" caption="Per 1,000 live births · 2024 · Highest reported" source="https://data.worldbank.org/indicator/SH.DYN.MORT" digits={1} rows={deaths}/>
+</div>

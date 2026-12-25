@@ -1,0 +1,149 @@
+/* The hinges: two globes of one future, then what moves the end of all of them. Two colours tell the histories apart, five grade the countries. */
+.century-main {
+  --with: #7b2d70;
+  --without: #111;
+}
+.hinge-first h1 + .finding { margin-top: .9rem; }
+.hinge-first .lead { margin: .55rem 0 1.4rem; font-size: 1.12rem; line-height: 1.35; }
+.hinges { display: grid; grid-template: auto 1fr / minmax(0, 1fr) 20.5rem; gap: 0 2.2rem; }
+.hinges .stage { min-width: 0; scroll-margin-top: 4.4rem; }
+.hinges header { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.4rem; border-top: 1px solid #111; padding-top: .7rem; min-height: 5.6rem; }
+.hinges header p { grid-row: 2; margin: .15rem 0 0; }
+.hinges header .acts { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; gap: .55rem; width: 14.6rem; }
+.hinges header .acts .act { white-space: nowrap; }
+.hinges header .cut { width: 100%; padding: .55rem 1.1rem .6rem; border: 1px solid var(--act, #025f56); background: var(--act, #025f56); color: #fff; font-size: 1.12rem; line-height: 1.2; }
+.hinges header .cut:hover { background: #014a43; }
+.hinges header .cut.back { background: none; color: var(--act, #025f56); }
+.hinges header .cut.back:hover { background: #edf4f2; }
+/* An event that is out is struck through, from left to right. */
+.hinges h2 span { background: linear-gradient(var(--mark), var(--mark)) 0 58% / 0 1px no-repeat; }
+.hinges h2.out span { background-size: 100% 1px; transition: background-size .5s ease-out; }
+.hinges .globes { --between: 2.4rem; display: grid; grid-template-columns: 1fr 1fr; gap: var(--between); width: min(100%, 41rem); margin: .3rem auto 0; }
+/* Before the event is taken out the two globes lie on each other; then they part. */
+.hinge-globe { transition: transform 1s cubic-bezier(.3, .8, .25, 1); }
+.globes.one .with { transform: translateX(calc(50% + var(--between) / 2)); }
+.globes.one .without { transform: translateX(calc(-50% - var(--between) / 2)); }
+.globes.one .hinge-globe .rim { stroke: #111; stroke-width: 1.5; }
+.hinge-shapes { position: absolute; }
+.hinge-globe { width: 100%; height: auto; display: block; cursor: grab; touch-action: pan-y; user-select: none; overflow: visible; }
+.hinge-globe:active { cursor: grabbing; }
+.hinge-globe .sea { fill: #fff; }
+.hinge-globe .net { fill: none; stroke: #ecece6; stroke-width: .7; }
+.hinge-globe .land { stroke: #fff; stroke-width: .6; transition: fill .35s linear; }
+.hinge-globe .other { fill: none; stroke: #111; stroke-width: 1.5; stroke-linejoin: round; }
+.hinge-globe .spot { fill: none; stroke: #111; stroke-width: 2; }
+.hinge-globe .rim { fill: none; stroke-width: 2.5; }
+/* People missing: a ring, black on a white edge, that leaves the colour of the country as it is. A dot where they are few, or where a ring would lie over another. */
+.hinge-globe .few { r: 3.6px; fill: #111; stroke: #fff; stroke-width: 1.2; }
+.hinge-globe .lost circle { fill: none; stroke: #fff; stroke-width: 3.4; vector-effect: non-scaling-stroke; }
+.hinge-globe .lost circle + circle { stroke: #111; stroke-width: 1.4; }
+.hinge-globe.with .rim { stroke: var(--with); }
+.hinge-globe.without .rim { stroke: var(--without); }
+.hinges .with { color: var(--with); }
+.hinges .without { color: var(--without); }
+/* The people alive in the history on the page: another number as soon as the event is out. */
+.hinge-alive { text-wrap: pretty; display: flex; align-items: flex-end; flex-wrap: wrap; gap: 0 .8rem; min-height: 4.6rem; margin: .5rem 0 .8rem; line-height: 1.25; }
+.hinge-alive b { font-size: clamp(2.9rem, 5.4vw, 4.4rem); font-weight: 400; line-height: 1; letter-spacing: -.03em; }
+.hinge-alive b { white-space: nowrap; }
+.hinge-alive span { font-size: 1.12rem; padding-bottom: .15rem; }
+.hinges .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; width: min(100%, 41rem); margin: 0 auto; text-align: center; font-size: 1.12rem; }
+.hinges .sides b { margin-left: .3rem; white-space: nowrap; }
+/* What happened, and what no longer does, each under its own globe. */
+.hinges .told { margin-top: .5rem; line-height: 1.36; min-height: 5.5rem; }
+.hinges .told ol { max-width: 42rem; margin: 0 auto; }
+.hinges .told li { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr); padding: .18rem 0; color: #111; text-wrap: pretty; }
+.hinges .told b { font-weight: 400; color: var(--side, #111); }
+.hinges .told.two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; }
+.hinges .told.two ol { margin: 0; padding-top: .35rem; border-top: 2px solid var(--side); }
+.hinges .told .with { --side: var(--with); }
+.hinges .told .without { --side: var(--without); }
+/* Why there are more people with an event that kills: said before the figure. */
+.hinges .reason { margin: .9rem 0 -.6rem; font-size: 1.25rem; line-height: 1.3; }
+.hinges .stops { max-width: 42rem; text-wrap: pretty; margin: -.35rem 0 .8rem; color: var(--quiet); line-height: 1.3; }
+.hinges .shared { margin: 1rem 0 0; max-width: 42rem; line-height: 1.36; text-wrap: pretty; }
+.hinge-lines { margin: 1rem 0 0; }
+.hinge-lines figcaption { font-size: .9rem; color: var(--quiet); margin-bottom: .5rem; }
+.hinge-lines .plot, .hinge-lines .years { margin-right: 1.7rem; }
+.hinge-lines { user-select: none; -webkit-user-select: none; }
+.hinge-lines .plot { position: relative; height: 6.6rem; cursor: ew-resize; touch-action: pan-y; }
+.hinge-lines svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hinge-lines polyline { fill: none; stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.hinge-lines .with { stroke: var(--with); }
+.hinge-lines .without { stroke: var(--without); }
+.hinge-lines .tick { position: absolute; left: 0; right: 0; border-top: 1px solid var(--hair); }
+.hinge-lines .tick i { position: absolute; left: calc(100% + .4rem); transform: translateY(-50%); font-style: normal; font-size: .8rem; line-height: 1; color: var(--quiet); }
+.hinge-lines .event, .hinge-lines .now { position: absolute; top: 0; bottom: 0; border-left: 1px dashed #111; }
+.hinge-lines .now { border-left: 1px solid #111; }
+.hinge-lines .stop { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--with); box-shadow: 0 0 0 2px #fff; }
+.hinge-lines .stop.there { background: var(--without); }
+.hinge-lines .mark { position: absolute; z-index: 1; padding: 0 .3rem 0 0; font-size: .85rem; line-height: 1.1; white-space: nowrap; color: var(--with); background: #fff; }
+.hinge-lines .mark.there { color: var(--without); }
+.hinge-lines .mark.both { color: #55554f; }
+/* From the words down to the line. */
+.hinge-lines .fall { position: absolute; border-left: 1px solid var(--with); }
+.hinge-lines .fall.there { border-color: var(--without); }
+.hinge-lines .fall.both { border-color: #8d8d86; }
+.hinge-lines .years { position: relative; display: flex; justify-content: space-between; font-size: .85rem; line-height: 1.5; color: var(--quiet); }
+.hinge-lines .event-year { position: absolute; transform: translateX(-50%); color: #111; }
+.hinge-lines .gone { display: none; }
+.hinges .after { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: .7rem 0 0; }
+.hinges .after .act { white-space: nowrap; }
+.hinges .after .act[aria-pressed='true'] { color: #111; border-color: #111; }
+.hinges .after + .after { min-height: 2.6rem; margin-top: .45rem; }
+.hinges .choices { border-top: 1px solid #111; padding-top: .7rem; }
+.hinges .choices h3 { font-size: 1.12rem; font-weight: 700; }
+.hinges .choices > p { margin: .1rem 0 .5rem; line-height: 1.3; text-wrap: pretty; }
+.hinges .choices .key { display: flex; gap: 1.2rem; }
+.hinges .choices .key span { display: flex; align-items: center; gap: .4rem; }
+.hinges .choices .key i { width: 1.3rem; height: .45rem; background: currentColor; }
+.hinges .choices li { border-top: 1px solid var(--hair); }
+.hinges .choices button { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .5rem; width: 100%; min-height: 2.75rem; align-items: baseline; padding: .4rem 0; text-align: left; line-height: 1.2; }
+/* A bar for each history with its figure at its end. */
+.hinges .both { display: grid; margin: .2rem 0 .1rem; font-size: .88rem; line-height: 1.12; }
+.hinges .both > span { display: flex; align-items: center; gap: .45rem; white-space: nowrap; }
+.hinges .both i { flex: none; width: calc(var(--part) * (100% - 5.2rem)); height: .45rem; background: currentColor; }
+.hinges .choices button:hover .label, .hinges .choices [aria-pressed='true'] .label { text-decoration: line-through; text-decoration-color: var(--mark); text-decoration-thickness: 1px; }
+.hinges .choices button:hover .label { color: var(--act, #025f56); }
+.hinges .choices .gist { display: block; margin: .1rem 0 .15rem; font-size: .92rem; color: var(--quiet); text-wrap: pretty; }
+.hinges .choices .mean { display: block; margin: .1rem 0; line-height: 1.25; color: var(--with); }
+.hinges .choices .gist.turns { color: var(--mark); }
+.hinges[aria-busy='true'] .stage { opacity: .45; transition: opacity .2s; }
+.hinge-grades { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem 1.1rem; min-height: 1.4rem; margin-top: .5rem; }
+.hinge-grades li { display: flex; align-items: center; gap: .4rem; }
+.hinge-grades i { width: .75rem; height: .75rem; }
+/* As wide as the smallest ring is on the globes above. */
+.hinges .stage { container-type: inline-size; }
+.hinge-grades .lost { --globe: calc((min(100cqw, 41rem) - 2.4rem) / 2); width: calc(var(--of) * var(--globe)); height: calc(var(--of) * var(--globe)); border: 1.4px solid #111; border-radius: 50%; }
+.hinge-grades .few { width: .5rem; height: .5rem; border-radius: 50%; background: #111; }
+.hinge-grades .edge { background: #ecece6; border: 1.2px solid #111; }
+
+/* Two findings under the histories, beside the list, and the last word of the page. */
+.hinges .stage { grid-column: 1; grid-row: 1; }
+.hinges .choices { grid-column: 2; grid-row: 1 / span 2; }
+.hinges .beside { grid-column: 1; grid-row: 2; }
+.hinges .beside h2 { font-size: 1.5rem; margin-top: 1.9rem; }
+.finding { margin: .5rem 0 .55rem; max-width: 46rem; font-size: 1.12rem; line-height: 1.38; }
+.hinge-last { margin-top: 3rem; padding-top: 1.3rem; border-top: 1px solid #111; }
+.hinges .beside .hinge-last h2 { margin-top: 0; font-size: clamp(2rem, 3.1vw, 2.8rem); line-height: 1.05; }
+.hinge-last p { margin: .9rem 0 0; max-width: 46rem; font-size: 1.35rem; line-height: 1.35; text-wrap: pretty; }
+.hinge-last p.grey { font-size: 1.12rem; }
+
+@media (max-width: 900px) {
+  .hinges { grid-template: auto / minmax(0, 1fr); gap: 1.6rem; }
+  .hinges :is(.stage, .choices, .beside) { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 600px) {
+  .hinge-first .lead { font-size: 1rem; margin-bottom: 1rem; }
+  .hinges .globes { --between: .7rem; }
+  .hinges .sides { gap: .7rem; }
+  .hinges .sides { font-size: 1rem; }
+  .hinges .sides b { display: block; margin: 0; }
+  .hinge-globe .few { r: 6px; stroke-width: 2; }
+  .hinges header { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hinges header .acts { grid-column: 1; grid-row: 3; width: auto; margin-top: .6rem; }
+  .hinges .told.two { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .hinges .told.two ol::before { content: attr(aria-label); display: block; color: var(--side); }
+  .hinge-globe .rim { stroke-width: 4; }
+  .hinge-globe .other { stroke-width: 1.8; }
+}
+@media (prefers-reduced-motion: reduce) { .hinge-globe, .hinges h2.out span, .hinge-globe .land { transition: none; } }

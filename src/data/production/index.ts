@@ -4,6 +4,7 @@ import { farm, forestry, water } from './food.ts'
 import { energy, oil, nuclear, gasRoute, coalRoute, solar, wind, electricity } from './power.ts'
 import { steel, copper, plastics, cement, aluminium, minerals, fertilizers } from './materials.ts'
 import { transport, automotive, aviation, rail, shipping } from './movement.ts'
+import { medicineRoutes, saline, eggVaccine } from './medicine.ts'
 
 import { geothermal, pumped, pwr, combined, reforming, hvdc, cooling } from './conversion.ts'
 import { remelt, cracking, ovens, arc, leaching, secondary, bayer, separation } from './metallurgy.ts'
@@ -12,6 +13,7 @@ import { phosphate, clinkering, placing, pet, cartons } from './products.ts'
 import { walking, grasp, drive, electrodes, recycling, blade, moduleLine, solarPower } from './machines.ts'
 import { jetFuel, terminal, bulk, chilled, propulsion, turbofan, wingLine } from './logistics.ts'
 
+import { towerBlock, frameHouse, brickHouse, modules, stagedHouse, retrofit } from './housing.ts'
 import { airlift, shipyard, satcom, depot } from './defense.ts'
 import { hydro, bwr, landwind, solarHeat, heatPump, gridCell } from './generation.ts'
 import { milkLine, aquifer, potash, pellets, washCoal, directIron, extrusion, blend } from './primary.ts'
@@ -65,6 +67,11 @@ export const routeGroups: Record<string, Record<string, Route[]>> = {
   plastics: { Products: [plastics, moulding], Recycling: [pet, cartons] },
   cement: { Binders: [cement, blend], Production: [clinkering, placing] },
   aluminium: { Products: [aluminium, extrusion], Inputs: [bayer, remelt] },
+  housing: {
+    'New homes': [towerBlock, frameHouse, brickHouse, modules, stagedHouse],
+    'Existing homes': [retrofit, heatPump],
+    Materials: [forestry, placing],
+  },
   'critical-minerals': {
     Materials: [minerals, lithiumBrine, copper],
     Refining: [separation],
@@ -86,6 +93,7 @@ export const routeGroups: Record<string, Record<string, Route[]>> = {
   shipping: { Cargo: [shipping, gasShip], Operations: [terminal, propulsion], Shipbuilding: [shipyard] },
   forestry: { Products: [forestry, kraft, pellets], 'Chemical recovery': [recovery] },
   water: { Supply: [water, aquifer, osmosis], Treatment: [wastewater] },
+  medicine: medicineRoutes,
 }
 export const routes: Record<string, Route[]> = Object.fromEntries(
   Object.entries(routeGroups).map(([slug, groups]) => [slug, Object.values(groups).flat()]),
@@ -131,4 +139,11 @@ export const detailRoutes: Record<string, Record<string, string>> = {
   airliner: { Turbofan: turbofan.id, Powerplant: turbofan.id, Wings: wingLine.id },
   kraft: { 'Black liquor': recovery.id, Digester: recovery.id },
   recovery: { Return: kraft.id },
+  antibody: { Infusion: saline.id },
+  mrna: { 'Cold chain': eggVaccine.id },
+  isotope: { Generator: saline.id },
+  towerBlock: { 'Ready-mix': placing.id },
+  frameHouse: { Lumber: forestry.id },
+  modules: { 'Structural timber': forestry.id },
+  retrofit: { 'Heat pump': heatPump.id },
 }

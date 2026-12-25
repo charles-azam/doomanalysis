@@ -1,0 +1,22 @@
+---
+import futuresFile from '../../../data/century/futures.json'
+import judgement from '../../../data/century/judgement.json'
+import { byVoice, handedOn, handedSaid, inTurn, voiceRows, type Futures } from '../../../model/century/by-voice.ts'
+import type { Middle } from '../../../model/century/middle-file.ts'
+
+/** The headlines of the site three times: over all centuries, over those that follow a reading by Claude, and over those that follow a panel of forecasters. */
+const { middle } = Astro.props as { middle: Middle }
+const held = byVoice({ futures: futuresFile as unknown as Futures, voices: inTurn<{ panel?: string }>({ readings: judgement.readings.map(() => ({})), panels: judgement.panels }) })
+const rows = voiceRows({ held: held, middle: middle })
+const count = (value: number): string => value.toLocaleString('en-US')
+---
+
+{rows.length > 0 && <div class="scroll by-voice">
+  <table>
+    <caption>Half of the centuries follow Claude on AI, the bomb and made epidemics, half a panel of forecasters</caption>
+    <thead><tr><th></th><th>All</th><th>Following Claude</th><th>Following a panel</th></tr></thead>
+    <tbody>{rows.map((row) => <tr><td>{row.name}</td><td class="figures"><b>{row.all}</b></td><td class="figures">{row.readings}</td><td class="figures">{row.panels}</td></tr>)}</tbody>
+  </table>
+  <p class="small grey">{count(held.all.futures)}, {count(held.readings.futures)} and {count(held.panels.futures)} futures · income: the middle of those that reach 2100</p>
+</div>}
+{rows.length > 0 && <p class="two-models">{handedSaid({ rows: handedOn({ each: held.each, panels: judgement.panels }) })}</p>}

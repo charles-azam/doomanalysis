@@ -28,6 +28,20 @@ export const industryGroups: Record<string, Industry[]> = {
     ['Cement', 'cement', 'concrete'],
     ['Plastics', 'plastics', 'chemical polymers'],
   ],
+  Health: [
+    [
+      'Medicine',
+      'medicine',
+      'pharmaceuticals drugs vaccines hospitals health insulin antibiotics antibodies scanners isotopes',
+    ],
+  ],
+  Building: [
+    [
+      'Housing',
+      'housing',
+      'homes houses flats apartments dwellings construction building rent rents overcrowding slums property prices retrofit',
+    ],
+  ],
   'Food & land': [
     ['Agriculture & food', 'agriculture', 'wheat crops farms production'],
     ['Fertilizers', 'fertilizers', 'fertilisers ammonia nitrogen agriculture'],

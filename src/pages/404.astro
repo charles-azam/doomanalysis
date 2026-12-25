@@ -2,7 +2,15 @@
 import Base from '../layouts/Base.astro'
 ---
 
-<Base title="Not found" description="This page does not exist.">
-  <h1 class="text-2xl font-semibold">Not found</h1>
-  <p class="mt-2 ink-2">This page does not exist. <a class="link" href="/">Back to Doom Analysis</a>.</p>
+<Base title="Not found" description="This page does not exist." indexed={false}>
+  <div class="missing">
+    <h1>Not found</h1>
+    <p>This page does not exist. <a class="link" href="/">Back to Doom Analysis</a>.</p>
+  </div>
 </Base>
+
+<style>
+  .missing { font-family: 'CMU Serif', 'Latin Modern Roman', Georgia, serif; font-size: 1.12rem; }
+  .missing h1 { font-size: 2rem; font-weight: 400; }
+  .missing p { margin-top: .5rem; }
+</style>

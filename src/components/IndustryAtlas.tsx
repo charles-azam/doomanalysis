@@ -2,12 +2,16 @@ import { useRanking } from './useRanking.tsx'
 import { useState, useEffect, useRef } from 'react'
 import { mapScale } from '../model/map-scale.ts'
 import { AtlasMap } from './AtlasMap.tsx'
-import { amount } from '../model/atlas-present.ts'
+import { amount, unitAfter } from '../model/atlas-present.ts'
 import type { Measure } from '../model/industry-present.ts'
 
 function format({ measure: m, value, share }: { measure: Measure; value: number; share?: number }) {
   if (share != null) return amount({ value: share, unit: '%' })
   return amount({ value, unit: m.company ? '%' : m.unit })
+}
+// The year of a figure whose source row gives another year than the world total.
+function Year({ year }: { year?: string }) {
+  return year ? <small> {year}</small> : null
 }
 
 export function IndustryAtlas({ measures }: { measures: Measure[] }) {
@@ -35,7 +39,10 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
   }, [measures])
   const rank = useRanking()
   const m = measures[index]
-  const marks = m.places.map((row) => ({ ...row, label: format({ measure: m, value: row.value }) }))
+  const marks = m.places.map((row) => ({
+    ...row,
+    label: format({ measure: m, value: row.value }) + (row.year ? ' · ' + row.year : ''),
+  }))
   const scale = mapScale({ values: marks.map((p) => p.value), unit: m.company ? '% of revenue' : m.unit })
   const active = marks.find((r) => r.id === country) ?? marks[0]
   const base = '/world/?country=' + active.id
@@ -68,7 +75,10 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
               </a>
               {item.entries.slice(0, 5).map((e) => (
                 <button type="button" className="leader" key={e.name} onClick={() => open({ i, id: e.id })}>
-                  <span>{e.name}</span>
+                  <span>
+                    {e.name}
+                    <Year year={e.year} />
+                  </span>
                   <b>{format({ measure: item, ...e })}</b>
                   <i style={{ width: (100 * Math.abs(e.value)) / high + '%' }} />
                 </button>
@@ -88,7 +98,11 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
           {m.company
             ? 'Map by company origin · shares of listed firms grouped by country'
             : m.total
-              ? 'World total · ' + amount({ value: m.total, unit: m.unit, full: true }) + ' ' + m.unit
+              ? (m.totalYear ? 'World total ' + m.totalYear : 'World total') +
+                ' · ' +
+                amount({ value: m.total, unit: m.unit, full: true }) +
+                unitAfter({ unit: m.unit }) +
+                (m.totalYear ? ' · Shares divide each country’s latest year by this total' : '')
               : 'Countries with data · ' + m.entries.length}
         </p>
         <div className="duo">
@@ -127,8 +141,12 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
                 const row = m.places.find((p) => p.id === active.id)
                 return (
                   <button key={m.code} type="button" disabled={!row} onClick={() => open({ i, id: active.id })}>
-                    <small>{m.title}</small>
-                    <b>{row ? format({ measure: m, value: row.value }) : '—'}</b> {m.company ? '' : m.unit}
+                    <small>
+                      {m.title}
+                      {row?.year ? ' · ' + row.year : ''}
+                    </small>
+                    <b>{row ? format({ measure: m, value: row.value }) : '—'}</b>
+                    {m.company ? '' : unitAfter({ unit: m.unit })}
                   </button>
                 )
               })}
@@ -150,6 +168,7 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
                   <small>{m.entries.indexOf(e) + 1}</small>
                   <button type="button" disabled={!marks.some((p) => p.id === e.id)} onClick={() => select(e.id!)}>
                     {e.name}
+                    <Year year={e.year} />
                   </button>
                   <i>
                     <em
@@ -159,7 +178,14 @@ export function IndustryAtlas({ measures }: { measures: Measure[] }) {
                       }}
                     />
                   </i>
-                  <a href={m.source} title={amount({ value: e.value, full: true }) + ' ' + m.unit}>
+                  <a
+                    href={m.source}
+                    title={
+                      amount({ value: e.value, unit: m.unit, full: true }) +
+                      unitAfter({ unit: m.unit }) +
+                      (e.year ? ' · ' + e.year : '')
+                    }
+                  >
                     {m.total && m.unit[0] !== '%' && <small>{amount({ value: e.value })} </small>}
                     {format({ measure: m, ...e })}
                   </a>

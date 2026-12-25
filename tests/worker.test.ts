@@ -59,3 +59,13 @@ test('retired robotics pages redirect to the single page and both exports stay a
     assert.equal(response.headers.get('location'), root + (route.startsWith('companies/') ? '#companies' : '#capabilities'))
   }
 })
+
+test('a link to a life carries its birth in the title, and any other page is served as it is', async () => {
+  const page = '<title>Your life in the 21st century · Doom Analysis</title><meta property="og:title" content="Your life in the 21st century · Doom Analysis"/><p>text</p>'
+  const env = { ASSETS: { fetch: async (request: Request): Promise<Response> => (request.url.endsWith('/century/names.json') ? Response.json({ USA: 'the United States' }) : new Response(page, { headers: { etag: 'x', 'content-type': 'text/html' } })) } }
+  const served = async (path: string): Promise<string> => (await worker.fetch(new Request(`https://doomanalysis.com${path}`), env)).text()
+  const life = await served('/century/you/?born=1996&in=USA&future=887')
+  assert.equal(life.match(/Born in 1996 in the United States: a life in the 21st century/g)?.length, 2)
+  assert.ok(life.endsWith('<p>text</p>'))
+  for (const path of ['/century/you/', '/century/you/?born=1996', '/century/you/?born=1829&in=USA', '/century/you/?born=1996&in=XYZ', '/century/you/?born=1996&in=<b>', '/world/?born=1996&in=USA']) assert.equal(await served(path), page, path)
+})

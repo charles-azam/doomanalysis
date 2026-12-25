@@ -69,20 +69,6 @@ export const branches: Record<string, string[]> = {
   A10_RU: ['A38_RZ', 'A38_SZ', 'A38_TZ'],
   A5_OQ: ['A38_OZ', 'A38_PZ', 'A38_QA', 'A38_QB'],
 }
-export const fortune = 'https://fortune.com/ranking/global500/2025/?fg500_country=France'
-// World rank, group, activity and consolidated revenue ($m), 2025 edition.
-export const companies: [number, string, string, number][] = [
-  [32, 'TotalEnergies', 'Oil & gas', 195610],
-  [54, 'BNP Paribas', 'Banking', 146390.2],
-  [69, 'EDF', 'Electricity', 128355.1],
-  [103, 'AXA', 'Insurance', 98686.1],
-  [113, 'Carrefour', 'Retail', 94376.6],
-  [117, 'Christian Dior', 'Luxury goods', 91578.9],
-  [125, 'Crédit Agricole', 'Banking', 90552.6],
-  [152, 'Groupe BPCE', 'Banking', 81716.2],
-  [156, 'Engie', 'Energy', 79822.7],
-  [160, 'Vinci', 'Infrastructure', 78692.6],
-]
 export const rte =
   'https://assets.rte-france.com/prod/public/pdf/web_download/public/2026-04/2026-04-15-annual-electricity-review-2025-full-report.pdf#page=22'
 export const generation: [string, number][] = [

@@ -1,0 +1,2576 @@
+{
+  "iso3": "CAF",
+  "name": "Central African Republic",
+  "asOf": "2026-12-23",
+  "summary": "Fighting in the Central African Republic slowed in 2025 for the first time in years, and the peace was paid for in posts and mining contracts. Eleven armed groups have declared themselves dissolved, a president without a limit on his terms was re-elected, and Russians, Rwandans and a shrinking UN mission stand guard. In 2026 war came back at the edges: from Sudan into the north-east, and in the far south-east, where a militia trained by Wagner now fights it. In Bangui the quarrel is over the price of fuel, arrested activists and a dialogue that both sides say they want.",
+  "government": {
+    "system": "Presidential republic under the constitution of 2023: terms of seven years, renewable without limit; a prime minister named by the president, a vice-presidency never filled, and a single chamber",
+    "since": 2016,
+    "lastElection": 2025,
+    "nextElection": 2032,
+    "everyYears": 7,
+    "rules": "CAF:mcu"
+  },
+  "blocs": [
+    {
+      "actor": "CAF:mcu",
+      "share": 0.779,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "CAF:urca",
+      "share": 0.131,
+      "year": 2025,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "CAF:presidency",
+      "name": "Presidency of the Republic",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "The office at the Renaissance palace, its counsellors and spokesmen. The constitution of 2023 lets it name the prime minister and the vice-president and gives it the lead over mining contracts.",
+      "aim": "Hold power without a limit on terms, recover the whole territory and keep its foreign protectors on good terms with one another.",
+      "status": "Held since 2016 by Faustin-Archange Touadéra, declared re-elected in January 2026 with 77.9% of the votes after his main rivals alleged fraud. Called for a dialogue with the opposition in December 2026. The post of vice-president has never been filled.",
+      "since": 1960,
+      "weight": 9,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        3,
+        1,
+        0,
+        29
+      ]
+    },
+    {
+      "id": "CAF:mcu",
+      "name": "United Hearts Movement (MCU)",
+      "short": "MCU",
+      "kind": "party",
+      "base": "The president’s party. It dominates the assembly with allied parties and independents, and the city council of Bangui.",
+      "aim": "Keep the assembly and the town halls and prepare every election around the head of state.",
+      "status": "Won 50 of the 74 seats settled in the first round of December 2025. The new assembly re-elected its speaker, who had no opponent. Both candidates for mayor of Bangui in June 2026 were its own.",
+      "since": null,
+      "weight": 6.5,
+      "arms": 0,
+      "size": {
+        "value": 50,
+        "unit": "seats won in the first round, of 74 declared",
+        "year": 2025,
+        "source": 1
+      },
+      "sources": [
+        1,
+        0,
+        42,
+        70
+      ]
+    },
+    {
+      "id": "CAF:faca",
+      "name": "Central African Armed Forces (FACA)",
+      "short": "FACA",
+      "kind": "army",
+      "base": "The national army, rebuilt after it collapsed in front of the rebellion of 2012–2013 and swollen since by recruits and former rebels.",
+      "aim": "Take over the UN’s bases, hold the borders of the north-east and south-east, and be paid and equipped as a real army.",
+      "status": "Said by the president to count more than 30,000 men and women, with a goal of 50,000 by 2040. Fights with Russian support in Vakaga, Haut-Mbomou and Nana-Mambéré. A colonel’s book of August 2026 blames tribalism, foreign interference and poor governance for its past weakness.",
+      "since": null,
+      "weight": 6.5,
+      "arms": 4,
+      "size": {
+        "value": 30000,
+        "unit": "soldiers, by the president’s count",
+        "year": 2026,
+        "source": 2
+      },
+      "sources": [
+        2,
+        46,
+        22,
+        35
+      ]
+    },
+    {
+      "id": "CAF:russians",
+      "name": "Russian forces: Wagner Group and Africa Corps",
+      "short": "Wagner and Africa Corps",
+      "kind": "foreign force",
+      "base": "Contractors and instructors sent from Russia. They guard the president, fight beside the army and are tied to firms in gold, diamonds, timber and drink.",
+      "aim": "Keep the security contract, and the mines and forests that pay for it.",
+      "status": "Moscow asked in August 2025 that Africa Corps replace Wagner. A sharing arrangement followed in 2026: Wagner keeps its contracts, Africa Corps stays in the capital. UN and rights reports accuse its men of killings of civilians. The head of the Russian House in Bangui says that a withdrawal is not up for discussion.",
+      "since": 2018,
+      "weight": 7,
+      "arms": 4,
+      "size": {
+        "value": 2000,
+        "unit": "Africa Corps personnel (upper estimate; the lower one is 1,500)",
+        "year": 2026,
+        "source": 12
+      },
+      "sources": [
+        12,
+        13,
+        9,
+        11,
+        79
+      ]
+    },
+    {
+      "id": "CAF:rwanda",
+      "name": "Rwanda Defence Force, bilateral contingent",
+      "short": "Rwandan contingent",
+      "kind": "foreign force",
+      "base": "Soldiers sent under an agreement between Kigali and Bangui, apart from the Rwandan units that serve under the UN flag.",
+      "aim": "Protect the government and open the way for Rwandan companies.",
+      "status": "Helped drive the rebel coalition back from Bangui in 2020–2021 and stayed. The Global Initiative says investors linked to Kigali have since moved into mining, some of them through shadow networks.",
+      "since": 2020,
+      "weight": 3.5,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        4,
+        13,
+        11
+      ]
+    },
+    {
+      "id": "CAF:minusca",
+      "name": "United Nations stabilisation mission (MINUSCA)",
+      "short": "MINUSCA",
+      "kind": "foreign force",
+      "base": "Blue helmets and civilians from dozens of countries. When Am-Dafock was attacked in June 2026, thousands of people took refuge beside their base.",
+      "aim": "Hand its tasks to the government in good order and leave nothing behind that falls apart.",
+      "status": "Mandate renewed in November 2026 for one year, with a ceiling cut from 14,046 soldiers to 12,000. Has closed 21 bases. The United States says it cannot stay for ever; Bangui wants a gradual handover.",
+      "since": 2014,
+      "weight": 4.5,
+      "arms": 4,
+      "size": {
+        "value": 10292,
+        "unit": "soldiers deployed",
+        "year": 2026,
+        "source": 6
+      },
+      "sources": [
+        6,
+        5,
+        74,
+        18
+      ]
+    },
+    {
+      "id": "CAF:brdc",
+      "name": "Republican Bloc for the Defence of the Constitution of 30 March 2016 (BRDC)",
+      "short": "BRDC",
+      "kind": "movement",
+      "base": "A platform of opposition parties and associations that does not accept the change of constitution of 2023.",
+      "aim": "A dialogue with guarantees, the release of detained activists and a return to limited terms.",
+      "status": "Boycotted the elections of December 2025. Marched against high prices on 13 November 2026 with several hundred people; four days later the ministry of justice declared it illegal and ordered prosecutors to act. In September it had protested against the surveillance of opponents by a Russian agent, described in a report by the AI company Anthropic.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        8,
+        27,
+        28,
+        29,
+        30,
+        95
+      ]
+    },
+    {
+      "id": "CAF:urca",
+      "name": "Union for Central African Renewal (URCA)",
+      "short": "URCA",
+      "kind": "party",
+      "base": "The party of a former prime minister, with the largest vote of the opposition.",
+      "aim": "Win the presidency at the ballot box, and first have its leader’s nationality recognised.",
+      "status": "Second in December 2025. A court had voided its leader’s nationality certificate, the Constitutional Council let him stand, and the administration still refuses him a passport. The Council declined in November 2026 to interpret its own ruling.",
+      "since": null,
+      "weight": 3.5,
+      "arms": 0,
+      "size": {
+        "value": 172209,
+        "unit": "votes in the presidential election, by the provisional count",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        32
+      ]
+    },
+    {
+      "id": "CAF:mlpc",
+      "name": "Movement for the Liberation of the Central African People (MLPC)",
+      "short": "MLPC",
+      "kind": "party",
+      "base": "The party that won the elections of 1993 and governed until the coup of 2003; it is now part of the opposition platform.",
+      "aim": "Bring the opposition to the table united, and take the Russian contracts to parliament.",
+      "status": "Its president, a former prime minister, speaks for the BRDC. He says that the government’s Russian partners block any political opening and that announced dialogues lead nowhere.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        20,
+        31,
+        47,
+        29
+      ]
+    },
+    {
+      "id": "CAF:civil",
+      "name": "Civil society consortium against the high cost of living (I Gwé, GTSC and others)",
+      "short": "Civil society consortium",
+      "kind": "movement",
+      "base": "Associations and platforms of Bangui that take up elections, prices and abuses outside the parties.",
+      "aim": "Cancel the rise in fuel prices, free the arrested and open talks in Haut-Mbomou.",
+      "status": "Called a “dead city” day on 12 October 2026. Five leaders were arrested three days later and were still held in December.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        24,
+        25,
+        26,
+        39
+      ]
+    },
+    {
+      "id": "CAF:unions",
+      "name": "Collective of ten trade union federations (CCTC, CGTC, CTID and others)",
+      "short": "Trade unions",
+      "kind": "union or business",
+      "base": "Wage earners and pensioners, in whose name the ten federations write together.",
+      "aim": "Higher wages and pensions, or the end of the fuel price rise.",
+      "status": "Wrote to the presidency, the assembly and the prime minister in October 2026. It had not called a strike then, but warned that anger was growing.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 10,
+        "unit": "member federations",
+        "year": 2026,
+        "source": 33
+      },
+      "sources": [
+        33
+      ]
+    },
+    {
+      "id": "CAF:pcrc",
+      "name": "Platform of Religious Confessions of Central Africa (PCRC)",
+      "short": "Religious platform",
+      "kind": "religious body",
+      "base": "Leaders of the country’s faiths who speak with one voice, among them the cardinal of Bangui.",
+      "aim": "Keep politics and prices from turning into another war between neighbours.",
+      "status": "Called power, opposition and civil society to talks on 12 November 2026, in a climate it described as electric. Religious leaders also tried to mediate with the Zande militia over its hostages.",
+      "since": null,
+      "weight": 4.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        34,
+        39
+      ]
+    },
+    {
+      "id": "CAF:fprc",
+      "name": "Popular Front for the Rebirth of the Central African Republic (FPRC) and its allies",
+      "short": "FPRC and allies",
+      "kind": "armed group",
+      "base": "The main heir of the Séléka in the north-east. It says it speaks for a neglected Muslim north; the MDRPC fights beside it.",
+      "aim": "Hold the corner between Chad and Sudan with its gold and its roads, and force a new share-out in Bangui.",
+      "status": "With the MDRPC, in a new coalition called ASP, it seized Am-Dafock on the Sudanese border on 30 June 2026: at least 28 dead and thousands displaced. The army and its Russian allies retook the town within a week. Its leader has been wanted by the International Criminal Court since 2019. Twelve of its members were convicted of war crimes and crimes against humanity in 2025.",
+      "since": 2014,
+      "weight": 4.5,
+      "arms": 2.5,
+      "size": null,
+      "sources": [
+        5,
+        22,
+        17,
+        9,
+        72,
+        85,
+        86
+      ]
+    },
+    {
+      "id": "CAF:cpc",
+      "name": "Coalition of Patriots for Change (CPC)",
+      "short": "CPC",
+      "kind": "armed group",
+      "base": "The rebel alliance built around former president François Bozizé, who lives in exile. Strongest at first in Ouham; it once joined groups that had been enemies.",
+      "aim": "Overthrow the government or force it to negotiate.",
+      "status": "Much weakened since 3R and the UPC made their own peace in 2025. Its remaining bands fight in Nana-Mambéré. The army announced the death of one of its commanders in November 2026; the coalition denies it.",
+      "since": 2020,
+      "weight": 3.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        15,
+        35,
+        36,
+        1
+      ]
+    },
+    {
+      "id": "CAF:antibalaka",
+      "name": "Anti-balaka groups",
+      "short": "Anti-balaka",
+      "kind": "armed group",
+      "base": "Village militias of the west and centre, mostly Christian and animist, that rose against the Séléka in 2013. They have several rival branches and no single command.",
+      "aim": "Local control of roads and mines for some, a place in the army or a trade for others.",
+      "status": "Dozens handed in their weapons at Bossangoa in October and November 2026. The army accuses another band, in Nana-Mambéré, of robbery and murder. Two of its former leaders were sentenced by the International Criminal Court in 2025, three members by the Special Criminal Court on 15 December 2026.",
+      "since": 2013,
+      "weight": 2.5,
+      "arms": 1.5,
+      "size": null,
+      "sources": [
+        19,
+        48,
+        10,
+        9,
+        35
+      ]
+    },
+    {
+      "id": "CAF:r3",
+      "name": "Return, Reclamation, Rehabilitation (3R)",
+      "short": "3R",
+      "kind": "armed group",
+      "base": "Founded in the north-west in the name of protecting Fulani herding families from anti-balaka bands; it put up checkpoints and charged for passage.",
+      "aim": "Posts, pay and safety for its men under the peace deal, or the old checkpoints without it.",
+      "status": "Officially dissolved in July 2025, and its officials were given government posts. In August 2025 former members said Wagner men had attacked them. Villagers around Boali, Bouca and Batangafo still attribute robberies to its remnants.",
+      "since": 2015,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        16,
+        9,
+        22,
+        2
+      ]
+    },
+    {
+      "id": "CAF:upc",
+      "name": "Union for Peace in the Central African Republic (UPC)",
+      "short": "UPC",
+      "kind": "armed group",
+      "base": "A split from the Séléka that refused the partition of the country. It drew mainly on Fulani fighters and long held the roads around Bambari.",
+      "aim": "Turn a rebellion into offices, pensions and safe grazing.",
+      "status": "Dissolved at a ceremony in Bangui in July 2025. More than 1,300 fighters of the UPC and 3R have been disarmed since then, by the president’s count. The UN still reports abuses by men of both.",
+      "since": 2014,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        18,
+        2,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "CAF:aakg",
+      "name": "Azande Ani Kpi Gbe (AAKG)",
+      "short": "Zande militia (AAKG)",
+      "kind": "armed group",
+      "base": "A self-defence militia of Haut-Mbomou that says it protects Zande villages, first against the UPC.",
+      "aim": "Keep other armed men out of the south-east, the army and the Russians included, and be negotiated with.",
+      "status": "Trained by Wagner in 2024, at war with it since 2025. Took the sub-prefect of Bambouti and three others on election day 2025; one escaped in August 2026 and the rest were freed in October. The killing of the vicar of Zémio is attributed to it. The presidency refuses to negotiate; the deputy of Djemah says several of its men are ready to disarm.",
+      "since": 2023,
+      "weight": 2.5,
+      "arms": 1.5,
+      "size": {
+        "value": 1000,
+        "unit": "fighters, at least",
+        "year": 2023,
+        "source": 14
+      },
+      "sources": [
+        14,
+        9,
+        40,
+        39,
+        41,
+        22,
+        87
+      ]
+    },
+    {
+      "id": "CAF:lra",
+      "name": "Lord’s Resistance Army (LRA)",
+      "short": "LRA",
+      "kind": "armed group",
+      "base": "What remains of a Ugandan rebellion that crossed into the forests of the south-east in 2008. It speaks for nobody in the country.",
+      "aim": "Survive by looting and abduction where there is no garrison.",
+      "status": "The UN attributed 26 attacks to it between June and September 2026, with killings and the abduction of children.",
+      "since": 2008,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 26,
+        "unit": "attacks attributed to it from June to September",
+        "year": 2026,
+        "source": 21
+      },
+      "sources": [
+        21,
+        5
+      ]
+    },
+    {
+      "id": "CAF:fnec",
+      "name": "National Federation of Central African Herders (FNEC)",
+      "short": "Herders’ federation",
+      "kind": "union or business",
+      "base": "Settled and mobile cattle owners, organised by locality.",
+      "aim": "Pasture and passage for its members’ herds, and fewer clashes with farmers.",
+      "status": "The new head of its branch in Batangafo asked herders in September 2026 to keep their cattle away from the fields, after more than seven deaths in three months.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        44
+      ]
+    },
+    {
+      "id": "CAF:councils",
+      "name": "Elected municipal and regional councils",
+      "short": "Elected councils",
+      "kind": "regional government",
+      "base": "The first town and village councillors chosen by voters since 1988, and the first regional ones.",
+      "aim": "A budget, a building and some say over markets, land and cattle routes.",
+      "status": "Took office in 2026. Bangui elected its mayor by 30 votes to 29. In Bayanga the new mayor found 168 months of unpaid wages. The last 24 constituencies voted on 20 December 2026; their results are awaited.",
+      "since": 2026,
+      "weight": 2.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        42,
+        57,
+        9,
+        71,
+        91
+      ]
+    },
+    {
+      "id": "CAF:scc",
+      "name": "Special Criminal Court (SCC)",
+      "short": "Special Criminal Court",
+      "kind": "institution",
+      "base": "A court in Bangui with national and foreign judges, for the gravest crimes committed since 2003 by any side.",
+      "aim": "Try commanders of every camp before its money runs out.",
+      "status": "Opened the trial of former president Bozizé in his absence in June 2026. On 15 December it convicted three anti-balaka members for the massacre at Guen in 2014 and acquitted two men. It has cut its staff by a quarter since the United States stopped paying.",
+      "since": 2015,
+      "weight": 2.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        10,
+        1,
+        8,
+        90
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "CAF:northeast",
+      "title": "The north-east, between Bangui, Chad and Darfur",
+      "kind": "regional",
+      "since": 2004,
+      "sides": [
+        {
+          "name": "FPRC, MDRPC and their allies in the ASP coalition",
+          "actors": [
+            "CAF:fprc"
+          ]
+        },
+        {
+          "name": "The government, its army and its Russian allies",
+          "actors": [
+            "CAF:presidency",
+            "CAF:faca",
+            "CAF:russians"
+          ]
+        }
+      ],
+      "about": "Vakaga, Haute-Kotto and Bamingui-Bangoran border Chad and Darfur, far from the capital, and are mostly Muslim in a mostly Christian country. The rebellion of 2004 began there, the one of 2012 came down from the north, and in 2015 the FPRC proclaimed a republic of its own. Gold, cattle and the war in Sudan now feed the armed groups, and Bangui accuses Chad of helping them, which Chad denies.",
+      "regions": [
+        "Vakaga",
+        "Haute-Kotto",
+        "Bamingui-Bangoran"
+      ],
+      "rung": 4,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Russia, through Wagner and Africa Corps",
+          "iso3": "RUS",
+          "side": 1,
+          "how": "Fought beside the army to retake Am-Dafock and guards the government.",
+          "source": 85
+        },
+        {
+          "who": "Rwanda",
+          "iso3": "RWA",
+          "side": 1,
+          "how": "Keeps soldiers in the country under a bilateral agreement.",
+          "source": 4
+        },
+        {
+          "who": "Chad, according to Bangui; N’Djamena denies it",
+          "iso3": "TCD",
+          "side": 0,
+          "how": "Accused of supporting the groups that attacked Am-Dafock.",
+          "source": 37
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2004,
+          "what": "The UFDR, a rebellion of the north-east, took up arms against the government that had come out of the coup of 2003.",
+          "source": 18
+        },
+        {
+          "year": 2013,
+          "what": "The Séléka, a coalition of mostly Muslim rebel groups, seized Bangui on 24 March and its leader became president.",
+          "source": 18
+        },
+        {
+          "year": 2015,
+          "what": "The FPRC proclaimed a Republic of Logone, which no state recognised; its last claim ended when Kaga-Bandoro was retaken in 2021.",
+          "source": 17
+        },
+        {
+          "year": 2026,
+          "what": "An armed coalition attacked Am-Dafock on 30 June: at least 28 dead and close to 18,000 displaced, by the UN’s figures.",
+          "source": 22
+        }
+      ],
+      "triggers": [
+        "A change of front in Darfur that sends fighters and weapons over the border",
+        "The closing of a UN base before the army has arrived",
+        "Another clash between Central African and Chadian soldiers",
+        "A massacre at a gold site"
+      ],
+      "restraints": [
+        "UN bases where civilians can take refuge",
+        "The mixed Chadian–Central African border force, set up at Sarh in September 2025",
+        "Rivalries between Gula, Runga and Kara commanders, which split the rebellion",
+        "Traders of Birao, who need the road open in both directions"
+      ],
+      "settlement": "A regional deal with Khartoum and N’Djamena over the border, followed by posts, roads and a customs share for the north-east.",
+      "rupture": "The groups of the north-east unite with those of the centre and march on Bangui as in 2012, or hold a territory of their own with arms from Darfur.",
+      "share": 0.3,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "arm": 0.35,
+            "bargain": 0.3,
+            "fight": 0.2,
+            "split": 0.15
+          },
+          "high": {
+            "fight": 0.55,
+            "arm": 0.25,
+            "bargain": 0.1,
+            "split": 0.1
+          },
+          "because": "It has signed several agreements and broken most of them, split along ethnic lines in 2019–2020, and attacked whenever the border was open and the garrison thin."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "arm": 0.3,
+            "repress": 0.2,
+            "settle": 0.1
+          },
+          "high": {
+            "fight": 0.55,
+            "repress": 0.25,
+            "bargain": 0.15,
+            "settle": 0.05
+          },
+          "because": "Bangui buys commanders one by one when it can and sends the army with the Russians when a town falls."
+        }
+      ],
+      "sources": [
+        5,
+        7,
+        18,
+        17,
+        22,
+        37,
+        84,
+        85,
+        86
+      ]
+    },
+    {
+      "id": "CAF:exrebels",
+      "title": "Former rebels: disarmed, hired or back in the bush",
+      "kind": "military",
+      "since": 2019,
+      "sides": [
+        {
+          "name": "Rebels outside the peace deal: the CPC and anti-balaka bands",
+          "actors": [
+            "CAF:cpc",
+            "CAF:antibalaka"
+          ]
+        },
+        {
+          "name": "Dissolved groups waiting for what they were promised: 3R and UPC",
+          "actors": [
+            "CAF:r3",
+            "CAF:upc"
+          ]
+        },
+        {
+          "name": "The government, its army and its Russian allies",
+          "actors": [
+            "CAF:presidency",
+            "CAF:faca",
+            "CAF:russians"
+          ]
+        }
+      ],
+      "about": "Eleven of the fourteen groups that signed the accord of 2019 have dissolved, by the president’s count; the UN had counted nine in February 2026. Their men were promised pay, training or a uniform. Some have waited for years; others were reportedly used in combat outside the army’s command, a point the Security Council argued over in November 2026. Those who gave up nothing still tax roads and mines in the west, and offer the disappointed a way back.",
+      "regions": [
+        "Nana-Mambéré",
+        "Ouham-Pendé",
+        "Lim-Pendé",
+        "Ouham",
+        "Ouham-Fafa",
+        "Ouaka"
+      ],
+      "rung": 3,
+      "trend": "easing",
+      "backers": [
+        {
+          "who": "Russia, through Wagner and Africa Corps",
+          "iso3": "RUS",
+          "side": 2,
+          "how": "Supported the operation against the CPC in Nana-Mambéré in November 2026.",
+          "source": 35
+        },
+        {
+          "who": "United Nations (MINUSCA)",
+          "iso3": null,
+          "side": 2,
+          "how": "Supports the disarmament and demobilisation of former fighters.",
+          "source": 5
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "The main armed groups formed the CPC days before the election, which could not be held in 29 of 71 sub-prefectures.",
+          "source": 15
+        },
+        {
+          "year": 2021,
+          "what": "The CPC attacked Bangui in mid-January, killed a peacekeeper and was driven back by international forces.",
+          "source": 15
+        },
+        {
+          "year": 2025,
+          "what": "The UPC and 3R signed with the government in N’Djamena in April and were dissolved in Bangui in July.",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "The army said it had killed the commander Marcel Ndalé in Nana-Mambéré in November; the CPC says he escaped.",
+          "source": 36
+        }
+      ],
+      "triggers": [
+        "Payments to disarmed fighters that stop",
+        "An attack by Russian or government forces on men who had signed",
+        "The arrest or prosecution of a former commander",
+        "The departure of the UN teams that run the disarmament"
+      ],
+      "restraints": [
+        "Government posts given to former leaders",
+        "Fatigue of the villages, which no longer feed the bands",
+        "Prison sentences passed on commanders of every side"
+      ],
+      "settlement": "The last three signatories dissolve, the promised places in the army and in trades are really given, and the camps close.",
+      "rupture": "Unpaid men of 3R and the UPC go back to the CPC with what they learned of the army’s positions, and the western road to the sea is cut.",
+      "share": 0.22,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "arm": 0.4,
+            "bargain": 0.25,
+            "fight": 0.2,
+            "split": 0.15
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.25,
+            "split": 0.1,
+            "bargain": 0.05
+          },
+          "because": "It attacks columns, trucks and polling stations when pressure rises and loses whole groups to government offers when it falls."
+        },
+        {
+          "side": 1,
+          "low": {
+            "settle": 0.35,
+            "bargain": 0.45,
+            "split": 0.15,
+            "arm": 0.05
+          },
+          "high": {
+            "split": 0.3,
+            "arm": 0.3,
+            "bargain": 0.25,
+            "fight": 0.15
+          },
+          "because": "3R signed in 2019, left in 2020, returned in 2025; the UPC left and rejoined the coalition in 2021, split it in 2024 and signed in 2025. Both keep renegotiating the terms."
+        },
+        {
+          "side": 2,
+          "low": {
+            "settle": 0.35,
+            "bargain": 0.4,
+            "repress": 0.25
+          },
+          "high": {
+            "fight": 0.45,
+            "repress": 0.3,
+            "bargain": 0.2,
+            "settle": 0.05
+          },
+          "because": "It appoints former rebels as ministers and advisers, and hunts those who refuse."
+        }
+      ],
+      "sources": [
+        2,
+        6,
+        15,
+        16,
+        35,
+        36,
+        9,
+        99
+      ]
+    },
+    {
+      "id": "CAF:power",
+      "title": "A presidency without a limit, and the price of fuel",
+      "kind": "political",
+      "since": 2023,
+      "sides": [
+        {
+          "name": "The presidency and the MCU",
+          "actors": [
+            "CAF:presidency",
+            "CAF:mcu"
+          ]
+        },
+        {
+          "name": "Opposition parties, unions and civil society",
+          "actors": [
+            "CAF:brdc",
+            "CAF:urca",
+            "CAF:mlpc",
+            "CAF:civil",
+            "CAF:unions"
+          ]
+        }
+      ],
+      "about": "The constitution of 2023 lengthened terms to seven years and removed their limit; its opponents call it a constitutional coup, its defenders an act of sovereignty. The quarrel reached the street through the petrol pump. After the price rise of October 2026 came a “dead city” day, five arrests, a march and a ban on the opposition platform. The president has called for dialogue. The opposition asks for the prisoners first.",
+      "regions": [
+        "Bangui",
+        "Ombella-Mpoko"
+      ],
+      "rung": 2,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Russia",
+          "iso3": "RUS",
+          "side": 0,
+          "how": "Protects the head of state; Wagner gave security and logistics to the referendum of 2023.",
+          "source": 0
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1993,
+          "what": "Ange-Félix Patassé won the presidency in an election held after years of street pressure on a military ruler, who left office.",
+          "source": 20
+        },
+        {
+          "year": 2023,
+          "what": "A referendum removed the limit on terms. The head of the Constitutional Court, who had ruled the plan illegal, had been replaced.",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "Several hundred people marched against the cost of living in Bangui on 13 November, under police and UN escort.",
+          "source": 27
+        }
+      ],
+      "triggers": [
+        "Fuel queues in Bangui",
+        "The death or conviction of a detained activist",
+        "Months of unpaid wages",
+        "A vice-president named as heir"
+      ],
+      "restraints": [
+        "The religious platform, heard by both camps",
+        "An opposition divided over whether to take part in elections",
+        "Memory of 2013: few want the street to open the road to armed men"
+      ],
+      "settlement": "A dialogue under a mediator both accept, releases, a recognised status for the opposition and a limit on terms written back.",
+      "rupture": "Protest in the capital meets gunfire, civil servants strike, and part of the army refuses to clear the streets.",
+      "share": 0.14,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.4,
+            "repress": 0.25
+          },
+          "high": {
+            "repress": 0.6,
+            "campaign": 0.2,
+            "bargain": 0.2
+          },
+          "because": "It allows a march and arrests its organisers, and offers a dialogue whose terms it sets."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.35,
+            "protest": 0.2
+          },
+          "high": {
+            "protest": 0.55,
+            "campaign": 0.2,
+            "bargain": 0.2,
+            "split": 0.05
+          },
+          "because": "It boycotts, petitions courts and marches in the hundreds; it has not taken up arms."
+        }
+      ],
+      "sources": [
+        3,
+        0,
+        23,
+        24,
+        25,
+        27,
+        28,
+        30,
+        95
+      ]
+    },
+    {
+      "id": "CAF:palace",
+      "title": "Who guards the palace",
+      "kind": "military",
+      "since": 2018,
+      "sides": [
+        {
+          "name": "Officers and soldiers of the regular army",
+          "actors": [
+            "CAF:faca"
+          ]
+        },
+        {
+          "name": "The presidency and its foreign guards",
+          "actors": [
+            "CAF:presidency",
+            "CAF:russians",
+            "CAF:rwanda"
+          ]
+        }
+      ],
+      "about": "Central African soldiers or rebels have overthrown the president four times, the first on the last night of 1965 and the latest in 2013; France did it once, in 1979. The present one leans on Russians and Rwandans at least as much as on his own troops, whose growing strength he praises in his speeches. Rumours of a plot unsettled Bangui in June 2026; the army denied them and the prosecutor announced proceedings against several public figures. Moscow and the Wagner network disagreed over who should hold the contract, and settled it by dividing the work.",
+      "regions": [
+        "Bangui"
+      ],
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Russia",
+          "iso3": "RUS",
+          "side": 1,
+          "how": "Supplies the president’s protection through Wagner and Africa Corps.",
+          "source": 12
+        },
+        {
+          "who": "Rwanda",
+          "iso3": "RWA",
+          "side": 1,
+          "how": "Bilateral troops deployed since the rebel offensive of 2020.",
+          "source": 13
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1981,
+          "what": "General André Kolingba overthrew President David Dacko.",
+          "source": 20
+        },
+        {
+          "year": 1996,
+          "what": "Three mutinies shook Bangui in 1996–1997, with widespread destruction and rising ethnic tension.",
+          "source": 20
+        },
+        {
+          "year": 2003,
+          "what": "General François Bozizé, who had fled to Chad with loyal troops, came back and seized power while the president was abroad.",
+          "source": 20
+        },
+        {
+          "year": 2026,
+          "what": "An altercation between soldiers and their Russian allies at Zémio in June left a pregnant woman dead and a soldier wounded.",
+          "source": 89
+        }
+      ],
+      "triggers": [
+        "A cut in the protection offered by Moscow",
+        "A promotion list read as a favour to one community",
+        "The sudden vacancy of the presidency, with no vice-president in place",
+        "Heavy army losses in the north-east"
+      ],
+      "restraints": [
+        "Foreign guards who would fight for the palace",
+        "A military law that promises 662 billion francs over five years",
+        "Units posted far from the capital"
+      ],
+      "settlement": "A mixed national guard replaces the foreign one, under rules that parliament can read.",
+      "rupture": "A unit takes the radio and the airport, the guards divide, and rebel columns set out to profit from it.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.3,
+            "split": 0.15
+          },
+          "high": {
+            "split": 0.3,
+            "bargain": 0.35,
+            "fight": 0.15,
+            "protest": 0.2
+          },
+          "because": "It mutinied over pay in the 1990s and dissolved in 2013; since then complaints have been made in books and corridors."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.3,
+            "settle": 0.2
+          },
+          "high": {
+            "repress": 0.5,
+            "bargain": 0.35,
+            "arm": 0.15
+          },
+          "because": "It raises numbers and budgets by law and keeps its foreign protection close."
+        }
+      ],
+      "sources": [
+        12,
+        13,
+        20,
+        46,
+        47,
+        2,
+        3,
+        73,
+        94,
+        89
+      ]
+    },
+    {
+      "id": "CAF:mbomou",
+      "title": "Haut-Mbomou: the militia that changed enemies",
+      "kind": "ethnic",
+      "since": 2023,
+      "sides": [
+        {
+          "name": "Azande Ani Kpi Gbe",
+          "actors": [
+            "CAF:aakg"
+          ]
+        },
+        {
+          "name": "The army and its Russian allies",
+          "actors": [
+            "CAF:faca",
+            "CAF:russians",
+            "CAF:presidency"
+          ]
+        }
+      ],
+      "about": "In the far south-east garrisons are few, and in 2023 villagers armed themselves against the UPC. Wagner trained the militia the next year and about a hundred of its men joined the army. By 2025 the two were at war. A local deputy, clergy and associations ask for talks; the presidency answers that one does not negotiate with hostage-takers. Between them the LRA still abducts children.",
+      "regions": [
+        "Haut-Mbomou",
+        "Mbomou"
+      ],
+      "rung": 4,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2023,
+          "what": "The militia took Bambouti from the UPC in March and fought it around Mboki until the summer.",
+          "source": 14
+        },
+        {
+          "year": 2024,
+          "what": "Wagner trained its men from March; about a hundred joined the army on 1 May.",
+          "source": 14
+        },
+        {
+          "year": 2025,
+          "what": "On election day, 28 December, it abducted the sub-prefect of Bambouti and three other people.",
+          "source": 40
+        },
+        {
+          "year": 2026,
+          "what": "The vicar of Zémio, who chaired the local peace committee, was shot dead at his church on 29 June.",
+          "source": 89
+        }
+      ],
+      "triggers": [
+        "The death of prisoners or of a priest",
+        "A sweep by Russian forces through Zande villages",
+        "Fighting among Zande and other militias across the border in South Sudan",
+        "Bad news of the 13 people abducted near Zémio in December 2025"
+      ],
+      "restraints": [
+        "Clergy and deputies who carry messages between the sides",
+        "The release in October 2026 of the last hostages taken on election day",
+        "Fields that must be sown"
+      ],
+      "settlement": "Disarmament at Obo and Zemio against places in the army and a garrison that protects villages from the LRA.",
+      "rupture": "The militia joins hands with Zande fighters in South Sudan and the south-east falls out of the state’s reach.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "arm": 0.4,
+            "bargain": 0.35,
+            "fight": 0.15,
+            "settle": 0.1
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.25,
+            "bargain": 0.15
+          },
+          "because": "It took a peace and training deal in 2024 and turned on its trainers within a year; it held officials for nearly ten months, then released them."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.4,
+            "bargain": 0.4,
+            "settle": 0.2
+          },
+          "high": {
+            "fight": 0.5,
+            "repress": 0.4,
+            "bargain": 0.1
+          },
+          "because": "It once recruited the militia, then refused any talks in July 2026 and sent the army."
+        }
+      ],
+      "sources": [
+        14,
+        9,
+        39,
+        40,
+        41,
+        5,
+        75,
+        87,
+        88,
+        89,
+        22
+      ]
+    },
+    {
+      "id": "CAF:faith",
+      "title": "After Séléka and anti-balaka: living side by side again",
+      "kind": "religious",
+      "since": 2013,
+      "sides": [
+        {
+          "name": "Anti-balaka groups",
+          "actors": [
+            "CAF:antibalaka"
+          ]
+        },
+        {
+          "name": "Armed groups descended from the Séléka",
+          "actors": [
+            "CAF:fprc",
+            "CAF:upc"
+          ]
+        }
+      ],
+      "about": "In 2013 and 2014 a mostly Muslim rebellion and mostly Christian militias took revenge on each other’s civilians; Muslims were driven out of much of the west and most mosques were reported destroyed. The militias have since made alliances across that line when it suited them. What remains is distrust: Muslims still face arbitrary arrests and profiling, according to International IDEA. Courts, clergy and markets are slowly putting neighbours back together.",
+      "regions": [
+        "Bangui",
+        "Nana-Mambéré",
+        "Mambéré-Kadéï",
+        "Lobaye",
+        "Mbomou",
+        "Ouaka"
+      ],
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2013,
+          "what": "Séléka forces killed civilians and destroyed more than 1,000 homes; the International Criminal Court convicted one of their commanders in September 2026.",
+          "source": 72
+        },
+        {
+          "year": 2014,
+          "what": "Anti-balaka fighters killed at least 72 men and boys in the attack on the Muslims of Guen in February.",
+          "source": 10
+        },
+        {
+          "year": 2017,
+          "what": "An anti-balaka attack on Bangassou in May left more than 115 dead.",
+          "source": 19
+        },
+        {
+          "year": 2020,
+          "what": "Former enemies of both camps joined the same rebel coalition, the CPC.",
+          "source": 15
+        },
+        {
+          "year": 2026,
+          "what": "After unknown gunmen killed a young man near Boali in July, residents destroyed a place of worship and burned houses; a night of patrols brought back calm.",
+          "source": 92
+        }
+      ],
+      "triggers": [
+        "An attack in the north-east blamed on all Muslims",
+        "A verdict read as the punishment of one camp only",
+        "A dispute over a house whose owner has come back",
+        "A killing in the PK5 district of Bangui"
+      ],
+      "restraints": [
+        "The cardinal, pastors and imams who appear together",
+        "Verdicts against members of both camps",
+        "The PK5 market, which fills with customers before the holidays",
+        "Sango, a language nearly everyone shares"
+      ],
+      "settlement": "Returned houses, rebuilt mosques, equal papers and trials for both camps.",
+      "rupture": "A massacre goes unpunished, quarters empty again within days and the old militias find recruits.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "settle": 0.35,
+            "bargain": 0.35,
+            "split": 0.2,
+            "arm": 0.1
+          },
+          "high": {
+            "arm": 0.4,
+            "fight": 0.3,
+            "split": 0.2,
+            "bargain": 0.1
+          },
+          "because": "With no single command, some bands hand in their weapons while others return to the road or to a rebel coalition."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "settle": 0.2,
+            "split": 0.2,
+            "arm": 0.15
+          },
+          "high": {
+            "arm": 0.35,
+            "fight": 0.4,
+            "split": 0.15,
+            "bargain": 0.1
+          },
+          "because": "They fought one another as often as they fought the anti-balaka, and signed and left accords in 2014, 2017 and 2019."
+        }
+      ],
+      "sources": [
+        18,
+        19,
+        20,
+        1,
+        10,
+        49,
+        80,
+        72,
+        92,
+        98
+      ]
+    },
+    {
+      "id": "CAF:herds",
+      "title": "Herds, fields and the road south",
+      "kind": "class",
+      "local": true,
+      "since": null,
+      "sides": [
+        {
+          "name": "The herders’ federation",
+          "actors": [
+            "CAF:fnec"
+          ]
+        },
+        {
+          "name": "Farming communes and the councils that speak for them",
+          "actors": [
+            "CAF:councils"
+          ]
+        },
+        {
+          "name": "3R, which took up arms in the name of herding families",
+          "actors": [
+            "CAF:r3"
+          ]
+        }
+      ],
+      "about": "Every dry season herds come down from Chad across farmland, some of them with armed herders. Crops are trampled, cattle are stolen or killed, and each side counts its dead. Most herders and farmers belong to no organisation, and the fights set camp against village. Armed groups gather along the same cattle routes, and the UN counts these among the most dangerous places in the country.",
+      "regions": [
+        "Ouham-Fafa",
+        "Ouham",
+        "Lim-Pendé",
+        "Bamingui-Bangoran",
+        "Nana-Grébizi"
+      ],
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2016,
+          "what": "3R, formed in the name of defending herders, was accused of displacing at least 30,000 people in Ouham-Pendé.",
+          "source": 18
+        },
+        {
+          "year": 2026,
+          "what": "More than seven people were killed in three months around Batangafo, and villagers abandoned their fields.",
+          "source": 44
+        }
+      ],
+      "triggers": [
+        "Herds that arrive before the harvest",
+        "A dry year in southern Chad",
+        "A killing for which only one side is arrested"
+      ],
+      "restraints": [
+        "Meetings of Chadian and Central African villages, such as Boussa in 2026",
+        "A new unit for herding and border conflicts, installed at Paoua in December 2026 with UN support",
+        "Milk, meat and manure, which both sides need",
+        "Local pacts, such as the one signed in May 2026 by villagers and Fulani herders of Sakoussa, in Bangui"
+      ],
+      "settlement": "Marked routes and dates agreed with Chad, unarmed herders and compensation paid on the spot.",
+      "rupture": "Villages and camps each hire an armed group, and the north-west goes back to 2016.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.25,
+            "settle": 0.15
+          },
+          "high": {
+            "bargain": 0.5,
+            "campaign": 0.35,
+            "protest": 0.15
+          },
+          "because": "Its local head asks herders to keep cattle off the fields, and its remedies are meetings and appeals to the state."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.35,
+            "settle": 0.15
+          },
+          "high": {
+            "campaign": 0.3,
+            "protest": 0.25,
+            "arm": 0.25,
+            "bargain": 0.2
+          },
+          "because": "Deputies and mayors appeal to the state first; after killings, villagers take up arms themselves."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.45,
+            "arm": 0.35,
+            "split": 0.2
+          },
+          "high": {
+            "fight": 0.45,
+            "arm": 0.35,
+            "split": 0.1,
+            "bargain": 0.1
+          },
+          "because": "It was founded in the name of protecting herds and charged for passage; it has been dissolved, but its former men are still blamed for robberies on the same roads."
+        }
+      ],
+      "sources": [
+        44,
+        43,
+        45,
+        7,
+        18,
+        16,
+        93
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "TCD",
+      "about": "N’Djamena says Central African soldiers entered its Salamat province on 10 October 2026 and wounded several people; Bangui speaks of a preventive operation on its own side. Bangui accuses Chad of having helped the attackers of Am-Dafock, which Chad denies. A joint border force was set up at Sarh in September 2025.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 37
+    },
+    {
+      "iso3": "SDN",
+      "fighter": "SDN:rsf",
+      "about": "Armed groups cross from Darfur, and self-defence groups have fought men linked to the Rapid Support Forces. The quarrel is with armed groups rather than with the Sudanese state.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 7
+    },
+    {
+      "iso3": "CMR",
+      "about": "On 1 August 2026 Central African soldiers disarmed Cameroonian ones who were making a check in the village of Gasol, on Central African soil. The weapons were given back three days later, after talks at Béloko, and a joint commission deals with the border. The road through Cameroon is the way to the sea.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 83
+    },
+    {
+      "iso3": "SSD",
+      "about": "Armed groups cross the thinly guarded south-eastern border. No quarrel between the two governments stands behind it.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 8
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.3,
+    "coup": 1.25,
+    "autocracy": 1.2,
+    "growth": 0.85,
+    "because": "Even among poor countries with a recent civil war this one carries more risk: armed groups on three borders, a war next door in Darfur, a peace that rests on foreign soldiers and on pay for former rebels, and a UN force that is leaving. Central African soldiers or rebels have overthrown the president four times and France once, and there is no successor in place, though foreign guards make a coup harder. The limit on terms has gone and the opposition platform has been declared illegal. The World Bank expects growth of 2.8% in 2026, below population growth. Against that, eleven armed groups have dissolved and local elections were held for the first time in decades."
+  },
+  "economy": {
+    "engines": [
+      "Gold and diamonds, much of it dug by hand and much of it smuggled",
+      "Timber from the south-western forests",
+      "Cassava, groundnuts, sorghum and cattle, which feed most households",
+      "Aid, and the spending of the UN mission"
+    ],
+    "weakSpots": [
+      "State revenue of about 7% of GDP, among the lowest in the world",
+      "One main road to the sea and a river that carries the fuel",
+      "Nearly nine households in ten without electricity",
+      "Mines and forests held by armed foreign partners who declare little",
+      "The shrinking of the UN mission, which the World Bank counts among the causes of the slowdown",
+      "Hand-dug gold pits that cave in: about fifteen landslides from January to August 2026, with at least 49 dead at Zamboye alone"
+    ]
+  },
+  "threads": [
+    {
+      "id": "CAF:census",
+      "title": "Counting everyone at last",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The Central African Republic published a census and learned how many people it was",
+      "aside": "Every plan since 2003 had been drawn up for a population that nobody had met.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.72,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The last census dates from 2003. Counting for the fourth one was under way in January 2026; around Birao, village chiefs complained that no agent had come.",
+      "sources": [
+        55,
+        20
+      ]
+    },
+    {
+      "id": "CAF:raw-logs",
+      "title": "Wood sawn at home",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The last shipment of raw logs left Mambéré-Kadéï, and the sawmills kept the rest",
+      "aside": "A regional ban had been in force since 2022, in the sense that it had been printed.",
+      "earliest": 2028,
+      "latest": 2040,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "In December 2026 the president announced a ban on log exports from 2028. A regional ban of 2022 was not applied. The Sentry says that Russian and Chinese firms hold nearly 40% of the logging concessions and pay little tax.",
+      "sources": [
+        51,
+        52,
+        50
+      ]
+    },
+    {
+      "id": "CAF:blue-helmets",
+      "title": "The end of the UN mission",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The last blue helmets flew out of Bangui",
+      "aside": "Almost a dozen peace missions had come since 1997; the city kept the prefabricated offices and a taste for white cars.",
+      "earliest": 2028,
+      "latest": 2042,
+      "chance": 0.7,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "quits": [
+        "CAF:minusca"
+      ],
+      "today": "The Security Council renewed the mission until November 2027 and cut its ceiling to 12,000 soldiers. It handed seven permanent bases to the government in June 2026.",
+      "sources": [
+        6,
+        74,
+        20
+      ]
+    },
+    {
+      "id": "CAF:obo-disarms",
+      "title": "A deal in the far south-east",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The Zande militia handed in its weapons at Obo",
+      "aside": "The talks the presidency had ruled out took place, and the communiqué described them as an exchange of views.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.42,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "quits": [
+        "CAF:aakg"
+      ],
+      "today": "The last hostages taken at Bambouti on election day were freed in October 2026. Relatives of 13 other people abducted near Zémio blame the militia, which the deputy of Obo disputes. The presidency refuses to negotiate; the deputy of Djemah says that several of the men want to lay down their arms.",
+      "sources": [
+        40,
+        39,
+        41,
+        88
+      ]
+    },
+    {
+      "id": "CAF:lra-ends",
+      "title": "The last men of a foreign rebellion",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The last band of the Lord’s Resistance Army came out of the forest and surrendered",
+      "aside": "The war it had fled was over before some of its youngest members were born.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "quits": [
+        "CAF:lra"
+      ],
+      "today": "The UN attributed 26 attacks to the group between June and September 2026. In October the prefect said that Djemah had no soldiers to protect it.",
+      "sources": [
+        21,
+        75
+      ]
+    },
+    {
+      "id": "CAF:road-to-sea",
+      "title": "The road to Douala",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The road from Bangui to the Cameroonian border was rebuilt from end to end",
+      "aside": "The illegal roadblocks, dismantled by ministerial order every year, were given three months to find other work.",
+      "earliest": 2031,
+      "latest": 2048,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "By the government’s account, the World Bank has set aside more than 90 million dollars to rebuild a first section of 80 kilometres between Baoro and Bossembélé. Cameroonian hauliers stopped work for two weeks in October 2026 over harassment on the road, where officials were still charging at illegal barriers.",
+      "sources": [
+        53,
+        76,
+        77
+      ]
+    },
+    {
+      "id": "CAF:cotton-ends",
+      "title": "The end of the cotton office",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The national cotton office bought its last harvest",
+      "aside": "The growers of Paoua sent their congratulations and, in the same envelope, the invoice for 2024.",
+      "earliest": 2030,
+      "latest": 2050,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "boom"
+      ],
+      "today": "Growers of the north-west say that the harvests of 2024 and 2025 were not all collected and that they are owed more than 30 million francs. The crop has declined for over two decades.",
+      "sources": [
+        54
+      ]
+    },
+    {
+      "id": "CAF:bayanga-arrears",
+      "title": "One hundred and sixty-eight months of wages",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The town hall of Bayanga paid its staff the last of fourteen years of arrears",
+      "aside": "The receipts were filed, out of habit, under pending matters.",
+      "earliest": 2029,
+      "latest": 2052,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "The first elected mayors since 1988 took office in 2026. In Bayanga, in the south-west, the mayor announced 168 months of unpaid wages.",
+      "sources": [
+        57,
+        42
+      ]
+    },
+    {
+      "id": "CAF:afcon",
+      "title": "Les Fauves at the Cup of Nations",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "The Central African Republic qualified for the Africa Cup of Nations for the first time",
+      "aside": "Its home matches had so often been played abroad that the supporters already had their suitcases.",
+      "earliest": 2029,
+      "latest": 2060,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Africa Cup of Nations",
+      "today": "The team has never qualified. In June 2023 a win over Angola would have been enough, and it lost 2–1. Its “home” matches of autumn 2026 were played in Casablanca and Douala.",
+      "sources": [
+        64
+      ]
+    },
+    {
+      "id": "CAF:mosques",
+      "title": "The mosques of the west",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The last of the mosques destroyed in the civil war was rebuilt",
+      "aside": "The list had held 417 names in 2015 and took more than a generation to close.",
+      "earliest": 2042,
+      "latest": 2070,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In March 2015 the American ambassador to the UN counted 417 mosques destroyed out of 436. In Bouar, the mainly Muslim Haoussa quarter, once deserted, was lively again in 2026.",
+      "sources": [
+        20,
+        49
+      ]
+    },
+    {
+      "id": "CAF:court-closes",
+      "title": "The last case of the Special Criminal Court",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The Special Criminal Court heard its last case and opened its archives in Bangui",
+      "aside": "It had been created in 2015 for crimes going back to 2003, and some witnesses had waited for most of their adult lives.",
+      "earliest": 2034,
+      "latest": 2056,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The court convicted three men in December 2026 for the massacre at Guen twelve years earlier. It has cut its staff by a quarter for lack of money, while about fifteen investigations are open.",
+      "sources": [
+        10,
+        8,
+        90
+      ]
+    },
+    {
+      "id": "CAF:traffic-lights",
+      "title": "Sixteen traffic lights",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Bangui’s traffic lights completed ten years without going dark",
+      "aside": "There were sixteen of them, and the ministry gave each a number, a file and a small speech.",
+      "earliest": 2037,
+      "latest": 2055,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Traffic lights came back to the capital’s crossroads in March 2026 after almost two decades. The plan was for sixteen.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "CAF:ndassima",
+      "title": "The gold that nobody declared",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "The gold of Ndassima appeared in the customs figures for the first time",
+      "aside": "The mine had been running since 2022; the statistics office entered it as a discovery.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The Global Initiative estimates that the mine held by Wagner yields about 100 million dollars a year, with no output declared and no export recorded. Elsewhere gold is dug by hand: about fifteen landslides hit such sites in the first eight months of 2026.",
+      "sources": [
+        11,
+        13,
+        96,
+        97
+      ]
+    },
+    {
+      "id": "CAF:ballot-handover",
+      "title": "Power handed over after a lost election",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A Central African president lost an election and handed over the keys",
+      "aside": "The precedent dated from 1993, and the protocol service had to ask the bandmaster what came first.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "autocracy",
+        "war"
+      ],
+      "today": "The only change of president through a lost election took place in 1993. Terms now last seven years and can be renewed without limit.",
+      "sources": [
+        20,
+        3
+      ],
+      "power": {}
+    },
+    {
+      "id": "CAF:second-logone",
+      "title": "A second proclamation in the north-east",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "An armed movement proclaimed a state in the north-east for the second time",
+      "aside": "No neighbour recognised it, and the people of Birao were again asked for papers at a border they had not voted for.",
+      "earliest": 2029,
+      "latest": 2068,
+      "chance": 0.1,
+      "needs": [
+        "war"
+      ],
+      "stops": [],
+      "today": "The FPRC proclaimed a Republic of Logone in December 2015. The government retook Kaga-Bandoro, its declared capital, in April 2021. With its allies the group held Am-Dafock for a few days in the summer of 2026.",
+      "sources": [
+        17,
+        5,
+        85
+      ]
+    },
+    {
+      "id": "CAF:no-power-cuts",
+      "title": "A year of light in Bangui",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Bangui went a whole year without a power cut",
+      "aside": "Bar owners had to find another explanation for the warm beer.",
+      "earliest": 2038,
+      "latest": 2070,
+      "chance": 0.28,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Nearly nine households in ten have no electricity. In January 2026 the utility blamed long cuts in the capital on technical faults at the Boali 2 plant.",
+      "sources": [
+        69,
+        82,
+        4
+      ]
+    },
+    {
+      "id": "CAF:sango-school",
+      "title": "School in Sango",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Sango became the language of primary school",
+      "aside": "The first dictation was three words long, zo kwe zo, every person is a person, and the class did well.",
+      "earliest": 2036,
+      "latest": 2074,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Most Central Africans speak Sango, whose spelling was fixed in 1984; only a small part know French well. In March 2026 the head of the Catholic schools proposed to start from Sango so that fewer children drop out.",
+      "sources": [
+        58,
+        59,
+        81,
+        68
+      ]
+    },
+    {
+      "id": "CAF:berengo",
+      "title": "Bokassa’s palace opens to visitors",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Berengo, the palace of Emperor Bokassa, opened as a museum",
+      "aside": "It had been a court, a rebel camp and a school for Russian instructors; the museum was the first occupant to give receipts.",
+      "earliest": 2042,
+      "latest": 2082,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The palace, finished in 1977, is a base where Russian instructors train the army. The emperor is buried there and his family claims the property.",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "id": "CAF:railway",
+      "title": "A train to Bangui",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first train from the coast of Cameroon pulled into Bangui",
+      "aside": "The country’s only earlier line had measured seven and a half kilometres, which left little to modernise.",
+      "earliest": 2052,
+      "latest": 2095,
+      "chance": 0.17,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The one railway ever built in the country closed in the early 1960s. A line from the Cameroonian port of Kribi was proposed in 2002, and plans to join Cameroon’s network are as old.",
+      "sources": [
+        67,
+        20
+      ]
+    },
+    {
+      "id": "CAF:river-too-low",
+      "title": "The Ubangi runs low",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Barges could not reach Bangui for nine months in a row",
+      "aside": "The dredging contract, signed in 2025 for twelve months, was by then the oldest programme in the ministry.",
+      "earliest": 2050,
+      "latest": 2094,
+      "chance": 0.28,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Part of Bangui’s fuel comes up the river from the Democratic Republic of the Congo. Work to clear sand, rocks and old barges from the Ubangi began in October 2025, and transport difficulties on the river left the capital short of petrol in November 2026.",
+      "sources": [
+        60,
+        61
+      ]
+    },
+    {
+      "id": "CAF:elected-woman",
+      "title": "A woman elected president",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The Central African Republic elected a woman to the presidency",
+      "aside": "A council had chosen the first one in 2014; this time the voters were consulted.",
+      "earliest": 2046,
+      "latest": 2092,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "autocracy",
+        "war"
+      ],
+      "today": "Catherine Samba-Panza led the transition from 2014, named by a council. In June 2026 two women competed for the town hall of Bangui; five sit in a government of 32.",
+      "sources": [
+        20,
+        42,
+        78
+      ]
+    },
+    {
+      "id": "CAF:coffee-leaves",
+      "title": "Coffee leaves the Ouaka",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last coffee growers of Kouango pulled up their trees",
+      "aside": "Help had been requested in 2026 and arrived in time for the crop that replaced it.",
+      "earliest": 2062,
+      "latest": 2096,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Coffee is one of the country’s old export crops. In February 2026 the farm agency at Kouango asked the government to come to the help of its growers.",
+      "sources": [
+        62,
+        52
+      ]
+    },
+    {
+      "id": "CAF:chinko-returns",
+      "title": "The Chinko contract runs out",
+      "kind": "environment",
+      "tone": "neutral",
+      "headline": "The state took back the Chinko reserve when the foundation’s contract ran out",
+      "aside": "The foundation handed over 5.9 million hectares and a complete set of accounts; the ministry had room for the hectares.",
+      "earliest": 2045,
+      "latest": 2052,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "African Parks has managed the reserve in the south-east since December 2014, at first under a fifty-year partnership. A revised agreement of April 2020 enlarged the area and runs for 25 years. By one report, up to 95% of the region’s wildlife had been lost by 2002.",
+      "sources": [
+        66
+      ]
+    },
+    {
+      "id": "CAF:birao-dry",
+      "title": "Birao without a harvest",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Birao gave up its millet fields after the rains failed for the third year in a row",
+      "aside": "In 2026 the mayor had asked for help after a single such year, when one was still news.",
+      "earliest": 2060,
+      "latest": 2098,
+      "chance": 0.3,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "In 2026 the rains were so poor around Birao that the interim mayor said the harvest had failed and called for help.",
+      "sources": [
+        63
+      ]
+    },
+    {
+      "id": "CAF:boganda-union",
+      "title": "Boganda’s union of states",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Central African states adopted a common parliament and gave it Boganda’s name",
+      "aside": "He had proposed a union in the 1950s; the working group thanked him for his patience.",
+      "earliest": 2070,
+      "latest": 2100,
+      "chance": 0.06,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "Barthélemy Boganda, founder of the republic, hoped for a United States of Latin Africa. It never came about, and only Ubangi-Shari took the name of Central African Republic.",
+      "sources": [
+        68
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2025–26 Central African general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Central_African_general_election",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Central African Republic: democracy tracker",
+      "publisher": "International IDEA",
+      "url": "https://www.idea.int/democracytracker/country/central-african-republic",
+      "date": "2026-06"
+    },
+    {
+      "title": "Touadéra revendique des avancées sécuritaires, mais reconnaît des poches d’insécurité",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/110183-centrafrique-touadera-revendique-des-avancees-securitaires-mais-reconnait-des-poches-dinsecurite",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "3 ans après son adoption, la nouvelle constitution divise encore l’opinion",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/105084-centrafrique-3-ans-apres-son-adoption-la-nouvelle-constitution-divise-encore-lopinion",
+      "date": "2026-09-01"
+    },
+    {
+      "title": "Central African Republic: overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/ext/en/country/centralafricanrepublic",
+      "date": "2026"
+    },
+    {
+      "title": "Central African Republic: Briefing and Consultations (What’s in Blue)",
+      "publisher": "Security Council Report",
+      "url": "https://www.securitycouncilreport.org/whatsinblue/2026/10/central-african-republic-briefing-and-consultations-22.php",
+      "date": "2026-10-19"
+    },
+    {
+      "title": "Central African Republic: Vote on MINUSCA’s Mandate Renewal (What’s in Blue)",
+      "publisher": "Security Council Report",
+      "url": "https://www.securitycouncilreport.org/whatsinblue/2026/11/central-african-republic-vote-on-minuscas-mandate-renewal-4.php",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "Central African Republic, July 2026 Monthly Forecast",
+      "publisher": "Security Council Report",
+      "url": "https://www.securitycouncilreport.org/monthly-forecast/2026-07/central-african-republic-36.php",
+      "date": "2026-07"
+    },
+    {
+      "title": "Central African Republic: Briefing and Consultations (What’s in Blue)",
+      "publisher": "Security Council Report",
+      "url": "https://www.securitycouncilreport.org/whatsinblue/2026/02/central-african-republic-briefing-and-consultations-20.php",
+      "date": "2026-02"
+    },
+    {
+      "title": "World Report 2026: Central African Republic",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2026/country-chapters/central-african-republic",
+      "date": "2026-01"
+    },
+    {
+      "title": "Landmark Convictions in Central African Republic",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/12/16/landmark-convictions-in-central-african-republic",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Captured riches: The message in CAR’s disappearing diamond",
+      "publisher": "Global Initiative Against Transnational Organized Crime",
+      "url": "https://globalinitiative.net/analysis/central-african-republic-disappearing-diamond/",
+      "date": "2025-10-24"
+    },
+    {
+      "title": "Africa Corps (Russia)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Africa_Corps_(Russia)",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Wagner Group activities in the Central African Republic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wagner_Group_activities_in_the_Central_African_Republic",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "Azande Ani Kpi Gbe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Azande_Ani_Kpi_Gbe",
+      "date": "2026-06-28"
+    },
+    {
+      "title": "Coalition of Patriots for Change",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Coalition_of_Patriots_for_Change",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Return, Reclamation, Rehabilitation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Return,_Reclamation,_Rehabilitation",
+      "date": "2026-08-31"
+    },
+    {
+      "title": "Popular Front for the Rebirth of Central African Republic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Popular_Front_for_the_Rebirth_of_Central_African_Republic",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Central African Republic Civil War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Central_African_Republic_Civil_War",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Anti-balaka",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Anti-balaka",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Central African Republic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Central_African_Republic",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Lord’s Resistance Army insurgency",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lord%27s_Resistance_Army_insurgency",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "100 jours de gouvernance, Félix Moloua à l’heure du bilan sécuritaire de son gouvernement",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/104735-centrafrique-100-jours-de-gouvernance-felix-moloua-a-lheure-du-bilan-securitaire-de-son-gouvernement",
+      "date": "2026-08-24"
+    },
+    {
+      "title": "Le gouvernement augmente le prix du carburant",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/106438-centrafrique-le-gouvernement-augmente-le-prix-du-carburant",
+      "date": "2026-10-01"
+    },
+    {
+      "title": "La société civile hausse le ton face à la vie chère",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/106837-en-centrafrique-la-societe-civile-hausse-le-temps-face-a-la-vie-chere",
+      "date": "2026-10-08"
+    },
+    {
+      "title": "La société civile exige la libération des leaders ayant appelé à la « ville morte »",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/107194-centrafrique-la-societe-civile-exige-la-liberation-des-leaders-ayant-appele-a-la-ville-morte",
+      "date": "2026-10-16"
+    },
+    {
+      "title": "La famille de Steve Bendo-Ndeni alerte sur son état de santé et demande sa libération",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/109797-la-famille-de-steve-bendo-ndeni-alerte-sur-son-etat-de-sante-et-demande-sa-liberation",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "À Bangui, le BRDC a organisé sa marche contre la vie chère",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/108522-a-bangui-le-brdc-a-organise-sa-marche-contre-la-vie-chere",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Le ministère de la Justice déclare le BRDC illégal et annonce une poursuite judiciaire",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/108688-centrafrique-le-ministere-de-la-justice-declare-le-brdc-illegal-et-annonce-une-poursuite-judiciaire",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Appel au dialogue : l’opposition exige transparence et sincérité",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/109534-dossier-du-jour-appel-au-dialogue-lopposition-exige-transparence-et-sincerite",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "« On ne peut pas aller à un dialogue politique avec le couteau sous la gorge » (interview with the BRDC spokesman)",
+      "publisher": "Corbeau News Centrafrique",
+      "url": "https://corbeaunews-centrafrique.org/on-ne-peut-pas-aller-a-un-dialogue-politique-avec-le-couteau-sous-la-gorge-ziguele-pose-la-decrispation-comme-prealable/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Les Russes de Wagner ne veulent aucune ouverture politique : Martin Ziguélé",
+      "publisher": "Corbeau News Centrafrique",
+      "url": "https://corbeaunews-centrafrique.org/russes-wagner-ouverture-politique-centrafrique/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Le Conseil constitutionnel se déclare incompétent pour interpréter sa décision sur Dologuélé",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/108217-centrafrique-le-conseil-constitutionnel-se-declare-incompetent-pour-interpreter-sa-decision-sur-dologuele",
+      "date": "2026-11-06"
+    },
+    {
+      "title": "Les syndicats exigent une hausse des salaires ou l’annulation de la hausse des carburants",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/106878-centrafrique-les-syndicats-exigent-une-hausse-des-salaires-ou-lannulation-de-la-hausse-des-carburants",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Les leaders religieux appellent au dialogue face à la situation socioéconomique du pays",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/108477-centrafrique-les-leaders-religieux-appellent-au-dialogue-face-a-la-situation-socioeconomique-du-pays",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "L’armée annonce avoir neutralisé Marcel Ndalé, un chef anti-balaka, dans la Nana-Mambéré",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/108215-centrafrique-larmee-annonce-avoir-neutralise-marcel-nadele-un-chef-anti-balaka-dans-la-nana-mambere",
+      "date": "2026-11-06"
+    },
+    {
+      "title": "Annoncé mort par le ministère de la Défense, le général Ndalé est vivant selon la CPC",
+      "publisher": "Corbeau News Centrafrique",
+      "url": "https://corbeaunews-centrafrique.org/general-ndale-vivant-cpc-centrafrique/",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Un incident ravive les tensions entre la Centrafrique et le Tchad",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/106967-un-incident-ravive-les-tensions-entre-la-centrafrique-et-le-tchad",
+      "date": "2026-10-12"
+    },
+    {
+      "title": "Consensus après un malentendu entre militaires camerounais et centrafricains",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/103847-consensus-apres-un-malentendu-entre-militaires-camerounais-et-centrafricains",
+      "date": "2026-08-05"
+    },
+    {
+      "title": "Haut-Mbomou : le pouvoir écarte toute possibilité de dialogue avec les miliciens AAKG",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/103578-haut-mbomou-le-pouvoir-ecarte-toute-possibilite-de-dialogue-avec-les-miliciens-aakg",
+      "date": "2026-07-30"
+    },
+    {
+      "title": "Les trois otages restants des A Zandé Ani Kpi Gbé, libérés",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/107295-centrafrique-les-trois-otages-restants-des-a-zande-ani-kpi-gbe-liberes",
+      "date": "2026-10-19"
+    },
+    {
+      "title": "Le député de Djémah appelle le gouvernement à engager le dialogue avec les A Zandé Ani Kpi Gbé",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/107359-dossier-du-jour-le-depute-de-djemah-appelle-le-gouvernement-a-engager-le-dialogue-avec-les-a-zande-ani-kpi-gbe",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Prisca Roseline Mano élue maire de Bangui",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/101595-municipalite-prisca-roseline-mano-elue-maire-de-bangui",
+      "date": "2026-06-17"
+    },
+    {
+      "title": "RCA-Tchad : des communautés s’entendent pour une transhumance réglementée et apaisée",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/109244-rca-tchad-des-communautes-sentendent-pour-une-transhumance-reglementee-et-apaisee",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Batangafo : les tensions entre agriculteurs et éleveurs paralysent les activités agropastorales",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/105216-batangafo-les-tensions-entre-agriculteurs-et-eleveurs-paralysent-les-activites-agropastorales",
+      "date": "2026-09-04"
+    },
+    {
+      "title": "Le gouvernement met en place une unité de gestion des conflits liés à la transhumance",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/110005-centrafrique-le-gouvernement-met-en-place-une-unite-de-gestion-des-conflits-lies-a-la-transhumance",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Un ouvrage analyse les faiblesses de l’armée et en propose des solutions",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/105034-centrafrique-un-ouvrage-analyse-les-faiblesses-de-larmee-et-en-propose-des-solutions",
+      "date": "2026-08-31"
+    },
+    {
+      "title": "Rumeurs d’un coup d’État : le gouvernement a-t-il cédé à la paranoïa ?",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/102057-rumeurs-dun-coup-detat-le-gouvernement-a-t-il-cede-a-la-paranoia",
+      "date": "2026-06-27"
+    },
+    {
+      "title": "Des dizaines d’ex-combattants déposent volontairement les armes à Bossangoa",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/108183-centrafrique-des-dizaines-dex-combattants-deposent-volontairement-les-armes-a-bossangoa",
+      "date": "2026-11-06"
+    },
+    {
+      "title": "Haoussa, un quartier majoritairement musulman de Bouar qui retrouve son ambiance et sa cohésion après la crise",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/98074-haoussa-un-quartier-majoritairement-musulman-de-bouar-qui-retrouve-son-ambiance-et-sa-cohesion-apres-la-crise",
+      "date": "2026-03-16"
+    },
+    {
+      "title": "Des entreprises forestières russes et chinoises mises en cause par The Sentry",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/108417-centrafrique-des-entreprises-forestieres-russes-et-chinoises-mises-en-cause-par-the-sentry",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "Au lancement des travaux de Vicwood, Touadéra annonce l’interdiction des exportations de grumes dès 2028",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/110176-centrafrique-au-lancement-des-travaux-de-vicwood-touadera-annonce-linterdiction-des-exportations-de-grumes-des-2028",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Economy of the Central African Republic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Economy_of_the_Central_African_Republic",
+      "date": "2026-09-25"
+    },
+    {
+      "title": "Désenclavement : les choses se précisent pour les travaux du corridor Douala-Bangui",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/107190-desenclavement-les-choses-se-precisent-pour-les-travaux-du-corridor-douala-bangui",
+      "date": "2026-10-16"
+    },
+    {
+      "title": "Les producteurs de coton déplorent leurs difficultés",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/106831-centrafrique-les-producteurs-de-coton-denoncent-leurs-difficultes",
+      "date": "2026-10-08"
+    },
+    {
+      "title": "Impatience à la périphérie de Birao à propos des opérations du recensement de la population",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/95348-impatience-a-la-peripherie-de-birao-a-propos-des-operations-du-recensement-de-la-population",
+      "date": "2026-01-07"
+    },
+    {
+      "title": "Bangui : le retour des feux tricolores presque deux décennies après",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/99066-bangui-le-retour-des-feux-tricolores-presque-deux-decennies-apres",
+      "date": "2026-04-13"
+    },
+    {
+      "title": "Bayanga : « Nous avons 168 mois de salaires impayés »",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/104086-bayanga-nous-avons-168-mois-de-salaires-impayes",
+      "date": "2026-08-10"
+    },
+    {
+      "title": "Enseignement catholique : faciliter la scolarité à partir de la langue sango",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/97865-ecac-on-veut-faciliter-et-reduire-labondance-scolaire-a-partir-de-la-langue-sango",
+      "date": "2026-03-11"
+    },
+    {
+      "title": "Sango language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sango_language",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Désenclavement : la Centrafrique lance un projet de dragage de la rivière Oubangui",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/91689-desenclavement-la-centrafrique-lance-un-projet-de-dragage-de-la-riviere-oubangui",
+      "date": "2025-10-08"
+    },
+    {
+      "title": "Pénurie de carburant à Bangui : le gouvernement invoque des difficultés logistiques et fluviales",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/108249-penurie-de-carburant-a-bangui-le-gouvernement-invoque-des-difficultes-logistiques-et-fluviales",
+      "date": "2026-11"
+    },
+    {
+      "title": "Kouango : « Nous appelons le gouvernement à venir en aide aux caféiculteurs »",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/96837-kouango-nous-appelons-le-gouvernement-a-venir-en-aide-aux-cafeiculteurs",
+      "date": "2026-02-12"
+    },
+    {
+      "title": "Vakaga : la rareté des pluies impacte le rendement agricole",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/109780-vakaga-la-rarete-des-pluies-impacte-le-rendement-agricole",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Central African Republic national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Central_African_Republic_national_football_team",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Berengo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Berengo",
+      "date": "2026-03-16"
+    },
+    {
+      "title": "Chinko",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chinko",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "History of rail transport in the Central African Republic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/History_of_rail_transport_in_the_Central_African_Republic",
+      "date": "2026-06-07"
+    },
+    {
+      "title": "Barthélemy Boganda",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Barth%C3%A9lemy_Boganda",
+      "date": "2026-04-05"
+    },
+    {
+      "title": "« Il y a eu des problèmes techniques à Boali 2 »",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/95407-electricite-il-y-a-eu-des-problemes-techniques-a-boali-2",
+      "date": "2026-01-08"
+    },
+    {
+      "title": "Simplice Mathieu Sarandji reconduit à la tête de l’Assemblée nationale",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/99921-centrafrique-simplice-mathieu-sarandji-reconduit-a-la-tete-de-lassemblee-nationale",
+      "date": "2026-05-07"
+    },
+    {
+      "title": "Bruce Idrisso Bokoula aborde les attributions d’un conseiller régional",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/101035-politique-bruce-idrisso-bokoula-aborde-les-attributions-dun-conseiller-regional",
+      "date": "2026-06-04"
+    },
+    {
+      "title": "A Long Road to Justice in the Central African Republic",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/10/01/a-long-road-to-justice-in-the-central-african-republic",
+      "date": "2026-10-01"
+    },
+    {
+      "title": "L’Assemblée nationale adopte une loi de programmation militaire pour 2026-2030",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/108949-centrafrique-lassemble-nationale-adopte-une-loi-de-programmation-militaire-pour-2026-2030",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Central African Republic, October 2026 Monthly Forecast",
+      "publisher": "Security Council Report",
+      "url": "https://www.securitycouncilreport.org/monthly-forecast/2026-10/central-african-republic-37.php",
+      "date": "2026-10"
+    },
+    {
+      "title": "Haut-Mbomou : les autorités locales alertent sur l’absence de forces de sécurité à Djemah",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/106824-haut-mbomou-les-autorites-locales-alertent-sur-labsence-de-forces-de-securite-a-djemah",
+      "date": "2026-10-08"
+    },
+    {
+      "title": "Centrafrique-Cameroun : reprise du trafic routier après deux semaines de grève",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/107499-centrafrique-cameroun-reprise-du-trafic-routier-apres-deux-semaines-de-greve",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Une nouvelle mission contre les barrières illégales",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/106655-centrafrique-une-nouvelle-mission-contre-les-barrieres-illegales",
+      "date": "2026-10"
+    },
+    {
+      "title": "Le gouvernement Moloua 3 est nommé",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/100544-centrafrique-le-gouvernement-moloua-3-est-nomme",
+      "date": "2026-05-22"
+    },
+    {
+      "title": "Dimitri Sytyi : « Les forces russes sont là, on ne discute pas leur retrait »",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/101380-dimitri-sytyi-les-forces-russes-sont-la-on-ne-discute-pas-leur-retrait-on-a-cree-une-base-de-securite",
+      "date": "2026-06-11"
+    },
+    {
+      "title": "Bangui : bouillante ambiance au marché de PK5 à l’approche des fêtes de fin d’année",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/109905-bangui-bouillante-ambiance-au-marche-de-pk5-a-lapproche-des-fetes-de-fin-dannee",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Demographics of the Central African Republic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_the_Central_African_Republic",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Boali Hydroelectric Power Station",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Boali_Hydroelectric_Power_Station",
+      "date": "2026-07-01"
+    },
+    {
+      "title": "Consensus à la frontière Centrafrique-Cameroun après un incident entre les militaires",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/103874-consensus-a-la-frontiere-centrafrique-cameroun-apres-un-incident-entre-les-militaires",
+      "date": "2026-08-05"
+    },
+    {
+      "title": "La ville d’Amdafock visée par une attaque armée",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/102180-centrafrique-la-ville-damdafock-visee-par-une-attaque-armee",
+      "date": "2026-06-30"
+    },
+    {
+      "title": "La ville d’Am-Dafock reprise par les forces gouvernementales et leurs alliés russes",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/102484-centrafrique-la-ville-dam-dafock-reprise-par-les-forces-gouvernementales-et-leurs-allies-russes",
+      "date": "2026-07-06"
+    },
+    {
+      "title": "Amdafock : nette amélioration de la situation sécuritaire, 4 mois après une attaque armée",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/107034-amdafock-nette-amelioration-de-la-situation-securitaire-4-mois-apres-une-attaque-armee",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Haut-Mbomou : un des otages de Bambouti s’est évadé",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/103843-haut-mbomou-un-des-otages-de-bambouti-sest-evade",
+      "date": "2026-08-05"
+    },
+    {
+      "title": "Haut-Mbomou : après la libération des otages de Bambouti, l’inquiétude renaît sur le sort de 13 autres personnes enlevées",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/107628-haut-mbomou-apres-la-liberation-des-otages-de-bambouti-linquietude-renait-sur-le-sort-de-13-autres-personnes-enlevees",
+      "date": "2026-10-23"
+    },
+    {
+      "title": "Haut-Mbomou : l’assassinat d’un prêtre catholique ravive les tensions à Zémio",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/102208-haut-mbomou-lassassinat-dun-pretre-catholique-ravive-les-tensions-a-zemio",
+      "date": "2026-06-30"
+    },
+    {
+      "title": "Affaire Guen : Béina, Boybanda et Bahara reconnus coupables",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/109855-affaire-guen-beina-boybanda-et-bahara-reconnus-coupables-crimes-de-guerre-et-de-crimes-contre-lhumanite",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Les élections résiduelles se sont déroulées dans un climat apaisé, selon l’ANE",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/110126-centrafrique-les-elections-residuelles-se-sont-deroulees-dans-un-climat-apaise-selon-lane",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Retour au calme à Boali après de vives tensions sécuritaires",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/102892-centrafrique-retour-au-calme-a-boali-apres-de-vives-tensions-securitaires",
+      "date": "2026-07-15"
+    },
+    {
+      "title": "Un pacte de non-agression après des violences meurtrières dans le 9ème arrondissement de Bangui",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/100219-un-pacte-de-non-agression-apres-des-violences-meurtrieres-dans-le-9eme-arrondissement-de-bangui",
+      "date": "2026-05-15"
+    },
+    {
+      "title": "Rumeurs de coup d’État : le parquet de Bangui annonce des poursuites judiciaires",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/101665-rumeurs-de-coup-detat-le-parquet-de-bangui-annonce-des-poursuites-judiciaires",
+      "date": "2026-06-18"
+    },
+    {
+      "title": "Surveillance d’opposants centrafricains : le BRDC réagit au rapport d’Anthropic",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/106209-dossier-du-jour-surveillance-dopposants-centrafricains-le-brdc-reagit-au-rapport-danthropic",
+      "date": "2026-09-25"
+    },
+    {
+      "title": "Vagues de réactions après le drame du chantier de Zamboye",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/104551-centrafrique-vagues-de-reactions-apres-le-drame-du-chantier-de-zamboye",
+      "date": "2026-08-20"
+    },
+    {
+      "title": "2026 Zamboye mine collapse",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Zamboye_mine_collapse",
+      "date": "2026-09-24"
+    },
+    {
+      "title": "2026 in the Central African Republic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_the_Central_African_Republic",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Rapport du Secrétaire général sur la République centrafricaine (S/2026/71)",
+      "publisher": "United Nations",
+      "url": "https://minusca.unmissions.org/sites/default/files/2026-02/S-2026-71-French.PDF",
+      "date": "2026-02-13"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Chinko: the fifty-year contract was replaced in April 2020 by one of 25 years, as the file’s own source says; the thread moved from 2064–2074 to 2045–2052, chance 0.55 to 0.35",
+      "Cameroon: the incident was the disarming of Cameroonian soldiers at Gasol; Béloko is where the talks took place",
+      "Herds: the legal herders’ federation no longer shares a side with the armed group 3R; three sides, each with its playbook",
+      "After Séléka: the crimes of the Séléka in 2013 and the ICC conviction of one of its commanders added; the list held only anti-balaka massacres",
+      "Vote shares: the validated result (77.9% and 13.1%) in place of the provisional one",
+      "Zande militia: its size dates from 2023, one hostage escaped, 13 other people are missing, the killing of the vicar of Zémio added",
+      "Overthrown presidents: the French operation of 1979 added to the four coups by Central Africans",
+      "North-east: the ASP coalition named, Am-Dafock retaken in July, and a source that shows Russian forces there",
+      "Former rebels: from armed conflict to sporadic violence, since few deaths were found in 2026; the UN’s lower count of dissolved groups added",
+      "Added: the clash between soldiers and Russian allies at Zémio, the coup inquiry of June, the violence at Boali, the pact of Sakoussa, the vote of 20 December, the acquittals and staff cuts at the Special Criminal Court, the mine landslides",
+      "Shares: north-east 0.28 to 0.30, former rebels 0.25 to 0.22, Haut-Mbomou 0.09 to 0.10",
+      "Chances: census up to 0.72; mosques, traffic lights, power cuts, Sango in school and the low river down; the river now stops barges for nine months, because low water already stops them for part of the year"
+    ],
+    "unconfirmed": [
+      "Seats in the assembly after the runoff and the vote of 20 December 2026: no total was found",
+      "The number of Russian personnel: Wikipedia cites a study whose site refuses robots, and other estimates differ",
+      "The death of the commander Marcel Ndalé: the army says yes, the CPC says no",
+      "The 168 months of unpaid wages at Bayanga: from the headline of a radio interview that was not heard; several other pages of Radio Ndeke Luka are recordings with a short summary",
+      "Who killed the vicar of Zémio: unknown that night, attributed to the militia by the same radio in August",
+      "How many people died at Zamboye: 49 by the ministry, more than 100 by rescuers",
+      "How many days a year low water already stops barges on the Ubangi",
+      "The UN report of October 2026 (S/2026/812) could not be opened and was read through Security Council Report",
+      "Corbeau News, used for two interviews and the CPC’s denial, is a partisan site",
+      "The links were opened one at a time: Radio Ndeke Luka does not answer when dozens of its pages are asked for at once"
+    ]
+  }
+}

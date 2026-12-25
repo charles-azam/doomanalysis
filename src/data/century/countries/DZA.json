@@ -1,0 +1,2242 @@
+{
+  "iso3": "DZA",
+  "name": "Algeria",
+  "asOf": "2026-12-23",
+  "summary": "Algeria is governed by a president and an army command that lean on each other, on gas income that Algerians increasingly burn at home. The marches of 2019 removed one president and not the system; since then the street has been closed, and four voters in five stayed away from the parliamentary election of 2026. Prices, Kabylia and the succession of 2029 are the quarrels at home. Around it, relations are broken with Morocco and the Emirates, and soldiers have crossed into Niger.",
+  "government": {
+    "system": "Presidential republic with two chambers, in which the army command keeps a decisive say",
+    "since": 1962,
+    "lastElection": 2024,
+    "nextElection": 2029,
+    "everyYears": 5,
+    "rules": "DZA:fln",
+    "how": "carried"
+  },
+  "blocs": [
+    {
+      "actor": "DZA:fln",
+      "share": 0.224,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DZA:rnd",
+      "share": 0.182,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DZA:moustakbal",
+      "share": 0.138,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DZA:msp",
+      "share": 0.106,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DZA:bina",
+      "share": 0.098,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DZA:ffs",
+      "share": 0.029,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DZA:rcd",
+      "share": 0.01,
+      "year": 2026,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "DZA:presidency",
+      "name": "Presidency of the Republic",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "The El Mouradia palace, the ministries and the governors of 69 provinces it appoints",
+      "aim": "Keep decisions, appointments and the oil budget in its hands and end every term without a rupture",
+      "status": "Held by Abdelmadjid Tebboune, re-elected in 2024 for a second five-year term that ends in 2029. The constitution allows two terms. He is also minister of defence and has called the parties to talks on 24 December 2026.",
+      "since": 1963,
+      "weight": 8,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        6,
+        5,
+        7,
+        1,
+        47,
+        67
+      ]
+    },
+    {
+      "id": "DZA:anp",
+      "name": "People’s National Army",
+      "short": "Army (ANP)",
+      "kind": "army",
+      "base": "The heir of the army that fought France; six decades of officers with a say in who governs",
+      "aim": "Guard the borders, the territory and its own place as arbiter of the state",
+      "status": "Africa’s largest military spender. General Saïd Chanegriha is chief of staff and, since 2024, also deputy to the defence minister. Its troops are in Niger, the first deployment abroad since 1973.",
+      "since": 1962,
+      "weight": 9,
+      "arms": 5,
+      "size": {
+        "value": 25,
+        "unit": "billion US dollars of military spending in the year (more than)",
+        "year": 2025,
+        "source": 9
+      },
+      "sources": [
+        9,
+        10,
+        8,
+        1
+      ]
+    },
+    {
+      "id": "DZA:services",
+      "name": "Intelligence and gendarmerie commands (DGSI, DDSE, DCSA, Gendarmerie)",
+      "short": "Security services",
+      "kind": "institution",
+      "base": "Domestic, foreign and military intelligence and the rural police, all under the defence ministry",
+      "aim": "Watch opponents, the borders and each other, and keep their networks in place",
+      "status": "New heads of army security and of the gendarmerie took over in September and October 2026. The Moroccan site Le360 counts more than twenty changes at the top of the services and police since 2019, several ending in prison.",
+      "since": null,
+      "weight": 6,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        8,
+        67
+      ]
+    },
+    {
+      "id": "DZA:fln",
+      "name": "National Liberation Front (FLN)",
+      "short": "FLN",
+      "kind": "party",
+      "base": "The party that led the war of independence; town halls, veterans’ families and civil servants",
+      "aim": "Remain the first party of any presidential majority",
+      "status": "First in the election of July 2026 with 91 of 407 seats and first in the local vote of November. It backs the president.",
+      "since": 1954,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 91,
+        "unit": "seats of 407",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "id": "DZA:rnd",
+      "name": "Democratic National Rally (RND)",
+      "short": "RND",
+      "kind": "party",
+      "base": "Administrators and local notables; founded in 1997 for the supporters of President Zéroual",
+      "aim": "Share government with the FLN and overtake it",
+      "status": "Second party, up from 58 to 74 seats in July 2026.",
+      "since": 1997,
+      "weight": 4.5,
+      "arms": 0,
+      "size": {
+        "value": 74,
+        "unit": "seats of 407",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        4,
+        25
+      ]
+    },
+    {
+      "id": "DZA:moustakbal",
+      "name": "El Moustakbal Front (Future Front)",
+      "short": "El Moustakbal",
+      "kind": "party",
+      "base": "A younger nationalist electorate in the provinces, close to the presidency",
+      "aim": "Become the third pillar of the majority",
+      "status": "56 seats after the constitutional court’s count, and third in the local elections ahead of the independents.",
+      "since": 2012,
+      "weight": 3.5,
+      "arms": 0,
+      "size": {
+        "value": 56,
+        "unit": "seats of 407",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        3,
+        69
+      ]
+    },
+    {
+      "id": "DZA:msp",
+      "name": "Movement of Society for Peace (MSP)",
+      "short": "MSP",
+      "kind": "party",
+      "base": "Pious middle classes, teachers and traders; the main legal Islamist party",
+      "aim": "Govern by the ballot with an Islamist and nationalist programme",
+      "status": "The loser of 2026: from 65 seats to 43, then only fifth in the town halls. Its leader had won 9.56 percent in the presidential election of 2024.",
+      "since": 1990,
+      "weight": 3.5,
+      "arms": 0,
+      "size": {
+        "value": 43,
+        "unit": "seats of 407",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        4,
+        3,
+        6,
+        71
+      ]
+    },
+    {
+      "id": "DZA:bina",
+      "name": "National Construction Movement (El Bina)",
+      "short": "El Bina",
+      "kind": "party",
+      "base": "Islamist voters who prefer to support the government from inside",
+      "aim": "Replace the MSP as the partner of the state among Islamists",
+      "status": "40 seats in July 2026 and fourth party in the local elections; it denounces the Kabyle independence movement.",
+      "since": 2013,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 40,
+        "unit": "seats of 407",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        3,
+        14,
+        70
+      ]
+    },
+    {
+      "id": "DZA:ffs",
+      "name": "Front of Socialist Forces (FFS)",
+      "short": "FFS",
+      "kind": "party",
+      "base": "Kabylia and left-wing families of Algiers; the oldest opposition party",
+      "aim": "A democratic, plural republic, with Kabylia inside it",
+      "status": "Back in parliament with 12 seats after sitting out 2021. It condemned the declaration of Kabyle independence.",
+      "since": 1963,
+      "weight": 2.5,
+      "arms": 0,
+      "size": {
+        "value": 12,
+        "unit": "seats of 407",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        4,
+        14,
+        64
+      ]
+    },
+    {
+      "id": "DZA:rcd",
+      "name": "Rally for Culture and Democracy (RCD)",
+      "short": "RCD",
+      "kind": "party",
+      "base": "Secular and Amazigh voters of Tizi Ouzou, Béjaïa and Algiers",
+      "aim": "Secular democracy, equality in the family code and room for the regions",
+      "status": "Four seats and 309 local councillors in 2026 after boycotting in 2021. It has restated its attachment to the unity of the country. Local authorities refused it a meeting in Algiers and its summer camp in 2025.",
+      "since": 1989,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 4,
+        "unit": "seats of 407",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        3,
+        15,
+        64
+      ]
+    },
+    {
+      "id": "DZA:hirak",
+      "name": "Hirak networks",
+      "short": "Hirak",
+      "kind": "movement",
+      "base": "Those who marched from 2019 for “a civilian state, not a military one”, and activists in the diaspora",
+      "aim": "A government chosen by voters, with the army out of politics and detainees released",
+      "status": "Off the street since 2021. The online slogan “Manich Radi” (I am not satisfied) of December 2024 was met with at least 23 convictions by the next April, Amnesty says.",
+      "since": 2019,
+      "weight": 3.5,
+      "arms": 0,
+      "size": {
+        "value": 3000000,
+        "unit": "marchers on 1 March, unofficial estimate",
+        "year": 2019,
+        "source": 27
+      },
+      "sources": [
+        27,
+        15,
+        1,
+        66
+      ]
+    },
+    {
+      "id": "DZA:mak",
+      "name": "Movement for the Self-Determination of Kabylia (MAK)",
+      "short": "MAK",
+      "kind": "movement",
+      "base": "Kabyle independence activists, mostly in France and North America, with little presence inside Algeria",
+      "aim": "An independent Kabylia, by means it calls peaceful",
+      "status": "Classed as terrorist by Algiers since 2021, a charge it denies. It proclaimed a “Federal Republic of Kabylia” in Paris on 14 December 2025; no state is reported to have recognised it.",
+      "since": 2001,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "DZA:aqim",
+      "name": "Al-Qaeda in the Islamic Maghreb and remaining cells",
+      "short": "AQIM",
+      "kind": "armed group",
+      "base": "Small bands in the mountains of the north and on the Tunisian border, survivors of the war of the 1990s",
+      "aim": "Overthrow the state and replace it with its own version of Islamic rule",
+      "status": "Hunted. A defence ministry tally published on 1 February 2026 gave 21 militants killed and 38 surrendered; a clash at Tébessa in March killed seven more and three soldiers. Nobody claimed the double suicide bombing at Blida in April. Its Sahara branch joined JNIM in 2017.",
+      "since": 2007,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        24,
+        22,
+        23,
+        60
+      ]
+    },
+    {
+      "id": "DZA:fis",
+      "name": "Heirs of the dissolved Islamic Salvation Front (FIS)",
+      "short": "Heirs of the FIS",
+      "kind": "movement",
+      "base": "Former cadres of the party that was winning the election of 1991 when the army stopped it",
+      "aim": "Return to political life and freedom for the prisoners of the 1990s",
+      "status": "Banned since 1992. A court sentenced 20 people to between two years and life in June 2025 for a statement in its name.",
+      "since": 1989,
+      "weight": 1,
+      "arms": 0,
+      "size": {
+        "value": 20,
+        "unit": "people convicted over one statement",
+        "year": 2025,
+        "source": 15
+      },
+      "sources": [
+        26,
+        15
+      ]
+    },
+    {
+      "id": "DZA:cnapeste",
+      "name": "CNAPESTE teachers’ union",
+      "short": "CNAPESTE",
+      "kind": "union or business",
+      "base": "Secondary and technical teachers; the best known of the independent unions",
+      "aim": "Pay, pensions and the right to strike outside the official union",
+      "status": "Fighting for its life: the labour ministry asked a court on 9 March 2026 to dissolve it. Two of its leaders spent more than a year under judicial control.",
+      "since": 2007,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        16,
+        15
+      ]
+    },
+    {
+      "id": "DZA:hauliers",
+      "name": "SNTT taxi union and private hauliers",
+      "short": "Hauliers",
+      "kind": "union or business",
+      "base": "Taxi owners, bus operators and lorry drivers across the provinces",
+      "aim": "Higher fares, cheaper spare parts and a softer traffic code",
+      "status": "Taxis stopped for two days, private buses and lorries for about a week, in January 2026 over fuel prices and a severe traffic code. They won a fare rise and a promise to revise the code.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        19,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "DZA:sonatrach",
+      "name": "Sonatrach",
+      "short": "Sonatrach",
+      "kind": "union or business",
+      "base": "The state oil and gas company that pays for much of the budget",
+      "aim": "Find new gas faster than Algerians burn the old",
+      "status": "Drilling at Kafra in Niger, building the trans-Saharan pipeline and negotiating shale gas with ExxonMobil and Chevron.",
+      "since": 1963,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 78.42,
+        "unit": "billion m³ of Algerian gas produced, January to September",
+        "year": 2026,
+        "source": 38
+      },
+      "sources": [
+        11,
+        39,
+        32,
+        38
+      ]
+    },
+    {
+      "id": "DZA:cnddc",
+      "name": "National Committee for the Defence of the Rights of the Unemployed (CNDDC) and southern collectives",
+      "short": "Southern collectives",
+      "kind": "community organisation",
+      "base": "Jobless graduates of Ouargla and residents of In Salah who live beside the wells",
+      "aim": "Local hiring, public services and a veto on fracking over their water",
+      "status": "It filled the squares of Ouargla in 2013 and In Salah in 2015. We found no large action by it in 2025 or 2026, but the shale it stopped is back on the table.",
+      "since": 2011,
+      "weight": 1.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        28,
+        29
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "DZA:pouvoir",
+      "title": "The rulers and the Hirak: who chooses the government",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The presidency, the army command and the parties of the majority",
+          "actors": [
+            "DZA:presidency",
+            "DZA:anp",
+            "DZA:fln",
+            "DZA:rnd",
+            "DZA:moustakbal",
+            "DZA:bina"
+          ]
+        },
+        {
+          "name": "Hirak networks and the democratic opposition",
+          "actors": [
+            "DZA:hirak",
+            "DZA:ffs",
+            "DZA:rcd"
+          ]
+        }
+      ],
+      "about": "In 2019 millions marched each Friday until the army told a president to go, then kept marching because the army stayed. The street has been closed since 2021 and dissent now shows as absence: turnout was 21 percent in the parliamentary vote of July 2026, with more than 900,000 spoilt ballots, and 35 percent in the local vote of November. A law of April 2026 can dissolve a party that boycotts two elections in a row, and the parties that boycotted in 2021 are back on the ballot, with few seats.",
+      "regions": [
+        "Algiers",
+        "Bordj Bou Arréridj",
+        "Kherrata and Béjaïa",
+        "Oran",
+        "Constantine",
+        "Paris and the diaspora"
+      ],
+      "since": 1988,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1988,
+          "what": "Young people took over the streets in October. The state counted 159 dead, others about 500, and the constitution was changed to allow several parties.",
+          "source": 68
+        },
+        {
+          "year": 1992,
+          "what": "The army cancelled the election the Islamic Salvation Front was winning and forced the president to resign.",
+          "source": 25
+        },
+        {
+          "year": 2019,
+          "what": "Peaceful Friday marches against a fifth term led the army to insist that President Bouteflika resign, on 2 April.",
+          "source": 27
+        },
+        {
+          "year": 2021,
+          "what": "Marches resumed in February for the second anniversary and had ended by May.",
+          "source": 27
+        }
+      ],
+      "triggers": [
+        "The choice of a successor in 2029 made without a real contest",
+        "A change to the two-term limit",
+        "A death in custody of a known detainee",
+        "A price shock that brings strikers and activists to the same square"
+      ],
+      "restraints": [
+        "Memory of the 1990s, which every family invokes against disorder",
+        "Subsidies, wages and housing paid from gas",
+        "A peaceful tradition: the Hirak never took up arms",
+        "Prosecutions that empty the opposition of its organisers"
+      ],
+      "settlement": "An election that a candidate not chosen by the army can win, detainees freed, and a law that ends the army’s say in appointments.",
+      "rupture": "Millions back in the street on a Friday, orders to fire refused by some units, and an army that takes power in its own name.",
+      "share": 0.3,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.28,
+            "repress": 0.37,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.58,
+            "bargain": 0.22,
+            "settle": 0.13,
+            "split": 0.07
+          },
+          "because": "It sacrificed Bouteflika in 2019 to save the system, then jailed activists, and in December 2026 invited the parties to talks on local democracy."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.68,
+            "bargain": 0.2,
+            "protest": 0.12
+          },
+          "high": {
+            "protest": 0.73,
+            "campaign": 0.15,
+            "bargain": 0.1,
+            "split": 0.02
+          },
+          "because": "The marches of 2019 to 2021 were weekly and peaceful, and the FFS and RCD went back to the ballot in 2026 rather than underground."
+        }
+      ],
+      "sources": [
+        0,
+        3,
+        4,
+        2,
+        1,
+        15,
+        27,
+        7,
+        66
+      ]
+    },
+    {
+      "id": "DZA:clans",
+      "title": "The generals, the services and the succession of 2029",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The presidency and the army chief of staff",
+          "actors": [
+            "DZA:presidency",
+            "DZA:anp"
+          ]
+        },
+        {
+          "name": "Rival networks in the intelligence and gendarmerie commands",
+          "actors": [
+            "DZA:services"
+          ]
+        }
+      ],
+      "about": "Presidents are elected in Algeria, but officers have often decided who may be. Heads of intelligence, army security and the gendarmerie have been replaced again and again since 2019, and several sit in the military prison of Blida according to the Moroccan site Le360. The president’s last allowed term ends in 2029 and nobody has said how the next one will be picked.",
+      "regions": [
+        "Algiers",
+        "Blida",
+        "The military regions"
+      ],
+      "since": 1992,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1992,
+          "what": "The army forced President Chadli Bendjedid out and brought back an exile to preside; he was assassinated by a bodyguard six months later.",
+          "source": 25
+        },
+        {
+          "year": 1998,
+          "what": "President Zéroual, a general, surprised the country by announcing that he would leave early.",
+          "source": 25
+        },
+        {
+          "year": 2019,
+          "what": "The chief of staff turned on President Bouteflika; within weeks the president’s brother and other power-brokers were under arrest.",
+          "source": 27
+        },
+        {
+          "year": 2026,
+          "what": "The head of army security, the commander of the Algiers region and the head of the gendarmerie were replaced within two weeks.",
+          "source": 8
+        }
+      ],
+      "triggers": [
+        "A president incapacitated before 2029",
+        "Two candidates backed by two groups of officers",
+        "Arrest of a serving commander",
+        "Losses in the Sahel that need someone to blame"
+      ],
+      "restraints": [
+        "Officers share an interest in keeping their quarrels indoors",
+        "A large and regularly paid army",
+        "Hostile relations with Morocco, which make open division costly"
+      ],
+      "settlement": "A succession agreed inside the high command and accepted at the polls, with a civilian minister of defence and an end to trials of predecessors.",
+      "rupture": "A night of arrests that goes wrong, armoured vehicles around the palace, and two communiqués from two headquarters.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.45,
+            "bargain": 0.37,
+            "settle": 0.13,
+            "split": 0.05
+          },
+          "high": {
+            "repress": 0.45,
+            "split": 0.27,
+            "bargain": 0.18,
+            "settle": 0.1
+          },
+          "because": "It has settled doubts by dismissal and trial, more than twenty times at the head of the services and police since 2019 by Le360’s count."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.6,
+            "split": 0.25,
+            "campaign": 0.15
+          },
+          "high": {
+            "split": 0.47,
+            "bargain": 0.28,
+            "settle": 0.12,
+            "arm": 0.09,
+            "fight": 0.04
+          },
+          "because": "Ousted chiefs have fled abroad or gone to prison without a shot; networks survive them and wait for the next change."
+        }
+      ],
+      "sources": [
+        8,
+        67,
+        1,
+        47,
+        25,
+        27
+      ]
+    },
+    {
+      "id": "DZA:kabylia",
+      "title": "Kabylia: a language, an autonomy or a state",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The state and the parties that guard national unity",
+          "actors": [
+            "DZA:presidency",
+            "DZA:anp",
+            "DZA:services",
+            "DZA:fln",
+            "DZA:bina"
+          ]
+        },
+        {
+          "name": "The independence movement",
+          "actors": [
+            "DZA:mak"
+          ]
+        },
+        {
+          "name": "Kabyle-based parties that want rights inside Algeria",
+          "actors": [
+            "DZA:ffs",
+            "DZA:rcd"
+          ]
+        }
+      ],
+      "about": "Tamazight has been an official language since 2016, but Kabylia remembers the dead of 2001. It all but refused to vote in 2021; in 2026 it turned out little, about 15 to 17 percent, yet more than Algiers did. The MAK moved from autonomy to independence and proclaimed a republic from Paris in December 2025; in Béjaïa people hung out the national flag. The state answers with terrorism law, including at least ten death sentences after trials that Amnesty calls unfair. The two main parties rooted in the region hold to the unity of the country and ask for more democracy inside it.",
+      "regions": [
+        "Tizi Ouzou",
+        "Béjaïa",
+        "Bouira",
+        "Paris"
+      ],
+      "since": 1980,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Morocco",
+          "iso3": "MAR",
+          "side": 1,
+          "how": "Algiers accused Rabat of supporting the MAK and gave it as a reason for breaking relations in 2021.",
+          "source": 33
+        },
+        {
+          "who": "United Arab Emirates",
+          "iso3": "ARE",
+          "side": 1,
+          "how": "Accused by Algiers of funding the MAK when it cut relations in 2026; no evidence was published.",
+          "source": 13
+        },
+        {
+          "who": "Some members of the Israeli parliament",
+          "iso3": "ISR",
+          "side": 1,
+          "how": "Spoke for the Kabyle cause in early 2026 and proposed studying recognition; the Israeli government has not recognised it.",
+          "source": 13
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1980,
+          "what": "The Berber Spring: the army was sent to restore order in Kabylia.",
+          "source": 30
+        },
+        {
+          "year": 2001,
+          "what": "The Black Spring: 128 people died when protests in Kabylia met gunfire.",
+          "source": 13
+        },
+        {
+          "year": 2021,
+          "what": "Algiers classed the MAK as terrorist, blamed it for the summer fires and the murder of Djamel Ben Ismaïl, and later convicted five members in absentia, its leader among them. The MAK denies any violence.",
+          "source": 13
+        },
+        {
+          "year": 2025,
+          "what": "The MAK proclaimed the independence of Kabylia at a ceremony in Paris; rallies in Béjaïa opposed it.",
+          "source": 14
+        }
+      ],
+      "triggers": [
+        "Execution of a prisoner condemned for links with the MAK",
+        "A foreign state that recognises the proclaimed republic",
+        "Deaths of demonstrators at the hands of the gendarmerie",
+        "Another summer of deadly fires, now that arson “against national unity” carries the death penalty"
+      ],
+      "restraints": [
+        "The FFS, the RCD and many local associations reject secession",
+        "Kabyle families live and work in Algiers and across the country",
+        "Official status for the language gives moderates something to defend",
+        "The MAK has little organisation on the ground"
+      ],
+      "settlement": "Elected regional assemblies for all of Algeria, Tamazight in school and in court, and an amnesty for those jailed for opinions.",
+      "rupture": "A second Black Spring that the parties cannot contain, gendarmerie posts burnt, and the first armed group to claim the flag.",
+      "share": 0.17,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.45,
+            "campaign": 0.2,
+            "bargain": 0.25,
+            "settle": 0.1
+          },
+          "high": {
+            "repress": 0.7,
+            "bargain": 0.15,
+            "settle": 0.08,
+            "fight": 0.07
+          },
+          "because": "It answered 2001 first with bullets and then with recognition of the language, in 2002 and 2016; since 2021 it has used terrorism charges and mass arrests."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.85,
+            "protest": 0.1,
+            "split": 0.05
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.35,
+            "split": 0.08,
+            "arm": 0.07
+          },
+          "because": "It hardened from autonomy to independence but works by ceremonies, lobbying and marches abroad; Algiers alleges arms plots, which it denies."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.35,
+            "protest": 0.05
+          },
+          "high": {
+            "protest": 0.4,
+            "bargain": 0.3,
+            "campaign": 0.25,
+            "settle": 0.05
+          },
+          "because": "The FFS condemned the proclamation in Paris, and both parties sit in parliament and in town halls after 2026."
+        }
+      ],
+      "sources": [
+        13,
+        14,
+        50,
+        45,
+        0,
+        30,
+        64,
+        65,
+        63,
+        57,
+        59
+      ]
+    },
+    {
+      "id": "DZA:islamists",
+      "title": "The state, the last armed Islamists and the ghost of the FIS",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The state, with the legal Islamist parties inside parliament",
+          "actors": [
+            "DZA:presidency",
+            "DZA:anp",
+            "DZA:services",
+            "DZA:msp",
+            "DZA:bina"
+          ]
+        },
+        {
+          "name": "Al-Qaeda in the Islamic Maghreb and remaining cells",
+          "actors": [
+            "DZA:aqim"
+          ]
+        },
+        {
+          "name": "Heirs of the banned FIS",
+          "actors": [
+            "DZA:fis"
+          ]
+        }
+      ],
+      "about": "The war that followed the cancelled election of 1991 killed about 150,000 people by the usual count and ended with an amnesty, not a reckoning. Small bands still live in the mountains and on the Tunisian border, and the army regularly announces arrests, surrenders and deaths. In April 2026, on the first day of a visit by the Pope, two suicide bombers died near a police station and a sports complex in Blida; nobody claimed the attack. The wider danger is to the south, where groups allied to al-Qaeda control ground in Mali. Former FIS members who only want to speak are treated as a security matter.",
+      "regions": [
+        "Aïn Defla and the Ouarsenis",
+        "Blida",
+        "Tébessa",
+        "Jijel and Skikda",
+        "The borders with Mali, Niger and Libya"
+      ],
+      "since": 1992,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1992,
+          "what": "Civil war between the state and several Islamist armed groups, until 2002.",
+          "source": 25
+        },
+        {
+          "year": 2005,
+          "what": "A Charter for Peace and Reconciliation offered amnesty; armed groups kept up sporadic attacks.",
+          "source": 22
+        },
+        {
+          "year": 2013,
+          "what": "A splinter group of al-Qaeda seized the In Amenas gas plant and its workers.",
+          "source": 24
+        },
+        {
+          "year": 2026,
+          "what": "Seven militants and three soldiers were killed in an operation at Tébessa in March.",
+          "source": 23
+        },
+        {
+          "year": 2026,
+          "what": "Two suicide bombers blew themselves up in Blida on 13 April while the Pope was in Algiers. Only they died; the attack was not claimed.",
+          "source": 60
+        }
+      ],
+      "triggers": [
+        "A jihadist victory in northern Mali or Niger that opens the southern border",
+        "An attack on a gas plant or on the troops in Niger",
+        "Return of fighters from the Sahel",
+        "A legal Islamist party shut out of elections"
+      ],
+      "restraints": [
+        "Memory of the massacres, which left armed Islamism with almost no public support",
+        "A standing offer of surrender without prison for many",
+        "Two large legal Islamist parties with 83 seats between them",
+        "A very large security force"
+      ],
+      "settlement": "The last bands surrender, the files of the disappeared are opened and former FIS members get their civil rights back.",
+      "rupture": "A front that runs from the Malian border to the gas fields, and bombings in the northern cities that no longer fail.",
+      "share": 0.18,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.45,
+            "fight": 0.27,
+            "settle": 0.18,
+            "bargain": 0.1
+          },
+          "high": {
+            "fight": 0.45,
+            "repress": 0.42,
+            "settle": 0.13
+          },
+          "because": "It hunts the bands all year, takes in those who “repent”, and jailed 20 people in 2025 for one statement about the 1990s."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.4,
+            "fight": 0.35,
+            "settle": 0.15,
+            "split": 0.1
+          },
+          "high": {
+            "fight": 0.65,
+            "arm": 0.25,
+            "split": 0.05,
+            "settle": 0.05
+          },
+          "because": "From the GIA to the GSPC to AQIM each remnant has fought on, moved south for money and arms, and lost men to amnesty."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.75,
+            "bargain": 0.25
+          },
+          "high": {
+            "campaign": 0.5,
+            "bargain": 0.2,
+            "protest": 0.22,
+            "split": 0.08
+          },
+          "because": "Since the armed wing dissolved in 2000 its former cadres have issued statements and asked for pardons."
+        }
+      ],
+      "sources": [
+        25,
+        22,
+        23,
+        24,
+        26,
+        15,
+        11,
+        60
+      ]
+    },
+    {
+      "id": "DZA:bread",
+      "title": "Bread, petrol and pay: who bears the cost when the gas money shrinks",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The government and the hydrocarbon state",
+          "actors": [
+            "DZA:presidency",
+            "DZA:sonatrach",
+            "DZA:fln",
+            "DZA:rnd"
+          ]
+        },
+        {
+          "name": "Independent unions and hauliers",
+          "actors": [
+            "DZA:cnapeste",
+            "DZA:hauliers"
+          ]
+        }
+      ],
+      "about": "Cheap bread, fuel and electricity are the oldest contract between the state and its citizens. A quiet rise in pump prices on 1 January 2026 and a harsh traffic code stopped taxis for two days and private buses and lorries for about a week; food prices caused fights in markets during Ramadan. The IMF sees debt rising from 52 percent of GDP in 2025 to 79 percent in 2031 and advises cutting energy subsidies. The budget for 2027 raises wages instead.",
+      "regions": [
+        "Algiers",
+        "Béjaïa",
+        "Oran",
+        "The high plateaus"
+      ],
+      "since": 1988,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1988,
+          "what": "Falling oil prices, shortages and unemployment ended in the October riots.",
+          "source": 25
+        },
+        {
+          "year": 1994,
+          "what": "The government rescheduled its debt after negotiations with the IMF.",
+          "source": 25
+        },
+        {
+          "year": 2025,
+          "what": "Teachers, students and doctors struck in January and February; the teachers’ strike was declared unlawful.",
+          "source": 15
+        },
+        {
+          "year": 2026,
+          "what": "Taxi drivers and hauliers stopped work over fuel prices and the traffic code. The taxi union went back after two days with higher fares.",
+          "source": 19
+        }
+      ],
+      "triggers": [
+        "Two years of oil below the price the budget needs",
+        "Reserves under four months of imports",
+        "A cut in bread or fuel subsidies without compensation",
+        "Dissolution of a national union"
+      ],
+      "restraints": [
+        "Wage and pension rises paid each time the street stirs",
+        "Very little foreign debt so far",
+        "Strikes splinter by trade",
+        "Prosecution of union leaders"
+      ],
+      "settlement": "Subsidies replaced by payments to poorer households, free unions at the table and a tax base outside oil and gas.",
+      "rupture": "A devaluation, empty shelves and a general strike that begins in the ports and reaches the refineries.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "repress": 0.27,
+            "settle": 0.18,
+            "campaign": 0.1
+          },
+          "high": {
+            "bargain": 0.35,
+            "repress": 0.42,
+            "settle": 0.23
+          },
+          "because": "In January 2026 it threatened, then raised fares and promised to revise the code; with teachers it went to court."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.3,
+            "protest": 0.3
+          },
+          "high": {
+            "protest": 0.72,
+            "bargain": 0.2,
+            "settle": 0.08
+          },
+          "because": "Hauliers and teachers strike by trade and go back to work when the ministry signs something."
+        }
+      ],
+      "sources": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        0,
+        16,
+        15
+      ]
+    },
+    {
+      "id": "DZA:south",
+      "title": "The Saharan south and the wells it looks at",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The state, Sonatrach and their foreign partners",
+          "actors": [
+            "DZA:presidency",
+            "DZA:sonatrach",
+            "DZA:anp"
+          ]
+        },
+        {
+          "name": "Southern committees of the unemployed and against fracking",
+          "actors": [
+            "DZA:cnddc"
+          ]
+        }
+      ],
+      "about": "More than four fifths of the territory and most of the oil and gas lie in the south, where few Algerians live and many say the jobs go to northerners. In 2015 In Salah stopped a shale test that threatened, its people said, the water under the oases. Now the state negotiates shale with American companies, sends soldiers into Niger and builds a railway to Tamanrasset. In the M’Zab, quarrels between Mozabite and Chaamba neighbourhoods over land turned deadly in 2013 to 2015 and have been quiet since the army came.",
+      "regions": [
+        "Ouargla",
+        "In Salah",
+        "Ghardaïa and the M’Zab",
+        "Tamanrasset",
+        "Adrar",
+        "Bordj Badji Mokhtar"
+      ],
+      "since": 2011,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2013,
+          "what": "Thousands of unemployed demonstrated in Ouargla; clashes between Tuareg and Arab groups in Bordj Badji Mokhtar killed 15.",
+          "source": 28
+        },
+        {
+          "year": 2015,
+          "what": "In Salah occupied its main square against shale gas, and the drilling stopped.",
+          "source": 29
+        },
+        {
+          "year": 2015,
+          "what": "More than 20 people were killed in Ghardaïa province in July; the army took charge of security.",
+          "source": 30
+        }
+      ],
+      "triggers": [
+        "The first commercial shale well near In Salah",
+        "A list of hires at Hassi Messaoud with no local names",
+        "War in northern Mali spilling into the border towns",
+        "An oasis whose wells turn salty"
+      ],
+      "restraints": [
+        "Small, scattered towns far from each other",
+        "New provinces, seats and public jobs in the south",
+        "Protest leaders who insist on national unity",
+        "The army’s bases along the borders"
+      ],
+      "settlement": "A share of gas income fixed by law for producing provinces, local hiring and a public vote before any fracking.",
+      "rupture": "Blocked wells and pipelines, shots at a checkpoint, and armed groups from across the border offering their help.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.2,
+            "repress": 0.2,
+            "settle": 0.15
+          },
+          "high": {
+            "repress": 0.45,
+            "bargain": 0.3,
+            "settle": 0.2,
+            "fight": 0.05
+          },
+          "because": "It has answered the south with a mix of jobs, promises and arrests, paused the wells of In Salah and sent the army to Ghardaïa."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.25,
+            "protest": 0.15
+          },
+          "high": {
+            "protest": 0.72,
+            "bargain": 0.15,
+            "campaign": 0.08,
+            "split": 0.05
+          },
+          "because": "Sit-ins and marches in 2013 and 2015 stayed peaceful and wrapped themselves in the national flag."
+        }
+      ],
+      "sources": [
+        28,
+        29,
+        30,
+        32,
+        31,
+        41,
+        9
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "MAR",
+      "about": "Western Sahara, a land border closed since 1994 and relations broken since 2021. Algiers accuses Rabat of helping the MAK; Rabat accuses Algiers of keeping the Polisario war alive. American-led talks in early 2026 brought no settlement, and the UN mission that had watched the ceasefire since 1991 ended on 1 November.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 62
+    },
+    {
+      "iso3": "ARE",
+      "about": "Algiers cut relations on 10 September 2026 over “provocative and hostile acts” it did not detail; the two differ over Israel, Western Sahara and Emirati influence in the Sahel. The Emirates deny feeding the region’s conflicts.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 12
+    },
+    {
+      "iso3": "MLI",
+      "about": "Algeria shot down a Malian drone in 2025, on its own side of the border by its account and on Mali’s by Bamako’s, and ambassadors left. They were sent back and the airspace reopened in July 2026, but the war in northern Mali is at the border.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 61
+    },
+    {
+      "iso3": "FRA",
+      "about": "Colonial memory, visas, expulsions and the 1968 agreement. Security cooperation resumed in 2026 after two years of crisis; the French election of 2027 could reopen it.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 36
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.9,
+    "coup": 1.3,
+    "autocracy": 1.2,
+    "growth": 0.85,
+    "because": "The memory of the 1990s and a very large security force make a new civil war less likely than the record suggests, although jihadist groups hold ground across the southern border. Officers have removed or blocked presidents in 1992 and 2019, command posts change hands constantly and the succession of 2029 is open, so the risk of a coup is higher. Rules on parties, unions and speech have tightened since 2021. The IMF expects growth to slow to about 3 percent as debt rises and gas exports shrink."
+  },
+  "economy": {
+    "engines": [
+      "Pipeline and liquefied gas for Europe",
+      "Public works: railways, desalination and housing",
+      "Iron ore, phosphates and steel",
+      "Solar power on the high plateaus and in the Sahara"
+    ],
+    "weakSpots": [
+      "Hydrocarbons bring most export income while home demand for gas grows faster than output",
+      "A deficit near 10 percent of GDP and falling reserves",
+      "Subsidies that are hard to target and harder to cut",
+      "Youth unemployment near 30 percent and deadly departures by sea",
+      "About 287 m³ of water per person a year"
+    ]
+  },
+  "threads": [
+    {
+      "id": "DZA:execution",
+      "title": "The first execution since 1993",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "Algeria carried out its first execution in more than thirty years",
+      "aside": "The moratorium had never been written into law, and so there was nothing to repeal.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.4,
+      "needs": [
+        "autocracy"
+      ],
+      "stops": [
+        "democracy"
+      ],
+      "today": "No one has been executed since 1993. In September 2026 the president asked for sentences to be carried out; a law in force since 13 October extended the penalty to arson and child abduction, and Algeria abstained in December on the UN moratorium it had backed in 2024. About a thousand people are under sentence of death.",
+      "sources": [
+        57,
+        58,
+        59,
+        53
+      ]
+    },
+    {
+      "id": "DZA:accord-1968",
+      "title": "The 1968 agreement with France ends",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Paris and Algiers buried the agreement that had set the rules for Algerians in France",
+      "aside": "Each capital had by then explained at length that the agreement mainly benefited the other.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "The agreement of 27 December 1968 sets the residence rules of Algerians in France. Several French candidates for 2027 promise to end it; Algiers says it will not change it.",
+      "sources": [
+        35,
+        36
+      ]
+    },
+    {
+      "id": "DZA:niger-return",
+      "title": "The soldiers come home from Niger",
+      "kind": "conflict",
+      "tone": "neutral",
+      "headline": "The last Algerian soldiers left northern Niger",
+      "aside": "Parliament had approved the mission without being told how many, where or until when, so nobody could say it had overrun.",
+      "earliest": 2028,
+      "latest": 2040,
+      "chance": 0.65,
+      "needs": [],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "In October 2026 parliament approved Algeria’s first deployment abroad since 1973, to guard Sonatrach’s Kafra oilfield and convoys in Niger.",
+      "sources": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "DZA:tamanrasset-train",
+      "title": "A train from Algiers to Tamanrasset",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first passenger train from Algiers pulled into Tamanrasset",
+      "aside": "The original deadline, the end of 2028, was displayed in the station as part of the heritage collection.",
+      "earliest": 2029,
+      "latest": 2041,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "today": "In October 2026 the president ordered the Laghouat–El Menia–In Salah–Tamanrasset sections launched at once and the line finished by the end of 2028.",
+      "sources": [
+        41,
+        42
+      ]
+    },
+    {
+      "id": "DZA:imf-return",
+      "title": "A loan from the IMF",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Algeria signed for an IMF loan as its reserves ran down",
+      "aside": "The government called it a partnership. The Fund’s own press release used the word loan eleven times.",
+      "earliest": 2029,
+      "latest": 2043,
+      "chance": 0.4,
+      "needs": [
+        "slump"
+      ],
+      "stops": [
+        "rich"
+      ],
+      "today": "The IMF projects public debt rising from 52 percent of GDP in 2025 to 79 percent in 2031 and reserves falling from 51 to about 20 billion dollars in 2030. Algeria last rescheduled its debt in 1994.",
+      "sources": [
+        20,
+        25
+      ]
+    },
+    {
+      "id": "DZA:knockout",
+      "title": "A World Cup knockout match won at last",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Algeria won a World Cup knockout match for the first time",
+      "aside": "The federation ordered a report on what had gone right, a kind of report it had no template for.",
+      "earliest": 2030,
+      "latest": 2046,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "Algeria reached the round of 32 in 2026 and lost 2–0 to Switzerland in Vancouver; it has never won a knockout match at a World Cup.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "DZA:sea-water",
+      "title": "The north drinks the sea",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Most of the country’s drinking water now came from the sea",
+      "aside": "The dams, freed of their duties, became popular for picnics.",
+      "earliest": 2031,
+      "latest": 2043,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "Desalination plants, 16 or 19 of them depending on who counts, cover about 42 percent of drinking water. The goal is 60 percent by 2030.",
+      "sources": [
+        44,
+        43
+      ]
+    },
+    {
+      "id": "DZA:cup-of-nations",
+      "title": "Algeria hosts the Africa Cup again",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Algeria hosted the Africa Cup of Nations, and Morocco’s team landed in Oran",
+      "aside": "The apology demanded from the confederation in 2026 was never located, but both sides agreed to remember having seen it.",
+      "earliest": 2031,
+      "latest": 2050,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "cycle": "Africa Cup of Nations",
+      "prize": "host of the Africa Cup of Nations",
+      "today": "With seven approved stadiums and no bidder for 2028, the president said in December 2026 that Algeria would host nothing until the confederation answers for a past slight.",
+      "sources": [
+        54,
+        33
+      ]
+    },
+    {
+      "id": "DZA:sahara-pipeline",
+      "title": "Nigerian gas reaches Hassi R’Mel",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "Nigerian gas crossed the Sahara and reached the Algerian network",
+      "aside": "It arrived in time to be useful to Algerian air conditioners, Europe having made other arrangements.",
+      "earliest": 2032,
+      "latest": 2047,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "neighbourWar",
+        "oilDecline"
+      ],
+      "today": "Algeria began its section of the 4,128 km trans-Saharan pipeline in June 2026; Niger’s section is due to start in 2027 and the investment decision is not taken.",
+      "sources": [
+        39,
+        40,
+        11
+      ]
+    },
+    {
+      "id": "DZA:test-sites",
+      "title": "The nuclear test sites are cleaned",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "French and Algerian teams finished cleaning the nuclear test sites of the Sahara",
+      "aside": "The maps had been classified, then lost, then found in the file marked classified.",
+      "earliest": 2034,
+      "latest": 2060,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "A law of May 2026 demands that France decontaminate the sites of its nuclear explosions, hand over the maps and compensate victims.",
+      "sources": [
+        37
+      ]
+    },
+    {
+      "id": "DZA:english-doctors",
+      "title": "English replaces French in the lecture halls",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Algiers graduated its first doctors taught entirely in English",
+      "aside": "Their patients went on describing symptoms in Darija, with the names of the medicines in French.",
+      "earliest": 2032,
+      "latest": 2050,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "From September 2026 eight-year-olds learn English before French, and faculties of medicine and science have begun to switch.",
+      "sources": [
+        45
+      ]
+    },
+    {
+      "id": "DZA:moroccan-border",
+      "title": "The border with Morocco reopens",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The land border with Morocco reopened, and families crossed on foot at Zouj Beghal",
+      "aside": "Officials on both sides had kept the keys polished since 1994 and disagreed on which way the gate opened.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "The land border has been closed since 1994 and relations have been broken since August 2021, over Western Sahara and mutual accusations. The UN mission that watched the ceasefire there ended on 1 November 2026.",
+      "sources": [
+        33,
+        62
+      ]
+    },
+    {
+      "id": "DZA:tindouf-camps",
+      "title": "The camps of Tindouf empty",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The last Sahrawi refugee camp near Tindouf closed",
+      "aside": "Three generations had been registered there as temporary.",
+      "earliest": 2036,
+      "latest": 2068,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "Algeria hosts more than 170,000 Sahrawi refugees. American-led talks in early 2026 did not settle who is sovereign, and the UN mission set up in 1991 to prepare a referendum closed on 1 November after a Russian veto of the American draft.",
+      "sources": [
+        45,
+        34,
+        62
+      ]
+    },
+    {
+      "id": "DZA:gara-djebilet",
+      "title": "Gara Djebilet at full capacity",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Gara Djebilet shipped fifty million tonnes of iron ore in a single year",
+      "aside": "The deposit had been called the project of the century in two of them.",
+      "earliest": 2038,
+      "latest": 2058,
+      "chance": 0.27,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "A 950 km railway to the Gara Djebilet mine opened in February 2026; the plan is to go from 3 million tonnes in 2026 to 50 million a year by 2040.",
+      "sources": [
+        42
+      ]
+    },
+    {
+      "id": "DZA:marriage-guardian",
+      "title": "A woman marries without a guardian",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The family code dropped the marriage guardian",
+      "aside": "At the first wedding under the new text the bride signed for herself, and her father, out of habit, asked where to sign.",
+      "earliest": 2036,
+      "latest": 2066,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Article 11 of the family code still requires a male guardian at a woman’s wedding, although Algeria lifted its reservation on freedom of movement in the UN women’s convention in August 2025.",
+      "sources": [
+        52,
+        15
+      ]
+    },
+    {
+      "id": "DZA:tamazight-everywhere",
+      "title": "Tamazight taught in every province",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Every Algerian school now taught Tamazight",
+      "aside": "The committee on whether to write it in Tifinagh, Latin or Arabic letters asked for one more session.",
+      "earliest": 2038,
+      "latest": 2064,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Tamazight became a national language in 2002, which let schools in Berber-speaking regions teach it officially, and an official language in 2016. About a quarter of the population speaks it.",
+      "sources": [
+        63,
+        45
+      ]
+    },
+    {
+      "id": "DZA:handover",
+      "title": "Handovers become a habit",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "For the second time running, an elected civilian handed the presidency to an elected opponent",
+      "aside": "Commentators complained that the evening lacked suspense, which was the point.",
+      "earliest": 2044,
+      "latest": 2078,
+      "chance": 0.25,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "The constitution allows two terms of five years, a limit removed in 2008 and restored in 2016; the revision of March 2026 left it in place.",
+      "sources": [
+        47,
+        5,
+        63
+      ]
+    },
+    {
+      "id": "DZA:desert-solar",
+      "title": "Saharan sun runs the summer",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Algeria passed its August power peak without burning gas",
+      "aside": "The ministry in charge kept the word hydrocarbons in its name until the stationery ran out.",
+      "earliest": 2045,
+      "latest": 2072,
+      "chance": 0.45,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Gas produces 99 percent of the electricity, and demand hit a record 21.83 gigawatts on 19 August 2026. The plan is 15,000 megawatts of renewables by 2035; the first 3,200 are being built.",
+      "sources": [
+        38,
+        56
+      ]
+    },
+    {
+      "id": "DZA:green-dam",
+      "title": "The Green Dam holds",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Surveyors found the steppe greener than half a century earlier along the Green Dam",
+      "aside": "It had been planted, neglected and relaunched so often that some trees held three founding ceremonies in their rings.",
+      "earliest": 2055,
+      "latest": 2092,
+      "chance": 0.27,
+      "needs": [],
+      "stops": [
+        "warming3",
+        "war"
+      ],
+      "today": "The belt of trees across 13 steppe provinces covers 4.7 million hectares on paper. Its relaunch planted 42,376 hectares between 2023 and 2026.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "DZA:black-decade-files",
+      "title": "The files of the black decade",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The state opened the files of the disappeared of the 1990s",
+      "aside": "For many families the date and the place, read aloud, were what they had asked for from the first day.",
+      "earliest": 2048,
+      "latest": 2085,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The charter of 2005 offered amnesty without inquiry. In July 2025 border police turned back the president of the families of the disappeared at the airport.",
+      "sources": [
+        22,
+        15,
+        25
+      ]
+    },
+    {
+      "id": "DZA:hassi-rmel",
+      "title": "Hassi R’Mel is shut",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "Hassi R’Mel, the gas field that paid for the republic, was closed",
+      "aside": "The national company held a minute of silence, its first in a century of announcing records.",
+      "earliest": 2064,
+      "latest": 2098,
+      "chance": 0.55,
+      "needs": [
+        "oilDecline"
+      ],
+      "stops": [],
+      "today": "Exports of gas fell 3.3 percent in the third quarter of 2026 while Algerians burned over 10 percent more, and shipments of liquefied gas in that quarter were the lowest in 13 years.",
+      "sources": [
+        38,
+        39
+      ]
+    },
+    {
+      "id": "DZA:algiers-taps",
+      "title": "Algiers on water rations",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Algiers went to water rations all year round",
+      "aside": "The leak reports of 2026 were consulted again and found to describe the same pipes.",
+      "earliest": 2056,
+      "latest": 2092,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [
+        "rich"
+      ],
+      "today": "Algeria has about 287 m³ of water per person a year. Taps ran dry in Algiers in the summer of 2026 with dams 60 percent full, and more than a third of the water is lost on the way.",
+      "sources": [
+        43
+      ]
+    },
+    {
+      "id": "DZA:more-graves",
+      "title": "More funerals than births",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "More Algerians died than were born, for the first time in peacetime",
+      "aside": "The maternity ward of Mustapha hospital was converted by the architect who had enlarged it.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.42,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "natural",
+          "under": 0,
+          "first": true
+        }
+      ],
+      "today": "Women have 2.61 children on average, less than half the number of the 1970s, and one Algerian in ten is over 60.",
+      "sources": [
+        46
+      ]
+    },
+    {
+      "id": "DZA:last-boat",
+      "title": "A summer without boats",
+      "kind": "society",
+      "tone": "good",
+      "headline": "For the first summer in decades, no boat left the Algerian coast for the Balearic Islands",
+      "aside": "The rescue associations kept their telephone line open for another year, to be sure.",
+      "earliest": 2064,
+      "latest": 2098,
+      "chance": 0.3,
+      "needs": [
+        "livingWell"
+      ],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "today": "Caminando Fronteras counted 507 people dead or missing between Algeria and the Balearic Islands from January to May 2026, 55 percent more than a year earlier.",
+      "sources": [
+        48
+      ]
+    },
+    {
+      "id": "DZA:casbah",
+      "title": "The Casbah is lived in again",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The Casbah of Algiers had fewer ruins than families for the first time since independence",
+      "aside": "Restoration plans had followed one another for decades; this one began by finding out who owned the houses.",
+      "earliest": 2066,
+      "latest": 2099,
+      "chance": 0.3,
+      "needs": [
+        "livingWell"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Of 1,200 Moorish houses recorded in 1962, about 250 have collapsed, 400 are sealed and only fifty have been restored; most have several private owners.",
+      "sources": [
+        51
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 Algerian parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Algerian_parliamentary_election",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Algeria: country profile",
+      "publisher": "International IDEA, Democracy Tracker",
+      "url": "https://www.idea.int/democracytracker/country/algeria",
+      "date": null
+    },
+    {
+      "title": "Algeria, April 2026: amendments to political parties law enter into force",
+      "publisher": "International IDEA, Democracy Tracker",
+      "url": "https://www.idea.int/democracytracker/report/algeria/april-2026",
+      "date": "2026-04"
+    },
+    {
+      "title": "Élections locales 2026 en Algérie : sept choses à retenir",
+      "publisher": "TSA Algérie",
+      "url": "https://www.tsa-algerie.com/elections-locales-2026-en-algerie-sept-choses-a-retenir/",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Législatives en Algérie : le FLN en tête, percée du RND, le MSP recule",
+      "publisher": "TSA Algérie",
+      "url": "https://www.tsa-algerie.com/legislatives-en-algerie-le-fln-et-le-msp-reculent-percee-du-rnd/",
+      "date": "2026-07-06"
+    },
+    {
+      "title": "Algeria’s “Technical” Constitutional Reform: Between Closing Procedural Gaps and Recalibrating Institutional Balances",
+      "publisher": "ConstitutionNet",
+      "url": "https://constitutionnet.org/news/voices/algeria-reform-closing-procedural-gaps-recalibrating-institutional-balances",
+      "date": "2026"
+    },
+    {
+      "title": "2024 Algerian presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_Algerian_presidential_election",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Dialogue politique : Tebboune réunit les partis ce jeudi au CIC autour de trois dossiers majeurs",
+      "publisher": "Algerie360",
+      "url": "https://www.algerie360.com/tebboune-partis-politiques-cic-dialogue/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Armée algérienne : sept ans de purges sous le tandem Tebboune-Chengriha",
+      "publisher": "Le360 (Morocco)",
+      "url": "https://fr.le360.ma/monde/armee-algerienne-sept-ans-de-purges-sous-le-tandem-tebboune-chengriha-un-commandement-en-lambeaux_4BTSUY6JNNE6HOCMCXUFWSQCHM/",
+      "date": "2026-10"
+    },
+    {
+      "title": "Algeria’s military deployment to Niger: What’s behind the move?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/10/26/algerias-military-deployment-to-niger-whats-behind-the-move",
+      "date": "2026-10-26"
+    },
+    {
+      "title": "Algeria’s Niger deployment comes with serious risks",
+      "publisher": "Al Majalla",
+      "url": "https://en.majalla.com/node/333962/politics/algeria%E2%80%99s-niger-deployment-comes-serious-risks",
+      "date": "2026-11"
+    },
+    {
+      "title": "Algeria Seeks to Regain Influence in the Sahel",
+      "publisher": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/10/14/algeria-sahel-african-politics-security/",
+      "date": "2026-10-14"
+    },
+    {
+      "title": "Algeria cuts diplomatic ties with UAE: What we know",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/9/10/algeria-cuts-diplomatic-ties-with-uae-what-we-know",
+      "date": "2026-09-10"
+    },
+    {
+      "title": "Movement for the Self-Determination of Kabylia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Movement_for_the_Self-Determination_of_Kabylia",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Algeria’s Kabylie Unites against MAK Separatist Project",
+      "publisher": "Asharq Al-Awsat",
+      "url": "https://english.aawsat.com/arab-world/5219237-algeria%E2%80%99s-kabylie-unites-against-mak-separatist-project",
+      "date": "2025-12-14"
+    },
+    {
+      "title": "The State of the World’s Human Rights: Algeria 2025",
+      "publisher": "Amnesty International, via ecoi.net",
+      "url": "https://www.ecoi.net/en/document/2139236.html",
+      "date": "2026-04-21"
+    },
+    {
+      "title": "Algérie : harcèlement judiciaire et administratif contre le syndicat du secteur éducatif Cnapeste",
+      "publisher": "FIDH",
+      "url": "https://www.fidh.org/fr/regions/maghreb-moyen-orient/algerie/algerie-harcelement-judiciaire-et-administratif-contre-le-syndicat-du",
+      "date": "2026-05-22"
+    },
+    {
+      "title": "Algérie : reprise en demi-teinte du transport privé après six jours de grève",
+      "publisher": "Maghreb Émergent",
+      "url": "https://maghrebemergent.news/fr/algerie-reprise-en-demi-teinte-du-transport-prive-apres-six-jours-de-greve/",
+      "date": "2026-01-08"
+    },
+    {
+      "title": "Des faits, des non-dits et un début 2026 mouvementé : l’Algérie en mode “attente”",
+      "publisher": "Maghreb Émergent",
+      "url": "https://maghrebemergent.news/fr/des-faits-des-non-dits-et-un-debut-2026-mouvemente-lalgerie-en-mode-attente/",
+      "date": "2026-01"
+    },
+    {
+      "title": "Après la grève, les tarifs de transport officiellement revus à la hausse (SNTT)",
+      "publisher": "Algerie360",
+      "url": "https://www.algerie360.com/apres-la-greve-les-tarifs-de-transport-officiellement-revus-a-la-hausse/",
+      "date": "2026-01-02"
+    },
+    {
+      "title": "IMF Executive Board Concludes 2026 Article IV Consultation with Algeria",
+      "publisher": "International Monetary Fund",
+      "url": "https://www.imf.org/en/news/articles/2026/09/21/pr26290-algeria-imf-concludes-2026-aiv-consultation",
+      "date": "2026-09-21"
+    },
+    {
+      "title": "Loi de finances 2027 : Tebboune appose sa signature sur le texte budgétaire",
+      "publisher": "Algerie360",
+      "url": "https://www.algerie360.com/tebboune-loi-finances-2027/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Algeria says army kills four ‘terrorists’",
+      "publisher": "Arab News (AFP)",
+      "url": "https://www.arabnews.pk/middle-east/algeria-says-army-kills-four-terrorists-2631372",
+      "date": "2026-02-01"
+    },
+    {
+      "title": "Algérie : L’armée abat 7 terroristes à Tébessa",
+      "publisher": "La Presse (Tunis), via allAfrica",
+      "url": "https://fr.allafrica.com/stories/202603140063.html",
+      "date": "2026-03-14"
+    },
+    {
+      "title": "Al-Qaeda in the Islamic Maghreb",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Al-Qaeda_in_the_Islamic_Maghreb",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Algerian Civil War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Algerian_Civil_War",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Islamic Salvation Front",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Islamic_Salvation_Front",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Hirak (Algeria)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hirak_(Algeria)",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Political Tensions Mount in Southern Algeria",
+      "publisher": "Carnegie Endowment for International Peace",
+      "url": "https://carnegieendowment.org/posts/2015/03/political-tensions-mount-in-southern-algeria",
+      "date": "2015-03"
+    },
+    {
+      "title": "“Algeria is not for Sale!” Mobilizing Against Fracking in the Sahara",
+      "publisher": "Middle East Research and Information Project",
+      "url": "https://www.merip.org/2020/10/algeria-is-not-for-sale-mobilizing-against-fracking-in-the-sahara/",
+      "date": "2020-10"
+    },
+    {
+      "title": "Renewed tensions grip Algeria’s Ghardaia",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2015/7/20/renewed-tensions-grip-algerias-ghardaia",
+      "date": "2015-07-20"
+    },
+    {
+      "title": "Assessment of Undiscovered Shale-Gas Resources in the Grand Erg/Ahnet Basin Province of Algeria, 2026",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://pubs.usgs.gov/publication/fs20263005/full",
+      "date": "2026"
+    },
+    {
+      "title": "Algeria nears deals with Exxon, Chevron in shale gas push",
+      "publisher": "World Oil (Bloomberg)",
+      "url": "https://www.worldoil.com/news/2025/8/15/algeria-nears-deals-with-exxon-chevron-in-shale-gas-push/",
+      "date": "2025-08-15"
+    },
+    {
+      "title": "Algeria–Morocco relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Algeria%E2%80%93Morocco_relations",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "The UN Secretary-General’s 2026 Report on the Sahara: Towards an Autonomy-Based Settlement",
+      "publisher": "Policy Center for the New South (Morocco)",
+      "url": "https://www.policycenter.ma/publications/un-secretary-generals-2026-report-sahara-towards-autonomy-based-settlement",
+      "date": "2026-10"
+    },
+    {
+      "title": "France-Algérie : Tebboune ne compte pas céder sur l’accord de 1968",
+      "publisher": "ObservAlgérie",
+      "url": "https://observalgerie.com/2026/12/19/politique/france-algerie-tebboune-ne-compte-pas-ceder-sur-l-accord-de-1968/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Accord de 1968, immigration, sécurité : ce qu’ont décidé Paris et Alger",
+      "publisher": "Algerie Eco",
+      "url": "https://algerie-eco.com/2026/06/03/accord-de-1968-immigration-securite-ce-quont-decide-paris-et-alger/",
+      "date": "2026-06-03"
+    },
+    {
+      "title": "La loi criminalisant le colonialisme français entre en vigueur : ce que réclame l’Algérie",
+      "publisher": "TSA Algérie",
+      "url": "https://www.tsa-algerie.com/la-loi-criminalisant-le-colonialisme-francais-entre-en-vigueur-ce-que-reclame-lalgerie/",
+      "date": "2026-05"
+    },
+    {
+      "title": "Gaz : l’Algérie en produit plus, les Algériens en consomment encore plus",
+      "publisher": "Maghreb Émergent",
+      "url": "https://maghrebemergent.news/fr/gaz-algerie-production-consommation-interieure/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Algeria begins building section of 30 bcm/year Trans-Saharan Gas Pipeline",
+      "publisher": "Enerdata",
+      "url": "https://www.enerdata.net/publications/daily-energy-news/algeria-begins-building-section-30-bcmyear-trans-saharan-gas-pipeline.html",
+      "date": "2026-06"
+    },
+    {
+      "title": "Trans-Saharan gas pipeline",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trans-Saharan_gas_pipeline",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "President Tebboune Orders Immediate Launch of Laghouat-El Menia-In Salah-Tamanrasset Railway Sections",
+      "publisher": "Algérie Presse Service, via allAfrica",
+      "url": "https://allafrica.com/stories/202610050309.html",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "President inaugurates Algeria’s heavy haul Western Mining Railway",
+      "publisher": "Railway Gazette International",
+      "url": "https://www.railwaygazette.com/infrastructure/president-inaugurates-algerias-heavy-haul-western-mining-railway/70419.article",
+      "date": "2026-02-09"
+    },
+    {
+      "title": "Journée mondiale du climat : dans l’Algérie à 287 m³ par habitant, tout se joue au robinet",
+      "publisher": "Maghreb Émergent",
+      "url": "https://maghrebemergent.news/fr/journee-mondiale-du-climat-dans-lalgerie-a-287-m%C2%B3-par-habitant-tout-se-joue-au-robinet/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "L’Algérie mobilise 1 milliard de dollars pour de nouvelles stations de dessalement",
+      "publisher": "Financial Afrik",
+      "url": "https://www.financialafrik.com/2026/02/19/lalgerie-mobilise-1-milliard-de-dollars-pour-de-nouvelles-stations-de-dessalement/",
+      "date": "2026-02-19"
+    },
+    {
+      "title": "Algeria’s schools put Shakespeare before Molière in break from France",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/features/2026/8/24/algerias-schools-put-shakespeare-before-molire-in-break-from-france",
+      "date": "2026-08-24"
+    },
+    {
+      "title": "Maghreb sees demographic shift with fertility at historic low",
+      "publisher": "Al-Monitor (AFP)",
+      "url": "https://www.al-monitor.com/originals/2026/08/maghreb-sees-demographic-shift-fertility-historic-low",
+      "date": "2026-08"
+    },
+    {
+      "title": "Politics of Algeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Politics_of_Algeria",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Route migratoire Algérie-Baléares : le bilan humain explose en 2026",
+      "publisher": "Hespress (Morocco), citing Caminando Fronteras",
+      "url": "https://fr.hespress.com/477030-route-migratoire-algerie-baleares-le-bilan-humain-explose-en-2026.html",
+      "date": "2026-07-19"
+    },
+    {
+      "title": "Réhabilitation du Barrage vert : plus de 42 000 hectares plantés entre 2023 et 2026",
+      "publisher": "Algerie Eco",
+      "url": "https://algerie-eco.com/2026/10/23/rehabilitation-du-barrage-vert-plus-de-42-000-hectares-plantes-entre-2023-et-2026/",
+      "date": "2026-10-23"
+    },
+    {
+      "title": "Algeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Algeria",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Casbah of Algiers",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Casbah_of_Algiers",
+      "date": null
+    },
+    {
+      "title": "Algeria’s legal recognition of women’s rights must be put into action",
+      "publisher": "D+C Development and Cooperation",
+      "url": "https://dandc.eu/en/article/algeria-women-rights-north-africa",
+      "date": null
+    },
+    {
+      "title": "Algeria issues its first death sentences for drug trafficking and money laundering",
+      "publisher": "Demócrata",
+      "url": "https://www.democrata.es/en/international/algeria-issues-its-first-death-sentences-for-drug-trafficking-and-money-laundering/",
+      "date": "2026-10"
+    },
+    {
+      "title": "Organisation de la CAN : Tebboune ferme la porte à la CAF et pose une condition",
+      "publisher": "Algerie360",
+      "url": "https://www.algerie360.com/organisation-dune-can-par-lalgerie-la-condition-de-tebboune-a-la-caf/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Algeria exit World Cup after loss to Switzerland",
+      "publisher": "Arab News",
+      "url": "https://www.arabnews.pk/sport/algeria-exit-world-cup-after-loss-to-switzerland-2649514",
+      "date": "2026-07-03"
+    },
+    {
+      "title": "Algérie : plusieurs centrales solaires entreront en service en 2026 pour une capacité totale de 1.480 MW",
+      "publisher": "Algerie Eco",
+      "url": "https://algerie-eco.com/2026/03/05/algerie-plusieurs-centrales-solaires-entreront-en-service-en-2026-pour-une-capacite-totale-de-1-480-mw/",
+      "date": "2026-03-05"
+    },
+    {
+      "title": "Algérie : l’exécution de la peine de mort officiellement en vigueur",
+      "publisher": "TSA",
+      "url": "https://www.tsa-algerie.com/algerie-lexecution-de-la-peine-de-mort-officiellement-en-vigueur/",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Peine de mort : l’Algérie s’abstient à l’ONU après avoir élargi son champ d’application",
+      "publisher": "Maghreb Émergent",
+      "url": "https://maghrebemergent.news/fr/peine-de-mort-lalgerie-sabstient-a-lonu-apres-avoir-elargi-son-champ-dapplication/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Death penalty bill for forest arsonists clears Algeria lower house",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/10/1/death-penalty-bill-for-forest-arsonists-clears-algeria-lower-house",
+      "date": "2026-10-01"
+    },
+    {
+      "title": "2026 Blida attacks",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Blida_attacks",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Algeria and Mali restore diplomatic ties following yearlong rift",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/7/11/algeria-and-mali-restore-diplomatic-ties-following-yearlong-rift",
+      "date": "2026-07-11"
+    },
+    {
+      "title": "UN warns of security risks in Western Sahara as peacekeeping mission ends",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/1/un-warns-of-security-risks-in-western-sahara-as-peacekeeping-mission-ends",
+      "date": "2026-11-01"
+    },
+    {
+      "title": "Algeria reinstates term limit and recognises Berber language",
+      "publisher": "BBC News",
+      "url": "https://www.bbc.com/news/world-africa-35515769",
+      "date": "2016-02-07"
+    },
+    {
+      "title": "Mouvement pour l’autodétermination de la Kabylie",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Mouvement_pour_l%27autod%C3%A9termination_de_la_Kabylie",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Élections législatives algériennes de 2021",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/%C3%89lections_l%C3%A9gislatives_alg%C3%A9riennes_de_2021",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Hirak (Algérie)",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Hirak_(Alg%C3%A9rie)",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Le Général d’Armée Saïd Chanegriha installe le nouveau Commandant de la Gendarmerie nationale",
+      "publisher": "DIA",
+      "url": "https://dia-algerie.com/le-general-darmee-said-chanegriha-installe-le-nouveau-commandant-de-la-gendarmerie-nationale/",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "1988 October Riots",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1988_October_Riots",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Future Front",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Future_Front",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "National Construction Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Construction_Movement",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Movement of Society for Peace",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Movement_of_Society_for_Peace",
+      "date": "2026-12-23"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Kabylia no longer “votes less than anywhere”: it refused the vote of 2021, but in July 2026 its turnout (15 to 17 percent) was above that of Algiers (11 percent).",
+      "Executions: added the president’s request of September 2026, the law in force since 13 October and the abstention at the UN in December; chance raised from 0.2 to 0.4.",
+      "Added the double suicide bombing of Blida on 13 April 2026, which was missing, and rewrote the rupture that presented such bombings as unseen for a generation.",
+      "Western Sahara brought up to date: the UN mission ended on 1 November 2026. Morocco’s trend is now rising.",
+      "Mali: ambassadors came back in July 2026, and each side’s version of where the drone fell is given.",
+      "“Four voters in five stay away” is limited to the parliamentary vote; turnout in the local vote was 35 percent.",
+      "January 2026 strike: taxis stopped for two days, private buses and lorries for about a week, not all of them for six days.",
+      "The Rio Times page, which says an automated newsroom wrote it, is replaced by Wikipedia, Le360 and DIA.",
+      "The five convictions in absentia for the murder of Djamel Ben Ismaïl came after 2021; the accusation against Morocco now points to a page that carries it.",
+      "1988: both death counts are given, 159 for the state and about 500 for others.",
+      "Desalination: 16 or 19 plants depending on the source. Islamist parties: 83 seats is the sum of the two largest only.",
+      "The first divide is no longer titled with “le pouvoir”, the opponents’ word for the rulers.",
+      "The founding years of El Moustakbal, El Bina and the MSP now have a source; the unity stance of the RCD too.",
+      "Chances lowered: Africa Cup 0.4, border with Morocco 0.35, camps of Tindouf 0.3, handovers 0.25, nuclear test sites 0.2. Two asides rewritten."
+    ],
+    "unconfirmed": [
+      "The count of more than twenty changes at the head of the services since 2019, and the prison terms, come only from Le360, a Moroccan site hostile to Algiers.",
+      "The troops in Niger: one magazine says a convoy crossed the border; no page gives their number or their position after November 2026.",
+      "What became of the court case against the CNAPESTE after May 2026, and whether the traffic code was really revised.",
+      "No action by the southern committees was found for 2025 or 2026; the rung and share of the south rest on 2011 to 2015.",
+      "Wheat supply, the Saharan aquifer and the nuclear plans were not searched.",
+      "Links: the checker opens every page at once and names different silent addresses at each run. Opened one by one, 71 of the 72 answered; the IMF page refuses robots but opens in a browser.",
+      "Shares, tilts, playbooks and chances are judgements."
+    ]
+  }
+}

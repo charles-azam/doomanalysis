@@ -1,0 +1,2167 @@
+{
+  "iso3": "LUX",
+  "name": "Luxembourg",
+  "asOf": "2026-12-23",
+  "summary": "Nearly half of the people who live in Luxembourg hold another passport, and nearly half of those who work there go home to another country at night. The rest elect parliament. Unions and government made peace in 2026, a year after a march over pensions and bargaining rights that filled the capital. What is left to quarrel about is the price of a flat, a road through a protected wood, and who may sit in a doorway. The country has no armed movement and no region that wants to leave. It does have a debt that has begun to climb, a coalition that a poll of autumn 2026 leaves one seat short of a majority, and an airport that closed twice because of drones nobody can prove were there.",
+  "government": {
+    "system": "Constitutional monarchy under a grand duke; a parliament of 60 seats elected by proportional vote in four constituencies, with compulsory voting for citizens",
+    "since": 2023,
+    "lastElection": 2023,
+    "nextElection": 2028,
+    "everyYears": 5,
+    "rules": "LUX:csv"
+  },
+  "blocs": [
+    {
+      "actor": "LUX:csv",
+      "share": 0.298,
+      "year": 2023,
+      "source": 0
+    },
+    {
+      "actor": "LUX:dp",
+      "share": 0.1913,
+      "year": 2023,
+      "source": 0
+    },
+    {
+      "actor": "LUX:lsap",
+      "share": 0.1818,
+      "year": 2023,
+      "source": 0
+    },
+    {
+      "actor": "LUX:adr",
+      "share": 0.0954,
+      "year": 2023,
+      "source": 0
+    },
+    {
+      "actor": "LUX:greens",
+      "share": 0.0832,
+      "year": 2023,
+      "source": 0
+    },
+    {
+      "actor": "LUX:pirates",
+      "share": 0.0666,
+      "year": 2023,
+      "source": 0
+    },
+    {
+      "actor": "LUX:left",
+      "share": 0.0364,
+      "year": 2023,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "LUX:government",
+      "name": "Government of Luxembourg (Council of Government)",
+      "short": "Government",
+      "kind": "institution",
+      "base": "Everyone in the country; it rests on the CSV and the DP",
+      "aim": "To lower taxes on firms and households, speed up building, raise defence spending and keep the social partners at the table",
+      "status": "Led by Luc Frieden (CSV) with Xavier Bettel (DP) as deputy since 17 November 2023. Parliament passed its 2027 budget on 16 December 2026 by 35 votes to 25. In a survey published that month 53 percent of voters liked its work. The next election is due by October 2028.",
+      "since": null,
+      "weight": 9,
+      "arms": 1,
+      "size": {
+        "value": 35,
+        "unit": "of 60 seats behind the government",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        2,
+        1,
+        3,
+        4,
+        86
+      ]
+    },
+    {
+      "id": "LUX:csv",
+      "name": "Christian Social People’s Party (CSV)",
+      "short": "CSV",
+      "kind": "party",
+      "base": "Christian-democratic and conservative voters in every part of the country",
+      "aim": "To govern from the centre-right: lower taxes on firms, public order and a strong place in Europe",
+      "status": "The largest party, and the prime minister’s. It has 21 seats; a poll of autumn 2026 gives it 22.8 percent, six to seven points less than in 2023.",
+      "since": 1944,
+      "weight": 7.5,
+      "arms": 0,
+      "size": {
+        "value": 21,
+        "unit": "of 60 seats",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        6,
+        0,
+        5
+      ]
+    },
+    {
+      "id": "LUX:dp",
+      "name": "Democratic Party (DP)",
+      "short": "DP",
+      "kind": "party",
+      "base": "The self-employed, business and the urban middle class; the mayor of the capital usually comes from its ranks",
+      "aim": "A secular state, moderate taxes, a restrained role for government in the economy and close ties to NATO",
+      "status": "The junior partner, led by Carole Hartmann since April 2025. It has 14 seats; the poll of autumn 2026 puts it at 21.7 percent, close behind the CSV.",
+      "since": 1955,
+      "weight": 6.5,
+      "arms": 0,
+      "size": {
+        "value": 14,
+        "unit": "of 60 seats",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        7,
+        0,
+        5,
+        80
+      ]
+    },
+    {
+      "id": "LUX:lsap",
+      "name": "Luxembourg Socialist Workers’ Party (LSAP)",
+      "short": "LSAP",
+      "kind": "party",
+      "base": "Employees, most of all in the old steel towns of the south, where it runs most of the large ones",
+      "aim": "Stronger rights at work, more public housing and a wider vote",
+      "status": "The largest opposition party. It won 11 seats in 2023 and holds 12. Its youth wing started the housing protests of autumn 2026.",
+      "since": 1902,
+      "weight": 5.5,
+      "arms": 0,
+      "size": {
+        "value": 12,
+        "unit": "of 60 seats",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        8,
+        5,
+        9
+      ]
+    },
+    {
+      "id": "LUX:adr",
+      "name": "Alternative Democratic Reform Party (ADR)",
+      "short": "ADR",
+      "kind": "party",
+      "base": "Voters who want slower growth, more Luxembourgish and less immigration; it began in 1987 as a party for equal pensions",
+      "aim": "To keep the national vote for citizens, slow the growth of the population, write laws in Luxembourgish and cut spending on aid, climate and refugees",
+      "status": "Five seats in parliament and one in the European Parliament. The poll of autumn 2026 gives it 12.8 percent and eight seats. Its MEP was expelled from his group in 2025 after a visit to Russia.",
+      "since": 1987,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 5,
+        "unit": "of 60 seats",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        10,
+        5,
+        1
+      ]
+    },
+    {
+      "id": "LUX:greens",
+      "name": "The Greens (déi gréng)",
+      "short": "The Greens",
+      "kind": "party",
+      "base": "Urban and environmental voters; among its founders were people from the movement against a nuclear plant in Luxembourg, a plan dropped in 1977",
+      "aim": "To protect nature, build trams and railways, leave nuclear power and open the vote to residents",
+      "status": "Four seats, against nine before the election of 2023, which put them out of government. The poll of autumn 2026 gives them 10 percent.",
+      "since": 1983,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 4,
+        "unit": "of 60 seats",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        11,
+        7,
+        5,
+        0
+      ]
+    },
+    {
+      "id": "LUX:pirates",
+      "name": "Pirate Party Luxembourg",
+      "short": "The Pirates",
+      "kind": "party",
+      "base": "Voters who care about civil rights, data protection and open government",
+      "aim": "More transparency in government, stronger data protection and more direct democracy",
+      "status": "Two seats, in opposition; it won three in 2023. In July 2026 it voted with the government and the ADR for wider police removal orders.",
+      "since": 2009,
+      "weight": 1,
+      "arms": 0,
+      "size": {
+        "value": 2,
+        "unit": "of 60 seats",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        85,
+        0,
+        5,
+        26
+      ]
+    },
+    {
+      "id": "LUX:left",
+      "name": "The Left (déi Lénk)",
+      "short": "The Left",
+      "kind": "party",
+      "base": "Voters to the left of the socialists; it was founded by the New Left and the communists",
+      "aim": "More redistribution, less military spending, and a republic in place of the monarchy",
+      "status": "Two seats, in opposition. It attacked the defence spending in the 2027 budget and its youth wing helps to run the housing protests.",
+      "since": 1999,
+      "weight": 1.5,
+      "arms": 0,
+      "size": {
+        "value": 2,
+        "unit": "of 60 seats",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        12,
+        5,
+        1,
+        9
+      ]
+    },
+    {
+      "id": "LUX:unions",
+      "name": "Union of the trade unions OGBL and LCGB",
+      "short": "OGBL–LCGB",
+      "kind": "union or business",
+      "base": "Private-sector employees, residents and commuters alike",
+      "aim": "To defend pensions, automatic wage indexation and the unions’ sole right to sign collective agreements",
+      "status": "The OGBL, the larger of the two, and the Christian LCGB formed a joint front in January 2025 and an association that June. They kept their sole right to sign collective agreements, signed the tripartite deal of June 2026 and, in July, a national plan to bring collective agreements to 80 percent of employees.",
+      "since": 2025,
+      "weight": 6.5,
+      "arms": 0,
+      "size": {
+        "value": 125000,
+        "unit": "members the two unions claim together",
+        "year": 2025,
+        "source": 14
+      },
+      "sources": [
+        14,
+        15,
+        16,
+        17,
+        13
+      ]
+    },
+    {
+      "id": "LUX:cgfp",
+      "name": "General Confederation of the Civil Service (CGFP)",
+      "short": "CGFP",
+      "kind": "union or business",
+      "base": "State and municipal employees; public jobs are held above all by native-born citizens",
+      "aim": "To protect the pay, pensions and status of the civil service",
+      "status": "By far the largest union in the civil service. Pay talks begin in January 2027. It refuses the OGBL a seat at them, and the OGBL says more than 75,000 employees depend on the result without being heard.",
+      "since": null,
+      "weight": 4.5,
+      "arms": 0,
+      "size": {
+        "value": 35000,
+        "unit": "members",
+        "year": 2024,
+        "source": 18
+      },
+      "sources": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "LUX:uel",
+      "name": "Union of Luxembourg Enterprises (UEL)",
+      "short": "UEL",
+      "kind": "union or business",
+      "base": "Employers in finance, industry, trade and crafts",
+      "aim": "Flexible working time, lower charges and tax, and fewer obligations for small firms",
+      "status": "Signed the tripartite agreements of 2026. On 10 November it asked that small firms be allowed to make working time flexible without a collective agreement; the labour minister refused the next day.",
+      "since": null,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        21,
+        17,
+        15
+      ]
+    },
+    {
+      "id": "LUX:logementskris",
+      "name": "Kollektiv Logementskris",
+      "short": "Logementskris",
+      "kind": "movement",
+      "base": "Young people who cannot pay for a home in the country they grew up or work in",
+      "aim": "A tax on empty homes, a cap on rents, one home in five in public hands by 2035 and one percent of GDP a year for affordable housing",
+      "status": "Begun in summer 2026 by the youth wings of five parties; those of the CSV and the DP stayed out of the marches. It brought about 300 people to parliament on 27 October and about 1,000 to the Hamilius square on 13 November, with the unions. Its petition drew about 6,000 signatures, and parliament is to debate it.",
+      "since": 2026,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 1000,
+        "unit": "people at its largest rally",
+        "year": 2026,
+        "source": 9
+      },
+      "sources": [
+        9,
+        3
+      ]
+    },
+    {
+      "id": "LUX:meco",
+      "name": "Mouvement écologique",
+      "short": "Mouvement écologique",
+      "kind": "movement",
+      "base": "Members who want nature, farmland and town greenery protected from building",
+      "aim": "To stop the rewriting of the nature protection law and to keep roads out of protected woods",
+      "status": "In December 2026 it called the planned reform of the nature law a dismantling. The government presents the same bill as a way to build homes faster.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        22,
+        23
+      ]
+    },
+    {
+      "id": "LUX:heescherten",
+      "name": "Solidaritéit mat den Heescherten",
+      "short": "Solidaritéit",
+      "kind": "community organisation",
+      "base": "People who beg or sleep outside, and those who help them",
+      "aim": "To repeal the begging ban of the capital and the wider power of police to send people away",
+      "status": "It asked for the bill on police removal orders to be withdrawn. Eight of the first ten formal opinions raised serious doubts. Parliament passed a softened text in July 2026.",
+      "since": null,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "id": "LUX:police",
+      "name": "Grand Ducal Police",
+      "short": "Police",
+      "kind": "institution",
+      "base": "The state, in one national force since the gendarmerie was merged into it in 2000",
+      "aim": "To keep public order, and since 2026 to clear people from streets and doorways where they are found to disturb others",
+      "status": "It may now send a person away for up to 48 hours and, after two refusals, ban them from a place for 15 days. A bill would also let police and army bring down hostile drones.",
+      "since": 2000,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        26,
+        27,
+        3,
+        28,
+        29
+      ]
+    },
+    {
+      "id": "LUX:army",
+      "name": "Luxembourg Armed Forces",
+      "short": "Army",
+      "kind": "army",
+      "base": "The state; volunteers only since 1967",
+      "aim": "To meet the country’s promises to NATO and to pay for them in ways that also serve its space and technology firms",
+      "status": "About 1,200 active personnel. Defence spending reached 2 percent of national output in 2025 and is planned to reach 1.66 billion euros in 2029, against 464 million in 2021.",
+      "since": 1881,
+      "weight": 2.5,
+      "arms": 3,
+      "size": {
+        "value": 1200,
+        "unit": "active personnel",
+        "year": 2026,
+        "source": 27
+      },
+      "sources": [
+        27,
+        30
+      ]
+    },
+    {
+      "id": "LUX:crown",
+      "name": "The Grand Ducal Court",
+      "short": "The Crown",
+      "kind": "institution",
+      "base": "The state as a whole; it stands above the parties and has little power of its own",
+      "aim": "To represent the country and stay out of its quarrels",
+      "status": "Guillaume V has been grand duke since 3 October 2025, when his father abdicated. Parliament can treat a grand duke as having resigned if two thirds of it agree.",
+      "since": 1890,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        31,
+        32,
+        33
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "LUX:belonging",
+      "title": "Who belongs and who votes",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The no camp of 2015: the ADR, with the CSV more quietly",
+          "actors": [
+            "LUX:adr",
+            "LUX:csv"
+          ]
+        },
+        {
+          "name": "The yes camp of 2015: LSAP, Greens, The Left, the Pirates and the DP",
+          "actors": [
+            "LUX:lsap",
+            "LUX:greens",
+            "LUX:left",
+            "LUX:pirates",
+            "LUX:dp"
+          ]
+        }
+      ],
+      "about": "Of nearly 691,000 residents, 46.6 percent are foreigners, and in the capital 70.8 percent. Only citizens vote for parliament. In 2015 citizens rejected the vote for long-term foreign residents by 78 percent; in a poll ten years later 58 percent of citizens supported it. The question has not been put to a vote again. The quarrel now runs through the language test, the speed of growth and public jobs: a study of December 2026 found nearly half of native-born citizens in them, and 19 percent of long-settled migrants. The ADR says the country is growing beyond its schools, roads and language. The others answer that a parliament chosen by half of the people cannot speak for the rest.",
+      "regions": [
+        "Luxembourg City",
+        "Esch-sur-Alzette and the south",
+        "The whole country"
+      ],
+      "since": 2015,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2015,
+          "what": "Citizens rejected the vote for foreign residents in national elections by 78.02 percent",
+          "source": 34
+        },
+        {
+          "year": 2017,
+          "what": "A new nationality law asked for five years of residence and an exam in Luxembourgish",
+          "source": 35
+        },
+        {
+          "year": 2026,
+          "what": "An inquiry became public into 227 residence permits alleged to have been obtained by fraud; 33 people had been charged by December and are presumed innocent",
+          "source": 3
+        }
+      ],
+      "triggers": [
+        "An election campaign fought on the size of the population",
+        "Citizens becoming a minority of the residents",
+        "A crime or a corruption case tied in public to immigration",
+        "A slump that sets residents against commuters"
+      ],
+      "restraints": [
+        "An economy in which citizens hold only about one job in four",
+        "More than 8,000 naturalisations in 2025",
+        "Parties that nearly all have to govern together sooner or later",
+        "The highest output per head in the world"
+      ],
+      "settlement": "Residents of ten years or more get the national vote after a second referendum, together with free lessons in Luxembourgish and a guaranteed place for the language in schools and offices.",
+      "rupture": "A majority that only citizens could elect cuts benefits and permits for the other half, commuters and residents stop work, and gangs attack foreigners’ homes and clubs.",
+      "share": 0.36,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.75,
+            "bargain": 0.25
+          },
+          "high": {
+            "campaign": 0.65,
+            "protest": 0.15,
+            "bargain": 0.2
+          },
+          "because": "The ADR has worked through parliament, petitions and the campaign of 2015, when it was the only party to ask for three noes without reservation."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.5
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.25,
+            "bargain": 0.25
+          },
+          "because": "The three parties then in government called the referendum of 2015, lost it, accepted the result and passed a new nationality law two years later."
+        }
+      ],
+      "sources": [
+        37,
+        34,
+        20,
+        10,
+        35,
+        38,
+        1,
+        36,
+        3,
+        78
+      ]
+    },
+    {
+      "id": "LUX:social-peace",
+      "title": "Pensions, wages and the right to bargain",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The OGBL–LCGB front, with the CGFP on pensions",
+          "actors": [
+            "LUX:unions",
+            "LUX:cgfp"
+          ]
+        },
+        {
+          "name": "Employers and the CSV–DP government",
+          "actors": [
+            "LUX:uel",
+            "LUX:government"
+          ]
+        }
+      ],
+      "about": "In October 2024 the two large unions walked out of the standing committee on labour, because government and employers wanted staff delegates to sign agreements without them. On 28 June 2025 they filled the capital: 25,000 people by their count, 12,000 to 14,000 by that of the police. The government gave way on bargaining rights. Pension contributions rose from 24 to 25.5 percent in 2026 and those who retire early must work up to eight months longer by 2030. A tripartite deal in June 2026 brought peace. What stays open is working time, collective agreements in small firms, and who pays for pensions when today’s commuters retire.",
+      "regions": [
+        "Luxembourg City",
+        "The south",
+        "The commuter towns across the border"
+      ],
+      "since": 2024,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1942,
+          "what": "A general strike against conscription by the German occupier began in Wiltz; 21 people were executed",
+          "source": 39
+        },
+        {
+          "year": 1979,
+          "what": "A tripartite agreement let the steel industry shrink to 16,500 workers without mass dismissals",
+          "source": 40
+        },
+        {
+          "year": 2025,
+          "what": "The unions’ march of 28 June was followed by eleven hours of talks on 9 July, which kept their bargaining rights",
+          "source": 15
+        }
+      ],
+      "triggers": [
+        "A new pension reform before or after the election of 2028",
+        "A suspension of automatic wage indexation",
+        "Mass dismissals in banks and funds",
+        "Civil service pay talks that leave out the other public employees",
+        "A lasting break between doctors and the health insurer, whose agreements were replaced by decree in November 2026"
+      ],
+      "restraints": [
+        "The tripartite committee, which has existed since the steel crisis",
+        "A pension reserve of more than four years of benefits",
+        "A public debt below 30 percent of GDP",
+        "Employers who need nearly a quarter of a million commuters to keep coming"
+      ],
+      "settlement": "A tripartite pact links pensions to the length of working life, gives small firms simpler agreements and gives employees a say in working time.",
+      "rupture": "Indexation is suspended by law in a slump, a general strike closes trains, hospitals and banks, and police clear the blockades at the border motorways.",
+      "share": 0.21,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.3,
+            "protest": 0.1
+          },
+          "high": {
+            "protest": 0.55,
+            "bargain": 0.35,
+            "campaign": 0.1
+          },
+          "because": "They left the table in 2024, marched in 2025, came back as soon as their first demand was met, and signed in 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.7,
+            "campaign": 0.3
+          },
+          "high": {
+            "bargain": 0.65,
+            "campaign": 0.25,
+            "settle": 0.1
+          },
+          "because": "The government gave up its plan on collective agreements after the march, and the employers signed the tripartite deals of June and October 2026."
+        }
+      ],
+      "sources": [
+        41,
+        14,
+        15,
+        42,
+        17,
+        3,
+        19,
+        43,
+        40,
+        44,
+        45,
+        87
+      ]
+    },
+    {
+      "id": "LUX:housing",
+      "title": "A flat of one’s own",
+      "kind": "generational",
+      "sides": [
+        {
+          "name": "Kollektiv Logementskris, the unions and the parties of the left",
+          "actors": [
+            "LUX:logementskris",
+            "LUX:unions",
+            "LUX:lsap",
+            "LUX:left",
+            "LUX:greens"
+          ]
+        },
+        {
+          "name": "The CSV–DP government and the employers",
+          "actors": [
+            "LUX:government",
+            "LUX:csv",
+            "LUX:dp",
+            "LUX:uel"
+          ]
+        }
+      ],
+      "about": "A home cost 9,292 euros a square metre in the capital in 2025, and 5,485 in the north. Prices are rising again, about 9,500 households wait for an affordable home, and sales of new ones have fallen to about 1,000 a year, against 2,800 before 2022. Protesters ask for a tax on empty homes, a rent cap and one percent of GDP a year. The government points to more than 2 billion euros over its term, tax credits for buyers and a simpler nature law. A meeting with the prime minister on 4 December 2026 left the protesters dissatisfied: they want the crisis declared a national emergency.",
+      "regions": [
+        "Luxembourg City",
+        "The south",
+        "The border towns in France, Belgium and Germany"
+      ],
+      "since": null,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "About 300 people from 13 youth organisations met outside parliament on 27 October",
+          "source": 9
+        },
+        {
+          "year": 2026,
+          "what": "About 1,000 people rallied in the capital on 13 November, with 34 organisations behind them",
+          "source": 9
+        }
+      ],
+      "triggers": [
+        "Rents that rise faster than indexed wages",
+        "The end of tax credits that support the market",
+        "A builder’s failure that leaves buyers with unfinished flats",
+        "A debate in parliament on the petition that changes nothing"
+      ],
+      "restraints": [
+        "A culture of protest that the collective itself calls very weak",
+        "Cheaper towns within reach across the border",
+        "Money for public building"
+      ],
+      "settlement": "The state and the communes buy land for a generation, empty homes are taxed, and one home in five is rented at a price tied to income.",
+      "rupture": "Tenants stop paying rent in whole streets, empty offices are occupied, and police evict families in winter.",
+      "share": 0.12,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.55,
+            "protest": 0.35,
+            "bargain": 0.1
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.3,
+            "bargain": 0.1
+          },
+          "because": "They began with twelve demands agreed by the youth of five parties, then chose the street twice in three weeks, a petition and a list of twenty measures."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.5
+          },
+          "high": {
+            "bargain": 0.65,
+            "campaign": 0.35
+          },
+          "because": "Ministers received the protesters and announced money, tax credits and bonds for affordable housing. They have not accepted the rent cap or the tax on empty homes in the form demanded, and on 2 December 2026 parliament voted down The Left’s motion to recognise a crisis."
+        }
+      ],
+      "sources": [
+        46,
+        47,
+        9,
+        3,
+        48,
+        22
+      ]
+    },
+    {
+      "id": "LUX:doorways",
+      "title": "Who may sit in a doorway: begging, drugs and the police",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The CSV–DP majority, the ADR, the Pirates and the police",
+          "actors": [
+            "LUX:government",
+            "LUX:csv",
+            "LUX:dp",
+            "LUX:adr",
+            "LUX:pirates",
+            "LUX:police"
+          ]
+        },
+        {
+          "name": "Solidaritéit mat den Heescherten and the parties of the left",
+          "actors": [
+            "LUX:heescherten",
+            "LUX:lsap",
+            "LUX:greens",
+            "LUX:left"
+          ]
+        }
+      ],
+      "about": "Since January 2024 begging has been banned in named streets of the capital: the centre, the station quarter and Bonnevoie. In July 2026 parliament let the police remove people who obstruct or bother others anywhere in public, by force if needed, with votes from the CSV, the DP, the ADR and the Pirates. Its authors speak of incivility and insecurity. The human rights commission and charities say it may breach the freedom to move, and that its vague wording falls on the homeless. The winter shelter counted 2,100 users, twice as many as four years before, and since October 2026 the regular night shelters in principle turn away people without social rights in the country.",
+      "regions": [
+        "The station quarter of Luxembourg City",
+        "Esch-sur-Alzette"
+      ],
+      "since": 2021,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2021,
+          "what": "The DP, LSAP and Green government first let the police clear people out of doorways",
+          "source": 25
+        },
+        {
+          "year": 2024,
+          "what": "The begging ban issued by the mayor of the capital came into force",
+          "source": 25
+        },
+        {
+          "year": 2026,
+          "what": "Parliament widened the police removal order from doorways to all public places",
+          "source": 26
+        },
+        {
+          "year": 2026,
+          "what": "Night shelters closed their regular beds, in principle, to people without social rights",
+          "source": 49
+        }
+      ],
+      "triggers": [
+        "A death in the cold of someone turned away from a shelter",
+        "A violent crime near the station",
+        "A removal order used against a demonstration",
+        "A court ruling against the law of 2026"
+      ],
+      "restraints": [
+        "The Council of State, which had the bill rewritten",
+        "Courts that can review every order",
+        "A supervised drug consumption centre that has worked for years and is due to get a new building in 2029",
+        "Few people on the street in absolute numbers"
+      ],
+      "settlement": "Shelters open to everyone all year, the new consumption centre opens, and removal orders are limited to threats and need a judge.",
+      "rupture": "A death during a removal sets off nights of riots around the station, and a permanent police zone follows.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.4,
+            "repress": 0.4,
+            "bargain": 0.2
+          },
+          "high": {
+            "repress": 0.6,
+            "campaign": 0.3,
+            "bargain": 0.1
+          },
+          "because": "The city banned begging, the interior minister widened the removal order after an earlier law had seemed too weak to him, and the text was softened only where the Council of State insisted."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.75,
+            "protest": 0.15,
+            "bargain": 0.1
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.45,
+            "bargain": 0.05
+          },
+          "because": "It has used legal opinions, film evenings, press statements and votes against the bill. None of its actions was violent. LSAP and the Greens had passed the first, narrower order themselves in 2021."
+        }
+      ],
+      "sources": [
+        26,
+        24,
+        25,
+        49,
+        50
+      ]
+    },
+    {
+      "id": "LUX:land",
+      "title": "Roads and homes against the last woods",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The government and the builders",
+          "actors": [
+            "LUX:government",
+            "LUX:uel",
+            "LUX:csv"
+          ]
+        },
+        {
+          "name": "Mouvement écologique, the residents’ group of Sanem and The Left",
+          "actors": [
+            "LUX:meco",
+            "LUX:left"
+          ]
+        }
+      ],
+      "about": "The Bascharage bypass has been planned since the 1990s, by Green ministers too, and has had its law since 2018. Its four kilometres would clear about seven hectares of wood, two of them to move a factory; opponents, who add the trees that would die at the new edges, count 19 hectares of protected European sites. They ask the state to wait for the administrative court, which hears them on 15 March 2027. The mayor means to sign the first building permit on 24 December 2026, and the state plans to leave the wood alone until 2030. A reform of the nature law would let builders clear young habitats and pay for replacements in bulk. Only 12 percent of the trees examined in 2026 were in good condition, the lowest share since counting began in 1984.",
+      "regions": [
+        "Bascharage and the southwest",
+        "The edges of the capital"
+      ],
+      "since": 2002,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1986,
+          "what": "Nine activists climbed a cooling tower at Cattenom, in a decade of demonstrations against the plant across the region",
+          "source": 51
+        },
+        {
+          "year": 2018,
+          "what": "Parliament voted the law that pays for the Bascharage bypass",
+          "source": 52
+        },
+        {
+          "year": 2022,
+          "what": "In July activists moved into the Bobësch wood, on the line of the bypass, with tents and platforms, as a warning limited in time",
+          "source": 83
+        }
+      ],
+      "triggers": [
+        "Works at Bascharage that go ahead against a ruling, or without one",
+        "The nature law passed without the changes the associations ask for",
+        "A dry summer that kills large stands of trees"
+      ],
+      "restraints": [
+        "Administrative courts and European nature law",
+        "Money for tunnels, trams and compensation",
+        "Associations that have worked through the courts for more than twenty years"
+      ],
+      "settlement": "The road is built in a shorter form, the wood is closed to all further works, and new homes go onto old industrial land.",
+      "rupture": "Protesters return to the wood and stay, someone is badly hurt when they are evicted, and building sites are sabotaged.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.5
+          },
+          "high": {
+            "campaign": 0.55,
+            "bargain": 0.3,
+            "repress": 0.15
+          },
+          "because": "The ministry amended its nature bill several times, and it has kept to its calendar for the road while the case is in court."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.85,
+            "bargain": 0.15
+          },
+          "high": {
+            "campaign": 0.6,
+            "protest": 0.4
+          },
+          "because": "The residents’ group has opposed the road since 2002 with alternatives, press conferences and the administrative court. Activists occupied the wood in July 2022 and announced from the start that they would leave."
+        }
+      ],
+      "sources": [
+        53,
+        52,
+        22,
+        23,
+        84,
+        83
+      ]
+    },
+    {
+      "id": "LUX:republic",
+      "title": "Grand duchy or republic",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The Crown and the parties in government",
+          "actors": [
+            "LUX:crown",
+            "LUX:government",
+            "LUX:csv"
+          ]
+        },
+        {
+          "name": "The Left and other republicans",
+          "actors": [
+            "LUX:left"
+          ]
+        }
+      ],
+      "about": "Voters kept the monarchy in 1919 by 77.8 percent against 19.7 for a republic, and nobody has asked them since. The revised constitution lets two thirds of parliament treat a grand duke as having resigned. A new reign began in October 2025 without a crisis. Critics want the court to publish whom it meets. The Left wants a republic. The question plays almost no part in elections.",
+      "regions": [
+        "Luxembourg City"
+      ],
+      "since": 1919,
+      "rung": 0,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1919,
+          "what": "In January a crowd demanding a republic entered the Chamber; soldiers refused to disperse it, and French troops ended the affair",
+          "source": 27
+        },
+        {
+          "year": 1919,
+          "what": "In September 77.8 percent voted to keep Grand Duchess Charlotte",
+          "source": 54
+        }
+      ],
+      "triggers": [
+        "A scandal over money or lobbying at the court",
+        "A grand duke who refuses to sign a law",
+        "A constitutional reform that opens the whole text"
+      ],
+      "restraints": [
+        "A crown with almost no power to misuse",
+        "A change of reign in 2025 that passed without a dispute over the throne",
+        "Parties that have nothing to gain from the question"
+      ],
+      "settlement": "A referendum settles the form of the state for another century, whichever way it goes.",
+      "rupture": "Parliament declares the throne vacant, half of the country refuses to accept it, and two heads of state open the same session.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.4
+          },
+          "high": {
+            "bargain": 0.6,
+            "settle": 0.3,
+            "campaign": 0.1
+          },
+          "because": "When the crown lost support in 1919 the grand duchess gave up the throne to her sister and the new reign was put to a vote."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 1
+          },
+          "high": {
+            "campaign": 0.8,
+            "protest": 0.2
+          },
+          "because": "The Left is republican by conviction and has so far pursued the matter in words."
+        }
+      ],
+      "sources": [
+        54,
+        33,
+        12,
+        31,
+        32
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "DEU",
+      "about": "Germany has checked travellers at its Luxembourg border since September 2024, which costs commuters time. Luxembourg has protested, and a law professor stopped on a bus from Luxembourg in June 2025 has won his case in court. From January 2027 Berlin replaces some fixed checks with mobile ones; the measure is registered until 15 March.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 55
+    },
+    {
+      "iso3": "FRA",
+      "about": "Commuters who live in France pay their income tax in Luxembourg. On 9 December 2026 France asked for a share of it in return for more days of telework, and Luxembourg refused. It will, however, take over the unemployment benefits of commuters step by step, as a European rule demands. The nuclear plant of Cattenom, 22 kilometres from the capital, is the older complaint, in the other direction.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 82
+    },
+    {
+      "iso3": "RUS",
+      "about": "Relations were warm enough for an official visit by the Russian president in 2007. Since 2022 Luxembourg has applied the European sanctions, and Russia lists it, with the rest of the Union, as unfriendly.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 56
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.52,
+    "coup": 0.5,
+    "autocracy": 0.75,
+    "growth": 0.92,
+    "because": "There is no armed movement, no separatist region and an army of about 1,200 that has not acted in politics since soldiers refused an order in 1919. A bombing campaign in the 1980s injured several people, killed none and was never explained, and politics went on. The largest quarrels since 2015 ended in a referendum and in an eleven-hour meeting. Democracy is solid, though parliament’s own researchers say it rests partly on the restraint of ministers, and nearly half of the residents have no vote for parliament. The economy is the richest per head but has grown by less than 1.5 percent a year since 2025 and leans on one industry."
+  },
+  "economy": {
+    "engines": [
+      "Investment funds and banking: the second-largest fund centre in the world",
+      "237,200 people who commute from France, Belgium and Germany",
+      "Institutions of the European Union, among them its Court of Justice and its investment bank",
+      "Satellites and more than 80 space companies",
+      "The headquarters of ArcelorMittal and what is left of the steelworks"
+    ],
+    "weakSpots": [
+      "Homes at 9,292 euros a square metre in the capital, with about 9,500 households waiting for an affordable one",
+      "Growth of 1.3 percent in 2026, with unemployment at 6.3 percent",
+      "A public debt due to rise from 23.75 billion euros in 2025 to 33.7 billion in 2030, while the interest on it triples",
+      "Pensions that depend on a workforce that keeps growing",
+      "Tax income from firms and funds that could book their business elsewhere"
+    ]
+  },
+  "threads": [
+    {
+      "id": "LUX:satellite",
+      "title": "A satellite made at home",
+      "kind": "science",
+      "tone": "good",
+      "headline": "The first satellite from the factory at Kockelscheuer went into orbit",
+      "aside": "Its first picture showed the whole country, with most of the frame left over.",
+      "earliest": 2029,
+      "latest": 2034,
+      "chance": 0.72,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The satellite company SES laid the first stone of a factory at Kockelscheuer on 24 September 2026. The first satellite is due to leave it at the end of 2028. LuxSpace, a firm in Betzdorf, has built small satellites before; the first of its own was launched in 2011.",
+      "sources": [
+        30,
+        81
+      ]
+    },
+    {
+      "id": "LUX:three-parties",
+      "title": "Two parties are no longer enough",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "No two parties could form a majority, and three took office together",
+      "aside": "The coalition agreement was longer than the constitution, and was consulted more often.",
+      "earliest": 2028,
+      "latest": 2034,
+      "chance": 0.42,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "A poll of autumn 2026 gives the CSV and the DP 30 of 60 seats, one short of a majority. Three parties last governed together from 2013 to 2023. The next election is due by October 2028.",
+      "sources": [
+        5,
+        7
+      ]
+    },
+    {
+      "id": "LUX:bascharage",
+      "title": "The road round Bascharage",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "The Bascharage bypass opened to traffic, four kilometres long",
+      "aside": "The queue, which had formed in the 1990s, moved up by four kilometres.",
+      "earliest": 2033,
+      "latest": 2042,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The road has been planned since the 1990s and would clear about seven hectares of wood. The mayor means to sign the first building permit on 24 December 2026, and a court hears the objectors on 15 March 2027. The state expects to finish by 2033.",
+      "sources": [
+        53,
+        52,
+        84
+      ]
+    },
+    {
+      "id": "LUX:nordstad",
+      "title": "Four communes become one town",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Ettelbruck, Diekirch, Schieren and Erpeldange merged into one town",
+      "aside": "A commission was appointed to find a name for it. After two years it proposed Nordstad, which everybody had been using for decades.",
+      "earliest": 2029,
+      "latest": 2037,
+      "chance": 0.48,
+      "needs": [],
+      "stops": [],
+      "today": "Four communes in the north are studying a merger, with a referendum aimed at 2027 and the merger at 2029. Erpeldange voted in November 2025 to go on. Two others have dropped out, and a councillor disputes who pays for the preparations.",
+      "sources": [
+        57,
+        58
+      ]
+    },
+    {
+      "id": "LUX:registry",
+      "title": "The land registry goes dark",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "A cyberattack shut the land registry for a month, and no house could change hands",
+      "aside": "Prices held.",
+      "earliest": 2028,
+      "latest": 2043,
+      "chance": 0.15,
+      "needs": [],
+      "stops": [],
+      "today": "Attackers broke into several servers of the land registry in the night of 20 to 21 December 2026. All its online services were switched off as a precaution. The origin of the attack is not known.",
+      "sources": [
+        59
+      ]
+    },
+    {
+      "id": "LUX:adr-minister",
+      "title": "The ADR enters government",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The ADR joined a government for the first time",
+      "aside": "Its first bill was defended in Luxembourgish and published in French, like every bill before it.",
+      "earliest": 2028,
+      "latest": 2048,
+      "chance": 0.24,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The party has never governed. A poll of autumn 2026 gives it 12.8 percent and eight seats, up from five. It wants slower population growth and laws written in Luxembourgish; today French is the language of legislation.",
+      "sources": [
+        5,
+        10,
+        1,
+        38,
+        60
+      ]
+    },
+    {
+      "id": "LUX:summer-medal",
+      "title": "A summer medal after Helsinki",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Luxembourg won its first medal at a Summer Games since Josy Barthel’s gold",
+      "aside": "The ministry found the forms for a summer medal in a folder marked 1952. They were still in triplicate.",
+      "earliest": 2028,
+      "latest": 2048,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Summer Olympics",
+      "today": "Only two athletes have won summer medals in sport for Luxembourg: Joseph Alzin, silver in weightlifting in 1920, and Josy Barthel, gold over 1,500 metres in Helsinki in 1952.",
+      "sources": [
+        61
+      ]
+    },
+    {
+      "id": "LUX:fair-700",
+      "title": "The Schueberfouer turns 700",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The Schueberfouer fair turned seven hundred on the Glacis",
+      "aside": "John the Blind had granted it eight days. The other twelve had been added since, on nobody’s order in particular.",
+      "earliest": 2040,
+      "latest": 2040,
+      "chance": 0.93,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "John the Blind founded the fair on 20 October 1340 and let it last eight days. In 2023 it ran from 23 August to 11 September on the Glacis square.",
+      "sources": [
+        62
+      ]
+    },
+    {
+      "id": "LUX:fast-tram",
+      "title": "The fast tram reaches Belval",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The fast tram ran for the first time from the capital to the university at Belval",
+      "aside": "The ride was free, like every other in the country, so the letters of complaint had to be about the timetable.",
+      "earliest": 2034,
+      "latest": 2050,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "today": "A line along the A4 motorway, with stretches at 100 kilometres an hour, was announced in 2018 and detailed in 2020, for Esch by 2028 and Belval by 2035. Parliament approved the money for a second depot in October 2025. Public transport has been free since 2020.",
+      "sources": [
+        63,
+        64
+      ]
+    },
+    {
+      "id": "LUX:residents-vote",
+      "title": "Residents get the national vote",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Residents without a Luxembourg passport voted for parliament for the first time",
+      "aside": "They were then informed that voting was compulsory.",
+      "earliest": 2033,
+      "latest": 2062,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Citizens rejected the idea by 78 percent in 2015. In a poll for the tenth anniversary, 58 percent of citizens and 75 percent of other residents supported it. Foreigners are 46.6 percent of the population.",
+      "sources": [
+        34,
+        37,
+        0
+      ]
+    },
+    {
+      "id": "LUX:commuter-tax",
+      "title": "A share of the commuters’ tax",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Luxembourg agreed to share the income tax of commuters with the French towns where they sleep",
+      "aside": "The treaty had one article on the money and eleven on what it was not to be called.",
+      "earliest": 2034,
+      "latest": 2064,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "slump"
+      ],
+      "today": "More than 237,000 people commute into the country, and their income tax stays there. In December 2026 France asked for a share of it in return for more days of telework. The foreign minister replied that Luxembourg was not a milk cow.",
+      "sources": [
+        37,
+        82
+      ]
+    },
+    {
+      "id": "LUX:football-finals",
+      "title": "A tournament at last",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Luxembourg qualified for the finals of a football tournament for the first time",
+      "aside": "The federation held the world record for campaigns without success and gave it up without regret.",
+      "earliest": 2031,
+      "latest": 2074,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football tournament",
+      "today": "The team has entered every World Cup qualifying since 1934 and every European one since 1964 without reaching the finals, more often than any other nation. It lost a play-off for Euro 2024 by 0–2.",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "id": "LUX:pylons",
+      "title": "Who blew up the pylons",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Investigators established who had bombed the country’s pylons in the 1980s",
+      "aside": "The file filled a corridor, and the answer filled one page near the beginning.",
+      "earliest": 2030,
+      "latest": 2062,
+      "chance": 0.1,
+      "needs": [],
+      "stops": [],
+      "today": "Eighteen bombs went off between 1984 and 1986 at pylons, police buildings, a newspaper, the courthouse and the airport. They injured several people and killed none. The culprits have never been identified.",
+      "sources": [
+        66
+      ]
+    },
+    {
+      "id": "LUX:pension-reserve",
+      "title": "The pension reserve runs out",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The pension reserve was used up, and pensions were paid from the same month’s wages",
+      "aside": "The ministry had promised that the reserve would last until 2050, and was able to show that it had.",
+      "earliest": 2051,
+      "latest": 2070,
+      "chance": 0.3,
+      "needs": [
+        "ageing"
+      ],
+      "stops": [
+        "boom",
+        "strongAI"
+      ],
+      "today": "The reserve held 27.4 billion euros at the end of 2023, more than four years of benefits. The government says the changes of 2026 will keep the finances stable until 2042 and preserve a reserve until 2050.",
+      "sources": [
+        43,
+        42,
+        67
+      ]
+    },
+    {
+      "id": "LUX:schengen-barriers",
+      "title": "Barriers at Schengen",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "Permanent border posts went up on the bridge at Schengen",
+      "aside": "The museum on the quay that explains the end of border checks remained open. It was the only place in the village where one could wait indoors.",
+      "earliest": 2032,
+      "latest": 2068,
+      "chance": 0.09,
+      "needs": [],
+      "stops": [
+        "livingWell"
+      ],
+      "today": "Germany has checked its Luxembourg border since September 2024 and will move to lighter, mobile checks in January 2027. France has renewed its own controls without a break since 2015. The agreement that ended border checks was signed at Schengen in 1985.",
+      "sources": [
+        55,
+        68,
+        69
+      ]
+    },
+    {
+      "id": "LUX:eu-language",
+      "title": "Luxembourgish in Brussels",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Luxembourgish became an official language of the European Union",
+      "aside": "UNESCO had classed it as endangered some decades earlier. A clerk asked which form cancelled that.",
+      "earliest": 2042,
+      "latest": 2080,
+      "chance": 0.17,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "About 400,000 people speak it, and UNESCO listed it as endangered in 2019. The ADR asks for official status in the Union. The government turned the idea down in 2005.",
+      "sources": [
+        60,
+        10
+      ]
+    },
+    {
+      "id": "LUX:million",
+      "title": "The millionth resident",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Luxembourg counted its millionth resident",
+      "aside": "The baby received a silver spoon from the city and a place on the waiting list for a flat.",
+      "earliest": 2048,
+      "latest": 2086,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "levels": [
+        {
+          "of": "people",
+          "over": 1000000,
+          "first": true
+        }
+      ],
+      "today": "There were nearly 691,000 residents on 1 January 2026, about 9,000 more than a year before. Women have 1.23 children on average, so the growth comes from abroad.",
+      "sources": [
+        37,
+        70
+      ]
+    },
+    {
+      "id": "LUX:cattenom-off",
+      "title": "Cattenom goes cold",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The last of the four reactors at Cattenom was switched off for good",
+      "aside": "Luxembourg had objected to the plant since before it was built. It sent a delegation to the closing ceremony, to be sure.",
+      "earliest": 2046,
+      "latest": 2078,
+      "chance": 0.8,
+      "needs": [],
+      "stops": [],
+      "today": "The four reactors stand 22 kilometres from the capital. The first joined the grid in 1986. In 2025 the French regulator allowed reactors of this type to run for 50 years instead of 40. Greenpeace Luxembourg asks for the first one to close now.",
+      "sources": [
+        71,
+        72,
+        73,
+        51
+      ]
+    },
+    {
+      "id": "LUX:sure-lake",
+      "title": "The Sûre lake runs low",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Tap water was rationed after the Upper Sûre lake fell to its lowest level on record",
+      "aside": "The drought plan was found to be thorough. It assumed that the villages could fall back on their springs.",
+      "earliest": 2050,
+      "latest": 2092,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The reservoir was built in the 1950s for drinking water and electricity. In December 2026, 58 groundwater sources were out of use because of nitrates or pesticides, though levels were at or above the usual after two wet years. The minister warned that a dry winter could lower them.",
+      "sources": [
+        74,
+        75
+      ]
+    },
+    {
+      "id": "LUX:forest",
+      "title": "The old woods go",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Fewer than one tree in twenty was found healthy in the country’s woods",
+      "aside": "The inspectors had always given the trees numbers. The healthy ones were now few enough for names.",
+      "earliest": 2044,
+      "latest": 2084,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Only 12 percent of the trees examined in 2026 were in good condition, the lowest share ever measured. In 1984 it was 79 percent. Heat and long droughts are named as causes, and deer eat the young trees.",
+      "sources": [
+        23
+      ]
+    },
+    {
+      "id": "LUX:red-moselle",
+      "title": "The Moselle turns red",
+      "kind": "climate",
+      "tone": "neutral",
+      "headline": "Growers on the Luxembourg Moselle harvested more red grapes than white",
+      "aside": "The brochures described this as a tradition, and gave the year in which it had begun.",
+      "earliest": 2056,
+      "latest": 2096,
+      "chance": 0.15,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The 42 kilometres of river make mainly dry white wine and crémant, in the style of a cool climate. Rivaner alone covered 29 percent of the vineyards in 2006. Six in ten growers over 50 have no successor.",
+      "sources": [
+        76,
+        77
+      ]
+    },
+    {
+      "id": "LUX:bank-towers",
+      "title": "Flats in the bank towers",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The last office tower of the fund industry in the capital was turned into flats",
+      "aside": "Campaigners had asked for homes in the city since the 2020s. It had not occurred to them to ask for fewer accountants.",
+      "earliest": 2058,
+      "latest": 2096,
+      "chance": 0.2,
+      "needs": [
+        "strongAI"
+      ],
+      "stops": [],
+      "today": "The country is the second-largest centre for investment funds in the world, and finance carries its economy. In the capital a home costs 9,292 euros a square metre.",
+      "sources": [
+        38,
+        46,
+        78
+      ]
+    },
+    {
+      "id": "LUX:last-steel",
+      "title": "The last steel",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Luxembourg cast its last steel, and the electric furnaces in the south went out",
+      "aside": "A blast furnace at Belval had been kept standing as a monument. Nobody had thought to list the electric ones.",
+      "earliest": 2052,
+      "latest": 2090,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "boom"
+      ],
+      "today": "Industry here was steel until the 1960s, and in 1979 the unions agreed to cut the workforce to 16,500. The last blast furnace closed at Belval in 1997, and the remaining works melt scrap with electricity. ArcelorMittal still has its headquarters in the capital.",
+      "sources": [
+        40,
+        38,
+        78
+      ]
+    },
+    {
+      "id": "LUX:moon-water",
+      "title": "Water from the Moon",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "A company registered in Luxembourg sold the first tonne of water mined on the Moon",
+      "aside": "The water never came near Luxembourg, which was also true of most of the money in its funds.",
+      "earliest": 2055,
+      "latest": 2098,
+      "chance": 0.08,
+      "needs": [
+        "robots",
+        "peace"
+      ],
+      "stops": [
+        "poor"
+      ],
+      "today": "The national space agency, founded in 2018, promotes the use of resources found in space. It works with the firm OffWorld on extracting and storing water from lunar ice; a test mission was slated for 2027.",
+      "sources": [
+        79
+      ]
+    },
+    {
+      "id": "LUX:republic",
+      "title": "The last grand duchy",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Voters turned the world’s last grand duchy into a republic",
+      "aside": "The word “grand” was kept on the road signs until the stock was used up.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.1,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "It is the only sovereign grand duchy left. In 1919, 77.8 percent voted to keep Grand Duchess Charlotte and 19.7 percent chose a republic. Voters have not been asked since. The Left wants a republic.",
+      "sources": [
+        38,
+        54,
+        12
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2023 Luxembourg general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2023_Luxembourg_general_election&oldid=1380998104",
+      "date": "2026-10-19"
+    },
+    {
+      "title": "Budget 2027 : le déficit et la dette galopante dézingués par l’opposition",
+      "publisher": "Le Quotidien",
+      "url": "https://www.lequotidien.lu/politique-societe/budget-2027-le-deficit-et-la-dette-galopante-dezingues-par-lopposition/1688866",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Frieden-Bettel Government",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Frieden-Bettel_Government&oldid=1363550213",
+      "date": "2026-07-10"
+    },
+    {
+      "title": "Une année politique entre dialogue retrouvé, avancées et revers",
+      "publisher": "Le Quotidien",
+      "url": "https://www.lequotidien.lu/politique-societe/une-annee-politique-entre-dialogue-retrouve-avancees-et-revers/1691417",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Luxembourg’s democracy hinges on the integrity of its leaders",
+      "publisher": "Delano",
+      "url": "https://delano.lu/article/luxembourgs-democracy-hinges-on-the-integrity-of-its-leaders",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Next Luxembourg general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Next_Luxembourg_general_election&oldid=1380533998",
+      "date": "2026-10-16"
+    },
+    {
+      "title": "Christian Social People’s Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Christian_Social_People%27s_Party&oldid=1388969750",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Democratic Party (Luxembourg)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Democratic_Party_(Luxembourg)&oldid=1390119749",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Luxembourg Socialist Workers’ Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Luxembourg_Socialist_Workers%27_Party&oldid=1388969950",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Kollektiv Logementskris : « Ce gouvernement ne nous prend pas au sérieux »",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/kollektiv-logementskris-ce-gouvernement-ne-nous-prend-pas-au-serieux/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Alternative Democratic Reform Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alternative_Democratic_Reform_Party&oldid=1392647425",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "The Greens (Luxembourg)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Greens_(Luxembourg)&oldid=1390529936",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "The Left (Luxembourg)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Left_(Luxembourg)&oldid=1391970015",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Onofhängege Gewerkschaftsbond Lëtzebuerg",
+      "publisher": "Wikipedia (lb)",
+      "url": "https://lb.wikipedia.org/w/index.php?title=Onofh%C3%A4ngege_Gewerkschaftsbond_L%C3%ABtzebuerg&oldid=2682598",
+      "date": "2026-06-23"
+    },
+    {
+      "title": "Union des syndicats OGBL et LCGB : « Ils voulaient nous diviser »",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/union-des-syndicats-ogbl-et-lcgb-ils-voulaient-nous-diviser/",
+      "date": "2025-06-26"
+    },
+    {
+      "title": "Dialogue social : un accouchement dans la douleur",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/dialogue-social-un-accouchement-dans-la-douleur/",
+      "date": "2025-07-10"
+    },
+    {
+      "title": "Un bilan d’étape positif, mais la vigilance reste de mise",
+      "publisher": "OGBL",
+      "url": "https://www.ogbl.lu/en/communique/un-bilan-detape-positif-mais-la-vigilance-reste-de-mise/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Dialogue social : avec les patrons, ça reste compliqué",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/dialogue-social-avec-les-patrons-ca-reste-complique/",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Rencontre avec le président de la CGFP : « La fonction publique n’est pas à l’abri »",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/rencontre-avec-le-president-de-la-cgfp-la-fonction-publique-nest-pas-a-labri/",
+      "date": "2024-11-15"
+    },
+    {
+      "title": "Accord salarial : l’OGBL dénonce l’exclusion de 75 000 employés",
+      "publisher": "Le Quotidien",
+      "url": "https://www.lequotidien.lu/politique-societe/accord-salarial-logbl-denonce-lexclusion-de-75-000-employes/1690083",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Naturalisés, mais toujours en retrait",
+      "publisher": "Le Quotidien",
+      "url": "https://www.lequotidien.lu/politique-societe/naturalises-mais-toujours-en-retrait/1690033",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Union des Entreprises Luxembourgeoises (home page)",
+      "publisher": "UEL",
+      "url": "https://www.uel.lu/en/",
+      "date": null
+    },
+    {
+      "title": "Reform des Naturschutzgesetzes: Flickwerk",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/reform-des-naturschutzgesetzes-flickwerk/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Den Luxemburger Wäldern geht es schlecht: Auf dem Holzweg",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/den-luxemburger-waeldern-geht-es-schlecht-auf-dem-holzweg/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "« Platzverweis renforcé » : opposition contre un projet de loi",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/platzverweis-renforce-opposition-contre-un-projet-de-loi/",
+      "date": "2025-04-04"
+    },
+    {
+      "title": "Obdachlos in Luxemburg: Kein Platz für Arme",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/obdachlos-in-luxemburg-kein-platz-fuer-arme/",
+      "date": "2024-10-30"
+    },
+    {
+      "title": "Platzverweis „renforcé“: Schärfer geht immer",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/platzverweis-renforce-schaerfer-geht-immer/",
+      "date": "2026-07-09"
+    },
+    {
+      "title": "Luxembourg Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Luxembourg_Armed_Forces&oldid=1383478859",
+      "date": "2026-11-02"
+    },
+    {
+      "title": "Government cannot confirm drones at Findel after two months",
+      "publisher": "Delano",
+      "url": "https://delano.lu/article/government-cannot-confirm-drones-at-findel-after-two-months",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Drones at Findel: the diplomats’ real red herring",
+      "publisher": "Delano",
+      "url": "https://delano.lu/article/drones-at-findel-the-diplomats-real-red-herring",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "L’économie mondiale et nationale à l’épreuve des crises",
+      "publisher": "Le Quotidien",
+      "url": "https://www.lequotidien.lu/economie/leconomie-mondiale-et-nationale-a-lepreuve-des-crises/1691949",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Guillaume V of Luxembourg",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Guillaume_V_of_Luxembourg&oldid=1380942495",
+      "date": "2026-10-18"
+    },
+    {
+      "title": "Monarchy of Luxembourg",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Monarchy_of_Luxembourg&oldid=1387488517",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Thronwechsel: Intransparenter Monarch",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/thronwechsel-intransparenter-monarch/",
+      "date": "2025-10-02"
+    },
+    {
+      "title": "2015 Luxembourg constitutional referendum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2015_Luxembourg_constitutional_referendum&oldid=1380627801",
+      "date": "2026-10-16"
+    },
+    {
+      "title": "Luxembourg nationality law",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Luxembourg_nationality_law&oldid=1367677628",
+      "date": "2026-08-04"
+    },
+    {
+      "title": "Corruption à la Direction de l’immigration : mémoire sélective",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/corruption-a-la-direction-de-limmigration-memoire-selective/",
+      "date": "2026-07-23"
+    },
+    {
+      "title": "Demographics of Luxembourg: population, foreigners, commuters",
+      "publisher": "Luxembourg.lu, the Grand Duchy’s official portal",
+      "url": "https://luxembourg.public.lu/en/society-and-culture/population/demographics.html",
+      "date": null
+    },
+    {
+      "title": "Luxembourg",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Luxembourg&oldid=1391975841",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "1942 Luxembourgish general strike",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=1942_Luxembourgish_general_strike&oldid=1380781908",
+      "date": "2026-10-17"
+    },
+    {
+      "title": "Steel industry in Luxembourg",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Steel_industry_in_Luxembourg&oldid=1385687563",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "Manif du 28 juin : le vif du sujet",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/manif-du-28-juin-le-vif-du-sujet/",
+      "date": "2025-07-03"
+    },
+    {
+      "title": "Pension system adjustments from 2026",
+      "publisher": "Ministry of Health and Social Security",
+      "url": "https://m3s.gouvernement.lu/en/campagnes/lancement-schwatzmat-systeme-retraite1.html",
+      "date": null
+    },
+    {
+      "title": "Pensions : grosses réserves et gros désaccords",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/pensions-grosses-reserves-et-gros-desaccords/",
+      "date": "2024-07-18"
+    },
+    {
+      "title": "Economic forecast for Luxembourg",
+      "publisher": "European Commission",
+      "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-economies/luxembourg/economic-forecast-luxembourg_en",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Unemployment in Luxembourg falls slightly in November",
+      "publisher": "RTL Today",
+      "url": "https://today.rtl.lu/news/luxembourg/unemployment-in-luxembourg-falls-slightly-in-november-753166212",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Les prix de vente en hausse, tout comme les loyers",
+      "publisher": "Le Quotidien",
+      "url": "https://www.lequotidien.lu/economie/les-prix-de-vente-en-hausse-tout-comme-les-loyers/1689081",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Logement : la VEFA, un dispositif à bout de souffle",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/logement-la-vefa-un-dispositif-a-bout-de-souffle/",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Tax: what changes in Luxembourg in 2027",
+      "publisher": "Delano",
+      "url": "https://delano.lu/article/tax-what-changes-in-luxembourg-in-2027",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Saturés, les foyers de nuit restreignent leur accès",
+      "publisher": "Le Quotidien",
+      "url": "https://www.lequotidien.lu/politique-societe/satures-les-foyers-de-nuit-restreignent-leur-acces/1689187",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Claudia Allar : « Nous sommes une partie de la solution, pas du problème »",
+      "publisher": "Le Quotidien",
+      "url": "https://www.lequotidien.lu/politique-societe/claudia-allar-nous-sommes-une-partie-de-la-solution-pas-du-probleme/1690164",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Centrale nucléaire de Cattenom",
+      "publisher": "Wikipedia (fr)",
+      "url": "https://fr.wikipedia.org/w/index.php?title=Centrale_nucl%C3%A9aire_de_Cattenom&oldid=241843885",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Umgehungsstraße Niederkerschen: In Richtung Sackgasse",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/umgehungsstrasse-niederkerschen-in-richtung-sackgasse/",
+      "date": "2026-01-15"
+    },
+    {
+      "title": "Contournement de Bascharage : les opposants ne lâchent rien",
+      "publisher": "Le Quotidien",
+      "url": "https://www.lequotidien.lu/luxembourg/contournement-de-bascharage-les-opposants-ne-lachent-rien/1691409",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "1919 Luxembourg referendum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=1919_Luxembourg_referendum&oldid=1384085178",
+      "date": "2026-11-06"
+    },
+    {
+      "title": "L’Allemagne lâche du lest, bonne nouvelle pour les frontaliers",
+      "publisher": "L’essentiel",
+      "url": "https://www.lessentiel.lu/fr/story/l-allemagne-lache-du-lest-bonne-nouvelle-pour-les-frontaliers-103690391",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Luxembourg–Russia relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Luxembourg%E2%80%93Russia_relations&oldid=1375618075",
+      "date": "2026-09-18"
+    },
+    {
+      "title": "Fusion de la Nordstad : le SINO accusé de financer des missions hors statuts",
+      "publisher": "L’essentiel",
+      "url": "https://www.lessentiel.lu/fr/story/luxembourg-bisbilles-financieres-autour-de-la-fusion-de-la-nordstad-103688812",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Nordstad",
+      "publisher": "Wikipedia (fr)",
+      "url": "https://fr.wikipedia.org/w/index.php?title=Nordstad&oldid=235573418",
+      "date": "2026-04-25"
+    },
+    {
+      "title": "New cyberattack hits public administration in Luxembourg",
+      "publisher": "RTL Today",
+      "url": "https://today.rtl.lu/news/luxembourg/new-cyberattack-hits-public-administration-in-luxembourg-1899187117",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Luxembourgish",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Luxembourgish&oldid=1391351558",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Luxembourg at the Olympics",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Luxembourg_at_the_Olympics&oldid=1392751038",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Schueberfouer",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Schueberfouer&oldid=1382496198",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Trams in Luxembourg City",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Trams_in_Luxembourg_City&oldid=1386360825",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Tramway de Luxembourg",
+      "publisher": "Wikipedia (fr)",
+      "url": "https://fr.wikipedia.org/w/index.php?title=Tramway_de_Luxembourg&oldid=242218081",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Luxembourg national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Luxembourg_national_football_team&oldid=1390121046",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Bombers Affair",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bombers_Affair&oldid=1383972485",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "Pensions : la tension monte entre syndicats et gouvernement",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/pensions-la-tension-monte-entre-syndicats-et-gouvernement/",
+      "date": "2024-10-10"
+    },
+    {
+      "title": "Schengen Area",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Schengen_Area&oldid=1391131506",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Schengen, Luxembourg",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Schengen,_Luxembourg&oldid=1379903303",
+      "date": "2026-10-12"
+    },
+    {
+      "title": "Demographics of Luxembourg",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Demographics_of_Luxembourg&oldid=1392041933",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Cattenom Nuclear Power Plant",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cattenom_Nuclear_Power_Plant&oldid=1358352218",
+      "date": "2026-06-08"
+    },
+    {
+      "title": "Cattenom : dix ans de plus et peut-être un EPR",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/cattenom-dix-ans-de-plus-et-peut-etre-un-epr/",
+      "date": "2025-07-11"
+    },
+    {
+      "title": "Warnung vor Laufzeitverlängerung von Cattenom",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/warnung-vor-laufzeitverlaengerung-von-cattenom/",
+      "date": "2026-10-23"
+    },
+    {
+      "title": "Upper Sûre Lake",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Upper_S%C3%BBre_Lake&oldid=1391424720",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Réserves d’eau : une situation encore stable, mais sous surveillance",
+      "publisher": "Le Quotidien",
+      "url": "https://www.lequotidien.lu/luxembourg/reserves-deau-une-situation-encore-stable-mais-sous-surveillance/1690574",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Luxembourgish wine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Luxembourgish_wine&oldid=1345164242",
+      "date": "2026-03-24"
+    },
+    {
+      "title": "Hofübernahme: Nicht länger Familiensache",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/hofuebernahme-nicht-laenger-familiensache/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Economy of Luxembourg",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Economy_of_Luxembourg&oldid=1392641477",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Luxembourg Space Agency",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Luxembourg_Space_Agency&oldid=1385888891",
+      "date": "2026-11-15"
+    },
+    {
+      "title": "Carole Hartmann",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Carole_Hartmann&oldid=1348828809",
+      "date": "2026-04-14"
+    },
+    {
+      "title": "LuxSpace",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=LuxSpace&oldid=1389962019",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Télétravail frontalier : le blocage persiste",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/teletravail-frontalier-le-blocage-persiste/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Waldbesetzung: Bobësch bleibt – aber wie lange?",
+      "publisher": "woxx",
+      "url": "https://www.woxx.lu/waldbesetzung-bobesch-bleibt-aber-wie-lange/",
+      "date": "2022-07-21"
+    },
+    {
+      "title": "Mayor moves ahead with Käerjeng bypass despite pending court case",
+      "publisher": "RTL Today",
+      "url": "https://today.rtl.lu/news/luxembourg/mayor-moves-ahead-with-kaerjeng-bypass-despite-pending-court-case-28047815",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Pirate Party Luxembourg",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pirate_Party_Luxembourg&oldid=1389008233",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Luc Frieden: “2026 was a good year for Luxembourg”",
+      "publisher": "Paperjam",
+      "url": "https://en.paperjam.lu/article/luc-frieden-2026-was-a-good-year-for-luxembourg",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Public debt: the price to pay for continuing to borrow",
+      "publisher": "Delano",
+      "url": "https://delano.lu/article/public-debt-the-price-to-pay-for-continuing-to-borrow",
+      "date": "2026-12-10"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "The DP is led by Carole Hartmann since April 2025, not by Lex Delles",
+      "Thread on the satellite: the first satellite built in the country flew in 2011 (LuxSpace), so the headline now speaks of the first from the new factory",
+      "Bascharage: 19 hectares is the opponents’ count with edge effects; the planned clearing is about 7 hectares, and not before 2030",
+      "Bascharage: added the building permit announced for 24 December 2026 and the occupation of the wood in 2022; the road cannot open before 2033",
+      "Bascharage: the Greens taken off the opponents’ side, since their ministers planned the road; The Left added",
+      "France: added its demand of 9 December 2026 for a share of commuters’ tax, refused by Luxembourg, and the unemployment benefits",
+      "Added the Pirate Party (6.66 percent in 2023, two seats), missing from actors, blocs and two divides",
+      "Doorways: the first removal order dates from 2021, under the DP, LSAP and the Greens; the begging ban covers named streets, not the whole capital",
+      "UEL: it asked for flexible working time without a collective agreement in small firms, and the minister refused",
+      "Unions: they kept their bargaining rights rather than won them back; 125,000 members together (2025) replace the OGBL’s 70,000 of 2019",
+      "Parliament, not the government, passed the budget; added the December survey of voters",
+      "Public debt: a figure without a source replaced by 23.75 billion euros in 2025 and 33.7 billion planned for 2030",
+      "GDP written where the source says GDP, not national income",
+      "Immigration inquiry updated to December 2026: 227 permits, 33 people charged",
+      "Nationality law of 2017: the comparison with the earlier law had no support in the source and is gone",
+      "Public jobs: the figure of nearly half is now given as the finding of one study",
+      "Housing: petition of about 6,000 signatures and the motion rejected on 2 December 2026 added; the rally counted at about 1,000",
+      "Russia: the drone alarms taken out, since nobody has linked them to Russia",
+      "Germany: added the court case won against a check at the Luxembourg border",
+      "Added the referendum at Erpeldange (2025), the doctors’ dispute, the groundwater levels and the people injured by the bombs of the 1980s",
+      "Chances lowered for the land registry, red grapes, Moon water, bank towers, sick woods, football, the residents’ vote and the bypass; raised for the end of Cattenom",
+      "The aside on the woods rewritten"
+    ],
+    "unconfirmed": [
+      "Web search was used up for most of this check: events of 2026 were checked through the newspapers cited here and Wikipedia, so a recent one may be missing",
+      "The count of the rally of 13 November 2026 differs: more than 1,000 (woxx) or nearly 1,000 (Le Quotidien)",
+      "Under France, the sentence on Cattenom rests on the sources of the thread LUX:cattenom-off, not on the one cited there"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro'
+import '../../styles/century.css'
+import { Book } from './Book.tsx'
+import { exampleOf, offered, openedOf } from './opened.ts'
+import { previewOf } from './preview.ts'
+import type { ShelfFile } from './shelf.ts'
+import { turnsOf } from './today.ts'
+import { placeOf } from '../../data/places.ts'
+import shelfFile from '../../data/century/shelf.json'
+import { loadSetup, loadWords } from '../../model/century/load.ts'
+import { century } from '../../model/century/engine.ts'
+
+type Props = { seed: number; front?: boolean }
+const { seed, front = false } = Astro.props
+const opened = openedOf({ seed: seed }), data = opened.volume.data
+const spots = Object.fromEntries(data.ids.flatMap(iso3 => { const place = placeOf({ iso3: iso3 }); return place ? [[iso3, { numeric: place.numeric, name: place.name, point: place.point }]] : [] }))
+const names = loadWords().names
+const order = new Map((shelfFile as ShelfFile).spines.map((spine, at) => [spine.seed, at]))
+const written = offered().sort((a, b) => (order.get(a.seed) ?? 0) - (order.get(b.seed) ?? 0))
+const plain = (name: string): string => name.replace(/^the /, '')
+const countries = data.ids.map((iso3): [string, string] => [iso3, names[iso3] ?? iso3]).sort((a, b) => plain(a[1]).localeCompare(plain(b[1]), 'en'))
+const shelf = shelfFile as ShelfFile
+const checked = century({ setup: loadSetup({ from: 2025 }), seed: shelf.check.seed, to: 2100 })
+if (Math.abs(checked.world[checked.world.length - 1].living - shelf.check.living) > 1e-9) console.warn('shelf.json is older than the engine or its data. Run: nice node --experimental-strip-types scripts/century/shelf.ts')
+const day = new Date().toDateString()
+// What a search engine and a shared link show: the first sentences of this history, and for the front page what the section is.
+const title = front ? 'The 21st century, written in 2100' : `${data.book.title}: a history of the 21st century`
+const description = front ? 'The 21st century as a historian of 2100 might tell it, from a simulation of 177 countries and the organisations that divide them.' : previewOf({ book: data.book })
+---
+<Base title={title} description={description} active="book">
+  <script is:inline define:vars={{ seed, front, day }}>
+    const asked = new URLSearchParams(location.search)
+    // The first page holds the future of the day it was built on. On any other day the page waits for today's.
+    if (asked.has('without') || (front && !asked.has('future') ? new Date().toDateString() !== day : Number(asked.get('future') ?? seed) !== seed)) document.documentElement.classList.add('century-waits')
+    // A link to one future opens its book, without the birth line above it.
+    if (front && (asked.has('future') || asked.has('without')) && !asked.has('born')) document.documentElement.classList.add('century-direct')
+  </script>
+  <Book front={front} first={opened} spots={spots} countries={countries} shelf={shelf} written={written} turns={turnsOf({ spines: shelf.spines })} example={front ? exampleOf() : null} client:load/>
+</Base>

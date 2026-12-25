@@ -1,0 +1,30 @@
+---
+import type { Score } from '../../../model/century/replay.ts'
+import { came, percent } from '../../../model/century/replay-words.ts'
+
+/** Every state at peace, the most at risk first: a bar for the chance given, red where a conflict came. A line closes the first ones, as many as conflicts came. */
+type Props = { score: Score; names: ReadonlyMap<string, string> }
+const { score, names } = Astro.props
+const [width, height, top] = [1144, 170, 16]
+const slot = width / score.risk.length
+const cut = score.conflict.happened
+const y = (chance: number): number => top + (height - top) * (1 - chance)
+---
+
+<div class="strip">
+<svg class="risk-strip" viewBox={`0 0 ${width} ${height + 1}`} preserveAspectRatio="none" role="img" aria-label={`The ${score.risk.length} states at peace in ${score.from}, ordered by the chance the engine gave each.`}>
+  <line x1="0" x2={width} y1={y(0.5)} y2={y(0.5)} class="even" />
+  {score.risk.map((risk, at) => (
+    <g>
+      <title>{`${names.get(risk.iso3) ?? risk.name}: ${percent(risk.chance)}, ${came({ risk: risk })}`}</title>
+      <rect x={(at * slot + 1).toFixed(2)} y={y(risk.chance).toFixed(1)} width={(slot - 2).toFixed(2)} height={(height - y(risk.chance)).toFixed(1)} class={risk.began === null ? 'quiet' : 'hit'} />
+      <rect x={(at * slot).toFixed(2)} y="0" width={slot.toFixed(2)} height={height} class="reach" />
+    </g>
+  ))}
+  <line x1="0" x2={width} y1={height} y2={height} class="base" />
+  <line x1={(cut * slot).toFixed(1)} x2={(cut * slot).toFixed(1)} y1="0" y2={height} class="cut" />
+</svg>
+<span class="small" style={`left:${((100 * cut) / score.risk.length).toFixed(1)}%`}>of the first {cut}, {score.conflict.top.engine} saw one</span>
+<span class="small grey even" style={`bottom:${((100 * (height + 1 - y(0.5))) / (height + 1)).toFixed(1)}%`}>even odds</span>
+</div>
+<div class="strip-key small grey"><span>{score.risk[0].chance > 0 ? `Highest, ${percent(score.risk[0].chance)}` : ''}</span><span>Lowest, {percent(score.risk[score.risk.length - 1].chance)}</span></div>

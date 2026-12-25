@@ -1,0 +1,156 @@
+---
+import history from '../../../data/century/history.json'
+import projections from '../../../data/century/projections.json'
+import { behind, fewest, middleYears, type Line, type Middle, type Range } from '../../../model/century/middle-file.ts'
+import { scaleOf, widen, type Scale } from '../../../model/century/widen.ts'
+
+/**
+ * The engine's middle and 80% range beside the record and what others have published. `factors` is how many times as wide the starts in the past ask the range of each line to be, by its id.
+ * A line that needs it is drawn and written both ways. A line that is not there was never held against the past, and says so.
+ */
+type Props = { middle: Middle; factors: Record<string, number>; /** The panels to draw. */ lines: Line[]; /** With the growth of income, and with income by the path of AI. */ growth?: boolean; roads?: boolean }
+const { middle, factors, lines, growth: grown = false, roads: parted = false } = Astro.props
+const factorOf = (line: string): number => factors[line] ?? 1
+/** Null where the range stays as it is. */
+const wider = ({ range, scale, line }: { range: Range; scale: Scale; line: string }): Range | null => (factorOf(line) === 1 ? null : widen({ range: range, factor: factorOf(line), scale: scale }))
+type Projection = { line: string; year: number; value: number; low: number | null; high: number | null; who: string; note: string; span?: string; held?: string; source: { title: string; publisher: string; url: string; date: string } }
+const published = projections as Projection[]
+
+const places = Object.values(history.countries) as unknown as Record<'pop' | 'life' | 'fertility' | 'child' | 'civil' | 'co2', (number | null)[]>[]
+const years = Array.from({ length: 2025 - history.from + 1 }, (_, k) => k)
+/** An average over people, as the engine's own figure is. */
+const averaged = (name: 'life' | 'fertility' | 'child') => (k: number): number => {
+  const known = places.filter((place) => place[name][k] !== null && place.pop[k] !== null)
+  return known.reduce((sum, place) => sum + place.pop[k]! * place[name][k]!, 0) / known.reduce((sum, place) => sum + place.pop[k]!, 0)
+}
+const record: Partial<Record<Line, (k: number) => number>> = {
+  people: (k) => places.reduce((sum, place) => sum + (place.pop[k] ?? 0), 0) / 1e9,
+  life: averaged('life'), births: averaged('fertility'), child: averaged('child'),
+  // The file holds the million tonnes of each country.
+  carbon: (k) => places.reduce((sum, place) => sum + (place.co2[k] ?? 0), 0) / 1e3,
+  conflict: (k) => places.filter((place) => (place.civil[k] ?? 0) > 0).length,
+}
+/** Conflicts are counted every year, the rest every fifth. A file written before that holds shares of countries every fifth year. */
+const conflicts = middle.conflicts ?? middle.lines.conflict.map((range) => range.map((share) => (share * middle.countries) / 100) as Range)
+const conflictYears = middle.conflicts ? conflicts.map((_, k) => 2025 + k) : middleYears
+/** A file written before a line was kept lacks it. */
+type Panel = { line: Line; title: string; unit: string; low: number; ticks: number[]; high: number; digits: number; suffix: string; since?: number }
+const panels: Panel[] = [
+  { line: 'people', title: 'People', unit: 'billion', low: 0, high: 12.5, ticks: [0, 5, 10], digits: 1, suffix: '' },
+  { line: 'births', title: 'Births', unit: 'per woman, averaged over people', low: 0, high: 6, ticks: [0, 2, 4, 6], digits: 2, suffix: '' },
+  { line: 'life', title: 'Life expectancy', unit: 'years, averaged over people', low: 40, high: 92, ticks: [40, 60, 80], digits: 0, suffix: '' },
+  { line: 'child', title: 'Child deaths', unit: 'under five, per 1,000 births, averaged over people', low: 0, high: 215, ticks: [0, 100, 200], digits: 1, suffix: '' },
+  { line: 'energy', title: 'Energy', unit: 'used by the world, against 2025', low: 0, high: 3.2, ticks: [0, 1, 2, 3], digits: 2, suffix: ' ×' },
+  { line: 'oil', title: 'Oil', unit: 'burned by the world, against 2025', low: 0, high: 2, ticks: [0, 0.5, 1, 1.5], digits: 2, suffix: ' ×' },
+  { line: 'clean', title: 'Clean power', unit: 'renewable and nuclear, of all power made', low: 0, high: 100, ticks: [0, 50, 100], digits: 0, suffix: '%' },
+  { line: 'carbon', title: 'Carbon dioxide', unit: 'billion tonnes a year, from fuel and cement; the record lacks ships and flights between countries', low: 0, high: 60, ticks: [0, 20, 40, 60], digits: 1, suffix: '' },
+  { line: 'warming', title: 'Warming', unit: '°C above 1850–1900', low: 0, high: 4.4, ticks: [0, 1, 2, 3, 4], digits: 1, suffix: ' °C' },
+  { line: 'conflict', title: 'Conflicts inside', unit: 'countries with one, from 25 battle deaths a year', low: 0, high: 42, ticks: [0, 10, 20, 30, 40], digits: 0, suffix: '', since: 1975 },
+]
+const [width, height, left, right, top, bottom] = [250, 170, 26, 8, 8, 20]
+const show = ({ value, digits, suffix }: { value: number; digits: number; suffix: string }): string => `${value.toFixed(digits)}${suffix}`
+const spanned = ({ value, low, high, digits, suffix, held }: { value: number; low: number | null; high: number | null; digits: number; suffix: string; held?: string }): string =>
+  `${show({ value: value, digits: digits, suffix: suffix })}${low === null || high === null ? '' : ` (${low.toFixed(digits)}–${high.toFixed(digits)}${held ? `, ${held} range` : ''})`}`
+const drawn = panels.filter((asked) => lines.includes(asked.line) && middle.lines[asked.line] !== undefined).map((asked) => {
+  const counted = asked.line === 'conflict', ranges = counted ? conflicts : middle.lines[asked.line], at = counted ? conflictYears : middleYears, before = record[asked.line]
+  const wide = ranges.map((range) => { const spread = wider({ range: range, scale: scaleOf({ id: asked.line }), line: asked.line }) ?? range; return (asked.line === 'clean' ? spread.map((value) => Math.min(100, value)) : spread) as Range })
+  // The scale goes as far as the wider range does.
+  const most = asked.line === 'clean' ? 0 : Math.max(...wide.map((range) => range[2])), step = asked.ticks[1] - asked.ticks[0], high = Math.max(asked.high, 1.02 * most)
+  const panel = { ...asked, high: high, ticks: Array.from({ length: Math.floor((high - asked.ticks[0]) / step) + 1 }, (_, k) => asked.ticks[0] + k * step) }
+  const since = panel.since ?? 1960, x = (year: number): number => left + ((width - left - right) * (year - since)) / (2100 - since)
+  const y = (value: number): number => top + ((height - top - bottom) * (panel.high - value)) / (panel.high - panel.low)
+  const point = (year: number, value: number): string => `${x(year).toFixed(1)},${y(value).toFixed(1)}`
+  // Others give the share of countries in conflict; the panel counts them.
+  const others = published.filter((entry) => entry.line === panel.line).map((entry) => (counted ? { ...entry, value: (entry.value * middle.countries) / 100 } : entry))
+  const side = ({ of, which }: { of: Range[]; which: 0 | 1 | 2 }): string[] => of.map((range, k) => point(at[k], range[which]))
+  const known = years.filter((k) => history.from + k >= since), lowest = counted && before ? known.reduce((low, k) => (before(k) < before(low) ? k : low)) : null
+  return {
+    ...panel, counted: counted, tested: factors[asked.line] !== undefined, otherRule: asked.line === 'carbon' && factors.energy === undefined, x: x, y: y, since: since, others: others,
+    lowest: lowest === null || before === undefined ? null : { year: history.from + lowest, value: before(lowest) },
+    area: `M${side({ of: ranges, which: 2 }).join('L')}L${side({ of: ranges, which: 0 }).reverse().join('L')}Z`, wider: factorOf(asked.line) === 1 ? null : `M${side({ of: wide, which: 2 }).join('L')}M${side({ of: wide, which: 0 }).join('L')}`, line: `M${side({ of: ranges, which: 1 }).join('L')}`,
+    before: before === undefined ? null : `M${known.map((k) => point(history.from + k, before(k))).join('L')}`,
+    // The engine is written for each year in which somebody else has published a figure, and conflicts for the end as well.
+    said: [...new Set([...others.map((entry) => entry.year), ...(counted ? [2100] : [])])].map((year) => {
+      const [low, value, high] = ranges[at.indexOf(year)], ends = wide[at.indexOf(year)]
+      return { year: year, wider: factorOf(asked.line) === 1 ? null : `${ends[0].toFixed(panel.digits)}–${ends[2].toFixed(panel.digits)}`, futures: behind({ middle: middle, year: year }), engine: spanned({ value: value, low: low, high: high, digits: panel.digits, suffix: panel.suffix }), others: others.filter((entry) => entry.year === year).map((entry) => ({ ...entry, text: spanned({ value: entry.value, low: entry.low, high: entry.high, digits: panel.digits, suffix: panel.suffix, held: entry.held }) })) }
+    }),
+  }
+})
+/** The five published scenarios of growth, which share a line. */
+const scenarios = published.filter((entry) => entry.line === 'growth' && entry.who.startsWith('SSP'))
+/** Ranges on one line each: growth of income, and income by the path of AI on a scale of ratios. */
+const growth: { name: string; url?: string; note?: string; held?: string; single?: boolean; /** Several scenarios on one line. */ points?: { name: string; value: number }[]; range: Range; wider?: Range | null; kind: 'engine' | 'published' }[] = [
+  { name: 'Engine, 2025–2100', range: middle.growth, wider: wider({ range: middle.growth, scale: 'plain', line: 'income' }), kind: 'engine' },
+  ...(middle.plain?.growth ? [{ name: 'Engine, where AI adds nothing unusual', range: middle.plain.growth, wider: wider({ range: middle.plain.growth, scale: 'plain', line: 'income' }), kind: 'engine' as const }] : []),
+  ...(middle.tame?.growth ? [{ name: 'Engine, where AI does not explode', range: middle.tame.growth, wider: wider({ range: middle.tame.growth, scale: 'plain', line: 'income' }), kind: 'engine' as const }] : []),
+  ...published.filter((entry) => entry.line === 'growth' && !scenarios.includes(entry)).map((entry) => ({ name: `${entry.who.charAt(0).toUpperCase()}${entry.who.slice(1)}, ${entry.span}`, url: entry.source.url, note: entry.note, held: entry.held, single: entry.low === null, range: [entry.low ?? entry.value, entry.value, entry.high ?? entry.value] as Range, kind: 'published' as const })),
+  ...(scenarios.length === 0 ? [] : [{ name: `Five scenarios (SSP), ${scenarios[0].span}`, url: scenarios[0].source.url, points: scenarios.map((entry) => ({ name: entry.who, value: entry.value })), range: [Math.min(...scenarios.map((entry) => entry.value)), scenarios[0].value, Math.max(...scenarios.map((entry) => entry.value))] as Range, kind: 'published' as const }]),
+]
+const widest = Math.ceil(Math.max(...growth.map((entry) => (entry.wider ?? entry.range)[2])))
+const slowest = Math.min(0, ...growth.map((entry) => (entry.wider ?? entry.range)[0]))
+const growthAt = (value: number): string => `${((100 * (value - slowest)) / (widest - slowest)).toFixed(1)}%`
+const all = (['stall', 'steady', 'fast', 'explosive'] as const).flatMap((road) => (middle.roads[road] === undefined ? [] : [{ name: `AI ${road === 'stall' ? 'stalls' : `is ${road}`}`, ...middle.roads[road], behind: middle.roads[road].reached ?? middle.roads[road].futures }]))
+const roads = all.filter((road) => road.behind >= fewest).map((road) => ({ ...road, wider: wider({ range: road.income, scale: 'log', line: 'income' }) })), few = all.filter((road) => road.behind < fewest)
+const many = (value: number): string => value.toLocaleString('en-US')
+const least = Math.min(16000, ...roads.map((road) => 0.95 * (road.wider ?? road.income)[0])), most = Math.max(640000, ...roads.map((road) => 1.05 * (road.wider ?? road.income)[2]))
+const incomeAt = (value: number): string => `${((100 * Math.log(value / least)) / Math.log(most / least)).toFixed(1)}%`
+const today = middle.lines.income[0][1]
+const thousand = (value: number): string => `$${Math.round(value / 1000).toLocaleString('en-US')}k`
+---
+
+<div class="beside-published">
+  {drawn.map((panel) => (
+    <figure>
+      <figcaption><h3>{panel.title}</h3><small class="grey">{panel.unit}</small></figcaption>
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${panel.title}: ${panel.said.map((entry) => `in ${entry.year} the engine says ${entry.engine}${entry.wider === null ? '' : `, or ${entry.wider} as wide as the past asks for`}, ${entry.others.map((other) => `${other.who} ${other.text}`).join(', ')}`).join('; ')}`}>
+        {panel.ticks.map((tick) => <><line x1={left} x2={width - right} y1={panel.y(tick)} y2={panel.y(tick)} class="grid" /><text x={left - 5} y={panel.y(tick) + 4} text-anchor="end">{tick}</text></>)}
+        {[panel.since, 2025, 2100].map((year) => <text x={panel.x(year)} y={height - 4} text-anchor={year === 2100 ? 'end' : year === panel.since ? 'start' : 'middle'}>{year}</text>)}
+        <path d={panel.area} class="wide" />
+        {panel.wider && <path d={panel.wider} class="wider" />}
+        <path d={panel.line} class="middle" />
+        {panel.before && <path d={panel.before} class="record" />}
+        {panel.lowest && <g class="lowest"><circle cx={panel.x(panel.lowest.year)} cy={panel.y(panel.lowest.value)} r="3" /><text x={panel.x(panel.lowest.year)} y={panel.y(panel.lowest.value) + 15}>{panel.lowest.value} in {panel.lowest.year}, the fewest</text></g>}
+        {panel.others.map((entry) => (
+          <g class="other">
+            <title>{`${entry.who}: ${entry.note}`}</title>
+            {entry.low !== null && entry.high !== null && <line x1={panel.x(entry.year)} x2={panel.x(entry.year)} y1={panel.y(entry.low)} y2={panel.y(entry.high)} />}
+            <path d={`M${panel.x(entry.year)},${panel.y(entry.value) - 5}l5,5l-5,5l-5,-5Z`} />
+          </g>
+        ))}
+      </svg>
+      <dl class="figures">
+        {panel.said.map((entry) => (
+          <>
+            <dt>{entry.year}</dt><dd title={`${many(entry.futures)} futures`}><i class="o engine" />{entry.engine}{entry.wider && <> <span class="wider"><i class="band" />{entry.wider}</span></>}</dd>
+            {entry.others.map((other) => <><dt></dt><dd title={other.note}><i class="o published" />{other.text} <a class="source" href={other.source.url}>{other.who}</a></dd></>)}
+          </>
+        ))}
+      </dl>
+      {!panel.tested && <p class="grey small">Never held against the past.</p>}
+      {panel.otherRule && <p class="grey small">The past was run with another rule for carbon.</p>}
+      {panel.counted && middle.conflicts && <p class="grey small">How far growing rich calms a country is unknown: each future draws it.</p>}
+    </figure>
+  ))}
+  {grown && <figure>
+    <figcaption><h3>Growth of income</h3><small class="grey">% a year for each person in the world · engine: {many(behind({ middle: middle, year: 2100 }))} futures that reach 2100</small></figcaption>
+    <ul class="ranges">
+      {growth.map((entry) => (
+        <li title={entry.note}>
+          <span>{entry.url ? <a class="source" href={entry.url}>{entry.name}</a> : entry.name}</span><b class="figures">{entry.points ? `${entry.range[0].toFixed(1)}–${entry.range[2].toFixed(1)}%` : `${entry.range[1].toFixed(1)}%`}{!entry.single && !entry.points && ` (${entry.range[0].toFixed(1)}–${entry.range[2].toFixed(1)}${entry.held ? `, ${entry.held} range` : ''})`}{entry.wider && <> <span class="wider"><i class="band" />{entry.wider[0].toFixed(1)}–{entry.wider[2].toFixed(1)}</span></>}</b>
+          <span class={`strip ${entry.kind}`} aria-hidden="true">{entry.wider && <i class="line wider" style={`left:${growthAt(entry.wider[0])};width:calc(${growthAt(entry.wider[2])} - ${growthAt(entry.wider[0])})`} />}{!entry.points && <i class="line" style={`left:${growthAt(entry.range[0])};width:calc(${growthAt(entry.range[2])} - ${growthAt(entry.range[0])})`} />}{(entry.points ?? [{ name: '', value: entry.range[1] }]).map((point) => <i class={`o ${entry.kind}`} title={point.name && `${point.name}: ${point.value.toFixed(1)}%`} style={`left:${growthAt(point.value)}`} />)}</span>
+        </li>
+      ))}
+    </ul>
+  </figure>}
+  {parted && <figure>
+    <figcaption><h3>Income in 2100, by path of AI</h3><small class="grey">$ a year for each person, scale of ratios · black: {thousand(today)} today{few.length > 0 && ` · not drawn, under ${fewest} futures: ${few.map((road) => `${road.name} (${road.behind})`).join(', ')}`}</small></figcaption>
+    <ul class="ranges">
+      {roads.map((entry) => (
+        <li>
+          <span>{entry.name} <small class="grey">{many(entry.behind)} futures</small></span><b class="figures">{thousand(entry.income[1])} ({thousand(entry.income[0])}–{thousand(entry.income[2])}){entry.wider && <> <span class="wider"><i class="band" />{thousand(entry.wider[0])}–{thousand(entry.wider[2])}</span></>}</b>
+          <span class="strip engine" aria-hidden="true"><i class="today" style={`left:${incomeAt(today)}`} />{entry.wider && <i class="line wider" style={`left:${incomeAt(entry.wider[0])};width:calc(${incomeAt(entry.wider[2])} - ${incomeAt(entry.wider[0])})`} />}<i class="line" style={`left:${incomeAt(entry.income[0])};width:calc(${incomeAt(entry.income[2])} - ${incomeAt(entry.income[0])})`} /><i class="o engine" style={`left:${incomeAt(entry.income[1])}`} /></span>
+        </li>
+      ))}
+    </ul>
+  </figure>}
+</div>

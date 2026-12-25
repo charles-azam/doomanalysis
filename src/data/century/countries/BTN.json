@@ -1,0 +1,2308 @@
+{
+ "iso3": "BTN",
+ "name": "Bhutan",
+ "asOf": "2026-12-23",
+ "summary": "A Himalayan kingdom of just under 800,000 people between China and India, a democracy by royal decision since 2008. Every governing party so far has lost the next election and left quietly. The economy is growing at about 7 percent on the strength of new dams, yet one young worker in five has no job and about one citizen in eleven lives abroad. The king has staked the future on a new city at Gelephu with its own laws and central bank. In 2026 the ruling party lost the Speaker’s chair to the opposition, a glacial lake burst above Laya, and two of some thirty political prisoners went free. The open wound is the expulsion of Nepali-speaking southerners around 1990, which is hardly discussed at home.",
+ "government": {
+  "system": "Constitutional monarchy with a parliament of two houses. The king is head of state and must retire at 65. The National Assembly of 47 is elected in two rounds, the second between the two leading parties; the National Council of 25 has no parties. The city of Gelephu is a special region under a royal charter",
+  "since": 2008,
+  "lastElection": 2024,
+  "nextElection": 2029,
+  "everyYears": 5,
+  "rules": "BTN:pdp"
+ },
+ "blocs": [
+  {
+   "actor": "BTN:pdp",
+   "share": 0.55,
+   "year": 2024,
+   "source": 7
+  },
+  {
+   "actor": "BTN:btp",
+   "share": 0.45,
+   "year": 2024,
+   "source": 7
+  }
+ ],
+ "actors": [
+  {
+   "id": "BTN:crown",
+   "name": "The Druk Gyalpo and the royal institutions",
+   "short": "The Crown",
+   "kind": "institution",
+   "base": "The Wangchuck monarchy, hereditary since 1907. It joins the religious and the secular state in one person and claims to speak for the whole country",
+   "aim": "Keep the kingdom sovereign and united, hand down a stronger economy, and steer the new city of Gelephu itself",
+   "status": "The king marked twenty years on the throne in December 2026 and called the economy the first priority. Laws come from parliament, but the city at Gelephu is his project and runs on royal decrees. Only he can commute a life sentence.",
+   "since": 1907,
+   "weight": 10,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "BTN:pdp",
+   "name": "People’s Democratic Party and its cabinet",
+   "short": "PDP",
+   "kind": "party",
+   "base": "Voters of the west, the centre and the south, where it won all but one of its seats in 2024. By law no party may stand for a region, a faith or an ethnic group",
+   "aim": "Finish the plan to 2029: more hydropower, more jobs, a richer state, close ties with India",
+   "status": "Governs since January 2024 under Prime Minister Tshering Tobgay. In August 2026 about eight of its own members voted against its candidate for Speaker in a secret ballot, after a reshuffle that left several of them disappointed.",
+   "since": 2007,
+   "weight": 7,
+   "arms": 0,
+   "size": {
+    "value": 31,
+    "unit": "of 47 seats in the National Assembly",
+    "year": 2026,
+    "source": 5
+   },
+   "sources": [
+    6,
+    5,
+    7,
+    8,
+    83,
+    79
+   ]
+  },
+  {
+   "id": "BTN:btp",
+   "name": "Bhutan Tendrel Party",
+   "short": "BTP",
+   "kind": "party",
+   "base": "Voters who wanted neither of the parties that had governed before; all the seats it still holds lie in the six eastern districts",
+   "aim": "Win the next election; meanwhile question the government without blocking it",
+   "status": "The only opposition party in the Assembly. One of its members has been Speaker since 19 August 2026, elected by 24 votes to 23, the first Speaker from outside the ruling party. It says it does not plan a motion of no confidence.",
+   "since": 2022,
+   "weight": 4.5,
+   "arms": 0,
+   "size": {
+    "value": 16,
+    "unit": "of 47 seats in the National Assembly",
+    "year": 2026,
+    "source": 5
+   },
+   "sources": [
+    6,
+    5,
+    9,
+    7
+   ]
+  },
+  {
+   "id": "BTN:council",
+   "name": "National Council",
+   "short": "National Council",
+   "kind": "institution",
+   "base": "The upper house: one member without a party for each of the 20 districts and five named by the king",
+   "aim": "Review laws and spending, and slow down what the lower house passes in haste",
+   "status": "In December 2026 it set about trimming the salary bill passed by the Assembly: lower allowances for many grades, and a smaller rise for the Speaker and the Chief Justice. The last word on the bill belongs to the Assembly.",
+   "since": 2008,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 25,
+    "unit": "members, five of them appointed",
+    "year": 2026,
+    "source": 3
+   },
+   "sources": [
+    10,
+    11,
+    3,
+    1,
+    78
+   ]
+  },
+  {
+   "id": "BTN:dnt",
+   "name": "Druk Nyamrup Tshogpa and Druk Phuensum Tshogpa",
+   "short": "DNT and DPT",
+   "kind": "party",
+   "base": "Followers of two former governing parties: one of the centre-left, founded in 2013, the other the winner of the first election in 2008",
+   "aim": "Return to the final round, which only the first two parties of the primary may contest",
+   "status": "Neither holds a seat since 2024. The DNT, in power from 2018, came fourth in the primary round and the DPT third. The state auditors still hold open findings against two of the DNT’s former ministers, which would bar them from standing.",
+   "since": null,
+   "weight": 1.5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    7,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "BTN:civil",
+   "name": "Royal Civil Service Commission and the civil service",
+   "short": "Civil service",
+   "kind": "institution",
+   "base": "Teachers, doctors, engineers and clerks; for decades the usual employer of anyone with a degree",
+   "aim": "Keep staff from resigning, and keep pay ahead of the cost of living",
+   "status": "Its pay and allowances have risen eightfold since 2008 and take 41 percent of current spending. Hospitals still lack specialists and nurses, while many of the trained have left for Australia.",
+   "since": null,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 30159,
+    "unit": "civil servants",
+    "year": 2026,
+    "source": 14
+   },
+   "sources": [
+    14,
+    15,
+    12
+   ]
+  },
+  {
+   "id": "BTN:army",
+   "name": "Royal Bhutan Army and Royal Body Guards",
+   "short": "Royal Bhutan Army",
+   "kind": "army",
+   "base": "Soldiers under the king as supreme commander, trained by India",
+   "aim": "Guard the two borders and the throne; stay out of politics",
+   "status": "Fought its last campaign in 2003, against camps of Indian insurgents. Since 2024, 18-year-olds have done three months of national service with basic military training. The army has never challenged the state since democracy began.",
+   "since": 1958,
+   "weight": 5,
+   "arms": 4,
+   "size": {
+    "value": 8000,
+    "unit": "active personnel",
+    "year": 2008,
+    "source": 16
+   },
+   "sources": [
+    16,
+    12
+   ]
+  },
+  {
+   "id": "BTN:city",
+   "name": "Gelephu Mindfulness City authority",
+   "short": "Gelephu city",
+   "kind": "regional government",
+   "base": "A special region of 2,500 square kilometres on the Indian border with its own laws and governor, under a royal charter of 2024",
+   "aim": "Bring in foreign money, build an international airport, and give the young a reason to stay",
+   "status": "Under a governor who was prime minister until 2023. The airport site has been worked since July 2025. In November 2026 a royal decree gave the city its own central bank and opened the way to its own currency.",
+   "since": 2024,
+   "weight": 6.5,
+   "arms": 0,
+   "size": {
+    "value": 2500,
+    "unit": "square kilometres",
+    "year": 2026,
+    "source": 17
+   },
+   "sources": [
+    17,
+    2,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "BTN:dhi",
+   "name": "Druk Holding and Investments",
+   "short": "Druk Holding",
+   "kind": "union or business",
+   "base": "The state’s investment company: 25 companies, from dams to a medicine maker, and the bitcoin reserve",
+   "aim": "Turn water into power, power into money, and money into something that is not water",
+   "status": "Paid the government nearly 25 billion ngultrum for 2025, most of it from hydropower. It mines bitcoin with surplus electricity; up to 10,000 coins are pledged to the city at Gelephu.",
+   "since": null,
+   "weight": 7,
+   "arms": 0,
+   "size": {
+    "value": 25,
+    "unit": "billion ngultrum paid to the state in dividends, taxes and royalties",
+    "year": 2025,
+    "source": 20
+   },
+   "sources": [
+    20,
+    17,
+    21,
+    12
+   ]
+  },
+  {
+   "id": "BTN:monks",
+   "name": "Zhung Dratshang, the Central Monastic Body",
+   "short": "Central Monastic Body",
+   "kind": "religious body",
+   "base": "The state-supported monks of the Drukpa Kagyu school, led by the Je Khenpo and five masters",
+   "aim": "Keep Buddhism, its rites and the Dzongkha language at the centre of national life",
+   "status": "Its members may not vote or stand. Its two-week winter courses for pupils now stress Dzongkha, and are offered as an answer to drugs and drink. In late October 2026 its head led the rites that prepared the raising of 108 stupas at Gelephu.",
+   "since": null,
+   "weight": 6,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    22,
+    23,
+    12,
+    1,
+    24
+   ]
+  },
+  {
+   "id": "BTN:congregations",
+   "name": "Unregistered Christian congregations",
+   "short": "Christian congregations",
+   "kind": "religious body",
+   "base": "Christians who worship in private houses, with no legal standing as churches. Estimates of their members run from 2,000 to 25,000",
+   "aim": "Be registered, build churches and have burial ground of their own",
+   "status": "May pray in private. They cannot own property or raise funds as a church, and preaching to convert is forbidden.",
+   "since": null,
+   "weight": 0.7,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    12,
+    25
+   ]
+  },
+  {
+   "id": "BTN:exile",
+   "name": "Exiled parties and the campaign for political prisoners",
+   "short": "Exile organisations",
+   "kind": "movement",
+   "base": "The Bhutan Peoples’ Party, the Druk National Congress and other parties banned at home, and, apart from them, the Global Campaign for the Release of Political Prisoners. Most claim to speak for the Nepali-speaking citizens expelled around 1990 and their children, now largely resettled in the United States",
+   "aim": "Free the prisoners, win the right to return or at least to visit, and have the expulsions acknowledged",
+   "status": "Banned at home and with little effect there. Abroad they have the ear of United Nations experts, members of the European Parliament and some members of the American Congress. Two prisoners were freed in June 2026 and at once expelled; at least 28 remain.",
+   "since": 1990,
+   "weight": 1.5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    26,
+    27,
+    28,
+    4,
+    3,
+    75
+   ]
+  },
+  {
+   "id": "BTN:landowners",
+   "name": "Landowners’ committee of Paro and the title holders of Samtenling",
+   "short": "Paro landowners’ committee",
+   "kind": "community organisation",
+   "base": "Families whose fields and houses lie under the two airports and the new roads. Paro is known to have a committee of them; elsewhere the county administrations and members of parliament speak for them",
+   "aim": "Land for land, near home, at a price settled before the machines arrive",
+   "status": "In Samtenling 552 title holders were asked in 2025 to choose between replacement land in another district, a lease to the project and cash. In Paro more than 200 have waited eight or nine years; their committee was to inspect sites at the end of December 2026.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": {
+    "value": 552,
+    "unit": "title holders affected in Samtenling",
+    "year": 2025,
+    "source": 19
+   },
+   "sources": [
+    19,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "BTN:abroad",
+   "name": "Associations of Bhutanese in Australia",
+   "short": "Bhutanese in Australia",
+   "kind": "community organisation",
+   "base": "Community associations in the Australian states, most of all in Perth, for those who left to study and work",
+   "aim": "A consulate in Perth, recognised skills and a job to return to",
+   "status": "Nearly 39,000 Bhutanese live in Australia, out of more than 71,000 abroad. The government is weighing a consulate in Perth.",
+   "since": null,
+   "weight": 2.5,
+   "arms": 0,
+   "size": {
+    "value": 39000,
+    "unit": "Bhutanese in Australia",
+    "year": 2026,
+    "source": 31
+   },
+   "sources": [
+    31,
+    32,
+    12
+   ]
+  },
+  {
+   "id": "BTN:india",
+   "name": "Indian Military Training Team and Project DANTAK",
+   "short": "Indian Army in Bhutan",
+   "kind": "foreign force",
+   "base": "India’s military instructors and the army engineers who have built roads in the kingdom since 1961",
+   "aim": "Train Bhutan’s army and keep its roads open; for Delhi, also a presence near the narrow Siliguri corridor",
+   "status": "India trains and arms Bhutan’s forces and gives most of its aid. Bhutan has asked the road builders to clear a site in Samdrup Jongkhar for a customs post; the request dates from 2022.",
+   "since": null,
+   "weight": 4,
+   "arms": 3,
+   "size": {
+    "value": 2000,
+    "unit": "Indian soldiers in the training mission",
+    "year": 2026,
+    "source": 33
+   },
+   "sources": [
+    33,
+    16,
+    3,
+    34
+   ]
+  },
+  {
+   "id": "BTN:borderbands",
+   "name": "ULFA (Independent) and the extortion network of Jaigaon",
+   "short": "Armed and criminal bands",
+   "kind": "criminal group",
+   "base": "Two unlike things across the same border: the last faction of an Assamese separatist army, and racketeers in the Indian town facing Phuentsholing. Neither speaks for anyone in Bhutan",
+   "aim": "The faction wants an independent Assam; the racketeers want a fee on every truck",
+   "status": "The Assamese faction has about 200 members left, in camps in Myanmar. In Jaigaon, a Bhutanese newspaper reports, racketeers with political protection demanded 10,000 ngultrum for each truck of scrap in 2026, and the trade largely stopped. Indian police arrested five people in September; the man described as the organiser was not among them.",
+   "since": null,
+   "weight": 1,
+   "arms": 1.5,
+   "size": {
+    "value": 200,
+    "unit": "members of ULFA (Independent), outside Bhutan",
+    "year": 2024,
+    "source": 35
+   },
+   "sources": [
+    35,
+    36,
+    16,
+    40
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "BTN:south",
+   "title": "The expulsions of 1990 and who counts as a citizen",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "The government and the security forces",
+     "actors": [
+      "BTN:crown",
+      "BTN:pdp",
+      "BTN:army"
+     ]
+    },
+    {
+     "name": "The exiled parties and the campaign for the prisoners",
+     "actors": [
+      "BTN:exile"
+     ]
+    }
+   ],
+   "about": "A citizenship law of 1985 and a census of the south in 1988 asked families of Nepali descent for papers from 1958. A dress code and the end of Nepali in schools followed, then protests in 1990, some of them violent. Between 90,000 and more than 100,000 people left or were expelled. The state said that they were illegal immigrants and called the new parties anti-national; the refugees and human rights organisations call it an expulsion of citizens. About 113,000 people from the camps in Nepal were resettled in the West and some 6,000 remain. Inside the country the subject is hardly spoken of: groups working on it cannot register, and the last census did not ask about language or faith. Some southerners still have only a resident’s card or cannot obtain the clearance needed for a job or a passport.",
+   "regions": [
+    "Samtse",
+    "Tsirang",
+    "Dagana",
+    "Sarpang",
+    "Samdrup Jongkhar"
+   ],
+   "since": 1985,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "United Nations Working Group on Arbitrary Detention",
+     "iso3": null,
+     "side": 1,
+     "how": "Found the detention of the prisoners it examined to be arbitrary, in 2025 and again in 2026.",
+     "source": 28
+    },
+    {
+     "who": "Members of the European Parliament",
+     "iso3": null,
+     "side": 1,
+     "how": "Wrote to the prime minister in April 2025 to ask for the prisoners’ release while the government was seeking European investors.",
+     "source": 28
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1954,
+     "what": "A party of exiles tried a march of non-violent resistance into the south; the militia stopped it, and the state answered with concessions and seats in the assembly",
+     "source": 27
+    },
+    {
+     "year": 1990,
+     "what": "Mass rallies in the southern districts in September and October. The Bhutan Peoples’ Party was banned, violence followed on both sides, and tens of thousands were driven out over the next three years",
+     "source": 37
+    },
+    {
+     "year": 1998,
+     "what": "The government settled families from other regions on land that refugees had left, and by November had retired 429 civil servants under a rule against relatives of refugees",
+     "source": 77
+    },
+    {
+     "year": 2008,
+     "what": "A banned communist party from the refugee camps set off five bombs around the first election and police killed five suspects; in December four forest rangers died in an ambush blamed on the party",
+     "source": 76
+    },
+    {
+     "year": 2008,
+     "what": "Young refugees who came back for that party, some with small arms and others with pamphlets, were tried without defence lawyers and sentenced to life; they say that they were tortured",
+     "source": 75
+    },
+    {
+     "year": 2025,
+     "what": "The United States deported dozens of resettled refugees to Bhutan, which quickly sent them on across the border",
+     "source": 38
+    },
+    {
+     "year": 2025,
+     "what": "A former soldier held since 1990 for supporting the protests died in custody in December, after 35 years",
+     "source": 82
+    },
+    {
+     "year": 2026,
+     "what": "Two life prisoners were freed on 1 June and expelled; at least 28 stayed in prison",
+     "source": 28
+    }
+   ],
+   "triggers": [
+    "Another death in the prisons of Chemgang or Rabuna",
+    "New deportations of former refugees to a country that does not take them back",
+    "A census that asks about language and descent",
+    "Old family land in the south given to investors"
+   ],
+   "restraints": [
+    "The exiles live on other continents and their children are citizens there",
+    "The king grants citizenship case by case and had a Hindu temple rebuilt as a gift",
+    "The southern districts elect their members of parliament like all others",
+    "Security clearances that nobody wants to put at risk"
+   ],
+   "settlement": "The remaining prisoners go free, the open citizenship cases are closed under a published rule, and former citizens may visit and bury their dead.",
+   "rupture": "Citizenship papers are checked again in the south, villagers protest as in 1990, the army is sent, and families cross into Assam once more.",
+   "share": 0.33,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.35,
+      "repress": 0.35,
+      "settle": 0.15,
+      "campaign": 0.15
+     },
+     "high": {
+      "repress": 0.7,
+      "bargain": 0.22,
+      "fight": 0.08
+     },
+     "because": "It answered the protests of 1990 with arrests and expulsions; in calm years it grants citizenship singly, and in 2026 it freed two prisoners but expelled them at once."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.8,
+      "bargain": 0.2
+     },
+     "high": {
+      "campaign": 0.6,
+      "protest": 0.28,
+      "split": 0.06,
+      "arm": 0.06
+     },
+     "because": "Its rallies of 1990 were partly violent, and one small communist party turned to bombs in 2008; since resettlement it has worked through the United Nations, parliaments and the press."
+    }
+   ],
+   "sources": [
+    37,
+    27,
+    12,
+    28,
+    4,
+    8,
+    21,
+    39,
+    26,
+    75,
+    76,
+    77,
+    82
+   ]
+  },
+  {
+   "id": "BTN:southgate",
+   "title": "Armed bands and racketeers across the southern border",
+   "kind": "criminal",
+   "sides": [
+    {
+     "name": "The Bhutanese army and its Indian partners",
+     "actors": [
+      "BTN:army",
+      "BTN:india"
+     ]
+    },
+    {
+     "name": "Assamese insurgents and the racketeers of the border towns",
+     "actors": [
+      "BTN:borderbands"
+     ]
+    }
+   ],
+   "about": "The southern border is open and forested, and more than four fifths of trade crosses it. In the 1990s three Indian insurgent groups built some thirty camps in the southern jungle. The government talked with them for years, then attacked them in December 2003. The largest group dissolved itself in January 2024, but one faction holds out in Myanmar. What drivers meet today is extortion: in Jaigaon, the Indian town facing Phuentsholing, racketeers with political cover are reported to take a fixed sum from each truck of scrap and to have begun with metal from the smelters. Indian police arrested five people after a Bhutanese newspaper reported it in September 2026. In the same month a driver said that Indian border guards had slapped him and seized his truck.",
+   "regions": [
+    "Chhukha",
+    "Samtse",
+    "Sarpang",
+    "Samdrup Jongkhar"
+   ],
+   "since": 1996,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "India",
+     "iso3": "IND",
+     "side": 0,
+     "how": "Trains and supplies Bhutan’s army. In 2003 it offered troops, which the king declined, and flew out the wounded.",
+     "source": 16
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2003,
+     "what": "About 6,000 soldiers destroyed 30 camps of three insurgent groups in December. The army lost 11 dead; 485 insurgents were killed or captured",
+     "source": 16
+    },
+    {
+     "year": 2023,
+     "what": "The larger faction of the Assamese front signed peace with India; its armed wing abroad refused",
+     "source": 35
+    },
+    {
+     "year": 2026,
+     "what": "Exports of scrap through Jaigaon largely stopped after racketeers added 10,000 ngultrum a truck to the 4,000 already paid to officials; Indian police arrested five people",
+     "source": 36
+    }
+   ],
+   "triggers": [
+    "Unrest or a new insurgency in Assam or northern Bengal",
+    "A Bhutanese driver killed at the border",
+    "The new railways and the city at Gelephu bring more money than the police can watch",
+    "Kidnapping for ransom in the border forests"
+   ],
+   "restraints": [
+    "Close work with the Indian army and police",
+    "Most Assamese groups have signed peace",
+    "The memory of 2003, when the army acted alone and quickly",
+    "Trade that both sides of the border live on"
+   ],
+   "settlement": "Joint police posts and electronic seals make the crossings dull, and the last faction signs what the others have signed.",
+   "rupture": "Insurgents or armed gangs settle in the southern forest again, take hostages from the new city, and the army fights them a second time.",
+   "share": 0.2,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.7,
+      "repress": 0.3
+     },
+     "high": {
+      "bargain": 0.35,
+      "repress": 0.35,
+      "fight": 0.3
+     },
+     "because": "It negotiated with the insurgents for five years before it attacked them, and now raises each border complaint with Delhi through officials."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.45,
+      "arm": 0.4,
+      "split": 0.15
+     },
+     "high": {
+      "arm": 0.5,
+      "fight": 0.35,
+      "split": 0.15
+     },
+     "because": "The groups refused to leave their camps until they were stormed, then split into those who signed and those who did not; the racketeers follow whichever party is in power."
+    }
+   ],
+   "sources": [
+    16,
+    35,
+    36,
+    40,
+    12,
+    33
+   ]
+  },
+  {
+   "id": "BTN:gelephu",
+   "title": "A city with its own laws on other people’s fields",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "The Crown, the city authority and the state holding company",
+     "actors": [
+      "BTN:crown",
+      "BTN:city",
+      "BTN:dhi"
+     ]
+    },
+    {
+     "name": "The Paro committee, the title holders of Samtenling and the exiles who claim old family land",
+     "actors": [
+      "BTN:landowners",
+      "BTN:exile"
+     ]
+    }
+   ],
+   "about": "The special region at Gelephu covers about a fifteenth of the country, with its own basic law, governor and central bank, created by royal charter and decree. No organisation inside Bhutan is known to oppose it, and more than 40,000 volunteers helped to raise its 108 stupas in a single day. The quarrel is over the details: what is paid for land, how far away the replacement lies, and whether the jobs go to citizens. One road alone touches 242 households. Exiles say that part of the land was theirs before 1990. Outside analysts ask whether enough investors will come.",
+   "regions": [
+    "Sarpang",
+    "Paro",
+    "Tsirang"
+   ],
+   "since": 2023,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "Chairman of the Adani Group",
+     "iso3": "IND",
+     "side": 0,
+     "how": "The head of the Indian ports and power conglomerate joined the city as a founding member in January 2026.",
+     "source": 18
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2018,
+     "what": "About this time officials told farmers beside Paro airport that their land would be needed; eight or nine years later they could neither sell nor build and had not been moved",
+     "source": 29
+    },
+    {
+     "year": 2025,
+     "what": "Title holders in Samtenling were given three choices, before the rules for any of them had been settled",
+     "source": 19
+    },
+    {
+     "year": 2026,
+     "what": "A resettlement plan of 626 million ngultrum was drawn up for 1,200 people on the road from Gelephu to Tareythang",
+     "source": 30
+    }
+   ],
+   "triggers": [
+    "Compensation paid late or far below the price of the land next door",
+    "The airport or the main investors withdraw",
+    "The city issues its own money and rules that bind other districts",
+    "Foreign staff housed better than the families who were moved"
+   ],
+   "restraints": [
+    "The king’s standing, and his presence on the building site",
+    "Leases that leave the title with the family",
+    "Members of parliament who raise land cases in question hour",
+    "A small population with few people to move"
+   ],
+   "settlement": "Families receive land near home or a share in the rent, and parliament obtains a yearly account of the city’s decisions and debts.",
+   "rupture": "The money runs out with the land already cleared, families return to fields that are now a runway, and blame reaches an institution that is never blamed.",
+   "share": 0.13,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.4
+     },
+     "high": {
+      "bargain": 0.55,
+      "campaign": 0.2,
+      "repress": 0.25
+     },
+     "because": "It has offered choices and built with volunteers led by the king; public criticism is met with silence more often than with force."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.8,
+      "campaign": 0.2
+     },
+     "high": {
+      "bargain": 0.5,
+      "campaign": 0.35,
+      "protest": 0.15
+     },
+     "because": "Landowners ask at consultations and through their members of parliament; the exiles write articles. Gatherings need a permit, and none against the city is known."
+    }
+   ],
+   "sources": [
+    17,
+    2,
+    19,
+    30,
+    29,
+    25,
+    18,
+    21
+   ]
+  },
+  {
+   "id": "BTN:house",
+   "title": "A cabinet that lost its own house, and the salaries it cannot pay",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The cabinet and the ruling party’s leadership",
+     "actors": [
+      "BTN:pdp"
+     ]
+    },
+    {
+     "name": "The opposition, the upper house and the parties out of parliament",
+     "actors": [
+      "BTN:btp",
+      "BTN:council",
+      "BTN:dnt"
+     ]
+    }
+   ],
+   "about": "On 19 August 2026 the ruling party, with 31 of 47 seats, lost the Speaker’s chair to the opposition in a secret ballot. The prime minister said that eight members had not honoured a common decision; some members complained of a cabinet that did not consult them, and some pointed to a group from the south that had wanted its own candidate. In December the Assembly raised the pay bill from 7.7 to 9.6 billion ngultrum a year by the finance ministry’s count, with better end-of-term payments for its own members. The press objected, and the upper house began to trim it, though the Assembly decides. The ministry warned that current spending would then exceed all domestic revenue by 2028–29. Dismissing a government needs 32 votes, and the opposition says that it does not want to.",
+   "regions": [
+    "Thimphu"
+   ],
+   "since": 2008,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1964,
+     "what": "Prime Minister Jigme Palden Dorji, whose reforms had angered soldiers and clergy, was shot by an army corporal; the head of the army was among those executed",
+     "source": 41
+    },
+    {
+     "year": 2013,
+     "what": "India cut subsidies on fuel and gas before the election, after the prime minister had met China’s; the governing party lost",
+     "source": 12
+    },
+    {
+     "year": 2022,
+     "what": "More than 40 senior officials had to leave after an assessment, and resignations rose; the party in power lost all its seats at the next vote",
+     "source": 12
+    },
+    {
+     "year": 2026,
+     "what": "The opposition’s candidate was elected Speaker by 24 votes to 23",
+     "source": 5
+    }
+   ],
+   "triggers": [
+    "A budget rejected by the government’s own members",
+    "Hydropower income below plan while salaries stay high",
+    "A succession fight in the ruling party before the vote of 2029",
+    "Disputes over audit findings that keep candidates off the ballot"
+   ],
+   "restraints": [
+    "Loyalty to the Crown, which all parties share",
+    "Every governing party so far has lost the next election and left quietly",
+    "The high bar for a vote of no confidence",
+    "A habit of settling quarrels in private"
+   ],
+   "settlement": "The two houses agree on a smaller rise tied to revenue, and the Speaker’s chair goes by custom to someone both sides trust.",
+   "rupture": "The budget fails, ministers resign in turn, and the Crown is asked to choose a government that parliament cannot form.",
+   "share": 0.14,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.45,
+      "split": 0.05
+     },
+     "high": {
+      "bargain": 0.45,
+      "campaign": 0.3,
+      "split": 0.2,
+      "repress": 0.05
+     },
+     "because": "The party called itself disheartened but united after losing the Speaker’s chair, while the prime minister said that eight members had not honoured a common decision and members, unnamed, gave the press several other reasons."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.5
+     },
+     "high": {
+      "campaign": 0.55,
+      "bargain": 0.4,
+      "protest": 0.05
+     },
+     "because": "The opposition put up its candidate only on the day before the vote and says that it never expected to win; no Bhutanese party has yet called its voters into the street."
+    }
+   ],
+   "sources": [
+    6,
+    5,
+    9,
+    15,
+    10,
+    42,
+    43,
+    13,
+    12,
+    7,
+    78,
+    79
+   ]
+  },
+  {
+   "id": "BTN:leaving",
+   "title": "The young who leave, and the country that needs them",
+   "kind": "generational",
+   "sides": [
+    {
+     "name": "The government, the civil service commission and the new city, which want them home",
+     "actors": [
+      "BTN:pdp",
+      "BTN:civil",
+      "BTN:city"
+     ]
+    },
+    {
+     "name": "The associations of those who left",
+     "actors": [
+      "BTN:abroad"
+     ]
+    }
+   ],
+   "about": "About one Bhutanese in eleven lives abroad, most of them in Australia, and among those who stayed one young worker in five has no job. Many of them were nurses, teachers and officials. The state has raised salaries, pays 10,000 ngultrum a month to mothers of a third small child, and promises careers at Gelephu. What members of parliament raise on behalf of those who left is nearer: a consulate in Perth, a job that matches a degree. The postal vote for citizens abroad was dropped in 2023. By November 2026, 629 people had come back under a return programme, and about 60 had found work. At home rent takes 42 percent of a tenant’s income in Thimphu, and only 34 percent of registered voters took part in the elections for the two largest cities in July 2026.",
+   "regions": [
+    "Thimphu",
+    "Phuentsholing",
+    "Trashigang",
+    "Trashi Yangtse"
+   ],
+   "since": 2022,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2023,
+     "what": "Civil servants received a rise of 50 percent, two thirds of it paid for by selling bitcoin, to slow resignations",
+     "source": 14
+    },
+    {
+     "year": 2026,
+     "what": "The government set up a monthly allowance for mothers of a third small child and counted more than 5,400 of them",
+     "source": 44
+    }
+   ],
+   "triggers": [
+    "Australia closes its door and thousands return at once",
+    "Hospitals or schools close wards and classes for lack of staff",
+    "A generation that does not vote",
+    "The city at Gelephu hires abroad"
+   ],
+   "restraints": [
+    "Money sent home by those who left",
+    "Family ties and free health care",
+    "Almost no tradition of street protest",
+    "Work on the dams and in the south while building lasts"
+   ],
+   "settlement": "Leaving and returning become ordinary: degrees are recognised, votes are counted in Perth, and a share of each class comes back.",
+   "rupture": "Tens of thousands come back to no work and no flat, and the first large protest of the democratic era fills the clock tower square.",
+   "share": 0.09,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.55,
+      "campaign": 0.45
+     },
+     "high": {
+      "bargain": 0.6,
+      "campaign": 0.25,
+      "repress": 0.15
+     },
+     "because": "It has answered departures with pay, allowances, training and appeals to loyalty."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.4
+     },
+     "high": {
+      "campaign": 0.55,
+      "bargain": 0.25,
+      "protest": 0.2
+     },
+     "because": "The associations work through the embassy and members of parliament; those they speak for vote mostly with their feet."
+    }
+   ],
+   "sources": [
+    31,
+    45,
+    32,
+    44,
+    12,
+    46,
+    47,
+    14,
+    48,
+    18,
+    80
+   ]
+  },
+  {
+   "id": "BTN:faith",
+   "title": "One spiritual heritage and the faiths without a licence",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "The Central Monastic Body and the state that funds it",
+     "actors": [
+      "BTN:monks",
+      "BTN:crown"
+     ]
+    },
+    {
+     "name": "The unregistered Christian congregations",
+     "actors": [
+      "BTN:congregations"
+     ]
+    }
+   ],
+   "about": "The constitution calls Buddhism the country’s spiritual heritage and guarantees freedom of religion in the same text. The state supports monasteries, and any religious building needs its approval. Hindu temples have been approved, and one was rebuilt on the king’s order; a large one opened in the south-east in March 2026. Christian churches have not been. Christian groups meet in houses, cannot register, own property or raise funds, and some bury their dead across the Indian border.",
+   "regions": [
+    "Thimphu",
+    "Samtse",
+    "Sarpang"
+   ],
+   "since": 2008,
+   "rung": 0,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2016,
+     "what": "Two pastors were fined and sentenced to prison for preaching",
+     "source": 12
+    },
+    {
+     "year": 2019,
+     "what": "A large Hindu temple was established in the capital",
+     "source": 12
+    },
+    {
+     "year": 2026,
+     "what": "A new Hindu temple opened in Pemathang, with help from Buddhist teachers and the county",
+     "source": 39
+    }
+   ],
+   "triggers": [
+    "A prosecution for conversion taken up abroad",
+    "Foreign residents at Gelephu who ask for a church or a mosque",
+    "A burial refused"
+   ],
+   "restraints": [
+    "Private worship is left alone",
+    "Monks who may not vote or stand",
+    "No religious violence in the country’s recent record"
+   ],
+   "settlement": "A simple register for all faiths, with burial grounds, opens first in Gelephu and then in the rest of the country.",
+   "rupture": "A campaign against conversions leads to raids on houses, and investors and donors ask what is mindful about it.",
+   "share": 0.04,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.3,
+      "repress": 0.1
+     },
+     "high": {
+      "repress": 0.5,
+      "campaign": 0.3,
+      "bargain": 0.2
+     },
+     "because": "It approves Hindu temples and refuses churches, and has prosecuted preaching but not private prayer."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.75,
+      "campaign": 0.25
+     },
+     "high": {
+      "bargain": 0.5,
+      "campaign": 0.5
+     },
+     "because": "The congregations avoid attention; their want of a burial ground and of legal standing is described mostly in foreign reports."
+    }
+   ],
+   "sources": [
+    12,
+    39,
+    25,
+    23
+   ]
+  },
+  {
+   "id": "BTN:east",
+   "title": "Six eastern districts that voted the other way",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "The government in Thimphu and the new city in the south",
+     "actors": [
+      "BTN:pdp",
+      "BTN:city"
+     ]
+    },
+    {
+     "name": "The opposition party that holds the eastern seats",
+     "actors": [
+      "BTN:btp"
+     ]
+    }
+   ],
+   "about": "In January 2024 the opposition won 16 of the 17 seats in the six eastern districts and only one elsewhere, which it lost at a by-election in 2025. Eastern members complain of projects that are always next: an education centre at Kanglung mapped in 2017, a border post at Samdrup Jongkhar planned five years ago and still waiting for Indian engineers to clear the site, villages where most houses are empty. The largest building sites are now in the south and the west, though a dam of 1,125 megawatts is to be built in Mongar. The language of the east, Tshangla, has almost as many native speakers as Dzongkha and no official place. Demonstrations in the east in October 1997 were followed by 134 arrests, by the government’s count, and by the death of a monk. Four members of the eastern Sharchop community are still in prison, accused of belonging to the Druk National Congress, a banned party that campaigned for democracy.",
+   "regions": [
+    "Trashigang",
+    "Trashi Yangtse",
+    "Mongar",
+    "Lhuntse",
+    "Pema Gatshel",
+    "Samdrup Jongkhar"
+   ],
+   "since": 1997,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1997,
+     "what": "Demonstrations in October were followed by 134 arrests. A monk arrested there was shot dead by an official; human rights groups called it a killing, the government an accident",
+     "source": 77
+    },
+    {
+     "year": 2017,
+     "what": "The survey and zoning for an education centre at Kanglung were completed; it was left out of the plan that runs to 2029",
+     "source": 49
+    },
+    {
+     "year": 2024,
+     "what": "The opposition party took 16 of the 17 eastern seats, and lost almost everywhere else",
+     "source": 7
+    },
+    {
+     "year": 2026,
+     "what": "An eastern member asked in parliament why the border post had not been started; the minister promised the site within eight months",
+     "source": 34
+    }
+   ],
+   "triggers": [
+    "The Kanglung or Samdrup Jongkhar project dropped for good",
+    "Eastern schools and hospitals closed for want of people",
+    "Railways and an airport for the south and a bad road for the east"
+   ],
+   "restraints": [
+    "Parties may not campaign on region",
+    "Marriage, migration and civil service posts that mix the districts",
+    "The Dorjilung dam and its work",
+    "The Speaker’s chair, held by a member from Lhuntse"
+   ],
+   "settlement": "The east receives its border post, a college town and a share of the dam’s revenue, and the next vote is no longer a map.",
+   "rupture": "Two elections in a row leave the east without a minister, local councils refuse to meet the government, and a language question joins the question of roads.",
+   "share": 0.07,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.75,
+      "campaign": 0.25
+     },
+     "high": {
+      "bargain": 0.65,
+      "campaign": 0.25,
+      "repress": 0.1
+     },
+     "because": "It answers each complaint in question hour with a new date, and has kept the projects on paper."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.5
+     },
+     "high": {
+      "campaign": 0.6,
+      "bargain": 0.25,
+      "protest": 0.15
+     },
+     "because": "Its members press district cases in parliament and avoid the word region, which the election law forbids."
+    }
+   ],
+   "sources": [
+    7,
+    49,
+    34,
+    50,
+    4,
+    51,
+    52,
+    5,
+    8,
+    77,
+    75
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "CHN",
+   "about": "An unmarked border and no diplomatic relations. China claims valleys in the north, Doklam and other tracts in the west, and since 2020 a reserve in the east. Researchers count 22 Chinese settlements built since 2016 on land that they place within Bhutan’s maps; Bhutan has denied that there are any on its soil. Experts met twice in 2026 and speak of a positive momentum.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 62
+  },
+  {
+   "iso3": "IND",
+   "about": "The protector, banker and main customer, with soldiers in the country. The quarrels are small and daily: racketeers and rough checks at Jaigaon, the price of electricity, late dams, and how close Bhutan may come to China. In 2013 Delhi cut fuel subsidies just before an election.",
+   "rung": 0,
+   "trend": "steady",
+   "source": 12
+  },
+  {
+   "iso3": "NPL",
+   "about": "The refugees. Fifteen rounds of talks brought none of them home. In 2025 people deported from the United States to Bhutan were sent on to the Indian border and turned up in Nepal, where some were detained and ordered to leave.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 27
+  }
+ ],
+ "tilt": {
+  "civilWar": 0.6,
+  "coup": 0.6,
+  "autocracy": 0.9,
+  "growth": 1.2,
+  "because": "No armed group is known to be active inside the country since the bombings of 2008, the army has never challenged the constitution, India trains and helps to protect it, and power has changed hands peacefully at each election, so war at home and a coup are less likely than in most countries of its income. The Crown’s large role and the limits on the press and on minority groups keep the risk of a closing close to average. Growth is above average: 7.3 percent in the third quarter of 2026, with several dams under construction."
+ },
+ "economy": {
+  "engines": [
+   "Hydropower sold to India",
+   "Tourism, with a daily fee for visitors",
+   "Ferrosilicon, dolomite, gypsum and other minerals",
+   "Building of dams, roads and the airport at Gelephu",
+   "Money sent home from Australia",
+   "Bitcoin mined with surplus summer power"
+  ],
+  "weakSpots": [
+   "Public debt of about 110 percent of output in 2024, most of it owed to India",
+   "Youth unemployment of 20.6 percent beside the departure of nurses, teachers and officials",
+   "One customer, one currency peg and one border for four fifths of trade",
+   "Current spending that may absorb all domestic revenue by 2028–29",
+   "Dams and valleys below 17 dangerous glacial lakes",
+   "Winter electricity bought from India"
+  ]
+ },
+ "threads": [
+  {
+   "id": "BTN:own-money",
+   "title": "Money that is not the rupee’s",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "Gelephu issued a currency of its own",
+   "aside": "The country now had two central banks and, since 2022, no happiness commission.",
+   "earliest": 2028,
+   "latest": 2040,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [
+    "war",
+    "slump"
+   ],
+   "today": "The ngultrum is tied one to one to the Indian rupee. In November 2026 a royal decree gave the city of Gelephu its own central bank and a path to its own currency, digital if it likes.",
+   "sources": [
+    2,
+    12
+   ]
+  },
+  {
+   "id": "BTN:prisoners",
+   "title": "The last prisoners of 1990 and 2008",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Bhutan released the last of its political prisoners",
+   "aside": "The order was one page long, which was the length it could have had at any time.",
+   "earliest": 2027,
+   "latest": 2044,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "coup",
+    "war"
+   ],
+   "today": "At least 28 people are still held, most of them for life: for the protests of the 1990s, for returning in 2008 with a banned communist party, or for belonging to the Druk National Congress. Two were freed in June 2026. United Nations experts call the detentions they have examined arbitrary.",
+   "sources": [
+    4,
+    28,
+    75
+   ]
+  },
+  {
+   "id": "BTN:siphon",
+   "title": "Lowering the lake above Lunana",
+   "kind": "climate",
+   "tone": "good",
+   "headline": "Engineers brought the Thorthormi lake down to a safe level with a pipe",
+   "aside": "It was the method by which one empties an aquarium, and it had taken as many meetings as a dam.",
+   "earliest": 2029,
+   "latest": 2045,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Thorthormi holds more than 700 million cubic metres and is the most dangerous of 17 watched glacial lakes. In October 2026 a trial siphon there kept a steady flow for the first time, and a full-scale one is to be planned.",
+   "sources": [
+    53,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "id": "BTN:airport",
+   "title": "The runway at Gelephu",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The first long-haul flight landed at Gelephu",
+   "aside": "The airport had been designed to calm its passengers, and the immigration forms had not.",
+   "earliest": 2030,
+   "latest": 2037,
+   "chance": 0.6,
+   "needs": [],
+   "stops": [
+    "war",
+    "slump"
+   ],
+   "today": "Earthworks began in July 2025, with opening planned for December 2029. In December 2026 the king named the airport the most urgent task of the coming year.",
+   "sources": [
+    17,
+    0,
+    18
+   ]
+  },
+  {
+   "id": "BTN:train",
+   "title": "The first train into Bhutan",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "A train from Assam pulled into Gelephu",
+   "aside": "The first agreement had been signed in January 2005; the train was announced as on time.",
+   "earliest": 2030,
+   "latest": 2041,
+   "chance": 0.65,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "Bhutan has no railway. Work on two lines from India, to Gelephu and to Samtse, is due to begin in early 2027.",
+   "sources": [
+    57,
+    21
+   ]
+  },
+  {
+   "id": "BTN:second-term",
+   "title": "A government that is not voted out",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "For the first time a governing party won re-election",
+   "aside": "Political scientists withdrew a law of nature that had rested on a handful of elections.",
+   "earliest": 2027,
+   "latest": 2100,
+   "chance": 0.6,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "Every government since the first election of 2008 has lost the next one. The present one lost the Speaker’s chair to the opposition in August 2026; the next vote is due by early 2029.",
+   "sources": [
+    12,
+    5,
+    7
+   ],
+   "power": {
+    "kept": true
+   }
+  },
+  {
+   "id": "BTN:overseas-vote",
+   "title": "A polling station in Perth",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Bhutanese in Australia voted from Perth",
+   "aside": "Turnout was higher than in Thimphu, where the polling station had been within walking distance.",
+   "earliest": 2029,
+   "latest": 2046,
+   "chance": 0.45,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup",
+    "war"
+   ],
+   "today": "The postal vote for citizens abroad was withdrawn in 2023 to save money. More than 71,000 Bhutanese live overseas, and the government is considering a consulate in Perth.",
+   "sources": [
+    12,
+    31
+   ]
+  },
+  {
+   "id": "BTN:puna-one",
+   "title": "Punatsangchhu-I, at last",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "The Punatsangchhu-I dam sent its first power to India",
+   "aside": "It had been due in 2016, and the hill beside it had been moving faster than the works.",
+   "earliest": 2031,
+   "latest": 2044,
+   "chance": 0.6,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Work began in 2008 and stopped when the right bank slid. Concrete was poured again in April 2026. The estimate has gone from 35 to about 170 billion ngultrum, and the slope is still to be fixed.",
+   "sources": [
+    58,
+    59
+   ]
+  },
+  {
+   "id": "BTN:china-line",
+   "title": "A line on the northern map",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Bhutan and China signed a boundary treaty",
+   "aside": "The annexed map showed some twenty villages that no joint press release had ever mentioned.",
+   "earliest": 2030,
+   "latest": 2054,
+   "chance": 0.4,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar",
+    "war"
+   ],
+   "today": "Talks began in 1984. The sixteenth meeting of experts, in October 2026, praised the momentum. Researchers count 22 Chinese settlements on land that they place within Bhutan’s maps; the Bhutanese government has denied that there are any on its soil.",
+   "sources": [
+    60,
+    61,
+    62
+   ]
+  },
+  {
+   "id": "BTN:coins",
+   "title": "The end of the bitcoin reserve",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "The state holding company sold its last bitcoin",
+   "aside": "The coins had been mined with summer rivers and spent, for the most part, on salaries.",
+   "earliest": 2031,
+   "latest": 2055,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [],
+   "today": "Since 2019 the state has mined bitcoin with surplus hydropower; its holdings were worth more than a billion dollars in 2026. Sales paid for part of the civil servants’ rise of 2023, and up to 10,000 coins are pledged to Gelephu.",
+   "sources": [
+    63,
+    14,
+    17,
+    21
+   ]
+  },
+  {
+   "id": "BTN:glacial-flood",
+   "title": "The flood that the maps foretold",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "A glacial lake burst above Punakha and tore through the valley",
+   "aside": "The sirens worked, and most of the valley was on the hill when the water came.",
+   "earliest": 2029,
+   "latest": 2064,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [],
+   "today": "Eleven of the 17 dangerous lakes drain towards Punakha. On 29 October 2026 a lake above Laya burst; herders gave the first warning, and the road was still cut in December. Part of the alarm network dates from 2010.",
+   "sources": [
+    56,
+    64,
+    65
+   ]
+  },
+  {
+   "id": "BTN:papers",
+   "title": "Closing the citizenship files",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The last open citizenship cases of the south were settled",
+   "aside": "The tax receipts of 1958, once demanded of every southern family, were given to the national museum.",
+   "earliest": 2034,
+   "latest": 2066,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "today": "Under a law of 1985 citizenship needs two Bhutanese parents or proof of long residence. Some southerners still have only resident status; the king grants citizenship case by case.",
+   "sources": [
+    12,
+    21,
+    3
+   ]
+  },
+  {
+   "id": "BTN:saff",
+   "title": "The Dragon Boys win something",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Bhutan won the football championship of South Asia",
+   "aside": "The federation recalled that in 2000 the team had lost to Kuwait by twenty goals to nil, and thanked Kuwait.",
+   "earliest": 2032,
+   "latest": 2064,
+   "chance": 0.15,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "prize": "winner of the South Asian football championship",
+   "today": "In November 2026 the men’s team reached the semi-finals of the regional championship for the first time in 18 years, after one draw and one defeat, and lost there. It has never qualified for a major tournament.",
+   "sources": [
+    66,
+    67
+   ]
+  },
+  {
+   "id": "BTN:half-city",
+   "title": "Fields given back",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "The outer districts of the mindful city were handed back to farmers",
+   "aside": "The brochure had promised eleven neighbourhoods; the auditors asked for the names of the residents of the ninth.",
+   "earliest": 2040,
+   "latest": 2066,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "boom",
+    "rich"
+   ],
+   "today": "Gelephu Mindfulness City is planned on 2,500 square kilometres with eleven neighbourhoods. Analysts doubt that investment will match the plan. Families have been asked to lease, exchange or sell their fields.",
+   "sources": [
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "BTN:embassy",
+   "title": "The embassy that was never there",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "China opened an embassy in Thimphu",
+   "aside": "The two governments had long talked through their embassies in Delhi; the first note exchanged in Thimphu concerned parking.",
+   "earliest": 2034,
+   "latest": 2068,
+   "chance": 0.28,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "Bhutan has no diplomatic relations with China or with any other permanent member of the Security Council. Both governments have hoped that a border settlement would open the way.",
+   "sources": [
+    3,
+    12,
+    60
+   ]
+  },
+  {
+   "id": "BTN:empty-gewog",
+   "title": "A county without inhabitants",
+   "kind": "society",
+   "tone": "bad",
+   "headline": "A mountain county in the east was dissolved for want of residents",
+   "aside": "Its last development plan had been fulfilled in every column but one.",
+   "earliest": 2045,
+   "latest": 2072,
+   "chance": 0.35,
+   "needs": [
+    "ageing"
+   ],
+   "stops": [],
+   "today": "In the border village of Dhugti, in Trashi Yangtse, 22 of 36 registered houses stand empty. By 2047 Bhutan expects to be an aged society, and the government pays an allowance for third children.",
+   "sources": [
+    50,
+    47,
+    44
+   ]
+  },
+  {
+   "id": "BTN:medal",
+   "title": "An arrow at the Games",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "A Bhutanese archer won the country’s first Olympic medal",
+   "aside": "The national sport had been sent to every Summer Games since 1984 and had until then come home politely.",
+   "earliest": 2036,
+   "latest": 2080,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "Summer Olympics",
+   "today": "Bhutan has taken part in every Summer Olympics since 1984, mostly with archers, and has never won a medal. Its best was a place among the last 32, in 2004.",
+   "sources": [
+    68
+   ]
+  },
+  {
+   "id": "BTN:kings-age",
+   "title": "A vote on the age of kings",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Bhutan held a national referendum on the retirement age of its kings",
+   "aside": "Until then the constitution had retired its kings at the same age as its auditors.",
+   "earliest": 2046,
+   "latest": 2082,
+   "chance": 0.1,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup",
+    "war"
+   ],
+   "today": "The constitution of 2008 makes the king retire at 65. Its articles on the monarchy can be changed only through a national referendum.",
+   "sources": [
+    69,
+    1
+   ]
+  },
+  {
+   "id": "BTN:visit",
+   "title": "Leave to visit",
+   "kind": "society",
+   "tone": "good",
+   "headline": "Bhutan opened its border to visits by the families it had expelled",
+   "aside": "They brought photographs, and some of them brought the keys.",
+   "earliest": 2045,
+   "latest": 2078,
+   "chance": 0.25,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "today": "Fifteen rounds of talks with Nepal brought no refugee home. Those resettled in the West say that they cannot attend a family funeral in Bhutan. About 6,000 people remain in the camps.",
+   "sources": [
+    27,
+    25,
+    8
+   ]
+  },
+  {
+   "id": "BTN:malaria-back",
+   "title": "Malaria crosses the border again",
+   "kind": "health",
+   "tone": "bad",
+   "headline": "Malaria returned to the southern districts and Bhutan lost its certificate",
+   "aside": "The certificate had taken six decades to obtain and stayed on the ministry’s wall.",
+   "earliest": 2050,
+   "latest": 2088,
+   "chance": 0.2,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [
+    "rich"
+   ],
+   "before": [
+    "malaria-eradication"
+   ],
+   "today": "The World Health Organization certified Bhutan free of malaria on 16 December 2026. In 1994 there had been nearly 40,000 cases, mostly along the Indian border.",
+   "sources": [
+    70
+   ]
+  },
+  {
+   "id": "BTN:debt-paid",
+   "title": "The last instalment on a dam",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "Bhutan repaid the last of its hydropower debt to India",
+   "aside": "The finance ministry marked the day with tea; the turbines were due for replacement.",
+   "earliest": 2058,
+   "latest": 2088,
+   "chance": 0.4,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war",
+    "slump"
+   ],
+   "today": "Public debt stood at about 110 percent of output in 2024. By December 2026 it was 354.6 billion ngultrum, of which 212 billion for hydropower, most of that owed to India. New dams are being financed by the World Bank and by Indian companies.",
+   "sources": [
+    12,
+    52,
+    15
+   ]
+  },
+  {
+   "id": "BTN:no-buyer",
+   "title": "India needs no more rivers",
+   "kind": "energy",
+   "tone": "bad",
+   "headline": "India let its last contract for Bhutanese hydropower lapse",
+   "aside": "The river had kept its side of the agreement in every season but winter.",
+   "earliest": 2060,
+   "latest": 2096,
+   "chance": 0.28,
+   "needs": [
+    "cheapPower"
+   ],
+   "stops": [],
+   "today": "India bought about 8,000 gigawatt-hours in 2025, about half of what Bhutan generated, and the sale is a main source of the state’s income. In winter the current flows the other way.",
+   "sources": [
+    71,
+    12,
+    52
+   ]
+  },
+  {
+   "id": "BTN:yaks",
+   "title": "The last herd above Laya",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "The last yak herders of the high pastures sold their animals",
+   "aside": "The herders had given the first warning of the flood of 2026; after them the valley relied on its telephones.",
+   "earliest": 2060,
+   "latest": 2094,
+   "chance": 0.33,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "The number of yaks fell from more than 38,000 in 2021 to around 24,000 in 2025, and a third of the herding households stopped within a year. Pastures are shrinking.",
+   "sources": [
+    50,
+    64
+   ]
+  },
+  {
+   "id": "BTN:gongduk",
+   "title": "A language of one valley",
+   "kind": "culture",
+   "tone": "bad",
+   "headline": "Gongduk was no longer spoken at home in any village",
+   "aside": "Linguists had written down its very old and very difficult verbs, and there was nobody left at table to correct them.",
+   "earliest": 2066,
+   "latest": 2098,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [],
+   "today": "Gongduk has 1,000 to 2,000 speakers, by different counts, in a few villages by the Kuri Chhu and is the only known member of its branch. Some two dozen languages are spoken in Bhutan, and Dzongkha is compulsory in schools.",
+   "sources": [
+    51,
+    81
+   ]
+  },
+  {
+   "id": "BTN:white-peak",
+   "title": "The mountain left alone",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "A permit was issued for Gangkhar Puensum, the highest mountain never climbed",
+   "aside": "The expedition stopped ten metres short, at the request of the ministry that had sold it the summit.",
+   "earliest": 2068,
+   "latest": 2100,
+   "chance": 0.12,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Climbing above 6,000 metres has been forbidden since 1994 out of respect for local belief, and all mountaineering since 2003. The peak, at 7,570 metres, is still unclimbed.",
+   "sources": [
+    72
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "His Majesty’s Address to the Nation on National Day 2026",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/his-majestys-address-to-the-nation-on-national-day-2026/",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Politics of Bhutan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Politics_of_Bhutan",
+   "date": "2026-08-01"
+  },
+  {
+   "title": "Gelephu to establish its own central bank with expanded financial powers",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/248275/",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "The Kingdom of Bhutan (IF10660)",
+   "publisher": "Congressional Research Service",
+   "url": "https://www.everycrsreport.com/files/2026-04-07_IF10660_b30a9eadaf331525f9413839b16edebb90a5efa1.pdf",
+   "date": "2026-04-07"
+  },
+  {
+   "title": "Bhutan Should Release All Remaining Political Prisoners",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2026/09/21/bhutan-should-release-all-remaining-political-prisoners",
+   "date": "2026-09-21"
+  },
+  {
+   "title": "Tempa Dorji makes history as first Opposition Speaker",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/245371/",
+   "date": "2026-08-19"
+  },
+  {
+   "title": "The story behind the Speaker election",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/the-story-behind-the-speaker-election/",
+   "date": "2026-08-22"
+  },
+  {
+   "title": "2023–24 Bhutanese National Assembly election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_Bhutanese_National_Assembly_election",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Freedom in the World 2025: Bhutan",
+   "publisher": "Freedom House",
+   "url": "https://freedomhouse.org/country/bhutan/freedom-world/2025",
+   "date": "2025"
+  },
+  {
+   "title": "Opposition says no plan for no-confidence motion",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/opposition-says-no-plan-for-no-confidence-motion/",
+   "date": "2026-09-05"
+  },
+  {
+   "title": "National Council questions sustainability of revised pay structure",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/249871/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Speaker and Chief Justice pay hike trimmed again in National Council",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/250222/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "BTI 2026 Country Report: Bhutan",
+   "publisher": "Bertelsmann Stiftung",
+   "url": "https://bti-project.org/content/en/downloads/reports/country_report_2026_BTN.pdf",
+   "date": "2026"
+  },
+  {
+   "title": "No relief for former PM and FM as RAA does not drop BITS memos",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/no-relief-for-former-pm-and-fm-as-raa-does-not-drop-bits-memos/",
+   "date": "2026-11-21"
+  },
+  {
+   "title": "Civil Service pay amount jumped by 715 percent from FY 2008-09 to FY 2026-27",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/civil-service-pay-amount-jumped-by-715-percent-from-fy-2008-09-to-fy-2026-27/",
+   "date": "2026-10-24"
+  },
+  {
+   "title": "NA Pay Revision Bill to cost Nu 9.647 bn a year",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/na-pay-revision-bill-to-cost-nu-9-647-bn-a-year-take-away-funds-from-developmental-activities-impact-disaster-response-and-may-break-the-national-budget/",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Royal Bhutan Army",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Royal_Bhutan_Army",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "Gelephu Mindfulness City",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gelephu_Mindfulness_City",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Tens of thousands build 108 Buddhist stupas for Bhutan ‘mindfulness’ city",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/11/2/tens-of-thousands-build-108-buddhist-stupas-for-bhutan-mindfulness-city",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Over 550 landowners in Samtenling Gewog to make way for Gelephu International Airport",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/227066/",
+   "date": "2025-04-08"
+  },
+  {
+   "title": "DHI contributes nearly Nu 25 billion to government in 2025",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/243772/",
+   "date": "2026-07-01"
+  },
+  {
+   "title": "Bhutan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bhutan",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Dratshang Lhentshog",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dratshang_Lhentshog",
+   "date": "2026-06-12"
+  },
+  {
+   "title": "Nang Choe Gom Drig to promote Buddhist values and Dzongkha among students",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/250192/",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Je Khenpo leads three-day See Drup ritual for raising of 108 Stupas",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/247897/",
+   "date": "2026-10-24"
+  },
+  {
+   "title": "The dark shadows of Bhutan’s Gelephu Mindfulness City project",
+   "publisher": "Scroll.in",
+   "url": "https://scroll.in/article/1079793/the-dark-shadows-of-bhutans-gelephu-mindfulness-city-project",
+   "date": "2025-03-07"
+  },
+  {
+   "title": "Bhutan Peoples’ Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bhutan_Peoples%27_Party",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Bhutanese refugees",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bhutanese_refugees",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Bhutan: 2 Political Prisoners Freed, but 28 Remain",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2026/06/10/bhutan-2-political-prisoners-freed-but-28-remain",
+   "date": "2026-06-10"
+  },
+  {
+   "title": "Landowners welcome progress on long-delayed Paro airport expansion",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/250259/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Nu 625.82 mn rehabilitation budget for 1,200 people affected by Gelephu-Tareythang road project",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/nu-625-82-mn-rehabilitation-budget-for-1200-people-affected-by-gelephu-tareythang-road-project/",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Government considers consulate office in Perth",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/249560/",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "Government focusing on skills, jobs and foreign investment to tackle unemployment, says PM",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/248942/",
+   "date": "2026-11-20"
+  },
+  {
+   "title": "Bhutan–India relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bhutan%E2%80%93India_relations",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "DANTAK relocation expected within eight months to clear way for Samdrup Jongkhar ICP",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/dantak-relocation-expected-within-eight-months-to-clear-way-for-samdrup-jongkhar-icp/",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "United Liberation Front of Asom",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/United_Liberation_Front_of_Asom",
+   "date": "2026-11-29"
+  },
+  {
+   "title": "Powerful new nexus in Jaigaon threatens Bhutanese exporters",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/powerful-new-nexus-in-jaigaon-threatens-bhutanese-exporters/",
+   "date": "2026-09-19"
+  },
+  {
+   "title": "Lhotshampa people",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lhotshampa_people",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Freedom in the World 2026: Bhutan",
+   "publisher": "Freedom House",
+   "url": "https://freedomhouse.org/country/bhutan/freedom-world/2026",
+   "date": "2026"
+  },
+  {
+   "title": "Pemathang Gewog gets new Hindu temple",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/240288/",
+   "date": "2026-03-23"
+  },
+  {
+   "title": "“The SSB soldier slapped me twice in front of everyone”: Bhutanese scrap truck driver",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/the-ssb-soldier-slapped-me-twice-in-front-of-everyone-forced-me-to-sign-documents-and-then-seized-my-truck-bhutanese-scrap-truck-driver/",
+   "date": "2026-10-03"
+  },
+  {
+   "title": "Jigme Palden Dorji",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jigme_Palden_Dorji",
+   "date": "2026-10-03"
+  },
+  {
+   "title": "MoF says 1.5x gratuity for MPs and vehicles for Deputies of NA and NC hurts Parliament’s credibility",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/mof-says-1-5x-gratuity-for-mps-and-vehicles-for-deputies-of-na-and-nc-hurts-parliaments-credibility/",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "National Assembly’s defence over Pay Bill secrecy does not stand its own records",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/national-assemblys-defence-over-pay-bill-secrecy-does-not-stand-its-own-records/",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Over 5,400 mothers identified for Third Child Plus allowance",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/243516/",
+   "date": "2026-06-22"
+  },
+  {
+   "title": "Bhutan’s Growth Outlook Remains Strong",
+   "publisher": "World Bank",
+   "url": "https://www.worldbank.org/en/news/press-release/2026/04/09/bhutan-s-growth-outlook-remains-strong",
+   "date": "2026-04-09"
+  },
+  {
+   "title": "MPs question government on progress of homeownership pledges",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/249092/",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "Government exploring higher retirement age as Bhutan’s population ages",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/248851/",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Four initiatives launched to boost voter participation ahead of next LG elections",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/246324/",
+   "date": "2026-09-16"
+  },
+  {
+   "title": "Plan to establish education centre in Kanglung remains stalled after a decade",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/245083/",
+   "date": "2026-08-12"
+  },
+  {
+   "title": "Government proposes national programme for highland and border communities",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/248843/",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "Languages of Bhutan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Languages_of_Bhutan",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "Government and World Bank sign USD 515 M loan agreement to fund Dorjilung project",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/241792/",
+   "date": "2026-05-05"
+  },
+  {
+   "title": "NCHM’s pilot siphon system achieves stable flow at Thorthormi Glacial Lake",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/247403/",
+   "date": "2026-10-13"
+  },
+  {
+   "title": "NCHM begins second phase of Thorthormi siphon test",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/246538/",
+   "date": "2026-09-21"
+  },
+  {
+   "title": "Thorthormi holds more than 700 million cubic metres of water, NCHM survey finds",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/249545/",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "Nepal disaster’s alarms over Bhutan’s glacial lake hazards",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/nepal-disasters-alarms-over-bhutans-glacial-lake-hazards/",
+   "date": "2026-08-29"
+  },
+  {
+   "title": "Cross-border railway could reshape Bhutan’s trade and economy while reducing emissions: ADB",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/cross-border-railway-could-reshape-bhutans-trade-and-economy-while-reducing-emissions-adb/",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Nu 170 bn P I project to start right bank rectification in early 2027",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/nu-170-bn-p-i-project-to-start-right-bank-rectification-in-early-2027/",
+   "date": "2026-09-19"
+  },
+  {
+   "title": "Punatsangchhu-I Hydropower Project resumes main dam construction after geological challenges",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/241049/",
+   "date": "2026-04-10"
+  },
+  {
+   "title": "Joint Press Release for the 16th Expert Group Meeting on the China-Bhutan Boundary Issue",
+   "publisher": "Ministry of Foreign Affairs of China",
+   "url": "https://www.mfa.gov.cn/eng/xw/wjbxw/202610/t20261015_12041061.html",
+   "date": "2026-10-15"
+  },
+  {
+   "title": "Bhutan–China border",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bhutan%E2%80%93China_border",
+   "date": "2026-11-26"
+  },
+  {
+   "title": "China is building new villages on its remote Himalayan border. Some appear to have crossed the line",
+   "publisher": "CNN",
+   "url": "https://www.cnn.com/2024/11/05/asia/china-bhutan-border-dst-intl-hnk",
+   "date": "2024-11-05"
+  },
+  {
+   "title": "How Bhutan’s Bitcoins are safe despite biggest cryptocurrency hack",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/how-bhutans-bitcoins-are-safe-despite-biggest-cryptocurrency-hack/",
+   "date": "2026-11-07"
+  },
+  {
+   "title": "Yak herders first to alert residents as flood hits Gasa and Punakha",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/yak-herders-first-to-alert-residents-as-flood-hits-gasa-and-punakha/",
+   "date": "2026-10-31"
+  },
+  {
+   "title": "Prolonged road disruption leaves Laya residents facing food and livestock feed shortages",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/249965/",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Bhutan reach SAFF Championship semifinals after 18 years",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/248605/",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "Bhutan national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bhutan_national_football_team",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Bhutan at the Olympics",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bhutan_at_the_Olympics",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Constitution of Bhutan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_Bhutan",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "World Health Organization certifies Bhutan malaria-free after six decades of efforts",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/world-health-organization-certifies-bhutan-malaria-free-after-six-decades-of-efforts/",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Bhutan’s electricity production rises by 40 per cent, but oil imports remain high",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/247397/",
+   "date": "2026-10-13"
+  },
+  {
+   "title": "Gangkhar Puensum",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gangkhar_Puensum",
+   "date": "2026-09-17"
+  },
+  {
+   "title": "Industry surges 13.08 percent, drives Bhutan’s GDP growth to 7.26 percent",
+   "publisher": "The Bhutanese",
+   "url": "https://thebhutanese.bt/industry-surges-13-08-percent-drives-bhutans-gdp-growth-to-7-26-percent/",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "Bhutan: Overview",
+   "publisher": "World Bank",
+   "url": "https://www.worldbank.org/en/country/bhutan/overview",
+   "date": "2026"
+  },
+  {
+   "title": "Bhutan: Free Long-Term Political Prisoners",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2023/03/13/bhutan-free-long-term-political-prisoners",
+   "date": "2023-03-13"
+  },
+  {
+   "title": "Communist Party of Bhutan (Marxist–Leninist–Maoist)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Communist_Party_of_Bhutan_(Marxist%E2%80%93Leninist%E2%80%93Maoist)",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Bhutan Country Report on Human Rights Practices for 1998",
+   "publisher": "U.S. Department of State",
+   "url": "https://1997-2001.state.gov/global/human_rights/1998_hrp_report/bhutan.html",
+   "date": "1999-02-26"
+  },
+  {
+   "title": "NC’s Economic Affairs Committee proposes 5 per cent TPA cut for several categories",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/250237/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "PDP says Speaker change was not about performance",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/245600/",
+   "date": "2026-08-25"
+  },
+  {
+   "title": "Thromde elections conducted smoothly despite minor issues, says ECB",
+   "publisher": "Bhutan Broadcasting Service",
+   "url": "https://www.bbs.bt/244252/",
+   "date": "2026-07-16"
+  },
+  {
+   "title": "Gongduk language",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gongduk_language",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Bhutan’s Political Prisoners Suffer Illness and Death in Dire Conditions",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2026/01/19/bhutans-political-prisoners-suffer-illness-and-death-in-dire-conditions",
+   "date": "2026-01-18"
+  },
+  {
+   "title": "People’s Democratic Party (Bhutan)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/People%27s_Democratic_Party_(Bhutan)",
+   "date": "2026-12-01"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Citizenship divide, 2008: the file said that young refugees came back with pamphlets. Human Rights Watch says that some carried small arms and that they came for a banned communist party. Added that party’s five bombs of 2008, the deaths that followed, and the prisoners’ account of torture.",
+   "Citizenship divide: added the settlement of refugees’ land and the dismissal of 429 civil servants in 1998, and the death of a prisoner in December 2025. The number expelled is now a range, 90,000 to more than 100,000.",
+   "Eastern divide: added the demonstrations of October 1997, 134 arrests and the death of a monk; the divide now starts in 1997. Added the by-election of 2025 at which the opposition lost its only seat outside the east.",
+   "Jaigaon: added that Indian police arrested five people in September 2026. The scrap trade largely stopped, not wholly.",
+   "India bought about half of Bhutan’s electricity in 2025, not most of it.",
+   "Landowners: only Paro is known to have a committee, so the actor and its side are renamed.",
+   "Speaker’s vote: removed the claim that the ruling party accepted its loss within the day; the opposition put up its candidate the day before the vote, not on the last morning. Added the reading that a southern group of members was behind the revolt.",
+   "Pay bill: the upper house has begun to trim it, and the Assembly has the last word.",
+   "Gelephu backer: the chairman of the Adani Group joined, not the company.",
+   "Druk Holding: removed mines, which no source gives it; 25 companies added.",
+   "Leaving: the 2026 precedent cited a page that does not speak of the retirement age; trimmed. The turnout of 34 percent is that of the two largest cities, in July 2026.",
+   "Nepal: removed the 6,000 refugees left, which its source does not give, and added the order to deport those sent from the United States.",
+   "Civil service: no longer called the largest employer of graduates. Public debt of 110 percent is dated to 2024, with the amount of December 2026 beside it. Gongduk has 1,000 to 2,000 speakers.",
+   "Summary: four peaceful changes of government became a plain statement that each governing party has lost the next election.",
+   "Judgements: the faith divide goes from rung 1 to 0. Shares: citizenship 0.33, southern border 0.20, cabinet 0.14, leaving 0.09, faith 0.04.",
+   "Chances lowered: prisoners 0.5, airport 0.6, train 0.65, treaty with China 0.4, Chinese embassy 0.28, dissolved county 0.35, Olympic medal 0.2.",
+   "Asides rewritten: siphon, second term, vote in Perth, Gongduk; one word in the citizenship papers.",
+   "landowners: the actor and its side now point at the committee of Paro and the title holders of Samtenling"
+  ],
+  "unconfirmed": [
+   "No web search was possible during this check. News of 2026 comes from pages of BBS, The Bhutanese, Kuensel and Human Rights Watch opened directly, so other events may be missing.",
+   "The size of the army, 8,000, dates from 2008; the same page also gives higher figures without a firm source.",
+   "The Chinese settlements are counted by researchers from satellite images; Bhutan denies that any stand on its soil.",
+   "The racketeers of Jaigaon and their political protection rest on one newspaper. It dates the arrests to 12 September in one article and to a week later in another.",
+   "ULFA (Independent) has about 200 members in one passage of its source and more than 1,000 in another, for 2020.",
+   "The bombs and ambush of 2008 rest on an encyclopedia article; the government’s and the prisoners’ accounts of the returnees differ.",
+   "No official figure exists for southerners without full citizenship.",
+   "The Pay Revision Bill was still before parliament on 22 December 2026. The election of 2029 is inferred from the five-year term.",
+   "The checker with --links never came back clean: it opens all 84 addresses at once and a different set timed out on each run, Wikipedia included. None was reported gone, and opened one at a time all 84 answered with status 200."
+  ]
+ }
+}

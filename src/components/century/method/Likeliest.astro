@@ -1,0 +1,23 @@
+---
+import type { Checks } from '../../../model/century/middle-file.ts'
+
+/** The pairs of states that use a nuclear weapon in most futures, and the countries where rebels take power in most. */
+type Props = { nuclear: NonNullable<Checks['nuclearBy']>; rebels: NonNullable<Checks['rebels']>; futures: number }
+const { nuclear, rebels, futures } = Astro.props
+const count = futures.toLocaleString('en-US')
+const said = (share: number): string => `${(100 * share).toFixed(share >= 0.1 ? 0 : 1)}%`
+const lists = [
+  { title: 'Which quarrels carry the bomb', what: `Share of ${count} futures with a nuclear weapon used by 2100`, rows: nuclear.map((entry) => ({ name: entry.names.join(' – '), share: entry.share })) },
+  { title: 'Where rebels win most often', what: `Share of ${count} futures where rebels take power by 2100`, rows: rebels.map((entry) => ({ name: entry.name, share: entry.share })) },
+].map((list) => ({ ...list, widest: Math.max(...list.rows.map((row) => row.share)) }))
+---
+
+<div class="likeliest">
+  {lists.map((list) => (
+    <section>
+      <h3>{list.title}</h3>
+      <p class="small grey">{list.what}</p>
+      <ul>{list.rows.map((row) => <li><span>{row.name}</span><span class="bar" aria-hidden="true"><i style={`width:${((100 * row.share) / list.widest).toFixed(1)}%`} /></span><b class="figures">{said(row.share)}</b></li>)}</ul>
+    </section>
+  ))}
+</div>

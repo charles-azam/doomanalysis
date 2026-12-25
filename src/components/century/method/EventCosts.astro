@@ -1,0 +1,35 @@
+---
+import HingeRows from '../HingeRows.astro'
+import { sure } from '../hinge-scale.ts'
+import { lifeScore } from '../hinges-case.ts'
+import { costs, deadly, events, hinges, listedLow, quiet } from '../../../data/century/hinges.ts'
+import '../../../styles/century-hinge-tables.css'
+
+/** What every kind of event costs an average century, in lives and in life score. */
+const count = (value: number): string => value.toLocaleString('en-US')
+// One scale for each chart, wide enough for every bar. A single event beyond it is written at the edge.
+const reach = Math.ceil(Math.max(...events.map((row) => Math.abs(row.total) + sure * row.error), 1)), most = Math.max(...events.map((row) => row.dead + sure * row.deadError), 1)
+/** The rows of the deadliest that are shown, and the width of a bar. */
+const shown = 8, deadliest = deadly.rows[0].dead, wide = (millions: number): string => `${((100 * millions) / deadliest).toFixed(1)}%`
+---
+
+<div class="hinge-tables">
+  <h3>{deadly.title}</h3>
+  <p class="finding">{deadly.text}</p>
+  <div class="deadly">
+    <p class="axis small grey" aria-hidden="true"><span>What happens</span><span>People killed in the average century, in millions</span><span>How often</span></p>
+    <ol>
+      {deadly.rows.slice(0, shown).map((row) => (
+        <li><span class="name">{row.title}</span><span class="bar figures"><i style={`width:${wide(row.dead)}`} /><b>{Math.round(row.dead)}</b><span class="sr-only"> million killed</span></span><span class="comes">{row.comes}</span></li>
+      ))}
+    </ol>
+  </div>
+  <h3>{costs.title}</h3>
+  <p class="finding">{costs.text}</p>
+  <p class="grey small score">{lifeScore} A century in which civilisation ends scores 0.</p>
+  <p class="grey small">Points of the life score of 2100, and millions killed by then · {count(hinges.futures)} futures, up to {hinges.replays} of them run again for each row</p>
+  <div class="key small"><span><i class="k-bar" />life score, all of them in an average century</span><span><i class="k-dot" />one of them</span><span><i class="k-bar dead" />people killed, all of them</span><span><i class="k-line" />90% range</span></div>
+  <HingeRows rows={events} reach={reach} most={most}>
+    {quiet.length > 0 && <p class="rest small grey">Under a tenth of a point and a million lives, one or all: {listedLow(quiet.map((row) => row.title))}.</p>}
+  </HingeRows>
+</div>

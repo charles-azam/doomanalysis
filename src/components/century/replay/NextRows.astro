@@ -1,0 +1,28 @@
+---
+import { percent } from '../../../model/century/replay-words.ts'
+
+/** Two lists of countries, a bar each for the chance the simulation gives. With `beside`, a mark for the simulation without its country files and one for the simple formula. */
+type Row = { iso3: string; chance: number; bare: number; rule: number }
+type Props = { lists: { title: string; rows: Row[] }[]; names: ReadonlyMap<string, string>; beside?: boolean }
+const { lists, names, beside = false } = Astro.props
+// One scale for both lists.
+const reach = Math.max(...lists.flatMap((list) => list.rows.flatMap((row) => [row.chance, row.bare, row.rule])))
+const wide = (chance: number): string => `${((100 * chance) / reach).toFixed(1)}%`
+---
+
+<div class="lists">
+  {lists.map((list) => (
+    <div>
+      <h3>{list.title}</h3>
+      <ol class="risk-rows">
+        {list.rows.map((row) => (
+          <li title={beside ? `Simulation ${percent(row.chance)} · without the country files ${percent(row.bare)} · formula ${percent(row.rule)}` : undefined}>
+            <span class="name">{names.get(row.iso3) ?? row.iso3}</span>
+            <span class="track" aria-hidden="true"><i class="fill" style={`width:${wide(row.chance)}`} />{beside && <><i class="dot trend" style={`left:${wide(row.bare)}`} /><i class="dot best" style={`left:${wide(row.rule)}`} /></>}</span>
+            <span class="chance figures">{percent(row.chance)}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</div>

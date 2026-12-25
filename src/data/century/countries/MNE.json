@@ -1,0 +1,2345 @@
+{
+  "iso3": "MNE",
+  "name": "Montenegro",
+  "asOf": "2026-12-23",
+  "summary": "Montenegro has fewer people than many cities and no majority: some 41 percent call themselves Montenegrins and 33 percent Serbs. It has closed 27 of 33 chapters in its talks with the European Union and hopes to join in 2028. At home parties quarrel over a language, a flag and the praise of dead commanders, two clans from Kotor kill each other over cocaine, and a minister was arrested the week before Christmas. Local elections are fixed for 13 June 2027, and a new parliament must be chosen by mid-July.",
+  "government": {
+    "system": "Parliamentary republic with proportional elections and a directly elected president",
+    "since": 2023,
+    "lastElection": 2023,
+    "nextElection": 2027,
+    "everyYears": 4,
+    "rules": "MNE:pes"
+  },
+  "blocs": [
+    {
+      "actor": "MNE:pes",
+      "share": 0.2553,
+      "year": 2023,
+      "source": 4
+    },
+    {
+      "actor": "MNE:dps",
+      "share": 0.2322,
+      "year": 2023,
+      "source": 4
+    },
+    {
+      "actor": "MNE:nsd",
+      "share": 0.1474,
+      "year": 2023,
+      "source": 4
+    },
+    {
+      "actor": "MNE:democrats",
+      "share": 0.1248,
+      "year": 2023,
+      "source": 4
+    },
+    {
+      "actor": "MNE:bosniak-party",
+      "share": 0.0708,
+      "year": 2023,
+      "source": 4
+    },
+    {
+      "actor": "MNE:albanian-forum",
+      "share": 0.0191,
+      "year": 2023,
+      "source": 4
+    }
+  ],
+  "actors": [
+    {
+      "id": "MNE:government",
+      "name": "Government of Montenegro",
+      "short": "Montenegrin government",
+      "kind": "institution",
+      "base": "Everyone in the country; it rests on Europe Now, New Serb Democracy, the Democrats, the Bosniak Party, the Socialist People’s Party and Albanian parties",
+      "aim": "To close the EU talks, sign the accession treaty in 2027 and join in 2028, and to raise wages before the next vote",
+      "status": "Led by Milojko Spajić (Europe Now) since 31 October 2023. The DNP left it at the end of January 2026. Its spatial planning minister was arrested on 18 December 2026 and resigned; the president has yet to set the date of the 2027 election, which his office says must be held by 12 July.",
+      "since": 2023,
+      "weight": 9,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        0,
+        1,
+        2,
+        3,
+        24,
+        73
+      ]
+    },
+    {
+      "id": "MNE:presidency",
+      "name": "President of Montenegro",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "Everyone in the country, by direct vote for five years; seated in Cetinje",
+      "aim": "EU membership by 2028, and a check on laws and spending through the right to send bills back to parliament",
+      "status": "Held since May 2023 by Jakov Milatović, who has belonged to no party since 2024. He calls elections, commands the armed forces and returns laws to parliament. He says the government’s wage plan is built on borrowing, and asked for precise information on its warnings of foreign interference.",
+      "since": 2006,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        79,
+        31,
+        5,
+        47,
+        73
+      ]
+    },
+    {
+      "id": "MNE:pes",
+      "name": "Europe Now Movement",
+      "short": "Europe Now (PES)",
+      "kind": "party",
+      "base": "Voters of the centre who are tired of both old camps, drawn above all by higher wages and pensions",
+      "aim": "EU membership by 2028 and the “Euro Model”: minimum wages of 1,000 to 1,400 euros and no pension contributions",
+      "status": "It won 24 seats in 2023 together with small partners and now has 19. Its two founders fell out: Milojko Spajić leads the party and the government, and President Jakov Milatović left the party in February 2024. Polls of late 2026 give it 18 to 25 percent.",
+      "since": 2022,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 19,
+        "unit": "of 81 seats in parliament",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        3,
+        4,
+        5,
+        6,
+        79
+      ]
+    },
+    {
+      "id": "MNE:dps",
+      "name": "Democratic Party of Socialists",
+      "short": "DPS",
+      "kind": "party",
+      "base": "Voters who hold to Montenegrin statehood, its language and its place in NATO; strong in Podgorica and Cetinje",
+      "aim": "To return to government, keep the state symbols and the constitution’s wording on language, and join the EU",
+      "status": "In power from 1991 to 2020, now the largest opposition party and first in one December 2026 poll, with 28 percent. Several of its former ministers and officials have been charged with corruption.",
+      "since": 1991,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 16,
+        "unit": "of 81 seats in parliament",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        7,
+        3,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "MNE:nsd",
+      "name": "New Serb Democracy",
+      "short": "New Serb Democracy (NSD)",
+      "kind": "party",
+      "base": "Voters who identify as Serbs, mostly in the north and in parts of Nikšić, Herceg Novi and Podgorica",
+      "aim": "Serbian as an official language, the tricolour as a recognised flag, close ties with Serbia, and now EU membership",
+      "status": "Its leader, Andrija Mandić, has been speaker of parliament since October 2023. A senior member, the spatial planning minister, was arrested in December 2026 on suspicion of bribery and gave up his posts; the party leader says he is innocent until a court decides otherwise.",
+      "since": 2009,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 9,
+        "unit": "of 81 seats in parliament",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        10,
+        3,
+        2,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "MNE:dnp",
+      "name": "Democratic People’s Party",
+      "short": "DNP",
+      "kind": "party",
+      "base": "Voters who identify as Serbs and find New Serb Democracy too accommodating, with a base in the Zeta plain and the north",
+      "aim": "Serbian in the constitution, the tricolour in law, easier dual citizenship and an end to sanctions on Russia",
+      "status": "It left the government at the end of January 2026 over language, flag and citizenship, but two of its three deputies voted for most of the wage laws in December. That month its leader met the speaker of Russia’s Duma in Moscow. It holds the mayor’s office in Zeta, and a December poll gave it 9 percent.",
+      "since": 2015,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 3,
+        "unit": "of 81 seats in parliament",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        13,
+        0,
+        14,
+        15,
+        3,
+        86,
+        85
+      ]
+    },
+    {
+      "id": "MNE:democrats",
+      "name": "Democratic Montenegro",
+      "short": "Democrats",
+      "kind": "party",
+      "base": "Voters who wanted the DPS out and put order and clean government before questions of nation",
+      "aim": "To break the crime groups and their friends in the police, and to join the EU",
+      "status": "It holds the interior and defence ministries and the deputy prime minister’s post for security. Its interior minister dismissed eleven officers charged with serious crimes in December 2026; rights groups say its new police law gives the minister too much power.",
+      "since": 2015,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 7,
+        "unit": "of 81 seats in parliament",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        0,
+        3,
+        16,
+        17,
+        81
+      ]
+    },
+    {
+      "id": "MNE:bosniak-party",
+      "name": "Bosniak Party",
+      "short": "Bosniak Party",
+      "kind": "party",
+      "base": "Bosniak voters, above all in Rožaje, Petnjica, Plav and Bijelo Polje",
+      "aim": "Posts and investment for the north-east, minority rights and EU and NATO membership",
+      "status": "In government with New Serb Democracy since July 2024, with five ministers; its leader is foreign minister. It holds six seats.",
+      "since": 2006,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 6,
+        "unit": "of 81 seats in parliament",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        0,
+        3,
+        12,
+        83
+      ]
+    },
+    {
+      "id": "MNE:albanian-forum",
+      "name": "Albanian Forum",
+      "short": "Albanian Forum",
+      "kind": "party",
+      "base": "Albanian voters in Ulcinj, Tuzi and Gusinje",
+      "aim": "Use of the Albanian language, money for its municipalities and quick entry into the EU",
+      "status": "A coalition that became a single party in May 2026, with two seats and two ministers, among them the deputy prime minister for economic policy. A rival list, the Albanian Alliance, also supports the government.",
+      "since": 2019,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 2,
+        "unit": "of 81 seats in parliament",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        0,
+        3,
+        4,
+        12,
+        84
+      ]
+    },
+    {
+      "id": "MNE:ura",
+      "name": "United Reform Action",
+      "short": "URA",
+      "kind": "party",
+      "base": "City voters who are green and liberal and distrust both the DPS and the present majority",
+      "aim": "Clean courts, protected nature and EU membership",
+      "status": "Led by the former prime minister Dritan Abazović, in opposition with four seats. Two polls by the same firm put it near 12 percent in late 2026, another at 8.",
+      "since": 2015,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 4,
+        "unit": "of 81 seats in parliament",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        3,
+        18,
+        19,
+        82
+      ]
+    },
+    {
+      "id": "MNE:serbian-church",
+      "name": "Metropolitanate of Montenegro and the Littoral, Serbian Orthodox Church",
+      "short": "Serbian Orthodox Church",
+      "kind": "religious body",
+      "base": "Orthodox believers of both Serb and Montenegrin identity; about nine in ten Orthodox believers in a 2020 poll",
+      "aim": "To keep its monasteries, land and place in schools and public life, under the patriarchate in Belgrade",
+      "status": "Its processions helped to end the rule of the DPS in 2020. Since 2025 senior clerics have praised wartime commanders held responsible for massacres; prosecutors opened a case against one bishop in September 2026.",
+      "since": null,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 90,
+        "unit": "percent of Orthodox believers in a poll",
+        "year": 2020,
+        "source": 20
+      },
+      "sources": [
+        9,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "id": "MNE:montenegrin-church",
+      "name": "Montenegrin Orthodox Church",
+      "short": "Montenegrin Orthodox Church",
+      "kind": "religious body",
+      "base": "Orthodox believers who want a church of their own, centred on Cetinje",
+      "aim": "Recognition as an independent church and a share of the old monasteries",
+      "status": "No canonical Orthodox church recognises it; a few other unrecognised churches have supported it. It split over its leadership in 2023, and a court ordered the state to register the new metropolitan in 2024.",
+      "since": 1993,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 10,
+        "unit": "percent of Orthodox believers in a poll",
+        "year": 2020,
+        "source": 20
+      },
+      "sources": [
+        20,
+        23
+      ]
+    },
+    {
+      "id": "MNE:prosecutor",
+      "name": "Special State Prosecutor’s Office",
+      "short": "Special prosecutors",
+      "kind": "institution",
+      "base": "The state in cases of high corruption and organised crime, under the eye of Brussels",
+      "aim": "To bring former and present officials, police officers and clan leaders to trial",
+      "status": "It ordered the arrest of a sitting minister in December 2026. It has also charged its own former chief with abuse of office in the 2016 “coup plot” case. Final convictions remain few.",
+      "since": null,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "id": "MNE:kavac",
+      "name": "Kavač clan",
+      "short": "Kavač clan",
+      "kind": "criminal group",
+      "base": "Nobody but itself; a cocaine network from a suburb of Kotor, with allies in Herceg Novi, Budva, Podgorica, Nikšić and in Serbia",
+      "aim": "To control cocaine routes from South America to Europe and to outlive its rival",
+      "status": "One of the two strongest crime groups in the country. Its alleged leader is among Europe’s most wanted fugitives, and investigators say it received confidential police files.",
+      "since": null,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "id": "MNE:skaljari",
+      "name": "Škaljari clan",
+      "short": "Škaljari clan",
+      "kind": "criminal group",
+      "base": "Nobody but itself; a looser network from another suburb of Kotor, with allies in Bar, Budva, Cetinje and Podgorica",
+      "aim": "To keep its share of the cocaine trade and to avenge its dead",
+      "status": "Weakened by the murder of its leader in 2022 and by decoded messages, but still active. A former police official charged with passing it secrets, which he denies, was dismissed in December 2026.",
+      "since": null,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        27,
+        28,
+        16
+      ]
+    },
+    {
+      "id": "MNE:army",
+      "name": "Armed Forces of Montenegro",
+      "short": "Armed forces",
+      "kind": "army",
+      "base": "The state; a small professional force inside NATO",
+      "aim": "To meet NATO commitments, fight forest fires and stay out of politics",
+      "status": "It has 2,350 active members, and the president is its commander. It lost its planned training ground on Mount Sinjajevina to a protest in 2025.",
+      "since": null,
+      "weight": 2,
+      "arms": 2,
+      "size": {
+        "value": 2350,
+        "unit": "active members",
+        "year": 2026,
+        "source": 31
+      },
+      "sources": [
+        31,
+        18,
+        32,
+        33
+      ]
+    },
+    {
+      "id": "MNE:save-sinjajevina",
+      "name": "Save Sinjajevina",
+      "short": "Save Sinjajevina",
+      "kind": "movement",
+      "base": "Herders of the northern highlands and environmental groups in the cities",
+      "aim": "To have the Sinjajevina plateau declared a protected park and grazing rights written into law",
+      "status": "It won in July 2025, when the government gave up the military training ground. A wind farm on the same mountain is now part of a bribery case.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        32,
+        34
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "MNE:identity",
+      "title": "Whose state: the language, the flag and the passport",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "New Serb Democracy and the DNP",
+          "actors": [
+            "MNE:nsd",
+            "MNE:dnp"
+          ]
+        },
+        {
+          "name": "The DPS and others who defend the symbols and the language of independence",
+          "actors": [
+            "MNE:dps",
+            "MNE:montenegrin-church"
+          ]
+        },
+        {
+          "name": "Bosniak and Albanian parties in the government",
+          "actors": [
+            "MNE:bosniak-party",
+            "MNE:albanian-forum"
+          ]
+        }
+      ],
+      "about": "In the 2023 census 41 percent called themselves Montenegrins and 33 percent Serbs, while 43 percent said they speak Serbian. The constitution names Montenegrin as the official language. Serb parties want Serbian beside it, the tricolour recognised and dual citizenship made easier; their opponents see in each demand a step back from the independence of 2006. The article on language can be changed only if three fifths of all registered voters agree.",
+      "regions": [
+        "Podgorica",
+        "Nikšić",
+        "Cetinje",
+        "Berane",
+        "Pljevlja",
+        "Herceg Novi",
+        "Zeta"
+      ],
+      "since": 2006,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Alliance of Independent Social Democrats, the largest party in Republika Srpska",
+          "iso3": "BIH",
+          "side": 0,
+          "how": "Party cooperation with New Serb Democracy and the DNP",
+          "source": 10
+        },
+        {
+          "who": "Serbian Progressive Party, in power in Serbia until October 2026",
+          "iso3": "SRB",
+          "side": 0,
+          "how": "Close party ties and political support for the DNP",
+          "source": 13
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2006,
+          "what": "Independence was approved by 55.5 percent of voters in a referendum",
+          "source": 1
+        },
+        {
+          "year": 2025,
+          "what": "Young men broke up the screening of an Albanian-language film in Podgorica",
+          "source": 35
+        },
+        {
+          "year": 2025,
+          "what": "After a stabbing, crowds chanted against Turks and shops owned by Turkish citizens were vandalised or set on fire in several towns",
+          "source": 36
+        },
+        {
+          "year": 2026,
+          "what": "The DNP left the government over language, flag and citizenship",
+          "source": 14
+        }
+      ],
+      "triggers": [
+        "A vote on Serbian as an official language",
+        "The tricolour raised on the parliament building",
+        "A coalition after the 2027 election that shuts out one camp",
+        "A new census",
+        "An attack on a mosque, a church or a minority shop"
+      ],
+      "restraints": [
+        "Serb, Bosniak and Albanian parties sit in the same government",
+        "Families and villages where both identities live side by side",
+        "A three-fifths rule that makes sudden change almost impossible",
+        "A goal of EU membership that the largest party of each camp shares"
+      ],
+      "settlement": "The constitution names both languages, the tricolour gets a place in law, and in exchange all large parties sign a text that puts the state’s independence beyond dispute.",
+      "rupture": "After a disputed election both camps bring crowds to Podgorica and Cetinje, police officers choose sides by identity, and towns in the north refuse orders from the capital.",
+      "share": 0.32,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.4,
+            "split": 0.08,
+            "protest": 0.02
+          },
+          "high": {
+            "protest": 0.4,
+            "campaign": 0.3,
+            "bargain": 0.17,
+            "split": 0.1,
+            "fight": 0.02,
+            "arm": 0.01
+          },
+          "because": "New Serb Democracy prefers office and small bills; the DNP walked out when it got nothing. In 2020 the same parties walked in the church’s processions for months without taking up arms."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.68,
+            "bargain": 0.17,
+            "protest": 0.15
+          },
+          "high": {
+            "protest": 0.5,
+            "campaign": 0.33,
+            "bargain": 0.1,
+            "fight": 0.05,
+            "arm": 0.02
+          },
+          "because": "The DPS boycotts parliament and campaigns on statehood. In September 2021 protesters backed by its leader built barricades at Cetinje, and the police answered with tear gas."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.8,
+            "campaign": 0.2
+          },
+          "high": {
+            "bargain": 0.55,
+            "campaign": 0.25,
+            "split": 0.1,
+            "protest": 0.1
+          },
+          "because": "These parties have sat with the DPS and with the Serb parties in turn, and trade their votes for posts, roads and rights."
+        }
+      ],
+      "sources": [
+        12,
+        14,
+        11,
+        10,
+        37,
+        38,
+        9
+      ]
+    },
+    {
+      "id": "MNE:altars",
+      "title": "The Serbian Church, the state and the memory of the war",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Serbian Orthodox Church and the Serb parties close to it",
+          "actors": [
+            "MNE:serbian-church",
+            "MNE:nsd",
+            "MNE:dnp"
+          ]
+        },
+        {
+          "name": "Montenegrin Orthodox Church and the DPS",
+          "actors": [
+            "MNE:montenegrin-church",
+            "MNE:dps"
+          ]
+        }
+      ],
+      "about": "The Serbian Church holds most monasteries and the loyalty of most Orthodox believers, whatever they call themselves. Its critics say it treats Montenegro as part of Serbia; it says that the state tried to take its property. The quarrel now turns on the dead: clerics praised the Chetnik commander Pavle Đurišić in 2025 and Ratko Mladić in 2026, and in September 2026 a quarrel over the speaker’s condolences for Mladić stopped a session of parliament.",
+      "regions": [
+        "Cetinje",
+        "Podgorica",
+        "Nikšić",
+        "Berane",
+        "Piva"
+      ],
+      "since": 1993,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Government of Serbia of that time",
+          "iso3": "SRB",
+          "side": 0,
+          "how": "Protests to Podgorica over the law on church property and the arrest of clerics in 2020",
+          "source": 9
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "Processions against a law on church property, with pauses in the pandemic, lasted eight months and helped to end thirty years of DPS rule",
+          "source": 9
+        },
+        {
+          "year": 2021,
+          "what": "Protesters blocked the roads to Cetinje; the new metropolitan arrived by helicopter under armed guard and dozens were injured",
+          "source": 38
+        },
+        {
+          "year": 2022,
+          "what": "The Abazović government approved a basic agreement with the Serbian Church, and the DPS and others brought it down over it in August",
+          "source": 72
+        },
+        {
+          "year": 2025,
+          "what": "Police arrested a man over an illegal statue of the wartime Chetnik commander Pavle Đurišić near Berane",
+          "source": 39
+        },
+        {
+          "year": 2026,
+          "what": "Prosecutors opened a case against a bishop who had praised Ratko Mladić during a service",
+          "source": 22
+        }
+      ],
+      "triggers": [
+        "The conviction or arrest of a bishop",
+        "A claim to Cetinje Monastery",
+        "A monument to a wartime commander",
+        "A sign from Constantinople in favour of the Montenegrin church"
+      ],
+      "restraints": [
+        "Believers who go to the same churches and vote differently",
+        "A governing coalition that includes the church’s friends and Bosniak ministers",
+        "A Montenegrin church that is small and split over its own leaders"
+      ],
+      "settlement": "The state leaves the monasteries to those who hold them, the church leaves politics and war commanders out of its sermons, and both Orthodox churches may use the holiest places.",
+      "rupture": "An attempt to arrest a senior cleric or to seize a monastery brings thousands to its walls, the other side blocks the roads, and somebody is shot at a barricade.",
+      "share": 0.18,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.7,
+            "bargain": 0.25,
+            "protest": 0.05
+          },
+          "high": {
+            "protest": 0.68,
+            "campaign": 0.2,
+            "bargain": 0.1,
+            "fight": 0.02
+          },
+          "because": "In 2020 the church led tens of thousands in mostly peaceful processions; the DPS lost the election that August, and the new government changed the law."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.75,
+            "protest": 0.15,
+            "bargain": 0.1
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.25,
+            "fight": 0.1,
+            "bargain": 0.05
+          },
+          "because": "Its supporters answered the enthronement of 2021 with barricades and riots, and otherwise use parliament, courts and complaints to prosecutors."
+        }
+      ],
+      "sources": [
+        20,
+        9,
+        38,
+        21,
+        22,
+        8,
+        72,
+        71
+      ]
+    },
+    {
+      "id": "MNE:clans",
+      "title": "The two Kotor clans and their friends in the state",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Kavač clan and its allies",
+          "actors": [
+            "MNE:kavac"
+          ]
+        },
+        {
+          "name": "Škaljari clan and its allies",
+          "actors": [
+            "MNE:skaljari"
+          ]
+        },
+        {
+          "name": "Special prosecutors and the interior ministry",
+          "actors": [
+            "MNE:prosecutor",
+            "MNE:democrats",
+            "MNE:government"
+          ]
+        }
+      ],
+      "about": "About 200 kilograms of cocaine vanished in Valencia in 2014, and a crime group from Kotor split in two. The feud has killed dozens of people at home and abroad, bystanders among them. Decoded messages then led prosecutors to charge police officers and judges with helping one criminal group or another. A former head of the Supreme Court, who denies the charges, was sentenced to ten years in January 2026, in a first ruling that both sides said they would appeal, and police officers have been dismissed.",
+      "regions": [
+        "Kotor",
+        "Budva",
+        "Bar",
+        "Cetinje",
+        "Podgorica",
+        "Herceg Novi"
+      ],
+      "since": 2014,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Allied crime groups in Serbia",
+          "iso3": "SRB",
+          "side": 0,
+          "how": "Partners in the cocaine trade and in killings",
+          "source": 27
+        },
+        {
+          "who": "European Commission",
+          "iso3": null,
+          "side": 2,
+          "how": "Makes results against crime and corruption a condition of membership",
+          "source": 1
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2015,
+          "what": "The feud between the two clans turned into a series of murders; dozens of people are believed to have been killed since",
+          "source": 26
+        },
+        {
+          "year": 2021,
+          "what": "Police broke the Sky ECC phone network and read the clans’ messages with officials",
+          "source": 27
+        },
+        {
+          "year": 2025,
+          "what": "Two murders in Podgorica in four days led the president and the prime minister to call security councils",
+          "source": 26
+        },
+        {
+          "year": 2026,
+          "what": "Parliament allowed the seizure of assets in organised crime cases before a verdict",
+          "source": 40
+        }
+      ],
+      "triggers": [
+        "The arrest or death of a clan leader",
+        "Suspects released because their trials last too long",
+        "A lost shipment",
+        "The murder of a judge, prosecutor or officer"
+      ],
+      "restraints": [
+        "Europol, foreign courts and decoded messages",
+        "EU talks that make arrests worth more than silence",
+        "Clan members who hide, and are hunted, abroad",
+        "Tourism, from which both clans also earn"
+      ],
+      "settlement": "Judges and police are vetted, the leaders are tried abroad or at home, and the law on seized assets takes the hotels as well as the guns.",
+      "rupture": "A clan kills a prosecutor or a minister, files disappear, and coastal towns come under the protection of whoever still pays the police.",
+      "share": 0.22,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "arm": 0.42,
+            "fight": 0.33,
+            "bargain": 0.22,
+            "split": 0.03
+          },
+          "high": {
+            "fight": 0.58,
+            "arm": 0.28,
+            "bargain": 0.1,
+            "split": 0.04
+          },
+          "because": "It hunts its rivals across Europe with planned murders and buys information from officials rather than facing the state openly."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.42,
+            "fight": 0.3,
+            "bargain": 0.2,
+            "split": 0.08
+          },
+          "high": {
+            "fight": 0.52,
+            "arm": 0.28,
+            "split": 0.12,
+            "bargain": 0.08
+          },
+          "because": "It lost its leader in 2022 and works through loose local groups, which take revenge and also break away."
+        },
+        {
+          "side": 2,
+          "low": {
+            "repress": 0.6,
+            "campaign": 0.25,
+            "bargain": 0.15
+          },
+          "high": {
+            "repress": 0.82,
+            "campaign": 0.12,
+            "split": 0.03,
+            "bargain": 0.03
+          },
+          "because": "It answers each wave of killings with arrests, new laws and dismissals; many cases later fail or drag on in court."
+        }
+      ],
+      "sources": [
+        29,
+        27,
+        26,
+        28,
+        40,
+        16,
+        41
+      ]
+    },
+    {
+      "id": "MNE:spoils",
+      "title": "The old rulers, the new majority and the spoils of the state",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Government majority led by Europe Now",
+          "actors": [
+            "MNE:government",
+            "MNE:pes",
+            "MNE:nsd",
+            "MNE:democrats"
+          ]
+        },
+        {
+          "name": "Opposition led by the DPS, with URA",
+          "actors": [
+            "MNE:dps",
+            "MNE:ura"
+          ]
+        }
+      ],
+      "about": "The DPS governed for three decades, and a coalition of its opponents replaced it with the promise of clean government. Six years later former DPS officials face corruption charges and a minister of the new majority is in custody; a political scientist in Podgorica observes that the majority was quicker to applaud the arrests of its opponents than of its own man. Each side points to the other’s cases. The DPS stayed away from votes in parliament in the autumn of 2026, when changes to the constitution needed two thirds. The wage plan and the election of 2027 raise the stakes.",
+      "regions": [
+        "Podgorica",
+        "Nikšić",
+        "Budva",
+        "Cetinje"
+      ],
+      "since": 2020,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2022,
+          "what": "The government that replaced the DPS fell after 14 months in the first successful vote of no confidence",
+          "source": 18
+        },
+        {
+          "year": 2024,
+          "what": "The DPS began a boycott of parliament over a constitutional judge; the EU brokered its end in March 2025",
+          "source": 7
+        },
+        {
+          "year": 2026,
+          "what": "The DPS suspended cooperation after a vote on removing the speaker was blocked",
+          "source": 8
+        },
+        {
+          "year": 2026,
+          "what": "The spatial planning minister was arrested; prosecutors suspect bribes of 600,000 euros over land in Bar and 300,000 over a wind farm, partly for his party. No court has ruled",
+          "source": 77
+        }
+      ],
+      "triggers": [
+        "A close result in the 2027 election",
+        "The arrest of a party leader",
+        "Unpaid wages or pensions if the budget runs short",
+        "Another fight over who sits on the Constitutional Court"
+      ],
+      "restraints": [
+        "Brussels, which both sides need",
+        "Frequent and competitive elections",
+        "Parties in every camp that may need each other for the next majority"
+      ],
+      "settlement": "Courts convict and acquit people of both camps, integrity checks work before ministers are chosen, and power changes hands without a purge.",
+      "rupture": "The losers of an election refuse the count, parliament cannot sit, wages stop, and the police are ordered to clear the square.",
+      "share": 0.16,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.4,
+            "repress": 0.05,
+            "split": 0.05
+          },
+          "high": {
+            "campaign": 0.35,
+            "bargain": 0.35,
+            "split": 0.17,
+            "repress": 0.13
+          },
+          "because": "The majority holds together with ministries and wage rises, passes laws by shortened procedure and lost one partner in 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.65,
+            "protest": 0.2,
+            "bargain": 0.15
+          },
+          "high": {
+            "protest": 0.55,
+            "campaign": 0.33,
+            "bargain": 0.12
+          },
+          "because": "It boycotts sessions and calls for resignations and early elections, then returns when Brussels brokers a deal, as in March 2025."
+        }
+      ],
+      "sources": [
+        7,
+        8,
+        19,
+        2,
+        42,
+        5,
+        77,
+        72
+      ]
+    },
+    {
+      "id": "MNE:west-east",
+      "title": "The road to Brussels and the pull of Moscow",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Government, president and all parties that want sanctions and EU rules",
+          "actors": [
+            "MNE:government",
+            "MNE:presidency",
+            "MNE:pes",
+            "MNE:dps",
+            "MNE:democrats",
+            "MNE:bosniak-party"
+          ]
+        },
+        {
+          "name": "The DNP, against sanctions and for close ties with Moscow",
+          "actors": [
+            "MNE:dnp"
+          ]
+        }
+      ],
+      "about": "Montenegro joined NATO in 2017, applies the EU’s sanctions on Russia and has required visas from Russians since November 2026, though they are the second largest group of foreign guests. The DNP says that most citizens do not share this policy and keeps a party agreement with United Russia. The prime minister has also warned of hybrid operations by two states of the region, which he did not name; the president asked him for precise information.",
+      "regions": [
+        "Podgorica",
+        "Budva",
+        "Herceg Novi"
+      ],
+      "since": 2016,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "European Union",
+          "iso3": null,
+          "side": 0,
+          "how": "Accession talks, money and help against hybrid threats",
+          "source": 1
+        },
+        {
+          "who": "United Russia and the Russian parliament",
+          "iso3": "RUS",
+          "side": 1,
+          "how": "A party agreement since 2016 and meetings in Moscow",
+          "source": 15
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2016,
+          "what": "Prosecutors alleged a Russian-backed plot to overthrow the government on election day; all defendants were acquitted after a retrial",
+          "source": 25
+        },
+        {
+          "year": 2022,
+          "what": "Six Russian diplomats were expelled in a spying case",
+          "source": 18
+        },
+        {
+          "year": 2026,
+          "what": "Police arrested the founders of the pro-Kremlin channel Rybar and accused them of political meddling",
+          "source": 43
+        },
+        {
+          "year": 2026,
+          "what": "Visa-free entry for Russian and Turkish citizens ended on 1 November",
+          "source": 78
+        }
+      ],
+      "triggers": [
+        "A referendum or ratification that fails in an EU member state",
+        "Membership without a veto, felt as a lesser rank",
+        "A summer without Russian guests",
+        "Sabotage traced to a foreign service"
+      ],
+      "restraints": [
+        "Support for EU membership in all large parties, New Serb Democracy included",
+        "NATO membership",
+        "A change of government in Serbia in October 2026",
+        "Few votes for parties that side openly with Moscow"
+      ],
+      "settlement": "The country enters the EU with full rights, and those who prefer Moscow or neutrality argue for it in elections like everyone else.",
+      "rupture": "The EU says no, the parties that promised it collapse, and foreign money helps a new majority to turn the country round.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.35,
+            "repress": 0.1
+          },
+          "high": {
+            "repress": 0.4,
+            "campaign": 0.4,
+            "bargain": 0.2
+          },
+          "because": "It answers foreign interference with entry bans, expulsions and arrests, and explains the rest with Brussels."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.75,
+            "bargain": 0.2,
+            "protest": 0.05
+          },
+          "high": {
+            "campaign": 0.55,
+            "protest": 0.33,
+            "bargain": 0.08,
+            "split": 0.03,
+            "fight": 0.01
+          },
+          "because": "The DNP says it never voted for a measure against Russia while in the majority; it then left the government, and now carries its case to Moscow and to voters."
+        }
+      ],
+      "sources": [
+        1,
+        18,
+        45,
+        46,
+        15,
+        47,
+        10,
+        25,
+        48,
+        78,
+        79,
+        80
+      ]
+    },
+    {
+      "id": "MNE:land",
+      "title": "Who decides what is built on the mountain and in the plain",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Government, city of Podgorica and investors",
+          "actors": [
+            "MNE:government",
+            "MNE:pes"
+          ]
+        },
+        {
+          "name": "Herders and residents, with Save Sinjajevina and, in Botun, the DNP",
+          "actors": [
+            "MNE:save-sinjajevina",
+            "MNE:dnp"
+          ]
+        }
+      ],
+      "about": "Villages carry what the cities and the coast need. In Botun, on the Zeta plain, residents spent months in tents to keep out Podgorica’s sewage plant, next to old basins of red mud, and most voters in a local referendum rejected it. Police opened the site in late December 2025; by December 2026 some 150 workers were building there. On Sinjajevina herders stopped a military training ground and then found a wind farm planned. More than 40 sets of rules for solar plants have been issued, some in areas proposed for protection.",
+      "regions": [
+        "Zeta",
+        "Kolašin",
+        "Podgorica"
+      ],
+      "since": 2019,
+      "rung": 2,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "The government gave up a military training ground on Mount Sinjajevina after years of protest",
+          "source": 32
+        },
+        {
+          "year": 2025,
+          "what": "Police moved in at Botun in late December and work began; the DNP says 670 officers arrested the whole village",
+          "source": 49
+        },
+        {
+          "year": 2026,
+          "what": "Residents of Botun blocked the site for some mornings in March and stopped after a building machine was burned, which they deny doing",
+          "source": 74
+        },
+        {
+          "year": 2026,
+          "what": "The city and residents of Botun signed an agreement on roads and a school yard worth five million euros",
+          "source": 51
+        }
+      ],
+      "triggers": [
+        "Work on a wind farm on Sinjajevina",
+        "Expropriation around the red mud basins",
+        "A dry summer when the coast has no water",
+        "A death at a building site blockade"
+      ],
+      "restraints": [
+        "EU nature rules that count in the talks",
+        "Agreements that pay villages in roads",
+        "A movement that has learned it can win without violence"
+      ],
+      "settlement": "Sinjajevina becomes a park, the red mud is sealed, and villages that take a plant are asked first and paid in time.",
+      "rupture": "Police clear a blockade by force, a resident is killed, and villages across the north close their roads to every project.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.35,
+            "repress": 0.1,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.45,
+            "repress": 0.35,
+            "campaign": 0.15,
+            "settle": 0.05
+          },
+          "because": "In Botun it sent the police first and then promised roads; on Sinjajevina it gave way completely."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "protest": 0.35,
+            "bargain": 0.1
+          },
+          "high": {
+            "protest": 0.75,
+            "bargain": 0.14,
+            "campaign": 0.08,
+            "fight": 0.03
+          },
+          "because": "The Sinjajevina protest lasted six years and won. Botun lived in tents for months, broke off its blockade when a machine was burned and signed an agreement in June."
+        }
+      ],
+      "sources": [
+        52,
+        50,
+        51,
+        49,
+        53,
+        32,
+        34,
+        54,
+        74,
+        75,
+        76
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "HRV",
+      "about": "Croatia set out eight conditions for Montenegro’s EU membership, from compensation for prisoners held at Morinj to the training ship Jadran and the border at Prevlaka. In December 2026 its negotiators cancelled a trip to Podgorica, and Montenegro’s president said he would not give another millimetre. Both are NATO members.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 58
+    },
+    {
+      "iso3": "SRB",
+      "about": "In June 2026 Montenegro turned back 87 Serbian citizens before a summit in Tivat, and Serbian intelligence warned its president against criminal clans in Montenegro. The quarrel is over influence, the church and identity; no territory is claimed. In October Montenegro’s president and prime minister both congratulated the list that defeated Serbia’s ruling party.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 44
+    },
+    {
+      "iso3": "RUS",
+      "about": "Montenegro applies EU sanctions and has required visas from Russians since November 2026. In October 2026 it arrested the founders of the pro-Kremlin channel Rybar for political meddling; they say they broke no law and Moscow’s foreign ministry took up the case.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 43
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.75,
+    "coup": 0.65,
+    "autocracy": 0.85,
+    "growth": 1.05,
+    "because": "The crises of 2020 and 2021 filled the streets for months without a reported death, Serb, Bosniak and Albanian parties share one government, and NATO covers the country. Against that stand two camps of nearly equal size, frequent shootings and clans with friends in the police. The army has 2,350 members and no record of taking power. EU conditions restrain any government, though Freedom House lowered a score for laws rushed through parliament. Accession should bring money and investors; borrowed wage rises, a large external deficit and reliance on summer guests hold growth back."
+  },
+  "economy": {
+    "engines": [
+      "Summer tourism on the coast, 15.4 million overnight stays in 2025",
+      "Building and property for foreign buyers",
+      "Electricity from rivers, coal and more and more from the sun",
+      "EU money for roads and reforms on the way to membership",
+      "Wine from the plain near Podgorica"
+    ],
+    "weakSpots": [
+      "Large debt repayments due in 2027, and wage rises that add to borrowing",
+      "The euro without a voice at the European Central Bank",
+      "One coal plant for about two fifths of the electricity",
+      "Drinking water for the coast, drained by illegal gravel digging",
+      "Guests from Serbia and Russia, who depend on politics as much as on weather"
+    ]
+  },
+  "threads": [
+    {
+      "id": "MNE:eu-member",
+      "title": "The country joins the European Union",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Montenegro joined the European Union",
+      "aside": "Four fifths of the treaty had been copied from Croatia’s, and most of the delay came from the remaining fifth, and from Croatia.",
+      "earliest": 2028,
+      "latest": 2037,
+      "chance": 0.7,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "Twenty-seven of 33 negotiating chapters were provisionally closed by 15 December 2026. The end of the talks has slipped to late January, the treaty may be signed in June 2027, Croatia attaches eight conditions to its support, and every member state must ratify.",
+      "sources": [
+        1,
+        55,
+        63
+      ]
+    },
+    {
+      "id": "MNE:tricolour",
+      "title": "The tricolour on the parliament",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The old tricolour was raised beside the state flag on the parliament building",
+      "aside": "The law fixed the height of both masts to the centimetre, and an inspector was appointed.",
+      "earliest": 2027,
+      "latest": 2041,
+      "chance": 0.28,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "New Serb Democracy tabled a bill in December 2026 to fly the tricolour, which it calls the people’s flag, on the parliament building.",
+      "sources": [
+        11
+      ]
+    },
+    {
+      "id": "MNE:imf-loan",
+      "title": "A loan to pay the promised wages",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Montenegro asked the International Monetary Fund for a loan to pay wages and pensions",
+      "aside": "The Fund’s warning was found in the file, dated five weeks before the raise.",
+      "earliest": 2028,
+      "latest": 2041,
+      "chance": 0.27,
+      "needs": [
+        "debt"
+      ],
+      "stops": [],
+      "today": "From January 2027 minimum wages rise to between 1,000 and 1,400 euros and pension contributions end. The IMF warned of a wider deficit, more debt and higher prices; the draft budget foresees borrowing 1.4 billion euros. The government expects its finances to steady in 2028.",
+      "sources": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "MNE:red-mud",
+      "title": "The red mud of Podgorica is sealed",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The red mud basins of the old aluminium plant near Podgorica were sealed and covered with grass",
+      "aside": "The grass was the first part of the project to arrive on time.",
+      "earliest": 2028,
+      "latest": 2042,
+      "chance": 0.62,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The World Bank has provided more than 32 million euros to seal the basins at Botun, and the ecology minister expects work to begin in 2027.",
+      "sources": [
+        53
+      ]
+    },
+    {
+      "id": "MNE:prevlaka",
+      "title": "A sea border at the mouth of the bay",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Montenegro and Croatia signed a permanent border at the mouth of the Bay of Kotor",
+      "aside": "The temporary arrangement it replaced had lasted longer than the federation that signed it.",
+      "earliest": 2027,
+      "latest": 2045,
+      "chance": 0.52,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "A temporary regime at Prevlaka has applied since 2002. In December 2026 Croatia called Montenegro’s proposal for a permanent border unacceptable, and President Milatović spoke of arbitration.",
+      "sources": [
+        56,
+        57,
+        58
+      ]
+    },
+    {
+      "id": "MNE:pljevlja",
+      "title": "The coal plant of Pljevlja closes",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The power plant at Pljevlja burned its last coal",
+      "aside": "It had used up its permitted hours in 2020 and had been running since then on correspondence.",
+      "earliest": 2031,
+      "latest": 2048,
+      "chance": 0.74,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The country’s only coal plant covers about two fifths of its electricity. It passed its limit of 20,000 operating hours in December 2020, and the case against Montenegro is still open.",
+      "sources": [
+        59,
+        60
+      ]
+    },
+    {
+      "id": "MNE:cakor-road",
+      "title": "The road over Čakor reopens",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The mountain road over the Čakor pass opened again between Montenegro and Kosovo",
+      "aside": "It had been closed to stop smuggled timber, and the first lorry across was held for its papers on a load of planks.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.42,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Peacekeepers closed the road in 1999 after Montenegro complained of smuggled wood. The two governments agreed in 2014 to open a crossing, and landowners are still waiting for it.",
+      "sources": [
+        61
+      ]
+    },
+    {
+      "id": "MNE:sinjajevina",
+      "title": "A park on Sinjajevina",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Mount Sinjajevina became a protected park with grazing rights for its herders",
+      "aside": "The army and then the wind companies had applied for the mountain. The sheep had never filed a form and were found to be in possession.",
+      "earliest": 2028,
+      "latest": 2047,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The government gave up a military training ground there in 2025. A permit for a wind farm on the same plateau is part of the bribery case against a minister arrested in December 2026.",
+      "sources": [
+        32,
+        34
+      ]
+    },
+    {
+      "id": "MNE:serbian-language",
+      "title": "Serbian becomes an official language",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Parliament made Serbian an official language beside Montenegrin",
+      "aside": "The new forms were ordered in both languages, and the tender was annulled once in each.",
+      "earliest": 2028,
+      "latest": 2052,
+      "chance": 0.24,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The DNP proposes a new article in the constitution, because changing the existing one requires three fifths of all registered voters. In the 2023 census 43 percent said they speak Serbian.",
+      "sources": [
+        14,
+        12
+      ]
+    },
+    {
+      "id": "MNE:cetinje-barricades",
+      "title": "Barricades at Cetinje again",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "Barricades closed the roads to Cetinje, and dozens were injured when the police removed them",
+      "aside": "The commission of inquiry noted that the plans of 2021 had been taken from the drawer and used unchanged.",
+      "earliest": 2028,
+      "latest": 2062,
+      "chance": 0.16,
+      "needs": [
+        "protest"
+      ],
+      "stops": [],
+      "today": "In September 2021 protesters blocked the town to stop the enthronement of a Serbian Orthodox metropolitan, who was flown in by helicopter. Dozens were injured.",
+      "sources": [
+        38
+      ]
+    },
+    {
+      "id": "MNE:euro-finals",
+      "title": "The Falcons reach a final tournament",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Montenegro played in the finals of a major men’s football tournament for the first time",
+      "aside": "Government offices closed for the first match by decree, and for the second by habit.",
+      "earliest": 2028,
+      "latest": 2066,
+      "chance": 0.52,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football tournament",
+      "today": "The team’s best result so far is a play-off for Euro 2012. In 2026 it won promotion in the Nations League and a play-off place for Euro 2028.",
+      "sources": [
+        62,
+        18
+      ]
+    },
+    {
+      "id": "MNE:clan-peace",
+      "title": "A year without a clan murder",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Police counted a full year without a killing between the Kavač and Škaljari clans",
+      "aside": "It had begun with a load of cocaine that went missing in Valencia.",
+      "earliest": 2034,
+      "latest": 2064,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The feud between the two Kotor clans is believed to have killed dozens of people since 2015. A law of September 2026 lets courts seize assets in organised crime cases before a verdict.",
+      "sources": [
+        26,
+        29,
+        40
+      ]
+    },
+    {
+      "id": "MNE:jadran",
+      "title": "The sailing ship goes home, partly",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The training ship Jadran sailed into Split under an agreement to share it with Croatia",
+      "aside": "The two navies divided the year between them; February was the last month to be settled.",
+      "earliest": 2029,
+      "latest": 2058,
+      "chance": 0.28,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The old sailing ship was under repair in Montenegro when war broke out in 1991 and stayed there. Its return is one of the eight conditions Croatia set out in October 2026.",
+      "sources": [
+        63
+      ]
+    },
+    {
+      "id": "MNE:motorway",
+      "title": "From Bar to Serbia by motorway",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The motorway from Bar to the Serbian border opened along its whole length",
+      "aside": "Its first section had been said to lead from nothing to nowhere, and both places now had a petrol station.",
+      "earliest": 2037,
+      "latest": 2063,
+      "chance": 0.42,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Forty-one of 165 planned kilometres opened in 2022 at a cost of about one billion euros. A Chinese builder won the contract for the next section in February 2026, paid for with an EBRD loan, an EU grant and the state budget.",
+      "sources": [
+        64
+      ]
+    },
+    {
+      "id": "MNE:coast-water",
+      "title": "The spring behind the coast fails",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The Bolje Sestre spring could no longer supply the coast in summer, and towns turned to desalinated sea water",
+      "aside": "Much of the gravel taken from the river had by then been built into the hotels.",
+      "earliest": 2032,
+      "latest": 2060,
+      "chance": 0.36,
+      "needs": [],
+      "stops": [],
+      "today": "The yield of the source that serves the whole coast fell from 2,090 litres a second in 2010 to 288 in 2026, mainly because of illegal gravel digging in the Morača, according to the ecology minister.",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "id": "MNE:sveti-stefan",
+      "title": "The island at the end of its lease",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "The lease on Sveti Stefan ran out, and the hotel island opened its gate to everyone",
+      "aside": "Visitors reported that the best view of the island was still from the road.",
+      "earliest": 2054,
+      "latest": 2062,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The hotel island reopened in 2026 after five years of closure. The settlement with the tenant extends its lease until 31 January 2054.",
+      "sources": [
+        66
+      ]
+    },
+    {
+      "id": "MNE:bar-railway",
+      "title": "The Belgrade–Bar line is rebuilt",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The rebuilt railway from Belgrade to Bar opened, and trains ran on time across the mountains",
+      "aside": "Regular passengers complained that there was no longer time to finish a game of cards.",
+      "earliest": 2042,
+      "latest": 2068,
+      "chance": 0.37,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "today": "The line is the backbone of the country’s railways. The port of Bar works far below its capacity and waits for the reconstruction of the railway.",
+      "sources": [
+        18
+      ]
+    },
+    {
+      "id": "MNE:coast-quake",
+      "title": "The coast shakes as in 1979",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "A strong earthquake struck the coast between Ulcinj and Herceg Novi and left tens of thousands without homes",
+      "aside": "Parliament read the names of the dead and then the list of buildings that had stood without a permit.",
+      "earliest": 2030,
+      "latest": 2100,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [],
+      "today": "The earthquake of 15 April 1979, of magnitude 6.9, killed 101 people in Montenegro and left more than 100,000 homeless. Since 2020 courts have given 470 final verdicts for illegal building.",
+      "sources": [
+        67,
+        65
+      ]
+    },
+    {
+      "id": "MNE:vineyard",
+      "title": "The last harvest on Ćemovsko Polje",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The great vineyard of Ćemovsko Polje near Podgorica was cleared after its last harvest",
+      "aside": "The cellar kept the final vintage for state visits and poured it in small glasses.",
+      "earliest": 2060,
+      "latest": 2093,
+      "chance": 0.33,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "More than 2,000 hectares near Podgorica form the largest single vineyard in Europe. Growers already plant higher up, and in 2025 the city had 100 tropical days and 92 tropical nights.",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "id": "MNE:siesta",
+      "title": "Podgorica moves its day to the evening",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Schools and offices in Podgorica closed from noon to six in summer and worked in the evening",
+      "aside": "The administration reported that output had not fallen, and the opposition asked for the figures from before.",
+      "earliest": 2058,
+      "latest": 2090,
+      "chance": 0.38,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Podgorica had 44 tropical nights a year on average between 1961 and 1990, and 92 in 2025. Every day and night of August 2026 was classed as tropical.",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "id": "MNE:monastery-calendar",
+      "title": "Two churches, one calendar",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The Serbian and the Montenegrin Orthodox churches agreed to share the calendar of Cetinje Monastery",
+      "aside": "The text settled the hours of the bells to the minute and left out the question of which church was older.",
+      "earliest": 2064,
+      "latest": 2098,
+      "chance": 0.1,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Both churches claim the old monasteries, and neither accepts the other. The Montenegrin church, founded in 1993, is recognised by no canonical Orthodox church.",
+      "sources": [
+        20,
+        9
+      ]
+    },
+    {
+      "id": "MNE:naval-school",
+      "title": "The last deck officers of Kotor",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The maritime faculty in Kotor closed its last course for deck officers",
+      "aside": "The final class learned to steer five ships at once from a desk with a view of the bay.",
+      "earliest": 2062,
+      "latest": 2090,
+      "chance": 0.35,
+      "needs": [
+        "robots"
+      ],
+      "stops": [],
+      "today": "Kotor has a long maritime history and the country’s only naval faculty, and many of its trained merchant seamen come from the town.",
+      "sources": [
+        27
+      ]
+    },
+    {
+      "id": "MNE:salt-pans",
+      "title": "The sea takes the salt pans",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The sea broke through the banks of the Ulcinj salt pans and the flamingos moved away",
+      "aside": "The commission for the protection of the salt pans met once more, to change its name.",
+      "earliest": 2070,
+      "latest": 2100,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The shallow basins of the old saltworks at Ulcinj feed migratory birds. Their protection has become a test of the country’s readiness for the EU.",
+      "sources": [
+        69
+      ]
+    },
+    {
+      "id": "MNE:union-vote",
+      "title": "A second question about Serbia",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Voters rejected a new union with Serbia in a second referendum",
+      "aside": "The campaign lasted a year, and the result differed from that of 2006 by less than two points.",
+      "earliest": 2064,
+      "latest": 2100,
+      "chance": 0.05,
+      "needs": [
+        "peace",
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In 2006 independence passed with 55.5 percent, half a point above the threshold. New Serb Democracy and the DNP are described as the main advocates of a union with Serbia, whose president of the time refused to attend the anniversary in May 2026.",
+      "sources": [
+        18,
+        13,
+        10,
+        37
+      ]
+    },
+    {
+      "id": "MNE:census-question",
+      "title": "A census that no longer asks",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The census dropped its questions on nationality, language and faith",
+      "aside": "The parties protested together, for the first time in decades, since they no longer knew whom to promise what.",
+      "earliest": 2071,
+      "latest": 2091,
+      "chance": 0.17,
+      "needs": [
+        "peace",
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In 2023 the census counted 41 percent Montenegrins, 33 percent Serbs, 9 percent Bosniaks and 5 percent Albanians. No group has a majority.",
+      "sources": [
+        12,
+        18
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Spajić Cabinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Spaji%C4%87_Cabinet&oldid=1391099137",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Potential accession of Montenegro to the European Union",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Potential_accession_of_Montenegro_to_the_European_Union&oldid=1392451589",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Mirna Vlada, ne i glava: Moguće posljedice hapšenja Radunovića po vlast",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/politika/842723/mirna-vlada-ne-i-glava-moguce-posljedice-hapsenja-radunovica-po-vlast",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2027 Montenegrin parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2027_Montenegrin_parliamentary_election&oldid=1392817267",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2023 Montenegrin parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2023_Montenegrin_parliamentary_election&oldid=1392505927",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Montenegrin President Warns Wage Hike Plan Will Fuel Inflation and Debt",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/12/01/montenegrin-president-warns-wage-hike-plan-will-fuel-inflation-and-debt/bi/",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Skupština usvojila “Euro model”",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/ekonomija/842692/skupstina-usvojila-euro-model-mandic-premijeru-mozemo-da-odamo-priznanje-neka-su-vam-srecne-vece-plate",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Democratic Party of Socialists of Montenegro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Democratic_Party_of_Socialists_of_Montenegro&oldid=1392530075",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Vote on Montenegrin Speaker’s Removal Over Mladic Condolences Blocked",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/09/24/vote-on-montenegrin-speakers-removal-over-mladic-condolences-blocked/bi/",
+      "date": "2026-09-24"
+    },
+    {
+      "title": "2019–2020 clerical protests in Montenegro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2019%E2%80%932020_clerical_protests_in_Montenegro&oldid=1382283798",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "New Serb Democracy",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=New_Serb_Democracy&oldid=1392228915",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Milatovićev kabinet: Ko zastavu koristi kao zaklon od odgovornosti za korupciju, zloupotrebljava je i ponižava",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/politika/842706/milatovicev-kabinet-ko-zastavu-koristi-kao-zaklon-od-odgovornosti-za-korupciju-zloupotrebljava-je-i-ponizava",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Demographics of Montenegro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Demographics_of_Montenegro&oldid=1391070312",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Democratic People’s Party (Montenegro)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Democratic_People's_Party_(Montenegro)&oldid=1389023369",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Zogović: Novim članom Ustava normirati srpski jezik kao službeni",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/politika/839231/zogovic-novim-clanom-ustava-normirati-srpski-jezik-kao-sluzbeni",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Knežević u Moskvi: Većina građana Crne Gore ne podržava antiruske sankcije",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/politika/841039/knezevic-u-moskvi-vecina-gradjana-crne-gore-ne-podrzava-antiruske-sankcije",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Saradnici klanova ostali bez znački? Šaranović otpustio 11 službenika procesuiranih zbog teških krivičnih djela",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/crna-hronika/842633/saradnici-klanova-ostali-bez-znacki-saranovic-otpustio-11-sluzbenika-procesuiranih-zbog-teskih-krivicnih-djela",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Montenegro’s New Security Laws ‘Expand Political Influence Over Police’",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/03/09/montenegro-parliament-approves-controversial-security-laws-amid-eu-human-rights-concerns/bi/",
+      "date": "2026-03-09"
+    },
+    {
+      "title": "Montenegro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Montenegro&oldid=1391297905",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Montenegro Adopts Constitutional Changes on Integrity Checks for Ministers",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/10/20/montenegro-adopts-constitutional-changes-on-integrity-checks-for-ministers/bi/",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Montenegrin Orthodox Church",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Montenegrin_Orthodox_Church&oldid=1390066041",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Serbian Church Clerics in Montenegro Inflame Passions by Glorifying War Criminals",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/07/15/serbian-church-clerics-in-montenegro-inflame-passions-by-glorifying-war-criminals/bi/",
+      "date": "2025-07-15"
+    },
+    {
+      "title": "Montenegro Prosecutors Open Case Against Bishop for Praising Mladic",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/09/08/montenegro-prosecutors-open-case-against-bishop-over-mladic-praise/btj/",
+      "date": "2026-09-08"
+    },
+    {
+      "title": "Russia Accuses ‘Traitor’ Patriarch of Mulling Montenegrin Church Autocephaly",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/01/21/russia-accuses-traitor-patriarch-of-mulling-montenegrin-church-autocephaly/bi/",
+      "date": "2026-01-21"
+    },
+    {
+      "title": "Montenegro Planning Minister Arrested in High-Level Corruption Probe",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/12/18/montenegro-planning-minister-arrested-in-high-level-corruption-probe/bi/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Montenegro Charges Ex-Prosecutors with Abuse of Office in ‘Coup Plot’ Case",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/03/31/montenegro-charges-ex-prosecutors-with-abuse-of-office-in-coup-plot-case/bi/",
+      "date": "2026-03-31"
+    },
+    {
+      "title": "Montenegro Leaders Hold Security Talks Over Spike in Gang Violence",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/07/24/montenegro-leaders-hold-security-talks-over-spike-in-gang-violence/bi/",
+      "date": "2025-07-24"
+    },
+    {
+      "title": "Montenegrin mafia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Montenegrin_mafia&oldid=1385478008",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Montenegro, Global Organized Crime Index 2025",
+      "publisher": "Global Initiative Against Transnational Organized Crime",
+      "url": "https://ocindex.net/country/montenegro",
+      "date": null
+    },
+    {
+      "title": "EU Should Not Turn a Blind Eye to Montenegro’s Bloody Clan War",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/09/18/eu-should-not-turn-a-blind-eye-to-montenegros-bloody-clan-war/bi/",
+      "date": "2026-09-18"
+    },
+    {
+      "title": "Montenegro’s Lavish Rewards for Crime Whistleblowers Won’t Work Without Trust",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/07/16/montenegros-lavish-rewards-for-crime-whistleblowers-wont-work-without-trust/bi/",
+      "date": "2026-07-16"
+    },
+    {
+      "title": "Armed Forces of Montenegro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Armed_Forces_of_Montenegro&oldid=1388931321",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Montenegro Scraps Planned Military Training Area on Biodiverse Mountain",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/07/10/montenegro-scraps-planned-military-training-area-on-biodiverse-mountain/bi/",
+      "date": "2025-07-10"
+    },
+    {
+      "title": "Montenegrin Army Sergeant Killed in Wildfire Truck Accident",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/08/12/montenegrin-army-sergeant-killed-in-wildfire-truck-accident/bi/",
+      "date": "2025-08-12"
+    },
+    {
+      "title": "Šta se krije iza “određenih okolnosti”: Vlada ćuti o povlačenju saglasnosti za vjetroelektrane “Sinjajevina”",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/ekonomija/842725/sta-se-krije-iza-odredjenih-okolnosti-vlada-cuti-o-povlacenju-saglasnosti-za-vjetroelektrane-sinjajevina",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Albanian-Language Film’s Disruption in Montenegro Alarms EU",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/09/05/albanian-language-films-disruption-in-montenegro-alarms-eu/bi/",
+      "date": "2025-09-05"
+    },
+    {
+      "title": "Anti-Turkish Protesters Rally in Montenegro After Stabbing Incident",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/10/29/anti-turkish-protesters-rally-in-montenegro-after-stabbing-incident/bi/",
+      "date": "2025-10-29"
+    },
+    {
+      "title": "Serbia’s No-Show at Montenegrin Statehood Party Underscores Lingering Tensions",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/05/21/serbias-no-show-at-montenegrin-statehood-party-underscores-lingering-tensions/bi/",
+      "date": "2026-05-21"
+    },
+    {
+      "title": "2021 Montenegrin episcopal enthronement protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2021_Montenegrin_episcopal_enthronement_protests&oldid=1387442793",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Montenegrin Arrested Over Illegal Monument to WWII Chetnik Commander",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2025/08/07/montenegrin-arrested-over-illegal-monument-to-wwii-chetnik-commander/btj/",
+      "date": "2025-08-07"
+    },
+    {
+      "title": "Nearing EU Accession, Montenegro Targets Money Behind Organised Crime",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/09/07/nearing-eu-accession-montenegro-targets-money-behind-organised-crime/bi/",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Former Montenegro Supreme Court Chief Convicted of Corruption",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/01/28/former-montenegro-supreme-court-chief-convicted-of-corruption/bi/",
+      "date": "2026-01-28"
+    },
+    {
+      "title": "Montenegro: Freedom in the World 2026",
+      "publisher": "Freedom House",
+      "url": "https://freedomhouse.org/country/montenegro/freedom-world/2026",
+      "date": null
+    },
+    {
+      "title": "Montenegro Detains Co-Founders of Pro-Russian Telegram Channel",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/10/09/montenegro-detains-co-founders-of-pro-russian-telegram-channel/bi/",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Serbia President Attends Summit in Montenegro Despite Intelligence Warnings",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/06/04/serbia-president-attends-summit-in-montenegro-despite-intelligence-warnings/bi/",
+      "date": "2026-06-04"
+    },
+    {
+      "title": "Montenegro Faces Economic Test After Decision to Impose Visas for Russians, Turks",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/08/11/montenegro-braces-for-economic-test-after-visa-decision/bi/",
+      "date": "2026-08-11"
+    },
+    {
+      "title": "EU Sanctions Slash Russian Investments in Montenegro",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/05/27/eu-sanctions-slash-russian-investments-in-montenegro/bi/",
+      "date": "2026-05-27"
+    },
+    {
+      "title": "Montenegro President Summons Security Council Over ‘Destabilisation Threats’",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/08/28/montenegro-president-calls-emergency-security-council-over-hybrid-threats/bi/",
+      "date": "2026-08-28"
+    },
+    {
+      "title": "What Does Aleksandar Vucic’s Defeat Mean for Balkan Autocrats?",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/10/27/what-does-aleksandar-vucics-defeat-mean-for-balkan-autocrats/bi/",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "DNP: Mujović da ne prijeti Botunjanima i Zećanima",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/drustvo/798557/dnp-mujovic-da-ne-prijeti-botunjanima-i-zecanima-htio-bi-da-bude-policajac-tuzilac-i-sudija",
+      "date": "2026-03-04"
+    },
+    {
+      "title": "Botunjani se okupili ispred gradilišta",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/drustvo/798185/botunjani-se-okupili-ispred-gradilista-da-se-dogovorimo-bolje-razgovarati-da-ne-bi-dolazilo-do-vecih-incidenata",
+      "date": "2026-03-02"
+    },
+    {
+      "title": "Sporazum Mujovića i mještana: U Botun će biti uloženo pet miliona eura",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/drustvo/811192/sporazum-mujovica-i-mjestana-u-botun-ce-biti-ulozeno-pet-miliona-eura-cetkovic-protiv-kolektora-smo-bili-smo-nemocni",
+      "date": "2026-06-01"
+    },
+    {
+      "title": "Mujović: Država mora pokazati odlučnost nakon vandalizma u Botunu",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/drustvo/798525/mujovic-drzava-mora-pokazati-odlucnost-nakon-vandalizma-u-botunu",
+      "date": "2026-03-04"
+    },
+    {
+      "title": "Ćulafić: Sanacija bazena crvenog mulja u Botunu mogla bi početi u prvoj polovini naredne godine",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/tv/emisije/826174/culafic-sanacija-bazena-crvenog-mulja-u-botunu-mogla-bi-poceti-u-prvoj-polovini-naredne-godine",
+      "date": "2026-09-11"
+    },
+    {
+      "title": "Montenegro Greenlighting Solar Plants Despite Warnings of Biodiversity Damage",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/09/01/montenegro-greenlighting-solar-plants-despite-warnings-of-biodiversity-damage/bi/",
+      "date": "2026-09-01"
+    },
+    {
+      "title": "The EU’s Big Headache over Tiny Montenegro",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/12/18/the-eus-big-headache-over-tiny-montenegro/bi/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Prevlaka",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Prevlaka&oldid=1388499120",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Montenegro to Seek Arbitration if Border Issues with Croatia Go Unresolved",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/12/02/montenegro-to-seek-arbitration-if-border-issues-with-croatia-go-unresolved/bi/",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Montenegro-Croatia Dispute Escalates as Accession Talks Near Closure",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/12/10/montenegro-croatia-dispute-escalates-as-accession-talks-near-closure/bi/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Coal Plant Case Against Montenegro Still Open Despite Upgrade",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/11/02/coal-plant-case-against-montenegro-still-open-despite-upgrade/bi/",
+      "date": "2026-11-02"
+    },
+    {
+      "title": "Pljevlja Power Station",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pljevlja_Power_Station&oldid=1385890293",
+      "date": "2026-11-15"
+    },
+    {
+      "title": "Closed Roads Leave Kosovo-Montenegro Mountain Region Cut Off",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/07/23/closed-roads-leave-kosovo-montenegro-mountain-region-cut-off/bi/",
+      "date": "2026-07-23"
+    },
+    {
+      "title": "Krstovićeva 2026: Sokoli sijaju i dišu kao jedno",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/sport/fudbal/842749/krstoviceva-2026-sokoli-sijaju-i-disu-kao-jedno-od-marta-da-gradimo-nesto-veliko",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Croatia Sets Eight Conditions for Backing Montenegro’s EU Accession",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/10/15/croatia-sets-eight-conditions-for-backing-montenegros-eu-accession/bi/",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Montenegro Signs Deal With China to Extend Controversial Highway",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/02/27/montenegro-signs-694-million-euro-deal-for-next-section-of-china-built-highway/bi/",
+      "date": "2026-02-27"
+    },
+    {
+      "title": "Montenegro Lacks Environmental Crime Deterrent, Data Shows",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/07/06/montenegro-lacks-environmental-crime-deterrent-data-shows/bi/",
+      "date": "2026-07-06"
+    },
+    {
+      "title": "Izmiren porez za “Svetac”, “Miločer” još u blokadi",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/ekonomija/842788/izmiren-porez-za-svetac-milocer-jos-u-blokadi",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "1979 Montenegro earthquake",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=1979_Montenegro_earthquake&oldid=1366171768",
+      "date": "2026-07-26"
+    },
+    {
+      "title": "Climate Change Redraws Montenegro’s Winemaking Map",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/11/23/climate-change-redraws-montenegros-winemaking-map/bi/",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "‘Buffet Table’ For Migratory Birds, Montenegrin Saltworks Emerges as EU Benchmark",
+      "publisher": "Balkan Insight",
+      "url": "https://balkaninsight.com/2026/03/06/buffet-table-for-migratory-birds-montenegrin-saltworks-emerges-as-eu-benchmark/bi/",
+      "date": "2026-03-06"
+    },
+    {
+      "title": "Montenegro: Overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/ext/en/country/montenegro",
+      "date": null
+    },
+    {
+      "title": "Montenegro–Serbia relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Montenegro%E2%80%93Serbia_relations&oldid=1384858904",
+      "date": "2026-11-10"
+    },
+    {
+      "title": "Abazović Cabinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Abazovi%C4%87_Cabinet&oldid=1320022092",
+      "date": "2025-11-02"
+    },
+    {
+      "title": "Veskovic: Date of parliamentary elections under President’s jurisdiction",
+      "publisher": "MINA",
+      "url": "https://mina.news/article/veskovic-date-of-parliamentary-elections-under-presidents-jurisdiction",
+      "date": "2026-05-03"
+    },
+    {
+      "title": "Požar u Botunu još bez epiloga",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/drustvo/800747/pozar-u-botunu-jos-bez-epiloga",
+      "date": "2026-03-19"
+    },
+    {
+      "title": "Na gradilištu postrojenja u Botunu 150 radnika, radovi se izvode na 14 objekata",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/drustvo/840863/na-gradilistu-postrojenja-u-botunu-150-radnika-radovi-se-izvode-na-14-objekata",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Pogrešan organ odbio zahtjev Opštine Zeta da bude stranka u postupku inspekcijskog nadzora gradilišta u Botunu",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/drustvo/803734/pogresan-organ-odbio-zahtjev-opstine-zeta-da-bude-stranka-u-postupku-inspekcijskog-nadzora-gradilista-u-botunu",
+      "date": "2026-04-08"
+    },
+    {
+      "title": "SDT prisluškivalo Radunovića, tvrdi da je dogovorio 600.000 eura mita za sebe i 300.000 za NSD",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/crna-hronika/842511/sdt-prisluskivalo-radunovica-tvrdi-da-je-dogovorio-600000-eura-mita-za-sebe-i-300000-za-nsd",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Visa policy of Montenegro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Visa_policy_of_Montenegro&oldid=1392032293",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Jakov Milatović",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jakov_Milatovi%C4%87&oldid=1390608313",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "2026 Serbian parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Serbian_parliamentary_election&oldid=1390431200",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Democratic Montenegro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Democratic_Montenegro&oldid=1392431767",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "United Reform Action",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=United_Reform_Action&oldid=1390530664",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Bosniak Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bosniak_Party&oldid=1392405922",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Albanian Forum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Albanian_Forum&oldid=1392505848",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Zeta Municipality",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zeta_Municipality&oldid=1392244826",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Zakone neophodne za primjenu „Euro modela“ pojedinačno podržalo između 47 i 50 poslanika",
+      "publisher": "Vijesti",
+      "url": "https://www.vijesti.me/vijesti/ekonomija/842745/zakone-neophodne-za-primjenu-euro-modela-pojedinacno-podrzalo-izmedju-47-i-50-poslanika",
+      "date": "2026-12-22"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Botun: the file said residents blocked the site every morning in 2026. They had lived in tents for months in 2025, police cleared the way in late December, the 2026 blockade stopped within days when a machine was burned (residents deny it), and 150 workers were building by December 2026. Rewritten with new sources, local referendum added",
+      "Bribery case: prosecutors suspect 600,000 euros over land in Bar and 300,000 over the wind farm, not the wind farm alone; the presumption of innocence is now stated",
+      "Church protests: the file had the law fall before the government. The DPS lost the election first and the new government changed the law",
+      "Added the 2022 agreement with the Serbian Church, over which the Abazović government fell",
+      "Hybrid threats: the prime minister meant two states of the region, not Russia; the text no longer suggests Moscow",
+      "Visas for Russians have been in force since 1 November 2026, not only decided",
+      "Those turned back in June 2026 were 87 Serbian citizens; the source does not say men. Moved out of the divide about Moscow",
+      "Montenegrin Orthodox Church: no canonical church recognises it, but some other unrecognised churches have supported it",
+      "Election: local elections are fixed for 13 June 2027; the president sets the parliamentary date, by 12 July according to his office",
+      "EU talks: their end slipped to late January 2027; Croatia’s conditions added",
+      "Added the presidency, which was missing, and that the president left Europe Now in 2024",
+      "DNP: two of its deputies voted for most of the wage laws; its leader met the speaker of the Duma; it holds the mayor’s office in Zeta",
+      "Clans: police officers and judges are charged with helping crime groups, not shown to have done so; “as many as 50” dead, uncited on Wikipedia, replaced by “dozens”",
+      "Milder wording where a side was described by its opponents (“bought into”, “buys unity”, “a coalition of its enemies”, “a Russian lobby”)",
+      "Founding years of the Democrats, URA, the Bosniak Party and the Albanian Forum added; the Albanian Forum has been one party since May 2026",
+      "Shares: clans 0.27 to 0.22, since their killings are seldom political; identity, church and the quarrel over government raised slightly",
+      "Chances lowered: EU entry 0.74 to 0.70, tricolour 0.33 to 0.28, Serbian as official language 0.30 to 0.24, barricades at Cetinje 0.27 to 0.16, shared calendar 0.13 to 0.10, vote on union 0.08 to 0.05",
+      "Aside on the official language rewritten; motorway financing corrected (EBRD loan, EU grant and state budget)"
+    ],
+    "unconfirmed": [
+      "Several Balkan Insight articles are paywalled; only their opening paragraphs were read (sources 21, 23, 29, 30, 37, 40, 45, 48, 55, 59, 69)",
+      "The 670 officers at Botun is the DNP’s figure alone; other reports confirm a police operation without a number",
+      "The claim that Kotor has the country’s only naval faculty comes from Wikipedia’s article on the Montenegrin mafia, which asks for more citations",
+      "The last possible date of the parliamentary election: 12 July 2027 according to the president’s office, 30 June according to Wikipedia",
+      "Relations with Serbia as “easing” is a judgement from the change of government there; no agreement has followed yet",
+      "No count of clan killings in 2026 was found, so “steady” rests on reports from 2025 and a commentary of September 2026",
+      "The web search budget ran out after one search; the rest of the check used the cited pages, Wikipedia and pages linked from Vijesti",
+      "The automatic link check timed out when it opened every page at once; each of the 87 pages answered normally when opened a few at a time"
+    ]
+  }
+}

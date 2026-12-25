@@ -11,7 +11,7 @@ import {
 } from '../../model/reliance.ts'
 import { type Shipping, dependency } from '../../model/shipping.ts'
 import { data } from './energy.ts'
-import { history } from './sectors.ts'
+import { history, imputed } from './sectors.ts'
 
 const raw: Books = JSON.parse(gunzipSync(readFileSync('src/data/atlas/reliance.json.gz')).toString())
 const ocean: Shipping = JSON.parse(gunzipSync(readFileSync('src/data/atlas/shipping.json.gz')).toString())
@@ -33,6 +33,7 @@ export function reliance(id: string): Reliance {
     measure: string,
     unit: string,
     read: (year: number) => Supply,
+    key?: string,
   ) => {
     const series: Record<number, Supply> = {}
     for (let yr = 2015; yr <= balanceYear; yr++) {
@@ -46,6 +47,11 @@ export function reliance(id: string): Reliance {
         series,
         unit,
         path: '/industries/' + slug + '/?country=' + id + '&measure=' + measure,
+        imputed: key
+          ? Object.keys(series)
+              .map(Number)
+              .filter((year) => imputed({ id, key, year }))
+          : undefined,
       })
   }
   const energy = (year: number) => data[id]?.[year] ?? {}
@@ -98,18 +104,26 @@ export function reliance(id: string): Reliance {
     ['p', 'Phosphate · P₂O₅'],
     ['k', 'Potash · K₂O'],
   ]) {
-    add(k, name, 'fertilizers', k + 'Prod', 'Mt', (y) => {
-      const r = sector(y),
-        production = r[k + 'Prod'],
-        imports = r[k + 'In'],
-        exports = r[k + 'Out']
-      return {
-        production,
-        imports,
-        exports,
-        supply: [production, imports, exports].every((n) => n != null) ? production + imports - exports : undefined,
-      }
-    })
+    add(
+      k,
+      name,
+      'fertilizers',
+      k + 'Prod',
+      'Mt',
+      (y) => {
+        const r = sector(y),
+          production = r[k + 'Prod'],
+          imports = r[k + 'In'],
+          exports = r[k + 'Out']
+        return {
+          production,
+          imports,
+          exports,
+          supply: [production, imports, exports].every((n) => n != null) ? production + imports - exports : undefined,
+        }
+      },
+      k + 'Prod',
+    )
   }
   return {
     inputs,

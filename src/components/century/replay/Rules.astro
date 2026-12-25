@@ -1,0 +1,28 @@
+---
+import type { Score } from '../../../model/century/replay.ts'
+import { ruled } from '../../../data/century/replay-verdict.ts'
+import { everywhere, special } from '../../../model/century/replay-words.ts'
+
+/** The totals of the world by each simple rule, every country added up, beside what came and the engine. In heavy type, the rules that came closer than the engine. */
+type Props = { score: Score }
+const { score } = Astro.props
+const write = (value: number): string => (value >= 1000 ? (Math.round(value / 100) * 100).toLocaleString('en-US') : value.toFixed(value >= 20 ? 1 : 2))
+/** A rule at the head of a column, without the quotation marks it has in a sentence. */
+const plain = (name: string): string => { const bare = name.replace(/[“”]/g, ''); return `${bare.charAt(0).toUpperCase()}${bare.slice(1)}` }
+const rows = score.totals.flatMap((total) => { const rules = ruled({ total: total }); const [, name = total.name, year = ''] = /^(.*) in (\d{4})$/.exec(total.name) ?? []; return rules.length === 0 ? [] : [{ total: total, rules: rules, name: name, note: [total.unit === 'births' ? '' : total.unit, year].filter(Boolean).join(', ') }] })
+---
+
+<div class="scroll rules">
+  <table class="figures">
+    <thead><tr><th /><th>What came</th><th>The engine</th>{everywhere.map((rule) => <th>{plain(rule.name)}</th>)}<th>Made for this one</th></tr></thead>
+    <tbody>
+      {rows.map(({ total, rules, name, note }) => (
+        <tr>
+          <th scope="row">{name}<small class="grey">{note}</small></th><td class="truth">{write(total.truth)}</td><td>{write(total.middle)}</td>
+          {everywhere.map((rule) => { const own = rules.find((entry) => entry.name === rule.name); return <td>{own === undefined ? '–' : own.closer ? <b>{write(own.value)}</b> : write(own.value)}</td> })}
+          <td>{rules.filter((entry) => special.some((rule) => rule.name === entry.name)).map((own) => <>{own.closer ? <b>{write(own.value)}</b> : write(own.value)}<small class="grey">{plain(own.name)}</small></>)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

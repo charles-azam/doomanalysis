@@ -344,7 +344,8 @@ function RegionalAccount({
                   </>
                 )}
                 Each column groups the same tonnes. Species entries include catch-all categories. NEI means “not
-                elsewhere included”. Blank cells include missing and withheld observations.
+                elsewhere included”. Where FAO gives no English name, the scientific name is shown. Blank
+                cells include missing and withheld observations.
               </p>
             )}
           </div>

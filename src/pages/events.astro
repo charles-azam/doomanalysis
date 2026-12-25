@@ -1,14 +1,18 @@
 ---
 import Base from '../layouts/Base.astro'
 import { modelName, thingKinds, wikiUrl, type ShownThing } from '../data/deep/display.ts'
-import { deepCatalogue, deepModelFile } from '../data/deep/pages.ts'
+import { deepCatalogue, deepModelFile, endedIn } from '../data/deep/pages.ts'
 import { placeOf } from '../data/places.ts'
 import type { ItemKind } from '../model/catalogue.ts'
+import '../styles/front.css'
 
 const percent = (share: number): string => `${(share * 100).toFixed(share > 0 && share < 0.1 ? 1 : 0)}%`
 const nameOf = (iso3: string): string => placeOf({ iso3: iso3 })?.name ?? iso3
 const items = deepCatalogue?.items ?? []
 const futures = deepCatalogue?.futures ?? 0
+const ended = endedIn()
+/** How often a thing happened over the dealt futures: for a war or a breakdown under way, how often it ended. */
+const share = (thing: ShownThing): number => (thing.ongoing ? (ended.get(thing.id) ?? 0) / futures : thing.happened)
 const shownFirst = 12
 
 /** How each kind is measured, in one grey line. */
@@ -53,11 +57,12 @@ const linkName = (id: string): string => {
 }
 ---
 
-<Base title="Events" description="Everything that can happen in a future of Doom Analysis: the emerging technologies, diseases, wars, breakdowns of states, climate tipping points and supply cuts that Wikipedia lists, with the chance Jev gives each by 2100." active="events">
+<Base title="Events · Futures" description="What can happen by 2100: technologies, diseases, wars, breakdowns of states, climate tipping points and supply cuts, with the chance Jev gives each." active="events">
+  <div class="front">
   <section class="pb-6 pt-2">
-    <h1 class="serif text-5xl leading-[1.05] tracking-tight">Events</h1>
+    <h1>Events</h1>
     <p class="mt-2 text-sm muted">
-      {items.length} things that can happen, each from a Wikipedia list · chances from Jev, with superintelligence (dark) and without (light) · how often each happened in {futures.toLocaleString('en-US')} dealt futures
+      {items.length.toLocaleString('en-US')} things that can happen, each from a Wikipedia list · chances from Jev, with superintelligence (dark) and without (light) · how often each happened in {futures.toLocaleString('en-US')} dealt futures
     </p>
   </section>
   {
@@ -69,10 +74,10 @@ const linkName = (id: string): string => {
           <section id={section.kind} class="card p-5">
             <h2 class="card-title"><span class="square" style={`background: ${section.meta.color}`} />{section.meta.plural} · {section.rows.length}</h2>
             <p class="text-xs muted">{section.line}</p>
-            <div class="mt-3 grid grid-cols-[minmax(0,1fr)_minmax(6rem,14rem)_3rem_3rem_3.5rem] items-center gap-x-3 text-xs muted">
+            <div class="thing head mt-3 text-xs muted">
               <span />
               <span />
-              <span class="text-right">With SI</span>
+              <span class="whitespace-nowrap text-right">With SI</span>
               <span class="text-right">Without</span>
               <span class="text-right">Futures</span>
             </div>
@@ -81,15 +86,15 @@ const linkName = (id: string): string => {
                 <div class="flex flex-col">
                   {rows.map((thing) => (
                     <details class="border-b py-1" style="border-color: var(--line)">
-                      <summary class="grid cursor-pointer grid-cols-[minmax(0,1fr)_minmax(6rem,14rem)_3rem_3rem_3.5rem] items-center gap-x-3 text-sm">
-                        <span class="truncate">{title(thing)}{thing.group === null || thing.kind === 'cut' ? '' : <span class="muted"> · {thing.group}</span>}{thing.proposedBy ? <span class="muted"> · proposed by {modelName({ id: thing.proposedBy })}</span> : ''}</span>
+                      <summary class="thing cursor-pointer text-sm">
+                        <span class="name">{title(thing)}{thing.group === null || thing.kind === 'cut' ? '' : <span class="muted"> · {thing.group}</span>}{thing.proposedBy ? <span class="muted"> · proposed by {modelName({ id: thing.proposedBy })}</span> : ''}</span>
                         <span class="relative h-3 rounded" style="background: var(--track)">
                           <span class="absolute inset-y-0 left-0 rounded" style={`width: ${(thing.by2100?.without ?? 0) * 100}%; background: ${section.meta.color}; opacity: 0.35`} />
                           <span class="absolute left-0 top-1 h-1 rounded" style={`width: ${(thing.by2100?.with ?? 0) * 100}%; background: ${section.meta.color}`} />
                         </span>
                         <span class="tabular text-right font-semibold">{percent(thing.by2100?.with ?? 0)}</span>
                         <span class="tabular text-right">{percent(thing.by2100?.without ?? 0)}</span>
-                        <span class="tabular text-right muted">{percent(thing.happened)}</span>
+                        <span class="tabular text-right muted">{percent(share(thing))}</span>
                       </summary>
                       <div class="py-2 text-xs">
                         {thing.lead !== null && thing.article !== null && (
@@ -108,8 +113,8 @@ const linkName = (id: string): string => {
                   <summary class="cursor-pointer text-sm underline">All {section.rows.length}</summary>
                   <div class="mt-2 flex flex-col">
                     {rows.map((thing) => (
-                      <div class="grid grid-cols-[minmax(0,1fr)_minmax(6rem,14rem)_3rem_3rem_3.5rem] items-center gap-x-3 border-b py-1 text-sm" style="border-color: var(--line)">
-                        <span class="truncate">
+                      <div class="thing border-b py-1 text-sm" style="border-color: var(--line)">
+                        <span class="name">
                           {thing.article === null ? title(thing) : <a class="underline decoration-[var(--line)]" href={wikiUrl({ source: thing.article })}>{title(thing)}</a>}
                           {thing.proposedBy ? <span class="muted"> · proposed by {modelName({ id: thing.proposedBy })}</span> : ''}
                         </span>
@@ -119,7 +124,7 @@ const linkName = (id: string): string => {
                         </span>
                         <span class="tabular text-right font-semibold">{percent(thing.by2100?.with ?? 0)}</span>
                         <span class="tabular text-right">{percent(thing.by2100?.without ?? 0)}</span>
-                        <span class="tabular text-right muted">{percent(thing.happened)}</span>
+                        <span class="tabular text-right muted">{percent(share(thing))}</span>
                       </div>
                     ))}
                   </div>
@@ -149,4 +154,15 @@ const linkName = (id: string): string => {
       </div>
     )
   }
+  </div>
 </Base>
+<style>
+  .thing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(4rem, 14rem) 3.6rem 3.6rem 3.6rem; align-items: center; column-gap: .75rem; }
+  .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* On a phone the name has the line above its figures. */
+  @media (max-width: 700px) {
+    .thing { grid-template-columns: minmax(0, 1fr) 3.4rem 3.4rem 3.4rem; row-gap: .1rem; }
+    .name { grid-column: 1 / -1; white-space: normal; }
+    .head > span:first-child { display: none; }
+  }
+</style>

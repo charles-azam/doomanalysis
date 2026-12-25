@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro'
+import Blind from '../../components/century/replay/Blind.astro'
+import Calibration from '../../components/century/replay/Calibration.astro'
+import Expected from '../../components/century/replay/Expected.astro'
+import Fan from '../../components/century/replay/Fan.astro'
+import { Guess } from '../../components/century/replay/Guess.tsx'
+import Nations from '../../components/century/replay/Nations.astro'
+import Next from '../../components/century/replay/Next.astro'
+import Paths from '../../components/century/replay/Paths.astro'
+import RiskMap from '../../components/century/replay/RiskMap.astro'
+import RiskRows from '../../components/century/replay/RiskRows.astro'
+import RiskStrip from '../../components/century/replay/RiskStrip.astro'
+import Rules from '../../components/century/replay/Rules.astro'
+import Starts from '../../components/century/replay/Starts.astro'
+import Versus from '../../components/century/replay/Versus.astro'
+import World from '../../components/century/replay/World.astro'
+import { totalsOf } from '../../components/century/replay/totals.ts'
+import observations from '../../data/atlas/observations.json'
+import bets from '../../data/century/bets.json'
+import history from '../../data/century/history.json'
+import recalibrated from '../../data/century/recalibrated.json'
+import replay from '../../data/century/replay.json'
+import rival from '../../data/century/rival.json'
+import { abroad, beaten, between, starved, luck, named, nations, nationsMore, onIncome, onNames, onNumber, onStill, onTotals, onWorld, ranges, rivals, shaken, stories, stood, summedUp, versus } from '../../data/century/replay-verdict.ts'
+import stamps from '../../data/century/stamps.json'
+import { placeOf } from '../../data/places.ts'
+import projections from '../../data/century/world/un-then.json'
+import type { Bets } from '../../model/century/bets.ts'
+import { fixed, oneBlind, remaining, unreached } from '../../model/century/limits.ts'
+import { correcting, type Recalibrated } from '../../model/century/recalibrated.ts'
+import { guessOf } from '../../model/century/replay-guess.ts'
+import { surprises, type History, type Replay, type Rivals } from '../../model/century/replay.ts'
+import { kept, percent, sorting, surprised, without } from '../../model/century/replay-words.ts'
+import '../../styles/century.css'
+import '../../styles/century-replay.css'
+
+const { starts, runs } = replay as unknown as Replay
+const then = projections.projections.find((entry) => entry.start === 2000)!
+const scores = Object.values(starts)
+const score = starts['2000']
+// Other starts with the same outcomes, scored once the engine was frozen.
+const fresh = Object.values(import.meta.glob<Replay>('../../data/century/fresh.json', { eager: true, import: 'default' }))[0]
+const later = fresh === undefined ? [] : Object.values(fresh.starts)
+const names = new Map(observations.rows.map((row) => [row.id, row.name]))
+const { unseen, silent } = surprises({ risk: score.risk })
+const record = history as unknown as History
+const picked = stories({ score: score, history: record, names: names })
+/** The war between states that everybody knows, if it was not seen coming. */
+const invasion = score.pairs.came.find((entry) => entry.pair === 'RUS-UKR' && entry.chance < 0.1)
+const told = [...picked, ...(invasion === undefined ? [] : [{ kind: 'It did not see this war between states', name: 'Russia and Ukraine', chance: percent(invasion.chance), text: `Russia invaded in ${invasion.year}.`, came: true }])]
+const five = guessOf({ score: score, rule: (rival as unknown as Rivals)[String(score.from)][score.conflict.form.top]!.chances, history: record, spots: new Map(observations.rows.flatMap((row) => { const place = placeOf({ iso3: row.id }); return place === undefined ? [] : [[row.id, { ...place, name: row.name }]] })) })
+const [onAll, onCount] = [onNames({ score: score }), onNumber({ score: score })]
+const sources = [
+  ['Conflicts: UCDP/PRIO 26.1', 'https://ucdp.uu.se/downloads/'], ['People, births and deaths: United Nations, 2024 revision', 'https://population.un.org/wpp/'], ['Income: World Bank', 'https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD'],
+  ['Democracy: V-Dem', 'https://www.v-dem.net/'], ['Carbon: Global Carbon Budget', 'https://globalcarbonbudget.org/'], ['Power sharing: Ethnic Power Relations', 'https://icr.ethz.ch/data/epr/'],
+]
+---
+
+<Base title="Guess 2000" description={`${named({ score: score })} Every guess beside what happened.`} active="replay">
+  <script is:inline>
+    // The results give away the answers to the question above them. A link to one of them shows them all.
+    if (location.hash === '') document.documentElement.classList.add('unplayed')
+  </script>
+  <section class="replay-guess">
+    <h1>It is the last day of {score.from}. Where will fighting begin next?</h1>
+    <p class="lead">Name five countries at peace that will see a conflict inside them by {score.to}, with 25 or more killed in battle in a year. Our engine and a simple formula have named theirs.</p>
+    <Guess client:load test={five} all={`See all ${score.conflict.happened} countries where it came`} />
+    <p class="covered grey">The answers appear after you play.</p>
+  </section>
+
+  <div class="answers">
+  <section class="replay-score" id="names">
+    <h2>{onAll.title}</h2>
+    <p class="verdict">{onAll.text} <a class="act" href="#blind">This engine was picked after the scores were seen</a></p>
+    <div class="key small"><span><i class="box hit" />a civil conflict came</span><span><i class="box quiet" />none came</span><span class="grey">the {score.risk.length} states at peace in {score.from}, by the chance the engine gave</span></div>
+    <RiskStrip score={score} names={names} />
+  </section>
+
+  <section class="replay-blind" id="blind">
+    <h2>Chosen blind</h2>
+    <Blind />
+    <p class="aside">{unreached} {oneBlind({ bets: bets, engine: stamps['bets.json'] })} <a class="act" href="#next">The forecast</a></p>
+  </section>
+
+  <section class="replay-first">
+    <h2>What it saw coming, and what it missed</h2>
+    <p class="small grey">The engine was started in {score.from} and run to {score.to}, {runs.toLocaleString('en-US')} times · a chance is the share of runs in which it happened</p>
+    <div class="front">
+      <RiskMap score={score} />
+      <ul class="stories">
+        {told.map((story) => (
+          <li>
+            <h3>{story.kind}</h3>
+            <p class="chance"><b>{story.name}</b><span class="figures">{story.chance}</span></p>
+            <p>{story.came && <i class="dot came" />}{story.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="replay-count">
+    <h2>{onCount.title}</h2>
+    <p class="verdict">{onCount.text}</p>
+    <Expected scores={[...scores, ...later]} />
+  </section>
+
+  <section class="replay-nations">
+    <h2>The world it expected</h2>
+    <p class="verdict">{onTotals({ rows: totalsOf({ score: score }) })}</p>
+    <Nations score={score} />
+    <details>
+      <summary>Its ranges, the United Nations and a simple rule</summary>
+      <p class="verdict">{onWorld({ score: score })} {stood({ score: score })}</p>
+      <World score={score} />
+    </details>
+  </section>
+
+  <details class="full" id="full">
+  <summary>The full test</summary>
+
+  <section class="replay-rank">
+    <h2>Who it feared for, and what came</h2>
+    <p class="small grey">The countries it names are the {score.conflict.happened} it gave the highest chance. A conflict: a year with 25 battle deaths inside the country after a year without. A civil war: a year with 1,000. Named on the map: conflicts it gave less than even odds. UCDP files the fighting between Israel and Palestinian groups under Israel; here it counts in Palestine, where most of it was fought, and Palestine is not scored: the list of states used here has it from 2012, when the United Nations made it an observer state.</p>
+    <p class="verdict">{surprised({ score: score })} {abroad({ score: score, history: record, names: names })} {between({ score: score, names: names })} {starved({ score: score })}</p>
+    <div class="lists">
+      <div class="most"><h3>The {score.conflict.happened} it feared for most</h3><RiskRows rows={score.risk.slice(0, score.conflict.happened)} names={names} ranked /></div>
+      <div class="silent"><h3>More than even odds, and no civil conflict came</h3><RiskRows rows={silent} names={names} /></div>
+      <div><h3>Less than even odds, and it came</h3><RiskRows rows={unseen} names={names} /></div>
+    </div>
+    <details>
+      <summary>All {score.risk.length} countries</summary>
+      <RiskRows rows={score.risk} names={names} ranked />
+    </details>
+  </section>
+
+  <section class="replay-versus">
+    <h2>Against a formula with four facts</h2>
+    <p class="verdict">{rivals({ score: score })} {luck({ score: score })}</p>
+    <p class="aside">{shaken({ score: score })}</p>
+    <Versus scores={scores} />
+    <p class="aside">{sorting({ score: score })}</p>
+  </section>
+
+  <section class="replay-odds">
+    <h2>When it said 40%, did it happen 40% of the time?</h2>
+    <p class="small grey">Countries that saw a new conflict by {score.to}, %, grouped by the chance given · on the line, the chance was right · below it, the engine cried wolf</p>
+    <div class="squares">{scores.map((entry) => <Calibration score={entry} />)}</div>
+    {later.length > 0 && <p class="aside">{correcting({ made: recalibrated as unknown as Recalibrated })}</p>}
+  </section>
+
+  <section class="replay-nations">
+    <h2>Against the United Nations</h2>
+    <p class="verdict">{nations({ score: score })} {nationsMore({ score: score, earlier: scores.filter((entry) => entry.from < score.from) })}</p>
+    <p class="small grey">Medium projection, <a class="source" href={then.url}>{then.title}</a> · printed for 2023: {score.totals.filter((total) => total.printed !== undefined).map((total) => `${total.name.replace(/ in \d+$/, '').toLowerCase()} ${total.unit === 'billion' || total.unit === 'births' ? total.printed!.toFixed(2) : total.printed!.toFixed(total.unit === 'years' ? 1 : 0)}`).join(', ')}</p>
+  </section>
+
+  <section class="replay-rules">
+    <h2>Against simple rules</h2>
+    <p class="verdict">{summedUp({ score: score })}</p>
+    <p class="small grey">Each rule is applied to every country, and the countries are added up. The last column holds rules made for one quantity: the ages of its people, the average growth since 1870, the carbon of the start · heavy: closer to what came than the engine</p>
+    <Rules score={score} />
+  </section>
+
+  <Paths scores={scores} heading="How many countries had a conflict, year by year" verdict={`${onStill({ scores: [...scores, ...later] })} ${kept({ scores: [...scores, ...later] })}`} />
+
+  <section>
+    <p class="verdict">{onIncome({ scores: [...scores, ...later] })} {beaten({ score: score })} {ranges({ score: score })}</p>
+  </section>
+  <Starts scores={scores} heading="Seven quantities, against simple forecasts" />
+
+  <section class="replay-fans">
+    <h2>Five countries, as seen from {score.from}</h2>
+    <p class="small grey">The most populous country of each continent in {score.from}, whatever its score · dark band: half of the runs · pale band: 80 in 100</p>
+    <div class="key small"><span><i class="bar" />the range the engine gave</span><span><i class="line came" />what came</span></div>
+    <div class="fans">
+      {score.fans.map((fan) => (
+        <article>
+          <h3>{names.get(fan.iso3) ?? fan.name}</h3>
+          {fan.lines.map((line) => <figure><figcaption class="small grey">{line.id === 'gdp' ? 'Income per person' : 'Life expectancy'}</figcaption><Fan line={line} from={score.from} name={names.get(fan.iso3) ?? fan.name} /></figure>)}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {later.length > 0 && (
+    <section class="replay-fresh">
+      <h2>Other starts, the same outcomes</h2>
+      <p class="verdict">Every start ends in 2025. These share most of their years and conflicts with the starts above, so they are no blind test.</p>
+      <ul class="verdicts">{later.map((entry) => <li>{named({ score: entry })} {versus({ score: entry })} {luck({ score: entry })}</li>)}</ul>
+      <Versus scores={later} />
+      <div class="squares">{later.map((entry) => <Calibration score={entry} />)}</div>
+      <Paths scores={later} heading="Year by year again" />
+      <Starts scores={later} heading="The seven quantities again" />
+    </section>
+  )}
+
+  <section class="replay-limits" id="limits">
+    <h2>What could make this look better than it is</h2>
+    <p class="verdict">{without({ scores: scores })}</p>
+    <ul>{remaining.map((line) => <li>{line.text}</li>)}</ul>
+    <h3>Found when the test was checked, and corrected</h3>
+    <ul>{fixed.map((line) => <li>{line.text}</li>)}</ul>
+    <p class="small grey sources">{sources.map(([title, url]) => <a class="source" href={url}>{title}</a>)}</p>
+  </section>
+  </details>
+
+  <Next bets={bets as unknown as Bets} names={names} scores={[...scores, ...later]} />
+  </div>
+</Base>
+
+<script>
+  // A link into the fold opens it, in browsers that do not do so themselves.
+  const open = (): void => {
+    if (location.hash !== '') document.documentElement.classList.remove('unplayed')
+    const target = document.getElementById(location.hash.slice(1))
+    const fold = target?.closest('details')
+    if (target && fold && !fold.open) { fold.open = true; target.scrollIntoView() }
+  }
+  open()
+  window.addEventListener('hashchange', open)
+  document.querySelector('.replay-score a[href="#limits"]')?.addEventListener('click', () => { document.querySelector<HTMLDetailsElement>('#full')!.open = true })
+</script>

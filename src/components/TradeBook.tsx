@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { amount } from '../model/atlas-present.ts'
 import type { Economy } from '../data/atlas/metrics.ts'
 import { ProductTrade } from './ProductTrade.tsx'
+import { TaiwanNote } from './TaiwanNote.tsx'
 import type { Pair } from './useBilateralGoods.ts'
 import { baci, productYear, classification, industryFor } from '../model/trade-products.ts'
 import { long, productName as name, productMatches } from '../model/product-labels.ts'
@@ -50,7 +51,7 @@ export function TradeBook({ pair, data, countries, home, peer, product, mapProdu
   const filtered = sortProducts({ goods, order }).filter((r) =>
     product ? r.code === product : productMatches({ code: r.code, query }),
   )
-  const country = (p: Partner) => countries.get(p.id)?.name ?? (p.id === 'S19' ? 'Other Asia, nes' : p.id)
+  const country = (p: Partner) => countries.get(p.id)?.name ?? p.id
   function info(r: (typeof filtered)[number]) {
     const incoming = order === 'total' ? r.bought > r.sold : inbound
     const partner = incoming ? r.supplier : r.client
@@ -81,6 +82,7 @@ export function TradeBook({ pair, data, countries, home, peer, product, mapProdu
         </h3>
         <a href={baci}>CEPII · BACI {productYear} ↗</a>
       </div>
+      {!peer && !product && <TaiwanNote ids={[home.id]} />}
       {product ? (
         <div className="product-actions">
           <a href="#trade">Back to map ↑</a>

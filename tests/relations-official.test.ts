@@ -60,6 +60,12 @@ test('Deposits, accessions, later suspension and withdrawal are separate histori
   assert.ok(!diplomacy({ id: 'BLR', partner: 'RUS' }).some((r) => r.year === 2024 && r.text.includes('frozen')))
 })
 
+test('The 1995 restoration of US and Vietnamese relations cites the country page that describes it', () => {
+  const restored = diplomacy({ id: 'USA', partner: 'VNM' }).find((r) => r.year === 1995)
+  assert.match(restored?.text ?? '', /5 August/)
+  assert.equal(restored?.url, 'https://history.state.gov/countries/vietnam')
+})
+
 test('Selected examples distinguish the diplomatic act, directory entry and scope of a treaty', () => {
   assert.equal(diplomacy({ id: 'SYR', partner: 'LBN' })[0]?.year, 2008)
   for (const entries of [archives.LBN.sent.SYR, archives.SYR.sent.LBN]) {

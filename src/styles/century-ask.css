@@ -1,0 +1,26 @@
+/* The link to a life, where a browser cannot copy it by itself. */
+.mine .you-link { width: 100%; font: inherit; font-size: 1rem; border: 0; border-bottom: 1px solid var(--hair); background: none; }
+/* What a blank of "I was born in … in …" still needs, at the end of its sentence. */
+.you-lack { display: block; flex-basis: 100%; font-size: 1.05rem; line-height: 1.4; letter-spacing: 0; color: var(--mark); }
+.century-main .you-blank[aria-invalid='true'], .century-main .you-place:has(select[aria-invalid='true']) .you-blank { text-decoration-style: wavy; }
+/* A wave under a field is cut off at its edge. */
+.century-main .you-year[aria-invalid='true'] { text-decoration-style: solid; text-decoration-color: var(--mark); }
+/* Over a life that somebody sent: the reader's own birth, to read both side by side. */
+.century-main .you-both-ask { max-width: 42rem; margin: 1.3rem 0 1.6rem; padding: .9rem 1.1rem 1.1rem; background: var(--paper); border-top: 2px solid var(--act); }
+.century-main .you-both-ask .you-ask.you-ask.you-ask { display: block; margin: 0; }
+.century-main .you-both-ask .you-ask.you-ask.you-ask p { font-size: 1.6rem; line-height: 1.35; letter-spacing: -.01em; text-wrap: balance; }
+.century-main .you-both-ask .you-blank { text-decoration-thickness: 1.5px; }
+.century-main .you-both-ask .you-ask.you-ask.you-ask .go { margin-top: .8rem; padding: .5rem 1.1rem .6rem; background: var(--act); color: #fff; font-size: 1.25rem; line-height: 1.2; }
+.century-main .you-both-ask .go:hover { background: #014a43; }
+.century-main .you-both-ask .go:disabled { opacity: .75; }
+.you-they { display: block; flex-basis: 100%; margin-top: .3rem; font-size: 1rem; line-height: 1.4; color: #55554f; }
+/* On the front page, under a life told in a history that has its own page. */
+.century-book[hidden] { display: none; }
+/* Why a line that is new to a future is there, in the colour of what is new. */
+.mine .life .cause { color: var(--gain); }
+/* The lives already read, under the one on the page. */
+.you-past { margin-top: 1.8rem; padding-top: .8rem; border-top: 1px solid var(--hair); font-size: 1rem; line-height: 1.45; color: var(--quiet); }
+.you-past .act { margin-left: .5rem; }
+.you-past li { margin-top: .2rem; }
+.you-past a { color: inherit; text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: .2em; }
+.you-past a:hover { color: #111; text-decoration-color: var(--mark); }

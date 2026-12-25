@@ -450,7 +450,7 @@ export const official: RecordEntry[] = [
     label: 'Diplomatic relations restored',
     text: 'On 5 August both foreign ministers signed documents restoring relations and agreeing to open embassies in Hanoi and Washington.',
     citation: 'US diplomatic history',
-    url: 'https://history.state.gov/countries/vietnam/diplomatic_relations',
+    url: 'https://history.state.gov/countries/vietnam',
   },
   {
     countries: 'USA CUB',

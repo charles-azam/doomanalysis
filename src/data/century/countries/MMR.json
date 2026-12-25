@@ -1,0 +1,2499 @@
+{
+  "iso3": "MMR",
+  "name": "Myanmar",
+  "asOf": "2026-12-23",
+  "summary": "Myanmar is in the sixth year of a war that began when the army cancelled the 2020 election. The general who led the coup became president in April 2026, after a vote from which the winners of 2020 were barred. The army has recovered some towns and highways with Chinese help. The Arakan Army holds most of the west, and Kachin, Karen, Karenni and Chin forces hold parts of the borders. Since March 2026 four of these ethnic organisations and the parallel government share a Steering Council that wants a federal state without the army in politics. More than 100,000 people have been killed and about 3.8 million displaced. In November 2026 the International Court of Justice held the state responsible for genocide against the Rohingya.",
+  "government": {
+    "system": "Presidential republic under the army’s constitution of 2008: parliament elects the president, and the armed forces appoint a quarter of its members. A parallel National Unity Government and several ethnic administrations govern much of the country.",
+    "since": 2026,
+    "lastElection": 2025,
+    "nextElection": 2030,
+    "everyYears": 5,
+    "rules": "MMR:usdp",
+    "how": "carried"
+  },
+  "blocs": [
+    {
+      "actor": "MMR:usdp",
+      "share": 0.578,
+      "year": 2026,
+      "source": 2
+    },
+    {
+      "actor": "MMR:army",
+      "share": 0.283,
+      "year": 2026,
+      "source": 2
+    }
+  ],
+  "actors": [
+    {
+      "id": "MMR:army",
+      "name": "Myanmar Armed Forces (Tatmadaw)",
+      "short": "The army",
+      "kind": "army",
+      "base": "Its own officer corps and their families, the defence industries and the central garrisons; it claims to guard the unity of the whole country",
+      "aim": "To keep the political role the 2008 constitution gives it, retake the towns and roads lost since 2021, and deal with each ethnic army separately",
+      "status": "Commanded since 30 March 2026 by General Ye Win Oo. It retook about 27 towns by July 2026 with drones, conscripts and Chinese help; one count puts that at 9% of the ground lost since 2021. Its columns to Bhamo failed and the offensive it opened in Rakhine in September has gained little; in the Chin hills it retook Falam and Thantlang and, it says, Kanpetlet.",
+      "since": null,
+      "weight": 9.5,
+      "arms": 5,
+      "size": {
+        "value": 120000,
+        "unit": "draftees taken in 24 intakes, an estimate",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        4,
+        2,
+        5,
+        45,
+        56,
+        54
+      ]
+    },
+    {
+      "id": "MMR:presidency",
+      "name": "Presidency and Union Government",
+      "short": "The presidency",
+      "kind": "institution",
+      "base": "The pro-military parliament that elected it in April 2026, and the ministries in Naypyidaw",
+      "aim": "Recognition by ASEAN and other neighbours, a peace conference on its own terms in February 2027 and an end to the fighting within five years",
+      "status": "Min Aung Hlaing, who led the 2021 coup, was sworn in as president on 10 April 2026. He has since been received in China, India, Russia and five ASEAN states, and the United States opened direct talks in October while keeping its sanctions. ASEAN still kept his government’s leaders out of its November summit.",
+      "since": 2026,
+      "weight": 8.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        7,
+        3,
+        5,
+        2,
+        46
+      ]
+    },
+    {
+      "id": "MMR:usdp",
+      "name": "Union Solidarity and Development Party",
+      "short": "USDP",
+      "kind": "party",
+      "base": "Retired officers, civil servants and business close to the army, in the garrison towns and the Bamar centre",
+      "aim": "To govern in the army’s name through an elected majority under the 2008 constitution",
+      "status": "Won 339 of the 420 contested seats in the vote of December 2025 and January 2026, from which its main rival was barred. With the military’s appointed members it holds over 86% of parliament.",
+      "since": 2010,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 339,
+        "unit": "of 420 contested seats in parliament",
+        "year": 2026,
+        "source": 2
+      },
+      "sources": [
+        2,
+        1,
+        28
+      ]
+    },
+    {
+      "id": "MMR:nug",
+      "name": "National Unity Government and Committee Representing Pyidaungsu Hluttaw",
+      "short": "NUG",
+      "kind": "institution",
+      "base": "Members of parliament elected in 2020, their voters, and people in areas outside army control in Sagaing, Magway and Mandalay",
+      "aim": "To end military rule, abolish the 2008 constitution and found a federal democratic union",
+      "status": "Myanmar’s parallel government, formed on 16 April 2021. The army refuses to negotiate with it. In December 2026 the United Nations again put off choosing between the two sides’ claims to the country’s seat, and the sitting envoy stayed. Since March 2026 it shares its lead with the ethnic organisations in the Steering Council.",
+      "since": 2021,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        28,
+        4,
+        44,
+        46
+      ]
+    },
+    {
+      "id": "MMR:pdf",
+      "name": "People’s Defence Forces and allied local units",
+      "short": "PDF",
+      "kind": "armed group",
+      "base": "Young people of the central plains and the towns who took up arms after the 2021 crackdown",
+      "aim": "To drive the army out of politics and hold the villages of the centre",
+      "status": "Hundreds of units, some under the NUG’s command and some not. Losses in 2025 and 2026 pushed them back to guerrilla war, and rival units have fought each other over territory, charges of extortion and an oil field.",
+      "since": 2021,
+      "weight": 5,
+      "arms": 3,
+      "size": {
+        "value": 100000,
+        "unit": "fighters, an estimate",
+        "year": 2024,
+        "source": 21
+      },
+      "sources": [
+        21,
+        0,
+        4
+      ]
+    },
+    {
+      "id": "MMR:nld",
+      "name": "National League for Democracy",
+      "short": "NLD",
+      "kind": "party",
+      "base": "The voters who gave it landslides in 1990, 2015 and 2020, above all in the Bamar regions",
+      "aim": "The release of its leaders and respect for the result of 2020",
+      "status": "Dissolved and barred from the last election. Its leader Aung San Suu Kyi, sentenced to 27 years, was moved to house arrest in April 2026, two weeks after former president Win Myint was freed. Her address has not been given; photographs released in October place her in Naypyidaw.",
+      "since": 1988,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        13,
+        2,
+        28,
+        1,
+        46
+      ]
+    },
+    {
+      "id": "MMR:cdm",
+      "name": "Civil Disobedience Movement",
+      "short": "CDM",
+      "kind": "union or business",
+      "base": "Teachers and other civil servants who walked out after the coup",
+      "aim": "To deny the military government its administration, taxes and electricity payments",
+      "status": "Weaker than in 2021 but still supported by the NUG. In April 2026 the president invited strikers back to their posts.",
+      "since": 2021,
+      "weight": 2.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        7,
+        44,
+        0
+      ]
+    },
+    {
+      "id": "MMR:scef",
+      "name": "Steering Council for the Emergence of a Federal Democratic Union",
+      "short": "SCEF",
+      "kind": "movement",
+      "base": "The NUG and the Kachin, Karen, Karenni and Chin organisations that signed it, with a third pillar for women",
+      "aim": "One military and political strategy, a transitional government, and armed forces under elected civilians",
+      "status": "Formed on 30 March 2026. In August it said it was open to a negotiated solution; Naypyidaw has not accepted it as a counterpart.",
+      "since": 2026,
+      "weight": 5.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        10,
+        44,
+        6,
+        16
+      ]
+    },
+    {
+      "id": "MMR:sra",
+      "name": "Spring Revolution Alliance",
+      "short": "Spring Alliance",
+      "kind": "armed group",
+      "base": "Nineteen post-coup armed groups, mostly close to the PDF but outside the older ethnic armies",
+      "aim": "To coordinate the post-coup groups under one roof",
+      "status": "Formed in December 2025.",
+      "since": 2025,
+      "weight": 2.5,
+      "arms": 2,
+      "size": {
+        "value": 10000,
+        "unit": "members in 19 groups",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "MMR:kio",
+      "name": "Kachin Independence Organisation and Army",
+      "short": "KIO/KIA",
+      "kind": "armed group",
+      "base": "Kachin communities in the far north, many of them Christian, and the people of the districts it governs on the Chinese border",
+      "aim": "Self-rule for Kachin State inside a federal union; it refuses talks unless the NUG and others sit beside it",
+      "status": "Holds the rare earth districts on the Chinese border and has kept the army’s garrison in Bhamo under siege. It turned down another offer of talks in October 2026.",
+      "since": 1961,
+      "weight": 6,
+      "arms": 3,
+      "size": {
+        "value": 15000,
+        "unit": "fighters or more",
+        "year": 2026,
+        "source": 15
+      },
+      "sources": [
+        15,
+        5,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "MMR:aa",
+      "name": "United League of Arakan and Arakan Army",
+      "short": "Arakan Army",
+      "kind": "armed group",
+      "base": "Rakhine Buddhists of the western coast; it runs courts, clinics and schools there under its own People’s Revolutionary Government",
+      "aim": "A Rakhine State with confederate status, free of the army; its commander promised “final victory” by the end of 2027",
+      "status": "The strongest armed group fighting the army. It holds 14 of 17 townships in Rakhine and presses on Sittwe and Kyaukphyu. Rights groups and refugees accuse it of abuses against Rohingya, which it denies.",
+      "since": 2009,
+      "weight": 7,
+      "arms": 4,
+      "size": {
+        "value": 40000,
+        "unit": "regular troops, an estimate",
+        "year": 2025,
+        "source": 14
+      },
+      "sources": [
+        14,
+        27,
+        5
+      ]
+    },
+    {
+      "id": "MMR:knu",
+      "name": "Karen National Union and Karen National Liberation Army",
+      "short": "KNU",
+      "kind": "armed group",
+      "base": "Karen villages along the Thai border and in the hills of Karen State",
+      "aim": "A federal union with a self-governing Karen state; it dropped the demand for independence in 1976",
+      "status": "At war with the centre, with pauses, since 1949. A research group credits it with about 61% of Karen State in 2025. It took the border town of Mawdaung in November 2025 and lost it again in May 2026. The government declared it a terrorist group in August 2025; it joined the Steering Council in March 2026.",
+      "since": 1947,
+      "weight": 4.5,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        16,
+        0,
+        45
+      ]
+    },
+    {
+      "id": "MMR:karenni",
+      "name": "Karenni State Interim Executive Council and allied forces",
+      "short": "Karenni council",
+      "kind": "regional government",
+      "base": "Resistance-held townships of Karenni (Kayah) State and displaced families there",
+      "aim": "To run the state from below as a member of a future federation, with one Karenni army",
+      "status": "The first regional government formed during the war, in June 2023. It lost Demoso and Hpasawng to the army in 2025 and 2026 but keeps much of the countryside. Fighting around nearby Mobye flared again in October 2026, and an air strike on a wedding there killed at least 21 people in November.",
+      "since": 2023,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        17,
+        0,
+        57,
+        45
+      ]
+    },
+    {
+      "id": "MMR:chin",
+      "name": "Chin National Front, Chinland Council and Chin Brotherhood",
+      "short": "Chin forces",
+      "kind": "armed group",
+      "base": "Chin hill towns on the Indian border, split between two rival alliances",
+      "aim": "Self-government for Chinland in a federal union",
+      "status": "The Front sits in the Steering Council; the rival Brotherhood is closer to the Arakan Army, and the two have clashed. The Brotherhood took Falam in April 2025. The army took it back in April 2026, then Thantlang in July, and in December announced the capture of Kanpetlet, where a Chin news agency said that half the town was still being fought over.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        0,
+        16,
+        44,
+        45,
+        54
+      ]
+    },
+    {
+      "id": "MMR:mndaa",
+      "name": "Myanmar National Democratic Alliance Army",
+      "short": "Kokang MNDAA",
+      "kind": "armed group",
+      "base": "The Chinese-speaking Kokang zone and the trade road from Lashio to the border at Muse",
+      "aim": "To rule Kokang and the border trade with Beijing’s consent",
+      "status": "Handed Lashio back to the army in April 2025 after Chinese mediation, then took Kutkai from its former ally, the TNLA, in March 2026.",
+      "since": null,
+      "weight": 3.5,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        20,
+        0,
+        40
+      ]
+    },
+    {
+      "id": "MMR:tnla",
+      "name": "Ta’ang National Liberation Army",
+      "short": "TNLA",
+      "kind": "armed group",
+      "base": "Ta’ang (Palaung) hill townships of northern Shan State",
+      "aim": "A self-governing Ta’ang state",
+      "status": "Signed a ceasefire on 29 October 2025, short of money and ammunition, and gave up Mogok and Mongmit. Lost Kutkai to the MNDAA in March 2026.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        0,
+        20
+      ]
+    },
+    {
+      "id": "MMR:uwsa",
+      "name": "United Wa State Party and Army",
+      "short": "United Wa State Army",
+      "kind": "armed group",
+      "base": "The Wa hills on the Chinese border and a second zone on the Thai border",
+      "aim": "To keep the independence it has in fact, while recognising Myanmar’s sovereignty on paper",
+      "status": "Outside the war under a ceasefire of 1989. In August 2025 it said it would stop arming and funding the TNLA, the MNDAA and the Shan State Army – North. A year later its envoys were in Naypyidaw to discuss political concessions.",
+      "since": 1989,
+      "weight": 5,
+      "arms": 4,
+      "size": {
+        "value": 30000,
+        "unit": "active soldiers, the higher of two estimates",
+        "year": 2013,
+        "source": 19
+      },
+      "sources": [
+        19,
+        20,
+        45
+      ]
+    },
+    {
+      "id": "MMR:shan-armies",
+      "name": "Shan State armies: the Restoration Council (South) and the Progress Party (North)",
+      "short": "Shan State armies",
+      "kind": "armed group",
+      "base": "Shan villages around their two headquarters, Loi Tai Leng for the southern army and Wan Hai for the northern one",
+      "aim": "Self-rule for Shan State in a federal union",
+      "status": "Two armies, long rivals, which declared a truce with each other in November 2023. Both have ceasefires with the government and neither has joined the war. The army searched and destroyed houses it linked to the northern one in August 2026 and was reported to have clashed with the southern one in December.",
+      "since": 1964,
+      "weight": 3,
+      "arms": 2,
+      "size": {
+        "value": 10000,
+        "unit": "fighters or more, in the northern army alone",
+        "year": 2026,
+        "source": 50
+      },
+      "sources": [
+        49,
+        50,
+        45
+      ]
+    },
+    {
+      "id": "MMR:pao",
+      "name": "Pa-O National Organisation and Pa-O National Army",
+      "short": "Pa-O organisation",
+      "kind": "regional government",
+      "base": "The three Pa-O townships of southern Shan State that it administers, Hopong, Hsihseng and Pinlaung",
+      "aim": "To keep its self-administered zone, with schools, clinics and farm schemes of its own, in alliance with the army",
+      "status": "Holds four seats in the national parliament and is close to the USDP. Its soldiers fight beside the army around Mobye. It has been accused since the coup of taking recruits by force.",
+      "since": 1949,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        51,
+        52,
+        45
+      ]
+    },
+    {
+      "id": "MMR:kna",
+      "name": "Karen National Army (former Border Guard Force)",
+      "short": "Karen National Army",
+      "kind": "armed group",
+      "base": "Its own battalions around Myawaddy and Shwe Kokko, on the river facing Thailand",
+      "aim": "To stay out of both camps and keep its land, tolls and rents",
+      "status": "Broke with the army’s payroll in 2024 and completed the split on 1 January 2026; the army then ordered it out of Myawaddy and bombed two of its camps. The United States sanctioned it in May 2025 as a transnational criminal organisation.",
+      "since": 1994,
+      "weight": 2.5,
+      "arms": 2,
+      "size": {
+        "value": 10000,
+        "unit": "fighters",
+        "year": 2026,
+        "source": 18
+      },
+      "sources": [
+        18,
+        0
+      ]
+    },
+    {
+      "id": "MMR:rohingya-armed",
+      "name": "Rohingya armed groups (ARSA, RSO)",
+      "short": "Rohingya armed groups",
+      "kind": "armed group",
+      "base": "Recruits in the refugee camps of Bangladesh; they say they defend the Rohingya, and other Rohingya answer that the groups do not speak for them",
+      "aim": "To return by force to northern Rakhine and break the Arakan Army’s hold there",
+      "status": "Small. They fight the Arakan Army along the Bangladesh border and are counted among the army’s allies there; ACLED says the military supports the insurgency, while the RSO has denied fighting beside its border guards.",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        0,
+        40,
+        11,
+        14
+      ]
+    },
+    {
+      "id": "MMR:rohingya-council",
+      "name": "Arakan Rohingya National Council",
+      "short": "Rohingya council",
+      "kind": "community organisation",
+      "base": "Rohingya refugees and emigrants, more than a million of them in Bangladesh",
+      "aim": "Return to Rakhine with citizenship, property and safety",
+      "status": "Formed in 2025. It published evidence of the killings it attributes to the Arakan Army at Htan Shauk Khan in May 2024. The world court’s ruling of November 2026 gave its main demand, a safe return, the force of law.",
+      "since": 2025,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        14,
+        12,
+        11
+      ]
+    },
+    {
+      "id": "MMR:scam",
+      "name": "Operators of the scam compounds on the Thai and Chinese borders",
+      "short": "Scam compounds",
+      "kind": "criminal group",
+      "base": "Closed compounds such as KK Park and Shwe Kokko, where trafficked workers defraud people abroad",
+      "aim": "Land, power, internet and protection from whichever armed group holds the ground",
+      "status": "The government says it freed more than 2,000 workers from KK Park in October 2025 and had pulled down 63 buildings at Shwe Kokko by June 2026. That same month Crisis Group still described the trade as booming, and analysts who follow it by satellite see smaller sites spreading south and deeper into the forest. The United Nations estimates that at least 120,000 people are held in such places in Myanmar.",
+      "since": null,
+      "weight": 3,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        41,
+        42,
+        2,
+        18,
+        58
+      ]
+    },
+    {
+      "id": "MMR:patriotic",
+      "name": "Patriotic Association of Myanmar (Ma Ba Tha) and its successors",
+      "short": "Ma Ba Tha networks",
+      "kind": "religious body",
+      "base": "Nationalist monks and lay followers in the Bamar towns",
+      "aim": "Laws that put Buddhism and its followers first",
+      "status": "Its members drafted four laws on religion and marriage, the first enacted in 2015; the state-backed council of the clergy ordered it disbanded in 2017. Its monks are now divided: one helped organise pro-army militias, another criticised the army in May 2026 for burning villages.",
+      "since": 2014,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        39
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "MMR:army-rule",
+      "title": "Army rule or a federal democracy",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The army, the presidency and the USDP",
+          "actors": [
+            "MMR:army",
+            "MMR:presidency",
+            "MMR:usdp"
+          ]
+        },
+        {
+          "name": "The Steering Council, the NUG and the resistance forces",
+          "actors": [
+            "MMR:scef",
+            "MMR:nug",
+            "MMR:pdf",
+            "MMR:nld",
+            "MMR:cdm",
+            "MMR:sra",
+            "MMR:chin"
+          ]
+        }
+      ],
+      "about": "The army has ruled, directly or from behind a constitution it wrote, for most of the time since 1962. In 2021 it cancelled an election it had lost, and protest became a war across the Bamar heartland, which had known little fighting for decades. The army calls the election of 2025–26 a return to democracy. Its opponents want the 2008 constitution gone and soldiers under civilians. The resistance also quarrels over rank, money and territory.",
+      "regions": [
+        "Sagaing",
+        "Magway",
+        "Mandalay",
+        "Bago",
+        "Tanintharyi",
+        "Yangon",
+        "Chin"
+      ],
+      "since": 1962,
+      "rung": 5,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Government of China",
+          "iso3": "CHN",
+          "side": 0,
+          "how": "Diplomatic cover, and brokered ceasefires that freed troops for other fronts",
+          "source": 2
+        },
+        {
+          "who": "Government of Russia",
+          "iso3": "RUS",
+          "side": 0,
+          "how": "Aircraft, pilot training and diplomatic backing",
+          "source": 0
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1962,
+          "what": "A coup ended the parliamentary republic and opened decades of military rule",
+          "source": 28
+        },
+        {
+          "year": 1988,
+          "what": "The 8888 Uprising was put down with thousands killed, and a new junta took over",
+          "source": 28
+        },
+        {
+          "year": 1990,
+          "what": "The NLD won 392 of 492 seats and the junta refused to hand over power",
+          "source": 28
+        },
+        {
+          "year": 2007,
+          "what": "A rise in fuel prices set off protests led by monks, which the army crushed",
+          "source": 28
+        },
+        {
+          "year": 2021,
+          "what": "The army cancelled the 2020 result, jailed the winners and arrested and killed protesters",
+          "source": 28
+        }
+      ],
+      "triggers": [
+        "A peace conference in February 2027 without the groups that are fighting",
+        "New rounds of conscription, taken from homes and checkpoints",
+        "Another jump in fuel and rice prices",
+        "An air strike that kills many civilians"
+      ],
+      "restraints": [
+        "Exhaustion after more than 100,000 deaths",
+        "Chinese and Thai pressure for talks",
+        "The Steering Council’s offer of a negotiated solution",
+        "The flight of young men, which starves both sides of recruits"
+      ],
+      "settlement": "The army leaves parliament in stages and accepts an elected commander-in-chief; resistance units join a federal force; a new constitution is written with the states.",
+      "rupture": "No side can win the centre. Townships in Sagaing and Magway are run by rival units, and the country has two or more governments for a generation.",
+      "share": 0.36,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.35,
+            "campaign": 0.2,
+            "bargain": 0.2,
+            "fight": 0.25
+          },
+          "high": {
+            "fight": 0.5,
+            "repress": 0.35,
+            "bargain": 0.1,
+            "arm": 0.05
+          },
+          "because": "It has answered every mass movement since 1962 with force, and every period of weakness with an election or a ceasefire it controls. It bombed through its own ceasefire after the 2025 earthquake."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.25,
+            "bargain": 0.2,
+            "protest": 0.15,
+            "fight": 0.25,
+            "split": 0.1,
+            "arm": 0.05
+          },
+          "high": {
+            "fight": 0.5,
+            "arm": 0.2,
+            "split": 0.15,
+            "protest": 0.05,
+            "bargain": 0.1
+          },
+          "because": "It began with strikes and marches in 2021 and took up arms after they were shot down. In 2026 it said it was open to talks, while some of its units fought each other."
+        }
+      ],
+      "sources": [
+        28,
+        0,
+        4,
+        2,
+        6,
+        3,
+        21,
+        45,
+        54
+      ]
+    },
+    {
+      "id": "MMR:arakan",
+      "title": "Who rules Rakhine",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The army and the presidency",
+          "actors": [
+            "MMR:army",
+            "MMR:presidency"
+          ]
+        },
+        {
+          "name": "The United League of Arakan and Arakan Army",
+          "actors": [
+            "MMR:aa"
+          ]
+        }
+      ],
+      "about": "The Arakan Army has taken most of a coast that was a separate kingdom until 1785, and now governs it, with courts, clinics and a draft. The army keeps the capital Sittwe and the oil and gas port of Kyaukphyu, blockades the rest and bombs it; an air strike on a market at Kyauktaw killed about fifty people in September 2026. Whoever wins the two towns holds China’s pipelines and India’s port.",
+      "regions": [
+        "Rakhine",
+        "Chin (Paletwa)",
+        "western Magway",
+        "Ayeyarwady"
+      ],
+      "since": 2009,
+      "rung": 5,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Government of China",
+          "iso3": "CHN",
+          "side": 0,
+          "how": "Backs the government in Naypyidaw while keeping its port and pipelines safe through its own talks with the Arakan Army",
+          "source": 27
+        },
+        {
+          "who": "Chinese suppliers",
+          "iso3": "CHN",
+          "side": 1,
+          "how": "Reported in 2022 to pay for most of its weapons; the group has relied less on China since 2025",
+          "source": 14
+        },
+        {
+          "who": "Kachin Independence Army",
+          "iso3": null,
+          "side": 1,
+          "how": "Trained its first soldiers and hosted its first headquarters",
+          "source": 14
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2019,
+          "what": "Attacks on four police posts opened a two-year war in northern Rakhine",
+          "source": 14
+        },
+        {
+          "year": 2022,
+          "what": "A second truce was made, reportedly for humanitarian reasons, and lasted a year",
+          "source": 14
+        },
+        {
+          "year": 2023,
+          "what": "The Arakan Army broke the truce alongside Operation 1027 and took most of the state",
+          "source": 14
+        },
+        {
+          "year": 2026,
+          "what": "The army’s Operation 4926 gained little ground in its first three months",
+          "source": 56
+        }
+      ],
+      "triggers": [
+        "An assault on Sittwe or Kyaukphyu",
+        "The commander’s deadline of the end of 2027",
+        "A tighter blockade in a hungry season",
+        "Damage to the Chinese pipelines"
+      ],
+      "restraints": [
+        "China’s wish to protect its port",
+        "More than two million people at risk of hunger",
+        "The Arakan Army’s lack of aircraft and of a navy",
+        "Its need for trade with Bangladesh and India"
+      ],
+      "settlement": "Rakhine keeps its own government, police and share of port revenue under a loose union, and the army keeps a token presence at sea.",
+      "rupture": "Sittwe falls, the Arakan People’s Revolutionary Government acts as a state, and its neighbours deal with it without asking Naypyidaw.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "fight": 0.4,
+            "repress": 0.3,
+            "bargain": 0.25,
+            "arm": 0.05
+          },
+          "high": {
+            "fight": 0.7,
+            "repress": 0.2,
+            "bargain": 0.05,
+            "arm": 0.05
+          },
+          "because": "It accepted truces in 2020 and 2022 when it was needed elsewhere. Otherwise it has answered losses with blockade and air strikes."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.25,
+            "campaign": 0.2,
+            "bargain": 0.25,
+            "fight": 0.3
+          },
+          "high": {
+            "fight": 0.7,
+            "arm": 0.2,
+            "bargain": 0.1
+          },
+          "because": "It uses truces to build an administration and recruit, by conscription since 2025, then attacks when the army is busy, as in November 2023."
+        }
+      ],
+      "sources": [
+        14,
+        27,
+        5,
+        0,
+        40,
+        56,
+        45
+      ]
+    },
+    {
+      "id": "MMR:kachin",
+      "title": "Kachin self-rule, jade and rare earths",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The army and the presidency",
+          "actors": [
+            "MMR:army",
+            "MMR:presidency"
+          ]
+        },
+        {
+          "name": "The Kachin Independence Organisation and its PDF allies",
+          "actors": [
+            "MMR:kio",
+            "MMR:pdf"
+          ]
+        }
+      ],
+      "about": "The Kachin organisation has fought for self-rule since 1961. It now holds the rare earth mines near the Chinese border, which supply Chinese industry, and, by one account, most of the jade mines of Hpakant. The army wants the mines back and means to restart the Myitsone dam in the same state. The organisation rejects both, and will not talk without its allies.",
+      "regions": [
+        "Kachin",
+        "northern Sagaing",
+        "northern Shan"
+      ],
+      "since": 1961,
+      "rung": 4,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Government of China",
+          "iso3": "CHN",
+          "side": 0,
+          "how": "Closes border gates and stops trade to push the Kachin side towards a ceasefire",
+          "source": 15
+        },
+        {
+          "who": "Shanni Nationalities Army",
+          "iso3": null,
+          "side": 0,
+          "how": "Fights beside the army around Banmauk",
+          "source": 0
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1968,
+          "what": "Two commanders broke away and sided with the communists, and the Kachin army fought them as well as the government",
+          "source": 15
+        },
+        {
+          "year": 2016,
+          "what": "Having refused the national ceasefire, the KIA and three other groups formed the Northern Alliance",
+          "source": 0
+        },
+        {
+          "year": 2024,
+          "what": "It seized Chipwi and Hsawlaw and beat the army’s allied border guards",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "It broke up an army convoy of boats sent to relieve Bhamo",
+          "source": 5
+        }
+      ],
+      "triggers": [
+        "Work crews arriving at Myitsone",
+        "The fall or relief of Bhamo",
+        "An army push on Hpakant or the rare earth mines",
+        "A long closure of the Chinese border"
+      ],
+      "restraints": [
+        "Dependence on Chinese border trade and fuel",
+        "China’s need for the minerals to keep flowing",
+        "The army’s stretched supply lines on the river"
+      ],
+      "settlement": "A ceasefire guaranteed by Beijing leaves the Kachin organisation in charge of its districts, with mining revenue shared by a written formula.",
+      "rupture": "The army and the Kachin side fight mine by mine, and buyers pay whoever holds the road that month.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.3,
+            "fight": 0.4,
+            "repress": 0.25,
+            "campaign": 0.05
+          },
+          "high": {
+            "fight": 0.7,
+            "repress": 0.2,
+            "bargain": 0.1
+          },
+          "because": "It offers talks one group at a time and sends new columns to Bhamo between the offers."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.25,
+            "arm": 0.3,
+            "fight": 0.35,
+            "campaign": 0.1
+          },
+          "high": {
+            "fight": 0.65,
+            "arm": 0.25,
+            "bargain": 0.1
+          },
+          "because": "It has kept fighting and training other groups in spite of Chinese trade closures, and rejected talks in February and October 2026."
+        }
+      ],
+      "sources": [
+        15,
+        5,
+        2,
+        4,
+        0,
+        24
+      ]
+    },
+    {
+      "id": "MMR:south-east",
+      "title": "The Karen and Karenni hills against Naypyidaw",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The army, the presidency and the Pa-O organisation",
+          "actors": [
+            "MMR:army",
+            "MMR:presidency",
+            "MMR:pao"
+          ]
+        },
+        {
+          "name": "The Karen National Union and the Karenni council",
+          "actors": [
+            "MMR:knu",
+            "MMR:karenni",
+            "MMR:pdf"
+          ]
+        },
+        {
+          "name": "The Karen National Army",
+          "actors": [
+            "MMR:kna"
+          ]
+        }
+      ],
+      "about": "The Karen war began in 1949 and is one of the longest in the world. The Karen National Union holds much of the Thai border; next door a Karenni council governs what the army has not retaken. The Pa-O organisation, which runs a zone of its own beside theirs, fights on the army’s side. The army is reopening the highway to Thailand and pushing towards the port site of Dawei. A third force, which left the army’s payroll, sits on the main crossing and says it will fight for neither.",
+      "regions": [
+        "Karen",
+        "Karenni",
+        "Mon",
+        "Tanintharyi",
+        "southern Shan"
+      ],
+      "since": 1949,
+      "rung": 4,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Government of Russia",
+          "iso3": "RUS",
+          "side": 0,
+          "how": "Signed for a power plant at Dawei, where the army then promised to clear the area",
+          "source": 4
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1995,
+          "what": "Buddhist soldiers left the Karen army, and with their help the army took its headquarters at Manerplaw",
+          "source": 18
+        },
+        {
+          "year": 2021,
+          "what": "The Karen army overran a base near the Thai border and was bombed in return",
+          "source": 16
+        },
+        {
+          "year": 2024,
+          "what": "Myawaddy, the main trade crossing, was besieged, and the border guards helped the army back in",
+          "source": 18
+        },
+        {
+          "year": 2025,
+          "what": "The government declared the Karen National Union a terrorist group",
+          "source": 16
+        }
+      ],
+      "triggers": [
+        "A drive to clear the Dawei zone",
+        "An attack on Shwe Kokko",
+        "Shells or refugees crossing into Thailand",
+        "Separate deals that split the two allies"
+      ],
+      "restraints": [
+        "Thailand’s wish for a quiet border and open trade",
+        "War weariness after three generations",
+        "The road trade, on which all sides levy tolls"
+      ],
+      "settlement": "Karen and Karenni states with their own police and schools inside a federation, and the armed groups folded into a border force.",
+      "rupture": "The hills break up into toll zones, each with an army and a bridge to Thailand.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "fight": 0.4,
+            "bargain": 0.25,
+            "repress": 0.35
+          },
+          "high": {
+            "fight": 0.65,
+            "repress": 0.3,
+            "bargain": 0.05
+          },
+          "because": "It has made separate peaces with splinters since 1995 and used them against the rest; in 2025 it banned the Karen National Union."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.25,
+            "campaign": 0.2,
+            "arm": 0.2,
+            "fight": 0.35
+          },
+          "high": {
+            "fight": 0.65,
+            "arm": 0.25,
+            "bargain": 0.1
+          },
+          "because": "The Karen National Union signed the ceasefire of 2015 and went back to war after the 2021 coup."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.6,
+            "arm": 0.25,
+            "campaign": 0.15
+          },
+          "high": {
+            "bargain": 0.35,
+            "arm": 0.3,
+            "fight": 0.2,
+            "split": 0.15
+          },
+          "because": "It has changed camp in 1994, 2009 and 2024, each time to keep its ground and its income."
+        }
+      ],
+      "sources": [
+        16,
+        18,
+        17,
+        0,
+        4,
+        30,
+        51,
+        45
+      ]
+    },
+    {
+      "id": "MMR:rohingya",
+      "title": "Whether the Rohingya may come home",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The army and the presidency",
+          "actors": [
+            "MMR:army",
+            "MMR:presidency"
+          ]
+        },
+        {
+          "name": "The United League of Arakan and Arakan Army",
+          "actors": [
+            "MMR:aa"
+          ]
+        },
+        {
+          "name": "The Arakan Rohingya National Council",
+          "actors": [
+            "MMR:rohingya-council"
+          ]
+        },
+        {
+          "name": "Rohingya armed groups",
+          "actors": [
+            "MMR:rohingya-armed"
+          ]
+        }
+      ],
+      "about": "In November 2026 the International Court of Justice held Myanmar responsible for genocide in the army’s campaign of 2017, which drove some 700,000 Rohingya into Bangladesh, and ordered it to let them return and make reparation. Most of the land they left is now held by the Arakan Army, which like the government avoids the name Rohingya. Neither recognises them as citizens. Small armed groups recruit in the camps.",
+      "regions": [
+        "northern Rakhine",
+        "Cox’s Bazar (Bangladesh)"
+      ],
+      "since": 1948,
+      "rung": 4,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Myanmar’s military",
+          "iso3": null,
+          "side": 3,
+          "how": "Supports the armed groups against the Arakan Army, according to ACLED",
+          "source": 40
+        },
+        {
+          "who": "Government of The Gambia",
+          "iso3": "GMB",
+          "side": 2,
+          "how": "Brought and won the case at the world court",
+          "source": 11
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2012,
+          "what": "Two waves of violence between Rakhine and Rohingya neighbours killed at least 168 people and drove some 100,000 from their homes",
+          "source": 53
+        },
+        {
+          "year": 2017,
+          "what": "The army’s campaign killed about 10,000 people by the court’s estimate and emptied hundreds of villages",
+          "source": 11
+        },
+        {
+          "year": 2019,
+          "what": "Attempts at an organised return failed: the refugees refused to go, for fear of persecution",
+          "source": 38
+        },
+        {
+          "year": 2024,
+          "what": "Rohingya fleeing Maungdaw were killed in attacks that witnesses attribute to the Arakan Army, which denies it",
+          "source": 14
+        }
+      ],
+      "triggers": [
+        "A forced return from Bangladesh",
+        "Further cuts to food aid in the camps",
+        "Raids across the Naf river",
+        "The report on reparations that Myanmar owes the court within two years",
+        "Calls to violence online, which UN investigators say have grown since the ruling"
+      ],
+      "restraints": [
+        "The court’s ruling and the attention it brings",
+        "The Arakan Army’s wish for recognition abroad",
+        "Bangladesh’s contacts with the Arakan Army"
+      ],
+      "settlement": "Citizenship papers and land titles are issued by whoever governs Rakhine, under outside monitors, and families return village by village.",
+      "rupture": "Northern Rakhine is settled by others, the camps become permanent, and armed groups raid across the river.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.4,
+            "repress": 0.4,
+            "bargain": 0.2
+          },
+          "high": {
+            "repress": 0.6,
+            "arm": 0.2,
+            "fight": 0.2
+          },
+          "because": "It told the court its operations were counter-insurgency. It has since recruited and armed Rohingya to fight the Arakan Army."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.4,
+            "repress": 0.35,
+            "bargain": 0.25
+          },
+          "high": {
+            "fight": 0.4,
+            "repress": 0.45,
+            "bargain": 0.15
+          },
+          "because": "It says Muslim residents live better under its rule, denies the killings of 2024, and fights the armed groups on the border."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.7,
+            "bargain": 0.2,
+            "protest": 0.1
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.35,
+            "bargain": 0.15
+          },
+          "because": "It works through evidence, courts and foreign parliaments; people in the camps hold rallies on each anniversary."
+        },
+        {
+          "side": 3,
+          "low": {
+            "arm": 0.6,
+            "campaign": 0.2,
+            "split": 0.2
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.25,
+            "split": 0.15
+          },
+          "because": "The army named ARSA as the target of its campaign in 2017. The groups recruit in the camps and now clash with the Arakan Army on the border."
+        }
+      ],
+      "sources": [
+        11,
+        12,
+        14,
+        27,
+        40,
+        38,
+        53,
+        54
+      ]
+    },
+    {
+      "id": "MMR:shan-road",
+      "title": "Rival armies on the road to China",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The army and the presidency",
+          "actors": [
+            "MMR:army",
+            "MMR:presidency"
+          ]
+        },
+        {
+          "name": "The Kokang army (MNDAA)",
+          "actors": [
+            "MMR:mndaa"
+          ]
+        },
+        {
+          "name": "The Ta’ang National Liberation Army",
+          "actors": [
+            "MMR:tnla"
+          ]
+        },
+        {
+          "name": "The United Wa State Party and Army",
+          "actors": [
+            "MMR:uwsa"
+          ]
+        },
+        {
+          "name": "The Shan State armies",
+          "actors": [
+            "MMR:shan-armies"
+          ]
+        }
+      ],
+      "about": "The highway from Mandalay to Muse carries the land trade with China, and rival armies live off it. The offensive of 2023 took it from the government. Chinese mediation then gave Lashio back, silenced the guns and set the victors against each other: in March 2026 the Kokang army took Kutkai from the Ta’ang army after a dispute over security cameras. Two Shan armies hold ground to the south, keep their ceasefires and quarrel with their neighbours. The Wa army, the largest, watches and is not attacked.",
+      "regions": [
+        "northern Shan",
+        "eastern Shan",
+        "Mogok"
+      ],
+      "since": 1989,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Government of China",
+          "iso3": "CHN",
+          "side": 1,
+          "how": "Prefers the Kokang army as guardian of the road and told other groups not to step in at Kutkai",
+          "source": 20
+        },
+        {
+          "who": "Government of China",
+          "iso3": "CHN",
+          "side": 0,
+          "how": "Hosts the talks and vouches for the ceasefires in the north",
+          "source": 22
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1989,
+          "what": "Wa soldiers mutinied against the Communist Party of Burma and signed a ceasefire that still holds",
+          "source": 19
+        },
+        {
+          "year": 2015,
+          "what": "Fighting in Kokang sent 40,000 to 50,000 people towards China",
+          "source": 28
+        },
+        {
+          "year": 2023,
+          "what": "Operation 1027 took Laukkai and then a string of towns from the army",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "The Kokang army drove the Ta’ang army out of Kutkai",
+          "source": 20
+        }
+      ],
+      "triggers": [
+        "A dispute over toll gates at Muse or Namhkan",
+        "The army testing a ceasefire line",
+        "A change of mind in Beijing",
+        "Mining rights around Mogok"
+      ],
+      "restraints": [
+        "Chinese control of the border gates",
+        "Ceasefires that pay everyone who keeps them",
+        "The Wa army’s weight"
+      ],
+      "settlement": "Self-administered zones are drawn again to match who holds what, with elections, schools and trade under each flag.",
+      "rupture": "The Kokang and Ta’ang armies fight for the highway while the army waits to deal with the survivor.",
+      "share": 0.09,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.65,
+            "campaign": 0.15,
+            "repress": 0.1,
+            "fight": 0.1
+          },
+          "high": {
+            "fight": 0.45,
+            "bargain": 0.4,
+            "repress": 0.15
+          },
+          "because": "It prefers deals in the north to free troops for elsewhere, and took back what the Ta’ang army could not hold in 2025."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.55,
+            "arm": 0.25,
+            "campaign": 0.1,
+            "fight": 0.1
+          },
+          "high": {
+            "fight": 0.5,
+            "bargain": 0.3,
+            "arm": 0.2
+          },
+          "because": "It gave up Lashio when Beijing insisted, then used drones and hundreds of men to take Kutkai from an ally."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.55,
+            "arm": 0.3,
+            "campaign": 0.15
+          },
+          "high": {
+            "fight": 0.4,
+            "bargain": 0.35,
+            "arm": 0.25
+          },
+          "because": "It signed when its ammunition ran out in October 2025 and gave ground again in 2026."
+        },
+        {
+          "side": 3,
+          "low": {
+            "bargain": 0.8,
+            "arm": 0.2
+          },
+          "high": {
+            "bargain": 0.6,
+            "arm": 0.35,
+            "fight": 0.05
+          },
+          "because": "It has avoided war with the government since 1989, and arms or abandons its neighbours as suits it and China."
+        },
+        {
+          "side": 4,
+          "low": {
+            "bargain": 0.6,
+            "arm": 0.2,
+            "campaign": 0.15,
+            "split": 0.05
+          },
+          "high": {
+            "fight": 0.35,
+            "bargain": 0.35,
+            "arm": 0.25,
+            "split": 0.05
+          },
+          "because": "Both signed ceasefires and have been attacked in spite of them, without going back to open war. The northern army once announced that it would join the revolution, and withdrew the statement two days later."
+        }
+      ],
+      "sources": [
+        20,
+        0,
+        19,
+        22,
+        40,
+        23,
+        49,
+        50,
+        45
+      ]
+    },
+    {
+      "id": "MMR:borderlands",
+      "title": "Scams, drugs and mines beyond any law",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "The scam operators and the Karen National Army",
+          "actors": [
+            "MMR:scam",
+            "MMR:kna"
+          ]
+        },
+        {
+          "name": "The army and the presidency",
+          "actors": [
+            "MMR:army",
+            "MMR:presidency"
+          ]
+        }
+      ],
+      "about": "War has left the borders to whoever can protect a business. Compounds on the Thai frontier cheat people across the world with trafficked labour. Poppy fields in 2026 covered the largest area since 2003. Armies on every side live partly from mines, tolls and drugs, so peace would cost many commanders their income. The government raids some compounds and accuses its enemies of owning them; investigators say the operators are often warned and open again deeper in the forest.",
+      "regions": [
+        "Myawaddy",
+        "eastern Shan",
+        "northern Shan",
+        "Kachin"
+      ],
+      "since": 2017,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Chinese criminal networks",
+          "iso3": null,
+          "side": 0,
+          "how": "Money and managers for the compounds; Beijing disowns them and has one founder on trial",
+          "source": 42
+        },
+        {
+          "who": "Governments of Thailand and China",
+          "iso3": null,
+          "side": 1,
+          "how": "Cut power and fuel to the compounds in 2025 and took back suspects",
+          "source": 42
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "A tribunal stopped building at Shwe Kokko; the coup came months later",
+          "source": 42
+        },
+        {
+          "year": 2025,
+          "what": "Thailand cut electricity, and the army announced it had cleared KK Park",
+          "source": 41
+        },
+        {
+          "year": 2026,
+          "what": "The army bombed camps of the Karen National Army after ordering it out of Myawaddy",
+          "source": 18
+        }
+      ],
+      "triggers": [
+        "An assault on Shwe Kokko",
+        "A foreign strike or arrest against the compounds’ protectors",
+        "A quarrel over who taxes a mine or a gate"
+      ],
+      "restraints": [
+        "Every armed group profits from quiet trade",
+        "Chinese and Thai police pressure",
+        "Compounds can move faster than soldiers"
+      ],
+      "settlement": "Armed groups that close their compounds keep a legal border trade, with foreign police inside.",
+      "rupture": "The compounds hire their own armies, and stretches of the border answer to companies.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "arm": 0.25,
+            "split": 0.15
+          },
+          "high": {
+            "bargain": 0.35,
+            "arm": 0.3,
+            "split": 0.2,
+            "fight": 0.15
+          },
+          "because": "Under pressure in 2025 the compounds handed over some workers and moved; their protectors changed name and flag."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.4,
+            "bargain": 0.35,
+            "repress": 0.25
+          },
+          "high": {
+            "repress": 0.55,
+            "fight": 0.25,
+            "campaign": 0.2
+          },
+          "because": "It raided KK Park in October 2025 and pulled down buildings at Shwe Kokko in 2026, after years of alliance with the force that sheltered both."
+        }
+      ],
+      "sources": [
+        2,
+        18,
+        41,
+        42,
+        25,
+        4,
+        58
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "BGD",
+      "fighter": "MMR:aa",
+      "about": "More than a million Rohingya refugees wait in Bangladesh, whose neighbour across the border is now the Arakan Army rather than the state. St Martin’s Island and the sea around it are older quarrels.",
+      "rung": 3,
+      "trend": "steady",
+      "source": 38
+    },
+    {
+      "iso3": "THA",
+      "about": "Fighting, refugees and scam compounds press on the Thai border, but Bangkok has chosen to bring Naypyidaw back into ASEAN.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 6
+    },
+    {
+      "iso3": "CHN",
+      "about": "Beijing shields the government and also deals with the armies along its border. It opens and closes the gates to get its way over ceasefires, rare earths and the Myitsone dam.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 2
+    },
+    {
+      "iso3": "IND",
+      "about": "India deals with Naypyidaw, but its unfinished road from Sittwe to Mizoram runs through Arakan Army territory and is taxed there.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 26
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.45,
+    "coup": 1.35,
+    "autocracy": 1.4,
+    "growth": 0.75,
+    "because": "The country is already at war on several fronts, with armed groups larger and better organised than in most poor countries, and has not had a year of full peace since 1948. The army has taken power by force in 1962, 1988 and 2021 and has twice set aside an election it lost, in 1990 and 2021. That raises all three risks. Conscription, emigration, inflation above 20% and import controls hold growth below that of its neighbours; gas, minerals and a place between China and India leave room to catch up once the fighting stops."
+  },
+  "economy": {
+    "engines": [
+      "Natural gas exports to Thailand and China",
+      "Tungsten, lead, rare earths, jade and rubies",
+      "Rice, beans and maize",
+      "Garment factories around Yangon",
+      "Money sent by workers in Thailand and Malaysia",
+      "Border trade with China and Thailand"
+    ],
+    "weakSpots": [
+      "War across most states and regions",
+      "Inflation above 20% a year and a falling kyat",
+      "Power cuts, with factories running at about 75% of capacity",
+      "The departure of young workers fleeing the draft",
+      "Import restrictions and unpredictable rules",
+      "Military spending that pushes the deficit to about 11.4 trillion kyats",
+      "Opium, scams and mines that pay for armies"
+    ]
+  },
+  "threads": [
+    {
+      "id": "MMR:conference",
+      "title": "A peace conference without the war",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "A national peace conference in Naypyidaw ended with an accord that the three largest armies in the field had not signed",
+      "aside": "The seating plan was praised as the most inclusive part of the document.",
+      "earliest": 2027,
+      "latest": 2029,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "coup",
+        "settlement"
+      ],
+      "today": "The government has called a Union Peace Conference for 12 February 2027. By mid-December it had not invited the Kachin and Arakan armies, which say they are open to talks but want attacks on civilians to end. The groups that came to talks by July 2026 were not fighting.",
+      "sources": [
+        3,
+        4,
+        5,
+        55
+      ]
+    },
+    {
+      "id": "MMR:sittwe",
+      "title": "Sittwe changes hands",
+      "kind": "conflict",
+      "tone": "neutral",
+      "headline": "The Arakan Army entered Sittwe, and the last navy ships left the harbour",
+      "aside": "Two countries had built ports on this coast to avoid depending on anyone, and both now needed the same signature.",
+      "earliest": 2027,
+      "latest": 2033,
+      "chance": 0.3,
+      "needs": [
+        "war"
+      ],
+      "stops": [
+        "settlement",
+        "peace"
+      ],
+      "today": "Sittwe and Kyaukphyu are the army’s last strongholds in Rakhine. The Arakan Army came within a mile of Sittwe in March 2026 and has promised to take the whole state by the end of 2027. In November the army said it had won back three villages 8 km from the town.",
+      "sources": [
+        14,
+        0,
+        5,
+        45
+      ]
+    },
+    {
+      "id": "MMR:shwe-kokko",
+      "title": "After the scam towers",
+      "kind": "society",
+      "tone": "good",
+      "headline": "A vocational college opened on the cleared ground at Shwe Kokko, once a city of online fraud",
+      "aside": "Its most popular course was computer security.",
+      "earliest": 2030,
+      "latest": 2046,
+      "chance": 0.18,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Shwe Kokko was sold as a $15 billion city for gamblers and became a centre of fraud. The government said in June 2026 that 63 buildings had been demolished and 14 more would follow. Researchers say that the trade is moving to smaller sites rather than ending.",
+      "sources": [
+        42,
+        2,
+        58
+      ]
+    },
+    {
+      "id": "MMR:yadana",
+      "title": "Yadana runs dry",
+      "kind": "energy",
+      "tone": "bad",
+      "headline": "The Yadana gas field was shut, and Yangon’s evening power cuts grew longer",
+      "aside": "The pipeline to Thailand remained in excellent condition.",
+      "earliest": 2029,
+      "latest": 2040,
+      "chance": 0.65,
+      "needs": [],
+      "stops": [],
+      "today": "Yadana, offshore, has produced since 1998 and was expected to last some 30 years or more. It fires about half of Yangon’s electricity and sends gas by pipeline to Thailand. The World Bank already counts power cuts among the things that hold factories back.",
+      "sources": [
+        48,
+        36,
+        9,
+        8
+      ]
+    },
+    {
+      "id": "MMR:kaladan",
+      "title": "India’s back door opens",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Lorries ran from the port of Sittwe to Mizoram by river and road for the first time",
+      "aside": "The project had been due so often that the ribbon carried three earlier dates on the back.",
+      "earliest": 2028,
+      "latest": 2040,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "India runs the port at Sittwe and the river jetty at Paletwa. The road beyond lies in Arakan Army territory, taxed at its checkpoints, and its last stretch is unpaved. Opening is now promised for 2027.",
+      "sources": [
+        26,
+        27
+      ]
+    },
+    {
+      "id": "MMR:draft",
+      "title": "The end of the draft",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Parliament repealed the conscription law, and the queue at Yangon’s passport office shortened",
+      "aside": "The law had lain in a drawer for fourteen years before anyone used it. This time nobody trusted the drawer, and the text was shredded on television.",
+      "earliest": 2029,
+      "latest": 2045,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "Men of 18 to 35 have been drafted since 2024; estimates of the total reach about 120,000. An MP told parliament in July 2026 that youths were being taken from streets and homes to fill weekly quotas.",
+      "sources": [
+        37,
+        0
+      ]
+    },
+    {
+      "id": "MMR:nld-ballot",
+      "title": "The banned party returns to the ballot",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A party of former National League for Democracy members stood in a general election and was allowed to win it",
+      "aside": "Its voters had now won four general elections, and been allowed to keep two of them.",
+      "earliest": 2030,
+      "latest": 2045,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [
+        "war",
+        "autocracy",
+        "coup"
+      ],
+      "today": "The League won 1990, 2015 and 2020. It has been dissolved, and its leaders were barred from the vote of 2025–26, in which the army’s party took 339 of 420 seats.",
+      "sources": [
+        2,
+        1,
+        28
+      ]
+    },
+    {
+      "id": "MMR:myitsone",
+      "title": "Myitsone",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The Myitsone dam began to turn, and the place where the Irrawaddy starts disappeared under water",
+      "aside": "It had been cancelled, suspended, reviewed and relaunched, and was by then the best documented hole in the country.",
+      "earliest": 2034,
+      "latest": 2052,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war",
+        "democracy"
+      ],
+      "today": "Suspended in 2011 after public anger, the $3.6 billion Chinese project was relaunched in mid-2026 with a target of about eight years. It would flood an area roughly the size of Singapore, in a state at war.",
+      "sources": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "MMR:muse-railway",
+      "title": "A railway to China",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "The first train left Mandalay for the Chinese border, on a line paid for with a loan of the same length",
+      "aside": "Four armies each ran a station on the way, and every ticket was checked four times. It was still quicker than the road.",
+      "earliest": 2038,
+      "latest": 2064,
+      "chance": 0.28,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "The 431 km Muse–Mandalay railway, priced at about $9 billion, is the largest work planned on China’s corridor to the sea. Today the parallel road passes between rival armies.",
+      "sources": [
+        29,
+        20
+      ]
+    },
+    {
+      "id": "MMR:rare-earth",
+      "title": "The pits above the N’Mai",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The rare earth mines near Pangwa were abandoned, and villages downstream were told not to drink from the river",
+      "aside": "Every party to the war had signed a concession. None had signed for the ponds.",
+      "earliest": 2034,
+      "latest": 2060,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "The mines around Pangwa pay the Kachin Independence Army and supply Chinese industry. The army wants them back, and ACLED expects the fight over mining revenue to grow.",
+      "sources": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "MMR:rohingya-return",
+      "title": "The road back to Maungdaw",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The hundred-thousandth Rohingya refugee crossed back into Rakhine with a paper that said citizen",
+      "aside": "The form had one page. It had taken decades to agree on, and the first copy is kept in the national museum.",
+      "earliest": 2033,
+      "latest": 2062,
+      "chance": 0.17,
+      "needs": [
+        "settlement"
+      ],
+      "stops": [
+        "war"
+      ],
+      "once": "return of the Rohingya",
+      "today": "The world court ordered Myanmar in November 2026 to allow a safe and voluntary return. More than a million Rohingya live in Bangladesh, and the Arakan Army, not the government, holds the land they left.",
+      "sources": [
+        11,
+        12,
+        27
+      ]
+    },
+    {
+      "id": "MMR:federal",
+      "title": "A second union",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Myanmar adopted a federal constitution without seats reserved for the army",
+      "aside": "The charter it replaced had been approved, officially, by 92.4% of voters in the week of a cyclone.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.3,
+      "needs": [
+        "settlement"
+      ],
+      "stops": [
+        "coup",
+        "autocracy"
+      ],
+      "today": "The 2008 constitution gives the army a quarter of parliament and a veto. The Steering Council formed in March 2026 wants it abolished; the government negotiates only within it.",
+      "sources": [
+        10,
+        43,
+        1,
+        23
+      ]
+    },
+    {
+      "id": "MMR:arakan-status",
+      "title": "Arakan, in association",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Rakhine signed a treaty of association with the Union and opened its own customs house",
+      "aside": "The word confederation appeared in the Rakhine text, association in the Burmese, and partnership in the Chinese.",
+      "earliest": 2032,
+      "latest": 2064,
+      "chance": 0.3,
+      "needs": [
+        "settlement"
+      ],
+      "stops": [],
+      "today": "The Arakan Army’s stated aim is a confederate Rakhine that governs itself. It already runs courts, clinics and conscription in most of the state.",
+      "sources": [
+        14,
+        27
+      ]
+    },
+    {
+      "id": "MMR:karen-peace",
+      "title": "The end of the longest war",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The Karen National Liberation Army stood down, and the country’s longest war was declared over",
+      "aside": "The oldest veteran present had fought in it, as had her daughter and granddaughter; there were no speeches from ministers.",
+      "earliest": 2036,
+      "latest": 2066,
+      "chance": 0.33,
+      "needs": [
+        "settlement"
+      ],
+      "stops": [
+        "war"
+      ],
+      "quits": [
+        "MMR:knu"
+      ],
+      "today": "The Karen National Union has fought the centre since early 1949, with pauses. It signed the ceasefire of 2015, went back to war after the coup, and was banned as a terrorist group in 2025.",
+      "sources": [
+        16,
+        0
+      ]
+    },
+    {
+      "id": "MMR:asian-cup",
+      "title": "Back to the Asian Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Myanmar’s men qualified for the Asian Cup for the first time since they finished second to Iran",
+      "aside": "The federation sold commemorative shirts of the earlier side, whose players had last been asked for their opinion in black and white.",
+      "earliest": 2031,
+      "latest": 2060,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Asian Cup",
+      "today": "Myanmar reached the final group of the Asian Cup once, in 1968, and finished second. In November 2026 it ranked 159th in the world. Several players refused to represent it after the coup.",
+      "sources": [
+        35
+      ]
+    },
+    {
+      "id": "MMR:opium-fall",
+      "title": "The poppies go",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "The United Nations’ survey found fewer than 10,000 hectares of poppies in Myanmar and was discontinued",
+      "aside": "Coffee growers on the same slopes asked whether they might now have the helicopters.",
+      "earliest": 2042,
+      "latest": 2070,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "today": "Poppy fields covered 58,100 hectares in 2026, the most since 2003, and 89% of them were in Shan State. In the villages surveyed, 61% of households took part, up from 19% in 2019.",
+      "sources": [
+        25
+      ]
+    },
+    {
+      "id": "MMR:dolphin",
+      "title": "The river’s last dolphins",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "No dolphin was seen in the Irrawaddy for the fifth year running",
+      "aside": "The fishermen of Mingun kept tapping the sides of their boats for some years, out of habit.",
+      "earliest": 2035,
+      "latest": 2072,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "Some 58 to 72 dolphins remain in a 370 km stretch of the river above Mandalay, where they drive fish towards the nets of fishermen who call them. Most recorded deaths are drownings in fishing nets; electric fishing and dam building threaten them here too.",
+      "sources": [
+        31
+      ]
+    },
+    {
+      "id": "MMR:sagaing-fault",
+      "title": "The fault moves again",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The Sagaing fault broke once more and brought down much of Bago",
+      "aside": "Seismologists had marked the gaps in the fault in 2011. The building code cited their paper.",
+      "earliest": 2030,
+      "latest": 2100,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "The fault runs through or near Mandalay, Naypyidaw and Yangon. In March 2025 it tore for about 500 km and killed up to 5,352 people in Myanmar; the rupture stopped in northern Bago.",
+      "sources": [
+        32
+      ]
+    },
+    {
+      "id": "MMR:delta-salt",
+      "title": "Salt in the rice bowl",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Farmers in the outer Irrawaddy delta planted no monsoon rice, for the first time since the dykes were built",
+      "aside": "The embankments, begun in 1861, had been raised eleven times. The sea had needed to rise once.",
+      "earliest": 2062,
+      "latest": 2100,
+      "chance": 0.45,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The delta is the country’s main rice producer. Much of it lies about 3 metres above the sea, behind 1,300 km of embankments first built under British rule. The cyclone of 2008 crossed it in a night.",
+      "sources": [
+        33,
+        28
+      ]
+    },
+    {
+      "id": "MMR:capital",
+      "title": "Parliament moves out",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Parliament voted to return to Yangon and left Naypyidaw with its wide avenues",
+      "aside": "The move out had taken one order. The move back took nine committees, and gave the avenues the only traffic jam in their history.",
+      "earliest": 2050,
+      "latest": 2095,
+      "chance": 0.2,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy",
+        "war"
+      ],
+      "today": "The junta moved the capital from Yangon to a site near Pyinmana in November 2005 and named it the city of kings.",
+      "sources": [
+        28
+      ]
+    },
+    {
+      "id": "MMR:inle",
+      "title": "The lake that became a garden",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Boats could no longer cross Inle Lake in the dry season",
+      "aside": "The leg-rowers’ race went ahead on a canal, and the tomatoes were excellent.",
+      "earliest": 2055,
+      "latest": 2095,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "Inle’s open water shrank by about a third between 1935 and 2000 as floating tomato gardens spread and silt ran off the hills. In the dry season the lake is on average 2.1 metres deep.",
+      "sources": [
+        34
+      ]
+    },
+    {
+      "id": "MMR:mogok",
+      "title": "The last great ruby",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The Mogok mines closed as a business and reopened as a museum",
+      "aside": "Laboratories had long made better rubies. Nobody had ever fought over those.",
+      "earliest": 2065,
+      "latest": 2100,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "Myanmar is said to supply 90% of the world’s rubies, the finest from Mogok. The town passed from the army to the Ta’ang army, briefly to the resistance, and back to the army in January 2026.",
+      "sources": [
+        28,
+        0
+      ]
+    },
+    {
+      "id": "MMR:commander",
+      "title": "A commander from the hills",
+      "kind": "society",
+      "tone": "good",
+      "headline": "A Christian officer from Kachin State took command of the armed forces",
+      "aside": "The first man to hold the post had been a Karen, removed after thirteen months as the Karen war began. His portrait was found in a storeroom and hung beside the new one.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.22,
+      "needs": [
+        "democracy",
+        "settlement"
+      ],
+      "stops": [
+        "autocracy",
+        "coup"
+      ],
+      "today": "The first commander of independent Burma’s army, Smith Dun, was a Karen, removed in 1949 when the Karen war began. Today the army and government posts are all but closed to people who are not Buddhist, and many Kachin, Chin and Karen are Christian.",
+      "sources": [
+        28,
+        47
+      ]
+    },
+    {
+      "id": "MMR:memorial",
+      "title": "Three hundred and ninety-two villages",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "A memorial listing 392 villages opened outside Maungdaw, by order of a parliament in Myanmar",
+      "aside": "The names on it were supplied by the families, not by the state.",
+      "earliest": 2064,
+      "latest": 2100,
+      "chance": 0.2,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war",
+        "autocracy"
+      ],
+      "today": "The International Court of Justice found that all or parts of 392 Rohingya villages were burned in 2017. Myanmar must report within two years on how it will make reparation.",
+      "sources": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": "MMR:monasteries",
+      "title": "The monasteries take in the old",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "More people over seventy than novices were living in Myanmar’s monasteries",
+      "aside": "The alms round now included a stop at the pharmacy.",
+      "earliest": 2070,
+      "latest": 2100,
+      "chance": 0.4,
+      "needs": [
+        "ageing"
+      ],
+      "stops": [],
+      "today": "Myanmar has about 500,000 monks, and most Buddhist boys spend some time as novices. Births fell from 4.7 children per woman in 1983 to 2.23 in 2011.",
+      "sources": [
+        28
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Myanmar civil war (2021–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Myanmar_civil_war_(2021%E2%80%93present)&oldid=1392316781",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "2025–26 Myanmar general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025%E2%80%9326_Myanmar_general_election&oldid=1384761612",
+      "date": "2026-11-10"
+    },
+    {
+      "title": "New report highlights Myanmar’s consolidated military rule behind civilian façade (on a Crisis Group report)",
+      "publisher": "Democratic Voice of Burma",
+      "url": "https://english.dvb.no/new-report-on-myanmars-consolidated-military-rule-behind-civilian-facade/",
+      "date": "2026-06-07"
+    },
+    {
+      "title": "Myanmar’s military-backed government prepares new peace plan to engage rebels",
+      "publisher": "Reuters, via bdnews24",
+      "url": "https://bdnews24.com/neighbours/b25d0tqyxv",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Myanmar outlook: Fighting is set to intensify in the center of the country",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/report/myanmar-outlook-fighting-set-intensify-center-country",
+      "date": "2026-08"
+    },
+    {
+      "title": "New Five Point Consensus Should Give Myanmar’s Resistance a Seat at the Table",
+      "publisher": "Fulcrum, ISEAS – Yusof Ishak Institute",
+      "url": "https://fulcrum.sg/article/commentaries/new-five-point-consensus-should-give-myanmars-resistance-a-seat-at-the-table/",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Myanmar civil war nears a rare opening for talks as diplomacy gains ground",
+      "publisher": "Reuters, via New Straits Times",
+      "url": "https://www.nst.com.my/amp/world/region/2026/08/1504713/myanmar-civil-war-nears-rare-opening-talks-diplomacy-gains-ground",
+      "date": "2026-08"
+    },
+    {
+      "title": "Myanmar’s coup leader Min Aung Hlaing sworn in as president",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/4/10/myanmars-coup-leader-min-aung-hlaing-sworn-in-as-president",
+      "date": "2026-04-10"
+    },
+    {
+      "title": "World Bank downgrades forecast as war and inflation drag on Myanmar’s fragile economy",
+      "publisher": "BNN Bloomberg",
+      "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/08/world-bank-downgrades-forecast-as-war-and-inflation-drag-on-myanmars-fragile-economy/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Myanmar’s Economy shows tentative stabilization, but fuel shock intensifies pressures",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/06/16/myanmar-s-economy-shows-tentative-stabilization-but-fuel-shock-intensifies-pressures",
+      "date": "2026-06-16"
+    },
+    {
+      "title": "Announcement by the Steering Council for the Emergence of a Federal Democratic Union (SCEF)",
+      "publisher": "Progressive Voice",
+      "url": "https://progressivevoicemyanmar.org/2026/03/30/announcement-by-the-steering-council-for-the-emergence-of-a-federal-democratic-union-scef",
+      "date": "2026-03-30"
+    },
+    {
+      "title": "The U.N.’s top court rules Myanmar committed genocide against the Rohingya",
+      "publisher": "NPR, via OPB",
+      "url": "https://www.opb.org/article/2026/11/19/top-u-n-court-rules-myanmar-committed-genocide-against-rohingya/",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "What the ICJ genocide ruling means for the Rohingya people",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/19/what-the-icj-ruling-means-for-the-rohingya",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Myanmar junta says Suu Kyi moved to house arrest, doubts linger",
+      "publisher": "NPR",
+      "url": "https://www.npr.org/2026/04/30/g-s1-119543/myanmar-junta-says-suu-kyi-moved-to-house-arrest-doubts-linger",
+      "date": "2026-04-30"
+    },
+    {
+      "title": "Arakan Army",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arakan_Army&oldid=1391207632",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Kachin Independence Army",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kachin_Independence_Army&oldid=1391344270",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Karen National Union",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Karen_National_Union&oldid=1390767484",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Karenni State Interim Executive Council",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Karenni_State_Interim_Executive_Council&oldid=1380747326",
+      "date": "2026-10-17"
+    },
+    {
+      "title": "Karen National Army",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Karen_National_Army&oldid=1385215549",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "United Wa State Army",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=United_Wa_State_Army&oldid=1391475433",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "The recent territorial clashes within Myanmar’s Brotherhood Alliance signal a shift toward Beijing",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/report/recent-territorial-clashes-within-myanmars-brotherhood-alliance-signal-shift-toward-beijing",
+      "date": "2026-03"
+    },
+    {
+      "title": "People’s Defence Force (Myanmar)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=People's_Defence_Force_(Myanmar)&oldid=1391242165",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Special Envoy Deng Xijun Holds Talks with Secretary of Myanmar’s National Solidarity and Peacemaking Negotiation Committee Min Naing",
+      "publisher": "Ministry of Foreign Affairs of China",
+      "url": "https://www.mfa.gov.cn/eng/gjhdq_665435/2675_665437/2747_663498/2749_663502/202612/t20261203_12072633.html",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Myanmar’s negotiation committee and ethnic armed organisation discuss election plans for Mongla Region",
+      "publisher": "Eleven Media, via The Star",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/04/myanmar039s-negotiation-committee-and-ethnic-armed-organisation-discuss-election-plans-for-mongla-region-in-myanmar039s-shan-state",
+      "date": "2026-11-04"
+    },
+    {
+      "title": "Myanmar set to restart $3.6bn China-backed dam project",
+      "publisher": "Reuters, via bdnews24",
+      "url": "https://bdnews24.com/asia-pacific/81b0a370662b",
+      "date": "2026-07-01"
+    },
+    {
+      "title": "Myanmar opium poppy cultivation reaches new high as production holds steady",
+      "publisher": "UNODC",
+      "url": "https://www.unodc.org/unodc/en/press/releases/2026/December/myanmar-opium-poppy-cultivation-reaches-new-high-as-production-holds-steady.html",
+      "date": "2026-12"
+    },
+    {
+      "title": "Kaladan Multi-Modal Transit Transport Project",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kaladan_Multi-Modal_Transit_Transport_Project&oldid=1388015562",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "China, India watch as Arakan Army advances on key western frontier",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/features/2025/8/23/china-india-watch-as-myanmar-rebels-advance-on-strategic-western-frontier",
+      "date": "2025-08-23"
+    },
+    {
+      "title": "Myanmar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Myanmar&oldid=1392123868",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "China–Myanmar Economic Corridor",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=China%E2%80%93Myanmar_Economic_Corridor&oldid=1389915992",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Dawei Port Project",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dawei_Port_Project&oldid=1391230008",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Irrawaddy dolphin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irrawaddy_dolphin&oldid=1390724985",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "2025 Myanmar earthquake",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025_Myanmar_earthquake&oldid=1391508548",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Irrawaddy Delta",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irrawaddy_Delta&oldid=1388430635",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Inle Lake",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inle_Lake&oldid=1391420228",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Myanmar national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Myanmar_national_football_team&oldid=1387776715",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Energy in Myanmar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Energy_in_Myanmar&oldid=1361848486",
+      "date": "2026-06-30"
+    },
+    {
+      "title": "Conscription in Myanmar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Conscription_in_Myanmar&oldid=1384753227",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Bangladesh–Myanmar relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bangladesh%E2%80%93Myanmar_relations&oldid=1381327103",
+      "date": "2026-10-21"
+    },
+    {
+      "title": "Patriotic Association of Myanmar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Patriotic_Association_of_Myanmar&oldid=1390236531",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Ahead of elections, Myanmar’s military capitalizes on foreign support to divide the resistance",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/report/ahead-elections-myanmars-military-capitalizes-foreign-support-divide-resistance",
+      "date": "2025-12"
+    },
+    {
+      "title": "KK Park",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=KK_Park&oldid=1389487917",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Shwe Kokko",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shwe_Kokko&oldid=1389841685",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Politics of Myanmar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Politics_of_Myanmar&oldid=1387938376",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Steering Council for the Emergence of a Federal Democratic Union is the way forward",
+      "publisher": "Democratic Voice of Burma",
+      "url": "https://english.dvb.no/steering-council-for-the-emergence-of-a-federal-democratic-union-is-myanmars-way-forward/",
+      "date": "2026-08-14"
+    },
+    {
+      "title": "Timeline of the Myanmar civil war (2021–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Timeline_of_the_Myanmar_civil_war_(2021%E2%80%93present)&oldid=1392790413",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 in Myanmar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Myanmar&oldid=1391706486",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Smith Dun",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Smith_Dun&oldid=1388292887",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Yadana gas field",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yadana_gas_field&oldid=1389668164",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Restoration Council of Shan State",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Restoration_Council_of_Shan_State&oldid=1390768954",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Shan State Army (SSPP)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shan_State_Army_(SSPP)&oldid=1369446035",
+      "date": "2026-08-15"
+    },
+    {
+      "title": "Pa-O National Organisation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pa-O_National_Organisation&oldid=1389011997",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Pa-O National Army",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pa-O_National_Army&oldid=1369409587",
+      "date": "2026-08-14"
+    },
+    {
+      "title": "2012 Rakhine State riots",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2012_Rakhine_State_riots&oldid=1388460025",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Military claims control over Chin State’s Kanpetlet amid fighting between regime and resistance",
+      "publisher": "Democratic Voice of Burma",
+      "url": "https://english.dvb.no/military-claims-control-over-chin-states-kanpetlet-amid-fighting-between-regime-and-resistance-forces/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Myanmar junta has yet to invite KIA, AA to planned February peace conference",
+      "publisher": "Myanmar Now",
+      "url": "https://myanmar-now.org/en/news/myanmar-junta-has-yet-to-invite-kia-aa-to-planned-february-peace-conference/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Three months into its all-out counteroffensive, the Myanmar junta makes little headway in Rakhine",
+      "publisher": "Myanmar Now",
+      "url": "https://myanmar-now.org/en/news/three-months-into-its-all-out-counteroffensive-the-myanmar-junta-makes-little-headway-in-rakhine/",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Myanmar junta counteroffensive pushes Karenni resistance into new phase of war",
+      "publisher": "Myanmar Now",
+      "url": "https://myanmar-now.org/en/news/myanmar-junta-counteroffensive-pushes-karenni-resistance-into-new-phase-of-war/",
+      "date": "2026-05-26"
+    },
+    {
+      "title": "Scam centres growing ‘exponentially’ despite Myanmar crackdown",
+      "publisher": "ABC, republished by the Democratic Voice of Burma",
+      "url": "https://english.dvb.no/scam-centres-growing-exponentially-despite-myanmar-crackdown/",
+      "date": "2026-07-22"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "A minority commander: the file said it “had never been tested”. The first commander of independent Burma’s army, Smith Dun, was a Karen; he was removed in 1949 as the Karen war began. Title, aside and today’s fact rewritten, source added.",
+      "The banned party’s return: “a first in the archive” was wrong, since its victory of 2015 was honoured. Aside rewritten.",
+      "Chin forces: the file stopped at the capture of Falam in 2025. The army retook Falam in April 2026 and Thantlang in July, and claimed Kanpetlet in December. The Chin forces were on no side of any divide and now stand with the resistance; Chin State added to that front.",
+      "Missing actors added: the two Shan State armies, with a side and a playbook on the road to China, and the Pa-O organisation, which governs three townships and fights beside the army in the south-east.",
+      "Yadana: no source said the gas was running out. Its article, now cited, gives a start in 1998, a life of over 30 years and about half of Yangon’s electricity.",
+      "PDF: fights “over tolls and drugs” were not in the sources; territory, charges of extortion and an oil field are.",
+      "Wa army: the 30,000 soldiers are an estimate of 2013, not of 2026, and the higher of two.",
+      "Kachin: a source credits the organisation with most of the Hpakant jade mines, not only the approaches to them.",
+      "Rohingya armed groups: “many of whom fear them” had no source; replaced by what other Rohingya say, and by the RSO’s denial that it fought beside the border guards.",
+      "The violence of 2012 in Rakhine: a vague line replaced by the toll and the number displaced.",
+      "Peace conference: date of 12 February 2027 added, and the fact that the Kachin and Arakan armies had not been invited by mid-December.",
+      "Events of 2026 missed: the ASEAN summit and the American talks, the seat at the United Nations, the release of the former president, Mawdaung, the wedding bombed at Mobye, the market bombed at Kyauktaw, three villages near Sittwe, hate speech since the court’s ruling, scam sites moving into the forest.",
+      "Chances lowered: conference 0.55, Sittwe 0.3, Shwe Kokko 0.18, railway 0.28, Asian Cup 0.45, Sagaing fault 0.3.",
+      "Asides rewritten: the draft, the railway, the capital."
+    ],
+    "unconfirmed": [
+      "Rakhine stays at war (5) because of the offensives of 2026 by land, sea and air. The conflict data used here put that front below the threshold of a war in 2023, 2024 and 2025; figures for 2026 are not out.",
+      "What the army and its opponents claim about towns and losses, Kanpetlet and the villages near Sittwe above all, comes from one side each time.",
+      "Sizes are estimates: the PDF’s 100,000 is of 2024, the army’s 120,000 counts draftees and not its strength, and the Arakan Army’s 40,000 regular troops are put above 50,000 elsewhere on the same page.",
+      "Whose side the Karen National Army is on: one page has it at war with the army since January 2026, another has troops under its command advancing with the army in August.",
+      "Whether the people Malaysia has sent back by ship since September 2026 are mostly Rohingya, as one page says, or of many origins, as the Democratic Voice of Burma reports. Left out.",
+      "The seat shares of the USDP and the army are computed: 339 and 166 of the 586 seats filled. The aims given to the Rohingya council and the Pa-O organisation are inferred from what they publish and do.",
+      "Two Myanmar Now articles are behind a paywall: only the title and the opening could be read. Web search ran out during the check, so late 2026 was checked on pages opened directly.",
+      "Links: all 59 addresses opened during the check. The machine’s connection was overloaded when the checker opened them together, so it reported time-outs that changed from run to run and no missing page; opened three at a time, 58 answered, and NPR, which does not answer the checker’s robot, opened with an ordinary request."
+    ]
+  }
+}

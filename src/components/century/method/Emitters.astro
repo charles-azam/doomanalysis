@@ -1,0 +1,36 @@
+---
+import published from '../../../data/century/emitters.json'
+import { behind, type Middle, type Range } from '../../../model/century/middle-file.ts'
+
+/** Carbon dioxide of the world and its largest emitters beside the two scenarios of the International Energy Agency, and how many futures meet the climate goals. */
+type Props = { middle: Middle; emitters: NonNullable<Middle['emitters']>; goals: NonNullable<Middle['goals']> }
+const { middle, emitters, goals } = Astro.props
+const billion = (value: number): string => (value / 1000).toFixed(1)
+/** The bars run from nothing to three times what the engine starts from. */
+const widest = 3
+const at = (value: number, now: number): string => `${Math.min(100, (100 * value) / (widest * now)).toFixed(1)}%`
+const rows = published.places.map((place, k) => {
+  const { now, years } = emitters[k]
+  return { ...place, start: now, cells: published.years.map((year, y) => { const [low, mid, high]: Range = years[y]; return { year: year, low: low, mid: mid, high: high, current: place.current[y], stated: place.stated[y] } }) }
+})
+const count = (year: number): string => behind({ middle: middle, year: year }).toLocaleString('en-US')
+const share = (value: number): string => (value === 0 ? 'none' : value < 0.01 ? 'fewer than 1%' : `${Math.round(100 * value)}%`)
+---
+
+<p class="small grey">Billion tonnes a year · bar: the middle and 80% range of {count(2050)} futures, against 2025 · <i class="o published" /> current policies, <i class="o published hollow" /> stated policies: <a class="source" href={published.source.url}>International Energy Agency</a>, 2026. The world’s total counts international ships and flights.</p>
+<div class="nations">
+  <div class="head"><span /><span><b>2025</b><small class="grey">start of the engine</small></span>{published.years.map((year) => <span><b>{year}</b><small class="ends grey" aria-hidden="true"><i>0</i><i>× {widest}</i></small></span>)}</div>
+  {rows.map((row, k) => (
+    <div class:list={['row', { first: k === 0 }]}>
+      <span class="name">{row.name}</span>
+      <span class="cell" data-title="2025"><span class="figures">{billion(row.start)}<em><i class="o published" />{billion(row.now)}</em></span></span>
+      {row.cells.map((cell) => (
+        <span class="cell" data-title={cell.year}>
+          <span class="figures" role="group" aria-label={`${cell.year}: the engine ${billion(cell.mid)}, 80% range ${billion(cell.low)} to ${billion(cell.high)}; the agency ${billion(cell.current)} with current policies, ${billion(cell.stated)} with stated policies`}>{billion(cell.mid)} ({billion(cell.low)}–{billion(cell.high)})<em><i class="o published" />{billion(cell.current)} <i class="o published hollow" />{billion(cell.stated)}</em></span>
+          <span class="bar" aria-hidden="true"><i class="line" style={`left:${at(cell.low, row.start)};width:calc(${at(cell.high, row.start)} - ${at(cell.low, row.start)})`} /><i class="o published" style={`left:${at(cell.current, row.start)}`} /><i class="o published hollow" style={`left:${at(cell.stated, row.start)}`} /><i class="o engine" style={`left:${at(cell.mid, row.start)}`} /></span>
+        </span>
+      ))}
+    </div>
+  ))}
+</div>
+<p class="goals">Of the {count(2100)} futures that reach 2100, {share(goals.carbon)} see a year under 1 billion tonnes, {share(goals.two)} end under 2 °C and {share(goals.half)} under 1.5 °C.</p>

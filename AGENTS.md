@@ -12,6 +12,14 @@ evidence, diagrams and tests. [The research index](research/README.md) links the
   Keep each industry on a single page. Provide alternative supply routes and explain how things work.
   Keep the overview compact, the detail close to the selected step and the sources visible.
   See [the production guide](research/methodology.md#adding-or-revising-one-route).
+- Century (`/century/`, added 23 December 2026) simulates 177 countries to 2100 and tells each run as a history written in 2100.
+  Statistics fitted on the record decide how often things happen, and accounting decides what is possible. Claude wrote the country files
+  and the sentences. What no record holds follows Claude’s readings in half of the centuries and panels of forecasters in the other half.
+  It uses no Jev. Read [the engine guide](research/century/engine.md) first.
+  Sides of a conflict are named organisations with sources, never a people or a faith. No jokes about victims, no living person in a future.
+  Hand-edited in `src/data/century/`: `countries/`, `telling/`, `books/`, `endings.json`, `rebels.json`, `claims.json`, `between.json`, `empires.json`, `famines.json`, `projections.json`, `emitters.json`, `film-lines.json`, `film-stops.json`
+  and `world/` but for `un-2000.json`, each with its sources. The other data files there come from scripts.
+  The forecasters’ figures are typed in `scripts/century/panels.ts`.
 - Futures stays at `/`. Its country comparison is `/country-futures/`. The published forecast uses Wikipedia
   and Jev through 2100. The forecast-specific instructions below apply to this model.
   The atlas and industry pages use separately cited research. Keep these out of Jev’s inputs.

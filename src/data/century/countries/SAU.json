@@ -1,0 +1,2247 @@
+{
+  "iso3": "SAU",
+  "name": "Saudi Arabia",
+  "asOf": "2026-12-23",
+  "summary": "Saudi Arabia ends 2026 under missile fire from Yemen, with its airports hit, its towers damaged and its budget in deficit. At home one line of the ruling family holds army, oil and pulpit, and the quarrels go on in courts, prisons and exile: Shia citizens of the east, silenced preachers, critics, and a workforce that is mostly foreign. The open questions are the next successions, the war in the south and what pays the bills after oil.",
+  "government": {
+    "system": "Absolute monarchy. The king appoints the government and all 150 members of an advisory assembly; the crown prince is prime minister and governs. Parties are banned and no national office is elected. The last municipal vote was in 2015",
+    "since": 1932,
+    "lastElection": null,
+    "nextElection": null,
+    "everyYears": null,
+    "rules": "SAU:crown"
+  },
+  "blocs": [
+    {
+      "actor": "SAU:crown",
+      "share": 1,
+      "year": 2026,
+      "source": 5
+    }
+  ],
+  "actors": [
+    {
+      "id": "SAU:crown",
+      "name": "The King and the Royal Court",
+      "short": "Royal Court",
+      "kind": "institution",
+      "base": "The House of Saud’s ruling line; it claims to speak for the whole kingdom and its two holy cities",
+      "aim": "Keep every large decision in the palace, remake the economy before oil fades, and pass the throne on in one line",
+      "status": "Salman is king. Crown Prince Mohammed bin Salman has been prime minister since 2022 and runs the government; his brothers hold defence and energy. No national office is elected.",
+      "since": 1932,
+      "weight": 10,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        5,
+        39,
+        0
+      ]
+    },
+    {
+      "id": "SAU:branches",
+      "name": "Set-aside branches of the House of Saud and the Allegiance Council",
+      "short": "Set-aside princes",
+      "kind": "institution",
+      "base": "Sons and grandsons of earlier kings and crown princes, and the 28-member council created in 2006 to approve successions",
+      "aim": "Keep rank, income and a say in who inherits",
+      "status": "Without a ministry of their own since the arrests of 2017. BTI finds that the crown prince no longer faces a rival branch.",
+      "since": 2006,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 28,
+        "unit": "members of the Allegiance Council when created",
+        "year": 2006,
+        "source": 20
+      },
+      "sources": [
+        20,
+        21,
+        5
+      ]
+    },
+    {
+      "id": "SAU:armed-forces",
+      "name": "Royal Saudi armed forces (Ministry of Defence)",
+      "short": "Armed forces",
+      "kind": "army",
+      "base": "Land, air, naval, air defence and missile forces, recruited among citizens and equipped mostly by the United States",
+      "aim": "Stop missiles and drones, hold the southern border and support the Yemeni government’s offensive",
+      "status": "At war with the Houthis since July 2026. The Mecca defence pact was invoked on 5 October: Pakistan has sent troops, Turkey limits itself to defensive and technical help. The commander of the coalition was replaced on 16 November. In December Washington approved the sale of a 12-billion-dollar missile warning system.",
+      "since": null,
+      "weight": 7,
+      "arms": 5,
+      "size": {
+        "value": 279000,
+        "unit": "active personnel",
+        "year": 2025,
+        "source": 25
+      },
+      "sources": [
+        25,
+        0,
+        4,
+        52
+      ]
+    },
+    {
+      "id": "SAU:guard",
+      "name": "Saudi Arabian National Guard",
+      "short": "National Guard",
+      "kind": "army",
+      "base": "Recruits from tribes loyal to the ruling family, with battalions led by local sheikhs",
+      "aim": "Protect the ruling family, the oil sites and the holy cities, and balance the regular army",
+      "status": "A ministry of its own that reports to the king. Its minister, Prince Mutaib, a son of the late King Abdullah, was removed and arrested in November 2017. One of its aviation brigades is listed among the units in the Yemen war.",
+      "since": 1956,
+      "weight": 5,
+      "arms": 4,
+      "size": {
+        "value": 125000,
+        "unit": "troops, tribal militia not counted (about)",
+        "year": 2013,
+        "source": 24
+      },
+      "sources": [
+        24,
+        21,
+        2
+      ]
+    },
+    {
+      "id": "SAU:security",
+      "name": "Presidency of State Security, Interior Ministry and the Specialized Criminal Court",
+      "short": "State security",
+      "kind": "institution",
+      "base": "Domestic intelligence, police and the court that tries terrorism cases",
+      "aim": "Prevent attacks and any organised dissent",
+      "status": "Amnesty counted 15 executions for terrorism-related offences in 2026, eight of them of Shia men. At least 213 people were executed for all offences by mid-November, after a record 356 in 2025.",
+      "since": null,
+      "weight": 7,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        7,
+        9,
+        19
+      ]
+    },
+    {
+      "id": "SAU:scholars",
+      "name": "Council of Senior Scholars",
+      "short": "Senior Scholars",
+      "kind": "religious body",
+      "base": "Clerics named and paid by the king; only Hanbali scholars until 2009, other Sunni schools since",
+      "aim": "Give religious sanction to state decisions and keep the right to issue fatwas inside the council",
+      "status": "Headed by Grand Mufti Saleh al-Fawzan since October 2025. In September 2026 the mufti called the defence of the holy mosques a noble duty.",
+      "since": 1972,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 21,
+        "unit": "members",
+        "year": 2024,
+        "source": 22
+      },
+      "sources": [
+        22,
+        13
+      ]
+    },
+    {
+      "id": "SAU:sahwa",
+      "name": "Sahwa (Islamic Awakening) preachers",
+      "short": "Sahwa preachers",
+      "kind": "movement",
+      "base": "Preachers and graduates shaped by both the Muslim Brotherhood and Saudi Salafism, strongest from the 1980s to 2017",
+      "aim": "A society ordered by religion, with clerics free to correct the ruler",
+      "status": "Silenced since the arrests of September 2017. Salman al-Odah, its best-known preacher, is still held and faces the death penalty; Safar al-Hawali, detained in 2018 after publishing a book critical of the ruling family, is still held too.",
+      "since": 1960,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        23,
+        6,
+        8,
+        60
+      ]
+    },
+    {
+      "id": "SAU:pif",
+      "name": "Public Investment Fund and its projects (Neom, Qiddiya, Red Sea)",
+      "short": "Public Investment Fund",
+      "kind": "institution",
+      "base": "The state’s investment arm, chaired by the crown prince, with more than 220 companies",
+      "aim": "Build industries that outlast oil and host Expo 2030 and the World Cup of 2034",
+      "status": "Its strategy for 2026–2030 puts returns before size. It says Neom is being phased, with The Line a lower priority; newspapers report that work on The Line and the Trojena ski resort has stopped, and the fund’s governor denies that anything was cancelled.",
+      "since": 1971,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 906,
+        "unit": "billion US dollars of assets",
+        "year": 2025,
+        "source": 16
+      },
+      "sources": [
+        16,
+        30,
+        50
+      ]
+    },
+    {
+      "id": "SAU:aramco",
+      "name": "Saudi Aramco",
+      "short": "Aramco",
+      "kind": "union or business",
+      "base": "The state oil company: about 82 percent held by the government and 16 percent by the investment fund and its subsidiary",
+      "aim": "Pump, refine and export through whichever coast is open",
+      "status": "Its refineries at Ras Tanura, Yanbu and Jizan and the East–West pipeline were attacked in 2026. Its Dhahran headquarters burned on 13 October, from a direct hit or from falling debris. Capacity is 12 million barrels a day.",
+      "since": 1933,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 76000,
+        "unit": "employees (more than)",
+        "year": 2026,
+        "source": 48
+      },
+      "sources": [
+        48,
+        0
+      ]
+    },
+    {
+      "id": "SAU:chambers",
+      "name": "Chambers of commerce and private employers",
+      "short": "Chambers of commerce",
+      "kind": "union or business",
+      "base": "Merchant families and contractors of Riyadh, Jeddah and Dammam",
+      "aim": "Keep state contracts and affordable labour while meeting quotas for hiring Saudis",
+      "status": "Heads of the chambers are the only elected figures with some influence, by BTI’s account. The wage at which a Saudi counts fully towards the hiring quota was raised in October 2026.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        5,
+        40
+      ]
+    },
+    {
+      "id": "SAU:shia-notables",
+      "name": "Shia clerics and notables of Qatif and al-Ahsa",
+      "short": "Shia notables",
+      "kind": "religious body",
+      "base": "Clerical and merchant families who claim to speak for Shia citizens of the Eastern Province before the state",
+      "aim": "Recognition of mosques and courts, jobs and pardons, obtained by petition",
+      "status": "Officially recognised Shia mosques exist only in Qatif and al-Ahsa. Checkpoints have eased and a Shia executive was named head of Neom in 2024.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        5,
+        18,
+        13
+      ]
+    },
+    {
+      "id": "SAU:qatif-networks",
+      "name": "Protest networks of Qatif and Awamiyah",
+      "short": "Qatif protest networks",
+      "kind": "movement",
+      "base": "Young activists who organised the marches of 2011–2012, and relatives of the prisoners",
+      "aim": "Release of the prisoners, an end to discrimination and to executions",
+      "status": "No street protest is tolerated and the last clashes were in early 2020. Fadel al-Safwani, an activist, and Jawad Qureiris were executed on 14 November 2026; the ministry accused them of joining a foreign group and firing on security men, monitors call the trial unfair.",
+      "since": 2011,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        19,
+        9,
+        7,
+        18
+      ]
+    },
+    {
+      "id": "SAU:ismaili",
+      "name": "Sulaymani Ismaili da‘wa of Najran",
+      "short": "Ismaili da‘wa, Najran",
+      "kind": "religious body",
+      "base": "The religious leadership at Khushaiwa, followed by most Ismailis of Najran province",
+      "aim": "Free worship, local posts and equal treatment in court",
+      "status": "Its province is under missile fire from Yemen. Human Rights Watch counted one Ismaili among 35 heads of department in Najran in 2008, its last count.",
+      "since": null,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        53,
+        12,
+        0
+      ]
+    },
+    {
+      "id": "SAU:jihadists",
+      "name": "Al-Qaeda in the Arabian Peninsula and Islamic State cells",
+      "short": "AQAP and IS cells",
+      "kind": "armed group",
+      "base": "Clandestine networks that claim to speak for a purer Islam against the monarchy; AQAP’s base is now in Yemen",
+      "aim": "Bring down the monarchy and expel Western forces",
+      "status": "The latest attacks found inside the kingdom are a failed assault on a security building at Zulfi in 2019 and a homemade bomb at a cemetery ceremony in Jeddah in 2020. AQAP holds ground in Yemen and is a party to the fighting there.",
+      "since": 2003,
+      "weight": 1,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        27,
+        2,
+        58,
+        59
+      ]
+    },
+    {
+      "id": "SAU:naas",
+      "name": "National Assembly Party (NAAS)",
+      "short": "NAAS",
+      "kind": "party",
+      "base": "Exiles, with headquarters in London; parties are banned at home",
+      "aim": "An elected parliament, independent courts and a constitution approved by the people",
+      "status": "Led from London since 2020. BTI describes it as largely without effect inside the kingdom.",
+      "since": 2020,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        26,
+        5
+      ]
+    },
+    {
+      "id": "SAU:monitors",
+      "name": "ALQST, ESOHR and released members of ACPRA",
+      "short": "Rights monitors",
+      "kind": "movement",
+      "base": "Lawyers and former prisoners who record arrests, trials and executions, mostly from Europe",
+      "aim": "Freedom for prisoners of opinion and an end to executions",
+      "status": "Accounts abroad are hidden inside the kingdom at Riyadh’s request, more than 300 of them by November 2026. Released members live under long travel bans.",
+      "since": null,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        11,
+        8,
+        6
+      ]
+    },
+    {
+      "id": "SAU:women",
+      "name": "Campaigners for women’s rights",
+      "short": "Women’s rights campaign",
+      "kind": "movement",
+      "base": "Women who campaigned for the right to drive and against male guardianship, and those who support them online",
+      "aim": "The same rights as men in marriage, custody, work and release from prison or shelter, without a guardian’s consent",
+      "status": "Many were arrested from May 2018, a month before women could drive. Several testified that they had been tortured, which the official commission denied. A decree of 2019 met part of their demands. Manahel al-Otaibi, arrested in 2022, is still in prison.",
+      "since": 2009,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        61,
+        62,
+        6
+      ]
+    },
+    {
+      "id": "SAU:claimants",
+      "name": "Online campaigns over jobs, benefits and bills",
+      "short": "Benefit claimants online",
+      "kind": "movement",
+      "base": "Jobseekers, pensioners and families on benefits who complain under shared hashtags, since no union may represent them",
+      "aim": "Public jobs, the old benefits and lower electricity bills",
+      "status": "Critics of the benefit reform of 2025 were fined and lost their accounts. On 25 October 2026 the king added 500 riyals a month for eligible employees, pensioners and families.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        40,
+        0,
+        15
+      ]
+    },
+    {
+      "id": "SAU:migrant-campaign",
+      "name": "International Trade Union Confederation and migrant workers’ campaigners",
+      "short": "Migrant labour campaign",
+      "kind": "union or business",
+      "base": "Foreign unions and informal site committees acting for about 14 million migrant workers, who may not form a union",
+      "aim": "Unpaid wages, the right to change employer and the end of sponsorship in practice",
+      "status": "The confederation filed a complaint at the ILO in June 2025. In ALQST’s survey of spring 2026 two thirds of the workers asked had gone months without pay.",
+      "since": 2025,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        8,
+        10
+      ]
+    },
+    {
+      "id": "SAU:huwaitat",
+      "name": "Families of al-Khuraybah who refuse eviction, and their campaigners",
+      "short": "Families of al-Khuraybah",
+      "kind": "community organisation",
+      "base": "Households of al-Khuraybah and nearby villages on the site of Neom, with spokespeople in exile",
+      "aim": "Stay on, or return to, the land cleared for Neom",
+      "status": "One man who filmed his refusal was killed in 2020. Three men were sentenced to death in October 2022 and lost their appeal in January 2023; three others were given 27 to 50 years. UN experts dispute the terrorism charges.",
+      "since": 2020,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        29,
+        30,
+        11,
+        5
+      ]
+    },
+    {
+      "id": "SAU:houthis",
+      "name": "Houthis (Ansar Allah)",
+      "short": "Houthis",
+      "kind": "foreign force",
+      "base": "The movement that governs Sanaa and northwestern Yemen, armed by Iran",
+      "aim": "End Saudi support for the Yemeni government and the closure of Sanaa airport, and deal with Riyadh directly; its leaders also invoke old Yemeni claims to Jizan, Asir and Najran",
+      "status": "Fires missiles and drones at the kingdom almost daily since July 2026: airports, refineries, power stations, towers in Riyadh. In September it took the coast along the Bab al-Mandab strait; in November it offered a truce through Oman, on its own terms.",
+      "since": 2009,
+      "weight": 4,
+      "arms": 4,
+      "size": null,
+      "sources": [
+        4,
+        1,
+        12,
+        2,
+        25,
+        55
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "SAU:succession",
+      "title": "The crown prince’s line and the set-aside princes",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The Royal Court and the forces that answer to it",
+          "actors": [
+            "SAU:crown",
+            "SAU:security",
+            "SAU:guard",
+            "SAU:armed-forces"
+          ]
+        },
+        {
+          "name": "Branches of the family removed from the line",
+          "actors": [
+            "SAU:branches"
+          ]
+        }
+      ],
+      "about": "For sixty years the crown passed between brothers and each branch kept a ministry. Two crown princes were removed in 2015 and 2017, then hundreds of princes, officers and businessmen were arrested and many gave up assets to be released. No rival branch is visible today. What is open is by which rule the crown will pass in this century, and whether the silence would survive a lost war or an empty treasury.",
+      "regions": [
+        "Riyadh",
+        "Jeddah"
+      ],
+      "since": 1964,
+      "rung": 0,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Houthis (Ansar Allah)",
+          "iso3": "YEM",
+          "side": 1,
+          "how": "A Houthi official said in 2026 that the group would back royals ready to replace the crown prince. No prince is known to have answered.",
+          "source": 14
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1964,
+          "what": "King Saud was forced out by his brothers after years of struggle with Crown Prince Faisal.",
+          "source": 20
+        },
+        {
+          "year": 2015,
+          "what": "Crown Prince Muqrin was replaced three months after his appointment; the Allegiance Council approved.",
+          "source": 20
+        },
+        {
+          "year": 2017,
+          "what": "Muhammad bin Nayef was removed as crown prince in June. In November princes, ministers and businessmen were arrested, 381 by the usual count, and the head of the National Guard lost his post.",
+          "source": 21
+        }
+      ],
+      "triggers": [
+        "A succession that the Allegiance Council is not asked to approve",
+        "A defeat in Yemen or a missile that empties Riyadh",
+        "Cuts to the stipends of the wider family",
+        "A dispute between the National Guard and the Defence Ministry"
+      ],
+      "restraints": [
+        "Army, Guard, police and oil income answer to one office",
+        "Princes who objected lost their posts, their fortunes or their freedom",
+        "The family’s shared interest in not being the last generation to rule"
+      ],
+      "settlement": "A written rule of succession, approved by the family council and published, with named roles for the other branches.",
+      "rupture": "At a succession, part of the Guard or the army refuses the oath and a rival prince is proclaimed in Riyadh or Jeddah.",
+      "share": 0.25,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.25,
+            "repress": 0.35
+          },
+          "high": {
+            "repress": 0.7,
+            "bargain": 0.25,
+            "campaign": 0.05
+          },
+          "because": "It paid for loyalty with posts and settlements, and in 2017 answered possible rivals with mass arrests rather than talks."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.85,
+            "split": 0.1,
+            "campaign": 0.05
+          },
+          "high": {
+            "bargain": 0.5,
+            "split": 0.38,
+            "campaign": 0.07,
+            "arm": 0.05
+          },
+          "because": "Those arrested in 2017 mostly signed settlements and kept silent; in 1964 the family itself removed a king once enough branches agreed."
+        }
+      ],
+      "sources": [
+        20,
+        21,
+        5,
+        14
+      ]
+    },
+    {
+      "id": "SAU:shia-citizens",
+      "title": "Shia citizens and the state: Qatif, al-Ahsa, Najran",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "State security and the terrorism court",
+          "actors": [
+            "SAU:security"
+          ]
+        },
+        {
+          "name": "Qatif protest networks and the monitors who defend them",
+          "actors": [
+            "SAU:qatif-networks",
+            "SAU:monitors"
+          ]
+        },
+        {
+          "name": "Shia clerics and notables who negotiate",
+          "actors": [
+            "SAU:shia-notables",
+            "SAU:ismaili"
+          ]
+        }
+      ],
+      "about": "Shia citizens are 10 to 15 percent of the population, many of them living above the largest oil fields. They are largely absent from the courts and high office. Marches in 2011 and 2012 were put down, and the old quarter of Awamiyah was flattened in 2017 after armed clashes. Men arrested as teenagers in those years are still being executed. At the same time checkpoints have eased, and in the war of 2026 official preachers aimed their words at the Houthis, not at Saudi Shia.",
+      "regions": [
+        "Qatif",
+        "Awamiyah",
+        "al-Ahsa",
+        "Dammam",
+        "Najran",
+        "Medina"
+      ],
+      "since": 1979,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Iran",
+          "iso3": "IRN",
+          "side": 1,
+          "how": "Riyadh has long blamed Tehran for unrest in the east. Iran encouraged Hezbollah al-Hejaz, founded in 1987 and since described as practically extinct. The marches of 2011 asked first for individual freedoms, like others in the region that year.",
+          "source": 28
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1979,
+          "what": "An uprising in the Eastern Province was put down, as another would be in 2011.",
+          "source": 5
+        },
+        {
+          "year": 1993,
+          "what": "King Fahd reached a pact with exiled Shia leaders: textbooks were to drop insults to their faith, and many came home.",
+          "source": 18
+        },
+        {
+          "year": 1996,
+          "what": "A truck bomb at Khobar killed 19 American soldiers; American and Saudi investigators blamed Hezbollah al-Hejaz, which was outlawed.",
+          "source": 28
+        },
+        {
+          "year": 2000,
+          "what": "After the arrest of an Ismaili cleric in Najran, shots were exchanged outside the governor’s hotel and hundreds of Ismailis were detained.",
+          "source": 53
+        },
+        {
+          "year": 2016,
+          "what": "The cleric Nimr al-Nimr, who had called for demonstrations, was executed with 46 others.",
+          "source": 19
+        },
+        {
+          "year": 2017,
+          "what": "Security forces besieged Awamiyah and razed its old quarter after attacks on patrols. Activists counted 12 to 25 civilians killed; police and soldiers died too.",
+          "source": 19
+        }
+      ],
+      "triggers": [
+        "A new group execution of protest prisoners",
+        "An attack on a Shia mosque, as in 2015",
+        "Arrests in Qatif over sympathy with Iran in wartime",
+        "Houthi raids that make Najran a front line"
+      ],
+      "restraints": [
+        "Clerics and notables who prefer petitions to marches",
+        "A dense security presence around the oil fields",
+        "An official nationalism that has made room for Shia citizens"
+      ],
+      "settlement": "Release or retrial of the protest prisoners, an end to executions over the protests, and Shia judges and officials appointed outside Qatif and al-Ahsa.",
+      "rupture": "A wave of executions during a war with Iran brings back marches, then armed cells around the oil towns.",
+      "share": 0.25,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.6,
+            "bargain": 0.35,
+            "campaign": 0.05
+          },
+          "high": {
+            "repress": 0.85,
+            "bargain": 0.1,
+            "fight": 0.05
+          },
+          "because": "It has answered marches with arrests, a siege in 2017 and executions until 2026, while easing checkpoints and naming a few Shia to senior posts."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.85,
+            "protest": 0.15
+          },
+          "high": {
+            "campaign": 0.4,
+            "protest": 0.48,
+            "arm": 0.08,
+            "fight": 0.04
+          },
+          "because": "Its activists marched peacefully in 2011 and 2012; a small number shot at patrols between 2017 and 2020; since then the work is done from abroad."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.85,
+            "campaign": 0.15
+          },
+          "high": {
+            "bargain": 0.72,
+            "campaign": 0.2,
+            "protest": 0.08
+          },
+          "because": "Notables have petitioned kings for decades and came home under a pact in 1993; in 2000 the Ismaili leader himself sent the crowd home."
+        }
+      ],
+      "sources": [
+        5,
+        7,
+        19,
+        13,
+        53,
+        18
+      ]
+    },
+    {
+      "id": "SAU:jihadists",
+      "title": "Jihadist networks against the monarchy",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "State security, the National Guard and the official clergy",
+          "actors": [
+            "SAU:security",
+            "SAU:guard",
+            "SAU:scholars"
+          ]
+        },
+        {
+          "name": "Al-Qaeda in the Arabian Peninsula and Islamic State cells",
+          "actors": [
+            "SAU:jihadists"
+          ]
+        }
+      ],
+      "about": "Armed Sunni radicals seized the Grand Mosque of Mecca in 1979, bombed housing compounds from 2003 and Shia mosques in 2015. They call the monarchy a servant of the West; the state calls them deviants and has arrested them in large sweeps. Attacks at home have almost ceased, but al-Qaeda’s Arabian branch survives across the border in Yemen and the war gives it room.",
+      "regions": [
+        "Riyadh",
+        "Qassim",
+        "Asir",
+        "Eastern Province",
+        "Yemeni border"
+      ],
+      "since": 1979,
+      "rung": 0,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1979,
+          "what": "Radicals seized the Grand Mosque in Mecca; afterwards the state gave clerics more control over schools and morals.",
+          "source": 39
+        },
+        {
+          "year": 2003,
+          "what": "Compound bombings in Riyadh on 12 May killed 26 people and opened several years of attacks.",
+          "source": 27
+        },
+        {
+          "year": 2006,
+          "what": "Two car bombs were driven at the oil processing plant of Abqaiq and stopped at the gates; two guards died.",
+          "source": 27
+        },
+        {
+          "year": 2015,
+          "what": "Islamic State bombed a Shia mosque in Qatif, killing at least 21 people, then mosques in Dammam, Abha and Najran.",
+          "source": 27
+        }
+      ],
+      "triggers": [
+        "Recognition of Israel without a Palestinian state",
+        "Foreign troops stationed for years near Mecca and Medina",
+        "AQAP gaining a safe area along the border",
+        "Prison releases or a collapse of order in Yemen"
+      ],
+      "restraints": [
+        "A security service rebuilt around this threat after 2003",
+        "Official clerics who condemn the groups",
+        "Very little public support after attacks that killed Saudis"
+      ],
+      "settlement": "No accord is likely: the end would be a network that no longer recruits, with prisoners judged in open court and released through rehabilitation.",
+      "rupture": "A cell returning from Yemen strikes pilgrims, a foreign base or an oil plant, and copies follow in several cities.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.7,
+            "bargain": 0.2,
+            "campaign": 0.1
+          },
+          "high": {
+            "repress": 0.8,
+            "fight": 0.15,
+            "bargain": 0.05
+          },
+          "because": "After 2003 it made hundreds of raids and arrested 172 and 208 suspects in single sweeps of 2007, and ran a rehabilitation programme beside the prisons."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "arm": 0.35,
+            "split": 0.1
+          },
+          "high": {
+            "arm": 0.42,
+            "fight": 0.45,
+            "campaign": 0.13
+          },
+          "because": "The networks went quiet under arrests after 2006 and again after 2016, and had attacked each time a war next door gave them fighters."
+        }
+      ],
+      "sources": [
+        27,
+        39,
+        2,
+        58,
+        59
+      ]
+    },
+    {
+      "id": "SAU:preachers",
+      "title": "The jailed preachers and the opening of society",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The Royal Court and the official clergy",
+          "actors": [
+            "SAU:crown",
+            "SAU:scholars"
+          ]
+        },
+        {
+          "name": "Sahwa preachers and their followers",
+          "actors": [
+            "SAU:sahwa"
+          ]
+        }
+      ],
+      "about": "In ten years cinemas and concerts opened, women took the wheel and the religious police lost the power to arrest. The state did it by decree, and jailed preachers who might object as well as women who had asked for it first. Conservatives are alienated, by BTI’s account, but have no organisation left. In December 2026 a professor at the Prophet’s Mosque in Medina still warned that the Muslim Brotherhood was using an online fashion for dawn prayer to draw in the young.",
+      "regions": [
+        "Riyadh",
+        "Qassim",
+        "Medina",
+        "Jeddah"
+      ],
+      "since": 1991,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Houthis (Ansar Allah)",
+          "iso3": "YEM",
+          "side": 1,
+          "how": "A Houthi official said in 2026 that the group would support the Sahwa against the crown prince, an offer from an old theological adversary.",
+          "source": 14
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1991,
+          "what": "After foreign troops were stationed in the kingdom for the Gulf War, Sahwa preachers turned on the government and the movement was banned.",
+          "source": 23
+        },
+        {
+          "year": 2016,
+          "what": "The religious police were barred from pursuing, questioning or arresting suspects.",
+          "source": 54
+        },
+        {
+          "year": 2017,
+          "what": "Preachers including Salman al-Odah and Awad al-Qarni were arrested in September; weeks later the crown prince announced a return to “moderate Islam”.",
+          "source": 21
+        },
+        {
+          "year": 2018,
+          "what": "Safar al-Hawali was detained with his brother and sons after publishing a long book that attacked the ruling family and its dealings with Israel.",
+          "source": 60
+        }
+      ],
+      "triggers": [
+        "Alcohol sold openly or recognition of Israel",
+        "The execution or death in prison of a well-known preacher",
+        "A long slump blamed on entertainment spending",
+        "A new king who seeks clerical support"
+      ],
+      "restraints": [
+        "State control of mosques, sermons and religious television",
+        "Wide use of the new freedoms, not least by women who now work",
+        "Preachers’ memory of long prison terms"
+      ],
+      "settlement": "Release of the preachers and a public space where conservatives may object without being tried for it.",
+      "rupture": "Pulpits and message groups turn against the court in the middle of a crisis, and crowds gather after Friday prayers.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.5,
+            "campaign": 0.3,
+            "bargain": 0.2
+          },
+          "high": {
+            "repress": 0.75,
+            "bargain": 0.2,
+            "campaign": 0.05
+          },
+          "because": "It arrested preachers before they spoke against the reforms and kept the official council on its side; after 1979 it had chosen concessions instead."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.75,
+            "bargain": 0.25
+          },
+          "high": {
+            "campaign": 0.45,
+            "protest": 0.35,
+            "bargain": 0.15,
+            "split": 0.05
+          },
+          "because": "In the early 1990s it preached and petitioned against the presence of foreign troops; it never built an organisation able to fight, and its best-known men have been in prison since 2017."
+        }
+      ],
+      "sources": [
+        5,
+        23,
+        54,
+        37,
+        6,
+        42,
+        39
+      ]
+    },
+    {
+      "id": "SAU:work-and-bills",
+      "title": "Jobs, bills and sponsorship",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The Royal Court, the investment fund and employers",
+          "actors": [
+            "SAU:crown",
+            "SAU:pif",
+            "SAU:chambers"
+          ]
+        },
+        {
+          "name": "Saudi jobseekers and benefit claimants",
+          "actors": [
+            "SAU:claimants"
+          ]
+        },
+        {
+          "name": "Campaigners for migrant workers",
+          "actors": [
+            "SAU:migrant-campaign"
+          ]
+        }
+      ],
+      "about": "The old bargain was a public job, cheap power and no tax in exchange for silence. Now there is a 15 percent value-added tax, access to benefits was narrowed in 2025, and electricity and water prices rise on 1 January 2027, softened by a monthly allowance. Employers must hire Saudis whose wages are on average three times those of foreigners. The foreigners, about three quarters of the workforce, still depend on their employer in practice although sponsorship was declared abolished in 2025.",
+      "regions": [
+        "Riyadh",
+        "Jeddah",
+        "Jubail and Dammam",
+        "Jizan"
+      ],
+      "since": 2016,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2011,
+          "what": "As protests spread through the Arab world the king announced benefits of 36 billion dollars and then a larger package with housing and security jobs.",
+          "source": 39
+        },
+        {
+          "year": 2025,
+          "what": "New rules cost many citizens their monthly benefits; critics were fined and their accounts closed.",
+          "source": 40
+        },
+        {
+          "year": 2025,
+          "what": "Eleven migrant workers were held for two days after a protest in September; the trade union confederation had filed a complaint at the ILO in June.",
+          "source": 8
+        },
+        {
+          "year": 2026,
+          "what": "The king ordered 500 riyals more a month for eligible employees, pensioners and poor families while missiles were falling on Riyadh.",
+          "source": 0
+        }
+      ],
+      "triggers": [
+        "The price rises of January 2027",
+        "An income tax on citizens",
+        "A low oil price for several years",
+        "Contractors who stop paying wages on World Cup sites"
+      ],
+      "restraints": [
+        "Cash allowances paid quickly when discontent grows",
+        "Public debt still below 40 percent of output",
+        "Deportation for foreigners who strike and fines for citizens who complain"
+      ],
+      "settlement": "A published minimum income for citizens, and workers of any passport free to change employer and to join a union.",
+      "rupture": "Wage arrears stop the building sites in the same month as cuts to allowances, and strikes and sit-ins spread faster than the payments.",
+      "share": 0.09,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "repress": 0.25,
+            "campaign": 0.15
+          },
+          "high": {
+            "bargain": 0.5,
+            "repress": 0.45,
+            "settle": 0.05
+          },
+          "because": "It paid allowances in 2011 and in 2026 when neighbours or prices made it nervous, and fined those who complained in 2025."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.8,
+            "bargain": 0.2
+          },
+          "high": {
+            "campaign": 0.55,
+            "protest": 0.35,
+            "bargain": 0.1
+          },
+          "because": "The complaints of 2025 stayed online and ended in fines and closed accounts; any street gathering is forbidden."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.7,
+            "bargain": 0.2,
+            "protest": 0.1
+          },
+          "high": {
+            "protest": 0.5,
+            "campaign": 0.4,
+            "bargain": 0.1
+          },
+          "because": "Unpaid crews have stopped work and gathered at company gates, as in September 2025, while unions abroad take the cases to the ILO."
+        }
+      ],
+      "sources": [
+        15,
+        5,
+        10,
+        8,
+        40,
+        0
+      ]
+    },
+    {
+      "id": "SAU:critics",
+      "title": "Absolute rule and its critics, in prison and abroad",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The Royal Court and state security",
+          "actors": [
+            "SAU:crown",
+            "SAU:security"
+          ]
+        },
+        {
+          "name": "Exiled opposition, rights campaigners and prisoners of opinion",
+          "actors": [
+            "SAU:naas",
+            "SAU:monitors",
+            "SAU:women"
+          ]
+        }
+      ],
+      "about": "Parties and unions are banned, municipal elections are postponed without a date and the national assembly of 150 is appointed. People have been sentenced to twenty years and more for posts online. Several were released in 2025 under travel bans; others were arrested, and a journalist was executed that June. The opposition is a party of exiles and the reports of monitors, now blocked on the main platforms inside the kingdom.",
+      "regions": [
+        "Riyadh",
+        "Jeddah",
+        "London",
+        "Washington"
+      ],
+      "since": 2009,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2011,
+          "what": "Activists who tried to register a political party were arrested.",
+          "source": 5
+        },
+        {
+          "year": 2018,
+          "what": "Women who had campaigned for the right to drive were arrested in May, a month before the ban was lifted.",
+          "source": 61
+        },
+        {
+          "year": 2020,
+          "what": "Exiles founded the National Assembly Party on Saudi National Day, the first organised opposition of the reign.",
+          "source": 26
+        },
+        {
+          "year": 2025,
+          "what": "The journalist Turki al-Jasser was executed on 14 June after a secret trial, while at least 44 prisoners had been released since the previous December.",
+          "source": 6
+        }
+      ],
+      "triggers": [
+        "The execution of a scholar or a writer",
+        "An opening that raises hopes and is then closed",
+        "A defeat in war that nobody may discuss"
+      ],
+      "restraints": [
+        "No legal organisation inside the country",
+        "Prison terms and travel bans that extend to relatives",
+        "Social freedoms and jobs that many Saudis, women above all, would not want to lose"
+      ],
+      "settlement": "An elected share of the Shura Council and of city councils, and a law that no longer treats criticism as terrorism.",
+      "rupture": "A sudden crisis opens the prisons and leaves no one between the palace and the street.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.75,
+            "bargain": 0.15,
+            "campaign": 0.1
+          },
+          "high": {
+            "repress": 0.9,
+            "bargain": 0.1
+          },
+          "because": "It has jailed or banned from travel nearly every known critic, and released at least 44 of them in one winter under strict conditions."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.97,
+            "split": 0.03
+          },
+          "high": {
+            "campaign": 0.75,
+            "protest": 0.2,
+            "split": 0.05
+          },
+          "because": "It writes reports, holds vigils at embassies and calls for elections; it has never taken up arms."
+        }
+      ],
+      "sources": [
+        5,
+        6,
+        8,
+        26,
+        11,
+        61
+      ]
+    },
+    {
+      "id": "SAU:cleared-land",
+      "title": "Neom, Jeddah and the people moved for them",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The investment fund, Neom and state security",
+          "actors": [
+            "SAU:pif",
+            "SAU:security"
+          ]
+        },
+        {
+          "name": "Families of al-Khuraybah who refuse eviction, and their campaigners",
+          "actors": [
+            "SAU:huwaitat"
+          ]
+        }
+      ],
+      "about": "About 20,000 people were to be moved from the northwest for Neom, among them families of the Huwaitat tribe, and homes in Jeddah were demolished for redevelopment. A man who filmed his refusal was shot dead in 2020; the authorities say he fired first, his relatives deny it. By 2026 The Line had been cut back, which leaves cleared villages beside an unfinished city.",
+      "regions": [
+        "Tabuk province",
+        "al-Khuraybah and Sharma",
+        "Jeddah"
+      ],
+      "since": 2020,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "Abdul Rahim al-Huwaiti was killed by security forces in April after posting videos refusing to leave his home.",
+          "source": 29
+        },
+        {
+          "year": 2022,
+          "what": "The terrorism court sentenced three members of the tribe to death in October; they lost their appeal the next January.",
+          "source": 30
+        },
+        {
+          "year": 2023,
+          "what": "UN experts said that six convicted members of the tribe, three of them facing execution, had been arrested for resisting eviction.",
+          "source": 29
+        }
+      ],
+      "triggers": [
+        "Execution of the three men sentenced to death",
+        "Cleared land sold to private buyers",
+        "New clearances for World Cup or port works"
+      ],
+      "restraints": [
+        "Neom’s reduced plans need less land",
+        "Compensation, though contested",
+        "A small population, far from any large city"
+      ],
+      "settlement": "Release of the prisoners and a right of return, or fair payment, for the villages that Neom no longer needs.",
+      "rupture": "Executions or a new clearance bring armed relatives to the roads around the site.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "repress": 0.45,
+            "campaign": 0.1
+          },
+          "high": {
+            "repress": 0.8,
+            "bargain": 0.2
+          },
+          "because": "It offered compensation, then used arrests, terrorism charges and in one case gunfire against those who stayed."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.4
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.42,
+            "arm": 0.03,
+            "bargain": 0.05
+          },
+          "because": "Families filmed their refusals, attended a funeral in numbers and took the case to the UN; they said they wanted a share in the project, not its end."
+        }
+      ],
+      "sources": [
+        29,
+        30,
+        5,
+        11
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "YEM",
+      "fighter": "YEM:houthis",
+      "about": "War with the Houthis, who hold Sanaa and have advanced since September to within 65 kilometres of Aden. They fire on the kingdom’s ports and gas plants; the Saudi-led coalition bombs their territory and backs the recognised government, an ally. In November each side named its terms for a truce and neither accepted the other’s.",
+      "rung": 5,
+      "trend": "steady",
+      "source": 55
+    },
+    {
+      "iso3": "IRN",
+      "about": "Rivals for the lead in the Gulf. From 28 February 2026 Iran fired on the kingdom in answer to the American and Israeli attack: the Ras Tanura refinery, Prince Sultan Air Base and Jubail were hit. Riyadh expelled the Iranian military attaché in March.",
+      "rung": 3,
+      "trend": "steady",
+      "source": 0
+    },
+    {
+      "iso3": "IRQ",
+      "fighter": "IRQ:kataib",
+      "about": "Drones launched from Iraq hit or threatened oil sites. Saudi and American aircraft bombed militia bases on 29 July 2026, which Baghdad called a violation of its sovereignty. The militias deny having launched the drones.",
+      "rung": 3,
+      "trend": "steady",
+      "source": 3
+    },
+    {
+      "iso3": "ARE",
+      "about": "Allies turned competitors. In December 2025 the coalition struck two ships at Mukalla and said that they had brought weapons for southern separatists; later reports said the cargo was for Emirati forces, who then left Yemen at Riyadh’s demand. The Emirates left OPEC in May 2026, and the two back opposite sides in Sudan.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 51
+    },
+    {
+      "iso3": "ISR",
+      "about": "No relations. Riyadh says it will not recognise Israel without an irreversible path to a Palestinian state; Washington is pressing for recognition now.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 56
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.7,
+    "coup": 0.95,
+    "autocracy": 1.35,
+    "growth": 0.95,
+    "because": "No civil war since the kingdom was founded, very large security forces and enough income to buy calm make internal war less likely than the neighbourhood suggests, even with a war at the border. Power has changed by decision inside the palace in 1964, 2015 and 2017, so the risk there is close to that of similar monarchies. Municipal elections are suspended and critics are silenced more thoroughly than in most states of this income. Output should rebound in 2027, but large projects have lost money and oil still pays for most of the state."
+  },
+  "economy": {
+    "engines": [
+      "Crude oil at low cost, with capacity of 12 million barrels a day",
+      "The investment fund’s spending on tourism, ports, mining and data centres",
+      "Pilgrims: 1.7 million at the Hajj of 2026",
+      "Gas from Jafurah and petrochemicals at Jubail and Yanbu"
+    ],
+    "weakSpots": [
+      "Exports, airports and power stations within range of missiles from Yemen, Iraq and Iran",
+      "A deficit of 4.9 percent of output in 2026 and an investment fund short of cash",
+      "Drinking water from desalination plants and aquifers that do not refill",
+      "Three quarters of workers are foreigners with few rights",
+      "Citizens who still look to the state for work: it employs twice as many of them as private firms do"
+    ]
+  },
+  "threads": [
+    {
+      "id": "SAU:houthi-accord",
+      "title": "An accord with Sanaa",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "Riyadh and the Houthis signed a border accord, and flights left Sanaa again",
+      "aside": "The treaty of 1934 had been renewable, that of 2000 had been final, and this one was described as lasting.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.45,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "once": "accord with Sanaa",
+      "today": "A truce of 2022 collapsed in July 2026. Missiles and drones have since fallen on Saudi airports, refineries and towers, while the coalition bombs Yemen. In November the Houthis offered Riyadh a truce through Oman; the coalition wants them to accept the UN plan and talk to the Yemeni government. The two border treaties date from 1934 and 2000.",
+      "sources": [
+        4,
+        12,
+        1,
+        55
+      ]
+    },
+    {
+      "id": "SAU:kilometre-tower",
+      "title": "The first kilometre-high tower",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "Jeddah opened the first tower taller than a kilometre",
+      "aside": "Work had stopped for so long that some of the cranes qualified as heritage.",
+      "earliest": 2028,
+      "latest": 2034,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "today": "Jeddah Tower was begun in 2013, stopped in 2018 at a third of its height and restarted in January 2025. It passed 125 floors in December 2026 and is due in 2028.",
+      "sources": [
+        32
+      ]
+    },
+    {
+      "id": "SAU:debt-ceiling",
+      "title": "The debt ceiling is reached",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Public debt passed the ceiling the kingdom had set for itself",
+      "aside": "The ceiling was raised the same week, with a statement on the importance of ceilings.",
+      "earliest": 2028,
+      "latest": 2037,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "boom"
+      ],
+      "today": "Debt rose from 31.8 to 34.5 percent of output in 2026 and the budget foresees 36 percent at the end of 2027. The government’s own limit is 40 percent.",
+      "sources": [
+        15,
+        17
+      ]
+    },
+    {
+      "id": "SAU:gulf-train",
+      "title": "A train round the Gulf",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first passenger train ran from Kuwait to Doha by way of Dammam",
+      "aside": "The original brochure, which promised 2018, was displayed at the opening as an antique.",
+      "earliest": 2031,
+      "latest": 2042,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "The Gulf Railway is now planned for the end of 2030 after missing 2018 and 2021. In December 2025 Riyadh and Doha also agreed on a 785-kilometre high-speed line within six years.",
+      "sources": [
+        33
+      ]
+    },
+    {
+      "id": "SAU:world-cup",
+      "title": "The World Cup comes to the desert",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Saudi Arabia staged the men’s World Cup in the cool season",
+      "aside": "Five of the fifteen promised stadiums existed only in the bid book, where they remain in excellent condition.",
+      "earliest": 2034,
+      "latest": 2034,
+      "chance": 0.8,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "once": "football World Cup 2034",
+      "today": "The kingdom is the only host of 2034. Budget limits cut the plan from fifteen stadiums to ten in October 2026, the month its airports were hit. The dates are not set.",
+      "sources": [
+        31
+      ]
+    },
+    {
+      "id": "SAU:hotel-bar",
+      "title": "The first licensed bar",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The first hotel bar opened to foreign guests on the Red Sea coast",
+      "aside": "The licence ran to forty pages, the drinks list to one.",
+      "earliest": 2028,
+      "latest": 2042,
+      "chance": 0.45,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Alcohol is banned, but a shop in Riyadh has sold it to non-Muslim diplomats since January 2024 and to wealthy non-Muslim residents since the end of 2025. A Saudi ambassador said in 2025 that the World Cup of 2034 would be dry, hotels included.",
+      "sources": [
+        57,
+        31
+      ]
+    },
+    {
+      "id": "SAU:leopards",
+      "title": "Leopards in the Hejaz again",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Arabian leopards bred again in the wild near al-Ula",
+      "aside": "The first was photographed by a goat owner, who attached an invoice.",
+      "earliest": 2032,
+      "latest": 2046,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war",
+        "warming3"
+      ],
+      "today": "Surveys between 2020 and 2022 found no leopard left in the kingdom. A reserve at Sharaan is being prepared, and a breeding centre at Taif saw two cubs born in 2019.",
+      "sources": [
+        46
+      ]
+    },
+    {
+      "id": "SAU:npt-exit",
+      "title": "Out of the non-proliferation treaty",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "Riyadh announced that it would leave the Non-Proliferation Treaty",
+      "aside": "The minister said that the programme remained peaceful, and that the tunnel should not be photographed.",
+      "earliest": 2031,
+      "latest": 2055,
+      "chance": 0.05,
+      "needs": [
+        "neighbourWar"
+      ],
+      "stops": [
+        "settlement"
+      ],
+      "today": "The nuclear agreement reached with the United States in 2026 would allow enrichment in the kingdom without the strictest inspections. No weapons programme has been verified.",
+      "sources": [
+        35
+      ]
+    },
+    {
+      "id": "SAU:first-reactor",
+      "title": "The first reactor",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The first Saudi nuclear reactor fed the grid",
+      "aside": "The permit had taken longer than the concrete, which the industry considers normal.",
+      "earliest": 2037,
+      "latest": 2050,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "An agreement on civilian nuclear power was signed with Washington in July 2026, and the Senate failed to block it in December. Westinghouse’s board has approved two reactors. The American president ties the deal to recognition of Israel.",
+      "sources": [
+        35,
+        36,
+        0
+      ]
+    },
+    {
+      "id": "SAU:guardianship-ends",
+      "title": "The end of guardianship",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The last rules of male guardianship were removed from the law",
+      "aside": "The government app kept the page for two more updates, with nothing on it.",
+      "earliest": 2032,
+      "latest": 2054,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Since 2019 women over 21 may travel without a guardian’s consent, but the family law of 2022, with its rules of 2025, keeps a guardian for marriage. By the finance ministry’s count, 35 percent of women took part in the labour force in 2024.",
+      "sources": [
+        6,
+        42,
+        8,
+        62
+      ]
+    },
+    {
+      "id": "SAU:israel-embassy",
+      "title": "Two embassies",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Riyadh opened embassies to Israel and to a Palestinian state in the same week",
+      "aside": "The announcement had been described as close for a quarter of a century.",
+      "earliest": 2030,
+      "latest": 2055,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "Riyadh says it will not recognise Israel without a Palestinian state with East Jerusalem as its capital. In 2026 the American president made recognition a condition of the nuclear deal.",
+      "sources": [
+        38,
+        36,
+        0,
+        56
+      ]
+    },
+    {
+      "id": "SAU:qatif-pardon",
+      "title": "A pardon for the Qatif cases",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A royal pardon closed the protest cases of Qatif",
+      "aside": "The families asked first where the graves were.",
+      "earliest": 2032,
+      "latest": 2056,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Of five Shia men whose detention UN experts called arbitrary in 2024, sentenced over protests when they were minors, four had been executed by November 2026. The fifth awaits a new trial, by Amnesty’s account.",
+      "sources": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "SAU:the-line-finished",
+      "title": "The Line, abridged",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "Neom declared The Line complete at five kilometres",
+      "aside": "At 170 kilometres it had been a line; at five, the planners conceded, it was a building.",
+      "earliest": 2038,
+      "latest": 2056,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "A mirrored city 170 kilometres long for nine million people was announced for the northwest. The fund that pays for it said in 2026 that it was not vital before 2030; newspapers report that work has stopped, and the fund denies cancelling it.",
+      "sources": [
+        30,
+        16
+      ]
+    },
+    {
+      "id": "SAU:income-tax",
+      "title": "The first income tax",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Saudi citizens filed their first income tax returns",
+      "aside": "The form had a box for comments, which was removed in the second year.",
+      "earliest": 2036,
+      "latest": 2060,
+      "chance": 0.35,
+      "needs": [
+        "oilDecline"
+      ],
+      "stops": [
+        "boom"
+      ],
+      "today": "Citizens pay no income tax. Value-added tax is 15 percent, and the budget is in deficit in 2026 and again in the plan for 2027. Oil still pays for most of the state.",
+      "sources": [
+        39,
+        5,
+        15
+      ]
+    },
+    {
+      "id": "SAU:medina-train",
+      "title": "Istanbul to Medina by rail",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Pilgrims travelled by train from Istanbul to Medina again",
+      "aside": "The operator apologised for the delay, which was well over a century.",
+      "earliest": 2042,
+      "latest": 2068,
+      "chance": 0.18,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "once": "Istanbul–Medina railway",
+      "today": "The Hejaz railway stopped after the First World War. In June 2026 Riyadh and Ankara signed rail agreements for a corridor through Jordan and Syria that could revive part of the route.",
+      "sources": [
+        34
+      ]
+    },
+    {
+      "id": "SAU:riyadh-dry",
+      "title": "Riyadh rations water",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Riyadh rationed tap water for a month",
+      "aside": "There had been no shortage of sea.",
+      "earliest": 2036,
+      "latest": 2066,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "cheapPower"
+      ],
+      "today": "About half of drinking water is desalinated and forty percent comes from groundwater that is not renewed. In 2026 missiles and drones reached refineries on both coasts and power stations in the south.",
+      "sources": [
+        43,
+        0
+      ]
+    },
+    {
+      "id": "SAU:summer-hajj",
+      "title": "The Hajj returns to summer",
+      "kind": "climate",
+      "tone": "neutral",
+      "headline": "The outdoor rites of the Hajj were moved to the night as the season came back to summer",
+      "aside": "The calendar had given twenty-five years of notice.",
+      "earliest": 2049,
+      "latest": 2061,
+      "chance": 0.5,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The Hajj moves about eleven days earlier each year. It was in June in 2024, when 1,301 pilgrims died in the heat. After spring and winter it comes back to the end of summer around 2050.",
+      "sources": [
+        47,
+        49
+      ]
+    },
+    {
+      "id": "SAU:huwaitat-return",
+      "title": "Back to al-Khuraybah",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Huwaitat families were allowed to rebuild in the villages cleared for Neom",
+      "aside": "The new road signs carried the old names.",
+      "earliest": 2050,
+      "latest": 2080,
+      "chance": 0.15,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Villages were razed for a city that has since been cut back. About 20,000 people faced removal, and by 2023 six members of the tribe had been convicted of terrorism for what UN experts called resistance to eviction.",
+      "sources": [
+        29,
+        30
+      ]
+    },
+    {
+      "id": "SAU:elected-shura",
+      "title": "Half a parliament",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Saudis elected half the seats of the Shura Council",
+      "aside": "The other half was appointed to explain to the first how things were done.",
+      "earliest": 2050,
+      "latest": 2085,
+      "chance": 0.15,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "All 150 members are appointed by the king and only advise. Cities voted in 2005, 2011 and 2015; municipal elections have since been postponed without a date.",
+      "sources": [
+        5,
+        39,
+        42,
+        63
+      ]
+    },
+    {
+      "id": "SAU:religious-police",
+      "title": "The return of the religious police",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "The religious police were given back the power to arrest",
+      "aside": "Their filing system was found to be in perfect working order.",
+      "earliest": 2048,
+      "latest": 2084,
+      "chance": 0.08,
+      "needs": [],
+      "stops": [
+        "livingWell",
+        "democracy"
+      ],
+      "today": "Since 2016 the religious police may no longer pursue, question or arrest anyone. They still exist, with several thousand staff. In 1979 the state answered a crisis by giving clerics more power over public morals.",
+      "sources": [
+        54,
+        39
+      ]
+    },
+    {
+      "id": "SAU:fewer-foreigners",
+      "title": "A country with fewer foreigners",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Foreign workers fell below a quarter of the population",
+      "aside": "Several ministries learned only then who had known where everything was.",
+      "earliest": 2055,
+      "latest": 2085,
+      "chance": 0.3,
+      "needs": [
+        "robots"
+      ],
+      "stops": [],
+      "today": "Four residents in ten are foreigners. Saudi families have 2.7 children on average, down from more than seven in 1980, and quotas for hiring citizens are raised every few years.",
+      "sources": [
+        41,
+        40
+      ]
+    },
+    {
+      "id": "SAU:oasis-springs",
+      "title": "The springs of al-Ahsa",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The springs of al-Ahsa ran without pumps again",
+      "aside": "The ceremony was held beside the pumps that had emptied them, by then listed as monuments.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.08,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The aquifer under the al-Ahsa oasis fell by 150 metres in 25 years. The kingdom had pumped ancient water to become, by the early 1990s, the sixth largest exporter of wheat; about four fifths of the reserve was gone by 2012.",
+      "sources": [
+        43,
+        45,
+        39
+      ]
+    },
+    {
+      "id": "SAU:outdoor-ban",
+      "title": "No outdoor work in summer",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Outdoor work was banned from June to September",
+      "aside": "Machines were exempted after a short inquiry; the men who had asked for the rule had asked for sixty years.",
+      "earliest": 2058,
+      "latest": 2090,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Work in the sun is banned only around midday in summer. The country warmed by 2.1 degrees between 1979 and 2019, close to three times the world average.",
+      "sources": [
+        6,
+        49
+      ]
+    },
+    {
+      "id": "SAU:ghawar-closes",
+      "title": "Ghawar stops pumping",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "Ghawar, the largest oil field ever found, was shut with oil still in it",
+      "aside": "It had been expected to run out of oil and ran out of customers.",
+      "earliest": 2070,
+      "latest": 2100,
+      "chance": 0.25,
+      "needs": [
+        "oilDecline",
+        "cheapPower"
+      ],
+      "stops": [],
+      "today": "Ghawar has produced since 1951 and could pump up to 3.8 million barrels a day in 2019. It held 48 billion barrels of liquids at the end of 2018. Aramco’s chief says oil and gas will remain the backbone of world energy.",
+      "sources": [
+        44,
+        8
+      ]
+    },
+    {
+      "id": "SAU:constitutional-king",
+      "title": "A king without decrees",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The king gave up the power to rule by decree",
+      "aside": "He kept the palaces, the guard and the right to be informed.",
+      "earliest": 2072,
+      "latest": 2100,
+      "chance": 0.12,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The king makes law by decree, appoints the government and hears the last appeal. The Basic Law of 1992 is itself a decree.",
+      "sources": [
+        39,
+        5
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 in Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Saudi_Arabia",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 Houthi attacks on Saudi airports",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Houthi_attacks_on_Saudi_airports",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "2026 Yemen offensives",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Yemen_offensives",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "United States–Saudi strikes on Iraqi militias",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/United_States%E2%80%93Saudi_strikes_on_Iraqi_militias",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "US approves $12bn ballistic warning system for Saudi Arabia: What we know",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/22/us-approves-12bn-ballistic-warning-system-for-saudi-arabia-what-we-know",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "BTI 2026 Country Report: Saudi Arabia",
+      "publisher": "Bertelsmann Stiftung",
+      "url": "https://bti-project.org/en/reports/country-report/SAU",
+      "date": "2026"
+    },
+    {
+      "title": "World Report 2026: Saudi Arabia",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2026/country-chapters/saudi-arabia",
+      "date": "2026"
+    },
+    {
+      "title": "Saudi Arabia: Authorities continue to execute people for alleged crimes committed as children, as Shia minority bears brunt",
+      "publisher": "Amnesty International",
+      "url": "https://www.amnesty.org/en/latest/news/2026/12/saudi-arabia-authorities-continue-to-execute-people-for-alleged-crimes-committed-as-children/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Amnesty International Report 2025/26: Saudi Arabia",
+      "publisher": "Amnesty International",
+      "url": "https://www.amnesty.org/en/location/middle-east-and-north-africa/middle-east/saudi-arabia/report-saudi-arabia/",
+      "date": "2026"
+    },
+    {
+      "title": "Saudi Arabia’s wave of executions against child defendants continues",
+      "publisher": "ALQST",
+      "url": "https://www.alqst.org/en/post/saudi-arabias-wave-of-executions-against-child-defendants-continues",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Years of labour reforms in Saudi Arabia have left millions of exploited migrant workers little better off",
+      "publisher": "ALQST",
+      "url": "https://www.alqst.org/en/post/years-of-labour-reforms-in-saudi-arabia-have-left-millions-of-exploited-migrant-workers-little-better-off-a-new-report-from-alqst-finds",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Posts: monitoring, advocacy and reports",
+      "publisher": "ALQST",
+      "url": "https://www.alqst.org/en/posts",
+      "date": "2026-12"
+    },
+    {
+      "title": "The Politics of the Houthis’ Border Warfare",
+      "publisher": "Arab Gulf States Institute",
+      "url": "https://agsi.org/analysis/the-politics-of-the-houthis-border-warfare/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Religious Messaging in the Saudi-Houthi War",
+      "publisher": "Arab Gulf States Institute",
+      "url": "https://agsi.org/analysis/religious-messaging-in-the-saudi-houthi-war/",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "The Houthi Strategy to Break Saudi Resolve",
+      "publisher": "Arab Gulf States Institute",
+      "url": "https://agsi.org/analysis/the-houthi-strategy-to-break-saudi-resolve/",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "The 2027 Saudi Budget: Ambitious but Achievable",
+      "publisher": "Arab Gulf States Institute",
+      "url": "https://agsi.org/analysis/the-2027-saudi-budget-ambitious-but-achievable/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Evaluating the PIF’s Financial Performance and New Strategic Direction",
+      "publisher": "Arab Gulf States Institute",
+      "url": "https://agsi.org/analysis/evaluating-the-pifs-financial-performance-and-new-strategic-direction/",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "General budget 2027",
+      "publisher": "Ministry of Finance, Saudi Arabia",
+      "url": "https://www.mof.gov.sa/general-budget-2027",
+      "date": "2026-12"
+    },
+    {
+      "title": "Shia Islam in Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Shia_Islam_in_Saudi_Arabia",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "2017–2020 Qatif unrest",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2017%E2%80%932020_Qatif_unrest",
+      "date": "2026-08-21"
+    },
+    {
+      "title": "Succession to the Saudi Arabian throne",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Succession_to_the_Saudi_Arabian_throne",
+      "date": "2026-10-11"
+    },
+    {
+      "title": "2017–2019 Saudi Arabian purge",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2017%E2%80%932019_Saudi_Arabian_purge",
+      "date": null
+    },
+    {
+      "title": "Council of Senior Scholars (Saudi Arabia)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Council_of_Senior_Scholars_(Saudi_Arabia)",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Sahwa movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sahwa_movement",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Saudi Arabian National Guard",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saudi_Arabian_National_Guard",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Armed Forces of Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Armed_Forces_of_Saudi_Arabia",
+      "date": null
+    },
+    {
+      "title": "National Assembly Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Assembly_Party",
+      "date": "2026-12"
+    },
+    {
+      "title": "Terrorism in Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Terrorism_in_Saudi_Arabia",
+      "date": null
+    },
+    {
+      "title": "Hezbollah Al-Hejaz",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hezbollah_Al-Hejaz",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Howeitat",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Howeitat",
+      "date": null
+    },
+    {
+      "title": "Neom",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Neom",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "2034 FIFA World Cup",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2034_FIFA_World_Cup",
+      "date": "2026-12"
+    },
+    {
+      "title": "Jeddah Tower",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jeddah_Tower",
+      "date": "2026-12"
+    },
+    {
+      "title": "Gulf Railway",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gulf_Railway",
+      "date": null
+    },
+    {
+      "title": "Hejaz railway",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hejaz_railway",
+      "date": null
+    },
+    {
+      "title": "Nuclear program of Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nuclear_program_of_Saudi_Arabia",
+      "date": null
+    },
+    {
+      "title": "Saudi Arabia’s $1 trillion US investment pledge clashes with war and liquidity crunch",
+      "publisher": "Middle East Eye",
+      "url": "https://www.middleeasteye.net/news/saudi-arabia-1-trillion-us-investment-pledge-clashes-with-war-liquidity-crunch",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "‘Men of fajr’: The controversy over a social media trend asking youths to pray in mosques",
+      "publisher": "Middle East Eye",
+      "url": "https://www.middleeasteye.net/news/social-media-defends-men-dawn-prayers-trend-gulf-figures-blame-muslim-brotherhood",
+      "date": "2026-12"
+    },
+    {
+      "title": "Israel–Saudi Arabia relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93Saudi_Arabia_relations",
+      "date": null
+    },
+    {
+      "title": "Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saudi_Arabia",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Economy of Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Economy_of_Saudi_Arabia",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Demographics of Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Saudi_Arabia",
+      "date": null
+    },
+    {
+      "title": "Women’s rights in Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Women's_rights_in_Saudi_Arabia",
+      "date": null
+    },
+    {
+      "title": "Water supply and sanitation in Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Water_supply_and_sanitation_in_Saudi_Arabia",
+      "date": null
+    },
+    {
+      "title": "Ghawar Field",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ghawar_Field",
+      "date": null
+    },
+    {
+      "title": "Agriculture in Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Agriculture_in_Saudi_Arabia",
+      "date": null
+    },
+    {
+      "title": "Arabian leopard",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Arabian_leopard",
+      "date": null
+    },
+    {
+      "title": "Hajj",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hajj",
+      "date": null
+    },
+    {
+      "title": "Saudi Aramco",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saudi_Aramco",
+      "date": null
+    },
+    {
+      "title": "Climate change in Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Climate_change_in_Saudi_Arabia",
+      "date": null
+    },
+    {
+      "title": "Public Investment Fund",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Public_Investment_Fund",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Saudi Arabia–United Arab Emirates relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saudi_Arabia%E2%80%93United_Arab_Emirates_relations",
+      "date": "2026-07-11"
+    },
+    {
+      "title": "Mecca Joint Defense Agreement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mecca_Joint_Defense_Agreement",
+      "date": null
+    },
+    {
+      "title": "The Ismailis of Najran: Second-class Saudi Citizens",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/report/2008/09/22/ismailis-najran/second-class-saudi-citizens",
+      "date": "2008-09-22"
+    },
+    {
+      "title": "Islam in Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Islam_in_Saudi_Arabia",
+      "date": null
+    },
+    {
+      "title": "Are Yemen’s warring parties any closer to peace as they trade attacks?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/30/yemen-warring-parties-closer-peace-trade-strikes",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "‘Disappointment’: Saudi Arabia wants help against Houthis as Trump presses Israel normalisation",
+      "publisher": "Middle East Eye",
+      "url": "https://www.middleeasteye.net/news/disappointment-saudi-arabia-wants-help-against-houthis-trump-presses-israel-normalisation",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Alcohol in Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alcohol_in_Saudi_Arabia",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "2019 in Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2019_in_Saudi_Arabia",
+      "date": "2026-09-02"
+    },
+    {
+      "title": "2020 in Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2020_in_Saudi_Arabia",
+      "date": "2025-08-28"
+    },
+    {
+      "title": "Safar al-Hawali",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Safar_al-Hawali",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "2018–2019 Saudi crackdown on feminists",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2018%E2%80%932019_Saudi_crackdown_on_feminists",
+      "date": "2026-05-01"
+    },
+    {
+      "title": "Saudi anti male-guardianship campaign",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saudi_anti_male-guardianship_campaign",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Elections in Saudi Arabia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Elections_in_Saudi_Arabia",
+      "date": "2026-07-01"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Hotel bar: the file dated denials of limited alcohol sales to 2026; the report was of 2025. Added what did change: a shop in Riyadh sells to diplomats since 2024 and to wealthy non-Muslim residents since the end of 2025.",
+      "Preachers: Safar al-Hawali was detained in July 2018, not in the arrests of September 2017.",
+      "Preachers: one professor in Medina, not two clerics, said the Muslim Brotherhood was using the dawn prayer trend.",
+      "Scholars: the “noble duty” statement of September 2026 is the Grand Mufti’s, not the Council’s.",
+      "Huwaitat: the death sentences date from October 2022 and were upheld in January 2023; the file put all of it in 2023.",
+      "Houthis: their leaders invoke old Yemeni claims to three provinces, which is less than a stated claim; in September they took the coast at the Bab al-Mandab, having held the coast further north before.",
+      "Yemen: added the truce terms of November 2026 on both sides and the advance towards Aden.",
+      "Emirates: the shipment struck in December 2025 was for separatists by the coalition’s account and for Emirati forces by later reports; both are now given.",
+      "Armed forces: the pact was invoked, and what Pakistan and Turkey actually sent is stated. Added the missile warning system approved in December. Removed a report on scarce interceptors that dated from September.",
+      "National Guard: the figure of 125,000 is an estimate of 2013, not 2026; its royal command structure dates from 1956.",
+      "Aramco: the Dhahran headquarters burned, but it is not known whether it was hit or struck by debris.",
+      "Qatif: Fadel al-Safwani is described as an activist, as in the source; added the ministry’s accusation and the second man executed. The siege of Awamiyah now mentions the police and soldiers killed.",
+      "Shia citizens: added the pact of 1993 and the Khobar bombing of 1996; replaced an unsourced sentence on what activists say with what the marches of 2011 asked for.",
+      "Jihadists: the file gave 2018 as the last attack; added those of 2019 and 2020.",
+      "Critics: added the campaigners for women’s rights, who were missing, and their arrest in 2018.",
+      "Reactor, Neom, Qatif pardon: added the Senate vote of December, the fund’s denial and the new trial of the fifth man.",
+      "Israel: the condition is now worded as in December 2026, from a source of that month.",
+      "Two ALQST links led to Arabic pages; they now open the English ones.",
+      "Shares: less on the succession, where nothing is visible, and more on jihadist networks, which have the longest record of attacks.",
+      "Chances lowered for 21 of 25 threads, most of all the border accord, the Gulf train, the end of guardianship, fewer foreigners and a king without decrees.",
+      "Neom: the actor and its side now name the families of al-Khuraybah, not their tribe"
+    ],
+    "unconfirmed": [
+      "Most sources were read by looking for the claims they support, not from end to end, and many are Wikipedia articles on events still under way.",
+      "News search was not available for the whole check: something from December 2026 may be missing.",
+      "The latest count of Ismailis in office in Najran is from 2008.",
+      "Sources differ on the number of Shia citizens (10 to 12, or 10 to 15 percent) and on executions for terrorism in 2026 (15 for Amnesty, 17 for ALQST).",
+      "Women in the labour force: 35 percent in 2024 for the finance ministry, 22.6 percent in 2023 for BTI.",
+      "A gunman killed a guard near the American consulate in Jeddah in 2023; no motive was found, so it is not listed as a jihadist attack.",
+      "That no rival branch of the family is active rests on BTI alone; a palace is not a place where this can be checked."
+    ]
+  }
+}

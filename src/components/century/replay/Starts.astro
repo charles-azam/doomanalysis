@@ -1,0 +1,145 @@
+---
+import { quantities, type Miss, type Score } from '../../../model/century/replay.ts'
+import { against, amount, atStart, caught, held, lasted, lastsIn, lengths, lost, missed, outranged, percent, ranges, simple, totalled, wayTo } from '../../../model/century/replay-words.ts'
+
+/** The same tests for any list of starts: distance of the middle and of the whole range from the truth, how often the range held it, and world totals. */
+type Props = { scores: readonly Score[]; heading: string }
+const { scores, heading } = Astro.props
+const columns = `--starts:${scores.length}`
+// Every miss is drawn against that of "nothing changes", so the grey line at 1 means the same in every row.
+const reach = Math.ceil(2 * Math.max(...scores.flatMap((score) => score.quantities.flatMap((miss) => [miss.engine, miss.trend, miss.pace, miss.peers].map((value) => value / miss.still))))) / 2
+/** Whole ranges are drawn against the miss of the typical pace with a range, the mark at 1. */
+const wide = Math.ceil(5 * Math.max(...scores.flatMap((score) => score.quantities.flatMap((miss) => [miss.cloud, miss.peer.cloud].map((value) => value / miss.rival.cloud))))) / 5
+const on = (ratio: number): string => `${((100 * ratio) / reach).toFixed(2)}%`
+const written = (miss: Miss): string => [`Engine ${missed({ id: miss.id, value: miss.engine })}`, ...simple.flatMap((entry) => { const value = miss[entry.id]; return value === undefined ? [] : [`${entry.name} ${missed({ id: miss.id, value: value })}`] })].join(' · ')
+const rows = scores[0].totals.map((total, at) => {
+  const cells = scores.map((score) => score.totals[at])
+  const still = cells.map((cell) => atStart({ total: cell }))
+  const least = Math.min(...cells.map((cell, k) => Math.min(cell.low, cell.truth, still[k] ?? cell.truth))), most = Math.max(...cells.map((cell, k) => Math.max(cell.high, cell.truth, still[k] ?? cell.truth)))
+  // From zero, except where every figure of the row lies close together, as the number of people does.
+  const foot = least > 0.6 * most ? least - 0.3 * (most - least) : 0
+  return { id: total.id, name: total.name, unit: total.unit, cells: cells, still: still, place: (value: number): string => `${((100 * (value - foot)) / (1.04 * (most - foot))).toFixed(2)}%`, wide: (value: number): string => `${((100 * value) / (1.04 * (most - foot))).toFixed(2)}%` }
+})
+const kept = rows.some((row) => row.still.some((value) => value !== null))
+const lasting = scores.map((score) => lastsIn({ score: score })), timed = lasting.every((entry) => entry !== null)
+---
+
+<section class:list={['starts', scores.length > 3 && 'packed']} style={columns}>
+  <h2>{heading}</h2>
+  <p class="verdict">{lost({ scores: scores })}</p>
+  <div class="key small">
+    <span><i class="dot engine" />engine, typical miss</span><span><i class="tick still" />“nothing changes”</span><span><i class="dot trend" />“the trend goes on”</span><span><i class="dot best" />“the typical pace”: each country moves as fast as the middle one did over the 20 years before</span><span><i class="dot peers" />“the pace of its peers”: as fast as countries that stood where it stands</span><span class="grey">left is better · every start ends in 2025, so they overlap</span>
+  </div>
+  <div class="grid head small grey"><span></span>{scores.map((score) => <span>from {score.from}</span>)}</div>
+  {quantities.map((quantity, at) => (
+    <div class="grid row">
+      <h3>{quantity.name}</h3>
+      {scores.map((score) => {
+        const miss = score.quantities[at]
+        const result = against({ miss: miss })
+        return (
+          <div class="cell">
+            <em class="small grey">{score.from}</em>
+            <span class="scale" role="img" aria-label={`Typical miss: ${written(miss)}`} title={written(miss)}>
+              <i class="tick still" style={`left:${on(1)}`} />
+              <i class="dot trend" style={`left:${on(miss.trend / miss.still)}`} />
+              <i class="dot engine" style={`left:${on(miss.engine / miss.still)}`} />
+              <i class="dot best" style={`left:${on(miss.pace / miss.still)}`} />
+              <i class="dot peers" style={`left:${on(miss.peers / miss.still)}`} />
+            </span>
+            <b class="figures small">{missed({ id: miss.id, value: miss.engine })}{result !== 'wins' && <strong>{result}</strong>}</b>
+          </div>
+        )
+      })}
+    </div>
+  ))}
+
+  <h2>The same seven, range against range</h2>
+  <p class="verdict">{outranged({ scores: scores })}</p>
+  <div class="key small">
+    <span><i class="dot engine" />engine, miss of the whole range</span><span><i class="dot best" />“the typical pace”</span><span><i class="dot peers" />“the pace of its peers”</span><span class="grey">the range of both: how far countries strayed from it in the 20 years before · left is better</span>
+  </div>
+  <div class="grid head small grey"><span></span>{scores.map((score) => <span>from {score.from}</span>)}</div>
+  {quantities.map((quantity, at) => (
+    <div class="grid row duel">
+      <h3>{quantity.name}</h3>
+      {scores.map((score) => {
+        const miss = score.quantities[at]
+        const result = ranges({ miss: miss })
+        const [engine, rival, peer] = [miss.cloud, miss.rival.cloud, miss.peer.cloud].map((value) => missed({ id: miss.id, value: value }))
+        return (
+          <div class="cell">
+            <em class="small grey">{score.from}</em>
+            <span class="scale" role="img" aria-label={`Miss of the whole range: engine ${engine}, the typical pace ${rival}, the pace of its peers ${peer}`} title={`Engine ${engine} · “the typical pace” ${rival} · “the pace of its peers” ${peer}`}>
+              <i class="dot engine" style={`left:${((100 * miss.cloud) / miss.rival.cloud / wide).toFixed(2)}%`} />
+              <i class="dot best" style={`left:${(100 / wide).toFixed(2)}%`} />
+              <i class="dot peers" style={`left:${((100 * miss.peer.cloud) / miss.rival.cloud / wide).toFixed(2)}%`} />
+            </span>
+            <b class="figures small">{engine.replace(' years', '')} <span class="grey">/ {miss.peer.cloud < miss.rival.cloud ? peer : rival}</span>{result !== 'wins' && <strong>{result}</strong>}</b>
+          </div>
+        )
+      })}
+    </div>
+  ))}
+
+  <h2>How often its 80% range held the truth</h2>
+  <p class="verdict">{held({ scores: scores })}</p>
+  <div class="key small"><span><i class="bar held" />engine</span><span><i class="dot best" />“the typical pace”</span><span><i class="dot peers" />“the pace of its peers”</span><span><i class="tick goal" />80%, where all should be</span></div>
+  <div class="grid head small grey"><span></span>{scores.map((score) => <span>from {score.from}</span>)}</div>
+  {quantities.map((quantity, at) => (
+    <div class="grid row">
+      <h3>{quantity.name}</h3>
+      {scores.map((score) => (
+        <div class="cell">
+          <em class="small grey">{score.from}</em>
+          <span class="scale inside" aria-hidden="true"><i class="bar" style={`width:${(100 * score.quantities[at].inside).toFixed(1)}%`} /><i class="tick goal" /><i class="dot best" style={`left:${(100 * score.quantities[at].rival.inside).toFixed(1)}%`} /><i class="dot peers" style={`left:${(100 * score.quantities[at].peer.inside).toFixed(1)}%`} /></span>
+          <b class="figures small">{percent(score.quantities[at].inside)}</b>
+        </div>
+      ))}
+    </div>
+  ))}
+
+  <h2>The world as a whole</h2>
+  <p class="verdict">{totalled({ scores: scores })}</p>
+  <div class="key small"><span><i class="bar" />the engine’s 80% range</span><span><i class="tick middle" />its middle</span><span><i class="dot came" />what came</span>{kept && <span><i class="tick still" />at the start</span>}<span class="grey">each row on its own scale · averages over people, child deaths over births</span></div>
+  <div class="grid head small grey"><span></span>{scores.map((score) => <span>from {score.from}</span>)}</div>
+  {rows.map((row) => (
+    <div class="grid row total">
+      <h3>{row.name}{row.unit !== '' && row.unit !== '$' && <small class="grey">{row.unit}</small>}</h3>
+      {row.cells.map((cell, at) => (
+        <div class="cell">
+          <em class="small grey">{scores[at].from}</em>
+          <span class="scale range" aria-hidden="true">
+            <i class="bar" style={`left:${row.place(cell.low)};width:${row.wide(cell.high - cell.low)}`} />
+            <i class="tick middle" style={`left:${row.place(cell.middle)}`} />
+            {row.still[at] !== null && <i class="tick still" style={`left:${row.place(row.still[at])}`} />}
+            <i class="dot came" style={`left:${row.place(cell.truth)}`} />
+          </span>
+          <b class="figures small"><span class="grey">{amount({ value: cell.low, unit: row.unit })}–{amount({ value: cell.high, unit: row.unit })}</span> <i class="dot came" />{amount({ value: cell.truth, unit: row.unit })}{!caught({ total: cell }) && <strong>missed</strong>}</b>
+          {row.id === 'now' && <span class="small way">{wayTo({ path: scores[at].paths.find((path) => path.id === 'conflict')! })}</span>}
+        </div>
+      ))}
+    </div>
+  ))}
+
+  {timed && (
+    <Fragment>
+      <h2>How long the fighting lasts</h2>
+      <p class="verdict">{lasted({ scores: scores })}</p>
+      <div class="key small"><span><i class="dot engine" />engine</span><span><i class="dot came" />what came</span><span class="grey">fighting inside countries · from 0 to 100%</span></div>
+      <div class="grid head small grey"><span></span>{scores.map((score) => <span>from {score.from}</span>)}</div>
+      {lengths.map(({ id, name }) => (
+        <div class="grid row">
+          <h3>{name}</h3>
+          {lasting.map((entry, at) => (
+            <div class="cell">
+              <em class="small grey">{scores[at].from}</em>
+              <span class="scale" aria-hidden="true"><i class="dot engine" style={`left:${percent(entry![id].engine)}`} /><i class="dot came" style={`left:${percent(entry![id].truth)}`} /></span>
+              <b class="figures small">{percent(entry![id].engine)} <i class="dot came" />{percent(entry![id].truth)}</b>
+            </div>
+          ))}
+        </div>
+      ))}
+    </Fragment>
+  )}
+</section>

@@ -141,6 +141,6 @@ export function sourceCredits({ id, source }: { id: string; source: string }): C
   if (program?.startsWith('MICS')) return [link('UNICEF · MICS regional aggregates', 'https://mics.unicef.org/')]
   const credits = extra[id] ?? []
   if (program?.startsWith('RED'))
-    return [link('National census via CELADE · ECLAC Redatam', 'https://redatam.org/en/home'), ...credits]
+    return [link('National census via CELADE · ECLAC Redatam', 'https://redatam.org/en'), ...credits]
   return program === 'GPW' ? [link('CIESIN · GPW v5'), ...credits] : credits
 }

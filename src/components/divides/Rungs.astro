@@ -1,0 +1,7 @@
+---
+/** The six rungs lying down: filled up to today. */
+import { rungLabels, type Rung } from '../../model/century/divides.ts'
+type Props = { rung: Rung }
+const { rung } = Astro.props
+---
+<span class={'dv-rungs rung-' + rung} aria-hidden="true">{rungLabels.map((_, at) => <i class:list={[{ on: at <= rung }]}/>)}</span>

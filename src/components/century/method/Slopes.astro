@@ -1,0 +1,48 @@
+---
+import slope from '../../../data/century/slope.json'
+import type { Score } from '../../../model/century/replay.ts'
+import { fallen } from '../../../model/century/replay-words.ts'
+import { asked } from '../../../model/century/widen.ts'
+
+/** How many countries have a conflict inside, by how much calmer a country gets as it grows rich: the same futures run with other slopes. `now` is the count of the year of the start. */
+type Range = [low: number, middle: number, high: number]
+type Slope = { name: string; slope: number; y2050: Range; y2100: Range }
+type Props = { now: number; /** Every start in the past, for how the last ones did on this count. */ scores: readonly Score[] }
+const { now, scores } = Astro.props
+const { futures, slopes: ran } = slope as { futures: number; slopes: Slope[] }
+/** The ranges are drawn as wide as the starts in the past ask for on this count. */
+const wider = (range: Range): Range => [...asked({ range: range, id: 'conflict', starts: scores, whole: true }).range] as Range
+const slopes = ran.map((entry) => ({ ...entry, y2050: wider(entry.y2050), y2100: wider(entry.y2100) })), { factor } = asked({ range: [1, 1, 1], id: 'conflict', starts: scores })
+const most = Math.max(now, ...slopes.flatMap((entry) => [entry.y2050[2], entry.y2100[2]])) * 1.05
+const at = (value: number): string => `${((100 * value) / most).toFixed(1)}%`
+/** How much rarer new conflicts get when income doubles. */
+const halves = (value: number): string => (value === 0 ? 'no change' : `${Math.round(100 * (1 - 2 ** value))}% rarer`)
+---
+
+<figure class="slopes">
+  <figcaption><h3>Countries in conflict, by what riches do to peace</h3><small class="grey">middle of {futures.toLocaleString('en-US')} futures each, and their 80% range{factor > 1 && ` drawn ${factor.toFixed(1)} times as wide, as the test on the past asks`} · black: {now} today</small></figcaption>
+  <div class="row head"><span class="grey">New conflicts when income doubles</span><span>2050</span><span>2100</span></div>
+  {slopes.map((entry) => (
+    <div class="row">
+      <span>{entry.name} <small class="grey">{halves(entry.slope)}</small></span>
+      {[entry.y2050, entry.y2100].map(([low, middle, high]) => (
+        <span class="cell"><b class="figures">{middle} ({low}–{high})</b><span class="strip" aria-hidden="true"><i class="now" style={`left:${at(now)}`} /><i class="line" style={`left:${at(low)};width:calc(${at(high)} - ${at(low)})`} /><i class="o engine" style={`left:${at(middle)}`} /></span></span>
+      ))}
+    </div>
+  ))}
+  <p>{fallen({ scores: scores, middle: slopes.at(-1)!.y2100[1], none: slopes[0].y2100[1] })}</p>
+</figure>
+
+<style>
+  .slopes { max-width: 56rem; margin: 2.4rem 0 0; }
+  small { display: block; font-size: .88rem; }
+  .row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.9rem; align-items: center; padding: .4rem 0; border-top: 1px solid var(--hair); font-size: .94rem; line-height: 1.25; }
+  .head { margin-top: .5rem; border-top: 0; }
+  b { font-weight: 400; }
+  p { max-width: 46rem; margin: .8rem 0 0; line-height: 1.45; }
+  .strip { position: relative; display: block; height: 14px; margin: .15rem 6px 0; }
+  .line { position: absolute; top: 4px; height: 6px; background: var(--pale); }
+  .now { position: absolute; top: 0; width: 2px; height: 14px; background: #111; }
+  .o { position: absolute; top: 2px; margin-left: -5px; }
+  @media (max-width: 640px) { .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .row > span:first-child { grid-column: 1 / -1; } }
+</style>

@@ -44,6 +44,23 @@ const scale = {
   containers: 1e6,
 }
 const ids = new Set(places.map((p) => p.id))
+function pdfLines(pdf: string, name: string) {
+  const file = join(cache, name)
+  if (!existsSync(file) || process.argv.includes('--refresh'))
+    execFileSync('uv', [
+      'run',
+      '--with',
+      'pymupdf',
+      'python',
+      '-c',
+      "import pymupdf,sys;d=pymupdf.open(sys.argv[1]);open(sys.argv[2],'w').write(d[0].get_text())",
+      pdf,
+      file,
+    ])
+  return readFileSync(file, 'utf8')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+}
 for (const key of Object.keys(transportIndicators) as (keyof typeof transportIndicators)[]) {
   const indicator = transportIndicators[key]
   const path = get(
@@ -54,13 +71,30 @@ for (const key of Object.keys(transportIndicators) as (keyof typeof transportInd
   if (header.pages !== 1 || values[0].indicator.id !== indicator) throw Error(indicator)
   const rail = key.startsWith('rail')
   for (const { countryiso3code: id, date, value } of values) {
-    if (value == null || +date > metricYear(key)) continue
-    if (ids.has(id)) {
-      put(id, +date, key, value / scale[key])
-      if (rail) put('WLD', +date, key, value / scale[key], true)
-    } else if (!rail && id === 'WLD') put(id, +date, key, value / scale[key])
+    // Keep every country year of the rail series. The comparison year can be earlier.
+    if (value == null || (!rail && +date > metricYear(key))) continue
+    if (ids.has(id) || (!rail && id === 'WLD')) put(id, +date, key, value / scale[key])
   }
-  if (!(history.WLD[metricYear(key)][key] > 0)) throw Error(key)
+  // The compared year must hold the largest reporter.
+  if (!(history[rail ? 'CHN' : 'WLD'][metricYear(key)][key] > 0)) throw Error(key)
+}
+// World rail totals as UIC publishes them. The World Bank gives none, and a sum of the
+// countries it lists would fall whenever a large network stops reporting.
+const uic = pdfLines(get('uic.pdf', sources.UIC), 'uic-raw.txt')
+const uicYears = Array.from({ length: 21 }, (_, i) => 2004 + i)
+if (uic.slice(uic.indexOf('2004')).slice(0, 21).join() !== uicYears.join()) throw Error('UIC years')
+for (const [label, key] of [
+  ['Length of lines (km) - Global', 'railKm'],
+  ['Pkm (million) - Global', 'railPassengers'],
+  ['Tkm (million) - Global', 'railFreight'],
+] as const) {
+  const at = uic.indexOf(label)
+  if (at === -1) throw Error(label)
+  for (const [i, year] of uicYears.entries()) {
+    const raw = uic[at + 1 + i].replace(/\s/g, '')
+    if (!/^\d+$/.test(raw)) throw Error(label + raw)
+    put('WLD', year, key, +raw / scale[key])
+  }
 }
 for (const [id, annual] of Object.entries(data))
   for (const [y, row] of Object.entries(annual))
@@ -75,22 +109,7 @@ for (const [, iso, year, n] of csv(get('ev.csv', sources.IEA + '.csv'))) {
   put(id, +year, 'evShare', +n)
 }
 // OICA survey in page order. Read the five aligned columns. Missing and withheld values stay blank.
-const survey = get('cars.pdf', sources.OICA.split('#')[0])
-const file = join(cache, 'cars-raw.txt')
-if (!existsSync(file) || process.argv.includes('--refresh'))
-  execFileSync('uv', [
-    'run',
-    '--with',
-    'pymupdf',
-    'python',
-    '-c',
-    "import pymupdf,sys;d=pymupdf.open(sys.argv[1]);open(sys.argv[2],'w').write(d[0].get_text())",
-    survey,
-    file,
-  ])
-const lines = readFileSync(file, 'utf8')
-  .split(/\r?\n/)
-  .map((l) => l.trim())
+const lines = pdfLines(get('cars.pdf', sources.OICA.split('#')[0]), 'cars-raw.txt')
 const makers: Record<string, string> = {
   AUSTRIA: 'AUT',
   BELGIUM: 'BEL',

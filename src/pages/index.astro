@@ -7,6 +7,7 @@ import WhyButton from '../components/WhyButton.astro'
 import WhyPanel from '../components/WhyPanel.astro'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import Entrance from '../components/Entrance.astro'
 import { DeepFilm } from '../components/DeepFilm.tsx'
 import { FutureFilm } from '../components/FutureFilm.tsx'
 import { chainMeta, levelExample, levelText, outcomeOrder, outcomeText } from '../data/chain-meta.ts'
@@ -18,12 +19,14 @@ import { askedCountries } from '../data/place-questions.ts'
 import { causeColors, dangerColors, outcomeColors, outcomeInk } from '../data/palette.ts'
 import { placeOf } from '../data/places.ts'
 import { causeText, eventText, linkList, questionId, questions } from '../data/questions.ts'
+import { besideForecast } from '../data/two-models.ts'
 import { homeWhys } from '../data/why.ts'
 import { askedOfJev, quoted } from '../data/quoted.ts'
 import { weakestFirst } from '../model/chain.ts'
 import { causeIds, firstYear, lastYear, type LinkEnd } from '../model/futures.ts'
 import type { DangerLevel, RootCause } from '../model/types.ts'
 import { rankFigure } from '../model/world.ts'
+import '../styles/front.css'
 
 const { model, summary } = modelFile
 // The deep futures, once `npm run futures` has dealt them; a mock preview plays the skeleton's futures.
@@ -64,7 +67,8 @@ const doomRows =
       ]
 const doomCauses = summary === null ? [] : causeIds.map((cause) => ({ cause: cause, label: causeText[cause].name, share: summary.byCause[3][cause], color: causeColors[cause] })).sort((a, b) => b.share - a.share)
 const whys = summary === null ? [] : homeWhys({ stored: stored, summary: summary })
-const doomScale = Math.max(0.0001, ...doomRows.map((row) => row.share)) * 1.1
+// A bar fills as much of its track as the chance it stands for.
+const doomScale = 1
 const domainCards = chains.map((chain) => {
   const first = weakestFirst({ chain: chain })[0]
   const figure = first === undefined ? '' : rankFigure({ kind: chain.kind, figures: first.figures, nameOf: (holder) => holder.who ?? placeOf({ iso3: holder.place })?.name ?? holder.place })
@@ -72,10 +76,13 @@ const domainCards = chains.map((chain) => {
 })
 ---
 
-<Base title="P(doom)" description="The chance of doom, collapse and abundance by 2100, from sentences quoted from Wikipedia and a decision model that reads them. Each visit plays one simulated future." active="home">
+<Base title="P(doom)" description="The chance of doom, collapse and abundance by 2100, judged by a decision model from sentences quoted from Wikipedia. Each visit plays one simulated future." active="home">
+  <div class="front">
   <MockBanner />
-  <section class="pb-6 pt-2">
-    <h1 class="serif text-5xl leading-[1.05] tracking-tight">P(doom), based on Wikipedia and Jev</h1>
+  <Entrance />
+  <section class="pb-6">
+    <h1>P(doom), based on Wikipedia and Jev</h1>
+    <p class="models">{besideForecast.forecast} <a href="/century/">Century</a> {besideForecast.century}</p>
     <p class="mt-2 text-sm muted">
       {everything.quotes.toLocaleString('en-US')} quotes from {everything.articles.toLocaleString('en-US')} Wikipedia articles · {asked.questions.toLocaleString('en-US')} questions put to Jev{asked.last === null ? '' : `, last on ${new Date(asked.last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`} · {modelFile.futures.toLocaleString('en-US')} futures simulated to 2100{deepTotal === 0 ? '' : `, ${deepTotal.toLocaleString('en-US')} of them in full`}
     </p>
@@ -136,7 +143,7 @@ const domainCards = chains.map((chain) => {
               <p class="text-xs muted">Share of all futures that end in doom, by the cause that started the chain of events · Lower is better</p>
               <div class="mt-3 flex flex-col gap-2">
                 {doomCauses.map((row) => (
-                  <div class="grid grid-cols-[9rem_minmax(0,1fr)_3.5rem] items-center gap-3 text-sm">
+                  <div class="grid grid-cols-[11.5rem_minmax(0,1fr)_3.5rem] max-sm:grid-cols-[10.6rem_minmax(0,1fr)_3rem] items-center gap-3 text-sm">
                     <WhyButton why={`cause-${row.cause}-5`} class="truncate text-left">{row.label}</WhyButton>
                     <div class="h-3 w-full rounded" style="background: var(--track)">
                       <div class="h-3 rounded" style={`width: ${(row.share / doomScale) * 100}%; background: ${row.color}`} />
@@ -183,7 +190,7 @@ const domainCards = chains.map((chain) => {
                 {
                   [2, 3, 4, 5].map((level) => (
                     <div>
-                      <p class="mb-1 flex justify-between text-sm">
+                      <p class="mb-1 flex justify-between gap-4 text-sm">
                         <span>Level {level}{level < 5 ? ' or worse' : ''} <span class="muted">· {levelText[level]} · {levelExample[level]}</span></span>
                         <WhyButton why={`level-${level}`} class="tabular font-semibold">{percent(summary.atLeast[level - 1])}</WhyButton>
                       </p>
@@ -202,8 +209,8 @@ const domainCards = chains.map((chain) => {
             <h2 class="card-title"><span class="square" style="background: #0b0b0b"></span>Over time</h2>
             <p class="text-xs muted">Share of futures in which it has happened by each year</p>
             <div class="mt-3">
-              <TimeChart class="hidden md:block" series={series} firstYear={firstYear} lastYear={lastYear} width={760} height={280} right={150} years={[2030, 2040, 2050, 2060, 2070, 2080, 2090, 2100]} />
-              <TimeChart class="md:hidden" series={shortSeries} firstYear={firstYear} lastYear={lastYear} width={340} height={260} right={96} years={[2040, 2060, 2080, 2100]} />
+              <TimeChart class="hidden md:block" series={series} firstYear={firstYear} lastYear={lastYear} width={760} height={280} right={172} years={[2030, 2040, 2050, 2060, 2070, 2080, 2090, 2100]} />
+              <TimeChart class="md:hidden" series={shortSeries} firstYear={firstYear} lastYear={lastYear} width={340} height={260} right={112} years={[2040, 2060, 2080, 2100]} />
             </div>
           </div>
         </>
@@ -262,4 +269,5 @@ const domainCards = chains.map((chain) => {
     </section>
   </div>
   {whys.map((why) => <WhyPanel why={why} />)}
+  </div>
 </Base>

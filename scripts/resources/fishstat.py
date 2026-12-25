@@ -34,9 +34,10 @@ FLOWS = {
 }
 VALUES = ",".join(f"g.VALUE_Y{y},g.SYMBOL_Y{y}" for y in range(FIRST, LAST + 1))
 FOOD = ",".join(f"VALUE_Y{y},SYMBOL_Y{y}" for y in range(FOOD_FIRST, FOOD_LAST + 1))
+# FAO leaves the English name blank for some species. The scientific name is always filled.
 PRODUCTION = f"""
  SELECT g.COUNTRY,c.ISO_3_CODE,c.NAME_EN,g.AREA,a.NAME_EN,g.PRODUCTION_SOURCE_DET,
-        g.SPECIES,s.NAME_EN,yr.CODE,i.CODE,i.NAME_EN,{VALUES}
+        g.SPECIES,COALESCE(NULLIF(s.NAME_EN,''),s.SCIENTIFIC_NAME),yr.CODE,i.CODE,i.NAME_EN,{VALUES}
  FROM TSD_GLOBAL_PRODUCTION_QUANTITY g
  LEFT JOIN REF_COUNTRY c ON c.UN_CODE=g.COUNTRY
  LEFT JOIN REF_AREA a ON a.CODE=g.AREA
@@ -164,7 +165,7 @@ def compile_data() -> None:
     with (CACHE / "catch.csv").open(newline="", encoding="utf-8") as file:
         for record in csv.reader(file):
             code, iso, name, ground, area_name, source_type, species, species_name, family, group, title = record[:11]
-            assert code and name and area_name and group and species and family
+            assert code and name and area_name and group and species and species_name and family
             if family not in {"1801", "1805"}:
                 continue
             pairs = record[11:]
@@ -177,7 +178,7 @@ def compile_data() -> None:
             countries_by_flag[reporter] = atlas[iso]["name"] if iso in atlas else name
             areas[ground] = area_name
             iss[group] = title
-            species_names[species] = species_name or species
+            species_names[species] = species_name
             metric = product(source_type=source_type, group=family, ground=ground)
             category = None
             if metric == "marine":

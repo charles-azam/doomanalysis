@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import { directory, type Section } from '../src/data/atlas/directory.ts'
 import observations from '../src/data/atlas/observations.json' with { type: 'json' }
 import { topicDate } from '../src/model/atlas-search-dates.ts'
-import { firstYear, lastYear } from '../src/data/atlas/metrics.ts'
+import { firstYear, historyStart, lastYear } from '../src/data/atlas/metrics.ts'
+import coverage from '../src/data/atlas/coverage.json' with { type: 'json' }
+import type { Coverage } from '../src/model/atlas-history.ts'
 import { datedAnchor, localMaps, positionSuffix, selectedYear, yearSuffix } from '../src/model/atlas-period.ts'
 import { makeFinder } from '../src/model/atlas-directory.ts'
 import { changePlace, chapterPath, published } from '../src/model/atlas-sections.ts'
@@ -164,6 +166,8 @@ test('Search opens the panel with a matching year, including a common UN vote re
     ['India methane rice 2024', '/planet/emissions/?country=IND&measure=ch4.3.C.7&year=2024'],
     ['Sweden citizenship 2025', '/societies/migration/?country=SWE&euroYear=2025#euro-register'],
     ['Sweden immigration 2016', '/societies/migration/?country=SWE&movesYear=2016#flows'],
+    ['France GDP 1999', '/world/?country=FRA&metric=NY.GDP.MKTP.CD&year=1999'],
+    ['India life expectancy 1965', '/world/?country=IND&metric=SP.DYN.LE00.IN&year=1965'],
     ['France Germany GDP 2020', '/world/?country=FRA&metric=NY.GDP.MKTP.CD&compare=DEU&year=2020'],
   ])
     assert.equal(find(input).items[0]?.href, path, input)
@@ -171,7 +175,7 @@ test('Search opens the panel with a matching year, including a common UN vote re
     'France Germany Algeria 2025',
     'Germany Spain Algeria France votes',
     'France Germany Algeria trade 2020',
-    'France GDP 1999',
+    'France GDP 1959',
     'SPEI 1901',
     '2024 2023 heat',
     '1972 wet bulb',
@@ -191,10 +195,14 @@ test('World and emissions date filters match every published year picker', () =>
   for (const [, target] of directory.world) {
     const link = new URL('https://doomanalysis.com/world/?' + target)
     const code = link.searchParams.get('metric')!
-    for (let year = firstYear - 1; year <= lastYear + 1; year++) {
-      const expected = countries.some(
-        (row) => (row.series as Record<string, (number | null)[]>)[code]?.[year - firstYear] != null,
-      )
+    const { from, places } = (coverage as Coverage)[code]
+    for (let year = historyStart - 1; year <= lastYear + 1; year++) {
+      const expected =
+        year < firstYear
+          ? !!places[year - from]
+          : countries.some(
+              (row) => (row.series as Record<string, (number | null)[]>)[code]?.[year - firstYear] != null,
+            )
       assert.equal(!!topicDate({ key: 'world', year, link }), expected, code + ' ' + year)
     }
   }

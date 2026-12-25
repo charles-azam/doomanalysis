@@ -5,14 +5,14 @@ import '../../styles/atlas.css'
 import { industries } from '../../model/industry-present.ts'
 import '../../styles/industry-network.css'
 import {IndustryNetwork} from '../../components/IndustryNetwork.tsx'
-import {metricYear, sectorPath} from '../../model/sector.ts'
+import {measureYear, sectorPath} from '../../model/sector.ts'
 import { industryGroups } from '../../data/atlas/industry-index.ts'
 import {routes,powerRoutes,transportRoutes} from '../../model/industry-network.ts'
 import {directory,history} from '../../data/atlas/sectors.ts'
 const other=industries.filter(i=>i.slug!=='steel-copper'&&!directory.some(d=>d.slug===i.slug))
 import {places,world} from '../../data/atlas/energy.ts'
 import {unSource,formatEnergy} from '../../model/energy.ts'
-const network=[{id:'WLD',name:'World'},...places].map(({id,name})=>({id,name,values:Object.fromEntries([...routes,...powerRoutes,...transportRoutes].map(r=>[r.metric,history[id]?.[metricYear(r.metric)]?.[r.metric]]))}))
+const network=[{id:'WLD',name:'World'},...places].map(({id,name})=>({id,name,values:Object.fromEntries([...routes,...powerRoutes,...transportRoutes].map(r=>[r.metric,history[id]?.[measureYear({metric:r.metric,id})]?.[r.metric]]))}))
 const energyPages=[
  {slug:'energy',name:'Energy',summary:'Supply & losses · Import dependence · Electricity · Plant costs',title:'Primary production',key:'production'},
  {slug:'oil',name:'Oil',summary:'Crude production · Refining · Suppliers · Transit chokepoints',title:'Conventional crude',key:'crude'}
@@ -20,6 +20,8 @@ const energyPages=[
 import { spending, sources as defenseSources, worldDefense } from '../../model/defense.ts'
 const defenseLeader=places.filter(p=>spending[p.id]?.spend).sort((a,b)=>spending[b.id].spend!-spending[a.id].spend!)[0]
 import { amount } from '../../model/atlas-present.ts'
+import { counts, coverage, observation, offices } from '../../model/housing.ts'
+const builder=coverage('built').map(id=>({id,...observation({id,key:'built'})!})).sort((a,b)=>b.value-a.value)[0]
 ---
 <Base active="industries" title="Industries" description="Explore production, supply chains, leading companies and trade across industries.">
   <article class="today">
@@ -53,6 +55,10 @@ import { amount } from '../../model/atlas-present.ts'
         <a class="sheet-link" data-sector="defense" href="/industries/defense/"><h3>Defence →</h3><span>Military spending · Arms companies · International transfers</span></a>
         <a class="sample" href={defenseSources.spend}><small>Military spending · 2025 ↗</small><span>{defenseLeader.name} <b>{formatEnergy(100*spending[defenseLeader.id].spend!/worldDefense.spend,'%')}</b></span></a>
       </div>
+      <div class="directory-line">
+        <a class="sheet-link" data-sector="housing" href="/industries/housing/"><h3>Housing →</h3><span>Building methods · Prices & rents · Overcrowding · Homes completed</span></a>
+        <a class="sample" href={offices[builder.id][1]}><small>Homes per 1,000 people, {coverage('built').length} countries · {counts[builder.id][0]} ↗</small><span>{places.find(p=>p.id===builder.id)!.name} <b>{amount({value:Math.round(10*builder.value)/10})}</b></span></a>
+      </div>
       {directory.map(({slug,name,summary,title,source,leader,share,year})=><div class="directory-line">
        <a class="sheet-link" data-sector={slug} href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{summary}</span></a>
        <a href={source} class="sample"><small>{title} · {year}{slug==='railways'?' reported':''} ↗</small><span>{leader} <b>{formatEnergy(share,'%')}</b></span></a>
@@ -61,7 +67,7 @@ import { amount } from '../../model/atlas-present.ts'
         const m=measures[0], row=m.entries[0]
         return <div class="directory-line">
           <a class="sheet-link" data-sector={slug==='agriculture'?slug:undefined} href={'/industries/'+slug+'/'}><h3>{name} →</h3><span>{measures.map(m=>m.title).join(' · ')}</span></a>
-          <a href={m.source} class="sample"><small>{m.title} · {m.period} ↗</small><span>{row.name} <b>{row.share==null?amount({value:row.value})+' '+m.unit:amount({value:row.share,unit:'%'})}</b></span></a>
+          <a href={m.source} class="sample"><small>{m.title} · {row.year??m.totalYear??m.period} ↗</small><span>{row.name} <b>{row.share==null?amount({value:row.value})+' '+m.unit:amount({value:row.share,unit:'%'})}</b></span></a>
         </div>
       })}
       <div class="directory-line">

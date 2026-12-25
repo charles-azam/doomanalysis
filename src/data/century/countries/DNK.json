@@ -1,0 +1,2535 @@
+{
+  "iso3": "DNK",
+  "name": "Denmark",
+  "asOf": "2026-12-23",
+  "summary": "Denmark is rich, trusting and growing faster than any other country in the EU, thanks largely to its medicines. In January 2026 its closest ally threatened to take Greenland; by September the two had signed an agreement instead. Four parties without a majority have governed since June, buying votes from the left one week and from the nationalist right the next. They quarrel over who counts as Danish, how much a farmer may spray, and whether the young should pay for the guns. The violence is small and mostly hired: gangs, and now foreign states that pay them.",
+  "government": {
+    "system": "Constitutional monarchy with a parliamentary government; Greenland and the Faroe Islands govern themselves within the Realm",
+    "since": 2026,
+    "lastElection": 2026,
+    "nextElection": 2030,
+    "everyYears": 4,
+    "rules": "DNK:social-democrats"
+  },
+  "blocs": [
+    {
+      "actor": "DNK:social-democrats",
+      "share": 0.2184,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DNK:green-left",
+      "share": 0.1158,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DNK:venstre",
+      "share": 0.1014,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DNK:liberal-alliance",
+      "share": 0.0937,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DNK:dpp",
+      "share": 0.091,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DNK:moderates",
+      "share": 0.077,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DNK:conservatives",
+      "share": 0.0759,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DNK:red-green",
+      "share": 0.0634,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DNK:social-liberals",
+      "share": 0.0581,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "DNK:denmark-democrats",
+      "share": 0.0575,
+      "year": 2026,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "DNK:government",
+      "name": "Government of Denmark",
+      "short": "Government",
+      "kind": "institution",
+      "base": "Everyone in the Danish Realm; it rests on four parties with 82 of the 179 seats in the Folketing",
+      "aim": "To pay for defence and welfare at once, turn farmland back into nature, hold a strict line on migration and give Greenland and the Faroe Islands an equal say in the Realm",
+      "status": "The “four-leaf clover” cabinet of Social Democrats, Green Left, Moderates and Social Liberals, led by Prime Minister Mette Frederiksen. It took office on 3 June 2026 after 69 days of talks, a record. In November it passed a tax reform with the Danish People’s Party and a budget with the Red–Green Alliance and The Alternative.",
+      "since": 2026,
+      "weight": 8,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        1,
+        0,
+        3,
+        4,
+        73
+      ]
+    },
+    {
+      "id": "DNK:social-democrats",
+      "name": "Social Democrats",
+      "short": "Social Democrats",
+      "kind": "party",
+      "base": "Wage earners, pensioners and people in towns outside Copenhagen; far stronger among the old than among the young",
+      "aim": "To guard the welfare state with strict migration rules and a stronger defence",
+      "status": "Still the largest party, but with its weakest result since 1903. It lost the city hall of Copenhagen in 2025 after more than a hundred years, and fell below 20 percent in a poll in December 2026.",
+      "since": 1871,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 38,
+        "unit": "seats in the Folketing",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        69,
+        2
+      ]
+    },
+    {
+      "id": "DNK:green-left",
+      "name": "Green Left (SF)",
+      "short": "Green Left",
+      "kind": "party",
+      "base": "Public employees, women and city voters on the left",
+      "aim": "To raise spending on children, nature and the poorest from inside the government",
+      "status": "Second-largest party for the first time in its history. It has had to defend cuts in student grants and a tax reform that its own leader said would increase inequality.",
+      "since": 1959,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 20,
+        "unit": "seats in the Folketing",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        8,
+        3
+      ]
+    },
+    {
+      "id": "DNK:moderates",
+      "name": "Moderates",
+      "short": "Moderates",
+      "kind": "party",
+      "base": "Voters in the centre who want governments across the old blocs",
+      "aim": "To keep the far left and the Danish People’s Party away from the cabinet table and stay the party nobody can govern without",
+      "status": "Lost two seats and still decided who would govern. Its leader Lars Løkke Rasmussen is foreign minister. In December 2026 it surprised its partners with a call to end the use of pesticides within ten years.",
+      "since": 2022,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 14,
+        "unit": "seats in the Folketing",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        41
+      ]
+    },
+    {
+      "id": "DNK:social-liberals",
+      "name": "Danish Social Liberal Party (Radikale)",
+      "short": "Social Liberals",
+      "kind": "party",
+      "base": "Educated and mostly urban voters",
+      "aim": "To invest in climate, research and Europe and soften the tone on foreigners",
+      "status": "Back in government with the business, climate and culture ministries. It opposed the cuts in student grants and then defended them, as the price of a seat in the cabinet.",
+      "since": 1905,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 10,
+        "unit": "seats in the Folketing",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        8
+      ]
+    },
+    {
+      "id": "DNK:venstre",
+      "name": "Venstre, Denmark’s Liberal Party",
+      "short": "Venstre",
+      "kind": "party",
+      "base": "Farmers, small businesses and provincial towns",
+      "aim": "To lead a centre-right government again with lower taxes and property rights protected",
+      "status": "In opposition after its worst election ever, and down to 5.7 percent in a December poll. A law on fertiliser split it in the autumn of 2026: five members voted against the party, one was expelled and the speaker of parliament left politics.",
+      "since": 1870,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 18,
+        "unit": "seats in the Folketing",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        2,
+        37
+      ]
+    },
+    {
+      "id": "DNK:dpp",
+      "name": "Danish People’s Party",
+      "short": "Danish People’s Party",
+      "kind": "party",
+      "base": "Voters who want far less immigration and cheaper petrol, many of them former Social Democrats or people who stay at home on election day",
+      "aim": "To send foreigners convicted of crimes out of the country, reduce the number of Muslims who live there and cut fuel taxes",
+      "status": "Tripled its vote in March 2026 and passed 15 percent in a December poll, second only to the Social Democrats. It gave its votes to the tax reform in exchange for cheaper petrol and diesel. Its leader has called for less military aid to Ukraine.",
+      "since": 1995,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 16,
+        "unit": "seats in the Folketing",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        2,
+        3,
+        70
+      ]
+    },
+    {
+      "id": "DNK:liberal-alliance",
+      "name": "Liberal Alliance",
+      "short": "Liberal Alliance",
+      "kind": "party",
+      "base": "Young men above all, and voters who want a smaller state",
+      "aim": "To cut taxes and public spending",
+      "status": "Had its best election so far in 2026 and is the largest party among voters under 35. It sits in opposition.",
+      "since": 2007,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 16,
+        "unit": "seats in the Folketing",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "DNK:conservatives",
+      "name": "Conservative People’s Party",
+      "short": "Conservatives",
+      "kind": "party",
+      "base": "Voters on the moderate right",
+      "aim": "To strengthen defence, lower taxes and keep the institutions as they are",
+      "status": "Gained three seats in 2026 and stayed outside the government. It backs tougher laws against crimes ordered by foreign states.",
+      "since": 1915,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 13,
+        "unit": "seats in the Folketing",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        15
+      ]
+    },
+    {
+      "id": "DNK:red-green",
+      "name": "Red–Green Alliance (Enhedslisten)",
+      "short": "Red–Green Alliance",
+      "kind": "party",
+      "base": "Left-wing voters, more than twice as strong among people under 35 as among those above",
+      "aim": "To move money from defence and companies to welfare, and to defend minorities",
+      "status": "Keeps the government alive from outside. It helped to write the budget for 2027 and refused the tax reform. Its leader calls talk of “population replacement” very dangerous.",
+      "since": 1989,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 11,
+        "unit": "seats in the Folketing",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        7,
+        9,
+        3
+      ]
+    },
+    {
+      "id": "DNK:denmark-democrats",
+      "name": "Denmark Democrats",
+      "short": "Denmark Democrats",
+      "kind": "party",
+      "base": "Voters in the countryside, above all in Jutland, who distrust Copenhagen",
+      "aim": "To bring jobs, hospitals and decisions back to the provinces and keep migration low",
+      "status": "Lost four seats in 2026, as the Danish People’s Party won back voters it had lost.",
+      "since": 2022,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 10,
+        "unit": "seats in the Folketing",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "DNK:armed-forces",
+      "name": "Danish Defence",
+      "short": "Armed forces",
+      "kind": "army",
+      "base": "The defence of the Realm, from the Baltic to Greenland, and of NATO allies",
+      "aim": "To rebuild the forces for the defence of Europe and hold the Arctic",
+      "status": "Under full civilian control. It has about 16,600 soldiers and 51,000 volunteers in the Home Guard. The government’s goal is to spend 3.5 percent of GDP on defence. Women have been drafted on the same terms as men since July 2025, and most conscripts now serve eleven months.",
+      "since": null,
+      "weight": 4,
+      "arms": 4,
+      "size": {
+        "value": 16602,
+        "unit": "soldiers in active service",
+        "year": 2024,
+        "source": 43
+      },
+      "sources": [
+        43,
+        26,
+        85
+      ]
+    },
+    {
+      "id": "DNK:police",
+      "name": "Danish Police and the Security and Intelligence Service (PET)",
+      "short": "Police and PET",
+      "kind": "institution",
+      "base": "The public in the whole country",
+      "aim": "To stop gang shootings, terrorism and killings ordered by foreign states",
+      "status": "Keeps the terrorism threat at “serious”, the fourth of five levels. In 2026 it says it stopped a Russian plot to kill a Ukrainian-American, and it arrested three boys accused of planning an attack on a school in Jutland, which they deny. In October it held two men on suspicion of spying, without saying for whom. The government wants to give PET more powers.",
+      "since": null,
+      "weight": 5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        14,
+        15,
+        22,
+        77
+      ]
+    },
+    {
+      "id": "DNK:gangs",
+      "name": "Loyal to Familia and rival gangs",
+      "short": "Gangs",
+      "kind": "criminal group",
+      "base": "Drug sellers and young men hired for violence; they claim to speak for nobody",
+      "aim": "To control the drug trade and take paid orders",
+      "status": "The Supreme Court dissolved Loyal to Familia in 2021, the first such ruling since 1924. It went on without a name on the door: PET says members were recruited in 2026 for a murder ordered from Russia, which the suspects deny. In December another killing on order failed in Copenhagen when residents took a pistol from a boy of sixteen, according to police.",
+      "since": 2013,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        17,
+        15,
+        16,
+        79
+      ]
+    },
+    {
+      "id": "DNK:islamic-state",
+      "name": "Islamic State and al-Qaeda sympathisers",
+      "short": "Militant Islamists",
+      "kind": "armed group",
+      "base": "They claim to speak for Sunni Muslims; those who act for them in Denmark are few",
+      "aim": "To recruit followers and punish what they see as insults to Islam",
+      "status": "PET finds them busier with recruitment and radicalisation than with planning attacks at the moment, and says the threat could fall if that continues.",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        14,
+        20
+      ]
+    },
+    {
+      "id": "DNK:active-clubs",
+      "name": "Active clubs and violent far-right networks",
+      "short": "Active clubs",
+      "kind": "movement",
+      "base": "Young men drawn in through martial arts and closed online groups",
+      "aim": "An ethnically closed society, prepared for by training",
+      "status": "PET says support for the clubs has grown across the West in the past year. It rates the threat of terrorism from the far right as “general”, the third of five levels. In April 2026 a man was sentenced to six years for spreading the propaganda of a violent far-right network online; he appealed.",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        14,
+        76
+      ]
+    },
+    {
+      "id": "DNK:greenland",
+      "name": "Government of Greenland (Naalakkersuisut)",
+      "short": "Government of Greenland",
+      "kind": "regional government",
+      "base": "The almost 57,000 inhabitants of Greenland, through a coalition led by the Democrats",
+      "aim": "More control over foreign policy, minerals and money, and independence when the economy can carry it",
+      "status": "Led by Jens-Frederik Nielsen. It said “we choose Denmark” when the United States threatened to take the island in January 2026, and signed the security agreement in September. Siumut left the coalition in March 2026.",
+      "since": 2009,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 10,
+        "unit": "seats of the largest party, of 31 in the Inatsisartut",
+        "year": 2025,
+        "source": 28
+      },
+      "sources": [
+        29,
+        26,
+        23,
+        28,
+        90
+      ]
+    },
+    {
+      "id": "DNK:naleraq",
+      "name": "Naleraq",
+      "short": "Naleraq",
+      "kind": "party",
+      "base": "Greenlandic voters who want independence soon, strong in the villages and among fishers and hunters",
+      "aim": "To begin the legal road to independence and deal with Washington directly",
+      "status": "Doubled its seats in 2025 and leads the opposition in Nuuk. In 2026 it won one of Greenland’s two seats in the Folketing. It supports the government there and presses for more say over foreign policy.",
+      "since": 2014,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 8,
+        "unit": "seats of 31 in the Inatsisartut",
+        "year": 2025,
+        "source": 28
+      },
+      "sources": [
+        28,
+        0,
+        1,
+        27
+      ]
+    },
+    {
+      "id": "DNK:faroe-separatists",
+      "name": "People’s Party and Republic (Faroe Islands)",
+      "short": "Faroese separatists",
+      "kind": "party",
+      "base": "Faroese voters who want a state of their own, on the right and on the left",
+      "aim": "A Faroese constitution and full control over foreign affairs and trade",
+      "status": "The People’s Party came first in March 2026 with its best result since 1950. It governs with two parties that want to stay in the Realm, so independence waits. Republic is in opposition.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 15,
+        "unit": "seats of 33 in the Løgting",
+        "year": 2026,
+        "source": 32
+      },
+      "sources": [
+        32,
+        33
+      ]
+    },
+    {
+      "id": "DNK:farmers",
+      "name": "Danish Agriculture & Food Council (L&F) and Bæredygtigt Landbrug",
+      "short": "Farm organisations",
+      "kind": "union or business",
+      "base": "Farmers, slaughterhouses and dairies; the food sector employs nearly 180,000 people",
+      "aim": "To keep the right to fertilise and spray, or be paid in full for losing it",
+      "status": "Fight a bill on a national spraying ban over drinking water, laid before parliament in December 2026. L&F bargains, and will sit at the table when talks on the future of pig farming start in the new year. The smaller Bæredygtigt Landbrug promises to go to court.",
+      "since": 2009,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 180000,
+        "unit": "people employed in the food sector it represents",
+        "year": 2025,
+        "source": 36
+      },
+      "sources": [
+        34,
+        35,
+        36,
+        42
+      ]
+    },
+    {
+      "id": "DNK:unions",
+      "name": "Danish Trade Union Confederation (FH) and FOA",
+      "short": "Trade unions",
+      "kind": "union or business",
+      "base": "Organised wage earners in the private and the public sector",
+      "aim": "To defend collective agreements, early pensions and staff in care and schools",
+      "status": "FOA, the third-largest union, praised the budget for 2027 but called it nonsense that it does so little about crime in working life.",
+      "since": 2019,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 167000,
+        "unit": "members of FOA",
+        "year": 2026,
+        "source": 6
+      },
+      "sources": [
+        6,
+        72
+      ]
+    },
+    {
+      "id": "DNK:tenants",
+      "name": "Tenants’ associations in the housing areas on the government’s list",
+      "short": "Tenants’ associations",
+      "kind": "community organisation",
+      "base": "Tenants in social housing where more than half of the residents count as “non-Western”",
+      "aim": "To keep their homes and end a law that they say sorts people by origin",
+      "status": "Took the housing law of 2018 to court. The EU Court of Justice left the question to Danish judges in December 2025, and in November 2026 the Supreme Court ruled against seven evicted families from Helsingør.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 11000,
+        "unit": "people who must be rehoused by 2030, by the associations’ count",
+        "year": 2026,
+        "source": 74
+      },
+      "sources": [
+        74,
+        75,
+        11
+      ]
+    },
+    {
+      "id": "DNK:students",
+      "name": "Danish High School Students’ Association and other student organisations",
+      "short": "Student organisations",
+      "kind": "community organisation",
+      "base": "Pupils and students who live on state grants",
+      "aim": "To save the student grant, SU, for everyone over 18, whatever their parents earn",
+      "status": "Led a strike at 57 schools in November 2026. By the organisers’ count some 40,000 took part, and more than 12,000 marched to parliament.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 40000,
+        "unit": "students on strike, by the organisers’ count",
+        "year": 2026,
+        "source": 8
+      },
+      "sources": [
+        8
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "DNK:hired-violence",
+      "title": "Gangs and the states that hire them against the Danish state",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Loyal to Familia, rival gangs and those who take paid orders",
+          "actors": [
+            "DNK:gangs"
+          ]
+        },
+        {
+          "name": "Police, intelligence service and government",
+          "actors": [
+            "DNK:police",
+            "DNK:government"
+          ]
+        }
+      ],
+      "about": "Danish gangs used to fight each other over the drug trade. Now some of their members also take orders to kill, a few of them from foreign states. PET says Russian intelligence recruited members of a banned gang to kill a man in Denmark in September 2026, and that Iran uses criminals against Israeli and Jewish targets. Boys of sixteen are hired online. The answer so far is tougher sentences and more powers for PET. An attempt to strip a gang member of his citizenship failed in a high court in March 2026.",
+      "regions": [
+        "Copenhagen",
+        "Aarhus",
+        "Odense"
+      ],
+      "since": 1994,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Russian intelligence services",
+          "iso3": "RUS",
+          "side": 0,
+          "how": "Recruited gang members for a killing in Denmark, according to PET; the suspects deny it",
+          "source": 15
+        },
+        {
+          "who": "Iranian intelligence services",
+          "iso3": "IRN",
+          "side": 0,
+          "how": "Pay criminals to attack Israeli and Jewish targets and Iranian dissidents in Europe, according to PET",
+          "source": 82
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1994,
+          "what": "Bandidos and Hells Angels began a war across the Nordic countries that ended in a truce in 1997",
+          "source": 19
+        },
+        {
+          "year": 2017,
+          "what": "A gang war in Nørrebro killed three people; police counted 42 shootings in eight months",
+          "source": 18
+        },
+        {
+          "year": 2021,
+          "what": "The Supreme Court dissolved Loyal to Familia",
+          "source": 17
+        },
+        {
+          "year": 2024,
+          "what": "Two Swedes threw grenades near the Israeli embassy in Copenhagen; they were convicted of terrorism in February 2026",
+          "source": 21
+        },
+        {
+          "year": 2024,
+          "what": "A man set fire to the home of a Jewish woman in Copenhagen. He said others had ordered it over a debt; the court called it terrorism against Jews and gave him fourteen years in December 2026",
+          "source": 78
+        },
+        {
+          "year": 2026,
+          "what": "PET stopped a plot to kill a Ukrainian-American citizen in Denmark",
+          "source": 15
+        },
+        {
+          "year": 2026,
+          "what": "What police call a killing on order failed in Copenhagen when residents took a pistol from a boy of sixteen",
+          "source": 79
+        }
+      ],
+      "triggers": [
+        "A killing on order that succeeds",
+        "A struggle over the leadership of a gang",
+        "Danish weapons deliveries to Ukraine that Russia chooses to punish"
+      ],
+      "restraints": [
+        "A long experience of breaking up gangs with ordinary law",
+        "Broad agreement in parliament on laws against gangs",
+        "Close cooperation with Swedish and German police"
+      ],
+      "settlement": "The orders from abroad dry up, the leaders are in prison and the drug trade goes on without shooting.",
+      "rupture": "Gangs paid from abroad attack politicians, companies and arms factories, and each arrest brings revenge.",
+      "share": 0.28,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "split": 0.33,
+            "arm": 0.27,
+            "bargain": 0.2,
+            "fight": 0.2
+          },
+          "high": {
+            "fight": 0.4,
+            "arm": 0.3,
+            "split": 0.22,
+            "bargain": 0.08
+          },
+          "because": "Gangs have fought in waves, in 1994–1997 and in 2017, and made truces in between. A ban changed the name and not the trade."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.6,
+            "campaign": 0.25,
+            "bargain": 0.15
+          },
+          "high": {
+            "repress": 0.8,
+            "campaign": 0.16,
+            "bargain": 0.04
+          },
+          "because": "Governments of every colour have answered with special search zones, longer sentences and a court case to dissolve a gang, and in 2026 with more powers for PET."
+        }
+      ],
+      "sources": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        54,
+        21,
+        78,
+        79,
+        82,
+        80
+      ]
+    },
+    {
+      "id": "DNK:islamist-terror",
+      "title": "Militant Islamists against the state and its Jewish citizens’ institutions",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Islamic State and al-Qaeda sympathisers",
+          "actors": [
+            "DNK:islamic-state"
+          ]
+        },
+        {
+          "name": "Police, intelligence service and government",
+          "actors": [
+            "DNK:police",
+            "DNK:government"
+          ]
+        }
+      ],
+      "about": "Denmark has been a target since a newspaper printed cartoons of Muhammad in 2005, and again after Quran burnings in 2023. In 2015 a gunman killed two people, one at a debate and one outside the synagogue. PET keeps the threat at “serious” but finds the groups busier with recruiting than with planning attacks. Since the war in Gaza more of the plots in the West have been aimed at Jewish and Israeli targets, next to the authorities and people hit at random.",
+      "regions": [
+        "Copenhagen",
+        "Aarhus"
+      ],
+      "since": 2005,
+      "rung": 3,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2005,
+          "what": "The Jyllands-Posten cartoons made Denmark a lasting target",
+          "source": 14
+        },
+        {
+          "year": 2015,
+          "what": "A gunman killed two people in Copenhagen, one of them on guard at the synagogue",
+          "source": 20
+        },
+        {
+          "year": 2023,
+          "what": "After a summer of Quran burnings, parliament made it a crime to burn the book in public",
+          "source": 86
+        }
+      ],
+      "triggers": [
+        "New burnings of the Quran or a new affair over cartoons",
+        "A wider war in the Middle East",
+        "Fighters who return from Syria or Africa"
+      ],
+      "restraints": [
+        "Few supporters, and those mostly known",
+        "Prevention work shared by police, schools and social services",
+        "Muslim umbrella organisations that work against extremism"
+      ],
+      "settlement": "The propaganda loses its audience and PET lowers the threat level for the first time in a generation.",
+      "rupture": "Several attacks in a year are answered by attacks on mosques, and politicians on both sides speak of enemies.",
+      "share": 0.19,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.62,
+            "split": 0.2,
+            "arm": 0.15,
+            "fight": 0.03
+          },
+          "high": {
+            "campaign": 0.4,
+            "arm": 0.28,
+            "fight": 0.22,
+            "split": 0.1
+          },
+          "because": "Sympathisers mostly recruit. The attack of 2015 was the work of one man, and other plots have been stopped early."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.55,
+            "campaign": 0.27,
+            "bargain": 0.18
+          },
+          "high": {
+            "repress": 0.78,
+            "campaign": 0.15,
+            "bargain": 0.07
+          },
+          "because": "The state prosecutes early, strips citizenship and guards Jewish institutions. In 2023 it also gave way on one point and banned the burning of the Quran in public."
+        }
+      ],
+      "sources": [
+        14,
+        20,
+        86,
+        89
+      ]
+    },
+    {
+      "id": "DNK:far-right-violence",
+      "title": "Violent far-right networks against the state and minorities",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Active clubs and online networks",
+          "actors": [
+            "DNK:active-clubs"
+          ]
+        },
+        {
+          "name": "Authorities and the parties that warn against them",
+          "actors": [
+            "DNK:police",
+            "DNK:government",
+            "DNK:red-green",
+            "DNK:social-liberals"
+          ]
+        }
+      ],
+      "about": "PET describes two scenes: very young people who worship violence in closed online groups, and young men who train martial arts together in “active clubs”. A court gave one man six years in April 2026 for spreading the propaganda of a violent network; he appealed. The far-right conspiracy theory that Europeans are being “replaced” reached the main debate in November 2026, when the prime minister told a podcast that she did not support “a great replacement of the population”. She rejected the criticism and said she had nothing good to say about conspiracy theorists or right-wing extremists.",
+      "regions": [
+        "Whole country",
+        "Copenhagen",
+        "Jutland"
+      ],
+      "since": null,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "A court sentenced a man to six years for spreading the propaganda of the “Terrorgram” network and took away his citizenship; he appealed",
+          "source": 76
+        },
+        {
+          "year": 2026,
+          "what": "PET reported growing support for active clubs in the West",
+          "source": 14
+        }
+      ],
+      "triggers": [
+        "An attack by an Islamist or a refugee that is used to call for revenge",
+        "A lone attacker who becomes a hero online",
+        "Large resettlement or return of refugees"
+      ],
+      "restraints": [
+        "PET follows the groups, and courts punish even the spreading of propaganda",
+        "An anti-immigration party in parliament gives anger a legal outlet",
+        "High trust in police and courts"
+      ],
+      "settlement": "The clubs lose their young recruits, and the online groups are closed faster than they reopen.",
+      "rupture": "A few trained members attack mosques, asylum centres or left-wing politicians over many months, and others copy them.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.55,
+            "protest": 0.15,
+            "split": 0.17,
+            "arm": 0.11,
+            "fight": 0.02
+          },
+          "high": {
+            "campaign": 0.33,
+            "protest": 0.2,
+            "arm": 0.24,
+            "fight": 0.15,
+            "split": 0.08
+          },
+          "because": "According to PET the clubs are now building capacity and trying to shift public debate, while the online scene mainly urges single people to act."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.42,
+            "campaign": 0.43,
+            "bargain": 0.15
+          },
+          "high": {
+            "repress": 0.65,
+            "campaign": 0.25,
+            "protest": 0.08,
+            "bargain": 0.02
+          },
+          "because": "The security service names and follows the networks. The parties on the left answer in the press and in parliament, as they did in November 2026."
+        }
+      ],
+      "sources": [
+        14,
+        9,
+        76
+      ]
+    },
+    {
+      "id": "DNK:belonging",
+      "title": "Who belongs in Denmark",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Parties that want strict limits",
+          "actors": [
+            "DNK:dpp",
+            "DNK:social-democrats",
+            "DNK:venstre",
+            "DNK:conservatives",
+            "DNK:denmark-democrats"
+          ]
+        },
+        {
+          "name": "Parties and tenants’ associations that defend minorities’ rights",
+          "actors": [
+            "DNK:red-green",
+            "DNK:social-liberals",
+            "DNK:tenants"
+          ]
+        }
+      ],
+      "about": "Denmark has had some of the strictest migration rules in Europe for twenty years, and most parties support them. The quarrel has moved to those who already live there. The Danish People’s Party wants more Muslims to leave than arrive. In November 2026 the prime minister said she opposed “a great replacement of the population” and wanted to discuss a ban on headscarves in schools. Two parties that keep her in power called the words dangerous, and her foreign minister says a headscarf can also be a strength. Prosecutors may no longer wear one in court. The list of “parallel societies” has shrunk three years running, the last time because more of the residents had found work. It is still at the centre of a law that can move people out of their homes, and in November the Supreme Court found that this does not discriminate.",
+      "regions": [
+        "Whole country",
+        "Gellerup and Bispehaven in Aarhus",
+        "Vollsmose in Odense",
+        "Taastrup",
+        "Helsingør"
+      ],
+      "since": 1995,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "Parliament passed the law on “ghettos”, later renamed “parallel societies”, with forced redevelopment of housing",
+          "source": 11
+        },
+        {
+          "year": 2026,
+          "what": "The Danish People’s Party made net emigration of Muslims a condition in talks on a government",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "Denmark and four other EU countries agreed to open a centre for rejected asylum seekers in Rwanda",
+          "source": 12
+        },
+        {
+          "year": 2026,
+          "what": "The Supreme Court ruled that evicting tenants from a listed housing area in Helsingør was not discrimination",
+          "source": 74
+        }
+      ],
+      "triggers": [
+        "A headscarf ban for pupils or public employees, or mass withdrawal of residence permits",
+        "Evictions in large numbers as the housing law’s deadline of 2030 comes near",
+        "A terrorist attack by someone who had been refused asylum"
+      ],
+      "restraints": [
+        "A strong labour market that draws newcomers into work",
+        "A constitution that protects religion, which even the Social Democrats cite against a wider headscarf ban",
+        "A tradition of agreements across the blocs"
+      ],
+      "settlement": "The rules for residence and citizenship are fixed for a generation, and the housing list is closed for want of names.",
+      "rupture": "Permits are withdrawn in large numbers, suburbs riot, and politicians on each side treat the other’s voters as enemies.",
+      "share": 0.17,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.33,
+            "split": 0.07
+          },
+          "high": {
+            "campaign": 0.52,
+            "repress": 0.3,
+            "bargain": 0.11,
+            "split": 0.07
+          },
+          "because": "These parties have worked through laws and elections for decades and compete over who is strictest. The Danish People’s Party trades votes for concessions, as in the tax reform of 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.4,
+            "protest": 0.1
+          },
+          "high": {
+            "campaign": 0.42,
+            "protest": 0.35,
+            "bargain": 0.16,
+            "split": 0.07
+          },
+          "because": "They complain loudly, go to court and seldom bring a government down over migration. In November 2026 one of these parties sat in the cabinet and the other signed its budget in the same month as it called the prime minister’s words dangerous."
+        }
+      ],
+      "sources": [
+        9,
+        10,
+        13,
+        11,
+        12,
+        0,
+        2,
+        74,
+        75,
+        87,
+        88,
+        92
+      ]
+    },
+    {
+      "id": "DNK:realm",
+      "title": "Greenland, the Faroe Islands and the future of the Realm",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Parties that want independence soon",
+          "actors": [
+            "DNK:naleraq",
+            "DNK:faroe-separatists"
+          ]
+        },
+        {
+          "name": "Those who want to change the Realm step by step",
+          "actors": [
+            "DNK:government",
+            "DNK:greenland",
+            "DNK:armed-forces"
+          ]
+        }
+      ],
+      "about": "Greenland has the legal right to leave. A poll in 2025 found 84 percent of Greenlanders for independence, but 61 percent against it if living standards fell, and Denmark pays about two thirds of the budget in Nuuk. American threats in January 2026 pushed the two governments together, and Denmark says that people with ties to the American president had tried to turn Greenlanders against it. Old wounds pull the other way: women fitted with coils without consent, and children whose Danish fathers were never recorded. In the Faroe Islands a party that wants a state of its own leads the government with two that do not.",
+      "regions": [
+        "Greenland",
+        "Faroe Islands"
+      ],
+      "since": 1946,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1946,
+          "what": "Faroese voters chose independence by a narrow margin; the king dissolved their parliament, and home rule followed in 1948",
+          "source": 33
+        },
+        {
+          "year": 2008,
+          "what": "Three in four Greenlandic voters approved self-government",
+          "source": 27
+        },
+        {
+          "year": 2026,
+          "what": "The United States threatened to take Greenland and then signed an agreement that recognises Danish sovereignty and Greenland’s right to self-determination",
+          "source": 23
+        }
+      ],
+      "triggers": [
+        "A large mine or American money that could replace the Danish grant",
+        "A court ruling that denies compensation for past abuses",
+        "A new American demand for control"
+      ],
+      "restraints": [
+        "Denmark accepts in law that Greenland may leave",
+        "The Danish grant and shared citizenship",
+        "A small population that nobody expects to fight"
+      ],
+      "settlement": "Greenland and the Faroe Islands become states in free association with Denmark, with a treaty on money, defence and passports.",
+      "rupture": "Greenland declares independence without agreement, Denmark stops the grant, and an outside power offers to pay.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.62,
+            "bargain": 0.28,
+            "protest": 0.1
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.24,
+            "bargain": 0.18,
+            "split": 0.08
+          },
+          "because": "Independence parties have worked through elections, referendums and draft constitutions. Naleraq even helps to keep a government in Copenhagen in office."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.62,
+            "campaign": 0.23,
+            "settle": 0.15
+          },
+          "high": {
+            "bargain": 0.52,
+            "campaign": 0.23,
+            "settle": 0.22,
+            "repress": 0.03
+          },
+          "because": "Since home rule in 1948 and 1979 Danish governments have given up powers bit by bit, and they apologised in 2025 for the coils."
+        }
+      ],
+      "sources": [
+        27,
+        26,
+        23,
+        24,
+        25,
+        28,
+        32,
+        33,
+        30,
+        31
+      ]
+    },
+    {
+      "id": "DNK:land-and-water",
+      "title": "Farms and fishing against clean water and wild nature",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Farm organisations and the parties of the countryside",
+          "actors": [
+            "DNK:farmers",
+            "DNK:venstre",
+            "DNK:denmark-democrats"
+          ]
+        },
+        {
+          "name": "Government and green parties",
+          "actors": [
+            "DNK:government",
+            "DNK:green-left",
+            "DNK:red-green",
+            "DNK:moderates"
+          ]
+        }
+      ],
+      "about": "Denmark is a country of fields, and what is spread on them ends up in its fjords and its wells. The election of 2026 was fought partly over pigs. Since then the government has passed a law on fertiliser, which brought hundreds of tractors to Copenhagen, stopped new pig barns while talks are held, put an end to mink farming and proposed a ban on spraying above drinking water. Farmers say the science is unfinished and the compensation unknown. Of 140,000 hectares of low land that should go back to nature by 2030, little over 700 had been taken out of use by November. At sea the parties quarrel less: Venstre and the Denmark Democrats joined the government in December in closing sixteen more areas to fishing, and it was the fishermen who objected.",
+      "regions": [
+        "Jutland",
+        "Funen",
+        "Limfjord",
+        "Hirtshals and Skagen"
+      ],
+      "since": null,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "The government ordered all of the country’s mink killed for fear of a coronavirus variant, and later admitted that the order had no basis in law",
+          "source": 66
+        },
+        {
+          "year": 2026,
+          "what": "At least 300 tractors drove through Copenhagen against the law on fertiliser",
+          "source": 39
+        },
+        {
+          "year": 2026,
+          "what": "Five Venstre members voted against their party over the law on fertiliser",
+          "source": 37
+        },
+        {
+          "year": 2026,
+          "what": "The government dropped its request for an exemption from an EU ban on mink, which ends the industry by August 2029",
+          "source": 66
+        }
+      ],
+      "triggers": [
+        "A spraying ban without full compensation",
+        "Forced purchase of low-lying land",
+        "A summer when the fjords lose their oxygen and the fish die"
+      ],
+      "restraints": [
+        "A habit of settling such quarrels around a table, with farmers, unions and nature groups present",
+        "State money to buy out land",
+        "Farmers are fewer and larger every year"
+      ],
+      "settlement": "Farmers are paid to give up the wettest and most fragile land, and the rest is left alone for a generation.",
+      "rupture": "Tractors block bridges and ports for weeks, sabotage spreads, and whole parishes refuse inspectors.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.38,
+            "protest": 0.09,
+            "split": 0.03
+          },
+          "high": {
+            "campaign": 0.34,
+            "protest": 0.36,
+            "bargain": 0.2,
+            "split": 0.1
+          },
+          "because": "The large farm organisation has always taken a seat at the table, as in the talks on pigs that start in 2027. The smaller one goes to court, others drive their tractors to parliament, and the quarrel has split Venstre."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.52,
+            "campaign": 0.38,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.42,
+            "campaign": 0.33,
+            "repress": 0.13,
+            "settle": 0.12
+          },
+          "because": "Governments prefer an agreement with the industry and threaten a law if it fails, as with the six months given to the talks on pigs."
+        }
+      ],
+      "sources": [
+        34,
+        35,
+        42,
+        37,
+        38,
+        39,
+        40,
+        41,
+        0,
+        53,
+        66,
+        91,
+        68
+      ]
+    },
+    {
+      "id": "DNK:who-pays",
+      "title": "Rearmament, tax cuts and the welfare state",
+      "kind": "generational",
+      "sides": [
+        {
+          "name": "Students, unions and the left",
+          "actors": [
+            "DNK:students",
+            "DNK:unions",
+            "DNK:red-green"
+          ]
+        },
+        {
+          "name": "Government and those who voted for the tax reform",
+          "actors": [
+            "DNK:government",
+            "DNK:dpp",
+            "DNK:moderates"
+          ]
+        }
+      ],
+      "about": "The government wants 3.5 percent of the economy for defence, and somebody has to pay. The young were asked first: a plan to take the student grant from those who live at home with well-paid parents brought thousands into the streets in November 2026. The same month the government agreed to cut company tax from 22 to 19 percent and to drop the middle band of income tax and the very highest one; an ordinary top rate stays. A public holiday had already gone in 2024, though the government now wants it back from 2030, and the pension age will be 70 in 2040.",
+      "regions": [
+        "Whole country",
+        "Copenhagen",
+        "Aarhus"
+      ],
+      "since": 2022,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2023,
+          "what": "Parliament abolished the Great Prayer Day to pay for defence, against a petition with more than 477,000 signatures",
+          "source": 50
+        },
+        {
+          "year": 2026,
+          "what": "Students struck at 57 schools against cuts in the student grant",
+          "source": 8
+        }
+      ],
+      "triggers": [
+        "A slump in the medicine industry that empties the treasury",
+        "A new rise in the pension age",
+        "Another cut that falls on the young alone"
+      ],
+      "restraints": [
+        "Sound public finances and record employment",
+        "Collective agreements that give unions a voice every few years",
+        "A budget for 2027 that raised welfare as well"
+      ],
+      "settlement": "A tax agreement across the blocs fixes who pays for defence and leaves the student grant alone.",
+      "rupture": "A recession forces cuts everywhere at once, public employees strike for months and the government falls.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.42,
+            "bargain": 0.42,
+            "protest": 0.16
+          },
+          "high": {
+            "protest": 0.55,
+            "campaign": 0.25,
+            "bargain": 0.2
+          },
+          "because": "Unions bargain first and march when a law touches everybody, as in 2023. Students struck for a day in 2026 and went back to class."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.65,
+            "campaign": 0.35
+          },
+          "high": {
+            "bargain": 0.55,
+            "campaign": 0.35,
+            "split": 0.1
+          },
+          "because": "Governments buy majorities from left and right in turn: in November 2026 one deal with the Danish People’s Party and another with the Red–Green Alliance."
+        }
+      ],
+      "sources": [
+        8,
+        3,
+        4,
+        5,
+        43,
+        50,
+        56,
+        6,
+        85,
+        73
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "USA",
+      "about": "In January 2026 the American president threatened Denmark with tariffs and would not rule out force to take Greenland. He withdrew both threats. An agreement signed in September opens two more places in Greenland to American forces, screens foreign investment there and recognises Danish sovereignty. Danish military intelligence expects the American interest in Greenland to outlast this president. Trust has not returned.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 26
+    },
+    {
+      "iso3": "RUS",
+      "about": "Denmark arms Ukraine. PET says Russian intelligence tried to have a Ukrainian-American musician killed near Copenhagen in September 2026; Russia calls the charge absurd. Denmark expelled the Russian defence attaché in November and Russia expelled the Danish one in December. In September a Russian frigate had fired flares close to a Danish helicopter off Gedser. Military intelligence expects more sabotage and cyberattacks.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 81
+    },
+    {
+      "iso3": "IRN",
+      "about": "PET says that Iran poses a growing threat in Denmark to Israeli and Jewish targets and to Iranian dissidents, often through criminals. Two men arrested in Denmark in 2025 were handed over to Germany, suspected of working for Iranian intelligence. Iran has denied similar charges from Sweden.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 82
+    },
+    {
+      "iso3": "SWE",
+      "about": "In May 2026 Sweden stopped work on a new power cable to Jutland, in protest at EU rules on what it may do with the income from its grid. Otherwise the two are close allies.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 71
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.6,
+    "coup": 0.5,
+    "autocracy": 0.7,
+    "growth": 1.1,
+    "because": "Denmark has had no armed conflict on its soil since the Second World War and no coup in modern times, the army answers to parliament, and even the wish of Greenland to leave has a procedure in law. Quarrels end in agreements across the aisle, and no party with weight wants to end free elections. Gangs, a few extremists and hostile states keep the risk above the floor. Public finances are sound and employment is at a record. Growth leans on one industry, medicines, which can carry the country up and also down."
+  },
+  "economy": {
+    "engines": [
+      "Medicines, which gave half of all growth in the past three years",
+      "Food: pigs, dairy and fish for export",
+      "Container shipping",
+      "Wind turbines and offshore wind power",
+      "Sound public finances and record employment"
+    ],
+    "weakSpots": [
+      "Dependence on a single industry, whose largest company cut 13,000 jobs in a year",
+      "Households with large mortgages at variable rates, which rise again in January 2027",
+      "Railways with a long backlog of repairs",
+      "A power grid too weak for the data centres that want to connect",
+      "Farmland that pollutes the fjords and will be costly to buy back"
+    ]
+  },
+  "threads": [
+    {
+      "id": "DNK:fehmarn",
+      "title": "The tunnel to Germany opens",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first train crossed under the Fehmarnbelt to Germany in seven minutes",
+      "aside": "The ferry had taken forty-five, which had been just enough for a hot dog and a crate of beer.",
+      "earliest": 2031,
+      "latest": 2038,
+      "chance": 0.88,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "once": "Fehmarnbelt tunnel",
+      "today": "The longest immersed tunnel in the world is being laid between Lolland and the German island of Fehmarn. Five elements were on the seabed by December 2026. The opening has slipped again and again since 2012, most recently from 2029 to 2032.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "DNK:prayer-day",
+      "title": "The Great Prayer Day returns",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Denmark got its Great Prayer Day back",
+      "aside": "The bishop who devised it in 1686 had wanted three such days, and parliament took care not to mention this.",
+      "earliest": 2030,
+      "latest": 2040,
+      "chance": 0.52,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Parliament abolished the spring holiday from 2024 to raise money for defence, although more than 477,000 people signed against it. The government that took office in June 2026 wants it back from 2030, provided that enough extra work is found elsewhere to make up for the day. It has announced a bill for 2027.",
+      "sources": [
+        50,
+        73
+      ]
+    },
+    {
+      "id": "DNK:mink",
+      "title": "The last mink",
+      "kind": "environment",
+      "tone": "neutral",
+      "headline": "The last mink farm in Denmark closed",
+      "aside": "There had once been about three mink for every Dane, and the closing ceremony was held in a kitchen.",
+      "earliest": 2028,
+      "latest": 2031,
+      "chance": 0.86,
+      "needs": [],
+      "stops": [],
+      "today": "Denmark was once the largest producer of mink fur in the world. In 2020 the government had the animals killed for fear of a coronavirus variant. Seven farms remain. In October 2026 the government gave up its request for an exemption from an EU ban, so the trade must end by August 2029.",
+      "sources": [
+        66,
+        53
+      ]
+    },
+    {
+      "id": "DNK:parallel-list",
+      "title": "The last “parallel society” leaves the list",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The list of parallel societies was published with nothing on it",
+      "aside": "The ministry issued it on the first of December all the same, as the law required.",
+      "earliest": 2028,
+      "latest": 2037,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "slump"
+      ],
+      "today": "The list had twelve housing areas in 2023 and four in 2026, and the government wants none left by 2030. More residents have work, and others have had to move. Tenants’ associations say 11,000 people will have to be rehoused by then. In November 2026 the Supreme Court ruled that the law does not discriminate.",
+      "sources": [
+        11,
+        74,
+        75
+      ]
+    },
+    {
+      "id": "DNK:fatherless",
+      "title": "Greenland’s “fatherless” win in court",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Greenlanders born outside marriage won the right to their Danish fathers’ names",
+      "aside": "Several of the plaintiffs were over eighty, and the state did not appeal.",
+      "earliest": 2027,
+      "latest": 2032,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "Until 1963 in the west and 1974 in the rest of Greenland, children born outside marriage to Danish men had no legal father. Twenty-six of them sued the state in November 2026, and a judgment is expected in early 2027. About 8,000 people may have been affected.",
+      "sources": [
+        30
+      ]
+    },
+    {
+      "id": "DNK:handball",
+      "title": "A fifth handball world title",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Denmark’s men won the handball world championship for a fifth time",
+      "aside": "Other countries asked whether the trophy might be posted to Copenhagen directly to save on travel.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.72,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "handball World Championship",
+      "today": "The men’s team won four world championships in a row between 2019 and 2025, and the European title at home in Herning in February 2026.",
+      "sources": [
+        67,
+        21
+      ]
+    },
+    {
+      "id": "DNK:donors",
+      "title": "Donors with a name",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Denmark ended anonymous sperm donation",
+      "aside": "The first summer party for half-siblings had to be moved from a garden to a sports hall.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.62,
+      "needs": [],
+      "stops": [],
+      "today": "Denmark and the United States are the largest exporters of donor sperm, and Denmark is one of few countries that still allow donors to stay anonymous. In October 2026 fourteen members of the Danish Council on Ethics asked for an end to this, and one did not. The health minister has invited the parties to talks.",
+      "sources": [
+        84
+      ]
+    },
+    {
+      "id": "DNK:trains",
+      "title": "Trains that run on time",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Danish trains ran on time for a whole year",
+      "aside": "The railway apologised to passengers who had learned to arrive late and missed them.",
+      "earliest": 2034,
+      "latest": 2048,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "Worn tracks added about a quarter of an hour to journeys across the country in the winter of 2026. The plan to clear the backlog runs to 2033, and the new trains are three years late.",
+      "sources": [
+        47
+      ]
+    },
+    {
+      "id": "DNK:medicine-bust",
+      "title": "The medicine boom ends",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Denmark fell into recession when its medicine exports collapsed",
+      "aside": "Economists had warned for years of a country with one engine, and had revised the growth figures upwards each time.",
+      "earliest": 2028,
+      "latest": 2043,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "income",
+          "under": 1,
+          "against": 1
+        }
+      ],
+      "today": "The economy grew by almost 12 percent in three years, and half of that came from the pharmaceutical industry. Its largest company, Novo, cut 13,000 jobs in a year, more than half of them in Denmark by one newspaper’s count. Hundreds of thousands of households with variable-rate mortgages pay more from January 2027, so many have little to spare.",
+      "sources": [
+        44,
+        83,
+        46,
+        45
+      ]
+    },
+    {
+      "id": "DNK:spraying",
+      "title": "No more spraying above the drinking water",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Farmers stopped spraying above Denmark’s drinking water",
+      "aside": "The water was no cleaner that year, since it had begun its way down several decades before.",
+      "earliest": 2028,
+      "latest": 2040,
+      "chance": 0.55,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "A bill laid before parliament in December 2026 would ban pesticides on land where groundwater forms, perhaps 150,000 hectares of it farmed. The farm organisations say the map and the compensation are missing. The Moderates want farmers to stop using pesticides everywhere within ten years, by way of fees and rewards and not by a ban.",
+      "sources": [
+        34,
+        41,
+        35
+      ]
+    },
+    {
+      "id": "DNK:people-party-power",
+      "title": "The Danish People’s Party heads a government",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Danish People’s Party formed a government for the first time",
+      "aside": "For thirty years it had promised what it would do with a ministry, and it was now shown where the ministries were.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.17,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The party tripled its vote in 2026 and passed 15 percent in a December poll, ahead of every other party on the right. The Moderates refuse to govern with it. It has supported governments before and never led one.",
+      "sources": [
+        2,
+        0,
+        70
+      ],
+      "power": {
+        "to": [
+          "DNK:dpp"
+        ]
+      }
+    },
+    {
+      "id": "DNK:greenland-state",
+      "title": "Greenland becomes a state",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Greenland became an independent state",
+      "aside": "The security agreement with the Americans remained in force, which had been foreseen by everyone who read it to the end.",
+      "earliest": 2036,
+      "latest": 2068,
+      "chance": 0.24,
+      "needs": [
+        "peace",
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Greenland may leave by law after a referendum and with the consent of the Folketing. In a poll in 2025, 84 percent wanted independence, but 61 percent did not if it cost them living standards. The Danish grant covers about two thirds of the public budget.",
+      "sources": [
+        27,
+        23,
+        24
+      ]
+    },
+    {
+      "id": "DNK:energy-island",
+      "title": "An island for the wind",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The energy island in the North Sea sent its first power ashore",
+      "aside": "It was the newest land in the kingdom, and two councils in Jutland had already quarrelled over which of them it belonged to.",
+      "earliest": 2036,
+      "latest": 2056,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "Denmark announced an artificial island to gather offshore wind power. The tender was postponed in 2023, Belgium has left the project, and the cost was put at 30 billion dollars with completion around 2036. Data centres are waiting for power meanwhile, and the plan for them is late as well.",
+      "sources": [
+        65,
+        48
+      ]
+    },
+    {
+      "id": "DNK:nuclear",
+      "title": "A nuclear power station",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "Denmark started its first nuclear power station",
+      "aside": "The smiling sun that had told the country “no thanks” was found to be still under copyright.",
+      "earliest": 2041,
+      "latest": 2066,
+      "chance": 0.18,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Parliament ruled out nuclear power in 1985. The government that took office in June 2026 is waiting for a study and keeps the door open to small reactors in the 2040s, if they are safe, standardised and cheap enough for the state.",
+      "sources": [
+        64,
+        73
+      ]
+    },
+    {
+      "id": "DNK:euro",
+      "title": "Goodbye to the krone",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Denmark gave up the krone for the euro",
+      "aside": "Its value had been tied to the euro since 1999, so the change was mostly one of portraits.",
+      "earliest": 2033,
+      "latest": 2062,
+      "chance": 0.24,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Danes voted no in 2000, with 53.2 percent against. After Bulgaria joined in January 2026, Denmark became the only country left in the waiting room of the euro.",
+      "sources": [
+        51
+      ]
+    },
+    {
+      "id": "DNK:pension-73",
+      "title": "Pension at 73",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The pension age reached 73",
+      "aside": "The law was carried by a parliament whose own members had a separate scheme, which was then changed in some haste.",
+      "earliest": 2050,
+      "latest": 2069,
+      "chance": 0.4,
+      "needs": [
+        "ageing"
+      ],
+      "stops": [
+        "robots"
+      ],
+      "today": "The pension age follows life expectancy. It will be 70 from 2040. An early pension for people worn out by long working lives was made more generous in the budget for 2027.",
+      "sources": [
+        56,
+        5
+      ]
+    },
+    {
+      "id": "DNK:heat-40",
+      "title": "Forty degrees in Denmark",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The temperature in Denmark passed forty degrees",
+      "aside": "The country found that its houses had been built with great skill to keep the heat in.",
+      "earliest": 2036,
+      "latest": 2075,
+      "chance": 0.45,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "A thermometer at Ødum in Jutland showed 37 degrees on 27 June 2026, the highest ever measured in Denmark. The weather institute expects between one and a half and four and a half times as many heatwave days by the end of the century.",
+      "sources": [
+        21,
+        59
+      ]
+    },
+    {
+      "id": "DNK:church-half",
+      "title": "A national church of the minority",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Fewer than half of the Danes belonged to the national church",
+      "aside": "Attendance on Christmas Eve was unaffected, and the church asked nobody at the door.",
+      "earliest": 2050,
+      "latest": 2080,
+      "chance": 0.7,
+      "needs": [],
+      "stops": [],
+      "today": "Seventy percent of the inhabitants were members in January 2026, down from 85 percent in 2000. The share falls by about 0.7 points a year. The prime minister promised in June 2026 to strengthen the church.",
+      "sources": [
+        55,
+        52
+      ]
+    },
+    {
+      "id": "DNK:lighthouse",
+      "title": "The lighthouse and the sea",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The lighthouse at Rubjerg Knude went over the cliff",
+      "aside": "The council had moved it seventy metres on rails, and the North Sea had taken this as an opening bid.",
+      "earliest": 2058,
+      "latest": 2084,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "The tower on the west coast of Jutland was rolled 70 metres inland in 2019, when it was expected to fall into the sea by 2023. That should keep it safe until around 2060.",
+      "sources": [
+        57
+      ]
+    },
+    {
+      "id": "DNK:lynetteholm",
+      "title": "A new quarter in the harbour",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "The first families moved to Lynetteholm, a peninsula made of Copenhagen’s cellars",
+      "aside": "It had been planned as a district, a sea wall and a place to put soil, and only the soil had arrived on time.",
+      "earliest": 2055,
+      "latest": 2082,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war",
+        "warming3"
+      ],
+      "today": "A new peninsula is planned in Copenhagen harbour, built with surplus soil from the city’s building sites. It is meant to shield the city from storm surges and, when it is finished around 2070, to hold homes for 35,000 people. Environmental groups have opposed it from the start.",
+      "sources": [
+        58
+      ]
+    },
+    {
+      "id": "DNK:christiania-100",
+      "title": "Christiania turns one hundred",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Christiania celebrated a hundred years as a free town",
+      "aside": "The bonfire had a permit.",
+      "earliest": 2071,
+      "latest": 2071,
+      "chance": 0.42,
+      "needs": [],
+      "stops": [
+        "war",
+        "autocracy"
+      ],
+      "today": "Squatters took over an army barracks in Copenhagen in 1971. Residents have bought part of the land since 2012, and in 2024 they dug up the street where cannabis had been sold for decades.",
+      "sources": [
+        60
+      ]
+    },
+    {
+      "id": "DNK:new-constitution",
+      "title": "A new constitution",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Denmark changed its constitution for the first time in generations",
+      "aside": "Turnout was the difficulty, as nobody could be found who was against it.",
+      "earliest": 2048,
+      "latest": 2096,
+      "chance": 0.27,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "A change needs two parliaments with an election between them and a referendum in which 40 percent of all voters say yes. The text of 1953 still speaks of “the king” when it means the government.",
+      "sources": [
+        63,
+        62
+      ]
+    },
+    {
+      "id": "DNK:faroe-state",
+      "title": "The Faroe Islands go their own way",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Faroe Islands became a state, 166 votes and many years after first trying",
+      "aside": "The Danish parliament approved it in an afternoon and sent the football association a card.",
+      "earliest": 2050,
+      "latest": 2098,
+      "chance": 0.17,
+      "needs": [
+        "democracy",
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In 1946 a majority of 166 votes chose independence, and Denmark annulled the declaration. A party that wants a Faroese state won the election of 2026 with its best result since 1950, but it governs with two that do not.",
+      "sources": [
+        33,
+        32
+      ]
+    },
+    {
+      "id": "DNK:mermaid",
+      "title": "The Little Mermaid is moved",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The Little Mermaid was lifted to a higher stone",
+      "aside": "Visitors who had always found her smaller than expected now found her further away as well.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.38,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The bronze figure has sat at the water’s edge at Langelinie since 1913 and has lost its head twice to vandals. The sea around Denmark may stand 30 to 50 centimetres higher by the end of the century.",
+      "sources": [
+        61,
+        59
+      ]
+    },
+    {
+      "id": "DNK:flood-winters",
+      "title": "The surge that used to come every twenty years",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The sea flooded Danish harbour towns for the third winter in a row",
+      "aside": "The phrase “twenty-year flood” was kept in the insurance papers, where nobody dared to touch it.",
+      "earliest": 2074,
+      "latest": 2100,
+      "chance": 0.36,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The Danish Meteorological Institute expects that a storm surge which now comes once in twenty years could come up to several times a year by the end of the century. The sea will rise most in the southwest of Jutland.",
+      "sources": [
+        59
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 Danish general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Danish_general_election",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Frederiksen III Cabinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Frederiksen_III_Cabinet",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Danish People’s Party largest opposition party in new opinion poll",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261211/danish-peoples-party-largest-opposition-party-in-new-opinion-poll",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Denmark’s government strikes deal to abolish top and middle tax rates",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261112/denmarks-government-strikes-deal-to-abolish-top-and-middle-tax-rates",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Aftale om finansloven for 2027 med fokus på velfærd, danskernes hverdag og grøn omstilling",
+      "publisher": "Danish Government",
+      "url": "https://regeringen.dk/aktuelt/nyheder/2026/aftale-om-finansloven-for-2027-med-fokus-paa-velfaerd-danskernes-hverdag-og-groen-omstilling/",
+      "date": "2026"
+    },
+    {
+      "title": "Dansk Erhverv: Nu rammer den tunge del af finansloven",
+      "publisher": "Dansk Erhverv",
+      "url": "https://www.danskerhverv.dk/presse-og-nyheder/nyheder/2026/november/dansk-erhverv-nu-rammer-den-tunge-del-af-finansloven/",
+      "date": "2026-11"
+    },
+    {
+      "title": "FOA: Lovende finanslov sætter den rigtige retning",
+      "publisher": "FOA, via Ritzau",
+      "url": "https://via.ritzau.dk/pressemeddelelse/15318658/foa-lovende-finanslov-saetter-den-rigtige-retning?lang=da",
+      "date": "2026"
+    },
+    {
+      "title": "Han har indgået den \"bedste\" aftale for venstrefløjen i årtier. Men han støtter ikke Mette Frederiksen for enhver pris",
+      "publisher": "Altinget",
+      "url": "https://www.altinget.dk/artikel/han-har-indgaaet-den-bedste-aftale-for-venstrefloejen-i-aartier-men-han-holder-ikke-haanden-under-mette-frederiksen-for-enhver-pris",
+      "date": "2026"
+    },
+    {
+      "title": "'Enough is Enough’: Danish students protest education cuts",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261104/enough-is-enough-danish-students-protest-education-cuts",
+      "date": "2026-11-04"
+    },
+    {
+      "title": "Danish PM rejects criticism after 'population replacement’ comments draw anger",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261124/danish-pm-rejects-criticism-after-population-replacement-comments-draw-anger",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "More than half of Danes worry people with a non-Danish cultural background could become the majority",
+      "publisher": "The Copenhagen Post",
+      "url": "https://cphpost.dk/2026-12-22/life-in-denmark/more-than-half-of-danes-worry-people-with-a-non-danish-cultural-background-could-become-the-majority/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Number of 'parallel societies’ falls in Denmark for third year in a row",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261201/number-of-parallel-societies-falls-in-denmark-for-third-year-in-a-row",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "What we know about five EU countries’ planned Rwanda migrant deportation centre",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261117/what-we-know-about-five-eu-countries-planned-rwanda-migrant-deportation-centre",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Danish Prime Minister wants to discuss banning headscarves in Denmark’s public primary and lower secondary schools",
+      "publisher": "The Copenhagen Post",
+      "url": "https://cphpost.dk/2026-11-18/news/politics/danish-prime-minister-wants-to-discuss-banning-headscarves-in-denmarks-public-primary-and-lower-secondary-schools/",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Vurdering af terrortruslen mod Kongeriget Danmark 2026",
+      "publisher": "Politiets Efterretningstjeneste, Center for Terroranalyse (copy at Københavns Kommune)",
+      "url": "https://www.kk.dk/sites/default/files/agenda/54a23e94-e698-45b0-87b3-ed8de42cd2d5/36ec95d6-bf9a-428d-95d0-3e4b8f226f4b-bilag-2.pdf",
+      "date": "2026"
+    },
+    {
+      "title": "Danish parties back tougher laws after alleged Russian assassination plot",
+      "publisher": "The Copenhagen Post",
+      "url": "https://cphpost.dk/2026-11-23/news/politics/danish-parties-back-tougher-laws-after-alleged-russian-assassination-plot/",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "New report: Danes suspected of trying to kill Ukrainian rapper for Russia",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261120/new-report-danes-suspected-of-trying-to-kill-ukrainian-rapper-for-russia",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Loyal to Familia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Loyal_to_Familia",
+      "date": "2026-11-21"
+    },
+    {
+      "title": "Crime in Denmark",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Crime_in_Denmark",
+      "date": "2026-09-09"
+    },
+    {
+      "title": "Nordic Biker War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nordic_Biker_War",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "2015 Copenhagen shootings",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2015_Copenhagen_shootings",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "2026 in Denmark",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Denmark",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Denmark arrests two men for spying",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261021/denmark-arrests-two-men-for-spying",
+      "date": "2026-10-21"
+    },
+    {
+      "title": "2026 US–Denmark–Greenland agreement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_US%E2%80%93Denmark%E2%80%93Greenland_agreement",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Denmark’s parliament ratifies security agreement with US and Greenland",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261119/denmarks-parliament-ratifies-security-agreement-with-us-and-greenland",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Greenland PM 'needs to know American intentions’ for new military bases",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261210/greenland-pm-needs-to-know-american-intentions-for-new-military-bases",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Greenland crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Greenland_crisis",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Greenlandic independence",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Greenlandic_independence",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2025 Greenlandic general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Greenlandic_general_election",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Nielsen cabinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nielsen_cabinet",
+      "date": "2026-10-25"
+    },
+    {
+      "title": "Greenland’s 'fatherless’ sue the Danish state",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261117/greenlands-fatherless-sue-the-danish-state",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Forced contraception of women in Greenland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Forced_contraception_of_women_in_Greenland",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "2026 Faroese general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Faroese_general_election",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Faroese independence movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Faroese_independence_movement",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "L&F: Forbud mangler fagligt grundlag og fører til usikkerhed",
+      "publisher": "Landbrug & Fødevarer",
+      "url": "https://lf.dk/aktuelt/nyheder/2026/forbud-mangler-fagligt-grundlag-og-foerer-til-usikkerhed/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Bæredygtigt Landbrug om sprøjteforbud",
+      "publisher": "Bæredygtigt Landbrug",
+      "url": "https://blb.dk/sproejteforbud/baeredygtigt-landbrug-om-sproejteforbud/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Hvem er Landbrug & Fødevarer?",
+      "publisher": "Landbrug & Fødevarer",
+      "url": "https://lf.dk/om-os/hvem-er-landbrug-foedevarer/",
+      "date": null
+    },
+    {
+      "title": "Top MP kicked out of Denmark’s Liberal party for rejecting party line",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261028/top-mp-kicked-out-of-denmarks-liberal-party-for-rejecting-party-line",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "Ny havaftale bliver kaldt både 'en julegave’ og 'rendyrket hykleri'",
+      "publisher": "DR",
+      "url": "https://www.dr.dk/nyheder/politik/ny-havaftale-bliver-kaldt-baade-en-julegave-og-rendyrket-hykleri",
+      "date": "2026-12"
+    },
+    {
+      "title": "Why were there so many tractors in central Copenhagen on Tuesday?",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20260901/why-are-there-so-many-tractors-in-central-copenhagen-on-tuesday",
+      "date": "2026-09-01"
+    },
+    {
+      "title": "Danish climate council warns climate goal at risk",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20260609/danish-climate-council-warns-climate-goal-at-risk",
+      "date": "2026-06-09"
+    },
+    {
+      "title": "Moderates aim to phase out pesticides in Danish agriculture within a decade",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261209/moderate-party-aim-to-phase-out-pesticides-in-danish-agriculture-within-a-decade",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Ny grisefirepart skal forene bedre dyrevelfærd med et stærkt erhverv",
+      "publisher": "Danish Government",
+      "url": "https://regeringen.dk/aktuelt/nyheder/2026/ny-grisefirepart-skal-forene-bedre-dyrevelfaerd-med-et-staerkt-erhverv/",
+      "date": "2026"
+    },
+    {
+      "title": "Danish Defence",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Danish_Defence",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Today in Denmark: A roundup of the latest news on Tuesday",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261222/today-in-denmark-a-roundup-of-the-latest-news-on-tuesday-78",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Danish economy to outperform rest of EU this year, new forecast reveals",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261117/new-forecast-danish-gdp-best-in-eu-this-year",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Hundreds of thousands of Danish homeowners face higher mortgage payments from January",
+      "publisher": "The Copenhagen Post",
+      "url": "https://cphpost.dk/2026-12-22/news/round-up/hundreds-of-thousands-of-danish-homeowners-face-higher-mortgage-payments-from-january/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Hvorfor er togene i Danmark så dårlige?",
+      "publisher": "DR",
+      "url": "https://www.dr.dk/nyheder/indland/hvorfor-er-togene-i-danmark-saa-daarlige",
+      "date": "2026-12"
+    },
+    {
+      "title": "Plan for håndtering af datacentre er forsinket",
+      "publisher": "DR",
+      "url": "https://www.dr.dk/nyheder/politik/plan-haandtering-af-datacentre-er-forsinket",
+      "date": "2026-12"
+    },
+    {
+      "title": "Fehmarnbelt tunnel",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fehmarnbelt_tunnel",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Store bededag",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Store_bededag",
+      "date": "2026-04-11"
+    },
+    {
+      "title": "Denmark and the euro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Denmark_and_the_euro",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Mette Frederiksen: Regeringen vil styrke folkekirken",
+      "publisher": "Altinget",
+      "url": "https://www.altinget.dk/artikel/mette-frederiksen-regeringen-vil-styrke-folkekirken",
+      "date": "2026-06"
+    },
+    {
+      "title": "Mink industry in Denmark",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mink_industry_in_Denmark",
+      "date": "2026-07-21"
+    },
+    {
+      "title": "Danish High Court rules against stripping citizenship from gang member",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20260311/danish-high-court-rules-against-stripping-citizenship-from-gang-member",
+      "date": "2026-03-11"
+    },
+    {
+      "title": "Church of Denmark",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Church_of_Denmark",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Retirement age",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Retirement_age",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Rubjerg Knude Lighthouse",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rubjerg_Knude_Lighthouse",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Lynetteholmen",
+      "publisher": "Wikipedia (Danish)",
+      "url": "https://da.wikipedia.org/wiki/Lynetteholmen",
+      "date": null
+    },
+    {
+      "title": "Klimaatlas",
+      "publisher": "Danish Meteorological Institute (DMI)",
+      "url": "https://www.dmi.dk/klimaatlas",
+      "date": null
+    },
+    {
+      "title": "Freetown Christiania",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Freetown_Christiania",
+      "date": null
+    },
+    {
+      "title": "The Little Mermaid (statue)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(statue)",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Monarchy of Denmark",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Monarchy_of_Denmark",
+      "date": "2026-11-22"
+    },
+    {
+      "title": "Constitution of Denmark",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Constitution_of_Denmark",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Nuclear power in Denmark",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nuclear_power_in_Denmark",
+      "date": "2026-09-09"
+    },
+    {
+      "title": "Energy islands of Denmark",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Energy_islands_of_Denmark",
+      "date": "2026-10-16"
+    },
+    {
+      "title": "Mink farming to end in Denmark by August 2029",
+      "publisher": "BBC News",
+      "url": "https://www.bbc.com/news/articles/c59vzjm118j1o",
+      "date": "2026-10-23"
+    },
+    {
+      "title": "Denmark men’s national handball team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Denmark_men%27s_national_handball_team",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Denmark",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Denmark",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Social Democrats (Denmark)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Social_Democrats_(Denmark)",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Danish People’s Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Danish_People%27s_Party",
+      "date": null
+    },
+    {
+      "title": "Sweden halts construction of power cable to Denmark after EU row",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20260508/sweden-halts-construction-of-power-cable-to-denmark-in-eu-row",
+      "date": "2026-05-08"
+    },
+    {
+      "title": "Danish Trade Union Confederation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Danish_Trade_Union_Confederation",
+      "date": "2026-04-20"
+    },
+    {
+      "title": "Det politiske grundlag for firkløverregeringen",
+      "publisher": "Danish Government",
+      "url": "https://regeringen.dk/media/rc1ktdmg/det-politiske-grundlag-for-firkloeverregeringen.pdf",
+      "date": "2026-06-02"
+    },
+    {
+      "title": "Danish Supreme Court rules that it was not discriminatory to evict 'non-Western’ tenants",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261124/danish-supreme-court-rules-that-it-was-not-discriminatory-to-evict-non-western-tenants",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Residents from Danish housing area upbeat after EU discrimination ruling",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20251218/residents-from-danish-housing-area-hope-for-win-in-landmark-eu-discrimination-case",
+      "date": "2025-12-18"
+    },
+    {
+      "title": "Denmark jails man and revokes citizenship for promoting terror on social media",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20260421/denmark-jails-man-and-revokes-citizenship-for-promoting-terror-on-social-media",
+      "date": "2026-04-21"
+    },
+    {
+      "title": "Denmark education minister says 'schools safe’ after foiled terror attack",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20260806/denmark-education-minister-says-schools-safe-after-foiled-terror-attack",
+      "date": "2026-08-06"
+    },
+    {
+      "title": "23-årig får 14 års fængsel og udvises for terror mod jødisk kvinde",
+      "publisher": "DR",
+      "url": "https://www.dr.dk/nyheder/indland/23-aarig-faar-14-aars-faengsel-og-udvises-terror-mod-joedisk-kvinde",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Endnu en 16-årig sigtet for muligt bestillingsdrab i København",
+      "publisher": "DR",
+      "url": "https://www.dr.dk/nyheder/indland/endnu-en-16-aarig-sigtet-muligt-bestillingsdrab-i-koebenhavn",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Russia expels Danish diplomat in tit-for-tat move",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261201/russia-expels-danish-diplomat-in-tit-for-tat-move",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Danish intelligence warns Russia’s hybrid attacks 'set to intensify'",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261217/danish-intelligence-warns-russias-hybrid-attacks-set-to-intensify",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Iran posing a growing terror threat in Denmark according to spy agency",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20260529/iran-posing-a-growing-terror-threat-in-denmark-according-to-spy-agency",
+      "date": "2026-05-29"
+    },
+    {
+      "title": "Job cuts at Denmark’s Novo much larger than first expected",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20260921/job-cuts-at-denmarks-novo-much-larger-than-first-expected",
+      "date": "2026-09-21"
+    },
+    {
+      "title": "Danish ethics council recommends abolishing anonymous sperm and egg donation",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261001/danish-ethics-council-recommends-abolishing-anonymous-sperm-and-egg-donation",
+      "date": "2026-10-01"
+    },
+    {
+      "title": "Denmark cuts pensions and student grants to spend on defence",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261009/denmark-cuts-pensions-and-student-grants-to-spend-on-defence",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Islam in Denmark",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Islam_in_Denmark",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Næsten halvdelen af danskerne: Sygeplejersker og skolelærere skal ikke have lov til at bære tørklæde i arbejdstiden",
+      "publisher": "DR",
+      "url": "https://www.dr.dk/nyheder/politik/naesten-halvdelen-af-danskerne-sygeplejersker-og-skolelaerere-skal-ikke-have-lov-til-baere",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Løkke er uenig med Mette Frederiksen i tørklædedebat",
+      "publisher": "DR",
+      "url": "https://www.dr.dk/nyheder/politik/loekke-er-uenig-med-mette-frederiksen-i-toerklaededebat",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Dansk Muslimsk Union",
+      "publisher": "Wikipedia (Danish)",
+      "url": "https://da.wikipedia.org/wiki/Dansk_Muslimsk_Union",
+      "date": null
+    },
+    {
+      "title": "Greenland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Greenland",
+      "date": null
+    },
+    {
+      "title": "Today in Denmark: A roundup of the latest news on Wednesday",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261104/today-in-denmark-a-roundup-of-the-latest-news-on-wednesday-78",
+      "date": "2026-11-04"
+    },
+    {
+      "title": "Denmark bans prosecutors from wearing religious headscarves in court",
+      "publisher": "The Local Denmark",
+      "url": "https://www.thelocal.dk/20261125/denmark-bans-prosecutors-from-wearing-religious-headscarves",
+      "date": "2026-11-25"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Great Prayer Day: the file left its return open and gave it 0.22. The platform of the government that took office in June 2026 brings it back from 2030, on a condition, with a bill in 2027. Text, dates and chance corrected (now 0.52).",
+      "Housing law: the file said residents had taken it to the EU court. That court answered in December 2025, and on 23 November 2026 the Supreme Court ruled that evictions under the law were not discrimination. Added to the divide, its precedents and the thread; the wrong trigger is gone.",
+      "Tax reform: it does not drop “two top rates”. It ends the middle band and the very highest rate, and an ordinary top rate stays.",
+      "Student grant: the plan concerns those who live at home with well-paid parents, not everybody whose parents earn well.",
+      "Defence: 3.5 percent of GDP is now given as the government’s goal, since two sources differ on whether it is reached.",
+      "Mink: added the decision of October 2026 that ends the industry by August 2029, and that the cull of 2020 had no basis in law. New thread.",
+      "Land and water: rung raised from 1 to 2 for the tractor protest of 1 September 2026, which was missing. Added how little low land has been taken out of use. The start in 1985 had no source and was removed.",
+      "Cut moorings: removed as a precedent. The man charged denies it and no motive is known.",
+      "Sea agreement: Venstre and the Denmark Democrats signed it too, so it is no longer told as one camp against the other.",
+      "Pigs: there is no commission yet but talks that start in the new year.",
+      "Arson at a Jewish woman’s home: moved from militant Islamists to violence on order, with the man’s own account and the court’s.",
+      "Militant Islamists: PET says that a larger share of plots aims at Jewish and Israeli targets, not that the anger has turned there. The ban on burning the Quran now has a source.",
+      "Far right: added the six-year sentence of April 2026 for spreading a violent network’s propaganda. Removed “neither is large”, which PET does not say. Added the prime minister’s own words in reply.",
+      "Violence on order: added the killing that failed in Copenhagen in December 2026 and the convictions for the grenades near the Israeli embassy.",
+      "Russia: added the expulsion of the two defence attachés, Russia’s denial and the warning of military intelligence. The two men held for spying were removed from this entry, since police named no state.",
+      "Iran: trend changed from steady to rising, as PET says.",
+      "Belonging: added the headscarf ban for prosecutors and the foreign minister’s disagreement. The budget was signed in the same month as the criticism, not weeks later.",
+      "Tenants’ associations added as an actor: people in the listed housing areas had no voice of their own in the file.",
+      "Greenland: the entry that set people close to the American president behind Naleraq was removed, since the source does not link them. Naleraq is strongest in the villages, not “inside and outside the capital”. The population now has a source.",
+      "Bases of the Conservatives and the Red–Green Alliance: claims on where they are strongest had no source and were replaced.",
+      "Storm surges: the weather institute expects a twenty-year flood up to several times a year, not every year or two. Heatwave days: the range is given and not only its top.",
+      "Lynetteholm: the owner’s page could not be read; replaced the source, and removed the closing of the ring in September 2026, which nothing else confirmed.",
+      "Nuclear power: added the government’s opening to small reactors in the 2040s; chance raised from 0.14 to 0.18.",
+      "Medicines: added the 13,000 jobs cut at Novo.",
+      "Spraying: the Moderates want fees and rewards, not a ban.",
+      "Threads on the Kattegat bridge and the cod replaced by the last mink farm and the end of anonymous sperm donation; the file had no thread on health.",
+      "Chances lowered: a Greenlandic state 0.30 to 0.24, a Faroese state 0.24 to 0.17, a government led by the Danish People’s Party 0.22 to 0.17, a new constitution 0.33 to 0.27, the energy island 0.35 to 0.28, the end of the medicine boom 0.38 to 0.33, forty degrees 0.50 to 0.45.",
+      "Shares: a little less for hired and Islamist violence, a little more for the far right, belonging and the land.",
+      "Rewrote three flat asides (the tunnel, the energy island, the Danish People’s Party) and called the agreement on Greenland an agreement, not a treaty."
+    ],
+    "unconfirmed": [
+      "The web search budget was used up, so events of 2026 were looked for only in the pages opened at DR, The Local, The Copenhagen Post, the BBC, the government and Wikipedia. Something may be missing.",
+      "The murder plot against a Ukrainian-American, the role of the gang in it and Iran’s use of criminals rest on what PET says. The suspects and Russia deny it.",
+      "The fate of the spraying bill: a vote was expected in the second half of December 2026, and no result was found.",
+      "The survey on the majority population, the headscarf article of The Copenhagen Post, and the Altinget articles on the Red–Green Alliance and the national church are partly behind a paywall; only their openings were read.",
+      "The arrest of three boys over a planned attack on a school in Jutland: no motive has been published, so it is mentioned under the police and in no divide.",
+      "The 11,000 people to be rehoused are the tenants’ associations’ own count, and the 40,000 students on strike the organisers’.",
+      "The Danish Wikipedia article on Lynetteholm is thin and marked as describing a planned project.",
+      "Weights, shares, playbooks, tilt and chances are judgements. Least certain: a Greenlandic state, a government led by the Danish People’s Party, a Faroese state, and whether the condition for the Great Prayer Day will be met.",
+      "Who votes for each party: the cited exit poll gives only sex and age. The rest of these descriptions (public employees, farmers, provincial towns, former Social Democrats) is general knowledge without a cited figure."
+    ]
+  }
+}

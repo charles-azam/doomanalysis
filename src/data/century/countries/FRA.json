@@ -1,0 +1,2618 @@
+{
+  "iso3": "FRA",
+  "name": "France",
+  "asOf": "2026-12-23",
+  "summary": "France enters 2027 with a parliament split in three, a debt of about 120 percent of GDP and the memory of an autumn of marches and riots over fuel, schools and pensions. It argues about who pays, who polices the estates, how far secularism goes, and how much its islands may decide for themselves. Its institutions are strong and most of its quarrels end in a vote, a court or a concession.",
+  "government": {
+    "system": "Semi-presidential republic",
+    "since": 1958,
+    "lastElection": 2024,
+    "nextElection": 2027,
+    "everyYears": 5,
+    "rules": "FRA:centre"
+  },
+  "blocs": [
+    {
+      "actor": "FRA:rn",
+      "share": 0.211,
+      "year": 2026,
+      "source": 3
+    },
+    {
+      "actor": "FRA:centre",
+      "share": 0.282,
+      "year": 2026,
+      "source": 3
+    },
+    {
+      "actor": "FRA:lfi",
+      "share": 0.123,
+      "year": 2026,
+      "source": 3
+    },
+    {
+      "actor": "FRA:ps",
+      "share": 0.116,
+      "year": 2026,
+      "source": 3
+    },
+    {
+      "actor": "FRA:lr",
+      "share": 0.083,
+      "year": 2026,
+      "source": 3
+    },
+    {
+      "actor": "FRA:ecologists",
+      "share": 0.066,
+      "year": 2026,
+      "source": 3
+    }
+  ],
+  "actors": [
+    {
+      "id": "FRA:state",
+      "name": "Presidency and government of the Republic",
+      "short": "The government",
+      "kind": "institution",
+      "base": "All citizens, in the name of the 1958 constitution; it commands the prefects, the national police and the gendarmerie.",
+      "aim": "Hold a minority government together until the presidential election of April 2027 and bring the deficit down.",
+      "status": "Led by Sébastien Lecornu, prime minister since September 2025 without a majority. The 2027 budget passed without a vote on 18 December 2026, a week after the National Rally’s abstention had saved the government from censure; Emmanuel Macron cannot stand again.",
+      "since": 1958,
+      "weight": 9,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "FRA:rn",
+      "name": "National Rally (Rassemblement national)",
+      "short": "National Rally",
+      "kind": "party",
+      "base": "Voters who want less immigration, more police and protection of purchasing power; strongest in the north, the east and along the Mediterranean.",
+      "aim": "Win the presidency and an absolute majority, and give citizens priority over foreigners for jobs and benefits.",
+      "status": "Largest group in the National Assembly, with 17 allied deputies of Éric Ciotti’s UDR. The Paris appeal court upheld the conviction of its deputy Marine Le Pen on 7 July 2026 but left her free to stand; the Court of Cassation rules by early January 2027.",
+      "since": 1972,
+      "weight": 9,
+      "arms": 0,
+      "size": {
+        "value": 122,
+        "unit": "seats of 577 in the National Assembly",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        4,
+        3,
+        2,
+        5
+      ]
+    },
+    {
+      "id": "FRA:centre",
+      "name": "Presidential camp (Renaissance, MoDem, Horizons)",
+      "short": "Central bloc",
+      "kind": "party",
+      "base": "Pro-European, business-friendly voters of the large cities and the west.",
+      "aim": "Keep the pension and tax reforms of the Macron years and the European commitments.",
+      "status": "Three groups with 163 seats between them; Renaissance and Horizons each present their own candidate for 2027.",
+      "since": 2016,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 163,
+        "unit": "seats of 577 in the National Assembly",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        6,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "FRA:lr",
+      "name": "The Republicans (Les Républicains)",
+      "short": "The Republicans",
+      "kind": "party",
+      "base": "Conservative voters and the mayors and councillors of small towns.",
+      "aim": "Cut public spending and immigration, and remain the party that runs the Senate.",
+      "status": "Largest group in the Senate after the vote of 27 September 2026 with 124 of 348 seats; 48 deputies.",
+      "since": 2015,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 124,
+        "unit": "seats of 348 in the Senate",
+        "year": 2026,
+        "source": 7
+      },
+      "sources": [
+        8,
+        7,
+        3
+      ]
+    },
+    {
+      "id": "FRA:ps",
+      "name": "Socialist Party and Place publique",
+      "short": "Socialists",
+      "kind": "party",
+      "base": "Public employees, graduates and the town halls of the west and south-west.",
+      "aim": "Return to power as a pro-European left, separate from France Insoumise.",
+      "status": "Saved the government in October 2025 in exchange for suspending the pension reform, then tabled its own censure motion against the 2027 social security budget; it failed on 11 December 2026. A joint primary chose its candidate for 2027 on 11 October 2026.",
+      "since": 1969,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 67,
+        "unit": "seats of 577 in the National Assembly",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        9,
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "FRA:ecologists",
+      "name": "The Ecologists (Les Écologistes)",
+      "short": "The Ecologists",
+      "kind": "party",
+      "base": "Graduates and younger voters of the large cities.",
+      "aim": "Leave nuclear power for renewables, tax carbon and high incomes, and keep the left in one alliance.",
+      "status": "38 deputies in its group. In the municipal elections of 2026 it kept Lyon and lost Bordeaux and Strasbourg; on 13 December its leader ended her presidential campaign to back the candidate of France Insoumise.",
+      "since": 2010,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 38,
+        "unit": "seats of 577 in the National Assembly",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        68,
+        3,
+        2,
+        84
+      ]
+    },
+    {
+      "id": "FRA:lfi",
+      "name": "La France Insoumise",
+      "short": "France Insoumise",
+      "kind": "party",
+      "base": "Young voters, the poorer suburbs of the large cities and part of the former Communist vote.",
+      "aim": "Call a constituent assembly for a Sixth Republic, return to pension at 60 and tax wealth.",
+      "status": "71 deputies. The Conseil d’État confirmed in February 2026 that the Interior Ministry may class it as far left, a label it rejects.",
+      "since": 2016,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 71,
+        "unit": "seats of 577 in the National Assembly",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        10,
+        3
+      ]
+    },
+    {
+      "id": "FRA:cgt",
+      "name": "General Confederation of Labour (CGT)",
+      "short": "CGT",
+      "kind": "union or business",
+      "base": "Workers in energy, railways, ports, chemicals, hospitals and the public service.",
+      "aim": "Repeal the 2023 pension reform and raise wages and the minimum wage.",
+      "status": "Called the general strike of 5 November 2026 with other unions and dismissed the minimum-wage rise of 9 November as crumbs.",
+      "since": 1895,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 640000,
+        "unit": "members",
+        "year": 2022,
+        "source": 11
+      },
+      "sources": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": "FRA:cfdt",
+      "name": "French Democratic Confederation of Labour (CFDT)",
+      "short": "CFDT",
+      "kind": "union or business",
+      "base": "Private-sector employees, health and social workers.",
+      "aim": "Trade reforms for guarantees, through negotiation with employers and the State.",
+      "status": "First in workplace elections; it marched in 2023 and 2026 and still comes to the table.",
+      "since": 1964,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 612205,
+        "unit": "members",
+        "year": 2022,
+        "source": 13
+      },
+      "sources": [
+        13,
+        12
+      ]
+    },
+    {
+      "id": "FRA:farmers",
+      "name": "Farmers’ unions (FNSEA, Coordination rurale, Confédération paysanne)",
+      "short": "Farmers’ unions",
+      "kind": "union or business",
+      "base": "Farm owners, split between the majority FNSEA (about 47 percent in the farm elections of 2025), the harder Coordination rurale (about 30) and the left-wing Confédération paysanne.",
+      "aim": "Better farm prices, cheaper diesel, fewer rules and no trade agreement between the European Union and Mercosur.",
+      "status": "Coordination rurale members gathered at the Feyzin refinery in May 2026 over the price of farm diesel; in October the Confédération paysanne joined the pupils’ and workers’ marches.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 212000,
+        "unit": "members of the FNSEA, the largest",
+        "year": 2016,
+        "source": 79
+      },
+      "sources": [
+        72,
+        79,
+        80,
+        12
+      ]
+    },
+    {
+      "id": "FRA:gj",
+      "name": "Yellow vests (Gilets jaunes)",
+      "short": "Yellow vests",
+      "kind": "movement",
+      "base": "Car-dependent workers, the self-employed and pensioners of small towns and outer suburbs; no elected leadership.",
+      "aim": "Lower fuel and living costs, and referendums called by citizens.",
+      "status": "Called back into the street in September 2026, when diesel had reached about 2.37 euros a litre; it marched on several Saturdays from 17 October, in smaller numbers by December.",
+      "since": 2018,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        14,
+        12
+      ]
+    },
+    {
+      "id": "FRA:pupils",
+      "name": "Pupils’ and students’ unions (Union syndicale lycéenne, Union étudiante)",
+      "short": "Pupils’ unions",
+      "kind": "union or business",
+      "base": "Lycée pupils and university students, first of all in the Créteil education district east of Paris.",
+      "aim": "More teachers, smaller classes, repaired buildings and the end of the Parcoursup admissions platform.",
+      "status": "Started the school blockades of September 2026; won capped classes, 4 billion euros for buildings and a promise to replace Parcoursup on 26 October.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        12
+      ]
+    },
+    {
+      "id": "FRA:police-unions",
+      "name": "Police unions, led by Alliance Police nationale",
+      "short": "Police unions",
+      "kind": "union or business",
+      "base": "Officers of the national police.",
+      "aim": "Legal protection for officers who use force, higher risk pay and tougher sentences.",
+      "status": "Rallied for risk pay on 18 November 2026; two days later the Senate voted Bill 691, which presumes police use of force lawful unless evidence shows otherwise.",
+      "since": 1995,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        15,
+        12
+      ]
+    },
+    {
+      "id": "FRA:rights",
+      "name": "Human Rights League and allied rights groups",
+      "short": "Rights groups",
+      "kind": "community organisation",
+      "base": "People injured or killed in police operations and their families; lawyers, magistrates and residents’ committees.",
+      "aim": "Repeal the 2017 rule on firing at vehicles, stop Bill 691 and create independent control of the police.",
+      "status": "With Amnesty International and the Syndicat de la magistrature it condemned the force used against minors in autumn 2026; the police inspectorate has opened at least 24 inquiries.",
+      "since": 1898,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        12,
+        16
+      ]
+    },
+    {
+      "id": "FRA:army",
+      "name": "French Armed Forces",
+      "short": "The army",
+      "kind": "army",
+      "base": "The Republic; professional since conscription ended between 1996 and 2001.",
+      "aim": "Deterrence, commitments in Europe and overseas, and support to the police at home when ordered.",
+      "status": "Soldiers of the Sentinelle operation guarded sites in October 2026 so that police could be sent to the riots. Under civilian command since the failed putsch of 1961.",
+      "since": null,
+      "weight": 5,
+      "arms": 5,
+      "size": {
+        "value": 264000,
+        "unit": "active personnel",
+        "year": 2026,
+        "source": 17
+      },
+      "sources": [
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "FRA:antifa",
+      "name": "Antifascist and autonomous street groups",
+      "short": "Antifascist groups",
+      "kind": "movement",
+      "base": "Small far-left networks in Lyon, Paris, Rennes, Nantes and Toulouse, among them former members of the Jeune Garde.",
+      "aim": "Drive nationalist groups off the street; for the autonomous part, confront the police.",
+      "status": "The government dissolved the Jeune Garde in June 2025 and the Conseil d’État confirmed it on 30 April 2026. People linked to it are among the thirteen accused over a death in Lyon in February 2026.",
+      "since": null,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        20,
+        21,
+        12
+      ]
+    },
+    {
+      "id": "FRA:nationalists",
+      "name": "Nationalist street groups",
+      "short": "Nationalist groups",
+      "kind": "movement",
+      "base": "Small far-right networks in Lyon, Paris and other university cities, among them former members of the dissolved Groupe union défense.",
+      "aim": "Oppose immigration and the left in the street; parties, the National Rally included, keep their distance in public.",
+      "status": "The GUD was dissolved on 26 June 2024. In June 2026 the domestic intelligence service told deputies that the terrorist threat from “ultra” movements, which it did not break down, is growing.",
+      "since": null,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        22,
+        21,
+        23
+      ]
+    },
+    {
+      "id": "FRA:jihad",
+      "name": "Islamic State and the cells it inspires",
+      "short": "Jihadist cells",
+      "kind": "armed group",
+      "base": "It claims to act for Islam; Muslim organisations in France reject that claim.",
+      "aim": "Kill civilians, police officers and teachers to divide the country.",
+      "status": "One attack and three foiled plots in the first five months of 2026, mostly lone attackers with knives and no money, according to the domestic intelligence service.",
+      "since": 2014,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        23,
+        24
+      ]
+    },
+    {
+      "id": "FRA:mosque",
+      "name": "Grand Mosque of Paris and its federation",
+      "short": "Grand Mosque of Paris",
+      "kind": "religious body",
+      "base": "Mosques historically close to Algeria; it is one of several rival bodies that speak for Muslim worship.",
+      "aim": "Protect worship, train imams and be the State’s partner on Muslim affairs.",
+      "status": "Speaks for part of a divided representation. The Interior Ministry counted 326 anti-Muslim acts in 2025, 88 percent more than the year before, and says many go unreported.",
+      "since": 1926,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        25,
+        26
+      ]
+    },
+    {
+      "id": "FRA:dz",
+      "name": "DZ Mafia",
+      "short": "DZ Mafia",
+      "kind": "criminal group",
+      "base": "No political base; a Marseille drug network that recruits very young gunmen and dealers, with some orders sent from prison cells.",
+      "aim": "Hold and extend its drug trade beyond Marseille.",
+      "status": "Fought a war with the Yoda gang in 2023 and has since moved into Alès and other towns. In July 2026 men speaking in its name denied on video having threatened the mayor of Alès.",
+      "since": null,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        27,
+        28,
+        29,
+        75
+      ]
+    },
+    {
+      "id": "FRA:femu",
+      "name": "Corsican executive and Femu a Corsica",
+      "short": "Corsican executive",
+      "kind": "regional government",
+      "base": "Voters in Corsica who want self-government inside the Republic.",
+      "aim": "Write an autonomy statute with law-making power into the French constitution.",
+      "status": "Heads the island since 2015. The National Assembly voted the autonomy bill on 23 June 2026; the Senate rejected it on 26 October.",
+      "since": 2017,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 32,
+        "unit": "seats of 63 in the Corsican Assembly",
+        "year": 2021,
+        "source": 30
+      },
+      "sources": [
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "FRA:flnc",
+      "name": "FLNC groups (Union of Combatants and 22 October)",
+      "short": "FLNC",
+      "kind": "armed group",
+      "base": "Clandestine separatists who claim to speak for the Corsican nation.",
+      "aim": "Independence, and an end to house building for outsiders.",
+      "status": "Ended their truce in March 2023 with 17 claimed attacks and claimed three more in January 2025. In August 2026 one group threatened newcomers to the island; the anti-terrorist prosecutor opened an inquiry.",
+      "since": 1976,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        33,
+        34,
+        76
+      ]
+    },
+    {
+      "id": "FRA:flnks",
+      "name": "FLNKS (Kanak and Socialist National Liberation Front)",
+      "short": "FLNKS",
+      "kind": "movement",
+      "base": "Pro-independence voters of New Caledonia, mostly in the Northern and Islands provinces.",
+      "aim": "Full sovereignty for Kanaky New Caledonia, with a provincial roll limited to long-settled residents and their descendants, as the 1998 Nouméa Accord set it.",
+      "status": "Rejected the Bougival agreement of July 2025. The moderate UNI left it in November 2025; in June 2026 it won 19 of the 26 seats held by independence parties in a Congress of 54.",
+      "since": 1984,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 19,
+        "unit": "seats of 54 in the Congress of New Caledonia",
+        "year": 2026,
+        "source": 78
+      },
+      "sources": [
+        35,
+        36,
+        37,
+        38,
+        78
+      ]
+    },
+    {
+      "id": "FRA:loyalists",
+      "name": "Les Loyalistes and Le Rassemblement",
+      "short": "NC loyalists",
+      "kind": "party",
+      "base": "Voters for staying French, above all in Nouméa and the Southern province.",
+      "aim": "Stay in France, open the electoral roll and restart the economy.",
+      "status": "First with 24 of 54 seats on 28 June 2026; governs the Congress through a pact with the centrist Éveil océanien.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 24,
+        "unit": "seats of 54 in the Congress of New Caledonia",
+        "year": 2026,
+        "source": 37
+      },
+      "sources": [
+        37,
+        38
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "FRA:cost-of-living",
+      "title": "Who pays: fuel, schools, pensions and the debt",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Government and its parliamentary support",
+          "actors": [
+            "FRA:state",
+            "FRA:centre",
+            "FRA:lr"
+          ]
+        },
+        {
+          "name": "Unions, farmers, yellow vests and pupils’ unions",
+          "actors": [
+            "FRA:cgt",
+            "FRA:cfdt",
+            "FRA:farmers",
+            "FRA:gj",
+            "FRA:pupils"
+          ]
+        }
+      ],
+      "about": "A government without a majority must cut a deficit of 5.4 percent of GDP while fuel, school and pension grievances meet in the same marches. Reforms are passed by article 49.3, then fought in the street. The autumn of 2026 brought looting, about 15,000 arrests by the justice minister’s count, then concessions; by 19 December the marches were far smaller and passed without major incident.",
+      "regions": [
+        "Paris and Créteil",
+        "Lyon",
+        "Limoges",
+        "Marseille",
+        "Rennes",
+        "Small towns and outer suburbs"
+      ],
+      "since": 2018,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "The yellow vests blocked roundabouts over a fuel tax and marched on Saturdays until 2020.",
+          "source": 14
+        },
+        {
+          "year": 2023,
+          "what": "Strikes from January to June against raising the pension age from 62 to 64; the law passed without a vote in the Assembly.",
+          "source": 39
+        },
+        {
+          "year": 2024,
+          "what": "Farmers blocked motorways for two weeks, until the government dropped a planned cut in the subsidy on their diesel.",
+          "source": 72
+        },
+        {
+          "year": 2026,
+          "what": "On 17 October about 550,000 people marched; rioters burnt the town hall of Limoges and police made about 2,400 arrests.",
+          "source": 12
+        }
+      ],
+      "triggers": [
+        "A pension or budget law passed again by article 49.3",
+        "Diesel above 2.50 euros a litre",
+        "A pupil or marcher killed by police",
+        "A law that makes protesters pay for damage, used against a union"
+      ],
+      "restraints": [
+        "Unions with trained stewards that condemn looting",
+        "Concessions: the pension reform was suspended and class sizes capped",
+        "The presidential election of April 2027 gives the anger a date",
+        "Welfare payments that keep running"
+      ],
+      "settlement": "A pension system run by unions and employers with automatic adjustment, a funded school plan and a fuel cushion paid from a tax both sides accept.",
+      "rupture": "A long general strike in refineries and power plants, nightly riots in twenty cities and a state of emergency that the unions defy.",
+      "share": 0.27,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.35,
+            "repress": 0.1,
+            "settle": 0.1
+          },
+          "high": {
+            "repress": 0.45,
+            "bargain": 0.35,
+            "settle": 0.12,
+            "campaign": 0.08
+          },
+          "because": "It suspended the pension reform in 2025 and gave ground on schools in October 2026, while imposing curfews and city-wide bans on marches in the same month."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.4,
+            "bargain": 0.35,
+            "protest": 0.2,
+            "settle": 0.05
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.1,
+            "bargain": 0.15,
+            "split": 0.08,
+            "fight": 0.02,
+            "settle": 0.05
+          },
+          "because": "They marched in 2018, 2023 and 2026 and blocked motorways in 2024; the CFDT usually returns to the table before the CGT does."
+        }
+      ],
+      "sources": [
+        12,
+        0,
+        18,
+        39,
+        1,
+        72
+      ]
+    },
+    {
+      "id": "FRA:three-blocs",
+      "title": "No majority: three blocs, immigration and the street",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "National Rally",
+          "actors": [
+            "FRA:rn"
+          ]
+        },
+        {
+          "name": "Centre and Republicans",
+          "actors": [
+            "FRA:centre",
+            "FRA:lr"
+          ]
+        },
+        {
+          "name": "Parties of the left",
+          "actors": [
+            "FRA:lfi",
+            "FRA:ps",
+            "FRA:ecologists"
+          ]
+        },
+        {
+          "name": "Antifascist street groups",
+          "actors": [
+            "FRA:antifa"
+          ]
+        },
+        {
+          "name": "Nationalist street groups",
+          "actors": [
+            "FRA:nationalists"
+          ]
+        }
+      ],
+      "about": "Since 2024 no camp can govern alone: three prime ministers since the dissolution, budgets passed without a vote, and voters asked at each run-off to block someone. Immigration is the sharpest quarrel, in a country where the United Nations counts about one resident in seven as born abroad. The left goes to 2027 with two main candidates and the right is divided over the National Rally. Small groups on both fringes fight in the street; a nationalist activist died in Lyon in February 2026.",
+      "regions": [
+        "Paris",
+        "Lyon",
+        "Rennes",
+        "Northern and Mediterranean France"
+      ],
+      "since": 2024,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2024,
+          "what": "Before the July run-off, 134 left-wing and 82 centrist candidates withdrew to deny the National Rally a majority.",
+          "source": 40
+        },
+        {
+          "year": 2025,
+          "what": "The National Assembly brought down the Bayrou government in September; his successor resigned within a month and was reappointed.",
+          "source": 1
+        },
+        {
+          "year": 2025,
+          "what": "The Socialists let the second Lecornu government survive in October, against a suspension of the pension reform.",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "A nationalist activist of 23 died after being beaten on the ground, following a brawl between two groups near a university event in Lyon; thirteen people are accused.",
+          "source": 21
+        }
+      ],
+      "triggers": [
+        "A court ruling that removes a leading candidate weeks before the vote",
+        "A run-off without the centre",
+        "A new dissolution that again gives no majority",
+        "A second death in a street clash",
+        "A referendum or decree that ends birthright or benefits for foreigners"
+      ],
+      "restraints": [
+        "Two-round elections accepted by all large parties",
+        "A Constitutional Council that all sides still petition",
+        "Parties that expel or disown violent supporters",
+        "The April 2027 vote"
+      ],
+      "settlement": "Proportional representation and coalition contracts, so that a government lasts a full term without article 49.3.",
+      "rupture": "A president elected on a third of the first-round vote rules by referendum and decree against parliament and the courts, and the losers do not accept it.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.75,
+            "bargain": 0.2,
+            "protest": 0.05
+          },
+          "high": {
+            "campaign": 0.7,
+            "bargain": 0.15,
+            "protest": 0.12,
+            "split": 0.03
+          },
+          "because": "It seeks power by elections and trades its abstention for concessions, as on the social security budget of December 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.4,
+            "split": 0.1
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.35,
+            "split": 0.2,
+            "settle": 0.05
+          },
+          "because": "They share budgets but run rival candidates; the Republicans expelled the ministers who joined the government in October 2025."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.6,
+            "protest": 0.2,
+            "bargain": 0.15,
+            "split": 0.05
+          },
+          "high": {
+            "protest": 0.4,
+            "campaign": 0.4,
+            "split": 0.15,
+            "bargain": 0.05
+          },
+          "because": "134 of their candidates withdrew before the 2024 run-offs; since then the Socialists have bargained with the government while France Insoumise tabled censure motions and called marches."
+        },
+        {
+          "side": 3,
+          "low": {
+            "campaign": 0.45,
+            "protest": 0.5,
+            "fight": 0.05
+          },
+          "high": {
+            "protest": 0.6,
+            "fight": 0.25,
+            "split": 0.1,
+            "campaign": 0.05
+          },
+          "because": "Hundreds in black faced riot police in Lyon on 5 November 2026, and masked groups attacked police and union marchers in Rennes the same day."
+        },
+        {
+          "side": 4,
+          "low": {
+            "campaign": 0.55,
+            "protest": 0.4,
+            "fight": 0.05
+          },
+          "high": {
+            "protest": 0.55,
+            "fight": 0.25,
+            "split": 0.15,
+            "campaign": 0.05
+          },
+          "because": "The GUD produced Social Bastion in 2017, came back under its own name in 2022 and was dissolved in 2024; brawls with antifascists go on without it."
+        }
+      ],
+      "sources": [
+        2,
+        3,
+        40,
+        21,
+        20,
+        22,
+        83,
+        1,
+        68
+      ]
+    },
+    {
+      "id": "FRA:policing",
+      "title": "Police and the housing estates",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Interior Ministry and police unions",
+          "actors": [
+            "FRA:state",
+            "FRA:police-unions"
+          ]
+        },
+        {
+          "name": "Rights groups and France Insoumise",
+          "actors": [
+            "FRA:rights",
+            "FRA:lfi"
+          ]
+        }
+      ],
+      "about": "A death during a police operation has set off riots in poor suburbs twice in twenty years. One side asks for legal cover for officers and faster sentences; the other asks for the end of the 2017 rule on firing at vehicles and for independent inquiries into profiling, which courts have found in some checks. Pupils maimed in the autumn of 2026 and Bill 691, voted by the Senate in November, brought the quarrel back.",
+      "regions": [
+        "Seine-Saint-Denis",
+        "Nanterre",
+        "Trappes",
+        "Vénissieux and eastern Lyon",
+        "Northern Marseille"
+      ],
+      "since": 2005,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2005,
+          "what": "Three weeks of riots after two teenagers died hiding from police in Clichy-sous-Bois; the state of emergency was declared on 8 November.",
+          "source": 41
+        },
+        {
+          "year": 2023,
+          "what": "Riots across the country after an officer shot Nahel Merzouk, 17, in Nanterre: more than 3,300 arrests and 650 million euros of damage.",
+          "source": 16
+        },
+        {
+          "year": 2026,
+          "what": "At school blockades a 15-year-old lost a hand in Lens and a 16-year-old the use of an eye in Tours; the UN rights office and Amnesty International criticised the police.",
+          "source": 12
+        },
+        {
+          "year": 2026,
+          "what": "On 23 October a man opened fire at Trappes and La Verrière, killed one person and wounded seven, and told investigators he had aimed at Black and Arab people.",
+          "source": 74
+        }
+      ],
+      "triggers": [
+        "A filmed police shooting of a young person",
+        "The first officer cleared under Bill 691, if it becomes law",
+        "A racist attack on an estate",
+        "Closing of youth services after budget cuts"
+      ],
+      "restraints": [
+        "Mayors, imams and parents’ groups who go out at night to calm things",
+        "The Constitutional Council, which will be asked to review Bill 691",
+        "Body cameras and judicial inquiries",
+        "Urban renewal money"
+      ],
+      "settlement": "An investigating body outside the ministry, receipts for identity checks and a stable neighbourhood police.",
+      "rupture": "Riots with firearms in several regions, army units in support and armed residents’ patrols.",
+      "share": 0.16,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.45,
+            "repress": 0.35,
+            "bargain": 0.2
+          },
+          "high": {
+            "repress": 0.72,
+            "campaign": 0.15,
+            "bargain": 0.13
+          },
+          "because": "It answered 2005 with a state of emergency and 2023 with mass deployments and more than 3,300 arrests."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.7,
+            "bargain": 0.15,
+            "protest": 0.15
+          },
+          "high": {
+            "protest": 0.65,
+            "campaign": 0.3,
+            "bargain": 0.05
+          },
+          "because": "About a hundred parties, unions and associations called marches for police reform in July 2023."
+        }
+      ],
+      "sources": [
+        12,
+        16,
+        41,
+        15,
+        74
+      ]
+    },
+    {
+      "id": "FRA:secularism",
+      "title": "Islam, secularism and the fear of attacks",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "State and the parties of stricter secularism",
+          "actors": [
+            "FRA:state",
+            "FRA:lr",
+            "FRA:rn"
+          ]
+        },
+        {
+          "name": "Muslim representative bodies",
+          "actors": [
+            "FRA:mosque"
+          ]
+        },
+        {
+          "name": "Jihadist cells",
+          "actors": [
+            "FRA:jihad"
+          ]
+        },
+        {
+          "name": "Nationalist street groups",
+          "actors": [
+            "FRA:nationalists"
+          ]
+        }
+      ],
+      "about": "The 1905 separation of church and State is widely accepted; how far it reaches into schools, sport and universities is not. Muslim bodies say the rules single out their faithful, and governments say they protect pupils. Jihadist cells, which those bodies condemn, still plan attacks. Antisemitic acts are 53 percent of recorded antireligious acts, and anti-Muslim acts rose by 88 percent in 2025.",
+      "regions": [
+        "Paris region",
+        "Lyon",
+        "Marseille",
+        "Strasbourg",
+        "Nice"
+      ],
+      "since": 1989,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Islamic State",
+          "iso3": null,
+          "side": 2,
+          "how": "It claimed and organised the 2015 attacks through a network with links to Syria, and its propaganda still inspires lone attackers.",
+          "source": 24
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2015,
+          "what": "Islamic State attackers killed 130 people in Paris and Saint-Denis on 13 November, 90 of them at the Bataclan; a state of emergency followed.",
+          "source": 24
+        },
+        {
+          "year": 2020,
+          "what": "An Islamist beheaded Samuel Paty, a teacher who had shown caricatures of Muhammad in a class on free speech.",
+          "source": 69
+        },
+        {
+          "year": 2021,
+          "what": "A law on separatism tightened control of associations, home schooling and places of worship.",
+          "source": 42
+        },
+        {
+          "year": 2025,
+          "what": "Aboubakar Cissé, a volunteer of 22, was stabbed to death at prayer in the mosque of La Grand-Combe; a psychiatric report found the attacker psychotic.",
+          "source": 70
+        },
+        {
+          "year": 2026,
+          "what": "Six people were detained in July over a suspected plot against a synagogue in Sarcelles.",
+          "source": 43
+        }
+      ],
+      "triggers": [
+        "An attack with many deaths before an election",
+        "A ban on headscarves in universities or for all minors",
+        "A massacre at a mosque or a synagogue",
+        "A new war in the Middle East"
+      ],
+      "restraints": [
+        "Intelligence services that stop most plots",
+        "Joint condemnations by Muslim, Jewish and Christian leaders after attacks",
+        "Courts that both sides use to contest the rules",
+        "Daily life in mixed towns"
+      ],
+      "settlement": "A stable agreement on imam training, funding and school rules, applied alike to every religion.",
+      "rupture": "A series of attacks and reprisals against mosques, synagogues and schools that the police cannot stop for months.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.25,
+            "repress": 0.2
+          },
+          "high": {
+            "repress": 0.6,
+            "campaign": 0.3,
+            "bargain": 0.1
+          },
+          "because": "It declared a state of emergency after the 2015 attacks and passed the separatism law in 2021."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.35,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.4,
+            "protest": 0.1,
+            "split": 0.05
+          },
+          "because": "They negotiate with the Interior Ministry and use the courts; their federations also divide among themselves."
+        },
+        {
+          "side": 2,
+          "low": {
+            "arm": 0.75,
+            "fight": 0.15,
+            "split": 0.1
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.35,
+            "split": 0.05
+          },
+          "because": "Attacks went from coordinated commandos in 2015 to lone attackers with knives in 2026."
+        },
+        {
+          "side": 3,
+          "low": {
+            "campaign": 0.75,
+            "protest": 0.2,
+            "arm": 0.05
+          },
+          "high": {
+            "protest": 0.5,
+            "campaign": 0.25,
+            "arm": 0.15,
+            "fight": 0.1
+          },
+          "because": "They march after attacks and crimes in the news; the intelligence service reports a growing threat from violent fringes of all kinds."
+        }
+      ],
+      "sources": [
+        23,
+        42,
+        26,
+        24,
+        69,
+        70
+      ]
+    },
+    {
+      "id": "FRA:drug-trade",
+      "title": "The drug networks against the State",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "State",
+          "actors": [
+            "FRA:state"
+          ]
+        },
+        {
+          "name": "DZ Mafia and rival networks",
+          "actors": [
+            "FRA:dz"
+          ]
+        }
+      ],
+      "about": "Drug killings fell in Marseille from 49 in 2023 to 16 in 2025 but spread to Grenoble, Nantes, Nice, Rennes and mid-sized towns: 110 in the whole country in 2024. Networks hire teenagers, run business from prison cells and threaten officials. Mayors say the law of June 2025 is applied too slowly.",
+      "regions": [
+        "Marseille",
+        "Grenoble",
+        "Nîmes and Alès",
+        "Lyon",
+        "Nantes",
+        "Seine-Saint-Denis"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2023,
+          "what": "The Yoda and DZ Mafia gangs went to war in Marseille; drug killings in the city reached 49 that year.",
+          "source": 28
+        },
+        {
+          "year": 2024,
+          "what": "Gunmen ambushed a prison van at the Incarville toll booth, killed two officers and freed Mohamed Amra; he was caught in Romania nine months later.",
+          "source": 73
+        },
+        {
+          "year": 2025,
+          "what": "Over several April nights attackers burnt 24 vehicles at prisons and guards’ homes and fired on the gate of the Toulon jail.",
+          "source": 82
+        },
+        {
+          "year": 2025,
+          "what": "Mehdi Kessaci was shot dead in Marseille in November; his brother campaigns against the drug trade.",
+          "source": 75
+        },
+        {
+          "year": 2026,
+          "what": "The mayor of Alès received death threats and bullets; the organised-crime prosecutor took the case and the DZ Mafia denied it on video.",
+          "source": 27
+        }
+      ],
+      "triggers": [
+        "The murder of a judge, a prosecutor or a mayor",
+        "A mass escape or a prison mutiny",
+        "A split inside the DZ Mafia",
+        "Cocaine arriving faster through Le Havre and Dunkirk"
+      ],
+      "restraints": [
+        "A national prosecutor for organised crime since 2026",
+        "High-security prison wings for traffickers",
+        "Networks that prefer trade to a war with the State",
+        "Residents’ and families’ groups in Marseille"
+      ],
+      "settlement": "No deal is possible with the networks; what works is seized money, protected witnesses, port controls and jobs for the lookouts.",
+      "rupture": "Officials killed, towns where the State enters only in convoy, and elected councils under the influence of the networks.",
+      "share": 0.11,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.65,
+            "campaign": 0.35
+          },
+          "high": {
+            "repress": 0.9,
+            "campaign": 0.1
+          },
+          "because": "It answers each wave with police operations, then a law: the one of 13 June 2025 waits for most of its decrees."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.5,
+            "bargain": 0.1,
+            "split": 0.2,
+            "fight": 0.2
+          },
+          "high": {
+            "fight": 0.6,
+            "split": 0.2,
+            "arm": 0.2
+          },
+          "because": "Killings rise when a gang splits or a market opens, as in Marseille in 2023 and Grenoble in 2026; in 2024 and 2025 the targets included prison officers."
+        }
+      ],
+      "sources": [
+        29,
+        27,
+        28,
+        23,
+        75,
+        81,
+        73,
+        82
+      ]
+    },
+    {
+      "id": "FRA:new-caledonia",
+      "title": "New Caledonia: independence or France",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Independence parties",
+          "actors": [
+            "FRA:flnks"
+          ]
+        },
+        {
+          "name": "Loyalist parties and the State",
+          "actors": [
+            "FRA:loyalists",
+            "FRA:state"
+          ]
+        }
+      ],
+      "about": "Three referendums kept the archipelago French, the last one boycotted by the independence parties. An attempt in May 2024 to open the electoral roll set off riots that killed 14 people. The Bougival agreement of July 2025 offered a State of New Caledonia inside France; the FLNKS refused it and the National Assembly rejected the bill. Parliament then gave the provincial vote to some 10,500 people born there. Since July 2026 the loyalists govern with a centrist party, and the status question waits.",
+      "regions": [
+        "Nouméa and its suburbs",
+        "Northern Province",
+        "Loyalty Islands"
+      ],
+      "since": 1984,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Azerbaijan",
+          "iso3": "AZE",
+          "side": 0,
+          "how": "Paris accused Baku in 2024 of online interference and of courting independence activists through the Baku Initiative Group; Azerbaijan denied it.",
+          "source": 44
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1988,
+          "what": "Gendarmes were killed and hostages taken on Ouvéa; the assault killed 19 hostage-takers and two soldiers. The Matignon agreements were signed later the same year.",
+          "source": 35
+        },
+        {
+          "year": 2021,
+          "what": "The third referendum gave 96.5 percent for France after the independence parties called a boycott.",
+          "source": 45
+        },
+        {
+          "year": 2024,
+          "what": "Riots over the electoral roll: 14 dead, a state of emergency, and the army sent to reopen roads and the airport.",
+          "source": 44
+        }
+      ],
+      "triggers": [
+        "A new constitutional bill that opens the electoral roll without agreement",
+        "The closure of the last nickel smelters",
+        "A referendum date imposed from Paris",
+        "A death at a gendarme roadblock"
+      ],
+      "restraints": [
+        "The memory of the 1980s and of 2024",
+        "Customary authorities and churches",
+        "Dependence of all parties on transfers from Paris",
+        "A Congress in which nobody has a majority"
+      ],
+      "settlement": "A shared citizenship and a status that can lead to sovereignty in association with France, accepted by both camps before any vote.",
+      "rupture": "A vote held without one camp, roadblocks around Nouméa and armed groups on both sides of the barricades.",
+      "share": 0.09,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.4,
+            "protest": 0.1,
+            "split": 0.05
+          },
+          "high": {
+            "protest": 0.55,
+            "bargain": 0.15,
+            "split": 0.15,
+            "fight": 0.15
+          },
+          "because": "They boycotted the 2021 vote, mobilised against the roll in 2024 and split over Bougival in 2025."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.5,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.5,
+            "bargain": 0.3,
+            "campaign": 0.15,
+            "settle": 0.05
+          },
+          "because": "Paris sent the army in 2024, then called every party to Bougival; the loyalists now govern with a centre party."
+        }
+      ],
+      "sources": [
+        36,
+        44,
+        45,
+        37,
+        38,
+        77,
+        78
+      ]
+    },
+    {
+      "id": "FRA:corsica",
+      "title": "Corsica: how much autonomy",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Corsican executive",
+          "actors": [
+            "FRA:femu"
+          ]
+        },
+        {
+          "name": "FLNC groups",
+          "actors": [
+            "FRA:flnc"
+          ]
+        },
+        {
+          "name": "The State",
+          "actors": [
+            "FRA:state"
+          ]
+        },
+        {
+          "name": "Opponents of the autonomy bill in parliament",
+          "actors": [
+            "FRA:lr",
+            "FRA:rn"
+          ]
+        }
+      ],
+      "about": "The island’s assembly wants the power to write some of its own laws, written into the constitution. The government agreed to talks after the riots of 2022 and put forward a bill; the National Assembly voted it in June 2026, against the Republicans and the National Rally, and the Senate rejected it in October by 181 votes to 134. A clandestine group calls the bill a masquerade and threatens newcomers; house prices, land and organised crime feed the anger.",
+      "regions": [
+        "Ajaccio",
+        "Bastia",
+        "Corte",
+        "Coast of the far south"
+      ],
+      "since": 1975,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1976,
+          "what": "The FLNC was founded and began a campaign of bombings against state buildings and second homes that lasted, with truces, until 2014.",
+          "source": 33
+        },
+        {
+          "year": 1998,
+          "what": "The prefect Claude Érignac was shot dead in Ajaccio by nationalist militants, on his way to a concert.",
+          "source": 71
+        },
+        {
+          "year": 2022,
+          "what": "The prisoner Yvan Colonna was killed in jail; two weeks of riots injured about 100 people and Paris offered to discuss autonomy.",
+          "source": 34
+        },
+        {
+          "year": 2023,
+          "what": "The FLNC groups announced a return to armed action and claimed 17 attacks.",
+          "source": 33
+        },
+        {
+          "year": 2025,
+          "what": "The FLNC claimed three attacks in January, one of them on a State office for jobs and welfare.",
+          "source": 76
+        }
+      ],
+      "triggers": [
+        "A second refusal by the Senate or by the Congress",
+        "The killing of an elected official",
+        "A large land sale to outside developers",
+        "A new death in custody"
+      ],
+      "restraints": [
+        "Autonomists who win elections and condemn bombs",
+        "Tourism, on which the island lives",
+        "A clandestine movement much smaller than in the 1990s",
+        "Money from the State and Europe"
+      ],
+      "settlement": "An article of the constitution on Corsica, approved by voters on the island, with law-making powers on land, language and taxes under the control of the Constitutional Council.",
+      "rupture": "The bill dies, the autonomists lose the island to separatists and attacks move from empty villas to people.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.4
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.35,
+            "protest": 0.2
+          },
+          "because": "It has negotiated with every government since 2015 and turned the riots of 2022 into talks."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.5,
+            "campaign": 0.35,
+            "fight": 0.15
+          },
+          "high": {
+            "fight": 0.45,
+            "arm": 0.35,
+            "campaign": 0.2
+          },
+          "because": "They bomb villas and public offices, usually empty, between long truces; in 1998 nationalist militants also killed a prefect."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.3,
+            "repress": 0.1
+          },
+          "high": {
+            "repress": 0.45,
+            "bargain": 0.4,
+            "campaign": 0.1,
+            "settle": 0.05
+          },
+          "because": "It offered talks after the riots of 2022, and the autonomy bill of 2026 was the government’s own."
+        },
+        {
+          "side": 3,
+          "low": {
+            "campaign": 0.8,
+            "bargain": 0.2
+          },
+          "high": {
+            "campaign": 0.75,
+            "bargain": 0.2,
+            "split": 0.05
+          },
+          "because": "The National Rally voted against the bill as one and the Republicans by 34 to 1; the National Rally had offered a text of its own."
+        }
+      ],
+      "sources": [
+        32,
+        31,
+        33,
+        30,
+        34,
+        76,
+        71
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "RUS",
+      "about": "The war in Ukraine; the French intelligence service names Russia among the states behind espionage, sabotage and cyberattacks on French soil.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 23
+    },
+    {
+      "iso3": "IRN",
+      "about": "Iranian drones hit a French base in Abu Dhabi in March 2026, and Paris attributed the October cyberattack on supermarkets to a group linked to the Revolutionary Guards.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 43
+    },
+    {
+      "iso3": "DZA",
+      "about": "Paris recalled its ambassador in April 2025 in a quarrel with Algiers and sent him back in May 2026; colonial memory, visas and expulsions stay in dispute.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 66
+    },
+    {
+      "iso3": "COM",
+      "about": "The Comoros claim Mayotte, which voted to stay French in the 1970s and became a department.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 67
+    },
+    {
+      "iso3": "BFA",
+      "about": "The military government in Ouagadougou broke off diplomatic relations on 26 June 2026.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 43
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.9,
+    "coup": 0.6,
+    "autocracy": 1.1,
+    "growth": 0.88,
+    "because": "Street violence is more frequent than in most rich democracies, but the army has stayed under civilian command since the putsch of 1961 failed and every camp still seeks power by election. The presidency holds unusual powers, decrees and article 49.3 included, which a majority hostile to the courts could stretch. High debt, a recession in late 2026 and a population expected to shrink after 2037 weigh on growth."
+  },
+  "economy": {
+    "engines": [
+      "Aerospace and arms exports",
+      "Luxury goods, wine and food",
+      "Tourism, in one of the most visited countries in the world",
+      "Nuclear electricity",
+      "Banking, insurance and engineering services"
+    ],
+    "weakSpots": [
+      "Public debt of about 120 percent of GDP and no majority to reduce it",
+      "Pensions at 14.1 percent of GDP with more deaths than births since 2025",
+      "Dependence on imported oil, felt in the fuel crisis of 2026",
+      "Factories and services far from the large cities",
+      "Heat and drought for rivers, farms and reactors"
+    ]
+  },
+  "threads": [
+    {
+      "id": "FRA:rn-government",
+      "title": "The National Rally governs",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The National Rally formed its first government after half a century in opposition",
+      "aside": "Its first decree dealt with immigration and its second with the interministerial committee needed to apply the first.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.5,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The National Rally is the largest group in the National Assembly with 122 seats and leads the first-round polls for the presidential election of April 2027.",
+      "sources": [
+        3,
+        5,
+        2
+      ],
+      "power": {
+        "to": [
+          "FRA:rn"
+        ]
+      }
+    },
+    {
+      "id": "FRA:alps-games",
+      "title": "Winter Games in the Alps and in the Netherlands",
+      "kind": "sport",
+      "tone": "neutral",
+      "headline": "The French Alps closed their Winter Olympics, with the speed skating held in Heerenveen",
+      "aside": "The Dutch, who hosted one sport and won most of its medals, called it the best French organisation in years.",
+      "earliest": 2030,
+      "latest": 2030,
+      "chance": 0.93,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Winter Olympics",
+      "once": "Winter Olympics 2030",
+      "today": "The 2030 Winter Olympics go to the French Alps; ice hockey moved to Lyon after Nice refused its stadium, and speed skating goes to the Netherlands.",
+      "sources": [
+        46
+      ]
+    },
+    {
+      "id": "FRA:parcoursup",
+      "title": "Parcoursup is switched off",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Parcoursup was switched off and universities chose their students a new way",
+      "aside": "The new platform kept the queue and changed the name, which is how the ministry spells reform.",
+      "earliest": 2028,
+      "latest": 2034,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "coup"
+      ],
+      "today": "On 26 October 2026, after a month of school blockades, the government promised to replace the Parcoursup admissions platform.",
+      "sources": [
+        12
+      ]
+    },
+    {
+      "id": "FRA:nc-status",
+      "title": "New Caledonia agrees on a status",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "New Caledonia approved its own citizenship and a status agreed by both camps",
+      "aside": "It was signed in Nouméa, which spared the delegates another day on a plane to discuss the island they had just left.",
+      "earliest": 2028,
+      "latest": 2040,
+      "chance": 0.35,
+      "needs": [
+        "peace",
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The Bougival agreement of July 2025 was refused by the FLNKS and its bill rejected by the National Assembly; the parties now governing in Nouméa put the question off to mid-term.",
+      "sources": [
+        45,
+        36,
+        38
+      ]
+    },
+    {
+      "id": "FRA:corsica-constitution",
+      "title": "Corsica enters the constitution",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Parliament met at Versailles and wrote Corsican autonomy into the constitution",
+      "aside": "Constitutional lawyers counted the adjectives in the new article for a decade; the island got its law-making power after the third count.",
+      "earliest": 2028,
+      "latest": 2041,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "The National Assembly voted the autonomy bill on 23 June 2026 by 271 to 202 and the Senate rejected it on 26 October by 181 to 134.",
+      "sources": [
+        31,
+        32
+      ]
+    },
+    {
+      "id": "FRA:lyon-turin",
+      "title": "The Lyon–Turin tunnel opens",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first train crossed the Alps by the base tunnel between Lyon and Turin",
+      "aside": "The Italian approach line was ready first, a fact the French side mentions only when asked twice.",
+      "earliest": 2033,
+      "latest": 2045,
+      "chance": 0.7,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "In April 2026, 20.5 of the 115 kilometres of main tunnels had been dug; the opening is planned for 2033.",
+      "sources": [
+        47
+      ]
+    },
+    {
+      "id": "FRA:riots-after-check",
+      "title": "Riots after a police check",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "The government declared a state of emergency after nights of riots that followed a death at a police check",
+      "aside": "The inquiry report repeated most of the recommendations of the two before it, and thanked their authors.",
+      "earliest": 2028,
+      "latest": 2043,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "Deaths during police operations set off three weeks of riots in 2005, with a state of emergency, and about a week in 2023, without one; a bill presuming police use of force lawful passed the Senate in November 2026.",
+      "sources": [
+        41,
+        16,
+        12
+      ]
+    },
+    {
+      "id": "FRA:rugby-title",
+      "title": "France wins the Rugby World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "France won the Rugby World Cup at last, after three lost finals",
+      "aside": "The federation had prepared a statement on the beauty of defeat and has kept it in a drawer since.",
+      "earliest": 2027,
+      "latest": 2043,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "cycle": "Rugby World Cup",
+      "prize": "winner of the Rugby World Cup",
+      "today": "France has lost the finals of 1987, 1999 and 2011; it is ranked first in the world and the next World Cup opens in Australia in October 2027.",
+      "sources": [
+        48,
+        49,
+        43
+      ]
+    },
+    {
+      "id": "FRA:debt-rescue",
+      "title": "France asks Europe for a loan",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "France asked its European partners for a rescue loan after a failed bond auction",
+      "aside": "The conditions were drafted in Brussels, in French, out of courtesy.",
+      "earliest": 2028,
+      "latest": 2050,
+      "chance": 0.15,
+      "needs": [
+        "debt",
+        "slump"
+      ],
+      "stops": [
+        "boom"
+      ],
+      "today": "The public debt is about 120 percent of GDP and the 2027 budget plans a deficit of 5 percent, passed without a vote by a minority government.",
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "FRA:penly",
+      "title": "The first new reactor at Penly",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The first EPR2 reactor at Penly sent power to the grid",
+      "aside": "It came later than announced and earlier than expected, which in this industry counts as punctual.",
+      "earliest": 2038,
+      "latest": 2050,
+      "chance": 0.72,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "EDF decided on 10 December 2026 to build six EPR2 reactors for 72.8 billion euros of 2020, the first at Penly for 2038; Flamanville 3 took seventeen years.",
+      "sources": [
+        50,
+        51
+      ]
+    },
+    {
+      "id": "FRA:ski-lifts",
+      "title": "The last lifts of the mid-mountain",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last ski resort of the Jura took down its lifts",
+      "aside": "The snow cannons were sold to a film studio, which reported that they worked better there.",
+      "earliest": 2040,
+      "latest": 2062,
+      "chance": 0.65,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The Court of Auditors found that every French ski resort will be affected to some degree by 2050; the State plans for 35 percent less mid-mountain snow by then than in the 1990s.",
+      "sources": [
+        52,
+        53
+      ]
+    },
+    {
+      "id": "FRA:bure",
+      "title": "Nuclear waste goes down at Bure",
+      "kind": "environment",
+      "tone": "neutral",
+      "headline": "The first canister of high-level nuclear waste was lowered into the clay at Bure",
+      "aside": "It must stay there for a hundred thousand years; the committee on how to label it is due to report soon.",
+      "earliest": 2040,
+      "latest": 2068,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The Cigéo site, about 500 metres deep in the clay of the Meuse, was once due to open in 2025; its licence application was filed in January 2023.",
+      "sources": [
+        54
+      ]
+    },
+    {
+      "id": "FRA:iter-fusion",
+      "title": "ITER burns tritium",
+      "kind": "science",
+      "tone": "good",
+      "headline": "ITER at Cadarache produced more fusion power than the heat put into its plasma",
+      "aside": "Thirty-odd nations applauded. The first question from the press concerned the car park, which had also run over budget.",
+      "earliest": 2039,
+      "latest": 2062,
+      "chance": 0.42,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "once": "ITER burns its fuel",
+      "today": "ITER, under construction in Provence, now plans deuterium–tritium operation for 2039; its first plasma was once promised for 2020.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "FRA:tour-winner",
+      "title": "A French winner of the Tour",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "A French rider won the Tour de France, ending a wait counted in generations",
+      "aside": "Three presidents had prepared the congratulatory message; the fourth only had to change the name.",
+      "earliest": 2028,
+      "latest": 2062,
+      "chance": 0.7,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "prize": "winner of the Tour de France",
+      "today": "The last French winner of the Tour de France was Bernard Hinault in 1985.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "FRA:pension-index",
+      "title": "The pension age follows life expectancy",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The retirement age was tied to life expectancy after the ninth national strike of the negotiation",
+      "aside": "The unions obtained a review of the formula every five years. The strike that comes with it is now printed on school calendars.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.3,
+      "needs": [
+        "ageing",
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "The 2023 rise from 62 to 64 was suspended in 2025; the pensions council expects the deficit to grow from 0.2 percent of GDP in 2030 to 2.4 percent in 2070, when Insee expects 62 people aged 65 or more for 100 of working age, against 40 now.",
+      "sources": [
+        57,
+        58,
+        39,
+        1
+      ]
+    },
+    {
+      "id": "FRA:sixth-republic",
+      "title": "The Sixth Republic",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Voters approved the constitution of the Sixth Republic",
+      "aside": "It weakened the president, who announced this himself in a televised address from a gilded office.",
+      "earliest": 2032,
+      "latest": 2072,
+      "chance": 0.18,
+      "needs": [
+        "protest",
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "The Fifth Republic dates from 1958 and in 2028 will have outlasted the Third; France Insoumise wants a constituent assembly to replace it.",
+      "sources": [
+        59,
+        10
+      ]
+    },
+    {
+      "id": "FRA:chlordecone",
+      "title": "Compensation for chlordecone",
+      "kind": "health",
+      "tone": "good",
+      "headline": "The State agreed to compensate the people of Martinique and Guadeloupe exposed to chlordecone",
+      "aside": "The law came long after the ban and longer after the first warnings. Most of the workers who had handled the powder did not live to read it.",
+      "earliest": 2030,
+      "latest": 2058,
+      "chance": 0.35,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The insecticide was used on banana plantations from 1972 to 1993; a parliamentary inquiry found that more than 90 percent of Martinicans had been exposed.",
+      "sources": [
+        60
+      ]
+    },
+    {
+      "id": "FRA:nc-independence",
+      "title": "New Caledonia votes for independence",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "New Caledonia voted for independence in association with France",
+      "aside": "The nickel, the currency and the university exchange scheme were settled in an afternoon; the rugby and football teams took three years.",
+      "earliest": 2050,
+      "latest": 2096,
+      "chance": 0.2,
+      "needs": [
+        "democracy",
+        "peace"
+      ],
+      "stops": [],
+      "settles": ["FRA:new-caledonia"],
+      "today": "Voters refused independence by 56.7 percent in 2018 and 53.3 percent in 2020; the 2021 vote was boycotted by the independence parties.",
+      "sources": [
+        36,
+        44
+      ]
+    },
+    {
+      "id": "FRA:breton",
+      "title": "Breton speakers increase",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The Breton language gained speakers for the first time since counting began",
+      "aside": "Linguists credited the bilingual schools. The schools credited the grandmothers, who had been told as children to keep quiet.",
+      "earliest": 2060,
+      "latest": 2097,
+      "chance": 0.18,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Breton had more than a million speakers around 1950 and 107,000 in 2024.",
+      "sources": [
+        61
+      ]
+    },
+    {
+      "id": "FRA:normandy-wine",
+      "title": "Normandy gets a wine appellation",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Normandy obtained its first controlled appellation for a wine",
+      "aside": "The cider makers, who had had theirs for generations, filed a complaint. The file remains open in Caen.",
+      "earliest": 2055,
+      "latest": 2085,
+      "chance": 0.45,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Hotter summers raise the sugar and lower the acidity of southern grapes and cut yields, while a milder climate lets vineyards move north.",
+      "sources": [
+        62
+      ]
+    },
+    {
+      "id": "FRA:spring-bac",
+      "title": "The baccalauréat moves to spring",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The baccalauréat was moved to April for good after June exam halls passed forty degrees",
+      "aside": "The philosophy question that spring was whether one can get used to anything. The marks were average.",
+      "earliest": 2052,
+      "latest": 2086,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "June 2026 brought the hottest day on record, a national average of 29.8 degrees; the State now plans for 4 degrees of warming in France by 2100.",
+      "sources": [
+        43,
+        53
+      ]
+    },
+    {
+      "id": "FRA:messmer-fleet",
+      "title": "The last reactor of the first fleet stops",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The last reactor of the Messmer plan was switched off",
+      "aside": "It had been due to retire at forty and was given a party at eighty, with the same control-room chairs.",
+      "earliest": 2062,
+      "latest": 2090,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "France runs 56 older reactors built from the plan launched in the 1970s; EDF is extending their life from 40 to 50 years and beyond.",
+      "sources": [
+        63
+      ]
+    },
+    {
+      "id": "FRA:camargue",
+      "title": "The sea takes part of the Camargue",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The State stopped repairing the southern dykes of the Camargue and let the sea come in",
+      "aside": "The bulls and the horses were moved north in good order. The flamingos had left the year before, without consulting anyone.",
+      "earliest": 2068,
+      "latest": 2099,
+      "chance": 0.42,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "The delta is held by sea dykes and still floods; projections give at least one metre of sea level rise on French coasts by 2100.",
+      "sources": [
+        64,
+        62
+      ]
+    },
+    {
+      "id": "FRA:mer-de-glace",
+      "title": "The end of the Mer de Glace",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Glaciologists declared the Mer de Glace a dead glacier",
+      "aside": "The mountain railway to Montenvers still runs and still sells the old postcard.",
+      "earliest": 2072,
+      "latest": 2100,
+      "chance": 0.35,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "The largest French glacier, once easily visible from Chamonix, can now barely be seen from below.",
+      "sources": [
+        65,
+        62
+      ]
+    },
+    {
+      "id": "FRA:budget-surplus",
+      "title": "A budget without a deficit",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "France closed its accounts in surplus, and the finance ministry asked for a recount",
+      "aside": "The recount confirmed it. No form existed for the event and one had to be printed.",
+      "earliest": 2062,
+      "latest": 2098,
+      "chance": 0.12,
+      "needs": [
+        "boom"
+      ],
+      "stops": [
+        "debt",
+        "war"
+      ],
+      "today": "The deficit is 5.4 percent of GDP in 2026 and the budget voted in December aims at 5 percent in 2027.",
+      "sources": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "French parliament passes 2027 budget as no-confidence measures fail",
+      "publisher": "The Local",
+      "url": "https://www.thelocal.fr/20261219/french-parliament-passes-2027-budget-as-no-confidence-measures-fail",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Lecornu governments",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lecornu_governments",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "2027 French presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2027_French_presidential_election",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "National Assembly (France)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Assembly_(France)",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "National Rally",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Rally",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Opinion polling for the 2027 French presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_French_presidential_election",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Renaissance (French political party)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Renaissance_(French_political_party)",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "2026 French Senate election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_French_Senate_election",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "The Republicans (France)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Republicans_(France)",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Socialist Party (France)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Socialist_Party_(France)",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "La France Insoumise",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/La_France_Insoumise",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "General Confederation of Labour (France)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/General_Confederation_of_Labour_(France)",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "2026 French civil unrest",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_French_civil_unrest",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "French Democratic Confederation of Labour",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/French_Democratic_Confederation_of_Labour",
+      "date": "2026-06-08"
+    },
+    {
+      "title": "Yellow vests protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yellow_vests_protests",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Alliance Police Nationale",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alliance_Police_Nationale",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Nahel Merzouk riots",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nahel_Merzouk_riots",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "French Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/French_Armed_Forces",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "France announces nightly curfews 'for as long as necessary’ in Paris and other cities",
+      "publisher": "NPR / AP",
+      "url": "https://www.kuow.org/npr-news/2026-10-20/france-announces-nightly-curfews-for-as-long-as-necessary-in-paris-and-other-cities",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Algiers putsch of 1961",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Algiers_putsch_of_1961",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Jeune Garde Antifasciste",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jeune_Garde_Antifasciste",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Killing of Quentin Deranque",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Killing_of_Quentin_Deranque",
+      "date": "2026-11-15"
+    },
+    {
+      "title": "Groupe Union Défense",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Groupe_Union_D%C3%A9fense",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Compte rendu n° 72, commission de la défense nationale : audition de la DRSD et de la DGSI",
+      "publisher": "Assemblée nationale",
+      "url": "https://questions.assemblee-nationale.fr/dyn/opendata/CRCANR5L17S2026PO59046N072.html",
+      "date": "2026-06-03"
+    },
+    {
+      "title": "November 2015 Paris attacks",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/November_2015_Paris_attacks",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Grand Mosque of Paris",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Grand_Mosque_of_Paris",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "En 2025, les actes antisémites se maintiennent à un niveau très élevé et les actes antimusulmans sont en forte hausse",
+      "publisher": "Maire-info",
+      "url": "https://www.maire-info.com/imprimer2.php?param=30832",
+      "date": "2026-05-29"
+    },
+    {
+      "title": "DZ Mafia Denies Threatening French Mayor, Arson Attack on Influencer",
+      "publisher": "OCCRP",
+      "url": "https://www.occrp.org/en/news/dz-mafia-denies-threatening-french-mayor-arson-attack-on-influencer",
+      "date": "2026-07-29"
+    },
+    {
+      "title": "Organized crime in France",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Organized_crime_in_France",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Les maires de grandes villes inquiets du retard pris dans la lutte contre le narcotrafic",
+      "publisher": "Banque des Territoires (Localtis)",
+      "url": "https://www.banquedesterritoires.fr/les-maires-de-grandes-villes-inquiets-du-retard-pris-dans-la-lutte-contre-le-narcotrafic",
+      "date": "2026-06-02"
+    },
+    {
+      "title": "Femu a Corsica",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Femu_a_Corsica",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Autonomie de la Corse : le projet de loi adopté en première lecture, mais les incertitudes demeurent sur son avenir",
+      "publisher": "Maire-info",
+      "url": "https://www.maire-info.com/imprimer2.php?param=30919",
+      "date": "2026-06-24"
+    },
+    {
+      "title": "Compte rendu intégral de la séance du 26 octobre 2026",
+      "publisher": "Sénat",
+      "url": "https://www.senat.fr/cra/s20261026/s20261026.pdf",
+      "date": "2026-10-26"
+    },
+    {
+      "title": "National Liberation Front of Corsica",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Liberation_Front_of_Corsica",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Corsica",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Corsica",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Kanak and Socialist National Liberation Front",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kanak_and_Socialist_National_Liberation_Front",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "New Caledonia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/New_Caledonia",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Les enseignements des provinciales 2026",
+      "publisher": "Les Nouvelles Calédoniennes",
+      "url": "https://www.lnc.nc/article/les-enseignements-des-provinciales-2026",
+      "date": "2026-06-29"
+    },
+    {
+      "title": "Provinciales en Nouvelle-Calédonie : Les Loyalistes et l’Éveil océanien trouvent un « accord de gouvernance »",
+      "publisher": "Outremers 360",
+      "url": "https://outremers360.com/bassin-pacifique-appli/provinciales-en-nouvelle-caledonie-les-loyalistes-et-leveil-oceanien-trouvent-un-accord-de-gouvernance",
+      "date": "2026-07-09"
+    },
+    {
+      "title": "2023 French pension reform strikes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2023_French_pension_reform_strikes",
+      "date": "2026-10-23"
+    },
+    {
+      "title": "2024 French legislative election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_French_legislative_election",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "2005 French riots",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2005_French_riots",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Islam in France",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Islam_in_France",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "2026 in France",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_France",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2024 New Caledonia unrest",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_New_Caledonia_unrest",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Bougival Accord",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bougival_Accord",
+      "date": "2026-07-05"
+    },
+    {
+      "title": "2030 Winter Olympics",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2030_Winter_Olympics",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Turin–Lyon high-speed railway",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Turin%E2%80%93Lyon_high-speed_railway",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "France national rugby union team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/France_national_rugby_union_team",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "2027 Rugby World Cup",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2027_Rugby_World_Cup",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "The EDF Board of Directors authorises the final investment decision for the first 6 reactors of the EPR2 programme",
+      "publisher": "EDF",
+      "url": "https://www.edf.fr/en/the-edf-group/dedicated-sections/journalists/all-press-releases/the-edf-board-of-directors-authorises-the-final-investment-decision-for-the-first-6-reactors-of-the-epr2-programme-and-the-launch-of-studies-for-8-additional-reactors",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Flamanville Nuclear Power Plant",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Flamanville_Nuclear_Power_Plant",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Les stations de montagne face au changement climatique",
+      "publisher": "Cour des comptes",
+      "url": "https://www.ccomptes.fr/fr/publications/les-stations-de-montagne-face-au-changement-climatique",
+      "date": "2024-02-06"
+    },
+    {
+      "title": "Dossier de presse : trajectoire de réchauffement de référence pour l’adaptation (TRACC)",
+      "publisher": "Ministère de la Transition écologique",
+      "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/27012026_DP_TRACC.pdf",
+      "date": "2026-01-27"
+    },
+    {
+      "title": "Cigéo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cig%C3%A9o",
+      "date": "2026-08-23"
+    },
+    {
+      "title": "ITER",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/ITER",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Tour de France",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tour_de_France",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Évolutions et perspectives des retraites en France, synthèse du rapport annuel, juin 2026",
+      "publisher": "Conseil d’orientation des retraites",
+      "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/Synth%C3%A8se_RA_2026.pdf",
+      "date": "2026-06"
+    },
+    {
+      "title": "Projections de population à l’horizon 2070 (Insee Première 2108)",
+      "publisher": "Insee",
+      "url": "https://www.insee.fr/fr/statistiques/9004289",
+      "date": "2026-06-08"
+    },
+    {
+      "title": "French Fifth Republic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/French_Fifth_Republic",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Martinique",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Martinique",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Breton language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Breton_language",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Climate change in France",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Climate_change_in_France",
+      "date": "2025-12-28"
+    },
+    {
+      "title": "Nuclear power in France",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nuclear_power_in_France",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Camargue",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Camargue",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Mer de Glace",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mer_de_Glace",
+      "date": "2026-07-10"
+    },
+    {
+      "title": "Algérie : l’ambassadeur de France retourne sur place et « reprendra ses activités », annonce Paris",
+      "publisher": "RFI / allAfrica",
+      "url": "https://fr.allafrica.com/stories/202605080177.html",
+      "date": "2026-05-08"
+    },
+    {
+      "title": "Mayotte",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mayotte",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "The Ecologists",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Ecologists",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Murder of Samuel Paty",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Murder_of_Samuel_Paty",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Killing of Aboubakar Cissé",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Killing_of_Aboubakar_Ciss%C3%A9",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Claude Érignac",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Claude_%C3%89rignac",
+      "date": "2026-09-30"
+    },
+    {
+      "title": "2020s French farmers’ protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_French_farmers%27_protests",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Mohamed Amra",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mohamed_Amra",
+      "date": "2026-10-31"
+    },
+    {
+      "title": "Attentat de Trappes et La Verrière",
+      "publisher": "Wikipédia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Attentat_de_Trappes_et_La_Verri%C3%A8re",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "DZ Mafia",
+      "publisher": "Wikipédia (French)",
+      "url": "https://fr.wikipedia.org/wiki/DZ_Mafia",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Front de libération nationale corse",
+      "publisher": "Wikipédia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Front_de_lib%C3%A9ration_nationale_corse",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Nouvelle-Calédonie : l’élargissement du corps électoral aux « natifs » définitivement adopté",
+      "publisher": "LCP",
+      "url": "https://lcp.fr/actualites/nouvelle-caledonie-l-elargissement-du-corps-electoral-aux-natifs-definitivement-adoptee",
+      "date": "2026-05-20"
+    },
+    {
+      "title": "Élections provinciales néo-calédoniennes de 2026",
+      "publisher": "Wikipédia (French)",
+      "url": "https://fr.wikipedia.org/wiki/%C3%89lections_provinciales_n%C3%A9o-cal%C3%A9doniennes_de_2026",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Fédération nationale des syndicats d’exploitants agricoles",
+      "publisher": "Wikipédia (French)",
+      "url": "https://fr.wikipedia.org/wiki/F%C3%A9d%C3%A9ration_nationale_des_syndicats_d%27exploitants_agricoles",
+      "date": "2026-10-16"
+    },
+    {
+      "title": "Coordination rurale",
+      "publisher": "Wikipédia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Coordination_rurale",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Loi visant à sortir la France du piège du narcotrafic",
+      "publisher": "Wikipédia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Loi_visant_%C3%A0_sortir_la_France_du_pi%C3%A8ge_du_narcotrafic",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Attaques d’avril 2025 contre des prisons françaises",
+      "publisher": "Wikipédia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Attaques_d%27avril_2025_contre_des_prisons_fran%C3%A7aises",
+      "date": "2026-10-04"
+    },
+    {
+      "title": "Immigration to France",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Immigration_to_France",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2026 French municipal elections",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_French_municipal_elections",
+      "date": "2026-12-03"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Socialists: they no longer “hold the balance” on censure. In December 2026 they tabled their own motion and the National Rally’s abstention saved the government; both statuses rewritten.",
+      "Three blocs: the Socialists were on the side of the centre and the Republicans, said to close ranks at run-offs. In 2024 it was left-wing and centrist candidates who withdrew. Sides are now the National Rally, the centre and Republicans, and the parties of the left, with new playbooks. Immigration, absent, is named.",
+      "Corsica: the State was grouped with the Republicans against autonomy, although the bill was the government’s. The opponents in parliament (Republicans and National Rally) are now a side of their own. Trend from rising to steady, since fewer attacks were found claimed after 2023.",
+      "Trappes and La Verrière: the shooting was on 23 October 2026, not the 22nd; a source on the case added.",
+      "Added the Ecologists (38 deputies, also in the blocs) and the farmers’ unions, with the motorway blockades of 2024.",
+      "Policing: pupils maimed in autumn 2026, the inquiries and the UN and Amnesty criticism were missing. The start date of 1983 had no source.",
+      "Added precedents a citizen would name first: Samuel Paty, Aboubakar Cissé, the prefect Érignac, the Incarville ambush, the attacks on prisons and the murder of Mehdi Kessaci. A trigger that treated the killing of a prison officer as new was changed.",
+      "Cost of living: liability for damage was written as imposed; it is a bill. Curfews and bans on marches replace it. “Worst riots in years” replaced by arrests; trend from rising to steady, since marches fell from about 575,000 people on 5 November to 73,000 on 19 December.",
+      "Lyon death: thirteen people are accused, not eleven arrested, and it followed a brawl between two groups. The start date of the antifascist groups was only that of the Jeune Garde; the 800 in black were in Lyon alone; “its members found other groups” (GUD) had no source.",
+      "New Caledonia: the Matignon agreements came later in 1988, not “within weeks”; the FLNKS aim on the electoral roll was in its opponents’ words; its seats (19 of 54) and the roll law of May 2026 added.",
+      "FLNC: “mostly empty buildings, unchanged since the 1970s” played the violence down. A source now supports the inquiry of 2026 and the rejection of the bill; three attacks of January 2025 added.",
+      "Yellow vests: “back on the roundabouts” had no source. Marseille’s 49 deaths of 2023 are the city’s total. Tourism: the figure of 102 million visitors had no source and is gone.",
+      "Ski resorts: the Court of Auditors says all will be affected by 2050 to some degree, not nearly all. Normandy wine: “studies expect” reduced to what the page says.",
+      "Chances: riots with a state of emergency 0.50 to 0.35 (declared in 2005, not in 2023), Corsica in the constitution 0.35 to 0.30, French Tour winner 0.75 to 0.70, Normandy wine 0.50 to 0.45. Asides rewritten: New Caledonia, riots, pensions."
+    ],
+    "unconfirmed": [
+      "Web search was not available for this check (its shared limit was reached). Events of 2026 were followed through the cited pages, French and English Wikipedia and sites opened directly, so something may be missing.",
+      "Bill 691: only the Senate vote of 20 November 2026 was found; the file treats it as not yet law.",
+      "The Corsica bill after the Senate vote of 26 October 2026, and talks on New Caledonia since the pact of July: nothing found.",
+      "A national count of drug killings for 2025 or 2026, and any attack claimed by the FLNC in 2026: nothing found.",
+      "The autumn of 2026 rests mostly on one Wikipedia article that is still being edited; its counts are those of the ministries, and unions give two to three times more marchers.",
+      "The attacker of Aboubakar Cissé: the page gives a psychiatric report, not a final court decision. Charges in Lyon and Trappes are not yet judged.",
+      "From general knowledge, without a source: where each party is strongest, body cameras as a restraint, the habit of the CFDT to settle before the CGT.",
+      "Weights, arms, shares, playbooks, tilt and chances are judgements. “The National Rally governs” (0.50 by 2037) rests on polls in which it leads the first round and is level or ahead in the run-offs read.",
+      "Opened all at once, some sources time out (mostly Wikipedia and the pensions council); opened one by one, all 85 answer."
+    ]
+  }
+}

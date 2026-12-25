@@ -1,0 +1,64 @@
+---
+import middleFile from '../../data/century/middle.json'
+import file from '../../data/century/weights.json'
+import { behind, type Middle } from '../../model/century/middle-file.ts'
+import { lifeScore } from './hinges-case.ts'
+import { rests, type Weights } from '../../model/century/weights-file.ts'
+
+/** What the end of a century rests on: for each outcome, the groups of chances that make futures differ most, over all futures and beside it over those whose record reaches 2100. One without the other misleads: the few futures that stop lie so far from the rest that they set most of the first answer. */
+const weights = file as Weights, middle = middleFile as unknown as Middle
+const outcomes = [
+  { id: 'living', title: 'Life score' }, { id: 'income', title: 'Income a person' }, { id: 'people', title: 'People' }, { id: 'warming', title: 'Warming' },
+] as const
+const sets = [{ id: 'outcomes', title: 'All futures' }, { id: 'lasting', title: 'Futures that reach 2100' }] as const
+/** Groups whose share lies below this are counted in one line. */
+const least = 0.05
+const percent = (value: number): number => Math.round(100 * Math.min(1, value))
+const shown = outcomes.map((outcome) => ({ ...outcome, sides: sets.map((set) => { const all = [...weights[set.id][outcome.id]].sort((a, b) => b.share - a.share), rows = all.filter((entry) => entry.share >= least); return { title: set.title, rows: rows, rest: all.length - rows.length } }) }))
+/** How many stop, what stops them, and who gave the chance of an escape: from the larger set of futures, as everywhere on the site. */
+const { futures, stops, voices } = middle, stopped = (100 * (1 - behind({ middle: middle, year: 2100 }) / futures)).toFixed(1).replace('.0', '')
+const names: Partial<Record<keyof NonNullable<typeof stops>, string>> = { escape: 'an AI that escaped control', made: 'an epidemic made by people', nuclear: 'a nuclear war', pandemics: 'a natural epidemic', hazards: 'a disaster' }
+const ended = Object.entries(stops ?? {}).sort(([, a], [, b]) => b - a), ends = ended.reduce((sum, [, count]) => sum + count, 0)
+const causes = ended.map(([kind, count], k) => `${names[kind as keyof typeof names] ?? kind} in ${percent(count / ends)}%${k === 0 ? ' of them' : ''}`)
+---
+
+<section class="weights">
+  <h2>What the end of a century rests on</h2>
+  <p class="said">{rests({ weights: weights, id: 'living', name: 'the life score' })}</p>
+  <p class="grey small">Share of the differences between futures in 2100 that would remain if all but this were known · line: 90% range · {weights.futures.toLocaleString('en-US')} futures · shares overlap, so they can add to more than 100%</p>
+  <p class="grey small">{lifeScore.replace('The dead are not counted.', 'Here everyone killed in the century counts as 0.')}</p>
+  {[shown.slice(0, 1), shown.slice(1)].map((some, k) => { const panels = some.map((outcome) => <div class="panels">
+    {outcome.sides.map((side) => (
+      <figure>
+        <figcaption>{outcome.title}<small class="grey">{side.title}</small></figcaption>
+        <ol>
+          {side.rows.map((entry) => (
+            <li title={`${entry.name}: ${percent(entry.share)}%, between ${percent(entry.low)}% and ${percent(entry.high)}%`}>
+              <span class="name">{entry.name}</span>
+              <span class="scale" aria-hidden="true"><i class="bar" style={`width:${percent(entry.share)}%`} /><i class="range" style={`left:${percent(entry.low)}%;width:${percent(entry.high) - percent(entry.low)}%`} /></span>
+              <b class="figures">{percent(entry.share)}%</b>
+            </li>
+          ))}
+        </ol>
+        {side.rest > 0 && <p class="grey small">{side.rest} others under {percent(least)}% each</p>}
+      </figure>
+    ))}
+  </div>); return k === 0 ? <>{panels}<p class="note">In {stopped}% of futures the record stops before 2100{causes.length > 0 && <>: {new Intl.ListFormat('en-GB').format(causes)}</>}. They are few and lie far from the rest, so they set much of the first picture.{voices && <> No record holds an AI that escaped. Its chance is a reading by Claude in {percent(voices.readings.futures / futures)}% of futures, and the answer of a panel of forecasters in the others.</>}</p></> : <details class="fold"><summary>The same for income, people and warming</summary>{panels}</details> })}
+</section>
+
+<style>
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; margin-top: 1.2rem; }
+  .said { max-width: 56rem; margin: .5rem 0 .6rem; font-size: 1.12rem; line-height: 1.4; text-wrap: pretty; }
+  .note { max-width: 56rem; margin: 1.2rem 0 0; line-height: 1.45; text-wrap: pretty; }
+  figure { margin: 0; min-width: 0; }
+  figcaption { padding-bottom: .3rem; font-size: 1.12rem; font-weight: 700; }
+  figcaption small { margin-left: .6rem; font-size: 1rem; font-weight: 400; }
+  li { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr) 2.8rem; column-gap: .8rem; align-items: center; min-height: 2rem; border-top: 1px solid var(--hair, #dcdcd6); line-height: 1.2; }
+  .scale { position: relative; align-self: stretch; border-left: 1px solid #111; }
+  .bar { position: absolute; left: 0; top: 50%; height: .8rem; margin-top: -.4rem; background: var(--engine, #2f6fbf); }
+  .range { position: absolute; top: 50%; height: 0; border-top: 2px solid #111; box-shadow: 0 0 0 1px #fff; }
+  b { font-weight: 400; text-align: right; }
+  figure > p { margin: 0; padding-top: .4rem; border-top: 1px solid var(--hair, #dcdcd6); }
+  @media (max-width: 1100px) { li { grid-template-columns: 11rem minmax(0, 1fr) 2.8rem; } }
+  @media (max-width: 800px) { .panels { grid-template-columns: minmax(0, 1fr); } li { grid-template-columns: 9.5rem minmax(0, 1fr) 2.6rem; padding: .25rem 0; } }
+</style>

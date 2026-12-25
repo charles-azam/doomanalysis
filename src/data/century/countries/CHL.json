@@ -1,0 +1,2415 @@
+{
+ "iso3": "CHL",
+ "name": "Chile",
+ "asOf": "2026-12-23",
+ "summary": "Chile is a stable, middle-to-high-income democracy that has spent seven years arguing about its model without replacing it: a revolt in 2019, two rejected constitutions, a left-wing president and, since March 2026, the most right-wing one since 1990. José Antonio Kast has lost most of his support within nine months, amid recession, cuts and protest. Courts, the central bank and prosecutors work; the army obeys. The open wounds are the land conflict in the Mapuche south, organised crime that arrived within a decade, and water, now fouled by a copper mine above the capital.",
+ "government": {
+  "system": "Unitary presidential republic. The president serves four years without immediate re-election; Congress has 155 deputies and 50 senators, and constitutional changes need four-sevenths of each chamber. Voting is compulsory.",
+  "since": 2026,
+  "lastElection": 2025,
+  "nextElection": 2029,
+  "everyYears": 4,
+  "rules": "CHL:republicans"
+ },
+ "blocs": [
+  {
+   "actor": "CHL:chile-vamos",
+   "share": 0.213,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "CHL:centre-left",
+   "share": 0.213,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "CHL:republicans",
+   "share": 0.2,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "CHL:frente-amplio",
+   "share": 0.11,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "CHL:pdg",
+   "share": 0.09,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "CHL:communists",
+   "share": 0.071,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "CHL:libertarians",
+   "share": 0.052,
+   "year": 2025,
+   "source": 0
+  }
+ ],
+ "actors": [
+  {
+   "id": "CHL:government",
+   "name": "Presidency and national government (La Moneda)",
+   "short": "National government",
+   "kind": "institution",
+   "base": "The central state in Santiago, elected by the whole country for one four-year term without immediate re-election.",
+   "aim": "Cut spending and company tax, expel irregular migrants, harden public order and bring investment back.",
+   "status": "José Antonio Kast has been president since 11 March 2026. Cadem put his approval at 21% on 20 December, with the economy in recession and unemployment at 10%. He has no majority of his own in Congress.",
+   "since": null,
+   "weight": 9,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "CHL:republicans",
+   "name": "Republican Party",
+   "short": "Republicans",
+   "kind": "party",
+   "base": "Conservative voters who moved right of the traditional parties, first over crime and migration.",
+   "aim": "A smaller state, tougher borders and police powers, conservative family policy.",
+   "status": "Largest single party in the Chamber. The president founded it in 2019 and left it on the day he took office.",
+   "since": 2019,
+   "weight": 8,
+   "arms": 0,
+   "size": {
+    "value": 31,
+    "unit": "seats in the Chamber of Deputies (of 155)",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    0,
+    38,
+    2
+   ]
+  },
+  {
+   "id": "CHL:chile-vamos",
+   "name": "Traditional right: UDI, National Renewal and Evópoli",
+   "short": "Traditional right",
+   "kind": "party",
+   "base": "Business, farmers, the eastern districts of Santiago and many mayors and regions.",
+   "aim": "Low taxes, private initiative and public order, within existing institutions.",
+   "status": "In the cabinet beside the Republicans, and often critical: its leaders chair both chambers and have called the government short on politics and late on jobs.",
+   "since": null,
+   "weight": 7,
+   "arms": 0,
+   "size": {
+    "value": 33,
+    "unit": "seats in the Chamber of Deputies (of 155)",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    0,
+    1,
+    31,
+    3,
+    73
+   ]
+  },
+  {
+   "id": "CHL:libertarians",
+   "name": "National Libertarian Party (PNL)",
+   "short": "National Libertarians",
+   "kind": "party",
+   "base": "Voters to the right of the Republicans, who reproached that party for backing the constitutional draft of 2023.",
+   "aim": "Far fewer ministries, tighter migration rules, wider rights to own guns and general pardons.",
+   "status": "Outside the cabinet. It has reminded ministers that it is not the government, and boasts that they dance to its tune. Its leader Johannes Kaiser took 13.9% of the first round in 2025. The press calls it far-right; it calls itself right-wing.",
+   "since": 2024,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 8,
+    "unit": "seats in the Chamber of Deputies (of 155)",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    78,
+    79,
+    80,
+    0
+   ]
+  },
+  {
+   "id": "CHL:pdg",
+   "name": "Party of the People (Partido de la Gente)",
+   "short": "Party of the People",
+   "kind": "party",
+   "base": "Voters who trust neither left nor right and feel unheard by both.",
+   "aim": "Relief for consumers and debtors, fewer privileges for politicians, no alliance with either bloc.",
+   "status": "Its candidate took 19.7% of the first round in 2025. Its deputies can decide a vote in the Chamber: in July 2026 they set conditions for backing the government’s reconstruction bill.",
+   "since": 2019,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 14,
+    "unit": "seats in the Chamber of Deputies (of 155)",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    0,
+    37,
+    80
+   ]
+  },
+  {
+   "id": "CHL:frente-amplio",
+   "name": "Frente Amplio (Broad Front)",
+   "short": "Broad Front",
+   "kind": "party",
+   "base": "Graduates, students and younger city voters.",
+   "aim": "A welfare state, a new constitution, feminism and environmental limits on extraction.",
+   "status": "Governed until March 2026 with Gabriel Boric as president; now in opposition, sharing the left with older parties.",
+   "since": 2024,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 17,
+    "unit": "seats in the Chamber of Deputies (of 155)",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    40,
+    0
+   ]
+  },
+  {
+   "id": "CHL:communists",
+   "name": "Communist Party of Chile",
+   "short": "Communists",
+   "kind": "party",
+   "base": "Union members, teachers and working-class communes of Santiago.",
+   "aim": "Stronger unions, public pensions and services, and an end to the constitution of 1980.",
+   "status": "Its candidate, Jeannette Jara, won 41.8% in the presidential run-off of December 2025. In opposition.",
+   "since": 1912,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 11,
+    "unit": "seats in the Chamber of Deputies (of 155)",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    39,
+    0
+   ]
+  },
+  {
+   "id": "CHL:centre-left",
+   "name": "Socialists, PPD, Radicals, Liberals and Christian Democrats",
+   "short": "Centre-left parties",
+   "kind": "party",
+   "base": "The voters and officials of the coalitions that governed for most of the years after 1990.",
+   "aim": "Gradual social reform, a regulated market and agreements across the aisle.",
+   "status": "In opposition. Former president Bachelet says the left still owes answers on inequality and insecurity; part of the opposition votes with the government on migration.",
+   "since": null,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 33,
+    "unit": "seats in the Chamber of Deputies (of 155)",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    0,
+    36,
+    31,
+    41
+   ]
+  },
+  {
+   "id": "CHL:cut",
+   "name": "Workers’ United Center (CUT)",
+   "short": "CUT unions",
+   "kind": "union or business",
+   "base": "Unionised workers, above all in the public sector.",
+   "aim": "Defend wages, public jobs and services against the cuts, and stop hourly contracts.",
+   "status": "Marched across the country on 18 November 2026 in defence of public services, a day after banging pots with the students and the feminist coordination 8M. Led since May 2025 by the Socialist José Manuel Díaz.",
+   "since": 1988,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    24,
+    16,
+    22
+   ]
+  },
+  {
+   "id": "CHL:confech",
+   "name": "Confederation of Chilean Students (Confech)",
+   "short": "Student federations",
+   "kind": "movement",
+   "base": "The elected student federations of the universities.",
+   "aim": "Stop cuts to education and widen free public university.",
+   "status": "Opened the wave of protest against the 2027 budget with a march on 1 October 2026, which ended in clashes with the police.",
+   "since": 1984,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    25,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "CHL:cpc",
+   "name": "Confederation of Production and Commerce (CPC)",
+   "short": "Employers’ confederation",
+   "kind": "union or business",
+   "base": "The employers’ associations of trade, farming, mining, industry, construction and banking.",
+   "aim": "Lower company tax, faster permits and flexible contracts.",
+   "status": "Six associations under one roof. It publicly asked Anglo American to repair the damage to the Mapocho in December 2026.",
+   "since": 1935,
+   "weight": 7,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    26,
+    27
+   ]
+  },
+  {
+   "id": "CHL:anglo",
+   "name": "Anglo American Sur, operator of Los Bronces",
+   "short": "Anglo American",
+   "kind": "union or business",
+   "base": "The shareholders of a London-listed group; its mine lies in the mountains above Santiago.",
+   "aim": "Reopen and keep the mine and its permit.",
+   "status": "Los Bronces was ordered shut for ten days on 19 December 2026, after a fourth spill into a tributary of the Mapocho. The regulator has brought charges; the group’s chief executive apologised and was summoned by prosecutors as a suspect.",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    29,
+    28
+   ]
+  },
+  {
+   "id": "CHL:modatima",
+   "name": "Movement for the Defence of Water, Land and the Environment (Modatima)",
+   "short": "Modatima",
+   "kind": "movement",
+   "base": "Farm families, workers and residents of the dry province of Petorca, with branches in four other regions.",
+   "aim": "Water as a public good, and an end to the private water rights of the 1981 code.",
+   "status": "Its former spokesman Rodrigo Mundaca has governed the Valparaíso region since 2021.",
+   "since": 2010,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    85,
+    59
+   ]
+  },
+  {
+   "id": "CHL:carabineros",
+   "name": "Carabineros de Chile",
+   "short": "Carabineros",
+   "kind": "institution",
+   "base": "The uniformed national police, present in every commune.",
+   "aim": "Public order, with wider legal protection for the use of force.",
+   "status": "Under the Ministry of Public Security. Congress passed rules on the use of force in October 2026; teachers and students accused it of brutality at the march of 1 October.",
+   "since": 1927,
+   "weight": 6,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    44,
+    4,
+    17
+   ]
+  },
+  {
+   "id": "CHL:armed-forces",
+   "name": "Chilean Armed Forces",
+   "short": "Armed forces",
+   "kind": "army",
+   "base": "Army, navy and air force, commanded by the elected president.",
+   "aim": "External defence, and the missions the government gives them at home.",
+   "status": "Patrol the southern emergency zone and dig and guard the northern border. Under elected presidents since 1990.",
+   "since": 1810,
+   "weight": 6,
+   "arms": 5,
+   "size": null,
+   "sources": [
+    42,
+    4,
+    32,
+    48
+   ]
+  },
+  {
+   "id": "CHL:multigremial",
+   "name": "Multigremial de La Araucanía",
+   "short": "Araucanía employers",
+   "kind": "union or business",
+   "base": "Farmers, hauliers, foresters and traders of La Araucanía.",
+   "aim": "Keep the soldiers on the roads and dismantle the armed groups.",
+   "status": "Counts attacks every month: 15 from January to July 2026, 58% fewer than a year before. The security minister speaks of a fall of about a quarter.",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    11,
+    13
+   ]
+  },
+  {
+   "id": "CHL:cam",
+   "name": "Coordinadora Arauco-Malleco (CAM)",
+   "short": "CAM",
+   "kind": "armed group",
+   "base": "Says it fights for the Mapuche communities in conflict with forestry companies.",
+   "aim": "An autonomous Mapuche nation on the land it calls Wallmapu, without forestry companies.",
+   "status": "Weakened. Its leader Héctor Llaitul was sentenced to 23 years in prison in May 2024, and other members have been jailed.",
+   "since": 1998,
+   "weight": 3,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "CHL:rml",
+   "name": "Resistencia Mapuche Lafkenche (RML)",
+   "short": "Lafkenche resistance",
+   "kind": "armed group",
+   "base": "Says it acts for Mapuche communities on the coast of Arauco province.",
+   "aim": "Drive forestry and estates off claimed land and free its prisoners.",
+   "status": "Six of its members were arrested between January and July 2026, and the government says it carried out no attack in that time. The press ties its leader to the attack of 2022 on the Grollmus mill, for which eighteen people were convicted in September; eleven of them went on hunger strike.",
+   "since": null,
+   "weight": 3,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    11,
+    10,
+    7,
+    82
+   ]
+  },
+  {
+   "id": "CHL:wam",
+   "name": "Weichán Auka Mapu (WAM)",
+   "short": "Weichán Auka Mapu",
+   "kind": "armed group",
+   "base": "Says it fights for the Mapuche communities that resist forestry firms and large estates; it broke away from the CAM.",
+   "aim": "Full autonomy for the Mapuche people, by arson and sabotage against forestry firms and estates.",
+   "status": "Small and weakened. In December 2024 it admitted that people linked to it had taken part in killings and drug trafficking, and disowned them. The government says it carried out no attack from January to July 2026.",
+   "since": 2011,
+   "weight": 1,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    81,
+    82,
+    11
+   ]
+  },
+  {
+   "id": "CHL:conadi",
+   "name": "Mapuche councillors of the indigenous agency CONADI",
+   "short": "CONADI councillors",
+   "kind": "community organisation",
+   "base": "Indigenous members of the board of the state agency that buys and hands over claimed land.",
+   "aim": "Keep land restitution going by law and money, community by community.",
+   "status": "Warned in October 2026 that the cut of 23% proposed for the land fund in 2027 would sharpen the conflict; more than a thousand communities have open claims.",
+   "since": 1993,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    12,
+    8
+   ]
+  },
+  {
+   "id": "CHL:tren-aragua",
+   "name": "Tren de Aragua cells in Chile (Los Piratas, Los Shelby)",
+   "short": "Tren de Aragua cells",
+   "kind": "criminal group",
+   "base": "No one but itself: a Venezuelan prison gang with cells in northern and central Chile.",
+   "aim": "Income from extortion, kidnapping, trafficking of people and drugs.",
+   "status": "Hit by trials: six members of Los Piratas had sentences of 93 years in total confirmed in October 2026, and a money-laundering network was broken up in June. The state publishes no count of members.",
+   "since": null,
+   "weight": 3,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    45,
+    46,
+    4
+   ]
+  },
+  {
+   "id": "CHL:regions",
+   "name": "Elected regional governors",
+   "short": "Regional governors",
+   "kind": "regional government",
+   "base": "The sixteen regions. Each elects a governor, who shares power with a delegate named by the president.",
+   "aim": "More money and decisions in the regions, and a say over mines, water and ports.",
+   "status": "Opposed the budget for 2027, which they said cut 10 to 20% from each region. The governor of Magallanes speaks out on the Strait of Magellan and the Falklands route.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    52,
+    90,
+    43
+   ]
+  },
+  {
+   "id": "CHL:rapa-nui",
+   "name": "Council of Elders of Rapa Nui",
+   "short": "Council of Elders",
+   "kind": "community organisation",
+   "base": "Thirty-six members, one for each traditional family name of Easter Island.",
+   "aim": "Protect land, language and heritage, and gain more control over who comes and settles.",
+   "status": "Advises the authorities of an island that went months in 2026 without regular gas because ships could not unload.",
+   "since": null,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    56,
+    55,
+    54
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "CHL:south",
+   "title": "Land and self-rule in the Mapuche south",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "The state and the employers of the south",
+     "actors": [
+      "CHL:government",
+      "CHL:carabineros",
+      "CHL:armed-forces",
+      "CHL:multigremial"
+     ]
+    },
+    {
+     "name": "The armed groups that act in the name of the Mapuche cause",
+     "actors": [
+      "CHL:cam",
+      "CHL:rml",
+      "CHL:wam"
+     ]
+    },
+    {
+     "name": "Mapuche councillors who claim land by law",
+     "actors": [
+      "CHL:conadi"
+     ]
+    }
+   ],
+   "about": "Chile took the land south of the Biobío by force in the nineteenth century, and much of it is now forestry plantation. Communities claim it back through a state land fund; small armed groups burn trucks, machines and houses and have shot at police and workers. By an incomplete count, seven police, fifteen other civilians and fifteen people on the Mapuche side have been killed since 1997. Soldiers have patrolled the area under an emergency renewed since May 2022. Attacks have fallen within a year, by about a quarter according to the government and by more than half according to employers. The land claims remain, and the government proposed a smaller fund for them.",
+   "regions": [
+    "La Araucanía",
+    "Arauco province",
+    "Biobío province",
+    "Los Ríos"
+   ],
+   "since": 1997,
+   "rung": 3,
+   "trend": "easing",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2013,
+     "what": "A couple of landowners, Werner Luchsinger and Vivianne Mackay, died when their house in Vilcún was set on fire.",
+     "source": 7
+    },
+    {
+     "year": 2018,
+     "what": "Police shot the community member Camilo Catrillanca in the head; protests spread across the country and seven officers were convicted.",
+     "source": 7
+    },
+    {
+     "year": 2022,
+     "what": "An armed group destroyed the Grollmus mill in Contulmo; eighteen people were convicted in 2026 to a total of 1,055 years.",
+     "source": 10
+    },
+    {
+     "year": 2024,
+     "what": "Three carabineros were killed in an ambush in the Biobío region, on the anniversary of the force.",
+     "source": 83
+    },
+    {
+     "year": 2026,
+     "what": "The carabinero Marco Cosme was murdered in July on the coast of Valdivia, in Los Ríos, outside the emergency zone.",
+     "source": 11
+    }
+   ],
+   "triggers": [
+    "A death in custody or on hunger strike",
+    "A community member killed by police or soldiers",
+    "A massive eviction, or the land fund closed",
+    "A police officer or forestry worker killed"
+   ],
+   "restraints": [
+    "The great majority of claims go through the state agency, not through arms",
+    "Trials have put the leaders of the armed groups in prison",
+    "The Catholic bishop of Temuco presses the state to resolve the Mapuche question, not only to police it"
+   ],
+   "settlement": "A law recognises the Mapuche people, sets a calendar and a budget for the open land claims, and the soldiers go back to barracks.",
+   "rupture": "Prisoners die on hunger strike, the land fund closes, and young militants regroup in several provinces while landowners arm their own guards.",
+   "share": 0.24,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.45,
+      "bargain": 0.35,
+      "campaign": 0.2
+     },
+     "high": {
+      "repress": 0.75,
+      "bargain": 0.15,
+      "campaign": 0.1
+     },
+     "because": "Governments of left and right have renewed the emergency every few weeks since 2022; the current one keeps the soldiers and proposed a smaller land fund."
+    },
+    {
+     "side": 1,
+     "low": {
+      "arm": 0.3,
+      "fight": 0.3,
+      "split": 0.3,
+      "protest": 0.1
+     },
+     "high": {
+      "fight": 0.6,
+      "arm": 0.25,
+      "split": 0.15
+     },
+     "because": "The CAM and later groups have claimed arson against forestry firms for a generation, and WAM broke away because it refused any talks with the state."
+    },
+    {
+     "side": 2,
+     "low": {
+      "bargain": 0.7,
+      "campaign": 0.25,
+      "protest": 0.05
+     },
+     "high": {
+      "bargain": 0.4,
+      "campaign": 0.3,
+      "protest": 0.3
+     },
+     "because": "They argue over budgets and land purchases inside the state agency, and warn in public when the money is cut."
+    }
+   ],
+   "sources": [
+    7,
+    11,
+    10,
+    12,
+    13,
+    14,
+    4,
+    15,
+    8,
+    82,
+    81,
+    83
+   ]
+  },
+  {
+   "id": "CHL:street",
+   "title": "Who pays for the adjustment",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "The government, its party and the employers",
+     "actors": [
+      "CHL:government",
+      "CHL:republicans",
+      "CHL:cpc"
+     ]
+    },
+    {
+     "name": "Unions, students and the left",
+     "actors": [
+      "CHL:cut",
+      "CHL:confech",
+      "CHL:communists",
+      "CHL:frente-amplio"
+     ]
+    }
+   ],
+   "about": "The government raised fuel prices sharply in March, cut the budgets of ministries and lowered company tax while the economy shrank and unemployment reached 10%. Students, unions, teachers, health workers and lorry drivers stopped work or marched in the last months of 2026. The memory of October 2019, when a rise of 30 pesos in the metro fare set off months of riots and marches, weighs on every decision.",
+   "regions": [
+    "Santiago",
+    "Concepción",
+    "Valparaíso",
+    "San Antonio"
+   ],
+   "since": 2019,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2019,
+     "what": "A fare rise in the Santiago metro led to months of riots and marches, with 36 deaths and more than 11,000 injured.",
+     "source": 23
+    },
+    {
+     "year": 2026,
+     "what": "A student march on 1 October ended in clashes; the teachers’ union called the police action brutal.",
+     "source": 17
+    },
+    {
+     "year": 2026,
+     "what": "During the same march, conservative students holding a counter-protest at the Catholic University were beaten and pelted with objects.",
+     "source": 20
+    },
+    {
+     "year": 2026,
+     "what": "Lorry drivers stopped work in November over fuel prices and refused an offer to freeze them for almost 90 days.",
+     "source": 18
+    }
+   ],
+   "triggers": [
+    "Another jump in fuel or transport prices",
+    "Cuts to the basic pension or to free university",
+    "A protester killed or blinded by police",
+    "A winter of rising unemployment"
+   ],
+   "restraints": [
+    "Compulsory voting gives anger a date in the calendar",
+    "A central bank and budget rules trusted by both camps",
+    "The revolt of 2019 ended in two rejected constitutions, and no camp wants to repeat it"
+   ],
+   "settlement": "A pact on pensions, taxes and hourly work that parts of the left and the right defend together before and after an election.",
+   "rupture": "A price rise empties the classrooms and fills the squares, the metro burns again, soldiers patrol Santiago, and the president cannot finish the term.",
+   "share": 0.32,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.4,
+      "campaign": 0.4,
+      "repress": 0.2
+     },
+     "high": {
+      "repress": 0.5,
+      "bargain": 0.35,
+      "settle": 0.15
+     },
+     "because": "In 2019 the state answered with a curfew and then with a referendum; in 2026 it used water cannon on students and offered lorry drivers a price freeze."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.35,
+      "protest": 0.4,
+      "bargain": 0.25
+     },
+     "high": {
+      "protest": 0.8,
+      "campaign": 0.1,
+      "split": 0.1
+     },
+     "because": "Unions and students march on fixed dates and write to deputies; in 2019 the street moved first and the organisations followed."
+    }
+   ],
+   "sources": [
+    1,
+    3,
+    16,
+    21,
+    19,
+    23,
+    2,
+    18,
+    20
+   ]
+  },
+  {
+   "id": "CHL:crime",
+   "title": "Tren de Aragua and the gangs against the state",
+   "kind": "criminal",
+   "sides": [
+    {
+     "name": "The state",
+     "actors": [
+      "CHL:government",
+      "CHL:carabineros",
+      "CHL:armed-forces"
+     ]
+    },
+    {
+     "name": "Cells of Tren de Aragua and their local partners",
+     "actors": [
+      "CHL:tren-aragua"
+     ]
+    }
+   ],
+   "about": "Foreign and local gangs brought kidnapping, extortion and trafficking of people, first through the northern border. Homicides peaked at 1,330 in 2022 and have fallen three years in a row, to 1,091 in 2025, or 5.4 per 100,000 people, and confirmed kidnappings fell again in 2026. Fear has not fallen with them: 83% believe crime is rising, and that belief helped to elect a president.",
+   "regions": [
+    "Arica y Parinacota",
+    "Tarapacá",
+    "Santiago",
+    "Valparaíso",
+    "Biobío"
+   ],
+   "since": 2021,
+   "rung": 3,
+   "trend": "easing",
+   "backers": [
+    {
+     "who": "United States government",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Leads the Shield of the Americas, which Chile joined in September 2026: crime data, analysis systems and police training.",
+     "source": 4
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2022,
+     "what": "Detectives announced that they had dismantled the Chilean branch of Tren de Aragua; new cells went on working.",
+     "source": 45
+    },
+    {
+     "year": 2025,
+     "what": "Chile said it would go to the International Criminal Court if a role of the Venezuelan state in the murder of the exile Ronald Ojeda was confirmed.",
+     "source": 45
+    },
+    {
+     "year": 2026,
+     "what": "A network that laundered money for the gang through commercial banks was broken up, with an executive of one of them among those held.",
+     "source": 45
+    }
+   ],
+   "triggers": [
+    "The murder of a prosecutor, judge or mayor",
+    "Gangs taking control of a prison or a port",
+    "Corruption cases that reach the police or the army"
+   ],
+   "restraints": [
+    "Independent prosecutors who win long sentences",
+    "Homicides and kidnappings that have fallen for several years",
+    "Cooperation with the police of neighbouring countries"
+   ],
+   "settlement": "Homicides return to the level of the 2010s, and gangs become again a matter for courts instead of campaigns.",
+   "rupture": "Cells merge with local traffickers, corrupt guards and customs officers, and answer the state with bombs and murders of officials, as in Ecuador.",
+   "share": 0.18,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.75,
+      "campaign": 0.25
+     },
+     "high": {
+      "repress": 0.95,
+      "campaign": 0.05
+     },
+     "because": "It created a security ministry, joined a United States-led alliance against organised crime and tried the cells one by one."
+    },
+    {
+     "side": 1,
+     "low": {
+      "arm": 0.35,
+      "fight": 0.25,
+      "split": 0.4
+     },
+     "high": {
+      "fight": 0.5,
+      "arm": 0.3,
+      "split": 0.2
+     },
+     "because": "After the arrests of 2023 the Iquique cell kept working and reported to chiefs abroad; other factions took new names."
+    }
+   ],
+   "sources": [
+    4,
+    45,
+    46,
+    47
+   ]
+  },
+  {
+   "id": "CHL:memory",
+   "title": "1973, the constitution and the powers of the president",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The government and the parties of the right",
+     "actors": [
+      "CHL:government",
+      "CHL:republicans",
+      "CHL:chile-vamos",
+      "CHL:libertarians"
+     ]
+    },
+    {
+     "name": "The parties of the left and centre-left",
+     "actors": [
+      "CHL:communists",
+      "CHL:frente-amplio",
+      "CHL:centre-left"
+     ]
+    }
+   ],
+   "about": "The constitution written under Pinochet, much amended, is still in force after voters rejected a draft from the left in 2022 and one from the right in 2023. The government asked for a new state of emergency that the president could keep up to 240 days without Congress; after criticism from its own senators it agreed to withdraw the text for a narrower one. Decrees that shortened sentences of child abusers and of former agents of the dictatorship brought the justice minister close to impeachment.",
+   "regions": [
+    "Whole country",
+    "Valparaíso",
+    "Santiago"
+   ],
+   "since": 1973,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1973,
+     "what": "The armed forces bombed the presidential palace and ruled until 1990; official commissions later counted about 3,200 people killed or disappeared and more than 27,000 tortured.",
+     "source": 84
+    },
+    {
+     "year": 2023,
+     "what": "A constitution written by a council led by the Republicans was rejected by 56% of voters, a year after a left-wing draft had failed.",
+     "source": 66
+    },
+    {
+     "year": 2026,
+     "what": "An impeachment of the justice minister over the sentence decrees failed by two votes.",
+     "source": 2
+    }
+   ],
+   "triggers": [
+    "An emergency used against a protest or an opponent",
+    "A pardon for the last prisoners of the dictatorship",
+    "A president who tries to govern around Congress"
+   ],
+   "restraints": [
+    "Constitutional changes need four-sevenths of each chamber",
+    "No immediate re-election",
+    "A Constitutional Court that strikes out parts of the government’s own laws"
+   ],
+   "settlement": "A constitution written after 1990 is approved by voters of both camps, and the courts close the last cases of the dictatorship.",
+   "rupture": "A president rules by emergency for months, the opposition leaves Congress, and officers are again asked to choose a side.",
+   "share": 0.13,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.55,
+      "bargain": 0.45
+     },
+     "high": {
+      "campaign": 0.4,
+      "repress": 0.35,
+      "bargain": 0.25
+     },
+     "because": "The government sought exceptional powers, then gave way when its own senators and human rights groups objected; the National Libertarians press it for pardons."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.55,
+      "bargain": 0.35,
+      "split": 0.1
+     },
+     "high": {
+      "campaign": 0.45,
+      "protest": 0.45,
+      "split": 0.1
+     },
+     "because": "It uses questioning, impeachment and the Constitutional Court, and part of it votes with the government on migration and security."
+    }
+   ],
+   "sources": [
+    4,
+    35,
+    2,
+    6,
+    66,
+    48,
+    84,
+    80
+   ]
+  },
+  {
+   "id": "CHL:water",
+   "title": "Copper and the water of Santiago",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "The mining company and the employers",
+     "actors": [
+      "CHL:anglo",
+      "CHL:cpc"
+     ]
+    },
+    {
+     "name": "Governors, water defenders and residents downstream",
+     "actors": [
+      "CHL:regions",
+      "CHL:modatima"
+     ]
+    }
+   ],
+   "about": "Copper is the main export, and the mines share dry mountains with the rivers that supply the cities. Since 25 November 2026 spills of acid water from Los Bronces have reached the Mapocho. Six water plants stopped; the regulator brought charges and, after the fourth spill, closed the mine for ten days. The government says that tap water is safe, the water company that it cannot exclude rationing. The Senate asked without a dissenting vote for repairs and damages; the Chamber asked for sanctions and refused a state takeover of the mine. Two marches on 21 December ended with water cannon.",
+   "regions": [
+    "Santiago",
+    "Valparaíso region",
+    "Antofagasta",
+    "Atacama"
+   ],
+   "since": 2010,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2011,
+     "what": "During the Petorca water crisis, large farms were found to be drawing water illegally from the river.",
+     "source": 59
+    },
+    {
+     "year": 2026,
+     "what": "Several hundred people marched on Anglo American on 21 December; windows were broken at the environment ministry.",
+     "source": 29
+    }
+   ],
+   "triggers": [
+    "Water cut off in eastern Santiago in January",
+    "A mine reopened before the river is clean",
+    "A dam of mine waste that fails in an earthquake"
+   ],
+   "restraints": [
+    "A regulator that can halt a large mine, though it took four spills",
+    "Both chambers of Congress, across the parties, asking the company to pay",
+    "Employers who criticised the company in public",
+    "Seawater, already used by mines and cities in the north"
+   ],
+   "settlement": "Mines above the cities work with seawater and closed circuits, under a regulator that can shut them, and pay for the glaciers and rivers they touch.",
+   "rupture": "Taps run dry in the capital, crowds occupy the access roads of the mines, and copper and water are both rationed.",
+   "share": 0.06,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.4
+     },
+     "high": {
+      "bargain": 0.6,
+      "campaign": 0.2,
+      "settle": 0.2
+     },
+     "because": "The company apologised, promised repairs and sent its chief executive; the employers asked it to pay."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.35,
+      "protest": 0.15
+     },
+     "high": {
+      "protest": 0.55,
+      "campaign": 0.25,
+      "bargain": 0.2
+     },
+     "because": "Governors work with the water company and speak to the press; Modatima marched, named the owners of illegal drains and blocked the highway in Petorca; in Santiago the marches were called on social media."
+    }
+   ],
+   "sources": [
+    29,
+    30,
+    28,
+    27,
+    59,
+    86,
+    89,
+    87,
+    88,
+    85
+   ]
+  },
+  {
+   "id": "CHL:newcomers",
+   "title": "The northern border and who may stay",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The government and the parties of expulsion",
+     "actors": [
+      "CHL:government",
+      "CHL:republicans",
+      "CHL:libertarians"
+     ]
+    },
+    {
+     "name": "The left opposed to detention and expulsion",
+     "actors": [
+      "CHL:communists",
+      "CHL:frente-amplio"
+     ]
+    }
+   ],
+   "about": "The foreign population reached 1.6 million in 2022, with Venezuelans the largest group. The government digs trenches and builds fences on the borders with Peru and Bolivia, sends deportation flights and wants to hold migrants longer before expelling them. The first attempt failed by one vote in the Chamber; the Senate revived it by 40 to 6 in December 2026, with votes from the opposition, and it now returns to the Chamber.",
+   "regions": [
+    "Tarapacá",
+    "Arica y Parinacota",
+    "Antofagasta",
+    "Santiago"
+   ],
+   "since": 2018,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2021,
+     "what": "A march against migrants in Iquique ended with the belongings of families burned in the street; prosecutors opened an inquiry.",
+     "source": 33
+    },
+    {
+     "year": 2026,
+     "what": "The reform to lengthen detention before expulsion won 88 votes in the Chamber and needed 89.",
+     "source": 31
+    }
+   ],
+   "triggers": [
+    "A crime by a foreigner that fills the news for weeks",
+    "A crowd stranded between two border posts",
+    "Mass evictions of informal settlements"
+   ],
+   "restraints": [
+    "Farms, building sites and hospitals need the workers",
+    "Courts that review expulsions",
+    "Caracas must agree to receive the flights"
+   ],
+   "settlement": "Those who work and have no record are given papers once, the border posts work, and expulsion becomes rare and quick.",
+   "rupture": "Vigilantes attack settlements in the northern cities and the state arrives late.",
+   "share": 0.05,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.6,
+      "repress": 0.4
+     },
+     "high": {
+      "repress": 0.65,
+      "campaign": 0.35
+     },
+     "because": "It began the trenches five days after taking office and the deportation flights within weeks."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.65,
+      "bargain": 0.35
+     },
+     "high": {
+      "campaign": 0.55,
+      "protest": 0.45
+     },
+     "because": "In the Chamber most of the opposition voted no or abstained; in the Senate a Communist argued in vain that the bar for the vote had been set too low."
+    }
+   ],
+   "sources": [
+    31,
+    32,
+    33,
+    34,
+    2,
+    79
+   ]
+  },
+  {
+   "id": "CHL:edges",
+   "title": "Santiago and the far ends of the country",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "The central government",
+     "actors": [
+      "CHL:government"
+     ]
+    },
+    {
+     "name": "Regional governors and the elders of Rapa Nui",
+     "actors": [
+      "CHL:regions",
+      "CHL:rapa-nui"
+     ]
+    }
+   ],
+   "about": "A country of more than four thousand kilometres is run from its centre. Regions elect a governor, but the president names a delegate beside each one. Magallanes wants a voice on the strait and Antarctica, Chiloé waits for its bridge, and Easter Island spent much of 2026 short of gas and cooking on firewood.",
+   "regions": [
+    "Magallanes",
+    "Aysén",
+    "Rapa Nui",
+    "Arica y Parinacota"
+   ],
+   "since": null,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2010,
+     "what": "Police cleared a hotel occupied by a Rapa Nui clan that claims the land; at least 25 people were injured.",
+     "source": 54
+    },
+    {
+     "year": 2012,
+     "what": "Fishermen, unions and town groups blocked the roads of Aysén in February over prices and subsidies.",
+     "source": 57
+    }
+   ],
+   "triggers": [
+    "An island or a town cut off from supply for months",
+    "A foreign concession decided in Santiago",
+    "A project that takes the only port or river"
+   ],
+   "restraints": [
+    "The far regions are few in people and depend on state subsidies",
+    "Governors belong to national parties",
+    "No movement for secession has weight"
+   ],
+   "settlement": "Regions raise and spend part of their own taxes, and Rapa Nui governs its land and arrivals under a statute.",
+   "rupture": "Roads and airports are blocked in several regions at once and the navy is sent to supply towns.",
+   "share": 0.02,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.7,
+      "campaign": 0.3
+     },
+     "high": {
+      "bargain": 0.55,
+      "repress": 0.3,
+      "settle": 0.15
+     },
+     "because": "It sent a navy ship with gas to the island; in 2010 it sent riot police."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.55,
+      "bargain": 0.45
+     },
+     "high": {
+      "protest": 0.6,
+      "bargain": 0.25,
+      "campaign": 0.15
+     },
+     "because": "Governors use the press and Congress, as over the budget for 2027; Aysén in 2012 used barricades."
+    }
+   ],
+   "sources": [
+    52,
+    55,
+    54,
+    57,
+    15,
+    43,
+    90
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "ARG",
+   "about": "The planned voyage of a Chilean cargo ship to the Falklands, past Argentine demands for authorisation, sank an energy summit in December 2026. About 64 kilometres of border on the Southern Ice Field are undrawn, and Chile’s defence minister disclosed that Argentine soldiers had crossed into Chilean territory there during exercises in 2025. Both sides have made gestures: Argentina replaced the air force chief who had claimed the Strait of Magellan, and Chile’s president asked his minister to say no more.",
+   "rung": 1,
+   "trend": "rising",
+   "source": 51
+  },
+  {
+   "iso3": "BOL",
+   "about": "Bolivia lost its coast to Chile in the war of 1879 and still claims a sovereign way to the sea; there have been no ambassadors since 1978. The presidents met in La Paz in October 2026 and signed five agreements.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 53
+  },
+  {
+   "iso3": "PER",
+   "about": "Chile’s trenches and fences at the border near Tacna. Peru declared an emergency there and sent police and soldiers, fearing that expelled migrants would be stranded on its side.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 32
+  }
+ ],
+ "tilt": {
+  "civilWar": 0.65,
+  "coup": 0.55,
+  "autocracy": 0.75,
+  "growth": 0.95,
+  "because": "No armed group threatens the state: the violence in the south is small and falling, and homicides are down three years in a row. The army has obeyed civilians since 1990 and stayed under orders even in the revolt of 2019. Congress, courts and the president’s own allies have blocked wider emergency powers. Against that, protest can grow in days, and trust in politics is low. Growth is set slightly under average: open trade, lithium and sound money against ageing copper mines, scarce water and a decade of near stagnation."
+ },
+ "economy": {
+  "engines": [
+   "Copper: the world’s largest producer, with exports of around 55 billion dollars in 2025",
+   "Lithium from the Salar de Atacama, sold to China, South Korea and Japan",
+   "Salmon, fruit, wine and wood pulp",
+   "Trade agreements that cover almost all of its exports",
+   "Sun in the Atacama and wind in Patagonia"
+  ],
+  "weakSpots": [
+   "Copper output heading for its lowest in twenty years as ore grades fall",
+   "Unemployment at 10% and an economy that shrank in 2026",
+   "More than a third of exports bought by one country, China",
+   "Rivers and glaciers that shrink above the largest cities",
+   "Fewer than one child per woman in 2025, the lowest figure on record"
+  ]
+ },
+ "threads": [
+  {
+   "id": "CHL:chacao",
+   "title": "The bridge to Chiloé",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "Chiloé is joined to the mainland as the Chacao bridge opens",
+   "aside": "The ferry company offered a farewell crossing, which left forty minutes late.",
+   "earliest": 2028,
+   "latest": 2033,
+   "chance": 0.92,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The three towers stand and the work is 70% complete. The 2,750-metre bridge, first promised for the bicentenary of 2010, is due in the second half of 2028.",
+   "sources": [
+    58,
+    93
+   ]
+  },
+  {
+   "id": "CHL:rationing",
+   "title": "Taps by turns in the capital",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Santiago turns off its taps by district under the first water rationing in generations",
+   "aside": "The rota was published on the same page as the advice to drink more water.",
+   "earliest": 2027,
+   "latest": 2045,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [],
+   "today": "Aguas Andinas said on 22 December 2026 that it could not rule out rationing in Santiago, with six plants stopped by the spills in the Mapocho. A four-step rationing plan for the city has existed since 2022; the last step is to cut districts off in turn.",
+   "sources": [
+    30,
+    59
+   ]
+  },
+  {
+   "id": "CHL:fewer",
+   "title": "More funerals than births",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "Chile records more deaths than births over a full year for the first time",
+   "aside": "The campaign for larger families was suspended when its director took leave to look after his parents.",
+   "earliest": 2027,
+   "latest": 2036,
+   "chance": 0.92,
+   "needs": [],
+   "stops": [],
+   "levels": [
+    {
+     "of": "natural",
+     "under": 0,
+     "first": true
+    }
+   ],
+   "today": "Births exceeded deaths by 52,650 in 2023 and by 20,018 in 2025. A Chilean woman now has 0.99 children on average.",
+   "sources": [
+    94
+   ]
+  },
+  {
+   "id": "CHL:ambassadors",
+   "title": "Ambassadors for La Paz and Santiago",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Chile and Bolivia exchange ambassadors after half a century without them",
+   "aside": "Both embassies reported that the most requested service was an explanation of why there had been none.",
+   "earliest": 2027,
+   "latest": 2040,
+   "chance": 0.4,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "once": "ambassadors of Bolivia and Chile",
+   "today": "The two countries have had no ambassadors since 1978. In October 2026 a Chilean president visited La Paz for the first time since 1955 and both sides agreed to work towards normal relations.",
+   "sources": [
+    6,
+    53
+   ]
+  },
+  {
+   "id": "CHL:barracks",
+   "title": "The army leaves the southern roads",
+   "kind": "conflict",
+   "tone": "good",
+   "headline": "Congress lets the southern emergency lapse and the last patrol leaves Arauco",
+   "aside": "The Senate had voted the renewal so often that the clerk read out the extension by mistake.",
+   "earliest": 2029,
+   "latest": 2046,
+   "chance": 0.5,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "La Araucanía and the provinces of Arauco and Biobío have been under emergency since May 2022. The security minister said in December 2026 that there was no plan to end it.",
+   "sources": [
+    4,
+    13
+   ]
+  },
+  {
+   "id": "CHL:world-cup",
+   "title": "Back at the World Cup",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Chile qualify for the World Cup and the Plaza Italia fills for a reason nobody disputes",
+   "aside": "The generation that had won two Copa Américas watched from the stands and was asked, politely, not to give advice.",
+   "earliest": 2029,
+   "latest": 2042,
+   "chance": 0.75,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "football World Cup",
+   "today": "Chile, last at the World Cup in 2014, finished bottom of the South American qualifiers for 2026 with two wins in eighteen games.",
+   "sources": [
+    60
+   ]
+  },
+  {
+   "id": "CHL:chuqui",
+   "title": "The great pit falls silent",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "Last lorry climbs out of the open pit of Chuquicamata",
+   "aside": "It took more than a century to dig the hole and eleven years to agree on the fence around it.",
+   "earliest": 2028,
+   "latest": 2045,
+   "chance": 0.8,
+   "needs": [],
+   "stops": [],
+   "today": "Workers put the end of the open pit in 2028; the state company Codelco is studying an extension to 2038 and denies any plan to close the division.",
+   "sources": [
+    61,
+    62
+   ]
+  },
+  {
+   "id": "CHL:train",
+   "title": "The train to the coast",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "First passenger train in generations runs from Santiago to Valparaíso",
+   "aside": "The feasibility studies, laid end to end, were found to cover most of the route.",
+   "earliest": 2034,
+   "latest": 2056,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [
+    "slump"
+   ],
+   "today": "The study for a railway of 173 kilometres was withdrawn in March 2026, days after the change of government. In August the Chamber asked the president to send it back.",
+   "sources": [
+    63
+   ]
+  },
+  {
+   "id": "CHL:last-trial",
+   "title": "The last judgment on the dictatorship",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "Supreme Court closes the last criminal case for crimes of the dictatorship",
+   "aside": "For many families the file closed without an answer to the first question in it.",
+   "earliest": 2033,
+   "latest": 2050,
+   "chance": 0.75,
+   "needs": [],
+   "stops": [
+    "coup"
+   ],
+   "today": "A former officer convicted of the murder of Víctor Jara in 1973 was arrested in July 2026 after three years in hiding. In 2025 the state decided to end the special regime of the Punta Peuco prison.",
+   "sources": [
+    50,
+    49
+   ]
+  },
+  {
+   "id": "CHL:abortion",
+   "title": "The fourteen-week law",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "Congress legalises abortion up to fourteen weeks after decades of argument",
+   "aside": "Every speaker in the final debate said that it was not the end of the debate.",
+   "earliest": 2031,
+   "latest": 2056,
+   "chance": 0.45,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "Abortion is legal in three cases since 2017. The governing right wants to support pregnancies instead and has announced no bill; in a 2021 poll 46% agreed with fourteen weeks and 52% did not.",
+   "sources": [
+    64,
+    65
+   ]
+  },
+  {
+   "id": "CHL:constitution",
+   "title": "The third draft",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Chileans approve a constitution at the third attempt",
+   "aside": "Analysts credited its brevity: it was the first draft that people admitted to having finished.",
+   "earliest": 2036,
+   "latest": 2064,
+   "chance": 0.4,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "The text of 1980, amended many times, is in force. Voters rejected a new one in September 2022 and another in December 2023.",
+   "sources": [
+    66,
+    48
+   ]
+  },
+  {
+   "id": "CHL:accord",
+   "title": "A land accord in the south",
+   "kind": "conflict",
+   "tone": "good",
+   "headline": "Congress ratifies the accord on Mapuche land and recognition",
+   "aside": "The signing was delayed an hour while officials looked for a minister who could read the Mapudungun version aloud.",
+   "earliest": 2036,
+   "latest": 2070,
+   "chance": 0.25,
+   "needs": [
+    "democracy",
+    "peace"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "More than a thousand Indigenous communities in the south have open land claims. In October 2026 the government proposed to cut the fund that buys the land by 23% for 2027.",
+   "sources": [
+    12,
+    7
+   ]
+  },
+  {
+   "id": "CHL:stadium",
+   "title": "A home for the U",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Universidad de Chile play their first match in a stadium of their own",
+   "aside": "The club museum gave a whole room to the scale models.",
+   "earliest": 2032,
+   "latest": 2062,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [],
+   "today": "The club owns no ground and usually rents the national stadium. In April 2014 it announced its own at Laguna Carén; by September that plan was in trouble and a second one, in La Pintana, had taken its place.",
+   "sources": [
+    76
+   ]
+  },
+  {
+   "id": "CHL:pensions",
+   "title": "Goodbye to the AFP",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "Chile closes its private pension funds, the model it once exported",
+   "aside": "Delegations that had come to study the opening of the system returned to study the exit.",
+   "earliest": 2036,
+   "latest": 2062,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [],
+   "today": "Pensions have rested since 1980 on individual accounts run by private funds, the AFP; the armed forces, whose government set the system up, kept their own scheme. A law of March 2025 kept the funds and added a social insurance paid by employers.",
+   "sources": [
+    72,
+    92
+   ]
+  },
+  {
+   "id": "CHL:nobel",
+   "title": "A third Nobel for the country of poets",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "A Chilean writer wins the Nobel Prize in Literature",
+   "aside": "Three ministries claimed to have funded the first book. The author remembered a refusal from each.",
+   "earliest": 2034,
+   "latest": 2075,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [],
+   "today": "Gabriela Mistral won the prize in 1945 and Pablo Neruda in 1971. Chile is often called a country of poets.",
+   "sources": [
+    48
+   ]
+  },
+  {
+   "id": "CHL:glacier",
+   "title": "The measured glacier",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "Scientists end the longest glacier record of the Andes because there is no glacier",
+   "aside": "The last entry in the series is a zero, with two decimals.",
+   "earliest": 2036,
+   "latest": 2062,
+   "chance": 0.7,
+   "needs": [],
+   "stops": [],
+   "today": "The Echaurren Norte glacier above Santiago has the longest record of measurements in the southern hemisphere, more than fifty years. It has lost about 65% of its area since 1955; what is left lies in three pieces under rock and rubble.",
+   "sources": [
+    68
+   ]
+  },
+  {
+   "id": "CHL:desal",
+   "title": "The capital drinks the Pacific",
+   "kind": "infrastructure",
+   "tone": "neutral",
+   "headline": "Desalinated seawater reaches the taps of Santiago",
+   "aside": "The pipeline climbed five hundred metres to a city that had spent a century sending its rivers the other way.",
+   "earliest": 2042,
+   "latest": 2070,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "slump"
+   ],
+   "today": "Antofagasta and other northern cities already live on desalinated water. Santiago depends on the Maipo and Mapocho rivers, and rainfall there has been far below normal since 2010.",
+   "sources": [
+    77,
+    59,
+    30
+   ]
+  },
+  {
+   "id": "CHL:hydrogen",
+   "title": "Wind for export",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "First large cargo of ammonia made with Patagonian wind sails from Magallanes",
+   "aside": "The wind had been free all along; the harbour was the expensive part.",
+   "earliest": 2034,
+   "latest": 2060,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "An 11-billion-dollar plant for green ammonia in Magallanes won its environmental approval in August 2026, but still needs finance and buyers. A larger one, of 16 billion dollars, was withdrawn in November as not viable.",
+   "sources": [
+    91,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "CHL:moai",
+   "title": "The moai in London comes home",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "Hoa Hakananai’a lands on Rapa Nui after generations in London",
+   "aside": "The British Museum called it a loan. The island did not ask for how long.",
+   "earliest": 2045,
+   "latest": 2085,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [],
+   "today": "A British crew took the moai Hoa Hakananai’a from Easter Island in 1868. The governor of the island asked the British Museum for its return in 2018.",
+   "sources": [
+    67
+   ]
+  },
+  {
+   "id": "CHL:iquique",
+   "title": "The quake the north waits for",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "Great earthquake and tsunami strike the coast from Arica to Tocopilla",
+   "aside": "The sirens and the evacuation drills, repeated for generations, saved most of those who lived by the sea.",
+   "earliest": 2030,
+   "latest": 2098,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [],
+   "today": "The fault off Iquique last broke in full in 1877. A study in 2005 estimated that such earthquakes return there about every 135 years.",
+   "sources": [
+    75
+   ]
+  },
+  {
+   "id": "CHL:vineyards",
+   "title": "Vineyards in the rain",
+   "kind": "climate",
+   "tone": "neutral",
+   "headline": "First grand prize for a wine from Chiloé, as growers leave the Maipo",
+   "aside": "Tasting notes mentioned wool, smoke and a long finish in the rain.",
+   "earliest": 2050,
+   "latest": 2090,
+   "chance": 0.4,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "Vineyards run from Atacama to the Biobío, and most of the best depend on meltwater from the Andes for irrigation.",
+   "sources": [
+    71,
+    59
+   ]
+  },
+  {
+   "id": "CHL:salar",
+   "title": "The pumps stop in the Atacama",
+   "kind": "environment",
+   "tone": "neutral",
+   "headline": "Pumping of brine ends in the Salar de Atacama after more than sixty years",
+   "aside": "The contract had provided for every outcome except a shortage of customers.",
+   "earliest": 2060,
+   "latest": 2090,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [],
+   "today": "A joint venture of Codelco and SQM holds the right to extract lithium from the salt flat until 2060.",
+   "sources": [
+    5
+   ]
+  },
+  {
+   "id": "CHL:congress",
+   "title": "Congress moves back",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Congress returns to Santiago and Valparaíso keeps the building",
+   "aside": "A century of deputies had seen the port mainly through the window of a car.",
+   "earliest": 2062,
+   "latest": 2098,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [],
+   "today": "Congress has sat in Valparaíso since 1990, by a decision of the military government, some 140 kilometres from the ministries it questions.",
+   "sources": [
+    73
+   ]
+  },
+  {
+   "id": "CHL:corridor",
+   "title": "A door to the sea for Bolivia",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Chile and Bolivia sign a treaty that opens a sovereign Bolivian port on the Pacific",
+   "aside": "The navy of Bolivia, kept in training on a lake for generations, asked for charts.",
+   "earliest": 2066,
+   "latest": 2100,
+   "chance": 0.07,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "The court in The Hague ruled in 2018 that Chile has no duty to negotiate sea access. Bolivia’s president repeated in October 2026 that the claim cannot be given up.",
+   "sources": [
+    53,
+    6
+   ]
+  },
+  {
+   "id": "CHL:mapudungun",
+   "title": "More speakers than before",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "Census finds more speakers of Mapudungun than in the one before, for the first time",
+   "aside": "The recovery was led by teenagers, to whom it had been described as difficult.",
+   "earliest": 2066,
+   "latest": 2100,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [],
+   "today": "A 2002 study found that 16% of those who identify as Mapuche spoke the language. One commune, Galvarino, made it official in 2013; it has no national status.",
+   "sources": [
+    74
+   ]
+  },
+  {
+   "id": "CHL:trench",
+   "title": "The trench becomes a monument",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "The border trench at Chacalluta is listed as national heritage",
+   "aside": "Guides explained that it had been built to stop people from entering; entry was now by ticket.",
+   "earliest": 2068,
+   "latest": 2100,
+   "chance": 0.3,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "In March 2026 army excavators began a trench three metres deep on the border with Peru, part of a plan for 520 kilometres of barriers.",
+   "sources": [
+    32
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2025 Chilean general election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2025_Chilean_general_election&oldid=1377876750",
+   "date": "2026-10-01"
+  },
+  {
+   "title": "Kast marks a year since election with 22% approval and Chile in technical recession",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2026/12/14/kast-marks-a-year-since-election-with-22-approval-and-chile-in-technical-recession",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Who José Antonio Kast is: the president of Chile in 2026",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/who-is-jose-antonio-kast-chile-profile-2026/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Kast at 21 percent approval in Cadem after cabinet change",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/chile-kast-approval-21-percent-cadem-cabinet-change/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Chile security and crime explained 2026",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/chile-security-crime-explained-2026/",
+   "date": "2026-10"
+  },
+  {
+   "title": "Chile explained: the country, the Kast government and what to watch",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/chile-explained-2026/",
+   "date": "2026-09-24"
+  },
+  {
+   "title": "Gobierno de José Antonio Kast",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Gobierno_de_Jos%C3%A9_Antonio_Kast",
+   "date": "2026-12"
+  },
+  {
+   "title": "Mapuche conflict",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Mapuche_conflict&oldid=1387358153",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "Coordinadora Arauco-Malleco",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Coordinadora_Arauco-Malleco&oldid=1392465212",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Coordinadora Arauco-Malleco",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Coordinadora_Arauco-Malleco",
+   "date": null
+  },
+  {
+   "title": "Policías y militares en alerta por llamado a semana de agitación en la Macrozona Sur por caso Grollmus",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/18/policias-y-militares-en-alerta-por-llamado-a-semana-de-agitacion-en-la-macrozona-sur-por-caso-grollmus.shtml",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Multigremial Araucanía asegura que atentados y violencia en Macrozona Sur disminuyó en un 58%",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/08/21/multigremial-araucania-asegura-que-atentados-y-violencia-en-macrozona-sur-disminuyo-en-un-58.shtml",
+   "date": "2026-08-21"
+  },
+  {
+   "title": "Consejeros mapuches advierten recorte en más de 20 mil millones en el Fondo de Tierras de Conadi",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/10/10/consejeros-mapuches-advierten-recorte-en-mas-de-20-mil-millones-en-el-fondo-de-tierras-de-conadi.shtml",
+   "date": "2026-10-10"
+  },
+  {
+   "title": "Arrau descarta que Gobierno tenga planes para eliminar estado de excepción en Macrozona Sur",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-del-bio-bio/2026/12/11/arrau-descarta-que-gobierno-tenga-planes-para-eliminar-estado-de-excepcion-en-macrozona-sur.shtml",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "PDI ingresa a Temucuicui y detiene a Jorge Huenchullán",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/05/19/pdi-golpea-al-corazon-de-temucuicui-y-detiene-a-jorge-huenchullan-tras-extraerlo-en-helicoptero.shtml",
+   "date": "2026-05-19"
+  },
+  {
+   "title": "Dejar el centralismo y analizar tema mapuche: el llamado del obispo de Temuco",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/09/19/dejar-el-centralismo-y-analizar-tema-mapuche-el-directo-llamado-de-obispo-de-temuco-a-las-autoridades.shtml",
+   "date": "2026-09-19"
+  },
+  {
+   "title": "CUT, Confech y 8M anuncian cacerolazo y marchas contra los recortes y el alto costo de vida",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/11/14/cut-confech-y-8m-anuncian-cacerolazo-y-marchas-contra-los-recortes-y-el-alto-costo-de-vida.shtml",
+   "date": "2026-11-14"
+  },
+  {
+   "title": "Colegio de Profesores califica de “brutal” la represión en marcha convocada por la Confech",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/10/01/colegio-de-profesores-califica-de-brutal-la-represion-en-marcha-convocada-por-la-confech.shtml",
+   "date": "2026-10-01"
+  },
+  {
+   "title": "Arenas critica continuidad de paro de camioneros",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/11/12/no-cedieron-en-nada-arenas-critica-continuidad-de-paro-de-camioneros-y-acusa-falta-de-flexibilidad.shtml",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "Destrozos en Plaza Perú tras violenta jornada de protestas en Concepción",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-del-bio-bio/2026/11/25/destrozos-en-plaza-peru-tras-violenta-jornada-de-protestas-en-concepcion-anuncian-querella.shtml",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Republicanos emplaza a Confech, CUT y profesores tras ataque a estudiantes",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/10/02/republicanos-emplaza-a-confech-cut-y-profesores-tras-ataque-a-estudiantes-pide-identificar-a-autores.shtml",
+   "date": "2026-10-02"
+  },
+  {
+   "title": "Kast agradece a funcionarios de la salud y educación porque “no tuvimos paros” en 2026, pero sí hubo",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/16/kast-agradece-a-funcionarios-de-la-salud-y-educacion-porque-no-tuvimos-paros-en-2026-pero-si-hubo.shtml",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Contrato por horas divide al mundo político mientras la CUT advierte que podría ser contraproducente",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/10/04/contrato-por-horas-divide-al-mundo-politico-mientras-la-cut-advierte-que-podria-ser-contraproducente.shtml",
+   "date": "2026-10-04"
+  },
+  {
+   "title": "Estallido social",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Estallido_social&oldid=1392334869",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Central Unitaria de Trabajadores de Chile",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Central_Unitaria_de_Trabajadores_de_Chile",
+   "date": "2026-09-06"
+  },
+  {
+   "title": "Confederación de Estudiantes de Chile",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Confederaci%C3%B3n_de_Estudiantes_de_Chile",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Confederación de la Producción y del Comercio",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Confederaci%C3%B3n_de_la_Producci%C3%B3n_y_del_Comercio",
+   "date": null
+  },
+  {
+   "title": "CPC exige celeridad y reparación a Anglo American por la grave situación ambiental en el río Mapocho",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/22/cpc-exige-celeridad-y-reparacion-a-anglo-american-por-la-grave-situacion-ambiental-en-el-rio-mapocho.shtml",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Fiscalía cita a declarar como imputado al CEO de Anglo American por crisis ambiental en el río Mapocho",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/22/fiscalia-cita-a-declarar-como-imputado-al-ceo-de-anglo-american-por-crisis-ambiental-en-el-rio-mapocho.shtml",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Protests in Santiago against Anglo American over the Mapocho river",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/anglo-american-santiago-protest-mapocho-river/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Aguas Andinas cannot rule out water rationing in Santiago",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/aguas-andinas-santiago-rationing-warning-2026/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Chile’s Senate backs longer migrant detention reform",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/chile-senate-backs-longer-migrant-detention-reform/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Chile border wall: Kast launches Escudo Fronterizo at the Peru border",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/chile-border-wall-kast-escudo-fronterizo-peru/",
+   "date": "2026-03"
+  },
+  {
+   "title": "Tarapacá migrant crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tarapac%C3%A1_migrant_crisis",
+   "date": null
+  },
+  {
+   "title": "Immigration to Chile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Immigration_to_Chile",
+   "date": null
+  },
+  {
+   "title": "Human Rights Watch urges Chile’s Congress to stop Kast’s security reform",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/chile-security-reform-human-rights-watch-2026/",
+   "date": "2026-09"
+  },
+  {
+   "title": "Bachelet says Chile’s left let voters down",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/bachelet-says-chile-left-let-voters-down/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Party of the People (Chile)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Party_of_the_People_(Chile)",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Republican Party (Chile, 2019)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Republican_Party_(Chile,_2019)",
+   "date": null
+  },
+  {
+   "title": "Communist Party of Chile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Communist_Party_of_Chile",
+   "date": null
+  },
+  {
+   "title": "Frente Amplio (partido político de Chile)",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Frente_Amplio_(partido_pol%C3%ADtico_de_Chile)",
+   "date": null
+  },
+  {
+   "title": "Socialist Party of Chile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Socialist_Party_of_Chile",
+   "date": null
+  },
+  {
+   "title": "Chilean Armed Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Chilean_Armed_Forces&oldid=1383659941",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "Chile’s 16 regions explained",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/chile-regions-explained-2026/",
+   "date": "2026"
+  },
+  {
+   "title": "Carabineros de Chile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Carabineros_de_Chile",
+   "date": null
+  },
+  {
+   "title": "Tren de Aragua",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Tren_de_Aragua&oldid=1390348150",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Corte de Iquique confirma condena a seis miembros de “Los Piratas”, célula del Tren de Aragua",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-de-tarapaca/2026/10/17/corte-de-iquique-confirma-condena-a-seis-miembros-de-los-piratas-celula-del-tren-de-aragua.shtml",
+   "date": "2026-10-17"
+  },
+  {
+   "title": "Fiscalía confirma 9 detenidos por trama de corrupción: gendarmes, militar y funcionaria de reinserción",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/09/24/fiscalia-confirma-9-detenidos-por-trama-de-corrupcion-gendarmes-militar-y-funcionaria-de-reinsercion.shtml",
+   "date": "2026-09-24"
+  },
+  {
+   "title": "Chile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Chile&oldid=1392269598",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Punta Peuco Prison",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Punta_Peuco_Prison",
+   "date": "2026-10-16"
+  },
+  {
+   "title": "2026 in Chile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Chile&oldid=1392493573",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Falklands ship row derails Chile–Argentina energy summit",
+   "publisher": "MercoPress",
+   "url": "https://en.mercopress.com/2026/12/21/falklands-ship-row-derails-chile-argentina-energy-summit",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Gobernador de Magallanes: el Danstar, si bien es un buque privado, es Chile navegando hacia Malvinas",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/17/gobernador-de-magallanes-el-danstar-si-bien-es-un-buque-privado-es-chile-navegando-hacia-malvinas.shtml",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Bolivia–Chile relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Bolivia%E2%80%93Chile_relations&oldid=1382785754",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "Easter Island",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Easter_Island&oldid=1392280646",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Rapa Nui recibe 850 toneladas de gas licuado tras prolongada crisis de desabastecimiento",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/11/06/rapa-nui-recibe-850-toneladas-de-gas-licuado-tras-prolongada-crisis-de-desabastecimiento-en-la-isla.shtml",
+   "date": "2026-11-06"
+  },
+  {
+   "title": "Consejo de Ancianos de Rapa Nui",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Consejo_de_Ancianos_de_Rapa_Nui",
+   "date": null
+  },
+  {
+   "title": "2012 Aysén protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2012_Ays%C3%A9n_protests",
+   "date": null
+  },
+  {
+   "title": "Puente Chacao inicia etapa clave con instalación de “sillas” para sostener cables principales",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-de-los-lagos/2026/11/30/puente-chacao-inicia-etapa-clave-con-instalacion-de-sillas-para-sostener-cables-principales.shtml",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Chilean water crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Chilean_water_crisis&oldid=1391242606",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Chile national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chile_national_football_team",
+   "date": null
+  },
+  {
+   "title": "Codelco estudia extender operaciones en el rajo de Chuquicamata hasta 2038",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/economia/negocios-y-empresas/2026/12/17/codelco-estudia-extender-operaciones-en-el-rajo-de-chuquicamata-hasta-2038-y-niega-cierre-de-division.shtml",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Minería anotaría su menor producción en 20 años entre problemas estructurales y crisis en Codelco",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/11/30/mineria-anotaria-su-menor-produccion-en-20-anos-entre-problemas-estructurales-y-crisis-en-codelco.shtml",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Tren Santiago-Valparaíso",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Tren_Santiago-Valpara%C3%ADso",
+   "date": null
+  },
+  {
+   "title": "Abortion in Chile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Abortion_in_Chile",
+   "date": null
+  },
+  {
+   "title": "Oficialismo busca ampliar rol de Adriasola en temas valóricos",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/11/10/oficialismo-busca-ampliar-rol-de-adriasola-en-temas-valoricos-tras-su-respaldo-a-fundacion-antiaborto.shtml",
+   "date": "2026-11-10"
+  },
+  {
+   "title": "2023 Chilean constitutional referendum",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2023_Chilean_constitutional_referendum",
+   "date": null
+  },
+  {
+   "title": "Hoa Hakananai’a",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hoa_Hakananai%27a",
+   "date": null
+  },
+  {
+   "title": "Un glaciar chileno de importancia científica mundial perdió el 65% de su superficie",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/ciencia-y-tecnologia/medio-ambiente-cyt/2026/05/01/un-glaciar-chileno-de-importancia-cientifica-mundial-perdio-el-65-de-su-superficie-advierte-estudio.shtml",
+   "date": "2026-05-01"
+  },
+  {
+   "title": "El mayor proyecto de hidrógeno verde en Chile se quedó solo en el papel",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/economia/negocios-y-empresas/2026/11/17/por-economicamente-inviable-el-mayor-proyecto-de-hidrogeno-verde-en-chile-se-quedo-solo-en-el-papel.shtml",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Hidrógeno verde",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Hidr%C3%B3geno_verde",
+   "date": null
+  },
+  {
+   "title": "Chilean wine",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chilean_wine",
+   "date": null
+  },
+  {
+   "title": "Pensions in Chile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pensions_in_Chile",
+   "date": "2026-08-15"
+  },
+  {
+   "title": "National Congress of Chile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/National_Congress_of_Chile",
+   "date": null
+  },
+  {
+   "title": "Mapuche language",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mapuche_language",
+   "date": null
+  },
+  {
+   "title": "1877 Iquique earthquake",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1877_Iquique_earthquake",
+   "date": null
+  },
+  {
+   "title": "Club Universidad de Chile",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Club_Universidad_de_Chile",
+   "date": null
+  },
+  {
+   "title": "Desalination by country",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Desalination_by_country",
+   "date": null
+  },
+  {
+   "title": "National Libertarian Party (Chile)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=National_Libertarian_Party&oldid=1389039008",
+   "date": null
+  },
+  {
+   "title": "Johannes Kaiser (Chilean politician)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Johannes_Kaiser_(Chilean_politician)",
+   "date": null
+  },
+  {
+   "title": "Johannes Kaiser (PNL): “Tenemos a todo el gobierno bailando la música que ponemos nosotros”",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/07/21/johannes-kaiser-pnl-tenemos-a-todo-el-gobierno-bailando-la-musica-que-ponemos-nosotros.shtml",
+   "date": "2026-07-21"
+  },
+  {
+   "title": "Weichán Auka Mapu",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Weich%C3%A1n_Auka_Mapu",
+   "date": null
+  },
+  {
+   "title": "Diputados aprueban prorrogar Estado de Excepción en Macrozona Sur",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/08/18/gobierno-defiende-que-da-resultado-diputados-aprueban-prorrogar-estado-de-excepcion-en-macrozona-sur.shtml",
+   "date": "2026-08-18"
+  },
+  {
+   "title": "2024 in Chile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2024_in_Chile",
+   "date": null
+  },
+  {
+   "title": "Human rights violations in Pinochet’s Chile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Human_rights_violations_in_Pinochet%27s_Chile",
+   "date": null
+  },
+  {
+   "title": "Modatima",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Modatima",
+   "date": null
+  },
+  {
+   "title": "Cámara pide sancionar a Anglo American y salida de Toledo, pero rechaza idea de estatizar del PC y FA",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/22/camara-pide-severas-sanciones-contra-anglo-american-pero-rechaza-idea-de-control-estatal-del-pc-y-fa.shtml",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Desastre de Los Bronces: Gobierno revela falta de permisos sectoriales y no descarta nuevos derrames",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/22/tranque-sin-permisos-y-riesgo-de-nuevos-derrames-el-desastre-de-los-bronces-esta-lejos-de-terminar.shtml",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Desastre de Los Bronces: lobby de Anglo American y amenaza de AC contra Toledo complican al Gobierno",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/22/desastre-de-los-bronces-lobby-de-anglo-american-y-amenaza-de-ac-contra-toledo-complican-al-gobierno.shtml",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Crisis por Anglo American: Senado pide por unanimidad reparar daños e indemnizar a afectados",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/22/crisis-por-anglo-american-senado-pide-por-unanimidad-reparar-danos-e-indemnizar-a-afectados.shtml",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Gobernadores critican Presupuesto 2027 y acusan recortes de 10% a 20% por región",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/10/09/estamos-en-contra-gobernadores-critican-presupuesto-2027-y-acusan-recortes-de-10-a-20-por-region.shtml",
+   "date": "2026-10-09"
+  },
+  {
+   "title": "Luz verde para megaproyecto de amoníaco verde en Magallanes",
+   "publisher": "Radio Bío-Bío",
+   "url": "https://www.biobiochile.cl/noticias/economia/negocios-y-empresas/2026/08/26/con-votacion-unanime-coeva-da-luz-verde-a-megaproyecto-de-amoniaco-verde-en-magallanes.shtml",
+   "date": "2026-08-26"
+  },
+  {
+   "title": "Diario Oficial publica Ley de la reforma previsional",
+   "publisher": "Ministry of Finance of Chile",
+   "url": "https://www.hacienda.cl/noticias-y-eventos/noticias/diario-oficial-publica-ley-de-la-reforma-previsional-en-mayo-rige-el-seguro-de",
+   "date": "2025-03-26"
+  },
+  {
+   "title": "Chacao Channel bridge",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Chacao_Channel_bridge&oldid=1392279823",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Demographics of Chile",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Demographics_of_Chile&oldid=1391685733",
+   "date": "2026-12-15"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "The south named the dead of one side only: added the three carabineros killed in 2024, the carabinero murdered in July 2026, and a count of deaths on both sides.",
+   "The student federations were listed as a side of the water conflict, which no source says; replaced by Modatima, the water movement of Petorca.",
+   "The regulator did not shut Los Bronces “within days”: the halt came on 19 December, after the fourth spill, more than three weeks after the first. Added the charges and the votes of both chambers.",
+   "Added the National Libertarian Party (8 deputies, 13.9% of the first round), missing from the actors and the blocs, and the armed group Weichán Auka Mapu.",
+   "Dictatorship: “at least 2,115 killed” was one category of one report; now about 3,200 killed or disappeared.",
+   "Fall in southern attacks: the employers’ 58% now stands next to the government’s quarter, and the convictions for the Grollmus mill are no longer presented as those of one group.",
+   "Party of the People: removed from the side of expulsion, since no source gives its position; added its conditions on the reconstruction bill.",
+   "The governor of Santiago was said to manage the water emergency; the source only shows him visiting a plant. Replaced by the governors’ protest over the budget for 2027.",
+   "CUT: the march of 18 November was its own; the action shared with students and 8M was the evening of 17 November.",
+   "CONADI land fund: the cut of 23% was a proposal of October, not a fact.",
+   "WAM left the CAM because it refused talks, not because leaders were jailed.",
+   "Hydrogen: the 11-billion-dollar ammonia plant approved in August 2026 was left out; earliest date moved from 2042 to 2034.",
+   "Pensions: added the reform of March 2025, which kept the private funds; chance lowered from 0.28 to 0.2.",
+   "Stadium, glacier, bridge and rationing threads: facts of today completed. New thread on deaths outnumbering births.",
+   "Shares: the street raised to 0.32 and the south lowered to 0.24, since the revolt of 2019 killed 36 people in months; crime 0.18, water 0.06.",
+   "Chances lowered for rationing, a land accord, the Nobel, the glacier, the Iquique earthquake and Bolivia’s port; ambassadors aligned with the file of Bolivia.",
+   "Asides rewritten for the World Cup, the constitution, the land accord and the earthquake."
+  ],
+  "unconfirmed": [
+   "The Supreme Court was to rule on the Grollmus convictions on 23 December 2026; no report of the ruling was found.",
+   "Whether Congress kept the 23% cut to the land fund when it passed the budget for 2027.",
+   "The work of the Commission for Peace and Understanding on Mapuche land is not mentioned: no page about it could be opened.",
+   "Web search ran out after three queries of this check, so events of 2026 were followed mostly through the cited pages and the pages they link to.",
+   "Eleven sources are The Rio Times, which says an automated AI newsroom writes its articles. The border works, the vote on detention, the summary of crime and the rationing warning rest on it.",
+   "The page on the National Libertarian Party carries a warning about text written by a language model; only its founding and its quarrel with the Republicans are taken from it.",
+   "Weights, arms, shares, playbooks and the starting years of the crime, migration and water divides are judgements. No source gives the size of the CAM, the RML or Tren de Aragua in Chile.",
+   "Modatima’s part in the protests of December 2026 over the Mapocho was not established; it stands in the water divide for its work since 2010.",
+   "Links: all 95 addresses answered when opened a few at a time; opened all at once, as the checker does, many time out."
+  ]
+ }
+}

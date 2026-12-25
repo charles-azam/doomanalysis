@@ -366,6 +366,10 @@ export function DeepFilm({ total, kinds, levels, outcomes, seconds, dressing, pl
       .map((entry) => ({ point: entry.point, label: entry.label, color: entry.color }))
   }, [ready, file, year, things, dressing, iso3Of, fates, places, ended, doomed, kinds, nameOf])
 
+  // Six labels at most: the event in view, then the warnings on the most populous countries, then the local news. The others keep their sign or dot.
+  const signRoom = Math.max(0, 6 - marks.length), newsRoom = Math.max(0, signRoom - signs.length)
+  const labelled = <T extends { label: string }>({ entries, room }: { entries: T[]; room: number }): T[] => entries.map((entry, k) => (k < room ? entry : { ...entry, label: '' }))
+
   const ranked = useMemo(() => {
     if (!ready || !ended || doomed) return null
     const order = dressing.grades
@@ -403,7 +407,7 @@ export function DeepFilm({ total, kinds, levels, outcomes, seconds, dressing, pl
     <div className="card grid min-w-0 gap-x-6 gap-y-4 p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="mx-auto flex w-full max-w-[520px] flex-col gap-2">
         <div className="relative">
-          <Globe marks={marks} arcs={arcs} color={focusColor} focus={marks.length > 0 ? marks[0].point : null} spin={picked === null && hover === null} onPick={setPicked} onHover={setHover} fills={fills} picked={picked?.id ?? null} signs={signs} news={newsDots} />
+          <Globe serif marks={marks} arcs={arcs} color={focusColor} focus={marks.length > 0 ? marks[0].point : null} spin={picked === null && hover === null} onPick={setPicked} onHover={setHover} fills={fills} picked={picked?.id ?? null} signs={labelled({ entries: signs, room: signRoom })} news={labelled({ entries: newsDots, room: newsRoom })} />
           {hover !== null && (
             <div className="pointer-events-none absolute z-10 max-w-64 rounded-md px-2.5 py-1.5 text-xs" style={{ left: Math.min(hover.x + 14, 300), top: hover.y + 14, background: 'rgb(11 11 11 / 0.88)', color: '#fff' }}>
               <span className="font-semibold">{hover.name}</span>

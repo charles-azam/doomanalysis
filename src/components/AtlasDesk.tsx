@@ -4,6 +4,7 @@ import { AtlasLoading, AtlasPart } from './AtlasPart.tsx'
 import { AtlasMenu } from './AtlasMenu.tsx'
 import { positionSuffix, selectedYear, sharedMap, yearSuffix } from '../model/atlas-period.ts'
 import { journeyLinks } from '../model/society/links.ts'
+import { dividesPath } from '../model/century/divides.ts'
 import {
   published,
   chapterPath,
@@ -14,7 +15,13 @@ import {
   type Place,
 } from '../model/atlas-sections.ts'
 import '../styles/atlas-desk.css'
-export type DeskProps = { id: string; choose: (next: string) => void; countries: Place[] }
+export type DeskProps = {
+  id: string
+  choose: (next: string) => void
+  countries: Place[]
+  /** The page on who acts in this country and what divides them, where there is one. */
+  divides?: string
+}
 const subjects: Partial<Record<Chapter, ComponentType<DeskProps>>> = {
   climate: lazy(() => import('./earth/Climate.tsx')),
   emissions: lazy(() => import('./earth/Emissions.tsx')),
@@ -72,7 +79,15 @@ function FollowChapterLink() {
   }, [])
   return null
 }
-export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries: Place[] }) {
+export function AtlasDesk({
+  chapter,
+  countries,
+  studied,
+}: {
+  chapter: Chapter
+  countries: Place[]
+  studied: string[]
+}) {
   const [id, select] = useState('')
   const [turn, reset] = useState(0)
   const [where, setWhere] = useState('')
@@ -128,6 +143,7 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
     select(next)
   }
   const Component = subjects[chapter]
+  const divides = studied.includes(id) ? dividesPath({ iso3: id }) : undefined
   const topicList = published.filter((key) => chapters[key][0] === book)
   function chapterLink(to: Chapter) {
     const start = chapterPath({ key: to, id })
@@ -168,7 +184,7 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
       <AtlasPart key={chapter} title={title}>
         {country && Component ? (
           <>
-            <Component key={turn} id={id} choose={choose} countries={countries} />
+            <Component key={turn} id={id} choose={choose} countries={countries} divides={divides} />
             <FollowChapterLink key={'link' + turn} />
           </>
         ) : (
@@ -179,6 +195,7 @@ export function AtlasDesk({ chapter, countries }: { chapter: Chapter; countries:
         <a href={'/world/?country=' + id + statistics + yearSuffix({ to: 'world', year: date })}>
           {country?.name} · Statistics →
         </a>
+        {book === 'societies' && divides && <a href={divides}>Divides →</a>}
         <a href={'/economy/dependencies/?country=' + id}>Dependencies →</a>
         <a href={'/industries/?country=' + id}>Industries →</a>
       </div>

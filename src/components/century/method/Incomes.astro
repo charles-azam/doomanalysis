@@ -1,0 +1,26 @@
+---
+import scenarios from '../../../data/century/ssp.json'
+import start from '../../../data/century/starts/2025.json'
+import type { Middle } from '../../../model/century/middle-file.ts'
+
+/** Income per person in 2100 in the twenty largest countries, beside the published scenarios. */
+type Props = { largest: Middle['nations']['largest'] }
+const { largest } = Astro.props
+type Scenario = 'SSP1' | 'SSP2' | 'SSP3' | 'SSP4' | 'SSP5'
+const times = scenarios.times as unknown as Record<string, Record<Scenario, [number, number]>>
+const thousand = (value: number): string => `$${Math.round(value / 1000).toLocaleString('en-US')}k`
+const rows = largest.flatMap(({ name, income }) => {
+  const iso3 = start.countries.find((country) => country.name === name)?.iso3 ?? '', own = times[iso3]
+  if (income === undefined || own === undefined) return []
+  const ends = (Object.keys(own) as Scenario[]).map((scenario) => own[scenario][1] * income.today)
+  return [{ name: name, today: thousand(income.today), engine: `${thousand(income.engine[1])} (${thousand(income.engine[0])}–${thousand(income.engine[2])})`, usual: thousand(income.usual), middle: thousand(own.SSP2[1] * income.today), all: `${thousand(Math.min(...ends))}–${thousand(Math.max(...ends))}` }]
+})
+---
+
+<div class="scroll">
+  <table>
+    <thead><tr><th>Country</th><th>2025</th><th>Engine, 2100</th><th>Where AI adds nothing unusual</th><th>SSP2, middle of the road</th><th>The five scenarios</th></tr></thead>
+    <tbody>{rows.map((row) => <tr><td>{row.name}</td><td class="figures">{row.today}</td><td class="figures">{row.engine}</td><td class="figures">{row.usual}</td><td class="figures">{row.middle}</td><td class="figures">{row.all}</td></tr>)}</tbody>
+  </table>
+</div>
+<p class="small grey">Income a person a year, dollars of 2021 · each scenario’s growth is carried from the same income, that of 2025 · <a class="source" href={scenarios.source.url}>{scenarios.source.publisher}</a>, revision of 2025 · scenarios carry no chance, and none knows today’s AI</p>

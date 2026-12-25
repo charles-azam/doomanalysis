@@ -1,0 +1,2362 @@
+{
+ "iso3": "NER",
+ "name": "Niger",
+ "asOf": "2026-12-23",
+ "summary": "Niger has been ruled since 2023 by the general who once guarded its elected president and still keeps him in a wing of the palace. In 2026 two rival jihadist armies raided the airport of the capital, and in August soldiers from the front turned on the palace itself; Russian drones and Algerian jets helped the government stay. Oil, uranium and new gold bring growth of about 7% a year to one of the poorest and youngest countries on earth, with every neighbour’s quarrel at its borders.",
+ "government": {
+  "system": "Military rule under a transitional charter of March 2025 that replaced the constitution. The president has a term of five years that can be renewed; parties are dissolved and an appointed council advises.",
+  "since": 2023,
+  "lastElection": 2020,
+  "nextElection": null,
+  "everyYears": null,
+  "rules": "NER:cnsp"
+ },
+ "blocs": [],
+ "actors": [
+  {
+   "id": "NER:cnsp",
+   "name": "National Council for the Safeguard of the Homeland (CNSP), the military government",
+   "short": "The junta (CNSP)",
+   "kind": "institution",
+   "base": "Officers who took power in July 2023; it claims to speak for a sovereign nation freed from French tutelage",
+   "aim": "Keep power through a transition of five years that can be renewed, and hold the oil, the uranium and the capital",
+   "status": "Rules by a charter of March 2025 that replaced the constitution. Its head, General Abdourahamane Tiani, is president of the Republic. Survived an attempted coup on 29 August 2026",
+   "since": 2023,
+   "weight": 9,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    8,
+    0,
+    7
+   ]
+  },
+  {
+   "id": "NER:presidential-guard",
+   "name": "Presidential Guard",
+   "short": "Presidential Guard",
+   "kind": "army",
+   "base": "A Niamey unit commanded for twelve years by the general who now rules; better paid than the front line, and said to be better equipped",
+   "aim": "Protect the palace and the man in it",
+   "status": "Made the coup of 2023 and broke the one of 2026, with Russian help. It buried three of its men on 31 August 2026",
+   "since": null,
+   "weight": 8,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    2,
+    0
+   ]
+  },
+  {
+   "id": "NER:armed-forces",
+   "name": "Niger Armed Forces",
+   "short": "The army",
+   "kind": "army",
+   "base": "Recruits from every region; units on the Mali and Burkina Faso borders take most of the losses",
+   "aim": "Beat the insurgents, get arms and rest for its units, and keep a hand on politics",
+   "status": "Loses whole positions to the jihadists several times a year. Its chief of staff was replaced on 11 September 2026, two weeks after the mutiny",
+   "since": 1960,
+   "weight": 7,
+   "arms": 4,
+   "size": {
+    "value": 33000,
+    "unit": "soldiers in the land army",
+    "year": 2023,
+    "source": 30
+   },
+   "sources": [
+    30,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "NER:farp",
+   "name": "Armed Forces for the Restoration of the Homeland (FARP)",
+   "short": "Mutineers of 2026 (FARP)",
+   "kind": "armed group",
+   "base": "Young officers and soldiers, some of them from the front-line towns of Ouallam, Téra and Dosso",
+   "aim": "Remove the head of the junta; the group published no programme beyond its first statement",
+   "status": "Held Air Base 101 for a day in August 2026 before it was retaken. About 100 were arrested; no structure is known to survive, but the grievances do",
+   "since": 2026,
+   "weight": 3,
+   "arms": 1,
+   "size": {
+    "value": 100,
+    "unit": "mutineers arrested",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "NER:issp",
+   "name": "Islamic State – Sahel Province (ISSP)",
+   "short": "Islamic State (Sahel)",
+   "kind": "armed group",
+   "base": "Fighters who move between Ménaka in Mali and the regions of Tillabéri, Tahoua and Dosso; it presents itself as a province of the Islamic State",
+   "aim": "Break the state in the borderlands, tax the villages and join its western and Nigerian fronts",
+   "status": "Raided Niamey airport on 29 January 2026, killed at least 51 soldiers at Inates in June and claimed the attack that killed 13 guards at Sanam in November",
+   "since": 2015,
+   "weight": 6,
+   "arms": 3,
+   "size": {
+    "value": 3000,
+    "unit": "fighters in all countries, upper estimate",
+    "year": 2025,
+    "source": 24
+   },
+   "sources": [
+    3,
+    24,
+    5,
+    56
+   ]
+  },
+  {
+   "id": "NER:jnim",
+   "name": "Group for the Support of Islam and Muslims (JNIM)",
+   "short": "JNIM",
+   "kind": "armed group",
+   "base": "Al-Qaeda’s coalition in the Sahel, present in Niger along the Burkina Faso border and around W National Park",
+   "aim": "Drive out the army and foreign troops and impose its law through local pacts",
+   "status": "Overran Makalondi in February 2026, killed 67 people at Garbougna in May and attacked Niamey airport on 18 June",
+   "since": 2017,
+   "weight": 5,
+   "arms": 3,
+   "size": {
+    "value": 10000,
+    "unit": "fighters in all countries, estimate",
+    "year": 2026,
+    "source": 25
+   },
+   "sources": [
+    3,
+    25,
+    5
+   ]
+  },
+  {
+   "id": "NER:iswap",
+   "name": "Islamic State West Africa Province (ISWAP)",
+   "short": "ISWAP",
+   "kind": "armed group",
+   "base": "Islands and shores of Lake Chad, mostly in Nigeria, with raids into the Diffa region",
+   "aim": "Rule and tax the lake basin",
+   "status": "Still active in Diffa. Niger left the regional force that hunted it in March 2025",
+   "since": 2016,
+   "weight": 3,
+   "arms": 3,
+   "size": {
+    "value": 12000,
+    "unit": "fighters in all countries, upper estimate",
+    "year": 2025,
+    "source": 26
+   },
+   "sources": [
+    26,
+    6,
+    33
+   ]
+  },
+  {
+   "id": "NER:jas",
+   "name": "Boko Haram (Jama’at Ahl al-Sunna, JAS)",
+   "short": "Boko Haram",
+   "kind": "armed group",
+   "base": "Fighters around Lake Chad who raid the Diffa region",
+   "aim": "Survive as a rival of ISWAP through raids and ransom",
+   "status": "Niger said it had killed the group’s leader in August 2025; an ambush near N’Guigmi in July 2026 and another attack in Diffa in November killed 25 members of the security forces between them",
+   "since": 2015,
+   "weight": 3,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    33,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "NER:bandits",
+   "name": "Bandit gangs of the Nigerian border",
+   "short": "Border bandit gangs",
+   "kind": "criminal group",
+   "base": "Rival gangs on motorcycles based in north-western Nigeria, which raid across the border into the Maradi region",
+   "aim": "Ransom, cattle and loot",
+   "status": "Tens of thousands of Nigerians fled them to Maradi from about 2020, and the raids followed. The gangs have no common leader",
+   "since": 2011,
+   "weight": 2,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    68
+   ]
+  },
+  {
+   "id": "NER:self-defence",
+   "name": "Village defence groups and the Garkuwar Kassa recruits",
+   "short": "Village defence groups",
+   "kind": "community organisation",
+   "base": "Villages of northern Tillabéri such as those of the Anzourou district, and volunteers trained by the state since August 2025",
+   "aim": "Keep raiders out of the villages, with or without the army",
+   "status": "The Anzourou group lost 26 members in one ambush in February 2026. Human Rights Watch fears that state-trained volunteers could turn into abusive militias",
+   "since": null,
+   "weight": 3,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    6,
+    3
+   ]
+  },
+  {
+   "id": "NER:pnds",
+   "name": "Networks of the former Nigerien Party for Democracy and Socialism (PNDS-Tarayya)",
+   "short": "Former PNDS networks",
+   "kind": "party",
+   "base": "The machine that governed from 2011 to 2023, now split between the followers of the overthrown president and those of his predecessor",
+   "aim": "For the first group, free the overthrown president and restore elected rule; for others, a place in what comes next",
+   "status": "Dissolved with all parties in March 2025. The last elected president, Mohamed Bazoum, and his wife are still held in the palace. The head of the junta is reported to be courting part of the network",
+   "since": 1990,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 79,
+    "unit": "seats won in the last parliament",
+    "year": 2020,
+    "source": 9
+   },
+   "sources": [
+    19,
+    35,
+    9,
+    8
+   ]
+  },
+  {
+   "id": "NER:sahel-democrats",
+   "name": "Alliance of Sahel Democrats, the exiled opposition",
+   "short": "Sahel Democrats (exile)",
+   "kind": "movement",
+   "base": "Opponents in exile from Niger, Mali and Burkina Faso, who founded it in Belgium in May 2026",
+   "aim": "A return to constitutional rule in the three countries and the release of the overthrown president",
+   "status": "Its president, a Nigerien, was stripped of her nationality by decree in June 2026. Twenty-five people had lost theirs this way by September",
+   "since": 2026,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    59,
+    57
+   ]
+  },
+  {
+   "id": "NER:m62",
+   "name": "M62 Movement",
+   "short": "M62",
+   "kind": "movement",
+   "base": "Civil-society groups of Niamey that campaigned against French troops from 2022",
+   "aim": "Sovereignty, the Sahel alliance and an end to French influence",
+   "status": "Has marched at the junta’s request; it backed the coup of 2023 and celebrated the exit from ECOWAS in January 2025",
+   "since": 2022,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    27
+   ]
+  },
+  {
+   "id": "NER:unions",
+   "name": "Trade unions, among them those of the justice staff",
+   "short": "Trade unions",
+   "kind": "union or business",
+   "base": "Civil servants, teachers, magistrates and lawyers, mostly in Niamey",
+   "aim": "Pay, the right to organise and courts that do not take orders",
+   "status": "Four justice unions were dissolved in August 2025; lawyers struck for two days. The Coalition of Trade Unions condemned the coup attempt of 2026",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    6,
+    7,
+    2
+   ]
+  },
+  {
+   "id": "NER:aec",
+   "name": "Alternative Espaces Citoyens",
+   "short": "Alternative Espaces Citoyens",
+   "kind": "movement",
+   "base": "Civil-society activists in Niamey and other towns",
+   "aim": "Civil liberties and civilian government",
+   "status": "Its secretary general has been in prison without trial since December 2024, accused of plotting against the state. A United Nations working group called the detention arbitrary in 2026",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    64,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "NER:chiefs",
+   "name": "Association of Traditional Chiefs of Niger",
+   "short": "Traditional chiefs",
+   "kind": "community organisation",
+   "base": "Sultans, canton chiefs and village heads recognised by the state",
+   "aim": "Keep their courts, their rank and quiet in the countryside",
+   "status": "Condemned the coup attempt of August 2026. Gunmen abducted the canton chief of Falwel, in Dosso, on 13 December",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    2,
+    65
+   ]
+  },
+  {
+   "id": "NER:izala",
+   "name": "Izala, the movement against innovation in Islam",
+   "short": "Izala",
+   "kind": "religious body",
+   "base": "Reformist Sunni preachers and mosques, strongest in Maradi and close to clerics in Jos, Nigeria",
+   "aim": "A stricter practice of Islam, against the customs of the older Sufi brotherhoods",
+   "status": "Riots over a fashion show in November 2000 brought a crackdown on hard-line groups; relations between believers are otherwise described as good. State media broadcast sermons by approved preachers",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    66,
+    67
+   ]
+  },
+  {
+   "id": "NER:fpl",
+   "name": "Patriotic Liberation Front (FPL)",
+   "short": "FPL",
+   "kind": "armed group",
+   "base": "Fighters around the Agadem oil block and in the border triangle with Libya and Chad",
+   "aim": "Bring down the junta that took power in 2023",
+   "status": "Its leader was released by eastern Libya’s army in June 2026. ISS counts it among the groups that have regrouped near the oil fields",
+   "since": 2023,
+   "weight": 2,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    12,
+    39
+   ]
+  },
+  {
+   "id": "NER:fpj",
+   "name": "Patriotic Front for Justice and Patriotic Movement for Freedom and Justice",
+   "short": "FPJ and allied fronts",
+   "kind": "armed group",
+   "base": "Two small fronts of the Niger, Libya and Chad border triangle",
+   "aim": "Bring down the junta, by the account of ISS and Niamey; the fronts publish little",
+   "status": "Remobilised since the coup of 2023, according to ISS; Niamey says Chad and eastern Libya have links with them",
+   "since": null,
+   "weight": 2,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    12,
+    39
+   ]
+  },
+  {
+   "id": "NER:crr",
+   "name": "Council of Resistance for the Republic (CRR)",
+   "short": "CRR",
+   "kind": "movement",
+   "base": "A former rebel leader and unnamed politicians opposed to the coup",
+   "aim": "Topple the junta and restore the elected president",
+   "status": "Founded in August 2023 by a former rebel leader and minister who has since obtained asylum-seeker status in France. It also calls itself the Free Armed Forces; its strength is unknown",
+   "since": 2023,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    28,
+    29
+   ]
+  },
+  {
+   "id": "NER:africa-corps",
+   "name": "Africa Corps (Russian defence ministry)",
+   "short": "Africa Corps",
+   "kind": "foreign force",
+   "base": "Russian soldiers based at Air Base 101 in Niamey",
+   "aim": "Keep a friendly government in place and Russian influence over its minerals",
+   "status": "About 200 men, with drones, helped retake the airbase from the mutineers in August 2026",
+   "since": 2024,
+   "weight": 5,
+   "arms": 3,
+   "size": {
+    "value": 200,
+    "unit": "soldiers used against the mutiny",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "NER:mahamid-chiefs",
+   "name": "Mahamid tribal chiefs who appealed against the expulsion order",
+   "short": "Mahamid chiefs’ appeal",
+   "kind": "community organisation",
+   "base": "Twenty-five chiefs of herding families settled in Diffa and Zinder since the droughts and wars of the 1970s and 1980s, some for longer",
+   "aim": "Have the order of 7 October 2026 annulled and recover identity papers",
+   "status": "Filed two appeals in November 2026, with the prime minister and the state court. The deadline to leave is 31 December",
+   "since": 2026,
+   "weight": 2,
+   "arms": 0,
+   "size": {
+    "value": 25,
+    "unit": "chiefs who signed",
+    "year": 2026,
+    "source": 13
+   },
+   "sources": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "NER:cnpc",
+   "name": "China National Petroleum Corporation and its pipeline and refinery companies",
+   "short": "CNPC",
+   "kind": "union or business",
+   "base": "Operator of the Agadem oil field, the Zinder refinery and the pipeline to the coast of Benin",
+   "aim": "Recover its investment and keep its fields",
+   "status": "Fined in late November 2026 and told that its undeveloped fields at Agadem would be taken back",
+   "since": 2003,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    17,
+    38
+   ]
+  },
+  {
+   "id": "NER:orano",
+   "name": "Orano",
+   "short": "Orano",
+   "kind": "union or business",
+   "base": "French state-backed uranium company, in the Arlit area since 1971 through the firms it succeeded",
+   "aim": "Compensation for its mines and the uranium stocked on site",
+   "status": "Lost its permits, then its Somaïr mine to nationalisation in June 2025. It has taken Niger to arbitration at the World Bank’s tribunal",
+   "since": 1968,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    20
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "NER:west-jihad",
+   "title": "The road to Niamey: the state against two jihadist armies",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "The junta, the army, village defence groups and Russian troops",
+     "actors": [
+      "NER:cnsp",
+      "NER:armed-forces",
+      "NER:self-defence",
+      "NER:africa-corps"
+     ]
+    },
+    {
+     "name": "Islamic State – Sahel Province",
+     "actors": [
+      "NER:issp"
+     ]
+    },
+    {
+     "name": "JNIM",
+     "actors": [
+      "NER:jnim"
+     ]
+    }
+   ],
+   "about": "Since 2015 fighters from Mali have pushed into Tillabéri, then Tahoua and Dosso. The Islamic State province demands a religious tax and has massacred villagers, nearly all of them Muslims, some at prayer; JNIM prefers pacts and ambushes. The army took power in 2023 saying it would do better. Its own air strikes have killed civilians, at least 17 of them at a market in January 2026. That year both groups struck the airport of the capital, and they also fight each other on the Burkina Faso border. Across the country ACLED counted nearly 6,000 deaths in the three years after the coup, against nearly 3,200 in the three before.",
+   "regions": [
+    "Tillabéri",
+    "Tahoua",
+    "Dosso",
+    "Niamey"
+   ],
+   "since": 2015,
+   "rung": 4,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "Russia",
+     "iso3": "RUS",
+     "side": 0,
+     "how": "Africa Corps soldiers, trainers and drones based in Niamey since April 2024",
+     "source": 23
+    },
+    {
+     "who": "Algeria",
+     "iso3": "DZA",
+     "side": 0,
+     "how": "Fighter jets since August 2026, helicopters, and troops approved by its parliament in October to guard energy sites",
+     "source": 12
+    },
+    {
+     "who": "Mali and Burkina Faso",
+     "iso3": "MLI",
+     "side": 0,
+     "how": "A joint force of 5,000 with its headquarters in Niamey, launched in December 2025",
+     "source": 54
+    },
+    {
+     "who": "Islamic State’s West Africa Province",
+     "iso3": null,
+     "side": 1,
+     "how": "Took part in the raid on Niamey airport in January 2026",
+     "source": 24
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2019,
+     "what": "More than 70 soldiers died when the Islamic State overran the Inates post; another 89 fell at Chinagodrar a month later",
+     "source": 24
+    },
+    {
+     "year": 2025,
+     "what": "Gunmen killed worshippers in the mosques of Fambita in March and Manda in June",
+     "source": 6
+    },
+    {
+     "year": 2026,
+     "what": "An army drone struck a crowded market in the west and killed at least 17 civilians",
+     "source": 58
+    },
+    {
+     "year": 2026,
+     "what": "Two attacks on the capital’s airport within five months, one by each group",
+     "source": 3
+    }
+   ],
+   "triggers": [
+    "Fall of a department capital such as Téra or Ouallam",
+    "Bamako or Ouagadougou taken by JNIM",
+    "A blockade of the roads into Niamey",
+    "An army strike that kills people at a market"
+   ],
+   "restraints": [
+    "The two groups fight each other",
+    "Taxes and massacres turn villages against the Islamic State",
+    "Drones, Russian and Algerian help",
+    "The river and the open country around Niamey are hard to hold"
+   ],
+   "settlement": "Local truces like those tried under the last elected government, amnesty for local fighters, open grazing routes and courts, and an army that stays in the villages",
+   "rupture": "The west slips out of government hands, the roads to Niamey are cut and the capital has to be supplied by air and river",
+   "share": 0.44,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.12,
+      "campaign": 0.1,
+      "repress": 0.2,
+      "arm": 0.2,
+      "fight": 0.36,
+      "settle": 0.02
+     },
+     "high": {
+      "bargain": 0.08,
+      "repress": 0.22,
+      "arm": 0.25,
+      "fight": 0.44,
+      "settle": 0.01
+     },
+     "because": "The junta dropped the talks and amnesties of its predecessor for offensives, decreed general mobilisation in December 2025 and trains villagers; it is also reported to have swapped prisoners with JNIM in August 2026"
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.08,
+      "split": 0.02,
+      "arm": 0.25,
+      "fight": 0.65
+     },
+     "high": {
+      "campaign": 0.05,
+      "split": 0.03,
+      "arm": 0.17,
+      "fight": 0.75
+     },
+     "because": "It taxes and moves supplies quietly in new districts, then attacks camps and massacres villages that refuse to pay"
+    },
+    {
+     "side": 2,
+     "low": {
+      "bargain": 0.14,
+      "campaign": 0.2,
+      "arm": 0.26,
+      "fight": 0.38,
+      "settle": 0.02
+     },
+     "high": {
+      "bargain": 0.08,
+      "campaign": 0.1,
+      "arm": 0.2,
+      "fight": 0.61,
+      "settle": 0.01
+     },
+     "because": "In Dosso it preached in mosques and joined local trade before it attacked; it overran two camps and raided the airport in 2026"
+    }
+   ],
+   "sources": [
+    3,
+    6,
+    5,
+    1,
+    33,
+    55,
+    58,
+    61
+   ]
+  },
+  {
+   "id": "NER:barracks",
+   "title": "The palace guard and the soldiers at the front",
+   "kind": "military",
+   "sides": [
+    {
+     "name": "The junta, the Presidential Guard and their Russian partners",
+     "actors": [
+      "NER:cnsp",
+      "NER:presidential-guard",
+      "NER:africa-corps"
+     ]
+    },
+    {
+     "name": "Mutinous officers and soldiers of front-line units",
+     "actors": [
+      "NER:farp"
+     ]
+    }
+   ],
+   "about": "The units that guard the capital are better paid and run fewer risks than those that hold posts on the Mali border, and are said to be better equipped. In June 2025 men at Filingué and Téra refused to go out on a mission. On 29 August 2026 soldiers calling themselves the FARP seized Air Base 101, fired on the palace and announced a change of ruler. At least 27 people died before the Guard and the Russians won. The government blamed France and unnamed African states. An officer shown on state television named Benin, Chad and Côte d’Ivoire, and said that callers from the Emirates had urged him to join. Paris and Cotonou deny it, and no evidence has been published.",
+   "regions": [
+    "Niamey",
+    "Tillabéri",
+    "Dosso"
+   ],
+   "since": 2025,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "Russia",
+     "iso3": "RUS",
+     "side": 0,
+     "how": "About 200 soldiers with drones helped retake the airbase",
+     "source": 0
+    },
+    {
+     "who": "Algeria",
+     "iso3": "DZA",
+     "side": 0,
+     "how": "Sent four fighter jets to Niamey on 30 August 2026",
+     "source": 2
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1996,
+     "what": "Officers deposed the elected president after a deadlock between him and his parliament",
+     "source": 32
+    },
+    {
+     "year": 1999,
+     "what": "The president who had come to power by the coup of 1996 was killed by his own guards",
+     "source": 30
+    },
+    {
+     "year": 2010,
+     "what": "Soldiers removed a president who had rewritten the constitution to stay, and held elections a year later",
+     "source": 32
+    },
+    {
+     "year": 2021,
+     "what": "A night attack on the palace failed two days before the inauguration of an elected president",
+     "source": 9
+    },
+    {
+     "year": 2023,
+     "what": "The Presidential Guard locked up the president it was paid to protect",
+     "source": 2
+    }
+   ],
+   "triggers": [
+    "Another camp overrun with dozens dead",
+    "Unpaid allowances",
+    "Trials or purges of popular officers",
+    "Departure of the Russian contingent"
+   ],
+   "restraints": [
+    "A Guard that has held, with Russian and Algerian support",
+    "Jihadists profit from every mutiny, and officers know it",
+    "Commanders reshuffled since September 2026"
+   ],
+   "settlement": "Rotation, equal pay and arms for front-line units, and a dated handover that lets officers leave politics without going to prison",
+   "rupture": "Units leave the front and march on Niamey, the army splits into rival commands and the capital becomes a battlefield",
+   "share": 0.24,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.25,
+      "campaign": 0.2,
+      "repress": 0.4,
+      "arm": 0.13,
+      "settle": 0.02
+     },
+     "high": {
+      "bargain": 0.12,
+      "campaign": 0.08,
+      "repress": 0.45,
+      "arm": 0.1,
+      "fight": 0.24,
+      "settle": 0.01
+     },
+     "because": "It reshuffles commanders, blames foreign powers on television and called in Russian drones when its airbase was taken"
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.35,
+      "protest": 0.3,
+      "split": 0.2,
+      "arm": 0.13,
+      "settle": 0.02
+     },
+     "high": {
+      "bargain": 0.12,
+      "protest": 0.18,
+      "split": 0.3,
+      "arm": 0.15,
+      "fight": 0.24,
+      "settle": 0.01
+     },
+     "because": "Soldiers refused orders in June 2025 and asked for better means; fourteen months later some of them took the airbase"
+    }
+   ],
+   "sources": [
+    0,
+    2,
+    1,
+    3,
+    60
+   ]
+  },
+  {
+   "id": "NER:lake-chad",
+   "title": "Diffa between ISWAP, Boko Haram and the garrison",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "The junta and the army",
+     "actors": [
+      "NER:cnsp",
+      "NER:armed-forces"
+     ]
+    },
+    {
+     "name": "ISWAP",
+     "actors": [
+      "NER:iswap"
+     ]
+    },
+    {
+     "name": "Boko Haram (JAS)",
+     "actors": [
+      "NER:jas"
+     ]
+    }
+   ],
+   "about": "The south-east has lived with raids from the Nigerian side of Lake Chad since 2015. The two jihadist groups are enemies, and both have killed and displaced villagers. Niger left the regional force in March 2025, two months after it left ECOWAS. An ambush near N’Guigmi killed 14 in July 2026 and an attack in November killed 11 soldiers.",
+   "regions": [
+    "Diffa",
+    "Lake Chad",
+    "Zinder"
+   ],
+   "local": true,
+   "since": 2015,
+   "rung": 4,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2025,
+     "what": "The air force said it had killed the leader of Boko Haram on a lake island",
+     "source": 33
+    },
+    {
+     "year": 2026,
+     "what": "Boko Haram ambushed troops near N’Guigmi, killing 14",
+     "source": 3
+    }
+   ],
+   "triggers": [
+    "An army withdrawal from the lake shore to guard the capital",
+    "Attacks on the Agadem oil road",
+    "Collapse of army posts in north-eastern Nigeria"
+   ],
+   "restraints": [
+    "The two groups fight each other",
+    "Open desert favours aircraft",
+    "Shared interest with Nigeria and Chad, whatever the state of relations"
+   ],
+   "settlement": "Return to a joint lake force, a safe way out for fighters who surrender, and fishing and farming reopened under guard",
+   "rupture": "ISWAP takes and holds the lake shore towns and taxes the road between Diffa and N’Guigmi",
+   "share": 0.11,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.1,
+      "campaign": 0.08,
+      "repress": 0.35,
+      "arm": 0.12,
+      "fight": 0.33,
+      "settle": 0.02
+     },
+     "high": {
+      "bargain": 0.05,
+      "repress": 0.35,
+      "arm": 0.15,
+      "fight": 0.44,
+      "settle": 0.01
+     },
+     "because": "It answers with air strikes, and in 2026 with the expulsion of a herding community it accuses of helping the groups"
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.18,
+      "arm": 0.32,
+      "fight": 0.5
+     },
+     "high": {
+      "campaign": 0.08,
+      "arm": 0.22,
+      "fight": 0.7
+     },
+     "because": "It prefers to tax and to strike isolated posts, and saves large assaults for Nigeria"
+    },
+    {
+     "side": 2,
+     "low": {
+      "split": 0.12,
+      "arm": 0.28,
+      "fight": 0.6
+     },
+     "high": {
+      "split": 0.12,
+      "arm": 0.18,
+      "fight": 0.7
+     },
+     "because": "It lives from raids and ransom, and has outlived the reported death of several leaders"
+    }
+   ],
+   "sources": [
+    3,
+    4,
+    6,
+    26,
+    33
+   ]
+  },
+  {
+   "id": "NER:north",
+   "title": "The desert fronts, the oil fields and Niamey",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "The junta and the army",
+     "actors": [
+      "NER:cnsp",
+      "NER:armed-forces"
+     ]
+    },
+    {
+     "name": "FPL, FPJ and the Council of Resistance",
+     "actors": [
+      "NER:fpl",
+      "NER:fpj",
+      "NER:crr"
+     ]
+    }
+   ],
+   "about": "Oil and uranium come out of the emptiest regions, and people there have long said that the money goes south. Two Tuareg-led rebellions ended in agreements in 1995 and 2009. Since the coup of 2023 small new fronts have formed around Agadem and the Libyan border, first in the name of the overthrown president. Algeria, Chad and the rulers of eastern Libya all have a hand in the region.",
+   "regions": [
+    "Agadez",
+    "Kawar",
+    "Agadem",
+    "Djado"
+   ],
+   "since": 1990,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "Algeria",
+     "iso3": "DZA",
+     "side": 0,
+     "how": "Troops allowed to guard the Kafra oil block and the route of the gas pipeline",
+     "source": 12
+    },
+    {
+     "who": "The Haftar command in Benghazi",
+     "iso3": "LBY",
+     "side": 0,
+     "how": "Arms and vehicles for a joint border force, delivered in December 2026",
+     "source": 39
+    },
+    {
+     "who": "The Haftar command in Benghazi",
+     "iso3": "LBY",
+     "side": 1,
+     "how": "Freed the leader of the FPL in June 2026 and keeps leverage over the fronts, according to ISS",
+     "source": 12
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1995,
+     "what": "An agreement with Tuareg and some Toubou fronts promised the north more of the mineral income and took fighters into the army",
+     "source": 31
+    },
+    {
+     "year": 2007,
+     "what": "The MNJ took up arms, attacked Agadez airport and mined the uranium road; an amnesty followed in 2009",
+     "source": 31
+    },
+    {
+     "year": 2024,
+     "what": "Rebels opposed to the junta damaged the new oil pipeline after a single shipment",
+     "source": 38
+    }
+   ],
+   "triggers": [
+    "An open break between Niamey and N’Djamena or Benghazi",
+    "Deaths of gold diggers or herders in an army or foreign strike",
+    "Oil revenue that visibly bypasses the region"
+   ],
+   "restraints": [
+    "The fronts are small and divided",
+    "Past agreements took many former rebels into the army and public posts",
+    "Gold pays, and since 2023 carrying migrants north is legal again",
+    "Algerian troops on the pipeline route and a joint border force with eastern Libya"
+   ],
+   "settlement": "The mining share promised to northern communes paid on time, elected regional councils restored and fighters taken into a Saharan guard",
+   "rupture": "The fronts unite, cut the pipeline and the uranium road, and a neighbour arms them",
+   "share": 0.09,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.35,
+      "campaign": 0.12,
+      "repress": 0.25,
+      "arm": 0.13,
+      "fight": 0.1,
+      "settle": 0.05
+     },
+     "high": {
+      "bargain": 0.18,
+      "repress": 0.32,
+      "arm": 0.17,
+      "fight": 0.29,
+      "settle": 0.04
+     },
+     "because": "Niamey first calls the rebels bandits, then makes peace with posts and amnesties, as in 1995 and 2009"
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.25,
+      "campaign": 0.25,
+      "split": 0.2,
+      "arm": 0.2,
+      "fight": 0.06,
+      "settle": 0.04
+     },
+     "high": {
+      "bargain": 0.12,
+      "campaign": 0.1,
+      "split": 0.18,
+      "arm": 0.3,
+      "fight": 0.28,
+      "settle": 0.02
+     },
+     "because": "Fronts of the north have mined the uranium road and sabotaged the pipeline, then split into rival names and negotiated"
+    }
+   ],
+   "sources": [
+    12,
+    31,
+    38,
+    28,
+    39,
+    70
+   ]
+  },
+  {
+   "id": "NER:civilian-rule",
+   "title": "Refoundation or elections",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The junta and the movements that support it",
+     "actors": [
+      "NER:cnsp",
+      "NER:m62"
+     ]
+    },
+    {
+     "name": "Former ruling party loyalists, exiles, unions and rights groups",
+     "actors": [
+      "NER:pnds",
+      "NER:sahel-democrats",
+      "NER:unions",
+      "NER:aec"
+     ]
+    }
+   ],
+   "about": "The junta says parties and foreign powers emptied the state, and that it must be founded again before anyone votes. Its opponents say that the last elected president is a prisoner without a judge, and that a term of five years that can be renewed is not a transition. Thousands marched for the coup of 2023 in Niamey, after twelve years of government by one party. Since March 2025 no party is legal, and a march announced by critics in July 2025 was banned. By September 2026 the junta had provisionally taken the nationality of 25 people, most of them exiles.",
+   "regions": [
+    "Niamey",
+    "Tahoua",
+    "Zinder",
+    "Maradi"
+   ],
+   "since": 2023,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "Court of Justice of ECOWAS",
+     "iso3": null,
+     "side": 1,
+     "how": "Ordered the release and return of the overthrown president; Niger has since left the bloc",
+     "source": 35
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1990,
+     "what": "Police fire on a student march killed three; within two years a national conference had ended one-party rule",
+     "source": 32
+    },
+    {
+     "year": 2009,
+     "what": "A president dissolved the constitutional court to stay in office and was overthrown the following year",
+     "source": 32
+    },
+    {
+     "year": 2025,
+     "what": "All political parties were dissolved by decree on the day the president of the transition was sworn in",
+     "source": 8
+    }
+   ],
+   "triggers": [
+    "A trial of the overthrown president, or news about his health",
+    "Fuel shortages and unpaid salaries",
+    "A second term for the transition in 2030"
+   ],
+   "restraints": [
+    "Fear of arrest",
+    "Rallies around the flag and the memory of the old parties’ quarrels",
+    "The jihadist threat, which every camp invokes"
+   ],
+   "settlement": "Release of political prisoners, legal parties, and a dated vote under a new constitution put to a referendum",
+   "rupture": "Strikes and student marches meet gunfire, and part of the army changes sides",
+   "share": 0.05,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.15,
+      "campaign": 0.4,
+      "protest": 0.05,
+      "repress": 0.4
+     },
+     "high": {
+      "bargain": 0.1,
+      "campaign": 0.2,
+      "protest": 0.1,
+      "repress": 0.59,
+      "settle": 0.01
+     },
+     "because": "It frees some detainees, as in April 2025, dissolves unions and parties by decree, strips exiled critics of their nationality and calls supporters into the streets"
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.3,
+      "campaign": 0.48,
+      "protest": 0.17,
+      "split": 0.05
+     },
+     "high": {
+      "bargain": 0.15,
+      "campaign": 0.27,
+      "protest": 0.48,
+      "split": 0.1
+     },
+     "because": "Unions strike and lawyers petition courts; the former ruling party divides over whether to deal with the generals"
+    }
+   ],
+   "sources": [
+    8,
+    6,
+    7,
+    19,
+    35,
+    27,
+    57,
+    58
+   ]
+  },
+  {
+   "id": "NER:mahamid",
+   "title": "Who is a citizen in Diffa and Zinder",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "The interior ministry and the governors of Diffa and Zinder",
+     "actors": [
+      "NER:cnsp"
+     ]
+    },
+    {
+     "name": "Mahamid chiefs who contest the expulsion",
+     "actors": [
+      "NER:mahamid-chiefs"
+     ]
+    }
+   ],
+   "about": "In November 2026 officials told Mahamid Arab families in Diffa and Zinder to leave Niger by 31 December. Schools and wells had been closed and identity cards taken. The ministry speaks of false papers, land grabbing, arms trafficking and links with Boko Haram; the governor of Diffa says that only individuals are targeted. The chiefs answer that many of those expelled were born in Niger and hold its nationality, and their spokesperson says they are being punished as supposed friends of the overthrown president, who is an Arab from another community. More than 20,000 people from Niger have been registered in Nigeria. A similar order was suspended in 2006.",
+   "regions": [
+    "Diffa",
+    "Zinder"
+   ],
+   "since": 2006,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "Government of Chad",
+     "iso3": "TCD",
+     "side": 1,
+     "how": "Took in families and accused Niamey of breaking the African ban on collective expulsion",
+     "source": 15
+    },
+    {
+     "who": "African Commission on Human and Peoples’ Rights",
+     "iso3": null,
+     "side": 1,
+     "how": "Asked Niger to suspend the expulsions and return the papers",
+     "source": 13
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2006,
+     "what": "The government announced the deportation of thousands of Mahamid to Chad and suspended it after neighbours intervened",
+     "source": 14
+    }
+   ],
+   "triggers": [
+    "The deadline of 31 December 2026 enforced by the army",
+    "Wells and pastures handed to other communities",
+    "Armed groups courting people left without papers"
+   ],
+   "restraints": [
+    "Appeals before the state court",
+    "Pressure from Nigeria, Chad and the African Union",
+    "Officials’ public warnings against blaming a whole community"
+   ],
+   "settlement": "Papers returned, each case judged on its own, and wells and grazing shared under agreements signed by all the chiefs",
+   "rupture": "Expelled families are pushed back and forth across three borders, and fighting over wells spreads to the whole lake basin",
+   "share": 0.05,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.25,
+      "campaign": 0.2,
+      "repress": 0.53,
+      "settle": 0.02
+     },
+     "high": {
+      "bargain": 0.12,
+      "campaign": 0.13,
+      "repress": 0.74,
+      "settle": 0.01
+     },
+     "because": "The order of 2006 was withdrawn under pressure; that of 2026 is being carried out, with schools and wells closed first"
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.55,
+      "campaign": 0.35,
+      "protest": 0.08,
+      "settle": 0.02
+     },
+     "high": {
+      "bargain": 0.4,
+      "campaign": 0.35,
+      "protest": 0.24,
+      "settle": 0.01
+     },
+     "because": "The chiefs have gone to the prime minister and the state court, not to arms"
+    }
+   ],
+   "sources": [
+    13,
+    14,
+    16,
+    15
+   ]
+  },
+  {
+   "id": "NER:underground",
+   "title": "Who keeps the oil, the uranium and the gold",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The junta",
+     "actors": [
+      "NER:cnsp"
+     ]
+    },
+    {
+     "name": "Foreign operators: CNPC and Orano",
+     "actors": [
+      "NER:cnpc",
+      "NER:orano"
+     ]
+    }
+   ],
+   "about": "For fifty years Niger sold ore to France and stayed among the poorest countries on earth. The junta took back the Somaïr mine in 2025 and put its uranium on the open market; Orano calls the shipments illegal. Oil has become the larger prize, though a country that exports crude has run short of petrol. Niamey wants CNPC to bring home more than 3,000 billion CFA francs of export income, and in November 2026 announced fines and the loss of undeveloped fields. The pipeline ends in Benin, a country whose border Niger keeps closed.",
+   "regions": [
+    "Agadem",
+    "Arlit",
+    "Zinder",
+    "Dosso"
+   ],
+   "since": 2006,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2024,
+     "what": "The border quarrel with Benin held up exports through the new pipeline until China mediated",
+     "source": 38
+    },
+    {
+     "year": 2025,
+     "what": "Niger expelled the Chinese heads of the oil companies, then nationalised the Somaïr uranium mine",
+     "source": 33
+    }
+   ],
+   "triggers": [
+    "CNPC stops pumping",
+    "A tribunal orders seizure of a uranium cargo",
+    "Fuel queues in Niamey"
+   ],
+   "restraints": [
+    "Both sides lose if the oil stops",
+    "China has also lent money against future oil",
+    "New investors from Turkey, Australia, Canada and the United States watch how contracts end"
+   ],
+   "settlement": "Export income paid into banks in Niamey, a larger state share and local jobs, against stable terms for the operators",
+   "rupture": "The pipeline stops, the treasury cannot pay the army and buyers refuse the uranium",
+   "share": 0.02,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.2,
+      "repress": 0.25,
+      "settle": 0.05
+     },
+     "high": {
+      "bargain": 0.35,
+      "campaign": 0.15,
+      "repress": 0.45,
+      "settle": 0.05
+     },
+     "because": "It sets deadlines, expels managers and takes over permits, then signs again with the same firms or with new ones"
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.65,
+      "campaign": 0.3,
+      "settle": 0.05
+     },
+     "high": {
+      "bargain": 0.6,
+      "campaign": 0.3,
+      "settle": 0.1
+     },
+     "because": "CNPC negotiates and slows its projects; Orano went to arbitration"
+    }
+   ],
+   "sources": [
+    17,
+    20,
+    38,
+    37,
+    11
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "TCD",
+   "about": "Niamey says that a drone sent from Chad killed two civilians in the Agadez region on the night of 24 October 2026; Chad denies it and says that Niger shelters its rebels. The expulsion of Mahamid families made it worse.",
+   "rung": 2,
+   "trend": "rising",
+   "source": 62
+  },
+  {
+   "iso3": "BEN",
+   "about": "Niger has kept the border closed since 2023 and asks for security and legal guarantees before it reopens. A visit by Benin’s new president in June 2026 warmed the tone, not the frontier. Niger’s oil still leaves through a Beninese port.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 18
+  },
+  {
+   "iso3": "FRA",
+   "about": "French troops were expelled in 2023 and the mines of Orano taken over. Niamey accused Paris, without published proof, of orchestrating the mutiny of August 2026; France denied it.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 61
+  },
+  {
+   "iso3": "NGA",
+   "about": "On 21 December 2026 Nigeria closed part of the border as people expelled from Niger arrived, saying that armed groups could hide among them. Relations have been cold since the regional sanctions of 2023.",
+   "rung": 1,
+   "trend": "rising",
+   "source": 16
+  },
+  {
+   "iso3": "CIV",
+   "about": "Accused by Niamey, with France and Benin and without published evidence, of sponsoring the airport attack of January 2026.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 36
+  }
+ ],
+ "tilt": {
+  "civilWar": 1.4,
+  "coup": 1.5,
+  "autocracy": 1.2,
+  "growth": 1.0,
+  "because": "Two jihadist armies in the west, two more on Lake Chad and small fronts in the north put Niger above countries with a similar past, though these groups fight one another and past northern rebellions ended in agreements. Officers have taken power five times since 1974, and tried again in 2021 and 2026. No party is legal and no vote is scheduled, so an opening will take longer than usual. Oil, gold and irrigation support growth of about 7%, but the population grows by more than 3% a year and the war eats the budget."
+ },
+ "economy": {
+  "engines": [
+   "Crude oil from Agadem, piped to the coast of Benin since 2024",
+   "Rain-fed millet, cowpeas and livestock, and new irrigated land",
+   "Uranium around Arlit, with the Dasa and Madaouela projects",
+   "Gold, dug by hand and since December 2026 in a new industrial plant run with Turkey",
+   "Trade with Nigeria"
+  ],
+  "weakSpots": [
+   "No coast, and a closed border on the shortest road to the sea",
+   "One harvest a year that depends on the rains",
+   "Disputes with the Chinese oil operators and with Orano, and petrol shortages at home",
+   "Schools closed by insecurity, above all in Tillabéri",
+   "Banks short of cash and a budget that leans on oil",
+   "Imported Nigerian electricity"
+  ]
+ },
+ "threads": [
+  {
+   "id": "NER:benin-border",
+   "title": "The bridge at Malanville",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "Niger reopened its border with Benin, and lorries crossed the Malanville bridge again",
+   "aside": "The canoes that had carried the trade underneath it throughout reported a sharp fall in business.",
+   "earliest": 2027,
+   "latest": 2036,
+   "chance": 0.75,
+   "needs": [],
+   "stops": [],
+   "today": "The border has been closed on Niger’s side since 2023, while canoes and the oil pipeline cross it",
+   "sources": [
+    18
+   ]
+  },
+  {
+   "id": "NER:transition-extended",
+   "title": "The renewable transition",
+   "kind": "politics",
+   "tone": "bad",
+   "headline": "The transition in Niger was extended for another five years",
+   "aside": "By then the regime had outlasted four of the seven republics that came before it.",
+   "earliest": 2030,
+   "latest": 2031,
+   "chance": 0.65,
+   "needs": [
+    "autocracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "The charter of March 2025 set a transition of five years, described as flexible and open to renewal",
+   "sources": [
+    8,
+    7
+   ]
+  },
+  {
+   "id": "NER:vote",
+   "title": "The next ballot",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Nigeriens elected a president, in the first such vote since parties were dissolved",
+   "aside": "The indelible ink had been ordered for an earlier date and had to be tested for age.",
+   "earliest": 2031,
+   "latest": 2046,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "coup",
+    "war"
+   ],
+   "today": "The last presidential election was held in 2020 and 2021; all parties were dissolved in March 2025",
+   "sources": [
+    9,
+    8
+   ]
+  },
+  {
+   "id": "NER:mars",
+   "title": "The stone from Mars",
+   "kind": "science",
+   "tone": "good",
+   "headline": "The largest piece of Mars on Earth came home to Agadez",
+   "aside": "It had crossed space without papers. The return flight required eleven.",
+   "earliest": 2028,
+   "latest": 2050,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [],
+   "today": "A Martian meteorite of 24.7 kg found in the Agadez region in 2023 was sold in New York in 2025. Niger opened an inquiry, and the United States seized the stone in July 2026",
+   "sources": [
+    41
+   ]
+  },
+  {
+   "id": "NER:kandadji",
+   "title": "The dam at Kandadji",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "Kandadji Dam sent its first electricity to Niamey",
+   "aside": "The first stone had been laid in 2008 for completion in 2013. The stone was found to be in excellent condition.",
+   "earliest": 2030,
+   "latest": 2050,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Works began in 2008, passed from a Russian to a Chinese contractor and were suspended after the coup of 2023; the World Bank still lists the programme among those it finances",
+   "sources": [
+    40,
+    10
+   ]
+  },
+  {
+   "id": "NER:cup",
+   "title": "The Cup in Niamey",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Niamey hosted a match of the Africa Cup of Nations for the first time",
+   "aside": "The inspectors of 2026 had found no approved stadium and one hotel full of builders. The hotel was finished first.",
+   "earliest": 2032,
+   "latest": 2048,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "Africa Cup of Nations",
+   "prize": "host of the Africa Cup of Nations",
+   "today": "Niger, Mali and Burkina Faso want to host the 2032 tournament together. Inspectors came to Niamey in November 2026; Niger has no approved stadium",
+   "sources": [
+    42
+   ]
+  },
+  {
+   "id": "NER:gas",
+   "title": "Gas across the desert",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "Nigerian gas crossed Niger and reached the Algerian coast",
+   "aside": "The pipeline had first been proposed in the 1970s, and had been about to start ever since.",
+   "earliest": 2032,
+   "latest": 2056,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Algeria began its section of the Trans-Saharan pipeline in June 2026; Niger is expected to start in early 2027. The investment decision has not been taken",
+   "sources": [
+    22,
+    10
+   ]
+  },
+  {
+   "id": "NER:addax",
+   "title": "The addax of Termit",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "Rangers in the Termit desert searched a whole season and found no wild addax",
+   "aside": "Chad, whose own herd descended from animals flown in from Abu Dhabi, offered to lend some.",
+   "earliest": 2032,
+   "latest": 2062,
+   "chance": 0.38,
+   "needs": [],
+   "stops": [],
+   "today": "Termit is one of the last refuges of this white antelope. Fewer than 100 were thought to remain in the wild in 2016; a reintroduced herd in Chad is now larger than that",
+   "sources": [
+    63,
+    43
+   ]
+  },
+  {
+   "id": "NER:hausa-exam",
+   "title": "An exam in Hausa",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "School-leavers in Niger sat the whole baccalauréat in Hausa for the first time",
+   "aside": "The examination kept its French name, the committee on terminology having asked for more time.",
+   "earliest": 2034,
+   "latest": 2060,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [],
+   "today": "The charter of 2025 made Hausa the only national language and demoted French to a working language; Zarma, Tamasheq, Fulfulde and Kanuri are recognised as spoken",
+   "sources": [
+    32,
+    54
+   ]
+  },
+  {
+   "id": "NER:olympic-gold",
+   "title": "A first Olympic gold",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Niger won its first Olympic gold medal",
+   "aside": "The delegation counted one athlete, one coach and fourteen officials, all of whom were photographed.",
+   "earliest": 2032,
+   "latest": 2068,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [],
+   "cycle": "Summer Olympics",
+   "today": "Niger has two Olympic medals in more than sixty years: a boxing bronze in 1972 and a taekwondo silver in 2016",
+   "sources": [
+    44
+   ]
+  },
+  {
+   "id": "NER:papers",
+   "title": "Papers returned in Diffa",
+   "kind": "society",
+   "tone": "good",
+   "headline": "Niger gave identity papers back to Mahamid families expelled years before",
+   "aside": "The files had all been kept. Nobody had given the order to destroy them.",
+   "earliest": 2034,
+   "latest": 2064,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Up to 2,000 identity cards were confiscated in 2026, and 25 chiefs have appealed to the prime minister and the state court",
+   "sources": [
+    13
+   ]
+  },
+  {
+   "id": "NER:camps",
+   "title": "The way back to the villages",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The last camp for displaced villagers in Tillabéri closed, and families went home to sow",
+   "aside": "Some of those who went home had been born in the camp.",
+   "earliest": 2038,
+   "latest": 2072,
+   "chance": 0.5,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "On 31 August 2026 Niger had more than a million people forced from their homes, refugees included, and the number was still rising",
+   "sources": [
+    10,
+    45
+   ]
+  },
+  {
+   "id": "NER:handover",
+   "title": "One elected president to another",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "One elected president of Niger handed over to another, for only the second time",
+   "aside": "The Presidential Guard presented arms and then, to general relief, put them away.",
+   "earliest": 2041,
+   "latest": 2076,
+   "chance": 0.4,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "The handover of 2021 was the first between two elected presidents; the second of them was overthrown by his own guard two years later",
+   "sources": [
+    2,
+    9
+   ]
+  },
+  {
+   "id": "NER:train",
+   "title": "The train that never left",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "A train left Niamey station and reached the sea",
+   "aside": "The station had been inaugurated in 2014 and was by then among the least worn in Africa.",
+   "earliest": 2042,
+   "latest": 2076,
+   "chance": 0.22,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The 145 km line from Niamey to Dosso, built between 2014 and 2016, never joined Benin’s network and has not carried a regular train; the heat has bent its rails",
+   "sources": [
+    46
+   ]
+  },
+  {
+   "id": "NER:confederation",
+   "title": "The end of the Sahel confederation",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The Sahel confederation was wound up, and Niger joined a common market with the coast",
+   "aside": "Its television channel broadcast the ceremony live and signed off for good at the end of it.",
+   "earliest": 2038,
+   "latest": 2070,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [],
+   "once": "end of the Sahel confederation",
+   "today": "Niger left ECOWAS in January 2025 with Mali and Burkina Faso. In December 2026 the bloc stopped asking them to return and offered a framework of relations instead",
+   "sources": [
+    34,
+    54
+   ]
+  },
+  {
+   "id": "NER:regreening",
+   "title": "Trees nobody planted",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "A survey found more trees on Niger’s farmland than at any time since counting began",
+   "aside": "Nobody had planted most of them. Farmers had merely been allowed to stop pulling them up.",
+   "earliest": 2044,
+   "latest": 2078,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "By 2004 farmers were letting trees regrow from stumps on about five million hectares, half of Niger’s farmland",
+   "sources": [
+    47
+   ]
+  },
+  {
+   "id": "NER:servitude",
+   "title": "The last inherited servitude",
+   "kind": "society",
+   "tone": "good",
+   "headline": "A court freed the last household in Niger known to be held in inherited slavery",
+   "aside": "The law had forbidden it since 2003.",
+   "earliest": 2045,
+   "latest": 2082,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Slavery became a crime in 2003 after a campaign by the association Timidria, which had estimated that hundreds of thousands lived in some form of it",
+   "sources": [
+    48
+   ]
+  },
+  {
+   "id": "NER:flood",
+   "title": "The low districts of Niamey",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "The river took the low districts of Niamey, and the city decided not to rebuild them",
+   "aside": "The plan to move them had been approved after the previous flood, and after the one before that.",
+   "earliest": 2042,
+   "latest": 2078,
+   "chance": 0.3,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "The city had extreme floods in 2010, 2012 and 2013, and its right bank lies low. Across the country the floods of 2025 killed at least 47 people and displaced about 56,000",
+   "sources": [
+    69,
+    33
+   ]
+  },
+  {
+   "id": "NER:power-bill",
+   "title": "The power cut, reversed",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "Niger cut the solar power it sells to northern Nigeria over an unpaid bill",
+   "aside": "The current was restored after two nights. Older residents of Niamey were said to have found them short.",
+   "earliest": 2048,
+   "latest": 2084,
+   "chance": 0.18,
+   "needs": [
+    "cheapPower"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Nigeria, which supplied 70 to 90% of Niger’s electricity, cut the line after the coup of 2023 and agreed to restore it in 2024",
+   "sources": [
+    32
+   ]
+  },
+  {
+   "id": "NER:arlit",
+   "title": "The last pit at Arlit",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "The last uranium mine near Arlit closed",
+   "aside": "For decades the mines that lit French cities had themselves run on local coal.",
+   "earliest": 2060,
+   "latest": 2095,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [],
+   "today": "Uranium has been dug near Arlit since 1971. The state took over the last large mine in 2025, while Canadian and Australian firms prepare new ones",
+   "sources": [
+    20,
+    21,
+    37
+   ]
+  },
+  {
+   "id": "NER:lake",
+   "title": "Water at N’Guigmi",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Lake Chad came back to the edge of N’Guigmi",
+   "aside": "The old fishermen’s quarter had kept its name all along, against the advice of the map.",
+   "earliest": 2064,
+   "latest": 2098,
+   "chance": 0.15,
+   "needs": [],
+   "stops": [],
+   "today": "N’Guigmi stood on the shore of Lake Chad until the water withdrew in the droughts of the last century; the nearest water was later 45 km away",
+   "sources": [
+    49
+   ]
+  },
+  {
+   "id": "NER:minaret",
+   "title": "The minaret of Agadez",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "The minaret of Agadez fell after a night of rain, and masons began it again in the same clay",
+   "aside": "Legend gave the first builder a single night. The rebuilding committee took four years.",
+   "earliest": 2065,
+   "latest": 2099,
+   "chance": 0.15,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "The minaret, about 27 metres of sun-dried mud brick, is the tallest of its kind; it was built in 1515 and partly rebuilt in 1844",
+   "sources": [
+    50
+   ]
+  },
+  {
+   "id": "NER:millet",
+   "title": "The northern limit of millet",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Farmers north of Zinder and Tillabéri gave up their last millet fields",
+   "aside": "The seed was sent to a cold store in Niamey, labelled by village.",
+   "earliest": 2066,
+   "latest": 2098,
+   "chance": 0.35,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "Niger loses nearly 100,000 hectares of productive land a year, and four people in five live in the countryside",
+   "sources": [
+    51
+   ]
+  },
+  {
+   "id": "NER:guerewol",
+   "title": "No gathering at In-Gall",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "For the third year running, herders found no pasture for their great gathering at In-Gall",
+   "aside": "The dance was held on the edge of towns instead, on concrete, between two rows of parked lorries.",
+   "earliest": 2066,
+   "latest": 2096,
+   "chance": 0.3,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "Wodaabe and Tuareg herders meet at In-Gall every September, after the rains, for the Cure Salée and the Guérewol dance",
+   "sources": [
+    52
+   ]
+  },
+  {
+   "id": "NER:empty-school",
+   "title": "A school without pupils",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "A primary school in Niger closed for want of pupils",
+   "aside": "The ministry had no form for this and used the one for storm damage.",
+   "earliest": 2078,
+   "latest": 2100,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [],
+   "levels": [
+    {
+     "of": "children",
+     "under": 1,
+     "against": 10
+    }
+   ],
+   "today": "Women in Niger have 5.8 children on average by the UN estimate for 2025, among the highest figures in the world, down from 7.5 in 2012",
+   "sources": [
+    53
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Niger mutiny exposes growing reliance on Russia",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/9/14/niger-mutiny-exposes-growing-reliance-on-russia",
+   "date": "2026-09-14"
+  },
+  {
+   "title": "Rival factions stand off in Niger capital after mutineers attack airport, presidency",
+   "publisher": "Reuters, in The Star",
+   "url": "https://www.thestar.com.my/news/world/2026/08/29/attackers-target-niger039s-niamey-airport-and-presidency-perimeter-sources-say",
+   "date": "2026-08-29"
+  },
+  {
+   "title": "2026 Nigerien coup attempt",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_Nigerien_coup_attempt",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Islamist insurgency in Niger",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Islamist_insurgency_in_Niger",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "At least 13 Niger soldiers killed in Sanam armed attack",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/11/27/at-least-13-niger-soldiers-killed-in-sanam-armed-attack",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "New frontlines: Jihadist expansion is reshaping the Benin, Niger, and Nigeria borderlands",
+   "publisher": "ACLED",
+   "url": "https://acleddata.com/report/new-frontlines-jihadist-expansion-reshaping-benin-niger-and-nigeria-borderlands",
+   "date": null
+  },
+  {
+   "title": "World Report 2026: Niger",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/world-report/2026/country-chapters/niger",
+   "date": null
+  },
+  {
+   "title": "Human rights in Niger",
+   "publisher": "Amnesty International",
+   "url": "https://www.amnesty.org/en/location/africa/west-and-central-africa/niger/report-niger/",
+   "date": null
+  },
+  {
+   "title": "Niger’s junta leader cements grip on power as he is sworn in as president for a 5-year period",
+   "publisher": "Associated Press, on Yahoo News",
+   "url": "https://www.yahoo.com/news/niger-junta-leader-sworn-president-100623438.html",
+   "date": "2025-03-26"
+  },
+  {
+   "title": "2020–21 Nigerien general election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Nigerien_general_election",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Niger: overview",
+   "publisher": "World Bank",
+   "url": "https://www.worldbank.org/en/country/niger/overview",
+   "date": null
+  },
+  {
+   "title": "Niger: IMF Approves $203m to Support Niger’s Growth, Reforms",
+   "publisher": "Daba Finance, on allAfrica",
+   "url": "https://allafrica.com/stories/202612100005.html",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Northern Niger: a new arena for regional rivalries",
+   "publisher": "ISS Today, on allAfrica",
+   "url": "https://allafrica.com/stories/202612160388.html",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Niger: Arab Community Faces Mass Expulsion",
+   "publisher": "Human Rights Watch, on allAfrica",
+   "url": "https://allafrica.com/stories/202612220091.html",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Why Mahamid Arabs are fleeing Niger for Nigeria",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/21/why-mahamid-arabs-are-fleeing-niger-for-nigeria",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Tchad : le gouvernement accuse le Niger d’avoir violé les conventions internationales en expulsant les Arabes Mohamid",
+   "publisher": "ActuNiger",
+   "url": "https://www.actuniger.com/politique/tchad-le-gouvernement-accuse-le-niger-davoir-viole-les-conventions-internationales-en-expulsant-les-arabes-mohamid.html",
+   "date": "2026-11-26"
+  },
+  {
+   "title": "Nigeria Shuts Borders With Niger Over Suspected Terrorists’ Exploitation of Migrant Influx",
+   "publisher": "Premium Times, on allAfrica",
+   "url": "https://allafrica.com/stories/202612220117.html",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Pétrole au Niger : série de sanctions contre trois sociétés chinoises",
+   "publisher": "Jeune Afrique",
+   "url": "https://www.jeuneafrique.com/1866631/economie-entreprises/petrole-au-niger-serie-de-sanctions-contre-trois-societes-chinoises/",
+   "date": null
+  },
+  {
+   "title": "Bénin-Niger : la main tendue de Cotonou se heurte à une frontière close",
+   "publisher": "Jeune Afrique",
+   "url": "https://www.jeuneafrique.com/1870445/politique/benin-niger-la-main-tendue-de-cotonou-se-heurte-a-une-frontiere-close/",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Au Niger, comment Tiani veut récupérer les réseaux du PNDS et d’Issoufou",
+   "publisher": "Jeune Afrique",
+   "url": "https://www.jeuneafrique.com/1871313/politique/au-niger-comment-tiani-veut-recuperer-les-reseaux-du-pnds-et-dissoufou/",
+   "date": null
+  },
+  {
+   "title": "Uranium in Niger",
+   "publisher": "World Nuclear Association",
+   "url": "https://world-nuclear.org/information-library/country-profiles/countries-g-n/niger",
+   "date": null
+  },
+  {
+   "title": "US approves $414M uranium investment in Niger, two years after troops left",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/9/17/us-approves-414m-uranium-investment-in-niger-two-years-after-troops-left",
+   "date": "2026-09-17"
+  },
+  {
+   "title": "Trans-Saharan gas pipeline",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Trans-Saharan_gas_pipeline",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Algeria’s military deployment to Niger: What’s behind the move?",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/10/26/algerias-military-deployment-to-niger-whats-behind-the-move",
+   "date": "2026-10-26"
+  },
+  {
+   "title": "Islamic State – Sahel Province",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Islamic_State_%E2%80%93_Sahel_Province",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "Jama’at Nusrat al-Islam wal-Muslimin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jama%27at_Nusrat_al-Islam_wal-Muslimin",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "Islamic State – West Africa Province",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Islamic_State_%E2%80%93_West_Africa_Province",
+   "date": "2026-09-18"
+  },
+  {
+   "title": "M62 Movement",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/M62_Movement",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Council of Resistance for the Republic",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Council_of_Resistance_for_the_Republic",
+   "date": "2026-09-03"
+  },
+  {
+   "title": "Rhissa Ag Boula",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rhissa_Ag_Boula",
+   "date": "2026-08-12"
+  },
+  {
+   "title": "Niger Armed Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Niger_Armed_Forces",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Tuareg rebellion (2007–2009)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tuareg_rebellion_(2007%E2%80%932009)",
+   "date": "2026-11-22"
+  },
+  {
+   "title": "Niger",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Niger",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "2025 in Niger",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025_in_Niger",
+   "date": "2026-10-01"
+  },
+  {
+   "title": "Afrique de l’Ouest : le divorce désormais consommé, la CEDEAO s’aligne sur l’AES pour un nouveau cadre de relations",
+   "publisher": "ActuNiger",
+   "url": "https://www.actuniger.com/politique/afrique-de-louest-le-divorce-desormais-consomme-la-cedeao-saligne-sur-laes-pour-un-nouveau-cadre-de-relations-entre-les-deux-organisations.html",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Niger: EU Urged to Demand Release of Ousted Niger Leader Before Engaging With Junta",
+   "publisher": "RFI, on allAfrica",
+   "url": "https://allafrica.com/stories/202612170041.html",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Niger military gov’t says France, Benin, Ivory Coast behind airport attack",
+   "publisher": "Al Jazeera, on Yahoo News",
+   "url": "https://www.yahoo.com/news/articles/niger-military-gov-t-says-224543881.html",
+   "date": null
+  },
+  {
+   "title": "Oil and mining industry of Niger",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Oil_and_mining_industry_of_Niger",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Niger–Benin Oil Pipeline",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Niger%E2%80%93Benin_Oil_Pipeline",
+   "date": "2026-10-06"
+  },
+  {
+   "title": "Coopération militaire : l’armée du maréchal Haftar dote la force conjointe d’équipements militaires pour sécuriser la frontière Niger-Libye",
+   "publisher": "ActuNiger",
+   "url": "https://www.actuniger.com/politique/cooperation-militaire-larmee-du-marechal-haftar-dote-la-force-conjointe-dequipements-militaires-pour-securiser-la-frontiere-niger-libye.html",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Kandadji Dam",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kandadji_Dam",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "Northwest Africa 16788",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Northwest_Africa_16788",
+   "date": "2026-09-24"
+  },
+  {
+   "title": "Candidature AES CAN 2032 : une mission d’inspection de la CAF à Niamey pour évaluer les capacités du Niger",
+   "publisher": "ActuNiger",
+   "url": "https://www.actuniger.com/sport/candidature-aes-can-2032-une-mission-dinspection-de-la-caf-a-niamey-pour-evaluer-les-capacites-du-niger.html",
+   "date": "2026-11-09"
+  },
+  {
+   "title": "Termit Massif Reserve",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Termit_Massif_Reserve",
+   "date": "2026-07-07"
+  },
+  {
+   "title": "Niger at the Olympics",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Niger_at_the_Olympics",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Niger",
+   "publisher": "OCHA",
+   "url": "https://www.unocha.org/niger",
+   "date": null
+  },
+  {
+   "title": "Railway stations in Niger",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Railway_stations_in_Niger",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "Farmer-managed natural regeneration",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Farmer-managed_natural_regeneration",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Slavery in Niger",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Slavery_in_Niger",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "N’guigmi",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/N%27guigmi",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Agadez Mosque",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Agadez_Mosque",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "Niger",
+   "publisher": "World Food Programme",
+   "url": "https://www.wfp.org/countries/niger",
+   "date": null
+  },
+  {
+   "title": "Guérewol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gu%C3%A9rewol",
+   "date": "2026-10-05"
+  },
+  {
+   "title": "Demographics of Niger",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Demographics_of_Niger",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Alliance of Sahel States",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alliance_of_Sahel_States",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Attempted Coup: Niger Junta Still in Control, but Situation Remains Tense",
+   "publisher": "Premium Times, on allAfrica",
+   "url": "https://allafrica.com/stories/202608310094.html",
+   "date": "2026-08-31"
+  },
+  {
+   "title": "Niger : l’Algérie condamne l’attaque terroriste de Sanam et assure son soutien aux autorités",
+   "publisher": "ActuNiger",
+   "url": "https://www.actuniger.com/politique/niger-lalgerie-condamne-lattaque-terroriste-de-sanam-et-assure-son-soutien-aux-autorites.html",
+   "date": "2026-11-29"
+  },
+  {
+   "title": "Niger: Junta Strips 5 More Exiled Critics of Nationality",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2026/09/22/niger-junta-strips-5-more-exiled-critics-of-nationality",
+   "date": "2026-09-22"
+  },
+  {
+   "title": "Niger: 3 Years of Military Rule Deepens Human Rights Crisis",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2026/07/23/niger-3-years-of-military-rule-deepens-human-rights-crisis",
+   "date": "2026-07-23"
+  },
+  {
+   "title": "Niger Strips Exiled Opposition Leader of Nationality",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2026/06/15/niger-strips-exiled-opposition-leader-of-nationality",
+   "date": "2026-06-15"
+  },
+  {
+   "title": "France denies inciting failed Niger mutiny, calls accusation ‘pure fantasy’",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/9/5/france-denies-inciting-failed-niger-mutiny-calls-accusation-pure-fantasy",
+   "date": "2026-09-05"
+  },
+  {
+   "title": "Niger military accuses France of orchestrating failed mutiny: What to know",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/9/6/niger-military-accuses-france-of-orchestrating-failed-mutiny-what-to-know",
+   "date": "2026-09-06"
+  },
+  {
+   "title": "Accusations de frappes au Niger : le Tchad dément et exige des preuves de Niamey",
+   "publisher": "Tchadinfos",
+   "url": "https://tchadinfos.com/2026/10/27/accusations-de-frappes-au-niger-le-tchad-dement-et-exige-des-preuves-de-niamey/",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Bringing the addax back to the wild",
+   "publisher": "Sahara Conservation",
+   "url": "https://saharaconservation.org/addax/",
+   "date": null
+  },
+  {
+   "title": "Niger : après deux ans de détention, la FIDH appelle les autorités à libérer Moussa Tchangari",
+   "publisher": "ActuNiger",
+   "url": "https://www.actuniger.com/societe/niger-apres-deux-ans-de-detention-la-fidh-appelle-les-autorites-a-liberer-moussa-tchangari.html",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Niger : un chef traditionnel enlevé par des individus armés à Falwel, dans la région de Dosso",
+   "publisher": "ActuNiger",
+   "url": "https://www.actuniger.com/societe/niger-un-chef-traditionnel-enleve-par-des-individus-armes-a-falwel-dans-la-region-de-dosso.html",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Islam in Niger",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Islam_in_Niger",
+   "date": "2026-01-22"
+  },
+  {
+   "title": "2023 Report on International Religious Freedom: Niger",
+   "publisher": "US Department of State",
+   "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/niger/",
+   "date": null
+  },
+  {
+   "title": "Nigerian bandit conflict",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nigerian_bandit_conflict",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Niamey",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Niamey",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Externalization (migration)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Externalization_(migration)",
+   "date": "2026-11-30"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Addax: the file gave 300 animals at Termit, an old figure. The IUCN thought fewer than 100 remained in the wild in 2016; the fact, its source and the aside are replaced.",
+   "Civilian rule: missing were the exiled opposition (Alliance of Sahel Democrats, May 2026) and the 25 people stripped of their nationality. Both added.",
+   "Western war: only the crimes of the jihadists were told. The army drone strike that killed at least 17 civilians at a market in January 2026 is now in.",
+   "Sanam: the source cited said that the attackers were unknown. The Islamic State province claimed the attack the next day; ActuNiger is now cited.",
+   "Mutiny of 2026: the government blamed France and unnamed African states; it was an officer on state television who named Benin, Chad and Côte d’Ivoire. The denials are added.",
+   "Presidential Guard: “better equipped” rests on a sentence that Wikipedia marks as failing verification. Now given as said; the better pay is sourced.",
+   "Displaced people: the figure of the end of 2025 is replaced by that of August 2026, over a million.",
+   "Mahamid: added the claim of their spokesperson that they are punished as supposed friends of the overthrown president.",
+   "Chadian drone: the source cited did not give 24 October. Replaced by one that does.",
+   "France: the source cited did not report the accusation over the mutiny. Replaced.",
+   "Alternative Espaces Citoyens: status brought up to December 2026 (still held, detention called arbitrary by a UN working group).",
+   "Council of Resistance: “no fighting force of its own” had no support, since it also calls itself the Free Armed Forces. Reworded.",
+   "ISWAP: the Lake Chad force had more than four countries. Reworded.",
+   "Northern fronts: kidnapping had no source and is removed; sabotage and mines are sourced.",
+   "Two actors added that residents would name: Izala and the bandit gangs of the Nigerian border.",
+   "Coup precedents: the president killed by his own guards in 1999 added.",
+   "Arlit: the mines ran on local coal for decades, not for their whole first half-century.",
+   "Niamey floods: today’s fact concerned the whole country; the floods of the city itself are now cited.",
+   "Shares: west 0.41 to 0.44, barracks 0.25 to 0.24, civilian rule and Mahamid 0.06 to 0.05 each. Chances of twelve threads lowered.",
+   "Asides rewritten: addax, Niamey floods, Africa Cup, Arlit, In-Gall."
+  ],
+  "unconfirmed": [
+   "No web search was available to the checker. News of 2026 was read from the pages of HRW, Al Jazeera, ActuNiger, allAfrica and Wikipedia, so a quieter event may be missing.",
+   "Northern fronts (FPL, FPJ and their ally): one ISS article and general reports of attacks. No figures for their strength.",
+   "The prisoner exchange with JNIM in August 2026 is the claim of one researcher, reported by Premium Times.",
+   "Former PNDS: that the junta courts part of the network rests on the opening lines of a Jeune Afrique article behind a paywall.",
+   "Western war at rung 4: UCDP keeps each group below 1,000 battle deaths a year up to 2025. The attacks of 2026 may lift it to 5.",
+   "Border gangs: the raids into Maradi are documented for the early 2020s; no source of 2026 was found.",
+   "Kandadji: nothing found on the state of the works after 2023."
+  ]
+ }
+}

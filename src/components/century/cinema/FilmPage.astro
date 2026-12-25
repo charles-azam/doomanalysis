@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro'
+import '../../../styles/century-cinema.css'
+import { placeOf } from '../../../data/places.ts'
+import shelf from '../../../data/century/shelf.json'
+import { loadSetup, loadWords } from '../../../model/century/load.ts'
+import { published, writtenBooks } from '../../../model/century/published.ts'
+import { openedOf } from '../opened.ts'
+import { futureOf, turnsOf } from '../today.ts'
+import type { ShelfFile } from '../shelf.ts'
+import { Cinema } from './Cinema.tsx'
+import { scriptOf } from './script.ts'
+
+/** The film of a history written in full, or, without a number, of the one the address asks for. */
+type Props = { seed: number | null }
+const { seed } = Astro.props
+const script = seed === null ? null : scriptOf({ run: published({ seed: seed }).run, opened: openedOf({ seed: seed }), words: loadWords() })
+const spots = Object.fromEntries(loadSetup({ from: 2025 }).start.countries.flatMap(({ iso3 }) => { const place = placeOf({ iso3: iso3 }); return place ? [[iso3, { numeric: place.numeric, name: place.name, point: place.point }]] : [] }))
+const title = script === null ? 'A film of the 21st century' : `${script.title}: a film of the 21st century`
+const description = script === null ? 'One future of the world to 2100 in ninety seconds: a globe, a year, and one line at a time.' : `One future of the world to 2100 in ninety seconds, told from ${script.town}: a globe, a year, and one line of the history at a time.`
+---
+<Base title={title} description={description} active="book">
+  <Cinema first={script} spots={spots} written={writtenBooks().map((book) => book.seed)} today={futureOf({ turns: turnsOf({ spines: (shelf as ShelfFile).spines }), date: new Date() })} client:load/>
+</Base>

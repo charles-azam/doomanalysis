@@ -42,8 +42,14 @@ export const chapters = {
   migration: ['societies', 'Migration', 'FRA', 'Countries of birth and residence, migration and demographic change.'],
   communities: ['societies', 'Communities', 'FRA', 'Religious affiliation, languages, communities and representation.'],
   politics: ['societies', 'Politics', 'FRA', 'Representation, political institutions, elections and parties.'],
+  divides: ['societies', 'Divides', 'FRA', 'Who acts in each country, what divides them and how far it has gone.'],
   conflict: ['societies', 'Conflict', 'FRA', 'Organized violence, actors, timing and conflict estimates.'],
-  relations: ['societies', 'Relations', 'FRA', 'Connections between countries over time.'],
+  relations: [
+    'societies',
+    'Relations',
+    'FRA',
+    'Ties between two countries over time: embassies, treaties, UN votes, defence commitments and military involvement.',
+  ],
   lebanon: [
     'societies',
     'Lebanon',
@@ -69,6 +75,7 @@ export const published: Chapter[] = [
   'migration',
   'communities',
   'politics',
+  'divides',
   'conflict',
   'relations',
   'lebanon',
@@ -136,6 +143,7 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       ...(id === 'FRA' && url.pathname === '/societies/communities/'
         ? ['#households', '#home-language', '#home-generations']
         : []),
+      ...(url.pathname === '/societies/communities/' ? ['#leaving'] : []),
       '#population',
       '#age-profile',
       '#regions',
@@ -189,6 +197,7 @@ export function changePlace({ url, id }: { url: URL; id: string }) {
       '#refugees',
       '#flows',
       '#outcomes',
+      '#same-origin',
       '#births',
       '#birth-method',
       '#journeys',

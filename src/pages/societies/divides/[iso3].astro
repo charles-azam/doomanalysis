@@ -1,0 +1,93 @@
+---
+import DividesPage from '../../../layouts/DividesPage.astro'
+import Cites from '../../../components/divides/Cites.astro'
+import Divide from '../../../components/divides/Divide.astro'
+import Judged from '../../../components/divides/Judged.astro'
+import Rungs from '../../../components/divides/Rungs.astro'
+import { dossiers } from '../../../data/century/files.ts'
+import observations from '../../../data/atlas/observations.json'
+import { countryPage, dateLabel, rungLabels, rungWords, trendArrows } from '../../../model/century/divides.ts'
+
+export function getStaticPaths() {
+  return dossiers.map((dossier) => ({ params: { iso3: dossier.iso3.toLowerCase() }, props: { dossier } }))
+}
+const names = new Map([...observations.rows.map(({ id, name }) => [id, name] as const), ...dossiers.map(({ iso3, name }) => [iso3, name] as const)])
+const studied = new Set(dossiers.map(({ iso3 }) => iso3))
+const page = countryPage({ dossier: Astro.props.dossier, names: names, studied: studied })
+const { divides, organizations, rivals, sources, review } = page
+---
+<DividesPage id={page.iso3} title={page.name + ' · Divides'} description={'Who acts in ' + page.name + ', what divides them and how far each divide has gone.'}>
+  <div class="dv-top">
+    <h1>{page.name}</h1>
+    <a href={'/societies/divides/?country=' + page.iso3}>World map →</a>
+  </div>
+  <p class="sub"><a href="#organizations">{organizations.length} organizations</a>{rivals.length > 0 && <Fragment> · <a href="#rivals">{rivals.length} rival states</a></Fragment>} · <a href="#sources">{sources.length} sources</a> · <span class="dv-date">{dateLabel({ date: page.asOf })}</span></p>
+  <p class="dv-summary">{page.summary}</p>
+  {page.governs !== null && <p class="dv-governs">{page.governs.before} <a href={'#org-' + page.governs.slug}>{page.governs.name}</a>{page.governs.next !== null && <Fragment> · next election {page.governs.next}</Fragment>}</p>}
+
+  <section id="divides">
+    <div class="dv-axis"><h2>What divides it</h2><span aria-hidden="true">{rungWords.map((word) => <small>{word}</small>)}</span></div>
+    {divides.map((divide, at) => <Divide divide={divide} open={at === 0}/>)}
+  </section>
+
+  {rivals.length > 0 && (
+    <section id="rivals">
+      <div class="chapter"><h2>Rival states</h2></div>
+      <table class="dv-table dv-rivals">
+        <tbody>
+          {rivals.map(({ name, href, about, rung, trend, cites }) => (
+            <tr>
+              <th scope="row">{href === null ? name : <a href={href}>{name}</a>}</th>
+              <td>{about} <Cites cites={cites}/></td>
+              <td><Rungs rung={rung}/> <span>{rungLabels[rung]} <small>{trendArrows[trend]} {trend}</small></span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )}
+
+  <section id="organizations">
+    <div class="chapter"><h2>Organizations</h2></div>
+    <table class="dv-table dv-organizations" data-sort-columns="text text - - - -">
+      <thead><tr><th>Name</th><th>Kind</th><th>Speaks for</th><th>Aim</th><th>Status</th><th>Size</th></tr></thead>
+      <tbody>
+        {organizations.map(({ slug, name, kind, since, base, aim, status, size, cites }) => (
+          <tr id={'org-' + slug}>
+            <th scope="row" data-sort-value={name}>{name}{since !== null && <small> since {since}</small>}</th>
+            <td>{kind}</td>
+            <td data-label="Speaks for">{base}</td>
+            <td data-label="Aim">{aim}</td>
+            <td data-label="Status">{status} <Cites cites={cites}/></td>
+            <td>{size === null ? <span class="dv-none">—</span> : <Fragment><b>{size.value}</b> {size.unit}{' '}<small>{size.year} · </small><Cites cites={size.cites}/></Fragment>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="dv-end">
+    <details id="sources">
+      <summary>{sources.length} sources</summary>
+      <ol>{sources.map(({ title, publisher, url, date }) => <li><a href={url}>{title}</a> <small>{[publisher, date !== null && /^\d{4}-\d\d-\d\d$/.test(date) ? dateLabel({ date }) : date].filter(Boolean).join(' · ')}</small></li>)}</ol>
+    </details>
+    <Judged judged={page.judged} name={page.name}/>
+    {review !== null && (
+      <details class="dv-unconfirmed">
+        <summary>{review.unconfirmed.length} {review.unconfirmed.length === 1 ? 'point' : 'points'} not confirmed on {dateLabel({ date: review.date })}</summary>
+        <ul>{review.unconfirmed.map((point) => <li>{point}</li>)}</ul>
+      </details>
+    )}
+  </section>
+</DividesPage>
+<script>
+  /** A link to a divide or to the sources opens what it points at. */
+  function follow(): void {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    if (!(target instanceof HTMLDetailsElement)) return
+    target.open = true
+    target.scrollIntoView({ block: 'start' })
+  }
+  window.addEventListener('hashchange', follow)
+  if (location.hash) follow()
+</script>

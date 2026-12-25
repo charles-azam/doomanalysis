@@ -1,0 +1,68 @@
+---
+import { holdsIn, walked, type Path, type Score } from '../../../model/century/replay.ts'
+import { amount, followed, steps } from '../../../model/century/replay-words.ts'
+
+/** The world year by year: how many countries had a conflict inside, against the range of the runs, then how many years every series of the world stayed in its range. */
+type Props = { scores: readonly Score[]; heading: string; /** One line above the charts. */ verdict?: string }
+const { scores, heading, verdict } = Astro.props
+const [width, height, top, bottom, side] = [360, 190, 12, 20, 26]
+const conflicts = scores.map((score) => ({ score: score, path: score.paths.find((path) => path.id === 'conflict')! }))
+// One scale for all starts, from zero, and one width for a year.
+const most = Math.max(...conflicts.flatMap(({ path }) => [...path.high, ...path.truth])), y = (value: number): number => top + (height - top - bottom) * (1 - value / most)
+const charts = conflicts.map(({ score, path }) => {
+  const last = path.truth.length - 1, x = (k: number): number => side + ((width - side - 4) * k) / last
+  const through = (values: readonly number[]): string => values.map((value, k) => `${x(k).toFixed(1)},${y(value).toFixed(1)}`).join('L')
+  return {
+    score: score, path: path, x: x, last: last, band: `M${through(path.high)}L${path.low.map((value, k) => `${x(k).toFixed(1)},${y(value).toFixed(1)}`).reverse().join('L')}Z`, middle: `M${through(path.middle)}`, truth: `M${through(path.truth)}`,
+    marks: steps.map((k) => ({ k: k, out: !holdsIn({ truth: path.truth[k], low: path.low[k], high: path.high[k] }) })),
+  }
+})
+const at = (path: Path, k: number): string => `${path.truth[k]} came, ${path.low[k]} to ${path.high[k]} expected`
+const rows = scores.reduce<Path[]>((all, score) => (score.paths.length > all.length ? score.paths : all), [])
+const share = (path: Path): { years: number; inside: number } => walked({ path: path })
+---
+
+<section class="paths">
+  <h2>{heading}</h2>
+  {verdict && <p class="verdict">{verdict}</p>}
+  <div class="key small"><span><i class="bar" />the engine’s 80% range</span><span><i class="line engine" />its middle</span><span><i class="line came" />what came</span><span><i class="dot came" />after {steps.slice(0, -1).join(', ')} and {steps.at(-1)} years</span></div>
+  <div class="walks">
+    {charts.map(({ score, path, x, last, band, middle, truth, marks }) => (
+      <figure>
+        <figcaption>From {score.from}</figcaption>
+        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Countries with a conflict inside, from ${score.from} to ${score.to}. ${steps.map((k) => `After ${k} years ${at(path, k)}.`).join(' ')}`}>
+          {[0, 20, 40, 60, 80].filter((value) => value <= most).map((value) => <Fragment><line x1={side} x2={width - 4} y1={y(value)} y2={y(value)} class="rule" /><text x={side - 5} y={y(value) + 4} text-anchor="end">{value}</text></Fragment>)}
+          <path d={band} class="wide" />
+          <path d={middle} class="middle" />
+          <path d={truth} class="truth" />
+          {marks.map(({ k }) => <circle cx={x(k)} cy={y(path.truth[k])} r="4" class="came"><title>{`${score.from + k}: ${at(path, k)}`}</title></circle>)}
+          <text x={x(0)} y={height - 4}>{score.from}</text>
+          <text x={x(last)} y={height - 4} text-anchor="end">{score.to}</text>
+        </svg>
+        <p class="small">{followed({ score: score })}</p>
+        <ul class="small figures">{marks.map(({ k, out }) => <li>{score.from + k}: {at(path, k)}{out && <strong>missed</strong>}</li>)}</ul>
+      </figure>
+    ))}
+  </div>
+  <div class:list={['starts', scores.length > 3 && 'packed']} style={`--starts:${scores.length}`}>
+    <h3>Years in which the record lay inside the range</h3>
+    <div class="grid head small grey"><span></span>{scores.map((score) => <span>from {score.from}</span>)}</div>
+    {rows.map((row) => (
+      <div class="grid row">
+        <h3>{row.id === 'states' ? 'The same, states of the first year only' : row.name}</h3>
+        {scores.map((score) => {
+          const path = score.paths.find((entry) => entry.id === row.id)
+          if (path === undefined) return <div class="cell" />
+          const { years, inside } = share(path), end = path.truth.length - 1
+          return (
+            <div class="cell">
+              <em class="small grey">{score.from}</em>
+              <span class="scale inside" title={`In ${score.from + end}: ${amount({ value: path.truth[end], unit: path.unit })} came, ${amount({ value: path.low[end], unit: path.unit })} to ${amount({ value: path.high[end], unit: path.unit })} expected`}><i class="bar" style={`width:${((100 * inside) / years).toFixed(1)}%`} /><i class="tick goal" /></span>
+              <b class="figures small">{inside} of {years}</b>
+            </div>
+          )
+        })}
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,2352 @@
+{
+  "iso3": "PRI",
+  "name": "Puerto Rico",
+  "asOf": "2026-12-23",
+  "summary": "Puerto Rico is a self-governing territory of the United States whose seven status referendums have bound nobody. In 2024 it elected a governor who wants statehood with 41 percent of the vote, and an independence candidate came second with 31 percent. Electricity is the daily politics: the whole island went dark in April 2025, the Supreme Court annulled the contract of the private grid operator LUMA in November 2026, and nobody has yet been found to replace it. A federal board still has a say over the budget, ten years after the debt crisis that created it. The population has fallen from 3.8 million to under 3.2 million since the turn of the century, with seven deaths for every four births. Murders are falling and still number more than four hundred a year. The naval base at Roosevelt Roads, closed for twenty years, is open again; the plans for what to build in its place are still being drawn.",
+  "government": {
+    "system": "Territory of the United States with its own constitution, an elected governor and a two-chamber legislature; the US Congress keeps the last word and a federal board oversees public finances",
+    "since": 2025,
+    "lastElection": 2024,
+    "nextElection": 2028,
+    "everyYears": 4,
+    "rules": "PRI:pnp"
+  },
+  "blocs": [
+    {
+      "actor": "PRI:pnp",
+      "share": 0.412,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "PRI:pip",
+      "share": 0.307,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "PRI:ppd",
+      "share": 0.214,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "PRI:dignidad",
+      "share": 0.064,
+      "year": 2024,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "PRI:governor",
+      "name": "Governor’s office (La Fortaleza)",
+      "short": "La Fortaleza",
+      "kind": "institution",
+      "base": "The elected government of the island and its agencies",
+      "aim": "Replace LUMA, win statehood and keep federal money coming",
+      "status": "Jenniffer González of the New Progressive Party has governed since January 2025. In June 2026 the Senate, led by her own party, opened an inquiry into her chief of staff over government contracts. He denied the allegations and resigned in July.",
+      "since": 1952,
+      "weight": 8,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "PRI:pnp",
+      "name": "New Progressive Party (PNP)",
+      "short": "PNP",
+      "kind": "party",
+      "base": "Voters who want Puerto Rico to become a state of the United States",
+      "aim": "Statehood, and four more years in 2028",
+      "status": "Holds both chambers and is split between the governor and the president of the Senate: 16 of its 37 mayors stayed away from her meeting in December 2026.",
+      "since": 1967,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 36,
+        "unit": "seats of 53 in the House",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        4,
+        0,
+        3
+      ]
+    },
+    {
+      "id": "PRI:ppd",
+      "name": "Popular Democratic Party (PPD)",
+      "short": "PPD",
+      "kind": "party",
+      "base": "Voters who want to keep and improve the Commonwealth set up in 1952",
+      "aim": "A federal vote that includes the Commonwealth, and a return to La Fortaleza",
+      "status": "Third for governor in 2024, yet it won the island’s only seat in Congress, which has no vote on the floor. That commissioner, Pablo José Hernández, now leads the party.",
+      "since": 1938,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 14,
+        "unit": "seats of 53 in the House",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        5,
+        0,
+        6
+      ]
+    },
+    {
+      "id": "PRI:pip",
+      "name": "Puerto Rican Independence Party (PIP), with its ally Victoria Ciudadana",
+      "short": "PIP and allies",
+      "kind": "party",
+      "base": "Voters for independence, and many who voted against the two old parties",
+      "aim": "Win the governorship in 2028 and end territorial rule by a process Congress must respect",
+      "status": "Came second for governor in 2024 with 31 percent. In December 2026 Victoria Ciudadana’s assembly voted to seek a single ticket with it for 2028; the two have until late February to agree on one.",
+      "since": 1946,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 392185,
+        "unit": "votes for governor",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        7,
+        0,
+        8
+      ]
+    },
+    {
+      "id": "PRI:dignidad",
+      "name": "Proyecto Dignidad",
+      "short": "Proyecto Dignidad",
+      "kind": "party",
+      "base": "Voters who want conservative Christian values in public life",
+      "aim": "Conservative law on family, abortion and crime",
+      "status": "Won a seat in each chamber in 2024; the senator now sits as an independent. Its representative wants to take the vote from prisoners sentenced to ten years or more.",
+      "since": 2019,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 81369,
+        "unit": "votes for governor",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        9,
+        82,
+        86
+      ]
+    },
+    {
+      "id": "PRI:board",
+      "name": "Financial Oversight and Management Board",
+      "short": "Fiscal board",
+      "kind": "institution",
+      "base": "Created by the US Congress in 2016; its members are not elected by Puerto Ricans",
+      "aim": "Balanced budgets, a tax reform and an end to the power authority’s bankruptcy",
+      "status": "The White House dismissed six of its seven members in August 2025. A federal judge put back the three who sued and made her order permanent in September 2026, so four sit and three seats are empty. In December it published principles for a new tax system and told the bankruptcy court that ending LUMA’s contract may break the freeze on lawsuits.",
+      "since": 2016,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        10,
+        79,
+        80,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "PRI:congress",
+      "name": "United States Congress",
+      "short": "US Congress",
+      "kind": "institution",
+      "base": "Elected by the fifty states; Puerto Rico sends one commissioner without a vote on the floor",
+      "aim": "Keep the last word on status, health money and shipping law",
+      "status": "Voted three more months of Medicaid money in December 2026 and left the island out of the national food aid programme again. Two rival plans for a vote on status wait for 2027.",
+      "since": 1898,
+      "weight": 8,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "PRI:luma",
+      "name": "LUMA Energy",
+      "short": "LUMA",
+      "kind": "union or business",
+      "base": "The American and Canadian companies that have run the power lines since 2021",
+      "aim": "Keep the contract through the courts, or be given what it says it needs to run the grid until it leaves",
+      "status": "The Supreme Court annulled its contract extension in November 2026, five votes to four, and refused in December to reconsider. It still runs the grid while a successor is sought, and says it will go to the US Supreme Court.",
+      "since": 2021,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 1200,
+        "unit": "million US dollars it says it needs at once to run the grid until it leaves",
+        "year": 2026,
+        "source": 18
+      },
+      "sources": [
+        19,
+        20,
+        18,
+        81
+      ]
+    },
+    {
+      "id": "PRI:utier",
+      "name": "Electrical Industry and Irrigation Workers Union (UTIER)",
+      "short": "UTIER",
+      "kind": "union or business",
+      "base": "Workers of the public power authority, who had to reapply for their jobs when LUMA came",
+      "aim": "Put the grid back in public hands",
+      "status": "Told the government in October 2026 that a public return is feasible and offered to help. The Industrialists’ Association opposed cancelling the contract.",
+      "since": 1942,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        21,
+        22,
+        84
+      ]
+    },
+    {
+      "id": "PRI:pensioners",
+      "name": "Front in Defence of Pensions",
+      "short": "Pensions front",
+      "kind": "movement",
+      "base": "Retired public employees, of whom there are more than 153,000",
+      "aim": "Pensions that rise with prices, as US Social Security does",
+      "status": "Back at the Capitol in November 2026 with inflation above 4 percent.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        23
+      ]
+    },
+    {
+      "id": "PRI:police",
+      "name": "Puerto Rico Police",
+      "short": "Police",
+      "kind": "institution",
+      "base": "The island-wide force, under the governor",
+      "aim": "Bring murders down and hold the drug points",
+      "status": "Counted 406 murders by 21 December 2026, against 451 a year earlier. The force has been under a reform agreed with the US Justice Department since 2013. In March 2026 the watchdog Kilómetro Cero said the reform had failed on the use of force; police chiefs answered that much has improved.",
+      "since": 1899,
+      "weight": 4,
+      "arms": 1,
+      "size": {
+        "value": 10200,
+        "unit": "officers, an estimate",
+        "year": 2023,
+        "source": 24
+      },
+      "sources": [
+        24,
+        25,
+        26,
+        95
+      ]
+    },
+    {
+      "id": "PRI:drug-networks",
+      "name": "La Alianza and other drug networks",
+      "short": "Drug networks",
+      "kind": "criminal group",
+      "base": "Sellers and gunmen around drug points, mostly in greater San Juan; they speak for no neighbourhood",
+      "aim": "Hold drug points and the sea route to the mainland",
+      "status": "La Alianza joined several San Juan groups and came to light after a police sergeant was killed in 2024; three members were sentenced in October 2026. Police say another group has taken over flats in a public housing estate.",
+      "since": null,
+      "weight": 3,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "id": "PRI:minh",
+      "name": "Hostosian National Independence Movement and allied groups",
+      "short": "MINH and allies",
+      "kind": "movement",
+      "base": "Activists for independence, socialist groups and a teachers’ federation",
+      "aim": "Independence, and US forces off the island",
+      "status": "Protested outside the federal court in San Juan in December 2026 to demand the release of Venezuela’s former president, Nicolás Maduro, whom US forces captured in his own country.",
+      "since": 2004,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        30,
+        31,
+        83
+      ]
+    },
+    {
+      "id": "PRI:cabo-rojo",
+      "name": "Environmental and residents’ groups against Esencia",
+      "short": "Groups against Esencia",
+      "kind": "community organisation",
+      "base": "Residents, ecologists and coast activists of the south-west, with support in San Juan and New York",
+      "aim": "Stop the Esencia resort and the reform of building permits",
+      "status": "Protested at the Capitol in October 2026, after two citizens had contested the coastal boundary certified for the resort. In November the governor left the permit reform out of the special session she was planning.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        32,
+        33,
+        35,
+        93,
+        49
+      ]
+    },
+    {
+      "id": "PRI:esencia",
+      "name": "Developers of Esencia (Reuben Brothers and Three Rules Capital)",
+      "short": "Esencia developers",
+      "kind": "union or business",
+      "base": "Private investors in luxury hotels, homes and golf on the Cabo Rojo coast",
+      "aim": "Build a resort of more than two billion dollars on over 1,500 cuerdas, about 590 hectares, of coast",
+      "status": "Won approval of the master plan in July 2026, with more than ten conditions. One is to find water, which the public utility says it cannot supply.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 2000,
+        "unit": "million US dollars of planned investment, at least",
+        "year": 2026,
+        "source": 36
+      },
+      "sources": [
+        36,
+        37,
+        32
+      ]
+    },
+    {
+      "id": "PRI:us-military",
+      "name": "United States forces at Roosevelt Roads",
+      "short": "US forces",
+      "kind": "foreign force",
+      "base": "Navy, Marines and Air Force units under Washington’s orders, not the governor’s",
+      "aim": "A forward base for operations in the Caribbean",
+      "status": "Back at the base in Ceiba since November 2025. A Marine unit there took on rapid response for the Caribbean and Latin America in May 2026.",
+      "since": 1943,
+      "weight": 4,
+      "arms": 4,
+      "size": null,
+      "sources": [
+        38,
+        39
+      ]
+    },
+    {
+      "id": "PRI:colectiva",
+      "name": "Colectiva Feminista en Construcción and allied groups",
+      "short": "Colectiva Feminista",
+      "kind": "movement",
+      "base": "Feminists and abortion-rights campaigners, with health and human rights organisations beside them",
+      "aim": "Keep abortion legal and within reach, and undo the laws that give rights to the unborn",
+      "status": "Called a march in Río Piedras in April 2026, the week more than thirty organisations said the new laws were making scarce medical care scarcer. Dozens came.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        88,
+        87
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "PRI:status",
+      "title": "State, commonwealth or nation",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Statehood: the New Progressive Party and the governor",
+          "actors": [
+            "PRI:pnp",
+            "PRI:governor"
+          ]
+        },
+        {
+          "name": "An improved Commonwealth: the Popular Democratic Party",
+          "actors": [
+            "PRI:ppd"
+          ]
+        },
+        {
+          "name": "Independence or free association: the Independence Party, its allies and the MINH",
+          "actors": [
+            "PRI:pip",
+            "PRI:minh"
+          ]
+        }
+      ],
+      "about": "The parties agree that Congress decides and on little else. In the referendum of 2024 statehood took 59 percent, free association 30 and independence 12, with some 200,000 blank or invalid ballots; the other parties rejected the vote. Two plans in Washington would start a binding process; both leave out the present Commonwealth, so the Popular Democratic Party has a plan of its own. The US president calls statehood a disaster.",
+      "regions": [
+        "San Juan",
+        "Washington, D.C."
+      ],
+      "since": 1898,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Democrats in the US House preparing a binding plebiscite",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Plan to file the bill again in 2027, with statehood as one of three options and the territory left out",
+          "source": 17
+        },
+        {
+          "who": "Sponsors of the status convention bill in the US House",
+          "iso3": "USA",
+          "side": 2,
+          "how": "Filed it in December 2026 with 13 co-sponsors; the Independence Party supports it",
+          "source": 16
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1950,
+          "what": "Nationalist uprisings in Jayuya, Utuado, San Juan and other towns were put down within days.",
+          "source": 31
+        },
+        {
+          "year": 2005,
+          "what": "FBI agents killed Filiberto Ojeda Ríos, head of the Macheteros, in a shoot-out that a local civil rights commission later called an illegal killing. His group has not been an armed one since.",
+          "source": 40
+        },
+        {
+          "year": 2022,
+          "what": "The US House passed a bill for a binding vote on status. The Senate never took it up.",
+          "source": 41
+        },
+        {
+          "year": 2024,
+          "what": "The seventh referendum was the first without the present status on the ballot, and Congress did not act on it.",
+          "source": 41
+        }
+      ],
+      "triggers": [
+        "Congress orders a binding vote and leaves the Commonwealth off the ballot",
+        "A pro-independence governor is elected in 2028",
+        "Congress refuses statehood after another clear majority"
+      ],
+      "restraints": [
+        "US citizenship and federal benefits that no side wants to lose",
+        "No armed group has been active for two decades",
+        "All parties fight it at the ballot box"
+      ],
+      "settlement": "Congress and the island’s parties agree on the options, the wording and what follows, and then hold one binding vote.",
+      "rupture": "A status imposed or refused by Washington after a disputed vote, with mass strikes on one side and federal courts on the other.",
+      "share": 0.15,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.6,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.3,
+            "campaign": 0.55,
+            "protest": 0.1,
+            "settle": 0.05
+          },
+          "because": "It has called referendum after referendum and lobbied each new Congress."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.6,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.25,
+            "campaign": 0.6,
+            "split": 0.1,
+            "settle": 0.05
+          },
+          "because": "It answers with a bill or a boycott of its own; in 2024 it rejected the vote."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.15,
+            "campaign": 0.65,
+            "protest": 0.2
+          },
+          "high": {
+            "bargain": 0.1,
+            "campaign": 0.48,
+            "protest": 0.41,
+            "fight": 0.01
+          },
+          "because": "The party has kept to elections and marches; the armed groups of the 1950s and 1970s have gone."
+        }
+      ],
+      "sources": [
+        41,
+        31,
+        16,
+        42,
+        6,
+        17,
+        43,
+        44
+      ]
+    },
+    {
+      "id": "PRI:grid",
+      "title": "Who runs the power lines",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "LUMA, with the fiscal board warning against a sudden exit",
+          "actors": [
+            "PRI:luma",
+            "PRI:board"
+          ]
+        },
+        {
+          "name": "The governor and her party: LUMA out, another private operator in",
+          "actors": [
+            "PRI:governor",
+            "PRI:pnp"
+          ]
+        },
+        {
+          "name": "The UTIER union: back to public hands",
+          "actors": [
+            "PRI:utier"
+          ]
+        }
+      ],
+      "about": "LUMA took over a bankrupt, storm-broken grid in 2021 and customers still lost about 27 hours of power a year, major storms aside. The Supreme Court annulled its contract in November 2026, and the government wants a new operator by the end of 2027. LUMA says the grid’s accounts must hold 1.2 billion dollars to keep it running until then; a judge will decide. Retailers expect bills to rise by up to 46 percent by January.",
+      "regions": [
+        "The whole island"
+      ],
+      "since": 2020,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2021,
+          "what": "Power workers and their allies protested against the takeover and blocked company sites. LUMA sued the union in its first week; the case was dismissed before the month was out.",
+          "source": 19
+        },
+        {
+          "year": 2025,
+          "what": "A blackout of the whole island on 16 April cut off 1.4 million customers.",
+          "source": 19
+        },
+        {
+          "year": 2026,
+          "what": "Thousands marched in San Juan over the cost of living, two days after the Supreme Court ruled against LUMA.",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "A rate rise on top of a long blackout",
+        "LUMA leaves before a successor is ready",
+        "A tender that draws no serious bidder"
+      ],
+      "restraints": [
+        "A court-supervised handover",
+        "Federal rebuilding money that depends on an orderly transfer",
+        "Everyone needs the same lines to work tomorrow"
+      ],
+      "settlement": "A dated and paid-for handover, a successor with clear penalties for blackouts, and the old debt cut in bankruptcy court.",
+      "rupture": "The operator walks out, blackouts spread and the crowds that filled San Juan in 2019 return.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.4,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.5,
+            "campaign": 0.35,
+            "settle": 0.15
+          },
+          "because": "Both go to court and to the negotiating table; LUMA sued the union on its second day at work."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.55,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.35,
+            "campaign": 0.45,
+            "repress": 0.05,
+            "split": 0.05,
+            "settle": 0.1
+          },
+          "because": "It sued LUMA twice in 2025 while keeping it at work."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.25,
+            "campaign": 0.45,
+            "protest": 0.3
+          },
+          "high": {
+            "bargain": 0.1,
+            "campaign": 0.25,
+            "protest": 0.65
+          },
+          "because": "It answered the contract of 2020 with strikes and the takeover of 2021 with blocked gates."
+        }
+      ],
+      "sources": [
+        20,
+        18,
+        13,
+        22,
+        19,
+        21,
+        45,
+        46
+      ]
+    },
+    {
+      "id": "PRI:drugs",
+      "title": "Drug points and the police",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Drug networks such as La Alianza",
+          "actors": [
+            "PRI:drug-networks"
+          ]
+        },
+        {
+          "name": "The police and federal agencies",
+          "actors": [
+            "PRI:police"
+          ]
+        }
+      ],
+      "about": "Most drug shipments land on the south coast, straight from South America, and part of the load moves on to the mainland. A count from about 2014 tied four murders in five to drugs. Networks fight over sales points in public housing and mountain towns; the police raid them, and police officers have themselves been charged with protecting dealers.",
+      "regions": [
+        "Greater San Juan",
+        "South coast",
+        "Jayuya, Lares, Adjuntas and Utuado"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "easing",
+      "backers": [
+        {
+          "who": "US Drug Enforcement Administration",
+          "iso3": "USA",
+          "side": 1,
+          "how": "Counts drug shipments at sea with the police marine unit; by their figures 91 percent now land on the south coast",
+          "source": 47
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1994,
+          "what": "The island counted 995 murders, a year after the National Guard was sent into public housing beside the police.",
+          "source": 25
+        },
+        {
+          "year": 2010,
+          "what": "A federal investigation of corruption charged 133 people, police and prison officers among them, with helping drug dealers.",
+          "source": 25
+        },
+        {
+          "year": 2011,
+          "what": "Murders passed a thousand in one year.",
+          "source": 25
+        },
+        {
+          "year": 2024,
+          "what": "The killing of a police sergeant in a housing estate of greater San Juan brought La Alianza to light.",
+          "source": 27
+        }
+      ],
+      "triggers": [
+        "The arrest of a chief opens a fight over his sales points",
+        "A new route from South America",
+        "Too few officers left to patrol"
+      ],
+      "restraints": [
+        "Federal courts and prisons beyond local reach",
+        "A falling and ageing population of young men",
+        "A police reform watched by a federal court"
+      ],
+      "settlement": "Murders fall below a hundred a year as demand, prisons and policing change, without any pact with the networks.",
+      "rupture": "Networks join up and turn on the state, with attacks on officers and officials.",
+      "share": 0.47,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.15,
+            "arm": 0.35,
+            "split": 0.15,
+            "fight": 0.35
+          },
+          "high": {
+            "arm": 0.35,
+            "split": 0.2,
+            "fight": 0.45
+          },
+          "because": "Networks merge and break up over sales points, and turn to guns each time."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.1,
+            "campaign": 0.2,
+            "repress": 0.7
+          },
+          "high": {
+            "campaign": 0.1,
+            "repress": 0.8,
+            "fight": 0.1
+          },
+          "because": "From the strong-hand policy of 1993 to the raids of December 2026, the answer has been mass arrests."
+        }
+      ],
+      "sources": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        47,
+        48
+      ]
+    },
+    {
+      "id": "PRI:board-divide",
+      "title": "The fiscal board and the elected government",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The fiscal board, created by Congress",
+          "actors": [
+            "PRI:board",
+            "PRI:congress"
+          ]
+        },
+        {
+          "name": "The governor and the parties of the legislature",
+          "actors": [
+            "PRI:governor",
+            "PRI:pnp",
+            "PRI:ppd"
+          ]
+        },
+        {
+          "name": "Pensioners and public workers",
+          "actors": [
+            "PRI:pensioners",
+            "PRI:utier"
+          ]
+        }
+      ],
+      "about": "The board was created in 2016 to restructure 74 billion dollars of debt and 49 billion of pension obligations, and it has the last word on the budget. When it published its principles for a new tax system in December 2026, La Fortaleza answered that the people had voted for the governor’s reform and not for the board’s.",
+      "regions": [
+        "San Juan"
+      ],
+      "since": 2016,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "New York City Council",
+          "iso3": "USA",
+          "side": 1,
+          "how": "Voted unanimously for a resolution against the board in November 2026",
+          "source": 49
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2019,
+          "what": "Up to a million people marched, and the governor resigned over leaked chats, after years of cuts.",
+          "source": 50
+        },
+        {
+          "year": 2025,
+          "what": "The president of the Senate asked Washington to dissolve the board. Weeks later the White House dismissed six of its seven members, and in October a federal judge put three of them back.",
+          "source": 79
+        }
+      ],
+      "triggers": [
+        "A cut in pensions or university money",
+        "The board overrules a budget in an election year",
+        "A new default"
+      ],
+      "restraints": [
+        "The government’s own debt is already restructured",
+        "Both sides want the board to have no more reason to exist",
+        "Federal courts settle their quarrels"
+      ],
+      "settlement": "Balanced budgets, a fiscal rule in the constitution and a dated farewell to the board.",
+      "rupture": "The government refuses to apply a board budget and federal judges order it to.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.3,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.65,
+            "campaign": 0.25,
+            "settle": 0.1
+          },
+          "because": "It negotiates, certifies its own budget and lets the federal court decide."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.45,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.5,
+            "settle": 0.1
+          },
+          "because": "Governors of both parties have complained, sued and then complied."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.2,
+            "campaign": 0.5,
+            "protest": 0.3
+          },
+          "high": {
+            "bargain": 0.1,
+            "campaign": 0.3,
+            "protest": 0.6
+          },
+          "because": "Retirees and unions march on the Capitol whenever pensions are at stake."
+        }
+      ],
+      "sources": [
+        10,
+        11,
+        12,
+        51,
+        52,
+        23,
+        79,
+        80
+      ]
+    },
+    {
+      "id": "PRI:coast",
+      "title": "Whose coast it is",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The developers of Esencia",
+          "actors": [
+            "PRI:esencia"
+          ]
+        },
+        {
+          "name": "Residents and environmental groups",
+          "actors": [
+            "PRI:cabo-rojo"
+          ]
+        }
+      ],
+      "about": "A luxury resort of more than 1,500 cuerdas, about 590 hectares, has a green light on the dry coast of Cabo Rojo. The developers promise jobs and more than two billion dollars. The island’s association of economists says the benefits do not cover the costs, the water utility says it has no capacity to spare, and biologists say the land is vital to an endangered blackbird. Rising rents in San Juan feed the same quarrel.",
+      "regions": [
+        "Cabo Rojo",
+        "Rincón",
+        "Santurce"
+      ],
+      "since": null,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "New York City Council",
+          "iso3": "USA",
+          "side": 1,
+          "how": "Passed a resolution against the project in November 2026",
+          "source": 49
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "Residents of Calle Loíza in San Juan set up a land trust to keep homes affordable.",
+          "source": 53
+        },
+        {
+          "year": 2026,
+          "what": "A group in Rincón, born in part of the fight over a cycle path near the shore, filed to register as a municipal party.",
+          "source": 54
+        },
+        {
+          "year": 2026,
+          "what": "A protester raised a flag on the mast of the Capitol before a march against the permit reform.",
+          "source": 33
+        }
+      ],
+      "triggers": [
+        "Bulldozers arrive in Cabo Rojo before the water does",
+        "The legislature passes the permit reform",
+        "A fenced beach"
+      ],
+      "restraints": [
+        "More than ten conditions on the permit",
+        "Federal protection of species",
+        "Senators of the ruling party who ask questions too"
+      ],
+      "settlement": "A smaller project with its own water and open beaches, or a trust that buys the land.",
+      "rupture": "Protest camps on the building site and arrests, as on the beaches of Vieques in 1999.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.5,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.35,
+            "settle": 0.2
+          },
+          "because": "They changed their environmental study together with the public agencies, and defend the project in public hearings."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.1,
+            "campaign": 0.55,
+            "protest": 0.35
+          },
+          "high": {
+            "bargain": 0.05,
+            "campaign": 0.3,
+            "protest": 0.65
+          },
+          "because": "They testify, march and contest the permits, and in recent years activists have camped out to defend public beaches."
+        }
+      ],
+      "sources": [
+        36,
+        37,
+        32,
+        34,
+        33,
+        49,
+        93,
+        94
+      ]
+    },
+    {
+      "id": "PRI:bases",
+      "title": "The return of the Navy",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "US forces, with support in the ruling party",
+          "actors": [
+            "PRI:us-military",
+            "PRI:pnp"
+          ]
+        },
+        {
+          "name": "The Independence Party, the MINH and peace groups",
+          "actors": [
+            "PRI:pip",
+            "PRI:minh"
+          ]
+        }
+      ],
+      "about": "The base at Roosevelt Roads closed in 2004, a year after protest ended the bombing of Vieques. It reopened in November 2025 for operations against cartels and then Venezuela. Two senators of the ruling party had asked to study its military use, citing jobs. Critics want Washington to say how long the forces will stay and what they do.",
+      "regions": [
+        "Ceiba",
+        "Vieques"
+      ],
+      "since": 2025,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Democrats in the US House",
+          "iso3": "USA",
+          "side": 1,
+          "how": "Proposed amendments in June 2026 to make the Pentagon report on its activities in Puerto Rico",
+          "source": 55
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1979,
+          "what": "Macheteros gunmen fired on a bus of US Navy sailors at Sabana Seca, killing two and wounding nine.",
+          "source": 40
+        },
+        {
+          "year": 1999,
+          "what": "A stray bomb killed a civilian guard on Vieques. Civil disobedience on the range, with leaders of the Independence Party among the protesters, went on until the Navy left in 2003.",
+          "source": 56
+        }
+      ],
+      "triggers": [
+        "Live fire near Vieques or Culebra",
+        "An accident with local victims",
+        "A war in Cuba or Venezuela run from Ceiba"
+      ],
+      "restraints": [
+        "Jobs around Ceiba",
+        "The memory of a victory won without weapons",
+        "Thousands of Puerto Rican families with someone in uniform"
+      ],
+      "settlement": "A written limit on the size and use of the base, and the clean-up of Vieques finished.",
+      "rupture": "A new firing range and a new camp of protesters on it.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.55,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.3,
+            "repress": 0.2,
+            "settle": 0.1
+          },
+          "because": "The Navy arrested trespassers on Vieques for four years, and then left."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "protest": 0.45
+          },
+          "high": {
+            "bargain": 0.05,
+            "campaign": 0.25,
+            "protest": 0.7
+          },
+          "because": "Civil disobedience worked on Vieques, and it is what the movement remembers."
+        }
+      ],
+      "sources": [
+        38,
+        56,
+        39,
+        55,
+        30,
+        57,
+        7
+      ]
+    },
+    {
+      "id": "PRI:unborn",
+      "title": "Abortion and the rights of the unborn",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Proyecto Dignidad, the Pro-Life Association and the governor",
+          "actors": [
+            "PRI:dignidad",
+            "PRI:governor"
+          ]
+        },
+        {
+          "name": "The Colectiva Feminista, abortion-rights and health organisations",
+          "actors": [
+            "PRI:colectiva"
+          ]
+        }
+      ],
+      "about": "Abortion is legal in Puerto Rico. A law of 2025 recognises a person from conception, and one of February 2026 makes it murder to kill the unborn; the governor signed both. Supporters said that made the law agree with itself. Lawyers and doctors who opposed the texts fear that hospitals will turn away women with difficult pregnancies.",
+      "regions": [
+        "San Juan"
+      ],
+      "since": null,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1980,
+          "what": "In the case of Pablo Duarte Mendoza the island’s Supreme Court settled for Puerto Rico what the US Supreme Court had ruled on abortion in 1973.",
+          "source": 85
+        },
+        {
+          "year": 2026,
+          "what": "The governor signed the murder clause in February. It had passed without public hearings, over the objections of legal and medical experts.",
+          "source": 89
+        },
+        {
+          "year": 2026,
+          "what": "A senator elected for Proyecto Dignidad asked prosecutors in April to investigate the abortion clinics and their doctors.",
+          "source": 86
+        }
+      ],
+      "triggers": [
+        "A doctor or a patient is charged under the new law",
+        "A bill to ban abortion outright",
+        "A death in a hospital that waited too long"
+      ],
+      "restraints": [
+        "Abortion is still legal, in clinics the Health Department regulates",
+        "The police say they have received no complaint under the new rules for minors",
+        "Both sides take it to the Capitol and the courts"
+      ],
+      "settlement": "A law that tells doctors plainly what they may do, and that the next legislature leaves alone.",
+      "rupture": "A prosecution after a lost pregnancy, with marches on one side of the courthouse and vigils on the other.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.15,
+            "campaign": 0.8,
+            "protest": 0.05
+          },
+          "high": {
+            "bargain": 0.1,
+            "campaign": 0.7,
+            "protest": 0.2
+          },
+          "because": "It files bills, refers clinics to prosecutors and gathers on the steps of the Capitol."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.1,
+            "campaign": 0.6,
+            "protest": 0.3
+          },
+          "high": {
+            "bargain": 0.05,
+            "campaign": 0.35,
+            "protest": 0.6
+          },
+          "because": "It answers with joint statements and marches."
+        }
+      ],
+      "sources": [
+        89,
+        90,
+        91,
+        88,
+        87,
+        86,
+        92,
+        85
+      ]
+    }
+  ],
+  "rivals": [],
+  "tilt": {
+    "civilWar": 0.6,
+    "coup": 0.5,
+    "autocracy": 0.7,
+    "growth": 0.75,
+    "because": "No army of its own, no active political armed group and US courts above the local ones make war, a coup or one-man rule less likely than in other places of its income. Growth is held back: activity has been flat for a year, power is dear and unreliable, and the working-age population is projected to shrink by about a fifth by 2050."
+  },
+  "economy": {
+    "engines": [
+      "Medicines: the second-largest output of any US jurisdiction, after Indiana",
+      "Tourism: 7.5 million visitors spent 6.7 billion dollars in the fiscal year 2026",
+      "Federal transfers and rebuilding money since the hurricane of 2017",
+      "Finance and services, helped by tax decrees that the fiscal board wants to review"
+    ],
+    "weakSpots": [
+      "Electricity that is dear, burnt from imported fuel and often off",
+      "About 85 percent of groceries arrive by ship, under a law that keeps foreign ships off the mainland route",
+      "Health money that Congress renews a few months at a time",
+      "A workforce projected to shrink by about 250,000 people by 2050",
+      "Hurricanes, and a coast that is eroding"
+    ]
+  },
+  "threads": [
+    {
+      "id": "PRI:luma-leaves",
+      "title": "LUMA hands back the grid",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "LUMA handed over the grid control room, and the lights flickered and stayed on",
+      "aside": "The handover took one afternoon; the invoice took eleven years.",
+      "earliest": 2027,
+      "latest": 2032,
+      "chance": 0.68,
+      "needs": [],
+      "stops": [],
+      "today": "The Supreme Court annulled LUMA’s contract extension in November 2026. The government wants a successor at work by December 2027. LUMA may still be there for the elections of 2028, and says it will go to the US Supreme Court.",
+      "sources": [
+        20,
+        18,
+        58,
+        81
+      ]
+    },
+    {
+      "id": "PRI:dark-again",
+      "title": "The whole island goes dark again",
+      "kind": "energy",
+      "tone": "bad",
+      "headline": "The lights went out from Mayagüez to Culebra, with no hurricane in sight",
+      "aside": "The faulty line was found within a day. The office responsible for it is still being looked for.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.65,
+      "needs": [],
+      "stops": [
+        "cheapPower"
+      ],
+      "today": "A blackout of the whole island cut off 1.4 million customers in April 2025. LUMA itself put the repair of the grid at five to ten years.",
+      "sources": [
+        19,
+        59,
+        60
+      ]
+    },
+    {
+      "id": "PRI:short-ferry",
+      "title": "The short ferry to Vieques",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first ferry left Vieques by the short route",
+      "aside": "The crossing was shorter than any of the public hearings about it.",
+      "earliest": 2028,
+      "latest": 2037,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [],
+      "today": "The governor promised the short route from the Mosquito pier for the summer of 2028, at a cost of more than 30 million dollars. It has been discussed for decades.",
+      "sources": [
+        61
+      ]
+    },
+    {
+      "id": "PRI:medicaid",
+      "title": "Health money without an expiry date",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Congress made Medicaid funding for Puerto Rico permanent",
+      "aside": "For the first time in decades nobody in San Juan spent December counting months.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "In December 2026 Congress voted to extend the island’s Medicaid funding by three months, to the end of 2027. States have no such date.",
+      "sources": [
+        14,
+        48
+      ]
+    },
+    {
+      "id": "PRI:board-leaves",
+      "title": "The fiscal board goes home",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The fiscal board held its last meeting and handed its files to San Juan",
+      "aside": "It had been created as a temporary measure, and in the end it was one.",
+      "earliest": 2029,
+      "latest": 2043,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "slump"
+      ],
+      "today": "The board dates from 2016. The president of the Senate wants a constitutional amendment on the ballot of November 2028 that would create a local fiscal body; the governor is against it.",
+      "sources": [
+        10,
+        52
+      ]
+    },
+    {
+      "id": "PRI:esencia-withdrawn",
+      "title": "Esencia is never built",
+      "kind": "environment",
+      "tone": "neutral",
+      "headline": "The investors in Esencia withdrew from the coast of Cabo Rojo",
+      "aside": "The blackbird, which had attended none of the hearings, kept the land.",
+      "earliest": 2027,
+      "latest": 2038,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "The resort’s master plan was approved in July 2026 on more than ten conditions. The developers accept that it cannot go ahead without a source of water.",
+      "sources": [
+        36,
+        37,
+        34
+      ]
+    },
+    {
+      "id": "PRI:binding-vote",
+      "title": "A vote that Congress must respect",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Congress agreed to be bound by a Puerto Rican vote on status",
+      "aside": "For once the instructions on the ballot were addressed to Washington.",
+      "earliest": 2028,
+      "latest": 2041,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [],
+      "today": "The House passed a binding vote in 2022 and the Senate ignored it. Two rival bills are planned for the Congress that sits in January 2027.",
+      "sources": [
+        41,
+        17,
+        16
+      ]
+    },
+    {
+      "id": "PRI:great-hurricane",
+      "title": "A hurricane as strong as Maria",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "A hurricane as strong as Maria crossed the island from east to west",
+      "aside": "The names of the dead were published within weeks, and read aloud in the Senate.",
+      "earliest": 2028,
+      "latest": 2052,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "Maria did about 100 billion dollars of damage in 2017. The Atlantic season of 2026 was the quietest in more than a century, and forecasters expect 2027 to be different.",
+      "sources": [
+        48,
+        62
+      ]
+    },
+    {
+      "id": "PRI:baseball-crown",
+      "title": "The World Baseball Classic, at last",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Puerto Rico won the World Baseball Classic, and schools closed before anyone said they could",
+      "aside": "The grid operator had been asked, on live television, to hold on until the ninth inning.",
+      "earliest": 2030,
+      "latest": 2058,
+      "chance": 0.38,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "cycle": "World Baseball Classic",
+      "prize": "winner of the World Baseball Classic",
+      "today": "The team lost the finals of 2013 and 2017 and has never won. In 2026 it came through its group in San Juan and went out to Italy in the quarter-final.",
+      "sources": [
+        63
+      ]
+    },
+    {
+      "id": "PRI:base-closes",
+      "title": "The Navy leaves Ceiba for the second time",
+      "kind": "conflict",
+      "tone": "neutral",
+      "headline": "The Navy closed Roosevelt Roads for the second time",
+      "aside": "The redevelopment plan was the old one, with the date changed by hand.",
+      "earliest": 2031,
+      "latest": 2060,
+      "chance": 0.45,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "The base closed in 2004 and reopened in November 2025. By July 2026 the Navy had handed over almost all the land it had promised, and projects for it have been announced for more than twenty years.",
+      "sources": [
+        38,
+        57,
+        97
+      ]
+    },
+    {
+      "id": "PRI:vieques-clean",
+      "title": "Vieques gets its last beach back",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The last fenced beach on Vieques was declared safe and opened to bathers",
+      "aside": "The final warning sign went to the museum, where people were at last allowed to stand next to it.",
+      "earliest": 2033,
+      "latest": 2062,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Navy shelled Vieques for more than sixty years and left in 2003. The clean-up is expected to go on through 2032.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "PRI:hundred-murders",
+      "title": "Fewer than a hundred murders",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The year ended with fewer than a hundred murders in Puerto Rico",
+      "aside": "The police published the names as well as the number; it had become possible to.",
+      "earliest": 2036,
+      "latest": 2068,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "slump"
+      ],
+      "today": "The police had counted 406 murders by 21 December 2026, against 451 a year earlier and more than a thousand in 2011.",
+      "sources": [
+        26,
+        25
+      ]
+    },
+    {
+      "id": "PRI:airport-train",
+      "title": "The train to the airport",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The Tren Urbano reached the airport",
+      "aside": "The line on the map had been dotted for so long that some passengers took it for a scenic route.",
+      "earliest": 2038,
+      "latest": 2072,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "slump"
+      ],
+      "today": "San Juan’s only metro line opened in 2004 and stops short of the old city and the airport. In July 2026 a federal grant of 10 million dollars was announced to study, for a year and a half, whether it can reach the airport.",
+      "sources": [
+        64,
+        96
+      ]
+    },
+    {
+      "id": "PRI:last-cockpit",
+      "title": "The last cockpit closes",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The last licensed cockpit in Puerto Rico closed for want of spectators",
+      "aside": "Washington had banned the sport decades before, and had been thanked for its opinion.",
+      "earliest": 2038,
+      "latest": 2080,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "A US law has banned cockfighting in Puerto Rico since the end of 2019. The island passed a law of its own to keep it going, lost its last appeal in 2021, and once counted 87 regulated clubs for what many call the national sport.",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "id": "PRI:lights-off-factory",
+      "title": "Medicines made in the dark",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The big medicine plants of Puerto Rico ran their first night shift with nobody on it",
+      "aside": "The lights were off by design, which had to be explained to the neighbours.",
+      "earliest": 2038,
+      "latest": 2070,
+      "chance": 0.55,
+      "needs": [
+        "robots"
+      ],
+      "stops": [],
+      "today": "Only Indiana makes more medicines than Puerto Rico under the American flag, and the working-age population is projected to shrink by about a fifth by 2050.",
+      "sources": [
+        48,
+        12
+      ]
+    },
+    {
+      "id": "PRI:two-and-a-half",
+      "title": "Fewer than two and a half million",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "The census counted fewer than two and a half million people in Puerto Rico",
+      "aside": "The more cheerful newspapers led with the improvement in parking.",
+      "earliest": 2042,
+      "latest": 2068,
+      "chance": 0.7,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "people",
+          "under": 2500000,
+          "first": true
+        }
+      ],
+      "cycle": "census in years ending in 0",
+      "today": "The population was 3,175,130 in July 2026. In the year before, 32,222 people died and 18,411 were born.",
+      "sources": [
+        66,
+        67
+      ]
+    },
+    {
+      "id": "PRI:state-51",
+      "title": "The fifty-first state",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Puerto Rico was admitted to the Union as a state",
+      "aside": "The flag makers, who had kept a pattern with one more star in a drawer for generations, shipped the same day.",
+      "earliest": 2042,
+      "latest": 2092,
+      "chance": 0.18,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Statehood won 59 percent of the valid votes in 2024. A poll found that nearly 60 percent of Americans support it; the US president calls it a disaster.",
+      "sources": [
+        41,
+        68,
+        43
+      ]
+    },
+    {
+      "id": "PRI:no-oil",
+      "title": "A year without burning oil for power",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Puerto Rico got through a whole year without burning oil for electricity",
+      "aside": "The law had set a date; the island sent its apologies and, later, the result.",
+      "earliest": 2051,
+      "latest": 2084,
+      "chance": 0.7,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [],
+      "today": "Renewables made about 6 percent of the island’s power in 2022, and the law asks for all of it by 2050. More than 5,700 megawatts of approved projects are not running.",
+      "sources": [
+        69,
+        60
+      ]
+    },
+    {
+      "id": "PRI:ocean-park",
+      "title": "Ocean Park goes to the sea",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "San Juan let the sea have the last street of Ocean Park",
+      "aside": "The leatherback turtles, once fenced out of the street at public expense, now nested in it.",
+      "earliest": 2050,
+      "latest": 2088,
+      "chance": 0.5,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "A fence put up in Ocean Park in May 2026, to keep nesting turtles off the streets, partly collapsed in heavy surf in December. The sea now rises about 3 millimetres a year.",
+      "sources": [
+        70,
+        71
+      ]
+    },
+    {
+      "id": "PRI:arecibo-dish",
+      "title": "Arecibo listens again",
+      "kind": "science",
+      "tone": "good",
+      "headline": "A new radio telescope opened in the sinkhole at Arecibo",
+      "aside": "On its first night it received, with great clarity, a station in Ponce.",
+      "earliest": 2048,
+      "latest": 2090,
+      "chance": 0.2,
+      "needs": [
+        "peace",
+        "rich"
+      ],
+      "stops": [
+        "slump"
+      ],
+      "today": "The 305-metre telescope of 1963 collapsed in December 2020. An education centre is opening on the site instead of a new instrument.",
+      "sources": [
+        72,
+        73
+      ]
+    },
+    {
+      "id": "PRI:coming-home",
+      "title": "Ten years of coming home",
+      "kind": "society",
+      "tone": "good",
+      "headline": "For ten years running, more people moved to Puerto Rico than left it",
+      "aside": "Spare rooms that had stored two generations of boxes were emptied in a season.",
+      "earliest": 2052,
+      "latest": 2094,
+      "chance": 0.35,
+      "needs": [
+        "livingWell"
+      ],
+      "stops": [
+        "slump"
+      ],
+      "levels": [
+        {
+          "of": "arrivals",
+          "over": 0,
+          "running": 10,
+          "first": true
+        }
+      ],
+      "today": "In the year to July 2026 the island gained 5,249 people from migration, after losing 3,882 the year before. Deaths still made the total fall.",
+      "sources": [
+        66,
+        67
+      ]
+    },
+    {
+      "id": "PRI:parrot",
+      "title": "The parrot is out of danger",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The Puerto Rican parrot came off the endangered list",
+      "aside": "From thirteen birds to the first noise complaint had taken the better part of a century.",
+      "earliest": 2054,
+      "latest": 2094,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [
+        "warming3"
+      ],
+      "today": "Only 13 parrots were left in the wild in 1975. The species is bred in aviaries and is still critically endangered.",
+      "sources": [
+        74
+      ]
+    },
+    {
+      "id": "PRI:last-coffee",
+      "title": "The last coffee harvest",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last commercial coffee harvest came down from the hills of Adjuntas",
+      "aside": "The café on the square kept its name and began to import the beans.",
+      "earliest": 2062,
+      "latest": 2099,
+      "chance": 0.45,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "One study finds that the land fit for coffee could halve by 2050 and be gone by 2100. Growers in the central mountains have been reviving old estates.",
+      "sources": [
+        71,
+        75
+      ]
+    },
+    {
+      "id": "PRI:llanero",
+      "title": "The smallest coquí falls silent",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The coquí llanero was not heard in its last marsh for a fifth year",
+      "aside": "The recording played in schools lasts eleven seconds.",
+      "earliest": 2056,
+      "latest": 2096,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "This endangered frog lives in the coastal marsh of Caño Tiburones, near Arecibo. Critical habitat in the wetland of Sabana Seca has been destroyed.",
+      "sources": [
+        76
+      ]
+    },
+    {
+      "id": "PRI:west-coast-wave",
+      "title": "Earthquake and tsunami in the west",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "An earthquake and a tsunami struck the coast around Mayagüez",
+      "aside": "The sirens, tested every year for longer than anyone had been alive, worked.",
+      "earliest": 2060,
+      "latest": 2100,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [],
+      "today": "An earthquake and tsunami killed about 116 people in 1918. A quake of magnitude 6.4 in January 2020 was the largest since.",
+      "sources": [
+        48
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2024 Puerto Rican general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2024_Puerto_Rican_general_election&oldid=1381051368",
+      "date": "2026-10-19"
+    },
+    {
+      "title": "Jenniffer González-Colón",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jenniffer_Gonz%C3%A1lez-Col%C3%B3n&oldid=1390390088",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "2026 in Puerto Rico",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Puerto_Rico&oldid=1388356807",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Jenniffer González reúne a los alcaldes del PNP en Jájome, pero 16 se ausentaron",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-reune-a-los-alcaldes-del-pnp-en-jajome-pero-16-se-ausentaron/",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "New Progressive Party (Puerto Rico)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=New_Progressive_Party_(Puerto_Rico)&oldid=1392379885",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Popular Democratic Party (Puerto Rico)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Popular_Democratic_Party_(Puerto_Rico)&oldid=1392379747",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Pablo José Hernández rechaza proyecto de estatus de Nydia Velázquez y Alexandria Ocasio-Cortez",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/corresponsalias/washington-dc/notas/pablo-jose-hernandez-rechaza-proyecto-de-estatus-de-nydia-velazquez-y-alexandria-ocasio-cortez/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Puerto Rican Independence Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Puerto_Rican_Independence_Party&oldid=1388969593",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Movimiento Victoria Ciudadana opta por concretar alianza con el PIP de cara a las elecciones del 2028",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/politica/notas/movimiento-victoria-ciudadana-opta-por-concretar-alianza-con-el-pip-de-cara-a-las-elecciones-del-2028/",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Proyecto Dignidad aboga por excluir del voto a reos convictos por delitos graves",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/politica/notas/proyecto-dignidad-aboga-por-excluir-del-voto-a-reos-convictos-por-delitos-graves/",
+      "date": "2026-05-17"
+    },
+    {
+      "title": "Financial Oversight and Management Board for Puerto Rico",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Financial_Oversight_and_Management_Board_for_Puerto_Rico&oldid=1390387554",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Puerto Rican government-debt crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Puerto_Rican_government-debt_crisis&oldid=1388475353",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Cambios al bolsillo: Junta propone nuevo esquema contributivo en Puerto Rico",
+      "publisher": "NotiCel",
+      "url": "https://www.noticel.com/noticias/gobierno/20261222/cambios-al-bolsillo-junta-propone-nuevo-esquema-contributivo-en-puerto-rico/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Junta Fiscal alega que la cancelación del contrato de LUMA viola la suspensión de litigios en PROMESA",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/negocios/economia/notas/junta-fiscal-alega-que-la-cancelacion-del-contrato-de-luma-viola-la-suspension-de-litigios-en-promesa/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Puerto Rico secures three-month extension of Medicaid funding",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/english/news/story/puerto-rico-secures-three-month-extension-of-medicaid-funding/",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "The US Senate finalized approval of the farm bill, which excluded the transition for Puerto Rico from NAP to SNAP",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/english/news/story/the-us-senate-finalized-approval-of-the-farm-bill-which-excluded-the-transition-for-puerto-rico-from-nap-to-snap/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Nydia Velázquez y Alexandria Ocasio-Cortez presentan su proyecto en favor de una convención de status y un referéndum",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/corresponsalias/washington-dc/notas/nydia-velazquez-y-alexandria-ocasio-cortez-presentan-su-proyecto-en-favor-de-una-convencion-de-status-y-un-referendum/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Darren Soto reactivará en 2027 los esfuerzos en favor de un plebiscito federal sin el status territorial",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/corresponsalias/washington-dc/notas/darren-soto-reactivara-en-2027-los-esfuerzos-en-favor-de-un-plebiscito-federal-sin-el-status-territorial/",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "$1,200 millones en juego: inicia transición con masiva brecha entre posturas de LUMA Energy y el gobierno",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/1200-millones-en-juego-inicia-transicion-con-masiva-brecha-entre-posturas-de-luma-energy-y-el-gobierno/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Luma Energy",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Luma_Energy&oldid=1387976641",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Tribunal Supremo cancela el contrato de LUMA Energy",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/tribunal-supremo-cancela-el-contrato-de-luma-energy/",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Puerto Rico Electric Power Authority",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Puerto_Rico_Electric_Power_Authority&oldid=1388243948",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Factible el retorno de la red eléctrica a manos públicas, alega la UTIER",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/negocios/economia/notas/factible-el-retorno-de-la-red-electrica-a-manos-publicas-alega-la-utier/",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Jubilados piden que sus pensiones se ajusten al costo de vida como el Seguro Social",
+      "publisher": "NotiCel",
+      "url": "https://www.noticel.com/ultima-hora/20261119/jubilados-piden-que-sus-pensiones-se-ajusten-al-costo-de-vida-como-el-seguro-social/",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Puerto Rico Police",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Puerto_Rico_Police&oldid=1390396557",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Crime in Puerto Rico",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Crime_in_Puerto_Rico&oldid=1387388906",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Hombre baleado en Hato Rey fallece tras ser llevado a un hospital",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/seguridad/notas/hombre-baleado-en-hato-rey-fallece-tras-ser-llevado-a-un-hospital/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Caso La Alianza: sentencian a tres acusados de la red de narcotráfico vinculada a la muerte de un policía",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/tribunales/notas/caso-la-alianza-sentencian-a-tres-acusados-de-la-red-de-narcotrafico-vinculada-a-la-muerte-de-un-policia/",
+      "date": "2026-10-14"
+    },
+    {
+      "title": "Investigan a organización criminal que se ha apoderado de apartamentos en residencial público de San Juan",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/seguridad/notas/investigan-a-organizacion-criminal-que-se-ha-apoderado-de-apartamentos-en-residencial-publico-de-san-juan/",
+      "date": "2026-09-17"
+    },
+    {
+      "title": "Tsunami en la Montaña: diligencian 50 órdenes de arresto por delitos de droga",
+      "publisher": "WAPA",
+      "url": "https://www.wapa.tv/noticias/locales/tsunami-en-la-monta-a-diligencian-50-rdenes-de-arresto-por-delitos-de-droga/article_a08b0101-4892-42df-88bb-8c7e1d7de0ac.html",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Organizaciones protestan frente al Tribunal Federal para exigir la liberación de Nicolás Maduro",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/organizaciones-protestan-frente-al-tribunal-federal-para-exigir-la-liberacion-de-nicolas-maduro/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Puerto Rican independence movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Puerto_Rican_independence_movement&oldid=1390156016",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Asociación de Economistas advierte que beneficios de Esencia no compensarían “costos y riesgos” para Cabo Rojo",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/asociacion-de-economistas-advierte-que-beneficios-de-esencia-no-compensarian-costos-y-riesgos-para-cabo-rojo/",
+      "date": "2026-08-29"
+    },
+    {
+      "title": "Tito Kayak coloca bandera en asta de Capitolio previo a protesta contra reforma de permisos",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/esencia-no-va-tito-kayak-coloca-bandera-en-asta-de-capitolio-previo-a-protesta-contra-megaproyecto-esencia/",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Estudio revela cómo la mariquita de Puerto Rico se mueve por el suroeste",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/ciencia-ambiente/flora-fauna/notas/es-habitat-critico-de-la-especie-estudio-revela-como-la-mariquita-de-puerto-rico-se-mueve-por-terrenos-de-esencia/",
+      "date": "2026-10-11"
+    },
+    {
+      "title": "Jenniffer González responde a Thomas Rivera Schatz y descarta reforma de permisos en sesión extraordinaria",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/gobierno/notas/jamas-ganara-jenniffer-gonzalez-responde-a-rivera-schatz-y-descarta-reforma-de-permisos-en-sesion-extraordinaria/",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Esencia obtiene aprobación para avanzar con su desarrollo en Cabo Rojo",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/negocios/turismo/notas/esencia-obtiene-aprobacion-para-avanzar-con-su-desarrollo-en-cabo-rojo/",
+      "date": "2026-07-31"
+    },
+    {
+      "title": "Desarrolladores de Esencia defienden su megaproyecto en Cabo Rojo ante preocupaciones por agua y basura",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/legislatura/notas/desarrolladores-de-esencia-defienden-su-megaproyecto-en-cabo-rojo-ante-preocupaciones-por-agua-y-basura/",
+      "date": "2026-09-01"
+    },
+    {
+      "title": "Roosevelt Roads Naval Station",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Roosevelt_Roads_Naval_Station&oldid=1378122698",
+      "date": "2026-10-03"
+    },
+    {
+      "title": "Infantería de Marina anuncia una fuerza de combate de respuesta rápida para el Caribe",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/corresponsalias/washington-dc/notas/desde-puerto-rico-infanteria-de-marina-anuncia-una-fuerza-de-combate-de-respuesta-rapida-para-el-caribe/",
+      "date": "2026-05-29"
+    },
+    {
+      "title": "Boricua Popular Army",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Boricua_Popular_Army&oldid=1386060984",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "2024 Puerto Rican status referendum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2024_Puerto_Rican_status_referendum&oldid=1389539191",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Juan Dalmau sobre proyecto de Nydia Velázquez y AOC: la condición colonial no puede ser alternativa",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/corresponsalias/washington-dc/notas/juan-dalmau-sobre-proyecto-de-nydia-velazquez-y-aoc-la-condicion-colonial-no-puede-ser-alternativa/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "“Sería un desastre”: Trump vuelve a atacar la idea de admitir a Puerto Rico y Washington D.C. como estados",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/corresponsalias/washington-dc/notas/seria-un-desastre-trump-vuelve-a-atacar-la-idea-de-admitir-a-puerto-rico-y-washington-dc-como-estados/",
+      "date": "2026-05-22"
+    },
+    {
+      "title": "Jenniffer González: la estadidad, Medicaid y SNAP serán prioridad de cara al próximo Congreso, que será muy demócrata",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/corresponsalias/washington-dc/notas/jenniffer-gonzalez-la-estadidad-medicaid-y-snap-seran-prioridad-de-cara-al-proximo-congreso-que-sera-muy-democrata/",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "Alza en la luz pone en riesgo hasta 12,250 pequeños comercios y 86,000 empleos",
+      "publisher": "NotiCel",
+      "url": "https://www.noticel.com/noticias/20261216/alza-en-la-luz-pone-en-riesgo-hasta-12250-pequenos-comercios-y-86000-empleos/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Negotiations between Crowley and New Fortress Energy to secure a natural gas supply have collapsed",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/english/news/story/negotiations-between-crowley-and-new-fortress-energy-to-secure-a-natural-gas-supply-have-collapsed/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Superintendente de la Policía aclara expresiones sobre República Dominicana y el narcotráfico",
+      "publisher": "NotiCel",
+      "url": "https://www.noticel.com/noticias/20261216/superintendente-de-la-policia-aclara-expresiones-sobre-republica-dominicana-y-el-narcotrafico/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Puerto Rico",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Puerto_Rico&oldid=1392653662",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Concejo Municipal de Nueva York aprueba resoluciones de rechazo a la Junta Fiscal y el proyecto Esencia",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/corresponsalias/washington-dc/notas/concejo-municipal-de-nueva-york-aprueba-resoluciones-de-rechazo-a-la-junta-fiscal-y-el-proyecto-esencia/",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Telegramgate",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Telegramgate&oldid=1390399910",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "El pueblo de Puerto Rico no votó por la propuesta de la Junta",
+      "publisher": "Metro Puerto Rico",
+      "url": "https://www.metro.pr/noticias/2026/12/22/el-pueblo-de-puerto-rico-no-voto-por-la-propuesta-de-la-junta/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "En qué consiste la enmienda a la Constitución que Rivera Schatz propone para imponer mayores controles fiscales",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/legislatura/notas/en-que-consiste-la-enmienda-a-la-constitucion-que-rivera-schatz-propone-para-imponer-mayores-controles-fiscales/",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Crean Fideicomiso de la Calle Loíza para garantizar vivienda asequible a residentes históricos",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/crean-fideicomiso-de-la-calle-loiza-para-garantizar-vivienda-asequible-a-residentes-historicos/",
+      "date": "2025-12-07"
+    },
+    {
+      "title": "Nace una nueva colectividad: Rincón por Rincón se organiza como partido municipal",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/politica/notas/nace-una-nueva-colectividad-rincon-por-rincon-se-organiza-como-partido-municipal/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Velázquez y AOC lideran enmiendas para pedir cuentas sobre aumento de actividades militares del Pentágono en Puerto Rico",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/corresponsalias/washington-dc/notas/velazquez-y-aoc-lideran-enmiendas-para-pedir-cuentas-sobre-aumento-de-actividades-militares-del-pentagono-en-puerto-rico/",
+      "date": "2026-06-25"
+    },
+    {
+      "title": "Vieques, Puerto Rico",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vieques%2C_Puerto_Rico&oldid=1390990132",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Ríos Pierluisi asegura que proyectos en Roosevelt Roads se encaminarán el próximo año",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/negocios/economia/notas/rios-pierluisi-asegura-que-proyectos-en-roosevelt-roads-se-encaminaran-el-proximo-ano/",
+      "date": "2026-07-14"
+    },
+    {
+      "title": "LUMA Energy podría continuar en operaciones hasta las elecciones",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/negocios/empresas-comercios/notas/luma-energy-podria-continuar-en-operaciones-hasta-las-elecciones/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "2025 in Puerto Rico",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025_in_Puerto_Rico&oldid=1382309158",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "Urge agilizar el desarrollo: Robert Mujica pide acción sobre proyectos energéticos",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/urge-agilizar-el-desarrollo-robert-mujica-pide-accion-sobre-proyectos-energeticos/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Jenniffer González promete la “ruta corta” de Vieques a Ceiba para verano de 2028",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-promete-la-ruta-corta-de-vieques-a-ceiba-para-verano-de-2028/",
+      "date": "2026-11-06"
+    },
+    {
+      "title": "El Niño fue protagonista: concluye una temporada de huracanes con un nivel de actividad mínimo histórico",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/ciencia-ambiente/otros/notas/el-nino-fue-protagonista-concluye-una-temporada-de-huracanes-con-un-nivel-de-actividad-minimo-historico/",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Puerto Rico national baseball team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Puerto_Rico_national_baseball_team&oldid=1390957120",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Tren Urbano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tren_Urbano&oldid=1386358138",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Cockfighting",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cockfighting&oldid=1387215740",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Censo federal: Puerto Rico perdió 8,562 habitantes durante el último año",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/corresponsalias/washington-dc/notas/censo-federal-puerto-rico-perdio-8562-habitantes-durante-el-ultimo-ano/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Demographics of Puerto Rico",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Demographics_of_Puerto_Rico&oldid=1392119254",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Puerto Rico statehood movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Puerto_Rico_statehood_movement&oldid=1391721025",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Energy in Puerto Rico",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Energy_in_Puerto_Rico&oldid=1391374110",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Fuertes marejadas provocan el colapso de parte de la verja protectora de tinglares en Ocean Park",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/fuertes-marejadas-provocan-el-colapso-de-parte-de-la-verja-protectora-de-tinglares-en-ocean-park/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Climate change in Puerto Rico",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Climate_change_in_Puerto_Rico&oldid=1389722188",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Arecibo Observatory",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arecibo_Observatory&oldid=1391586935",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Arecibo C3 rumbo a su apertura: reconocen a colaboradores que llevan la ciencia del laboratorio a la comunidad",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/ciencia-ambiente/otros/notas/arecibo-c3-rumbo-a-su-apertura-reconocen-a-colaboradores-que-llevan-la-ciencia-del-laboratorio-a-la-comunidad/",
+      "date": "2026-01-10"
+    },
+    {
+      "title": "Puerto Rican amazon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Puerto_Rican_amazon&oldid=1378895720",
+      "date": "2026-10-06"
+    },
+    {
+      "title": "Coffee production in Puerto Rico",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Coffee_production_in_Puerto_Rico&oldid=1368797896",
+      "date": "2026-08-11"
+    },
+    {
+      "title": "¿Por qué el coquí llanero vive en Arecibo? Nuevo estudio detalla los factores que influyen en su presencia en el Caño Tiburones",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/ciencia-ambiente/flora-fauna/notas/por-que-el-coqui-llanero-vive-en-arecibo-nuevo-estudio-detalla-los-factores-que-influyen-en-su-presencia-en-el-cano-tiburones/",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Turismo genera $6 mil millones en gasto de visitantes en el 2026, según Planificación",
+      "publisher": "NotiCel",
+      "url": "https://www.noticel.com/noticias/20261203/turismo-genera-6-mil-millones-en-gasto-de-visitantes-en-el-2026-segun-planificacion/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "El IAE cae 0.5% el pasado mes, pero supera por 0.3% el registro de octubre de 2025",
+      "publisher": "NotiCel",
+      "url": "https://www.noticel.com/economia/20261207/el-iae-cae-0-5-el-pasado-mes-pero-supera-por-0-3-el-registro-de-octubre-de-2025/",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Jueza federal en San Juan ordena permanencia del interdicto que frenó la destitución de tres miembros de la Junta Fiscal",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/corresponsalias/washington-dc/notas/jueza-federal-en-san-juan-ordena-permanencia-del-interdicto-que-freno-la-destitucion-de-tres-miembros-de-la-junta-fiscal/",
+      "date": "2026-09-02"
+    },
+    {
+      "title": "Junta de Supervisión Fiscal confirma que queda integrada por cuatro miembros tras decisión del tribunal federal",
+      "publisher": "Metro Puerto Rico",
+      "url": "https://www.metro.pr/noticias/2025/10/07/junta-de-supervision-fiscal-confirma-que-queda-integrada-por-cuatro-miembros-tras-decision-del-tribunal-federal/",
+      "date": "2025-10-07"
+    },
+    {
+      "title": "Governor Meets With Fiscal Board on LUMA Transition",
+      "publisher": "NotiCel",
+      "url": "https://www.noticel.com/en/noticias/20261211/gobernadora-se-reune-con-junta-fiscal-sobre-transicion-de-luma/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Proyecto Dignidad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Proyecto_Dignidad&oldid=1389029786",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Hostosian National Independence Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hostosian_National_Independence_Movement&oldid=1390889322",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Electrical Industry and Irrigation Workers Union",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Electrical_Industry_and_Irrigation_Workers_Union&oldid=1349942064",
+      "date": "2026-04-19"
+    },
+    {
+      "title": "Abortion in Puerto Rico",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Abortion_in_Puerto_Rico&oldid=1386479034",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Joanne Rodríguez Veve refiere a las clínicas de aborto al Departamento de Justicia",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/legislatura/notas/joanne-rodriguez-veve-refiere-a-las-clinicas-de-aborto-al-departamento-de-justicia/",
+      "date": "2026-04-22"
+    },
+    {
+      "title": "Marchan en Río Piedras en defensa de la justicia reproductiva en medio de debate sobre clínicas de aborto",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/marchan-en-rio-piedras-en-defensa-de-la-justicia-reproductiva-en-medio-de-debate-sobre-clinicas-de-aborto/",
+      "date": "2026-04-24"
+    },
+    {
+      "title": "Denuncian que nuevas leyes sobre salud reproductiva agravan crisis de servicios médicos en Puerto Rico",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/denuncian-que-nuevas-leyes-sobre-salud-reproductiva-agravan-crisis-de-servicios-medicos-en-puerto-rico/",
+      "date": "2026-04-20"
+    },
+    {
+      "title": "Jenniffer González firma el proyecto que tipifica como asesinato la muerte del concebido no nacido",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/gobierno/notas/jenniffer-gonzalez-firma-el-proyecto-que-tipifica-como-asesinato-la-muerte-del-concebido-no-nacido/",
+      "date": "2026-02-12"
+    },
+    {
+      "title": "Grupos antiaborto piden aprobación del proyecto que tipifica como asesinato la muerte del no nacido",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/legislatura/notas/grupos-antiaborto-piden-aprobacion-del-proyecto-que-tipifica-como-asesinato-la-muerte-del-no-nacido/",
+      "date": "2026-01-19"
+    },
+    {
+      "title": "Más allá del aborto: leyes que dan derechos al no nacido impactan la práctica médica en Puerto Rico",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/mas-alla-del-aborto-leyes-que-dan-derechos-al-no-nacido-impactaran-la-practica-medica-en-puerto-rico/",
+      "date": "2026-01-26"
+    },
+    {
+      "title": "Cuestionan constitucionalidad y pertinencia de proyecto para tipificar como delito el “tráfico de abortos de menores”",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/legislatura/notas/cuestionan-constitucionalidad-y-pertinencia-de-proyecto-para-tipificar-como-delito-el-trafico-de-abortos-de-menores/",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Ante el DRNA dos impugnaciones al deslinde del proyecto Esencia",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/ante-el-drna-dos-impugnaciones-al-deslinde-del-proyecto-esencia/",
+      "date": "2026-08-22"
+    },
+    {
+      "title": "¿Cuáles son los reclamos del Día de la Indignación Nacional? Cuatro puntos clave de la manifestación",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/cuales-son-los-reclamos-del-dia-de-la-indignacion-nacional-cuatro-puntos-clave-de-la-manifestacion/",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Nuevo informe de Kilómetro Cero cuestiona la efectividad de la Reforma de la Policía",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/seguridad/notas/nuevo-informe-de-kilometro-cero-cuestiona-la-efectividad-de-la-reforma-de-la-policia/",
+      "date": "2026-03-17"
+    },
+    {
+      "title": "¿En Tren Urbano hasta el aeropuerto? Subvención federal de $10 millones permitirá estudiar la viabilidad de la expansión",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/subvencion-federal-de-10-millones-permitira-estudiar-viabilidad-de-extender-el-tren-urbano-hasta-el-aeropuerto-luis-munoz-marin/",
+      "date": "2026-07-12"
+    },
+    {
+      "title": "La Marina transfiere otras 355 cuerdas de terreno en Roosevelt Roads a Puerto Rico",
+      "publisher": "El Nuevo Día",
+      "url": "https://www.elnuevodia.com/negocios/economia/notas/la-marina-transfiere-otras-355-cuerdas-de-terreno-en-roosevelt-roads-a-puerto-rico/",
+      "date": "2026-07-29"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Fiscal board: a federal judge put back the three members who sued, for good since September 2026; the file had them dismissed and still suing",
+      "Fiscal board: in December 2026 it published tax principles, not a reform, and informed the bankruptcy court about LUMA without yet asking for a remedy",
+      "LUMA: the 1.2 billion dollars are what it says it needs to run the grid during the handover, not a payment on leaving",
+      "LUMA: added the refusal to reconsider, its plan to go to the US Supreme Court, and the dismissal of its case against the union",
+      "Added a missing quarrel, abortion and the rights of the unborn, with the Colectiva Feminista as an actor",
+      "Proyecto Dignidad: its senator now sits as an independent; founded in 2019",
+      "Governor: the Senate inquiry was into her chief of staff, not her office",
+      "Victoria Ciudadana and the Independence Party: a single ticket is voted by one side and still to be agreed",
+      "The December protest by the MINH was for the release of Nicolás Maduro; founded in 2004",
+      "Macheteros in 1979: two sailors killed and nine wounded, which the file left out",
+      "Police: 10,200 officers in 2023 instead of 6,450 in 2019, and the criticism of the reform in 2026",
+      "Drug enforcement: removed a claim about court cases the source does not make; dated the share of murders tied to drugs",
+      "Esencia: renamed a coalition no source names, corrected the Rincón party and the change to the environmental study",
+      "The Navy: put the Independence Party on the critics’ side in place of the Cabo Rojo groups, whom no source places there",
+      "UTIER: founded in 1942",
+      "Threads: the airport train has a federal study, Vieques is due to be cleaned through 2032, migration had been negative the year before, the governor opposes the fiscal amendment",
+      "Threads: replaced the desalination plant with the last cockpit; lowered five chances; statehood no longer stops on a rule meant for autocracies"
+    ],
+    "unconfirmed": [
+      "Police headcount: the same Wikipedia page gives 10,200 (2023 estimate) and 6,450 (2019), neither with a strong source",
+      "Share of murders tied to drugs: an old press figure, no recent count found",
+      "The Medicaid extension had passed both chambers on 20 December 2026; the president’s signature was not confirmed",
+      "Web searches ran out during the check: news of 2026 was read on the newspapers’ own pages, so something may be missing",
+      "Links: all 98 pages answered 200 when opened one at a time; the check opens them together and a changing part of them then times out"
+    ]
+  }
+}

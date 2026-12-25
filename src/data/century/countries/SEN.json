@@ -1,0 +1,2149 @@
+{
+  "iso3": "SEN",
+  "name": "Senegal",
+  "asOf": "2026-12-23",
+  "summary": "Senegal’s president and the man who made him president now run rival parties. Since May 2026 one holds the palace and the other the National Assembly, which votes down budgets that the president then enacts by decree. Behind them stands a debt of 132% of GDP, part of it hidden by the previous government, and an IMF programme approved on 21 December, whose terms the Assembly’s majority says it will refuse. Boats leave for the Canary Islands from the fishing towns, students and unions want what they were promised, and the long conflict in Casamance is small now and still not finished. JNIM fights just across the Malian border. The country also has what most of its neighbours lack: armed forces that have never taken power, judges whom presidents obey, and religious leaders whom every politician still visits.",
+  "government": {
+    "system": "Semi-presidential republic with a single chamber of 165 seats",
+    "since": 2024,
+    "lastElection": 2024,
+    "nextElection": 2029,
+    "everyYears": 5,
+    "rules": "SEN:kiiraay"
+  },
+  "blocs": [
+    {
+      "actor": "SEN:pastef",
+      "share": 0.788,
+      "year": 2026,
+      "source": 4
+    },
+    {
+      "actor": "SEN:apr",
+      "share": 0.097,
+      "year": 2026,
+      "source": 4
+    }
+  ],
+  "actors": [
+    {
+      "id": "SEN:pastef",
+      "name": "African Patriots of Senegal for Work, Ethics and Fraternity",
+      "short": "Pastef",
+      "kind": "party",
+      "base": "Young and urban voters, much of the diaspora, and Casamance, the home ground of its leader",
+      "aim": "Govern again after 2029 with its own leader as president, and without terms set by the IMF or by Paris",
+      "status": "Won 130 of 165 seats in 2024. It refused to join the government of June 2026, though several of its members took ministries. Its leader Ousmane Sonko is speaker of the National Assembly. It voted down two budgets in November and expelled President Bassirou Diomaye Faye.",
+      "since": 2014,
+      "weight": 9,
+      "arms": 0,
+      "size": {
+        "value": 130,
+        "unit": "of 165 seats in the National Assembly",
+        "year": 2026,
+        "source": 4
+      },
+      "sources": [
+        5,
+        15,
+        18,
+        30,
+        29,
+        4
+      ]
+    },
+    {
+      "id": "SEN:kiiraay",
+      "name": "Kiiraay – The Republican Patriots",
+      "short": "Kiiraay",
+      "kind": "party",
+      "base": "The committees of the Diomaye President coalition, elected officials who left other parties, and voters who want the budget settled",
+      "aim": "Give the president a majority of his own at the postponed local elections and in 2029",
+      "status": "Launched in July 2026 by the president. It has never faced voters, and both Pastef and the APR accuse it of luring away their elected officials.",
+      "since": 2026,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        14,
+        0,
+        26,
+        81
+      ]
+    },
+    {
+      "id": "SEN:presidency",
+      "name": "Presidency and Government of the Republic",
+      "short": "The Presidency",
+      "kind": "institution",
+      "base": "The whole republic by its office; in practice the ministries, the prefects and the Treasury",
+      "aim": "Keep the IMF programme alive, restructure the debt and keep the initiative until 2029",
+      "status": "President Bassirou Diomaye Faye, elected in 2024 with 54% of the vote, governs through Prime Minister Ahmadou Al Aminou Lo, an economist. It put the 2026 and 2027 budgets into force by decree. Since 2 December 2026 it may dissolve the Assembly.",
+      "since": 1960,
+      "weight": 9,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        3,
+        13,
+        29,
+        0,
+        28
+      ]
+    },
+    {
+      "id": "SEN:apr",
+      "name": "Alliance for the Republic",
+      "short": "APR",
+      "kind": "party",
+      "base": "The networks of the former ruling majority: mayors, notables and former ministers",
+      "aim": "Return to power, and clear its years in government of the charge of hiding the debt",
+      "status": "Leads the Takku Wallu Sénégal coalition, the largest group outside Pastef with 16 seats. Former president Macky Sall still runs it from abroad. It also belongs to the FDR, a front of dozens of opposition parties that has twice asked the Supreme Court in vain to order the local elections.",
+      "since": 2008,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 16,
+        "unit": "of 165 seats in the National Assembly, with its allies",
+        "year": 2024,
+        "source": 2
+      },
+      "sources": [
+        4,
+        2,
+        27,
+        62,
+        25,
+        26
+      ]
+    },
+    {
+      "id": "SEN:council",
+      "name": "Constitutional Council",
+      "short": "Constitutional Council",
+      "kind": "institution",
+      "base": "Judges appointed by the president, who answer to the text of the constitution and to no voters",
+      "aim": "Decide what a president and a parliament may each do to the other",
+      "status": "Overturned the postponement of the presidential election in 2024, struck down in July 2026 a reform that cut the president’s powers, and has rejected ten Pastef laws since the 2024 election.",
+      "since": null,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        3,
+        20,
+        21
+      ]
+    },
+    {
+      "id": "SEN:army",
+      "name": "Armed Forces of Senegal",
+      "short": "The armed forces",
+      "kind": "army",
+      "base": "A professional force, gendarmerie included, that has never taken power",
+      "aim": "Hold the borders with Mali and The Gambia, clear Casamance of armed bands and stay out of politics",
+      "status": "About 17,000 strong. It lost a soldier in Casamance in March 2026, and is believed to be tracing the leak of its files on cooperation with France to a Russian influence network.",
+      "since": 1960,
+      "weight": 6,
+      "arms": 4,
+      "size": {
+        "value": 17000,
+        "unit": "personnel, gendarmerie included",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        1,
+        32,
+        29,
+        33
+      ]
+    },
+    {
+      "id": "SEN:police",
+      "name": "National Police and Gendarmerie, public order units",
+      "short": "Police and gendarmerie",
+      "kind": "institution",
+      "base": "The state in the streets of Dakar, Ziguinchor and the fishing suburbs",
+      "aim": "Keep campuses, avenues and beaches under control",
+      "status": "After a student died on the Dakar campus in February 2026 the government admitted police abuses and defended the operation. An inquiry is open into who shot a protester dead in Yoff on 4 December.",
+      "since": null,
+      "weight": 6,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        38,
+        39,
+        57
+      ]
+    },
+    {
+      "id": "SEN:sadio",
+      "name": "Movement of Democratic Forces of Casamance, Sadio faction",
+      "short": "MFDC (Sadio)",
+      "kind": "armed group",
+      "base": "Fighters and villages along the Gambian border in Bignona department; claims to speak for an independent Casamance",
+      "aim": "Independence for Casamance, or a negotiation in which that word may be spoken",
+      "status": "Has not signed the agreement of February 2025. It declared a ceasefire in 2014, was attacked by the army near The Gambia in 2022 after soldiers were killed and captured, and is far weaker than it was.",
+      "since": 1982,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        6,
+        7,
+        30
+      ]
+    },
+    {
+      "id": "SEN:badiatte",
+      "name": "Movement of Democratic Forces of Casamance, Badiatte faction",
+      "short": "MFDC (Badiatte)",
+      "kind": "armed group",
+      "base": "Fighters and villages near the border with Guinea-Bissau, south of Ziguinchor",
+      "aim": "A peace with guarantees: reintegration, a safe return for villagers and money for the region",
+      "status": "Signed with the government in Bissau in 2022 and again in February 2025, when it agreed to disarm. Its leader has been sentenced in his absence to life in prison for murder and armed insurrection.",
+      "since": 1982,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        6,
+        30,
+        32
+      ]
+    },
+    {
+      "id": "SEN:jnim",
+      "name": "Jama’at Nusrat al-Islam wal-Muslimin",
+      "short": "JNIM",
+      "kind": "armed group",
+      "base": "Affiliated to al-Qaeda and rooted in the war in Mali; it taxes herders in communes of Kayes close to Bakel",
+      "aim": "Break the government in Bamako, and keep Senegal from helping it",
+      "status": "Fights along the Senegalese border but has not attacked inside Senegal. It threatened the country in April 2025 and has disrupted the Dakar–Bamako road since September 2025.",
+      "since": 2017,
+      "weight": 2,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        33,
+        34
+      ]
+    },
+    {
+      "id": "SEN:fsdt",
+      "name": "Trade Union Front for the Defence of Workers",
+      "short": "FSDT",
+      "kind": "union or business",
+      "base": "Thirteen unions of teachers, health workers, university staff and electricity workers",
+      "aim": "Make the state honour signed agreements: housing allowance, pensions, bonuses",
+      "status": "Called a march and a three-day general strike in October 2026, days before the Youth Olympics. The government had asked for a three-month truce on strikes until its finances recover.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 13,
+        "unit": "member unions",
+        "year": 2026,
+        "source": 37
+      },
+      "sources": [
+        37
+      ]
+    },
+    {
+      "id": "SEN:ucad",
+      "name": "Collective of student associations of Cheikh Anta Diop University",
+      "short": "UCAD students",
+      "kind": "movement",
+      "base": "Students of the largest university, many of them waiting months for their grants",
+      "aim": "Grants paid on time, a normal academic year and an answer for the student who died",
+      "status": "The university suspended the student associations in February 2026 after the death of Abdoulaye Ba during a police operation on campus.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        38,
+        0,
+        41
+      ]
+    },
+    {
+      "id": "SEN:mourides",
+      "name": "Mouride brotherhood, general caliphate of Touba",
+      "short": "Mouride caliphate",
+      "kind": "religious body",
+      "base": "Disciples in the villages, the cities and the diaspora; its seat is Touba, the second city of the country",
+      "aim": "Protect the order, its holy city and its autonomy, and keep the peace between politicians who come to ask for its blessing",
+      "status": "Led by the caliph Serigne Mountakha Mbacké since 2018. Its caliphs have kept out of national campaigns since an unpopular voting instruction in 1988, but presidents still make the trip to Touba before the Grand Magal.",
+      "since": 1883,
+      "weight": 8,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        8,
+        54,
+        1
+      ]
+    },
+    {
+      "id": "SEN:tijaniyya",
+      "name": "Tijaniyya brotherhood, houses of Tivaouane and Kaolack",
+      "short": "Tijaniyya",
+      "kind": "religious body",
+      "base": "Disciples across Senegal and far beyond it in West Africa, gathered around several families rather than one",
+      "aim": "Keep the order’s mosques and schools, and gather its disciples every year for the Gamou",
+      "status": "With the Mourides, one of the two largest Sufi orders in a country where most Muslims belong to one. Pilgrims fill Tivaouane every year for the Gamou. In 2023 one of its leaders condemned the crowd that burned a dead man’s body in Kaolack.",
+      "since": 1902,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        1,
+        71,
+        72,
+        9
+      ]
+    },
+    {
+      "id": "SEN:yenamarre",
+      "name": "Y’en a marre (Fed Up)",
+      "short": "Y’en a marre",
+      "kind": "movement",
+      "base": "Urban young people, rappers and neighbourhood activists",
+      "aim": "Hold every government to what it promised, whichever party it comes from",
+      "status": "Born in 2011 against a president’s third candidacy. In April 2026 it held a public audit of the government it had once campaigned beside; the university, prices, debt and layoffs dominated.",
+      "since": 2011,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        41,
+        1
+      ]
+    },
+    {
+      "id": "SEN:jikko",
+      "name": "And Samm Jikko Yi",
+      "short": "And Samm Jikko Yi",
+      "kind": "community organisation",
+      "base": "An advocacy group whose cause is shared by influential religious associations",
+      "aim": "Tougher penalties for homosexuality and a public morality drawn from religion",
+      "status": "Won its main demand when parliament doubled the maximum prison term in March 2026. In 2023 it disapproved of mob justice in Kaolack while blaming the state for it.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        9,
+        52
+      ]
+    },
+    {
+      "id": "SEN:raddho",
+      "name": "African Forum for the Defence of Human Rights (RADDHO)",
+      "short": "RADDHO",
+      "kind": "community organisation",
+      "base": "Lawyers and activists, with partners among African and international rights groups",
+      "aim": "Courts and police that apply the law to everyone, including people nobody wants to defend",
+      "status": "Counted at least 212 arrests under the law on same-sex relations between February and July 2026, and says abuse has risen sharply.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 212,
+        "unit": "arrests it counted, February to July",
+        "year": 2026,
+        "source": 55
+      },
+      "sources": [
+        55
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "SEN:palace-assembly",
+      "title": "The presidency against the Assembly: who owns the victory of 2024",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The presidency, its government and Kiiraay",
+          "actors": [
+            "SEN:presidency",
+            "SEN:kiiraay"
+          ]
+        },
+        {
+          "name": "Pastef and its majority in the National Assembly",
+          "actors": [
+            "SEN:pastef"
+          ]
+        }
+      ],
+      "about": "Two men won power together under a slogan that said they were one. In May 2026 the president dismissed his prime minister, who four days later was elected speaker by a majority of 130 seats. Since then the Assembly has voted down the budgets and the president has enacted them by decree; the Assembly has voted to cut his powers and the Constitutional Council has struck the text down. In November the deputies warned officials not to carry out one of the decrees. Under the quarrel of persons lies a real one: accept a debt restructuring supervised by the IMF, or refuse it in the name of sovereignty. The day after the IMF approved its loan, the speaker said that the Assembly would reject every measure tied to it. The president decides when the local elections are held; the Assembly has already made the speaker eligible for 2029.",
+      "regions": [
+        "Dakar",
+        "Thiès",
+        "Ziguinchor",
+        "Diaspora constituencies"
+      ],
+      "since": 2025,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1962,
+          "what": "President Senghor and Prime Minister Mamadou Dia clashed over power; the Mouride leaders backed the president and Dia lost",
+          "source": 8
+        },
+        {
+          "year": 2023,
+          "what": "Pastef was dissolved after its leader was sentenced; Amnesty International counted 23 dead in the protests of June",
+          "source": 1
+        },
+        {
+          "year": 2024,
+          "what": "The president dissolved an Assembly that blocked him, and his party won 130 seats of 165",
+          "source": 4
+        },
+        {
+          "year": 2026,
+          "what": "The Constitutional Council struck down the reform that cut the president’s powers",
+          "source": 20
+        }
+      ],
+      "triggers": [
+        "Dissolution of the Assembly, possible since 2 December 2026",
+        "Local elections put off again, or held and contested",
+        "Arrest of a Pastef deputy or a new case against its leader",
+        "A candidate barred from the presidential election of 2029"
+      ],
+      "restraints": [
+        "A Constitutional Council whose rulings both sides have so far obeyed",
+        "Armed forces that have never entered politics",
+        "Religious leaders whom both camps visit",
+        "Two electorates that were one in 2024"
+      ],
+      "settlement": "An election that gives one camp both the palace and the Assembly, or a written cohabitation in which the budget is voted and nobody is barred from standing in 2029.",
+      "rupture": "Pastef’s leader is barred or arrested before 2029, his supporters take the streets of Dakar and Ziguinchor as in 2023, and the police fire again.",
+      "share": 0.36,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.4,
+            "repress": 0.12,
+            "split": 0.08,
+            "settle": 0.1
+          },
+          "high": {
+            "repress": 0.42,
+            "campaign": 0.23,
+            "bargain": 0.2,
+            "settle": 0.15
+          },
+          "because": "It answered blocked budgets with decrees and took in elected officials from other parties. Three pro-Pastef commentators were detained over a video in which they prayed for ill to befall an unnamed traitor, yet a deputy arrested in December was free within days."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.2,
+            "protest": 0.1,
+            "split": 0.1
+          },
+          "high": {
+            "protest": 0.52,
+            "campaign": 0.22,
+            "bargain": 0.11,
+            "split": 0.05,
+            "arm": 0.02,
+            "settle": 0.08
+          },
+          "because": "With a majority it has fought by votes, bills and eleven committees of inquiry, and it took their seats from two deputies who had changed party. When its leader faced prison in 2021 and 2023 its supporters filled the streets; in 2024 it accepted the ballot and won."
+        }
+      ],
+      "sources": [
+        14,
+        15,
+        13,
+        17,
+        22,
+        23,
+        24,
+        28,
+        61,
+        65,
+        78,
+        76,
+        79,
+        81,
+        80
+      ]
+    },
+    {
+      "id": "SEN:street",
+      "title": "The young and the salaried against austerity and the police",
+      "kind": "generational",
+      "sides": [
+        {
+          "name": "The government and the forces of order",
+          "actors": [
+            "SEN:presidency",
+            "SEN:police"
+          ]
+        },
+        {
+          "name": "Student associations, the trade union front and Y’en a marre",
+          "actors": [
+            "SEN:ucad",
+            "SEN:fsdt",
+            "SEN:yenamarre"
+          ]
+        }
+      ],
+      "about": "The young voters who carried this government to power expected jobs. They got a debt of 132% of GDP that the previous government had hidden, power cuts, late grants and an IMF programme. A student died in a police operation in February 2026, unions called a general strike in October, and in November at least 200 people are reported to have died on a single pirogue that had left Bargny for the Canary Islands. A man demanding a search for another missing boat was shot dead in Yoff in December. The next test is the price of electricity, butane and fuel: the subsidy cost three times what was planned in 2026, and the government intends to reduce it by degrees.",
+      "regions": [
+        "Dakar",
+        "Pikine and Guédiawaye",
+        "Saint-Louis",
+        "Ziguinchor",
+        "Fishing towns from Yoff to Mbour"
+      ],
+      "since": 2021,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2011,
+          "what": "Movements led by the young rose against a president’s plan to stand again; he lost the vote of 2012 and conceded",
+          "source": 1
+        },
+        {
+          "year": 2021,
+          "what": "The arrest of an opposition leader set off a series of mass protests, sharpened by anger at the handling of the pandemic",
+          "source": 1
+        },
+        {
+          "year": 2024,
+          "what": "Protests and a court ruling defeated the postponement of the presidential election",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "Abdoulaye Ba, a student, died during a police operation on the Dakar campus; the government admitted police abuses",
+          "source": 38
+        }
+      ],
+      "triggers": [
+        "A cut in the subsidies on electricity, butane or fuel",
+        "Another death at the hands of the police",
+        "Another boat lost with hundreds aboard",
+        "Unpaid grants or wages"
+      ],
+      "restraints": [
+        "Family and brotherhood networks that share what there is",
+        "Unions that prefer an agreement to a long strike",
+        "A government that knows it was elected by these same streets",
+        "Social tariffs promised to poor households"
+      ],
+      "settlement": "Grants and arrears are paid, subsidies are cut slowly with a social tariff, and officers answer in court for the deaths.",
+      "rupture": "A sudden price rise meets a death in custody, and days of riots in Dakar’s suburbs are put down with live fire.",
+      "share": 0.26,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.2,
+            "repress": 0.2,
+            "settle": 0.15
+          },
+          "high": {
+            "repress": 0.52,
+            "bargain": 0.3,
+            "settle": 0.13,
+            "campaign": 0.05
+          },
+          "because": "It called for dialogue and a truce before the strike of October 2026, and in February it admitted police abuses while defending the operation that led to them. Governments of both camps have sent the police to the campus. Under the previous one up to 1,000 opponents were arrested in three years, according to civil society groups and the opposition."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.3,
+            "protest": 0.4,
+            "bargain": 0.25,
+            "split": 0.05
+          },
+          "high": {
+            "protest": 0.7,
+            "bargain": 0.12,
+            "campaign": 0.08,
+            "settle": 0.08,
+            "split": 0.02
+          },
+          "because": "Students answer late grants with barricades and unions strike for signed promises. Both return to work when something is paid. Neither has ever taken up arms."
+        }
+      ],
+      "sources": [
+        38,
+        37,
+        39,
+        40,
+        44,
+        41,
+        47,
+        13,
+        57
+      ]
+    },
+    {
+      "id": "SEN:casamance",
+      "title": "Casamance: the state and the last separatist factions",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The state and its armed forces",
+          "actors": [
+            "SEN:presidency",
+            "SEN:army"
+          ]
+        },
+        {
+          "name": "The MFDC factions that have not made a final peace, chiefly Sadio’s",
+          "actors": [
+            "SEN:sadio",
+            "SEN:badiatte"
+          ]
+        }
+      ],
+      "about": "The south lies behind The Gambia, closer to Bissau than to Dakar. In December 1982 a march for independence in Ziguinchor was repressed, and some of the movement took to the forest. About 5,000 people have died since and 60,000 were displaced. The army retook the rebel bases in 2021 and 2022, one faction signed in 2022 and 2025, and villagers are going home to fields that others now farm. What is left is a small conflict over cannabis fields and farmland, and a word, independence, that the state will not discuss. In October 2026 soldiers and gendarmes raided the movement’s historic seat in Ziguinchor and detained 28 people, and by November the talks were stalled. The neighbours have shifted too: the president in Bissau who mediated both agreements was overthrown in November 2025, and in The Gambia a candidate who wants Yahya Jammeh back won 11% of the vote in December 2026. Senegal is now the regional bloc’s mediator with the generals in Bissau.",
+      "regions": [
+        "Ziguinchor",
+        "Bignona",
+        "Sédhiou",
+        "Goudomp",
+        "Oussouye"
+      ],
+      "since": 1982,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Guinea-Bissau",
+          "iso3": "GNB",
+          "side": 0,
+          "how": "Its army helped take rebel bases in 2021, and it hosted the agreements of 2022 and 2025 under a president who has since been overthrown",
+          "source": 6
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1982,
+          "what": "A march for independence in Ziguinchor was put down; most of its leaders had been arrested before it set out",
+          "source": 6
+        },
+        {
+          "year": 2004,
+          "what": "An agreement promised jobs, demining and help for refugees; hard-line factions rejected it and fighting was back by 2006",
+          "source": 6
+        },
+        {
+          "year": 2021,
+          "what": "With help from Guinea-Bissau the army took four bases of the Sané and Diatta factions",
+          "source": 6
+        },
+        {
+          "year": 2022,
+          "what": "After four soldiers were killed and seven captured, an offensive against the Sadio faction drove 6,000 civilians into The Gambia; in August the Badiatte faction signed a peace",
+          "source": 6
+        },
+        {
+          "year": 2023,
+          "what": "The Coly faction, about 250 fighters, surrendered in May; in December a mine killed four soldiers near Bignona",
+          "source": 6
+        },
+        {
+          "year": 2025,
+          "what": "A new agreement was signed in Bissau with the Badiatte faction, which agreed to disarm; the Sadio faction stayed out",
+          "source": 6
+        }
+      ],
+      "triggers": [
+        "An army operation that kills villagers",
+        "Land disputes between returnees and those who stayed",
+        "A government in Banjul or Bissau that gives the rebels their rear bases back",
+        "The rivalry in Dakar fought out in Ziguinchor, a stronghold of Pastef",
+        "Another raid on the movement’s political wing while talks are open"
+      ],
+      "restraints": [
+        "Exhaustion after four decades",
+        "Lost bases and splits inside the MFDC",
+        "Yahya Jammeh, who once supported the rebels, out of power in Banjul since 2017",
+        "A speaker of the Assembly whose stronghold is this region"
+      ],
+      "settlement": "The last factions disarm in return for amnesty, land titles for returnees, demining and more power for the region.",
+      "rupture": "Talks collapse, an operation goes wrong near Bignona, and younger fighters start again from Gambian soil with money from trafficking.",
+      "share": 0.17,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "settle": 0.2,
+            "campaign": 0.1,
+            "repress": 0.2,
+            "fight": 0.05
+          },
+          "high": {
+            "fight": 0.35,
+            "repress": 0.25,
+            "bargain": 0.3,
+            "settle": 0.1
+          },
+          "because": "Every president since 2000 has negotiated, one faction at a time. It also strikes: a planned offensive on the bases in 2021, another in 2022 after soldiers were killed and captured, a raid on the movement’s seat in 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "split": 0.2,
+            "campaign": 0.15,
+            "settle": 0.15,
+            "arm": 0.1
+          },
+          "high": {
+            "fight": 0.35,
+            "arm": 0.2,
+            "split": 0.2,
+            "bargain": 0.2,
+            "settle": 0.05
+          },
+          "because": "The movement has divided at almost every negotiation. One faction surrendered in 2023 and another signed in 2025; others have ambushed soldiers and laid mines."
+        }
+      ],
+      "sources": [
+        6,
+        7,
+        30,
+        31,
+        32,
+        74,
+        68,
+        75,
+        69
+      ]
+    },
+    {
+      "id": "SEN:east",
+      "title": "The eastern border and JNIM’s war in Mali",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The state and its armed forces",
+          "actors": [
+            "SEN:army",
+            "SEN:presidency"
+          ]
+        },
+        {
+          "name": "JNIM",
+          "actors": [
+            "SEN:jnim"
+          ]
+        }
+      ],
+      "about": "Mali’s war has reached the bank of the Falémé. JNIM has attacked customs and police posts at Diboli, across from the Senegalese town of Kidira, and choked the road that carries more than a fifth of Senegal’s exports. It has not struck inside Senegal, and ACLED sees no immediate threat of it. The longer risk lies in Bakel, Goudiry and Saraya, where gold, informal trade and a thin state meet. The first stone of an iron mine in the east was laid in November 2026. The dominant brotherhoods leave the group little religious ground.",
+      "regions": [
+        "Tambacounda",
+        "Kédougou",
+        "Bakel",
+        "Goudiry",
+        "Saraya"
+      ],
+      "local": true,
+      "since": 2024,
+      "rung": 0,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Al-Qaeda",
+          "iso3": null,
+          "side": 1,
+          "how": "The group is affiliated to it",
+          "source": 33
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "JNIM sought talks with Senegal, then publicly threatened it for its joint patrols with the Malian army",
+          "source": 33
+        },
+        {
+          "year": 2025,
+          "what": "The group declared an embargo on fuel and transport towards Kayes and Nioro, then towards Bamako",
+          "source": 33
+        },
+        {
+          "year": 2026,
+          "what": "After the attacks of 25 April in Mali, lorry traffic between Dakar and Bamako almost stopped",
+          "source": 34
+        }
+      ],
+      "triggers": [
+        "Collapse of the government in Bamako",
+        "Deeper joint operations with the Malian army",
+        "Abuses by security forces against border communities",
+        "Armed control of artisanal gold sites"
+      ],
+      "restraints": [
+        "JNIM’s own priority, which is Mali",
+        "Its failure to sustain campaigns in Ivory Coast and Togo",
+        "Sufi brotherhoods with followers in every village",
+        "Border posts reinforced since the attacks of 2025"
+      ],
+      "settlement": "A political settlement in Mali reopens the road, and roads, schools and mining licences reach the Senegalese bank of the Falémé.",
+      "rupture": "Cells living off gold carry out a first attack near Saraya or Kidira, and the army fights a border war in the east.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.45,
+            "repress": 0.25,
+            "bargain": 0.25,
+            "arm": 0.05
+          },
+          "high": {
+            "fight": 0.45,
+            "repress": 0.25,
+            "arm": 0.15,
+            "bargain": 0.15
+          },
+          "because": "It has reinforced the border, patrolled with Mali and declined the group’s offer to talk, while restoring relations with Bamako."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "arm": 0.3,
+            "bargain": 0.2,
+            "fight": 0.05
+          },
+          "high": {
+            "fight": 0.45,
+            "arm": 0.3,
+            "campaign": 0.15,
+            "bargain": 0.1
+          },
+          "because": "Towards Senegal it has used messages, threats and the blockade of a road, and kept its fighters for Mali. In other coastal states it has moved from networks to raids."
+        }
+      ],
+      "sources": [
+        33,
+        34,
+        35,
+        64,
+        82
+      ]
+    },
+    {
+      "id": "SEN:old-majority",
+      "title": "Who answers for the hidden debt: the former majority and Pastef",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Pastef",
+          "actors": [
+            "SEN:pastef"
+          ]
+        },
+        {
+          "name": "The APR and its allies in the FDR",
+          "actors": [
+            "SEN:apr"
+          ]
+        }
+      ],
+      "about": "Auditors found that the government in office until 2024 had understated its deficit and its debt. Eleven committees of the Assembly are looking into the money of those years, a former minister was jailed in May 2026, and families still ask who answers for at least 65 people killed in the protests of 2021 to 2024. The APR speaks of political persecution, and the opposition walked out when the constitution was put to a vote. The quarrel has softened at the top, since the president received his predecessor in July and backed his bid, since failed, to lead the United Nations. In the Assembly it has sharpened.",
+      "regions": [
+        "Dakar",
+        "Saint-Louis",
+        "Matam",
+        "Fatick"
+      ],
+      "since": 2021,
+      "rung": 2,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2000,
+          "what": "Power passed from one party to another for the first time, without violence",
+          "source": 1
+        },
+        {
+          "year": 2024,
+          "what": "The decree dissolving Pastef was repealed three days after its candidate won the presidency",
+          "source": 5
+        },
+        {
+          "year": 2025,
+          "what": "The Constitutional Council ruled that murder and torture could not be covered by the amnesty voted in 2024 for the years of protest",
+          "source": 73
+        },
+        {
+          "year": 2026,
+          "what": "About 50 protesters, mostly from the APR, tried to storm the National Assembly and were driven off with tear gas",
+          "source": 17
+        }
+      ],
+      "triggers": [
+        "Trial of a former head of state or of his ministers",
+        "A mass defection of mayors before the local elections",
+        "Another law aimed at one candidate"
+      ],
+      "restraints": [
+        "Three peaceful handovers of power",
+        "A former majority that now courts the president’s camp and is courted by it",
+        "Creditors and donors watching the courts"
+      ],
+      "settlement": "A few trials ending in repayment, an audit that both sides accept, and local elections on time.",
+      "rupture": "Former ministers are jailed on the eve of a vote, their supporters block roads, and the next majority does the same in return.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "repress": 0.15,
+            "bargain": 0.2,
+            "split": 0.05
+          },
+          "high": {
+            "campaign": 0.4,
+            "protest": 0.3,
+            "repress": 0.2,
+            "bargain": 0.1
+          },
+          "because": "While it governed, former ministers were charged and detained; since then it has used eleven inquiry committees and the platform of the Assembly."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.3,
+            "split": 0.15,
+            "protest": 0.05
+          },
+          "high": {
+            "protest": 0.4,
+            "campaign": 0.35,
+            "bargain": 0.2,
+            "split": 0.05
+          },
+          "because": "It goes to the courts, boycotts votes and occasionally marches. Some of its elected officials have already moved to the president’s new party."
+        }
+      ],
+      "sources": [
+        13,
+        43,
+        61,
+        62,
+        63,
+        24,
+        25,
+        17,
+        73,
+        57,
+        27,
+        81
+      ]
+    },
+    {
+      "id": "SEN:morals",
+      "title": "Morality and rights: whose values the law protects",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "And Samm Jikko Yi and the parliamentary majority behind the law",
+          "actors": [
+            "SEN:jikko",
+            "SEN:pastef"
+          ]
+        },
+        {
+          "name": "RADDHO and other human rights groups",
+          "actors": [
+            "SEN:raddho"
+          ]
+        }
+      ],
+      "about": "In March 2026 parliament doubled the maximum sentence for same-sex relations to ten years, by 135 votes to none, and made it a crime to promote or finance them. Hundreds of people have since been arrested. Supporters speak of national values against Western pressure. Rights groups answer that some suspects have been beaten, that few lawyers dare defend them and that people now avoid HIV tests.",
+      "regions": [
+        "Dakar",
+        "Thiès",
+        "Kaolack",
+        "Touba"
+      ],
+      "since": 2009,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Human Rights Watch and United Nations rights officials",
+          "iso3": null,
+          "side": 1,
+          "how": "Published findings on the arrests and called for them to stop",
+          "source": 55
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2009,
+          "what": "An appeal court freed nine men jailed for homosexuality; an imam who sat in parliament led a march in protest",
+          "source": 9
+        },
+        {
+          "year": 2023,
+          "what": "In Kaolack a crowd dug up and burned the body of a man said to be gay; a Tijani leader condemned it and four suspects were arrested",
+          "source": 9
+        }
+      ],
+      "triggers": [
+        "An arrest that becomes a television affair",
+        "Foreign aid tied to repeal",
+        "A reform of family law"
+      ],
+      "restraints": [
+        "Religious leaders ready to condemn a mob, as one did in Kaolack",
+        "Courts that have thrown out weak cases",
+        "An economy that needs its foreign partners"
+      ],
+      "settlement": "Police stop hunting through telephones, courts demand evidence, and the health service treats everyone.",
+      "rupture": "Vigilantes take over from the police, and rights groups are prosecuted under the clause on promotion.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.75,
+            "repress": 0.2,
+            "bargain": 0.05
+          },
+          "high": {
+            "repress": 0.4,
+            "protest": 0.35,
+            "campaign": 0.25
+          },
+          "because": "The collectives march and lobby. The majority turned their demand into law, and the police have applied it with waves of arrests."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.75,
+            "bargain": 0.25
+          },
+          "high": {
+            "campaign": 0.75,
+            "bargain": 0.15,
+            "protest": 0.1
+          },
+          "because": "The rights groups document, plead and write to ministers. They rarely march, since support is itself an offence now."
+        }
+      ],
+      "sources": [
+        55,
+        52,
+        9,
+        51
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "MLI",
+      "about": "Mali left the regional bloc that Senegal’s president has chaired since July 2026, and its war has cut the road that carries more than a fifth of Senegalese exports. Relations are warming: the two presidents met in Bamako in July.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 35
+    },
+    {
+      "iso3": "GMB",
+      "about": "In July 2026 a Senegalese army bulldozer knocked down a wall at Bullock that Dakar said stood on its land. A joint commission is redrawing a line first sketched in 1889.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 36
+    },
+    {
+      "iso3": "MRT",
+      "about": "Some 35,000 Mauritanians expelled in 1989 still live in Senegal. Today the two states cooperate on border security and shared resources.",
+      "rung": 0,
+      "trend": "easing",
+      "source": 1
+    },
+    {
+      "iso3": "GNB",
+      "about": "Casamance rebels long kept bases across this border. The president who helped Dakar make peace with them was overthrown in November 2025. Senegal chartered the plane that flew him out, while its own prime minister called the coup a sham. Generals now govern in Bissau.",
+      "rung": 0,
+      "trend": "steady",
+      "source": 68
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.75,
+    "coup": 0.5,
+    "autocracy": 0.8,
+    "growth": 0.95,
+    "because": "The armed forces have never taken power, in a region where most neighbours have seen a coup. Courts reversed a postponed election in 2024 and power has changed hands peacefully three times, so both war and dictatorship are less likely than in similar countries. The deadlock between president and Assembly, rule by decree and the arrests of critics keep the figure for autocracy from going lower. Oil and gas help growth, but a debt of 132% of GDP and its restructuring weigh on it: the World Bank expects 2.7% in 2026 after 6.7% in 2025."
+  },
+  "economy": {
+    "engines": [
+      "Oil from Sangomar and gas shared with Mauritania",
+      "Gold, phosphates and zircon",
+      "Fishing and groundnuts",
+      "The port of Dakar and trade with Mali",
+      "Construction and services in Dakar",
+      "Tourism on the coast"
+    ],
+    "weakSpots": [
+      "Public debt of 132% of GDP, now to be restructured",
+      "Energy subsidies three times larger than planned in 2026",
+      "Too few jobs for a very young population",
+      "Rice, fuel and power that depend on imports",
+      "A road to Bamako that JNIM can close",
+      "Rain-fed farming and an eroding coast"
+    ]
+  },
+  "threads": [
+    {
+      "id": "SEN:snap-vote",
+      "title": "The Assembly is dissolved",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The president dissolved the National Assembly, and both camps called it a victory",
+      "aside": "The speaker of the dissolved Assembly had been asking for it since before it was allowed.",
+      "earliest": 2027,
+      "latest": 2029,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "Since 2 December 2026 the president may dissolve an Assembly that has rejected two of his budgets. The speaker has asked him to, on video. The president said in November that it was not urgent.",
+      "sources": [
+        29,
+        28,
+        18,
+        80
+      ]
+    },
+    {
+      "id": "SEN:debt-deal",
+      "title": "The bondholders sign",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Senegal and its creditors signed a debt restructuring after a long search for another word for it",
+      "aside": "The ministry had preferred “treatment”, as though the debt had been ill rather than hidden.",
+      "earliest": 2027,
+      "latest": 2031,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [],
+      "today": "The IMF approved a $2 billion programme on 21 December 2026, and talks with creditors on a public debt of about 132% of GDP come next. The speaker of the Assembly said the next day that no restructuring was justified.",
+      "sources": [
+        0,
+        45,
+        43,
+        13,
+        77,
+        76
+      ]
+    },
+    {
+      "id": "SEN:air-senegal",
+      "title": "The last flight of Air Sénégal",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Air Sénégal flew its last flight, four hours late",
+      "aside": "Passengers on the final service were offered vouchers for the next one.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "Its two long-haul aircraft were the subject of court action in London over unpaid bills, the New York route has closed, and nine new aircraft on order have no financing.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "SEN:last-signature",
+      "title": "The last faction signs in Casamance",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The last armed faction in Casamance laid down its weapons in Ziguinchor",
+      "aside": "It was the first agreement of the series that nobody thought it necessary to call historic.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "once": "peace in Casamance",
+      "quits": [
+        "SEN:sadio",
+        "SEN:badiatte",
+        "GMB:mfdc-north",
+        "GNB:mfdc"
+      ],
+      "today": "The Badiatte faction signed in 2022 and 2025, the Sadio faction did not. Talks were stalled in November 2026, after a raid on the movement’s historic seat in Ziguinchor.",
+      "sources": [
+        6,
+        30,
+        74
+      ]
+    },
+    {
+      "id": "SEN:faleme-raid",
+      "title": "The war in Mali crosses the Falémé",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "Gunmen crossed the Falémé and attacked a gold site in eastern Senegal",
+      "aside": "Reports had named the river, the district and the reason well in advance.",
+      "earliest": 2028,
+      "latest": 2045,
+      "chance": 0.25,
+      "needs": [
+        "neighbourWar"
+      ],
+      "stops": [],
+      "today": "JNIM fights along the border and has threatened Senegal without striking it. ACLED sees little risk within two years and a growing one later in Bakel, Goudiry and Saraya.",
+      "sources": [
+        33
+      ]
+    },
+    {
+      "id": "SEN:tall-manuscripts",
+      "title": "El Hadj Oumar Tall’s library comes home",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The manuscripts of El Hadj Oumar Tall came home from France",
+      "aside": "The sabre had been returned first, museums finding it easier to part with a weapon than with a library.",
+      "earliest": 2028,
+      "latest": 2048,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "France handed over the sabre of the founder of the Toucouleur empire in 2019. His descendants still ask for the manuscripts, and met the president about them in March 2026.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "SEN:yakaar-gas",
+      "title": "Gas from Yakaar-Teranga lights Dakar",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Gas from Yakaar-Teranga reached the power stations, and Dakar’s generators fell silent",
+      "aside": "They were sold second-hand and described, truthfully, as well maintained and used daily.",
+      "earliest": 2031,
+      "latest": 2047,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [
+        "war",
+        "oilDecline"
+      ],
+      "today": "The state took back the offshore block in April 2026, when its American partner left before development. Dakar went back to rolling power cuts in September.",
+      "sources": [
+        46,
+        47
+      ]
+    },
+    {
+      "id": "SEN:second-books",
+      "title": "Another hidden debt",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Auditors found a second set of books at the Treasury",
+      "aside": "The report was published at once, this having been the main recommendation of the previous report.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.25,
+      "needs": [
+        "debt"
+      ],
+      "stops": [],
+      "today": "The deficit of 2023 was announced at 4.9% of GDP and corrected to 12.3%. The IMF froze its programme and suspicion has outlived the government that was blamed.",
+      "sources": [
+        43,
+        13
+      ]
+    },
+    {
+      "id": "SEN:eco",
+      "title": "The CFA franc is retired",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The last CFA francs were exchanged at the central bank in Dakar",
+      "aside": "The eco had been launched in so many communiqués that shopkeepers asked whether this was the same one.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "West African states set July 2027 for a common currency whose forerunner was promised for 2003. Their convergence council still called that achievable in September 2026.",
+      "sources": [
+        10
+      ]
+    },
+    {
+      "id": "SEN:wolof-official",
+      "title": "Wolof becomes an official language",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Wolof became an official language of the Republic of Senegal",
+      "aside": "The decree was published in French, for reasons of procedure.",
+      "earliest": 2033,
+      "latest": 2063,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [],
+      "today": "About 80% of the population speaks Wolof and about a quarter speaks French, the sole official language. A movement wants Wolof written into the constitution.",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "id": "SEN:madam-president",
+      "title": "A woman at the palace",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Senegal elected a woman to the presidency",
+      "aside": "The protocol service requested a week to revise its forms and was still revising them at the end of the term.",
+      "earliest": 2029,
+      "latest": 2066,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Two women were among the 20 candidates approved for the presidential election of 2024. All five presidents since 1960 have been men.",
+      "sources": [
+        3,
+        59
+      ]
+    },
+    {
+      "id": "SEN:lions-semi",
+      "title": "The Lions reach a World Cup semi-final",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "The Lions of Teranga reached the semi-finals of the World Cup",
+      "aside": "The next day was declared a public holiday, after a debate that took up most of it.",
+      "earliest": 2030,
+      "latest": 2062,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "Senegal reached the quarter-finals in 2002 and went out in the round of 32 in 2026. It holds the Africa Cup of Nations of 2025, a title a court restored to it in November 2026.",
+      "sources": [
+        1,
+        0,
+        54,
+        70
+      ]
+    },
+    {
+      "id": "SEN:langue-de-barbarie",
+      "title": "The fishermen’s spit is abandoned",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last families left the Langue de Barbarie, and the sea took the street behind them",
+      "aside": "The plan for their relocation had been finished in time; it was the only part of the affair that was.",
+      "earliest": 2038,
+      "latest": 2068,
+      "chance": 0.5,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Tidal surges in 2015 and 2016 took the homes of about 1,000 people on this strip of sand at Saint-Louis. Ten years later they still live on a temporary site that floods.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "SEN:talibes",
+      "title": "No child begs for a Quranic school",
+      "kind": "society",
+      "tone": "good",
+      "headline": "A count in Dakar’s streets found no child begging for a Quranic school",
+      "aside": "Every president had promised it by a date, and it was achieved on none of them.",
+      "earliest": 2036,
+      "latest": 2068,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Human Rights Watch estimated in 2019 that 100,000 children in residential Quranic schools were forced to beg daily. A president had promised to end it since 2016.",
+      "sources": [
+        58
+      ]
+    },
+    {
+      "id": "SEN:fish-return",
+      "title": "The fish come back",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The fish came back off Saint-Louis, and the pirogues went out for them again",
+      "aside": "For two generations the same boats had been known for another journey.",
+      "earliest": 2038,
+      "latest": 2070,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [],
+      "today": "Fishing supports about 600,000 jobs, and 57% of fish stocks are in a state of collapse. In 2024 the government published the list of licensed boats.",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "id": "SEN:akon-city",
+      "title": "Akon City’s only building is listed",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The welcome centre of Akon City was made a protected monument",
+      "aside": "The heritage office had to finish the building first, in order to have something to protect.",
+      "earliest": 2034,
+      "latest": 2062,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [],
+      "today": "A futuristic city with its own cryptocurrency was announced in 2018 near Mbodiène. By July 2025 it consisted of one unfinished welcome centre, and was abandoned.",
+      "sources": [
+        12
+      ]
+    },
+    {
+      "id": "SEN:sangomar-end",
+      "title": "The last barrel from Sangomar",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The last barrel was lifted from Sangomar",
+      "aside": "Economists had warned of an oil curse; Senegal had avoided it by borrowing the money beforehand.",
+      "earliest": 2045,
+      "latest": 2068,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [],
+      "today": "The offshore field gives about 101,000 barrels a day. A second phase of about eight wells is hoped for by 2028 to keep production up.",
+      "sources": [
+        48,
+        42
+      ]
+    },
+    {
+      "id": "SEN:plateau",
+      "title": "The ministries leave the Plateau",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "The last ministry left the Plateau for Diamniadio, taking its queue with it",
+      "aside": "The United Nations building there had been inaugurated in 2023 and occupied some time later, which had set the pace.",
+      "earliest": 2055,
+      "latest": 2088,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "A quarter of the population lives in the Dakar region, 0.3% of the territory. A new town rises at Diamniadio, where 34 UN bodies are to move under an agreement of June 2026.",
+      "sources": [
+        53,
+        59
+      ]
+    },
+    {
+      "id": "SEN:canary-desk",
+      "title": "The boats stop leaving",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The coastguard closed its Canary Islands desk for want of departures",
+      "aside": "The register of the missing was kept open.",
+      "earliest": 2055,
+      "latest": 2092,
+      "chance": 0.32,
+      "needs": [
+        "livingWell"
+      ],
+      "stops": [],
+      "today": "In November 2026 a record 15,754 people reached the Canaries by boat. Of the 395 who had left Bargny on one pirogue, at least 100 died by one count and at least 200 by another.",
+      "sources": [
+        19,
+        40,
+        39
+      ]
+    },
+    {
+      "id": "SEN:article-319",
+      "title": "Article 319 is repealed",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Senegal struck Article 319 from its penal code",
+      "aside": "Jurists recalled that the clause, long defended as a national value, had been of French manufacture.",
+      "earliest": 2064,
+      "latest": 2098,
+      "chance": 0.25,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "In March 2026 the article’s maximum sentence for same-sex relations was doubled to ten years. Its legal ancestry runs back to Vichy and medieval France.",
+      "sources": [
+        51,
+        55,
+        52
+      ]
+    },
+    {
+      "id": "SEN:groundnut-end",
+      "title": "The groundnut basin gives up groundnuts",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last groundnut oil mill in Kaolack closed for want of groundnuts",
+      "aside": "The crop had outlived by a century the empire that had asked for it.",
+      "earliest": 2060,
+      "latest": 2095,
+      "chance": 0.35,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "Groundnuts remain a leading cash crop on rain-fed land. The World Bank warns that climate change could cost 9.4% of GDP a year by 2050 if nothing is done.",
+      "sources": [
+        1,
+        60
+      ]
+    },
+    {
+      "id": "SEN:senegambia",
+      "title": "A second Senegambia",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Senegal and The Gambia formed a confederation for the second time",
+      "aside": "The strip of ground at Bullock, to which one army had once sent a bulldozer, was found to have the same country on both sides.",
+      "earliest": 2062,
+      "latest": 2098,
+      "chance": 0.08,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The first confederation lasted from 1982 to 1989. In July 2026 Senegalese soldiers demolished a wall on the disputed border, and a joint commission took over.",
+      "sources": [
+        1,
+        36
+      ]
+    },
+    {
+      "id": "SEN:green-wall",
+      "title": "The Great Green Wall is finished",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The Senegalese stretch of the Great Green Wall was declared complete",
+      "aside": "It was not a wall and, for much of the year, not green; by every other measure it was a success.",
+      "earliest": 2062,
+      "latest": 2098,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The African Union adopted the plan in 2007. By 2019 Senegal had planted over 11 million trees. A report for the United Nations in 2020 put the whole wall at 4% of its planned area and doubted how many of Senegal’s trees were still alive.",
+      "sources": [
+        11
+      ]
+    },
+    {
+      "id": "SEN:laamb",
+      "title": "Laamb at the Olympics",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Senegalese wrestling made its debut at the Summer Olympics",
+      "aside": "The committee accepted the drums after lengthy study and asked only that the marabouts be accredited.",
+      "earliest": 2064,
+      "latest": 2096,
+      "chance": 0.12,
+      "needs": [],
+      "stops": [],
+      "cycle": "Summer Olympics",
+      "today": "Laamb, the traditional wrestling, carries the pride of villages and neighbourhoods. At the Youth Olympics of 2026 in Dakar, the first Olympic event in Africa, beach wrestling gave Senegal its first gold.",
+      "sources": [
+        16,
+        1
+      ]
+    },
+    {
+      "id": "SEN:touba-first",
+      "title": "Touba overtakes Dakar",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The census found more people in Touba than in the city of Dakar",
+      "aside": "Dakar replied that nobody had counted its suburbs, and spoke of them warmly for the first time.",
+      "earliest": 2033,
+      "latest": 2053,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [],
+      "today": "The census of 2023 counted 1,120,824 people in Touba and 1,278,469 in the department of Dakar, though 4 million live in greater Dakar. The Mouride order runs Touba’s services itself.",
+      "sources": [
+        66,
+        67
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 in Senegal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Senegal",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Senegal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Senegal",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "2024 Senegalese parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_Senegalese_parliamentary_election",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "2024 Senegalese presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_Senegalese_presidential_election",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "National Assembly (Senegal)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Assembly_(Senegal)",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "PASTEF",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/PASTEF",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Casamance conflict",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Casamance_conflict",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Movement of Democratic Forces of Casamance",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Movement_of_Democratic_Forces_of_Casamance",
+      "date": null
+    },
+    {
+      "title": "Mouride Order",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mouride_Order",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "LGBTQ rights in Senegal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/LGBTQ_rights_in_Senegal",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Eco (currency)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Eco_(currency)",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Great Green Wall (Africa)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Great_Green_Wall_(Africa)",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Akon City",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Akon_City",
+      "date": null
+    },
+    {
+      "title": "Senegal’s Faye bypasses parliament to enact 2027 budget for IMF bailout",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/15/senegals-faye-bypasses-parliament-to-enact-2027-budget-for-imf-bailout",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Senegal’s Faye launches a new party, formalising his split with Sonko",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/7/26/senegals-faye-launches-a-new-party-formalising-his-split-with-sonko",
+      "date": "2026-07-26"
+    },
+    {
+      "title": "Senegal president names government, boycotted by ally-turned-rival",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/6/2/senegal-president-names-government-boycotted-by-ally-turned-rival",
+      "date": "2026-06-02"
+    },
+    {
+      "title": "Inside the circle: Senegal’s wrestlers turn tradition to Youth Olympic gold",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/sports/2026/11/12/senegals-wrestlers-turn-tradition-into-gold-at-dakar-youth-olympics",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Senegal president Faye to call referendum on constitutional reform limiting his powers",
+      "publisher": "France 24",
+      "url": "https://www.france24.com/en/africa/20260629-senegal-president-faye-to-call-referendum-on-constitutional-reform-limiting-his-powers",
+      "date": "2026-06-29"
+    },
+    {
+      "title": "Senegal’s opposition-dominated parliament rejects revised budget bill",
+      "publisher": "France 24",
+      "url": "https://www.france24.com/en/africa/20261103-senegal-powerful-opposition-rejects-crucial-budget-bill",
+      "date": "2026-11-03"
+    },
+    {
+      "title": "At least 100 dead as migrant boat attempts crossing to Europe from Senegal",
+      "publisher": "France 24",
+      "url": "https://www.france24.com/en/africa/20261202-at-least-100-dead-as-migrant-boat-attempts-crossing-to-europe-from-senegal",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Sénégal : le Conseil constitutionnel invalide la réforme constitutionnelle révisant l’équilibre des pouvoirs",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1811425/politique/senegal-le-conseil-constitutionnel-invalide-la-reforme-constitutionnelle-revisant-lequilibre-des-pouvoirs/",
+      "date": "2026-07-09"
+    },
+    {
+      "title": "Au Sénégal, pourquoi Pastef se heurte à répétition à la censure du Conseil constitutionnel",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1852390/politique/au-senegal-pourquoi-pastef-se-heurte-a-repetition-a-la-censure-du-conseil-constitutionnel/",
+      "date": "2026-10-16"
+    },
+    {
+      "title": "Au Sénégal, l’arrestation d’un député Pastef ravive la fracture entre Sonko et Faye",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1870814/politique/au-senegal-larrestation-dun-depute-pastef-ravive-la-fracture-entre-sonko-et-diomaye-faye/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Au Sénégal, trois proches du Pastef poursuivis pour offense à Bassirou Diomaye Faye",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1828914/politique/au-senegal-trois-proches-du-pastef-poursuivis-pour-offense-a-bassirou-diomaye-faye/",
+      "date": null
+    },
+    {
+      "title": "Au Sénégal, adoption d’une loi « sur mesure » pour garantir l’éligibilité d’Ousmane Sonko",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1792592/politique/au-senegal-adoption-dune-loi-sur-mesure-pour-garantir-leligibilite-dousmane-sonko/",
+      "date": "2026-04-29"
+    },
+    {
+      "title": "Au Sénégal, la coalition FDR peut-elle tirer profit de la rivalité entre Diomaye Faye et Sonko ?",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1840688/politique/au-senegal-la-coalition-fdr-peut-elle-tirer-profit-de-la-rivalite-entre-diomaye-faye-et-sonko/",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Élections locales au Sénégal : pour l’opposition, « le parti présidentiel cherche à gagner du temps »",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1869986/politique/elections-locales-au-senegal-pour-lopposition-le-parti-presidentiel-cherche-a-gagner-du-temps/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "« Je ne suis pas intéressé par l’OIF » : toujours opposant, Macky Sall garde la main sur son parti",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1863554/politique/je-ne-suis-pas-interesse-par-loif-toujours-opposant-macky-sall-garde-la-main-sur-son-parti/",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Senegal: Faye Announces Consultations on Election Date",
+      "publisher": "allAfrica",
+      "url": "https://allafrica.com/stories/202611300246.html",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Senegal: Pro-Russian Agency Publishes Confidential Military Files On France and Senegal",
+      "publisher": "RFI, on allAfrica",
+      "url": "https://allafrica.com/stories/202612030025.html",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Au Sénégal, Bassirou Diomaye Faye parviendra-t-il à faire aboutir les négociations avec les rebelles casamançais ?",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1858694/politique/au-senegal-bassirou-diomaye-faye-parviendra-t-il-a-faire-aboutir-les-negociations-avec-les-rebelles-casamancais/",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "« Ces terres étaient à nous » : la Casamance, meurtrie par des années de lutte indépendantiste, menacée par les conflits fonciers",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1859213/societe/ces-terres-etaient-a-nous-la-casamance-meurtrie-par-des-annees-de-lutte-independantiste-menacee-par-les-conflits-fonciers/",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "En Casamance, un soldat tué et six blessés lors d’une opération de l’armée sénégalaise",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1773746/politique/en-casamance-un-soldat-tue-et-six-blesses-lors-dune-operation-de-larmee-senegalaise/",
+      "date": "2026-03-12"
+    },
+    {
+      "title": "JNIM’s expansion in western Mali puts Senegal’s trade and mining sectors at risk",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/report/jnims-expansion-western-mali-puts-senegals-trade-and-mining-sectors-risk",
+      "date": null
+    },
+    {
+      "title": "Sénégal-Mali : le trafic interrompu sur l’axe entre Dakar et Bamako",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1797612/politique/senegal-mali-le-trafic-interrompu-sur-laxe-entre-dakar-et-bamako/",
+      "date": "2026-05-21"
+    },
+    {
+      "title": "Sénégal-Mali : pourquoi Bassirou Diomaye Faye se rapproche d’Assimi Goïta",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1828226/politique/senegal-mali-pourquoi-bassirou-diomaye-faye-se-rapproche-dassimi-goita/",
+      "date": "2026-07-29"
+    },
+    {
+      "title": "5 questions pour comprendre pourquoi les tensions se cristallisent sur la frontière Sénégal-Gambie",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1838055/politique/cinq-questions-pour-comprendre-pourquoi-les-tensions-se-cristallisent-sur-la-frontiere-senegal-gambie/",
+      "date": "2026-09-01"
+    },
+    {
+      "title": "Appel à la grève générale au Sénégal à la veille des premiers JOJ en Afrique",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1853859/politique/appel-a-la-greve-generale-au-senegal-a-la-veille-des-premiers-joj-en-afrique/",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Au Sénégal, l’université de Dakar suspend les organisations étudiantes",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1765281/politique/au-senegal-luniversite-de-dakar-suspend-les-organisations-etudiantes/",
+      "date": "2026-02-13"
+    },
+    {
+      "title": "Sénégal : ouverture d’une enquête après la mort d’un manifestant tué par balle à Yoff",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1870287/politique/senegal-ouverture-dune-enquete-apres-la-mort-dun-manifestant-tue-par-balle-a-yoff/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "« Ceux qui veulent partir, c’est impossible de les retenir » : le Sénégal dépassé face aux départs de pirogue en série",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1869797/politique/ceux-qui-veulent-partir-cest-impossible-de-les-retenir-le-senegal-depasse-face-aux-departs-de-pirogue-en-serie/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Au Sénégal, « Y’en a marre » fait le fact-checking du bilan Faye-Sonko",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1791850/politique/au-senegal-yen-a-marre-fait-le-fact-checking-du-bilan-faye-sonko/",
+      "date": "2026-04-27"
+    },
+    {
+      "title": "Sénégal : la dette, principal obstacle à la transition énergétique ?",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1870323/economie-entreprises/senegal-la-dette-principal-obstacle-a-la-transition-energetique/",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Dette du Sénégal : pourquoi l’accord avec le FMI comporte encore des zones d’ombre",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1846229/economie-entreprises/dette-du-senegal-pourquoi-laccord-avec-le-fmi-comporte-encore-des-zones-dombre/",
+      "date": "2026-09-27"
+    },
+    {
+      "title": "Énergie : l’État envisage une réforme « graduelle » de la subvention",
+      "publisher": "Agence de presse sénégalaise",
+      "url": "https://aps.sn/energie-letat-envisage-une-reforme-graduelle-de-la-subvention/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Le FMI ne gouverne pas le Sénégal, assure Cheikh Diba",
+      "publisher": "Agence de presse sénégalaise",
+      "url": "https://aps.sn/le-fmi-ne-gouverne-pas-le-senegal-assure-cheikh-diba/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Gaz au Sénégal : ce qu’il faut retenir du retrait de Kosmos Energy du gisement Yakaar-Teranga",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1791319/economie-entreprises/gaz-au-senegal-ce-quil-faut-retenir-du-retrait-de-kosmos-energy-du-gisement-yakaar-teranga/",
+      "date": "2026-04-24"
+    },
+    {
+      "title": "Au Sénégal, pourquoi la Senelec doit de nouveau se résoudre aux délestages",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1846304/economie-entreprises/au-senegal-pourquoi-la-senelec-doit-a-nouveau-se-resoudre-aux-delestages/",
+      "date": "2026-09-24"
+    },
+    {
+      "title": "Au Sénégal, Petrosen espère lancer Sangomar 2 à l’horizon 2028",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1848539/economie-entreprises/au-senegal-petrosen-espere-lancer-sangomar-2-a-lhorizon-2028/",
+      "date": "2026-10-02"
+    },
+    {
+      "title": "Air Sénégal : jusqu’où l’État pourra-t-il maintenir sa perfusion ?",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1838853/economie-entreprises/air-senegal-jusquou-letat-pourra-t-il-maintenir-sa-perfusion/",
+      "date": "2026-09-21"
+    },
+    {
+      "title": "Manuscrits d’El Hadj Oumar Tall : entre la France et le Sénégal, une histoire de restitution inachevée",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1785859/societe/manuscrits-del-hadj-oumar-tall-entre-la-france-et-le-senegal-une-histoire-de-restitution-inachevee/",
+      "date": "2026-04-08"
+    },
+    {
+      "title": "Répression de l’homosexualité au Sénégal : une loi qui vient de loin",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1772888/politique/repression-de-lhomosexualite-au-senegal-une-loi-qui-vient-de-loin/",
+      "date": "2026-03-11"
+    },
+    {
+      "title": "Au Sénégal, Diomaye Faye promulgue la loi doublant les peines de prison réprimant l’homosexualité",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1784606/politique/au-senegal-diomaye-faye-promulgue-la-loi-doublant-les-peines-de-prison-reprimant-lhomosexualite/",
+      "date": "2026-03-31"
+    },
+    {
+      "title": "Au Sénégal, l’emménagement du siège régional de l’ONU à Diamniadio se concrétise",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1803922/politique/au-senegal-lemmenagement-du-siege-regional-de-lonu-a-diamniadio-se-concretise/",
+      "date": "2026-06-13"
+    },
+    {
+      "title": "Au Sénégal, un lendemain de Magal amer pour les fonctionnaires",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1830010/politique/au-senegal-un-lendemain-de-magal-amer-pour-les-fonctionnaires/",
+      "date": "2026-08-05"
+    },
+    {
+      "title": "Senegal: Brutal Crackdown Violates LGBT People’s Rights",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/10/12/senegal-brutal-crackdown-violates-lgbt-peoples-rights",
+      "date": "2026-10-12"
+    },
+    {
+      "title": "Senegal: A Decade of Unresolved Climate Displacement",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/04/09/senegal-a-decade-of-unresolved-climate-displacement",
+      "date": "2026-04-09"
+    },
+    {
+      "title": "Senegal: Pre-Election Crackdown",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2024/01/22/senegal-pre-election-crackdown",
+      "date": "2024-01-22"
+    },
+    {
+      "title": "“These Children Don’t Belong in the Streets”: A Roadmap for Ending Exploitation, Abuse of Talibés in Senegal",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/report/2019/12/16/these-children-dont-belong-streets/roadmap-ending-exploitation-abuse-talibes",
+      "date": "2019-12-16"
+    },
+    {
+      "title": "Senegal: Overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/country/senegal/overview",
+      "date": null
+    },
+    {
+      "title": "Senegal Country Climate and Development Report",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/country/senegal/publication/senegal-country-climate-and-development-report",
+      "date": null
+    },
+    {
+      "title": "Sénégal : les commissions d’enquête parlementaires de Pastef, outil de reddition des comptes ou théâtralisation politique ?",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1854732/politique/senegal-les-commissions-denquete-parlementaires-de-pastef-outil-de-reddition-des-comptes-ou-theatralisation-politique/",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Au Sénégal, ce que la justice reproche à Pape Malick Ndour, ancien ministre de Macky Sall",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1797484/politique/au-senegal-ce-que-la-justice-reproche-a-pape-malick-ndour-ancien-ministre-de-macky-sall/",
+      "date": "2026-05-21"
+    },
+    {
+      "title": "Senegal changes course to back ex-leader Macky Sall as UN chief",
+      "publisher": "France 24",
+      "url": "https://www.france24.com/en/africa/20260720-senegal-changes-course-to-back-former-leader-macky-sall-for-un-chief",
+      "date": "2026-07-20"
+    },
+    {
+      "title": "« Ils sont à nos portes ! » : dans l’est du Sénégal, la peur de la contagion jihadiste",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1732795/politique/ils-sont-a-nos-portes-dans-lest-du-senegal-la-peur-de-la-contagion-jihadiste/",
+      "date": "2025-11-03"
+    },
+    {
+      "title": "Senegal: Freedom in the World 2026 Country Report",
+      "publisher": "Freedom House",
+      "url": "https://freedomhouse.org/country/senegal/freedom-world/2026",
+      "date": "2026"
+    },
+    {
+      "title": "Touba",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Touba",
+      "date": "2026-10-02"
+    },
+    {
+      "title": "Dakar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dakar",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "2025 Guinea-Bissau coup d’état",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Guinea-Bissau_coup_d'%C3%A9tat",
+      "date": "2026-10-14"
+    },
+    {
+      "title": "2026 Gambian presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Gambian_presidential_election",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Senegal at the FIFA World Cup",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Senegal_at_the_FIFA_World_Cup",
+      "date": "2026-07-22"
+    },
+    {
+      "title": "Tijaniyyah",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tijaniyyah",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Tivaouane",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tivaouane",
+      "date": "2026-11-04"
+    },
+    {
+      "title": "2023–2024 Senegalese protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2023%E2%80%932024_Senegalese_protests",
+      "date": "2026-06-25"
+    },
+    {
+      "title": "Exército senegalês desmantela sede do MFDC e detém cerca de 30 pessoas em Ziguinchor",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=59680",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "CEDEAO manifesta preocupação com a prorrogação da transição e defende calendário consensual",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60183",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Ousmane Sonko : « La restructuration de la dette du Sénégal ne se justifie pas »",
+      "publisher": "Agence de presse sénégalaise",
+      "url": "https://aps.sn/562887-2/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Le FMI approuve le prêt de 2 milliards de dollars au Sénégal : « une étape importante » mais le plus dur reste à faire",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1873455/economie-entreprises/le-fmi-approuve-le-pret-de-2-milliards-de-dollars-au-senegal-une-etape-importante-mais-le-plus-dur-reste-a-faire/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Décret présidentiel sur la loi de finances rectificative : les députés Pastef mettent en garde les fonctionnaires sénégalais",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1865527/politique/decret-presidentiel-sur-la-loi-de-finance-rectificative-les-deputes-pastef-mettent-en-garde-les-fonctionnaires-senegalais/",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Assemblée nationale : deux députés déchus de leur mandat",
+      "publisher": "Agence de presse sénégalaise",
+      "url": "https://aps.sn/assemblee-nationale-deux-deputes-dechus-de-leur-mandat-communique/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Sénégal : le président de l’Assemblée, en conflit avec le chef de l’État, appelle à des législatives anticipées",
+      "publisher": "Le360 Afrique",
+      "url": "https://afrique.le360.ma/politique/senegal-le-president-de-lassemblee-en-conflit-avec-le-chef-de-letat-appelle-a-des-legislatives_5T5ZRMP3FNE2JBG76YLKAYLSUA/",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Au Sénégal, pourquoi Pastef et l’APR se retrouvent unis face à la transhumance politique",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1829204/politique/au-senegal-pourquoi-pastef-et-lapr-se-retrouvent-unis-face-a-la-transhumance-politique/",
+      "date": "2026-08-03"
+    },
+    {
+      "title": "Sénégal : qui est Planet One, le nouvel allié de Bassirou Diomaye Faye pour le fer de Falémé ?",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1866809/economie-entreprises/senegal-qui-est-planet-one-le-nouvel-allie-de-bassirou-diomaye-faye-pour-le-fer-de-faleme/",
+      "date": "2026-12-01"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Guinea-Bissau: the file missed the coup of 26 November 2025 that overthrew the president who had mediated both Casamance agreements, and still counted Bissau as a steady helper of Dakar. Corrected in the rival, the backer, the triggers, the restraints and the text on Casamance.",
+      "Casamance: gendarmes had not merely “cleared” the MFDC’s seat. On 27 October 2026 soldiers and gendarmes raided it and detained 28 people. With that, the soldier killed in March and the stalled talks, the trend goes from easing to steady.",
+      "Casamance: the offensive of 2021 was planned, and was not an answer to soldiers being killed; only that of 2022 was. Added the bases taken in 2021, the surrender of the Coly faction and the mine that killed four soldiers in 2023, and the life sentence passed on the Badiatte faction’s leader.",
+      "Casamance: most leaders were arrested before the march of 1982, not after it, and the agreement of 2004 was rejected by some factions from the start.",
+      "Touba: “about 750,000 inhabitants” was out of date and “rural community” no longer exists in law (abolished in 2013). The census of 2023 gives 1,120,824 for Touba and 1,278,469 for the department of Dakar. The thread, set after 2070 at 0.1, now runs from 2033 to 2053 at 0.6, with a new headline and aside.",
+      "Added the Tijaniyya, one of the two largest brotherhoods, which was missing beside the Mourides. The file now has 17 actors: Senegalese politics is not intelligible with only one of the two.",
+      "Pastef was said to have no ministry: the party refused to join the government, but several of its members did.",
+      "Presidency and Assembly: added the resolution of 25 November against the budget decree, the two deputies who lost their seats on 9 December, and the speaker’s statement of 22 December that the Assembly will reject every measure tied to the IMF loan.",
+      "Presidency and Assembly: removed both backers. France trains the armed forces and takes no side in the quarrel; Rybar was listed behind Pastef although no tie between them has been shown. The leak stays in the entry on the armed forces.",
+      "Three commentators were detained for trial, not “jailed for insulting the head of state”.",
+      "The street: removed a “new policing doctrine” that no source mentions, and cited the figure on earlier arrests.",
+      "Hidden debt: “dozens killed” is now at least 65, with its source. Added the Constitutional Council’s ruling of 2025 on the amnesty. The former president’s bid for the United Nations was mentioned without saying that it had failed.",
+      "Morals: “brotherhoods that condemn mob violence” rested on one religious leader, and now says so.",
+      "World Cup: added the exit in the round of 32 in 2026. Great Green Wall: added the UN report of 2020 (4% of the planned area, survival of the trees in doubt) beside the 15% claimed in 2019.",
+      "Bargny: “at least 200 died” is one count among several; the thread now gives the lower one too.",
+      "Shares: the eastern border from 0.14 to 0.13, since nothing has been attacked inside Senegal; the street from 0.25 to 0.26.",
+      "Chances lowered: raid across the Falémé, a woman president, World Cup semi-final, last signature in Casamance, second Senegambia, Great Green Wall, wrestling at the Olympics. Dissolution of the Assembly raised from 0.4 to 0.45, since the speaker is asking for it too.",
+      "Asides rewritten: the dissolution (it credited the majority with a decision of the president), Touba, and Senegambia (no source speaks of letters between the two armies)."
+    ],
+    "unconfirmed": [
+      "Web search stopped after one query, its shared budget being spent. Later events were looked for on the pages of Agence de presse sénégalaise, Jeune Afrique, allAfrica, O Democrata and Wikipedia, up to 22 December 2026. Something reported only elsewhere may be missing.",
+      "Many Jeune Afrique articles could be read only in their free opening; what the file takes from them is in that part.",
+      "Links: opened one at a time, all 83 sources answered. The checker, which opens them all at once, kept timing out on a slow connection and never came back clean; it found no dead address. France 24 (sources 18, 19 and 63) refuses some robots but opens in a browser.",
+      "Bargny: the toll is disputed. The UN migration agency said at least 100, Jeune Afrique at least 200, and the authorities listed 224 missing.",
+      "RADDHO’s 212 arrests are its own count, which Human Rights Watch did not verify. Another network counts more than 300.",
+      "The strength of the armed forces (17,000) is marked as lacking a citation on Wikipedia.",
+      "No recent figure was found for the fighters of either MFDC faction, nor for the deputies who follow the president’s party.",
+      "The three-day general strike of October 2026 was called; whether it was held was not established.",
+      "Shares, weights, playbooks and chances are judgments. The least certain are the first divide’s 0.36 and the eastern border’s 0.13."
+    ]
+  }
+}

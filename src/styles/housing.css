@@ -1,0 +1,166 @@
+.housing .en-metrics {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.housing .en-metrics b small {
+  color: var(--soft);
+  font-size: 0.82rem;
+  margin-left: 0.4rem;
+}
+.housing .house-trends {
+  margin-top: 1.3rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+.housing :is(#incomes, #costs, #completions) {
+  margin-top: 1.7rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid #222;
+}
+.gaps .sub,
+.built .sub {
+  margin-block: 0.25rem 0.5rem;
+}
+.gap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) 6.1rem 6.1rem;
+  gap: 0.6rem;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 0.26rem 0.1rem;
+  border-bottom: 1px solid var(--fine);
+}
+.gap-head small:nth-child(n + 3),
+.gap-row b {
+  text-align: right;
+  font-weight: normal;
+}
+.gaps .scroll {
+  max-height: 21.5rem;
+}
+.gap-row span {
+  color: var(--link);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gap-row.average span,
+.gap-row.average b {
+  color: #222;
+  font-weight: bold;
+}
+button.gap-row:not(:disabled):hover,
+.gap-row[aria-pressed="true"],
+.built tr.related {
+  background: var(--wash);
+}
+.gap-row > i {
+  position: relative;
+  height: 0.7rem;
+  margin-inline: 0.35rem;
+}
+button.gap-row > i {
+  background: linear-gradient(#e2e3dd, #e2e3dd) center / 100% 1px no-repeat;
+}
+.gap-row em {
+  position: absolute;
+  top: calc(50% - 1.5px);
+  height: 3px;
+  background: #bcc9c0;
+}
+.gap-row u {
+  position: absolute;
+  top: 50%;
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.gap-row u.low {
+  background: #a5552d;
+}
+.gap-row u.high {
+  background: #347b6d;
+}
+.gap-head .low button {
+  color: #a5552d;
+}
+.gap-head .high button {
+  color: #12675e;
+}
+.house-costs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8rem;
+  margin-top: 0.7rem;
+}
+.housing .house-costs .en-break > a {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) 2.4rem;
+}
+.built-table {
+  overflow: auto;
+}
+.built table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.3;
+}
+.built :is(td, th) {
+  border-bottom: 1px solid var(--fine);
+  padding: 0.3rem 0.55rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.built :is(td, th):nth-child(3),
+.built :is(td, th):nth-child(4) {
+  text-align: right;
+}
+.built td button {
+  color: var(--link);
+}
+.built td i {
+  display: inline-block;
+  width: 9rem;
+  height: 0.5rem;
+  margin-right: 0.7rem;
+  background: #efefeb;
+}
+.built td em {
+  display: block;
+  height: 100%;
+  background: #347b6d;
+}
+.built td b {
+  font-weight: normal;
+}
+@media (max-width: 900px) {
+  .house-costs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+}
+@media (max-width: 720px) {
+  .housing .en-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gap-row {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) 3.6rem 3.6rem;
+    gap: 0.4rem;
+  }
+  .built td i {
+    width: 3.5rem;
+    margin-right: 0.4rem;
+  }
+  .built :is(td, th) {
+    font-size: 0.92rem;
+    padding-inline: 0.4rem;
+  }
+  .built :is(td, th):first-child {
+    position: sticky;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+  }
+  .built tr.related :first-child {
+    background: var(--wash);
+  }
+}

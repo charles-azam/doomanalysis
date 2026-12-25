@@ -18,6 +18,7 @@ import {
 } from '../model/product-routes.ts'
 import { useBilateralGoods } from './useBilateralGoods.ts'
 import { TradeBook } from './TradeBook.tsx'
+import { TaiwanNote } from './TaiwanNote.tsx'
 import { FranceProfile } from './FranceProfile.tsx'
 import observations from '../data/atlas/observations.json'
 import imfTrade from '../data/atlas/trade.json'
@@ -357,6 +358,7 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
           {['2709', '2710'].includes(product) && <a href={'/industries/oil/?country=' + id}>Oil balance →</a>}
         </div>
       )}
+      {product && <TaiwanNote ids={[id, target]} />}
       <div className="duo trade-view">
         <div>
           {!data ? (
@@ -505,6 +507,7 @@ export function EconomyAtlas({ extra }: { extra: Record<string, string> }) {
                 <h3>Leading products</h3>
                 <a href={baci}>CEPII · BACI {productYear} ↗</a>
               </div>
+              <TaiwanNote ids={[id, target]} />
               {pair?.rows.length ? (
                 (['exports', 'imports'] as const).map((direction) => {
                   const exporting = direction === 'exports'

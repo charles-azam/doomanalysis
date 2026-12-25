@@ -1,0 +1,2250 @@
+{
+ "iso3": "HTI",
+ "name": "Haiti",
+ "asOf": "2026-12-23",
+ "summary": "About 12 million people live in the first republic founded by people who freed themselves from slavery. It has had no president since 2021, no elected national official since 2023 and no national vote since 2016. Gangs once used by politicians and businessmen hold most of the capital; 1.5 million people have fled their homes and the economy has shrunk for eight years in a row. In late 2026 police, contractors, a UN-backed force and up to 2,500 Salvadoran soldiers began to take districts back, with heavy loss of life. An election is promised for July 2027. Money from relatives abroad, about a sixth of the economy, does what the state does not.",
+ "government": {
+  "system": "Transitional government under the constitution of 1987. The prime minister has ruled alone since 7 February 2026 by a pact between parties; the presidency is vacant and both chambers of parliament are empty.",
+  "since": 2026,
+  "lastElection": 2016,
+  "nextElection": 2027,
+  "everyYears": 5,
+  "rules": "HTI:primature"
+ },
+ "blocs": [
+  {
+   "actor": "HTI:phtk",
+   "share": 0.196,
+   "year": 2015,
+   "source": 0
+  },
+  {
+   "actor": "HTI:lavalas",
+   "share": 0.096,
+   "year": 2015,
+   "source": 0
+  },
+  {
+   "actor": "HTI:desalin",
+   "share": 0.021,
+   "year": 2015,
+   "source": 0
+  }
+ ],
+ "actors": [
+  {
+   "id": "HTI:primature",
+   "name": "Office of the Prime Minister",
+   "short": "Prime minister’s office",
+   "kind": "institution",
+   "base": "The only executive left: there is no president and no parliament. It speaks for the state by virtue of a pact between parties, not of a vote",
+   "aim": "Retake the capital with foreign help, hold the election of July 2027 and be thanked for both",
+   "status": "Alix Didier Fils-Aimé, a businessman, has been prime minister since November 2024 and has governed alone since the transitional council’s mandate ended on 7 February 2026. On 21 December several political groups meeting in Pétion-Ville asked him to go and proposed a provisional president.",
+   "since": 2026,
+   "weight": 8,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    1,
+    2,
+    3,
+    64
+   ]
+  },
+  {
+   "id": "HTI:cep",
+   "name": "Provisional Electoral Council",
+   "short": "Electoral council (CEP)",
+   "kind": "institution",
+   "base": "Every voter in principle. The word provisional is part of its name: the permanent council meant to replace it does not exist",
+   "aim": "Organise the first national vote since 2016 on 18 July 2027, with a second round on 4 October",
+   "status": "It has moved the date several times. About 890,000 people had registered to vote by late October, of 7.7 million old enough. Its director general was replaced on 17 December, nine days before the first list of accepted candidates was due.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 890000,
+    "unit": "registered voters, of 7.7 million of voting age",
+    "year": 2026,
+    "source": 4
+   },
+   "sources": [
+    4,
+    3,
+    0,
+    46,
+    63
+   ]
+  },
+  {
+   "id": "HTI:police",
+   "name": "Haitian National Police",
+   "short": "National Police (PNH)",
+   "kind": "institution",
+   "base": "The civilian force created in 1995 to replace the army; its officers live in the same neighbourhoods as everyone else",
+   "aim": "Win back the capital street by street, and keep enough officers from emigrating or resigning to hold it",
+   "status": "About 10,000 active officers in late 2026, against 13,196 at the end of 2023; the International Crisis Group counted no more than 8,000 in 2025. A crash programme had graduated more than 3,200 recruits by November. The UN attributes to officers 44 extrajudicial killings outside anti-gang operations between July and September 2026 alone.",
+   "since": 1995,
+   "weight": 6,
+   "arms": 3,
+   "size": {
+    "value": 10000,
+    "unit": "active officers, estimate",
+    "year": 2026,
+    "source": 5
+   },
+   "sources": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "HTI:army",
+   "name": "Armed Forces of Haiti",
+   "short": "Army (FAd’H)",
+   "kind": "army",
+   "base": "Officers and recruits of a force disbanded in 1995 after dozens of coups and brought back in 2017",
+   "aim": "Grow from a battalion to an army of 15,000 within five years, the target its minister has set",
+   "status": "Between 900 and 1,500 soldiers according to the source. In June 2026, 17,522 young people applied to join. El Salvador offers to train 600 a year.",
+   "since": 2017,
+   "weight": 3,
+   "arms": 2,
+   "size": {
+    "value": 1500,
+    "unit": "active soldiers, high estimate",
+    "year": 2026,
+    "source": 8
+   },
+   "sources": [
+    8,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "HTI:task-force",
+   "name": "Prime minister’s Task Force and Vectus Global",
+   "short": "Task Force and Vectus",
+   "kind": "armed group",
+   "base": "A drone unit answering to the prime minister’s office and the American security company hired to help it; it answers to no elected body, since none exists",
+   "aim": "Kill gang leaders from the air and help the police retake ground; the company’s contract also covers a longer overhaul of customs",
+   "status": "About 200 contractors have worked in Haiti since March 2025 on a multi-year contract. Explosive drones killed at least 547 people between March and September 2025, 20 of them with no link to a gang, according to the UN.",
+   "since": 2025,
+   "weight": 4,
+   "arms": 2,
+   "size": {
+    "value": 200,
+    "unit": "contractors, estimate",
+    "year": 2026,
+    "source": 5
+   },
+   "sources": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "HTI:salvador",
+   "name": "Salvadoran military contingent",
+   "short": "Salvadoran contingent",
+   "kind": "foreign force",
+   "base": "An expeditionary force sent by the government of El Salvador, outside the UN mission and under a bilateral agreement whose terms have not been published",
+   "aim": "Find four missing technicians, destroy the gang coalition and show that the Salvadoran method travels",
+   "status": "The first hundred special forces landed on 22 October 2026; between 2,000 and 2,500 soldiers with seven helicopters followed. They helped retake the national stadium on 12 November and entered Carrefour in December. Six had died by 15 December, three of them in an accident with explosives. Their parliament has authorised the stay until October 2027.",
+   "since": 2026,
+   "weight": 6,
+   "arms": 4,
+   "size": {
+    "value": 2500,
+    "unit": "soldiers, high estimate",
+    "year": 2026,
+    "source": 5
+   },
+   "sources": [
+    11,
+    5,
+    12,
+    35
+   ]
+  },
+  {
+   "id": "HTI:gsf",
+   "name": "Gang Suppression Force",
+   "short": "Gang Suppression Force",
+   "kind": "foreign force",
+   "base": "Contingents from Chad, Bangladesh, Sri Lanka, Jamaica, Mongolia and others, authorised by the UN Security Council in place of the mission Kenya led",
+   "aim": "Weaken the gangs until Haitian forces can contain them alone; the target date is 30 September 2028",
+   "status": "Just over 2,200 people in late December 2026 out of 5,500 authorised. Its mandate runs to 31 March 2027 and must be renewed.",
+   "since": 2025,
+   "weight": 5,
+   "arms": 3,
+   "size": {
+    "value": 2200,
+    "unit": "personnel, of 5,500 authorised",
+    "year": 2026,
+    "source": 13
+   },
+   "sources": [
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "HTI:viv-ansanm",
+   "name": "Viv Ansanm coalition",
+   "short": "Viv Ansanm",
+   "kind": "criminal group",
+   "base": "An alliance of the rival G9 and G-Pèp gangs since 2023. It says it speaks for poor districts the state abandoned; most of its victims live in them",
+   "aim": "Keep the ports, roads and districts it taxes, and bargain for an amnesty or a seat at the table",
+   "status": "Estimates run from 12,000 to 20,000 members, up to half of them children. It held an estimated 70% of the capital in mid-November 2026, against about 90% a year earlier, and its member gangs fight one another. The United States lists it as a terrorist organisation.",
+   "since": 2023,
+   "weight": 7,
+   "arms": 3,
+   "size": {
+    "value": 20000,
+    "unit": "members, high estimate",
+    "year": 2026,
+    "source": 2
+   },
+   "sources": [
+    16,
+    2,
+    17,
+    6,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "HTI:mawozo",
+   "name": "400 Mawozo",
+   "short": "400 Mawozo",
+   "kind": "criminal group",
+   "base": "Croix-des-Bouquets and the roads east to the Dominican border. It belongs to Viv Ansanm and calls itself a rebel group",
+   "aim": "Hold the eastern road, and talk to the foreigners over the head of the government",
+   "status": "Its zone was the first target of the Salvadoran operation. In November 2026 it asked the UN secretary-general to send mediators; the UN acknowledged the letter and nothing more. It had made a similar appeal in August, and an earlier truce reportedly lasted a few days.",
+   "since": 2016,
+   "weight": 4,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    18,
+    11,
+    19,
+    62,
+    73
+   ]
+  },
+  {
+   "id": "HTI:chen-mechan",
+   "name": "Chen Mechan",
+   "short": "Chen Mechan",
+   "kind": "criminal group",
+   "base": "The Cul-de-Sac plain north of the capital, where it has taken tolls since the middle of the last decade; a member of Viv Ansanm",
+   "aim": "Keep its part of the plain, whoever the ally of the year is",
+   "status": "It fought 400 Mawozo for the plain in 2022 and beside it in May 2026. The leader of 400 Mawozo now points to it for the ambush of 18 October in which four Salvadoran technicians disappeared.",
+   "since": 2015,
+   "weight": 2,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    62,
+    73,
+    18,
+    11
+   ]
+  },
+  {
+   "id": "HTI:pierre-six",
+   "name": "Pierre VI and Terre Noire gangs",
+   "short": "Pierre VI and Terre Noire",
+   "kind": "criminal group",
+   "base": "Two members of Viv Ansanm around Cité Soleil and the Cul-de-Sac plain",
+   "aim": "Not to be swallowed by their neighbours in the same coalition",
+   "status": "In May 2026 they fought 400 Mawozo, Chen Mechan and the gang of Canaan that calls itself Taliban. The UN counted at least 78 dead and 5,300 people displaced in three days.",
+   "since": null,
+   "weight": 2,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    62,
+    2
+   ]
+  },
+  {
+   "id": "HTI:gran-grif",
+   "name": "Gran Grif",
+   "short": "Gran Grif",
+   "kind": "criminal group",
+   "base": "Savien and the rice plain of the lower Artibonite, on the road between the capital and the north",
+   "aim": "Tax the rice, the canals and National Road 1, and break the villages that arm against it",
+   "status": "Killed at least 115 people at Pont-Sondé in October 2024 and at least 70 around Petite-Rivière in the spring of 2026, in a war with a self-defence group. The United States and the UN have both sanctioned it.",
+   "since": null,
+   "weight": 4,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    16,
+    2,
+    10
+   ]
+  },
+  {
+   "id": "HTI:brigades",
+   "name": "Neighbourhood self-defence brigades",
+   "short": "Self-defence brigades",
+   "kind": "community organisation",
+   "base": "Residents of districts such as Canapé-Vert and of Artibonite villages who guard their own barricades; many units include serving police officers",
+   "aim": "Keep the gangs out of the street, with or without the state",
+   "status": "They grew out of the lynchings of April 2023 known as Bwa Kale. The UN counted 572 people killed by such groups in the first nine months of 2025, many of them with no verified link to a gang. The one in Canapé-Vert is led by a police officer.",
+   "since": 2023,
+   "weight": 5,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    19,
+    10,
+    20
+   ]
+  },
+  {
+   "id": "HTI:bsap",
+   "name": "Protected Areas Security Brigade",
+   "short": "BSAP",
+   "kind": "armed group",
+   "base": "Armed park wardens who became a rural force of their own and have fought gangs in the Centre and the Artibonite",
+   "aim": "Be paid, recognised and left in place",
+   "status": "Claims more than 3,000 agents for 32 protected areas. At least four were killed in a clash with police near Pétion-Ville in 2024. The government now wants to turn them into civil servants.",
+   "since": 2018,
+   "weight": 3,
+   "arms": 2,
+   "size": {
+    "value": 3000,
+    "unit": "agents, its own claim",
+    "year": 2026,
+    "source": 5
+   },
+   "sources": [
+    21,
+    5
+   ]
+  },
+  {
+   "id": "HTI:lavalas",
+   "name": "Fanmi Lavalas",
+   "short": "Fanmi Lavalas",
+   "kind": "party",
+   "base": "The movement of the poor parishes and districts that won the vote of 1990 and was overthrown in 1991 and again in 2004",
+   "aim": "Return through the ballot box it says it was shut out of, and obtain restitution from France",
+   "status": "Signed the National Pact that backs the prime minister. It won 7 of 119 seats in the last chamber, elected in 2015 and 2016.",
+   "since": 1996,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 7,
+    "unit": "deputies of 119 in the last elected chamber",
+    "year": 2016,
+    "source": 0
+   },
+   "sources": [
+    22,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "HTI:phtk",
+   "name": "Haitian Tèt Kale Party and its heirs",
+   "short": "PHTK and its heirs",
+   "kind": "party",
+   "base": "The party associated with the last two elected presidents; centre-right by its own account and at ease with private enterprise",
+   "aim": "Come back to the National Palace in 2027, under a new name if the old one is a burden",
+   "status": "It led the last chamber with 31 of 119 seats and signed the pact of February 2026. It is not listed for 2027, but a former president it backed has registered with another party.",
+   "since": 2012,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 31,
+    "unit": "deputies of 119 in the last elected chamber",
+    "year": 2016,
+    "source": 0
+   },
+   "sources": [
+    23,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "HTI:desalin",
+   "name": "Platfòm Pitit Desalin",
+   "short": "Pitit Desalin",
+   "kind": "party",
+   "base": "Left-wing nationalists who take the name of the founder of independence and claim to speak for the poor of town and country",
+   "aim": "Sovereignty first: end government by pact and by embassy, and win the presidency",
+   "status": "Its leader came third in the presidential vote of 2015 with 14.3%. It called the National Pact a fraud.",
+   "since": 2014,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    24,
+    1
+   ]
+  },
+  {
+   "id": "HTI:candidates",
+   "name": "Opposition platforms and candidates awaiting approval",
+   "short": "Opposition platforms",
+   "kind": "movement",
+   "base": "Former signatories who declared the pact dead in June 2026, and presidential hopefuls who met in Pétion-Ville in December",
+   "aim": "Remove the prime minister, share the executive until the vote, and be on the ballot",
+   "status": "By early December 33 people had registered online to run for president. No file had yet been accepted or refused: the first list was due on 26 December. A rule asking parties for 30,000 members and foreign pressure to bar sanctioned politicians have sharpened the quarrel. A Senate candidate was arrested on 21 December, accused of threatening to take up arms if a presidential candidate were struck off.",
+   "since": 2026,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    25,
+    3,
+    26,
+    64,
+    71,
+    63,
+    65
+   ]
+  },
+  {
+   "id": "HTI:business",
+   "name": "Association of Industries of Haiti and the import houses",
+   "short": "ADIH and importers",
+   "kind": "union or business",
+   "base": "Factory owners in the industrial parks, and the importers who share many markets between a few of them",
+   "aim": "Open roads, open ports and ten more years of duty-free access to the United States",
+   "status": "Garment jobs have fallen from more than 62,000 in December 2023 to about 21,000. Foreign governments have sanctioned or accused several businessmen of supporting gangs; one deported in April 2026 denies it.",
+   "since": null,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 21000,
+    "unit": "garment workers in member factories",
+    "year": 2026,
+    "source": 27
+   },
+   "sources": [
+    27,
+    28,
+    36
+   ]
+  },
+  {
+   "id": "HTI:bishops",
+   "name": "Episcopal Conference of Haiti",
+   "short": "Catholic bishops",
+   "kind": "religious body",
+   "base": "The Catholic Church: 29% of Haitians in a survey of 2024, behind the Protestant churches at 37%, and a large network of schools",
+   "aim": "A state that takes responsibility for its own people, and less dependence on the international community",
+   "status": "Its spokesman said in December 2026 that he saw glimmers of hope, with a long way to go, and that foreign help could contribute if Haitian authorities did their part.",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    29,
+    30
+   ]
+  },
+  {
+   "id": "HTI:vodou-groups",
+   "name": "Zantray and Bode Nasyonal, defenders of Vodou",
+   "short": "Vodou associations",
+   "kind": "religious body",
+   "base": "Associations formed in answer to attacks on temples and priests, for example in 1986, for a religion many Haitians practise without mentioning it in surveys",
+   "aim": "That a faith recognised by the state in 2003 be treated as one",
+   "status": "Vodou had no legal standing until 2003. In December 2024 a gang killed at least 207 people at Wharf Jérémie, many of them elderly and accused of sorcery.",
+   "since": null,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    31,
+    2
+   ]
+  },
+  {
+   "id": "HTI:rnddh",
+   "name": "National Human Rights Defense Network",
+   "short": "Rights network (RNDDH)",
+   "kind": "community organisation",
+   "base": "Haitian monitors who count the dead of every massacre, whoever did the killing",
+   "aim": "Trials in Haitian courts for gang leaders, officers and politicians alike",
+   "status": "In December 2026 it reported that five of 192 files on corruption and money laundering opened since 2005 had led to a ruling, and that none of 73 episodes of violence recorded since 2018 had led to a conviction. It also said it had recorded no civilian deaths in the operations of late October and November, which other monitors dispute. The two special judicial units decreed in 2025 were not working by the end of that year.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    10,
+    67,
+    66,
+    12
+   ]
+  },
+  {
+   "id": "HTI:pohdh",
+   "name": "Platform of Haitian Human Rights Organizations",
+   "short": "Rights platform (POHDH)",
+   "kind": "community organisation",
+   "base": "A platform of Haitian human rights organisations",
+   "aim": "Operations planned around the people who live there, with aid and safe roads out",
+   "status": "On 22 December 2026 it said that Carrefour had lived in fear since the operation of 2 December, blamed the grip of the gangs, and asked that civilians come first in any further operation.",
+   "since": null,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    68
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "HTI:state-and-gangs",
+   "title": "The state and its foreign allies against the gang coalition",
+   "kind": "criminal",
+   "sides": [
+    {
+     "name": "Government, police, army and the foreign forces beside them",
+     "actors": [
+      "HTI:primature",
+      "HTI:police",
+      "HTI:army",
+      "HTI:task-force",
+      "HTI:salvador",
+      "HTI:gsf"
+     ]
+    },
+    {
+     "name": "Viv Ansanm and allied gangs",
+     "actors": [
+      "HTI:viv-ansanm",
+      "HTI:mawozo",
+      "HTI:gran-grif"
+     ]
+    }
+   ],
+   "about": "Politicians and businessmen armed gangs for decades to deliver votes, strikes and quiet. Since 2024 the gangs have worked for themselves: they emptied the prisons, closed the airport and took most of the capital, its port roads and part of the Artibonite. The UN counted 4,595 people killed between January and October 2026, and says more than half of those killed or wounded by mid-September were hit during security operations. Since late October foreign soldiers have helped retake the stadium and part of Carrefour, at a high price: at least 297 dead there in nine days. The International Crisis Group finds no plan for who will hold those streets when the foreigners go.",
+   "regions": [
+    "Port-au-Prince",
+    "Croix-des-Bouquets",
+    "Carrefour",
+    "Artibonite",
+    "Centre",
+    "Kenscoff"
+   ],
+   "since": 2020,
+   "rung": 5,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "El Salvador",
+     "iso3": "SLV",
+     "side": 0,
+     "how": "Fights with up to 2,500 soldiers, helicopters and drones under a bilateral agreement",
+     "source": 11
+    },
+    {
+     "who": "United Nations Security Council",
+     "iso3": null,
+     "side": 0,
+     "how": "Authorises the Gang Suppression Force and pays for its logistics through a support office",
+     "source": 10
+    },
+    {
+     "who": "United States",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Lists Viv Ansanm and Gran Grif as terrorist organisations and prosecutes gang leaders in its own courts",
+     "source": 10
+    },
+    {
+     "who": "Arms traffickers operating mostly from the United States",
+     "iso3": null,
+     "side": 1,
+     "how": "Supply most of the rifles and ammunition in spite of a UN embargo",
+     "source": 10
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2024,
+     "what": "Gangs broke open the capital’s two main prisons in March, freed about 4,600 inmates and forced the prime minister of the time to resign",
+     "source": 19
+    },
+    {
+     "year": 2024,
+     "what": "Gran Grif killed at least 115 people at Pont-Sondé in October",
+     "source": 16
+    },
+    {
+     "year": 2026,
+     "what": "At least 47 people were killed in an attack on Kenscoff, above the capital, in August",
+     "source": 19
+    },
+    {
+     "year": 2026,
+     "what": "At least 297 people were killed in nine days of fighting in Carrefour in December, according to the UN",
+     "source": 32
+    }
+   ],
+   "triggers": [
+    "Foreign soldiers leave before the police can hold what was retaken",
+    "The Council does not renew the force on 31 March 2027",
+    "A massacre in a district declared liberated",
+    "Drones that kill residents and turn a street against the police"
+   ],
+   "restraints": [
+    "The gangs have no common programme and no way to govern",
+    "Families on both sides of the barricades",
+    "A disarmament commission that has started to receive calls",
+    "The gangs need open ports and markets to tax"
+   ],
+   "settlement": "Rifles handed in district by district against protection, trials for those who ordered massacres, places in school for the children, and Haitian police who stay after the soldiers go.",
+   "rupture": "The foreigners leave in a hurry, the coalition reunites, and the capital’s last free districts and the airport fall within weeks.",
+   "share": 0.5,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.18,
+      "campaign": 0.12,
+      "arm": 0.35,
+      "repress": 0.15,
+      "fight": 0.15,
+      "settle": 0.05
+     },
+     "high": {
+      "fight": 0.55,
+      "arm": 0.25,
+      "repress": 0.15,
+      "bargain": 0.03,
+      "settle": 0.02
+     },
+     "because": "It has refused to negotiate in public, hired drones and contractors in 2025 and accepted foreign soldiers in 2026, while its disarmament commission keeps a line open."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.25,
+      "arm": 0.33,
+      "split": 0.22,
+      "fight": 0.17,
+      "settle": 0.03
+     },
+     "high": {
+      "fight": 0.62,
+      "arm": 0.16,
+      "bargain": 0.1,
+      "split": 0.1,
+      "settle": 0.02
+     },
+     "because": "The gangs united to bring down a government in 2024. Pressed by helicopters in 2026, some of them asked for talks; an earlier truce had lasted a few days."
+    }
+   ],
+   "sources": [
+    7,
+    11,
+    32,
+    19,
+    6,
+    33,
+    34,
+    35
+   ]
+  },
+  {
+   "id": "HTI:gang-wars",
+   "title": "Gang against gang for the Cul-de-Sac plain",
+   "kind": "criminal",
+   "sides": [
+    {
+     "name": "400 Mawozo, Chen Mechan and their ally in Canaan",
+     "actors": [
+      "HTI:mawozo",
+      "HTI:chen-mechan"
+     ]
+    },
+    {
+     "name": "Pierre VI and Terre Noire gangs",
+     "actors": [
+      "HTI:pierre-six"
+     ]
+    }
+   ],
+   "about": "Viv Ansanm is a truce between enemies, and it frays. In May 2026 three of its member gangs fought two others for the plain north of the capital; four years earlier two of the three allies had fought each other for the same ground. From March to July at least 613 people were killed around the capital, mostly in clashes between gangs, and more than a third of them belonged to no gang. The UN says that police pressure elsewhere in the capital displaced gang members and sharpened the competition for what was left. ACLED did not expect the coalition to collapse. A weaker coalition does not mean fewer funerals.",
+   "regions": [
+    "Cité Soleil",
+    "Plaine du Cul-de-Sac",
+    "Croix-des-Bouquets"
+   ],
+   "since": 2020,
+   "rung": 4,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2022,
+     "what": "400 Mawozo and Chen Mechan fought over the Cul-de-Sac plain in April and May; about 200 people were killed, most of them residents",
+     "source": 73
+    },
+    {
+     "year": 2023,
+     "what": "Six days of fighting between G-Pèp and G9 gangs in Cité Soleil killed at least 70 people in April",
+     "source": 2
+    },
+    {
+     "year": 2024,
+     "what": "G9 and G-Pèp relaunched their alliance on 29 February and attacked the state together",
+     "source": 16
+    },
+    {
+     "year": 2026,
+     "what": "At least 78 people were killed in three days of May when allied gangs fought for the plain",
+     "source": 62
+    }
+   ],
+   "triggers": [
+    "One gang’s separate deal with the government",
+    "A leader killed and his territory left open",
+    "A port or fuel terminal that changes hands"
+   ],
+   "restraints": [
+    "A common enemy with helicopters",
+    "Shared ransom and extortion routes",
+    "The memory of what the last war between them cost"
+   ],
+   "settlement": "The districts are policed, the tolls stop paying, and there is nothing left to share or to fight over.",
+   "rupture": "The coalition breaks in public, and each gang tries to take its neighbour’s streets before the soldiers do.",
+   "share": 0.12,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.35,
+      "arm": 0.33,
+      "fight": 0.17,
+      "split": 0.15
+     },
+     "high": {
+      "fight": 0.52,
+      "bargain": 0.18,
+      "arm": 0.18,
+      "split": 0.12
+     },
+     "because": "400 Mawozo and Chen Mechan fought each other in 2022 and side by side in 2026. When the helicopters came, 400 Mawozo wrote to the UN in its own name and pointed at its ally."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.4,
+      "arm": 0.33,
+      "fight": 0.15,
+      "split": 0.12
+     },
+     "high": {
+      "fight": 0.6,
+      "arm": 0.2,
+      "split": 0.12,
+      "bargain": 0.08
+     },
+     "because": "Both gangs joined the coalition’s truce, then fought three of its members at once in May 2026."
+    }
+   ],
+   "sources": [
+    14,
+    62,
+    2,
+    18,
+    16,
+    73
+   ]
+  },
+  {
+   "id": "HTI:who-governs",
+   "title": "A prime minister nobody elected against those who want his seat",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Prime minister’s office, electoral council and the parties of the pact",
+     "actors": [
+      "HTI:primature",
+      "HTI:cep",
+      "HTI:phtk",
+      "HTI:lavalas"
+     ]
+    },
+    {
+     "name": "Pitit Desalin and the opposition platforms",
+     "actors": [
+      "HTI:desalin",
+      "HTI:candidates"
+     ]
+    }
+   ],
+   "about": "Haiti has had no elected national official since January 2023 and no national vote since 2016. A president was murdered in 2021, a prime minister was chased out by gangs in 2024, and a transitional council then ran the state until it tried to dismiss the current prime minister in January 2026 and failed. A pact of parties now keeps him in office with no end date. Some of its signatories left in June, and in December another group asked for a provisional president beside a new prime minister. He says elections; they say he is the reason there are none.",
+   "regions": [
+    "Port-au-Prince",
+    "Pétion-Ville",
+    "Cap-Haïtien",
+    "Les Cayes"
+   ],
+   "since": 1986,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "United States",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Backed the prime minister against the council in January 2026 and sent warships to the bay of Port-au-Prince in February",
+     "source": 2
+    },
+    {
+     "who": "Organization of American States",
+     "iso3": null,
+     "side": 0,
+     "how": "Supports the electoral calendar while saying that progress on security is not enough for it",
+     "source": 3
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1987,
+     "what": "Soldiers and militiamen shot dozens of people in the capital on election day in November, and the vote was cancelled",
+     "source": 36
+    },
+    {
+     "year": 1991,
+     "what": "The army overthrew the president elected in 1990, in September of his first year",
+     "source": 36
+    },
+    {
+     "year": 2004,
+     "what": "An armed gang turned rebel front took Gonaïves and Cap-Haïtien in February; the president left the country on the 29th",
+     "source": 37
+    },
+    {
+     "year": 2018,
+     "what": "A rise in fuel prices set off protests that turned into two years of demands that the president resign",
+     "source": 36
+    }
+   ],
+   "triggers": [
+    "Yet another postponement of the vote",
+    "A popular candidate struck from the list",
+    "Polling stations opened only where soldiers stand",
+    "A result announced by a council its own staff distrust"
+   ],
+   "restraints": [
+    "Crowds cannot gather where gangs hold the crossroads",
+    "Most politicians prefer a post to a barricade",
+    "Neither camp can hold a vote without foreign money and foreign soldiers",
+    "Fear that a fall of the government would hand the city to the gangs"
+   ],
+   "settlement": "A vote held in all ten departments, a loser who goes home, a parliament that sits, and a transition that is not followed by another one.",
+   "rupture": "The election is called off again or won by a candidate half the country refuses to recognise, the streets of the provinces close, and armed men are offered work by both camps.",
+   "share": 0.16,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.4,
+      "bargain": 0.42,
+      "repress": 0.1,
+      "split": 0.08
+     },
+     "high": {
+      "bargain": 0.36,
+      "repress": 0.34,
+      "split": 0.2,
+      "campaign": 0.1
+     },
+     "because": "It answered the end of its mandate in February 2026 with a pact between parties rather than a vote, and lost part of the signatories four months later."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.42,
+      "bargain": 0.25,
+      "protest": 0.23,
+      "split": 0.1
+     },
+     "high": {
+      "protest": 0.58,
+      "split": 0.14,
+      "campaign": 0.12,
+      "bargain": 0.12,
+      "arm": 0.04
+     },
+     "because": "The opposition closed the country with strikes and barricades from 2018 to 2019, then divided over who should succeed the president."
+    }
+   ],
+   "sources": [
+    1,
+    25,
+    3,
+    0,
+    4,
+    64,
+    63,
+    72
+   ]
+  },
+  {
+   "id": "HTI:who-carries-arms",
+   "title": "Who may carry a gun once the gangs are gone",
+   "kind": "military",
+   "sides": [
+    {
+     "name": "Police command, army and prime minister’s office",
+     "actors": [
+      "HTI:police",
+      "HTI:army",
+      "HTI:primature"
+     ]
+    },
+    {
+     "name": "Self-defence brigades and the BSAP",
+     "actors": [
+      "HTI:brigades",
+      "HTI:bsap"
+     ]
+    }
+   ],
+   "about": "Where the state withdrew, residents closed their own streets, and armed park wardens became the police of the countryside. Many people owe them their lives. They have also stopped, robbed and killed people who belonged to no gang, and they answer to no judge. The brigade in Canapé-Vert works with police officers in its ranks; the BSAP fought the police in 2024. The government wants wardens on its payroll and an army of 15,000. Each new force is created to correct the last one.",
+   "regions": [
+    "Port-au-Prince",
+    "Artibonite",
+    "Centre",
+    "Nord-Est",
+    "Pétion-Ville"
+   ],
+   "since": 2017,
+   "rung": 3,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1995,
+     "what": "The army was disbanded after dozens of coups",
+     "source": 8
+    },
+    {
+     "year": 2004,
+     "what": "After the president’s fall, former soldiers were among the armed groups that outnumbered the police",
+     "source": 37
+    },
+    {
+     "year": 2023,
+     "what": "Residents of the capital lynched 14 suspected gang members in April and the movement called Bwa Kale spread",
+     "source": 19
+    },
+    {
+     "year": 2024,
+     "what": "At least four BSAP agents were killed in a clash with police near Pétion-Ville",
+     "source": 21
+    }
+   ],
+   "triggers": [
+    "An order to hand in weapons with nothing offered in return",
+    "A brigade that begins to charge at its barricade",
+    "Unpaid wages in the police, the army or the BSAP",
+    "A candidate protected by his own armed men"
+   ],
+   "restraints": [
+    "They have the same enemy for now",
+    "Police officers serve on both sides of the line",
+    "Pay and uniforms are cheaper than another war"
+   ],
+   "settlement": "Brigades registered, vetted and paid as municipal police, the BSAP confined to its parks, and one chain of command that a judge can question.",
+   "rupture": "The gangs shrink and the brigades do not: districts and rural sections are held by men who won them and will not give them back.",
+   "share": 0.12,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.5,
+      "repress": 0.18,
+      "arm": 0.2,
+      "settle": 0.12
+     },
+     "high": {
+      "repress": 0.42,
+      "bargain": 0.3,
+      "fight": 0.18,
+      "arm": 0.1
+     },
+     "because": "It tolerated the brigades in 2023, fired on BSAP agents in 2024 and offered them civil service posts in 2026."
+    },
+    {
+     "side": 1,
+     "low": {
+      "arm": 0.4,
+      "bargain": 0.35,
+      "campaign": 0.15,
+      "split": 0.1
+     },
+     "high": {
+      "fight": 0.4,
+      "arm": 0.3,
+      "protest": 0.12,
+      "bargain": 0.1,
+      "split": 0.08
+     },
+     "because": "Brigades fought Gran Grif village by village in 2025 and 2026, and the one in Canapé-Vert joined a march in November against a government that equips its police badly."
+    }
+   ],
+   "sources": [
+    19,
+    10,
+    21,
+    20,
+    5
+   ]
+  },
+  {
+   "id": "HTI:foreign-soldiers",
+   "title": "Foreign soldiers by invitation, and who holds them to account",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Prime minister’s office and the forces it invited",
+     "actors": [
+      "HTI:primature",
+      "HTI:salvador",
+      "HTI:task-force",
+      "HTI:gsf"
+     ]
+    },
+    {
+     "name": "Rights platform and bishops who ask for rules and less dependence",
+     "actors": [
+      "HTI:pohdh",
+      "HTI:bishops"
+     ]
+    }
+   ],
+   "about": "The first republic born of a slave revolt marked the anniversary of its decisive battle in November 2026 with Salvadoran flags in the street. Thousands marched to thank the soldiers; people who had fled three times were glad of anyone who came. Others remember the occupation of 1915 to 1934, the landing of 1994, and the UN mission that brought cholera in 2010, and ask to read the agreement with El Salvador, which will be published, its vice-president says, when diplomacy allows. The argument is less about whether help was needed than about who sets its limits, and who will answer for the dead.",
+   "regions": [
+    "Port-au-Prince",
+    "Croix-des-Bouquets",
+    "Carrefour"
+   ],
+   "since": 1915,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "Amnesty International",
+     "iso3": null,
+     "side": 1,
+     "how": "Has called on both governments to publish the terms of the deployment",
+     "source": 11
+    },
+    {
+     "who": "Government of Mexico",
+     "iso3": "MEX",
+     "side": 1,
+     "how": "Its president called the operation highly debatable in November 2026 and questioned its tactics",
+     "source": 11
+    },
+    {
+     "who": "UNA-Haiti, an association of the diaspora",
+     "iso3": null,
+     "side": 1,
+     "how": "Condemned the Salvadoran operation on 28 October 2026 and asked the UN to investigate it",
+     "source": 11
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1915,
+     "what": "United States Marines occupied the country, dissolved its army and stayed until 1934",
+     "source": 8
+    },
+    {
+     "year": 1994,
+     "what": "Twenty thousand US troops landed to restore the elected president",
+     "source": 36
+    },
+    {
+     "year": 2010,
+     "what": "Sewage from a UN base brought cholera, which infected about 820,000 people and killed around 10,000",
+     "source": 38
+    }
+   ],
+   "triggers": [
+    "A strike that kills a family and no inquiry",
+    "A mandate extended without a word to the public",
+    "A foreign base that becomes permanent"
+   ],
+   "restraints": [
+    "The troops are popular where the gangs ruled",
+    "No Haitian force can replace them yet",
+    "All the critics also want the gangs gone"
+   ],
+   "settlement": "A published agreement with an end date, a complaints office that answers, and a handover ceremony in which the Haitian side brings its own soldiers.",
+   "rupture": "A massacre by mistake turns the crowds round, and the men who were cheered in November are stoned at the barricades.",
+   "share": 0.04,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.35,
+      "repress": 0.15
+     },
+     "high": {
+      "campaign": 0.3,
+      "repress": 0.42,
+      "bargain": 0.28
+     },
+     "because": "The government approved the agreement with El Salvador weeks after the troops had landed, and neither side has shown it to the public."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.62,
+      "bargain": 0.3,
+      "protest": 0.08
+     },
+     "high": {
+      "protest": 0.45,
+      "campaign": 0.4,
+      "bargain": 0.15
+     },
+     "because": "Critics of the UN mission documented and protested for years, and obtained an apology for cholera in 2016 without taking up arms."
+    }
+   ],
+   "sources": [
+    11,
+    39,
+    6,
+    5,
+    29,
+    36,
+    68,
+    12
+   ]
+  },
+  {
+   "id": "HTI:the-few",
+   "title": "The few who set the prices and the many who carry the water",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "ADIH, the import houses and the parties close to them",
+     "actors": [
+      "HTI:business",
+      "HTI:phtk"
+     ]
+    },
+    {
+     "name": "Pitit Desalin, Fanmi Lavalas and the anti-corruption campaigners",
+     "actors": [
+      "HTI:desalin",
+      "HTI:lavalas",
+      "HTI:rnddh"
+     ]
+    }
+   ],
+   "about": "A few sellers hold many of the country’s markets, and its prices are among the highest in the region; half the population lives on less than three dollars a day. In 2017 a Senate inquiry asked what had become of 3.8 billion dollars of Venezuelan oil credit, and young people spent years asking the same question in the street. Foreign sanctions have since named politicians and businessmen accused of supporting gangs, an accusation several of them reject. Of 192 files on corruption and money laundering opened in twenty years, RNDDH says, five have ended with a ruling.",
+   "regions": [
+    "Port-au-Prince",
+    "Pétion-Ville",
+    "Ouanaminthe",
+    "Cap-Haïtien"
+   ],
+   "since": 1804,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2018,
+     "what": "Protests against fuel prices in July grew into a movement over the missing PetroCaribe money",
+     "source": 72
+    },
+    {
+     "year": 2026,
+     "what": "One prominent businessman accused by the United States of supporting gangs, which he denies, was deported in April",
+     "source": 28
+    }
+   ],
+   "triggers": [
+    "An end to fuel subsidies announced on a Friday",
+    "Factories closed when the trade preference lapses",
+    "An amnesty that covers those who paid the gangs"
+   ],
+   "restraints": [
+    "Money sent from Miami and Montréal keeps families afloat",
+    "Unemployment weakens the unions",
+    "Owners and workers both need the roads open"
+   ],
+   "settlement": "Customs that collect the same duty from everyone, one PetroCaribe trial that ends with a judgment, and wages that follow prices.",
+   "rupture": "Prices double, the warehouses are looted, and private guards fire on the crowd.",
+   "share": 0.06,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.32,
+      "split": 0.08
+     },
+     "high": {
+      "bargain": 0.45,
+      "campaign": 0.25,
+      "arm": 0.18,
+      "split": 0.12
+     },
+     "because": "Owners have dealt with every government since 1986, and some are accused of having paid armed men when the government could not protect them."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.5,
+      "protest": 0.35,
+      "bargain": 0.15
+     },
+     "high": {
+      "protest": 0.72,
+      "campaign": 0.13,
+      "bargain": 0.1,
+      "split": 0.05
+     },
+     "because": "The street answered the fuel price of 2018 and the PetroCaribe reports with days of closed cities."
+    }
+   ],
+   "sources": [
+    19,
+    28,
+    27,
+    40,
+    41,
+    36,
+    72,
+    67,
+    70
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "DOM",
+   "about": "Two states on one island. Santo Domingo is building a wall along the border, closed it in 2023 over a Haitian canal on the Massacre River, and deports Haitians in large numbers: more than 283,000 people were sent back to Haiti from neighbouring countries in 2026. In October 2026 it moved 10,000 soldiers to the line. Haitians remember the massacre of 1937. The two also depend on each other: Haiti is the Dominican Republic’s second export market.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 42
+  },
+  {
+   "iso3": "USA",
+   "about": "The two have disputed the island of Navassa since 1857. The daily quarrels are others: the end of protected status for more than 300,000 Haitians in 2026, deportations, and rifles bought in American shops.",
+   "rung": 0,
+   "trend": "steady",
+   "source": 43
+  }
+ ],
+ "tilt": {
+  "civilWar": 1.4,
+  "coup": 1.05,
+  "autocracy": 1.1,
+  "growth": 0.8,
+  "because": "Few poor countries have armed groups holding a capital, and past foreign missions were followed by relapse, so the risk of armed conflict is well above that of similar countries. Haiti counts 32 coups, but the army that made most of them now has about a thousand soldiers, so the risk of another is near the average. There is no parliament and no elected official to restrain whoever governs, though no force is strong enough to impose a lasting dictatorship. The economy has shrunk for eight years and lost nearly a fifth of its size, its roads and ports are taxed by gangs and its factories have lost two jobs in three; a return of security would leave much room to recover, but the record since 1986 is of recoveries cut short."
+ },
+ "economy": {
+  "engines": [
+   "Money sent by Haitians abroad: 16.9% of GDP in 2024, and more than 5 billion dollars expected in 2026",
+   "Garments sewn for American brands, now mostly in the north-east",
+   "Vetiver oil, mangoes and cocoa from small farms",
+   "Trade in food and household goods run by market women, much of it from the Dominican Republic",
+   "Foreign aid and the spending of foreign missions"
+  ],
+  "weakSpots": [
+   "Eight years of contraction: down 2.7% in 2025 and about 1.5% in 2026; the UN’s regional commission expects no growth in 2027 either, which would be the best result since 2018",
+   "Inflation of 21.5% and 6.35 million people expected to be short of food in the spring of 2027",
+   "Roads, ports and markets where gangs collect tolls",
+   "Duty-free access to the United States that is renewed for short periods",
+   "Earthquakes, hurricanes and floods that reach 96% of the population",
+   "More than 283,000 people forcibly returned from abroad in 2026, and fewer transfers if it goes on"
+  ]
+ },
+ "threads": [
+  {
+   "id": "HTI:ballot",
+   "title": "A national vote, at last",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Haitians elected a president for the first time in more than ten years",
+   "aside": "By then the electoral council had published more calendars than any printer in Pétion-Ville.",
+   "earliest": 2027,
+   "latest": 2032,
+   "chance": 0.6,
+   "needs": [],
+   "stops": [
+    "coup"
+   ],
+   "today": "The last national vote was in 2016. After several postponements the first round is set for 18 July 2027; about 890,000 people of 7.7 million had registered by October 2026.",
+   "sources": [
+    4,
+    0,
+    3,
+    63
+   ]
+  },
+  {
+   "id": "HTI:road-two",
+   "title": "National Road 2 reopens",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "Buses left the capital for Les Cayes again, with a minister in the third row and no armoured car",
+   "aside": "The drivers’ union had made the minister a condition; it is the best documented bus journey in Haitian history.",
+   "earliest": 2027,
+   "latest": 2035,
+   "chance": 0.6,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The 118-mile road serves about 30% of the population. Transporters say they will return when officials can travel it without armoured vehicles.",
+   "sources": [
+    44
+   ]
+  },
+  {
+   "id": "HTI:foreigners-leave",
+   "title": "The last foreign soldiers go home",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The last foreign contingent left Port-au-Prince and handed the police a set of keys",
+   "aside": "Several of the keys were for buildings that no longer had doors; the ceremony had been planned from an old map.",
+   "earliest": 2028,
+   "latest": 2040,
+   "chance": 0.6,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "quits": [
+    "HTI:salvador",
+    "HTI:gsf"
+   ],
+   "today": "El Salvador’s parliament allows its soldiers to stay until October 2027. The UN-backed force aims to reach its goal by 30 September 2028.",
+   "sources": [
+    5,
+    14
+   ]
+  },
+  {
+   "id": "HTI:garments",
+   "title": "The last sewing lines of the capital",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "The last garment factory in Port-au-Prince switched off its sewing machines",
+   "aside": "Washington renewed the trade preference the following spring, with retroactive effect.",
+   "earliest": 2027,
+   "latest": 2038,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [
+    "boom"
+   ],
+   "today": "The industry employs about 21,000 people, against more than 62,000 in December 2023. Factories run at 40 to 50% of capacity and ask for ten more years of HOPE/HELP, the American duty-free scheme.",
+   "sources": [
+    27
+   ]
+  },
+  {
+   "id": "HTI:noailles",
+   "title": "The hammers of Noailles",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "The metalworkers of Noailles came home and the hammers started again",
+   "aside": "The first complaint about the noise was filed within the month; the artisans cut it out of steel and hung it over the door.",
+   "earliest": 2027,
+   "latest": 2037,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The village in Croix-des-Bouquets cut sculptures from oil drums until gangs drove the artisans out in October 2022. In December 2026 UNESCO listed the effort to save the craft.",
+   "sources": [
+    45
+   ]
+  },
+  {
+   "id": "HTI:saut-deau",
+   "title": "Pilgrims at Saut-d’Eau",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "Tens of thousands of pilgrims bathed again under the waterfall of Saut-d’Eau",
+   "aside": "Catholics came for the Virgin and Vodou worshippers for Èzili; as usual, they used the same path and the same car park.",
+   "earliest": 2027,
+   "latest": 2038,
+   "chance": 0.62,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Every July the waterfall drew Vodou and Catholic pilgrims. Gangs attacked Saut-d’Eau in 2023 and again in March 2024, and it is among the communes that gangs hold in the Centre department.",
+   "sources": [
+    31,
+    2
+   ]
+  },
+  {
+   "id": "HTI:barricade-toll",
+   "title": "The brigade that stayed",
+   "kind": "conflict",
+   "tone": "bad",
+   "headline": "A self-defence brigade in the capital began to charge a toll at its barricade",
+   "aside": "It issued receipts. The gang it had replaced had never gone that far.",
+   "earliest": 2028,
+   "latest": 2045,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [],
+   "today": "Residents’ brigades keep gangs out of districts such as Canapé-Vert. The UN attributes 572 killings to such groups in the first nine months of 2025.",
+   "sources": [
+    10,
+    19,
+    20
+   ]
+  },
+  {
+   "id": "HTI:constitution",
+   "title": "A constitution put to the vote",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Haitians approved a constitution with one head of the executive instead of two, and seats for the diaspora",
+   "aside": "The referendum had been announced for so many dates that the first set of posters was sold as antiques to pay for the last.",
+   "earliest": 2029,
+   "latest": 2052,
+   "chance": 0.38,
+   "needs": [],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "today": "A referendum was planned for June 2021 and put off five times, cancelled in October 2025 and revived in February 2026. The draft abolished the Senate and the post of prime minister and gave Haitians abroad at least 5% of the seats.",
+   "sources": [
+    46,
+    1
+   ]
+  },
+  {
+   "id": "HTI:world-cup-win",
+   "title": "A match won at the World Cup",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Haiti won a match at the men’s World Cup for the first time, and the government declared a holiday that had already begun",
+   "aside": "For decades the nation had celebrated a goal scored against Italy; it needed some weeks to learn how to celebrate a result.",
+   "earliest": 2030,
+   "latest": 2066,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [],
+   "cycle": "football World Cup",
+   "today": "Haiti lost all three matches in 1974 and all three in 2026, and had qualified for the second without playing one match at home.",
+   "sources": [
+    47
+   ]
+  },
+  {
+   "id": "HTI:indemnity",
+   "title": "The debt of independence",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "France opened a fund to repay the indemnity it had charged Haiti for its freedom",
+   "aside": "It was to be paid in annual instalments, a method Paris had itself chosen in 1825.",
+   "earliest": 2030,
+   "latest": 2065,
+   "chance": 0.12,
+   "needs": [],
+   "stops": [],
+   "today": "France demanded 150 million francs in 1825, later cut to 90 million; the loans were cleared in 1947. In December 2026 the National Assembly voted, by 134 to 0 with 49 abstentions, for a joint committee on restitution. The Senate has not voted.",
+   "sources": [
+    48,
+    49
+   ]
+  },
+  {
+   "id": "HTI:palace",
+   "title": "The National Palace rebuilt",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "A president slept in the National Palace for the first time since the earthquake",
+   "aside": "The plans had waited so long that they included a room for the fax machine.",
+   "earliest": 2031,
+   "latest": 2058,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The palace fell in the earthquake of January 2010 and was demolished in 2012. No president has had one since, and since July 2021 the palace has had no president.",
+   "sources": [
+    36
+   ]
+  },
+  {
+   "id": "HTI:creole-exam",
+   "title": "School in the language people speak",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The final school examinations were held in Creole, and French became one subject among others",
+   "aside": "The circular announcing the reform was drafted in French.",
+   "earliest": 2032,
+   "latest": 2064,
+   "chance": 0.32,
+   "needs": [],
+   "stops": [],
+   "today": "Creole is the one language all Haitians share and has been official since 1987, but the constitution made French the language of instruction, and few speak it at home.",
+   "sources": [
+    50
+   ]
+  },
+  {
+   "id": "HTI:river-treaty",
+   "title": "The Massacre River shared",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Haiti and the Dominican Republic signed a treaty on the Massacre River and installed one water gauge for both",
+   "aside": "It replaced a treaty of 1929 that each capital had quoted for a century in support of opposite conclusions.",
+   "earliest": 2032,
+   "latest": 2068,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [
+    "neighbourWar",
+    "war"
+   ],
+   "today": "Volunteers finished a canal at Ouanaminthe after Santo Domingo closed the border over it in September 2023. Farmers there reported about 35% more income in 2024. The Dominican side approved a dam upstream in 2023.",
+   "sources": [
+    51,
+    42,
+    52
+   ]
+  },
+  {
+   "id": "HTI:cholera-gone",
+   "title": "The end of cholera",
+   "kind": "health",
+   "tone": "good",
+   "headline": "Haiti was declared free of cholera",
+   "aside": "The United Nations, whose base had brought the disease in, was among the first to send congratulations.",
+   "earliest": 2031,
+   "latest": 2062,
+   "chance": 0.42,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Cholera arrived in 2010 through a UN base, infected about 820,000 people and killed around 10,000. It came back in October 2022, after more than three years without a case. In 2026 nine cases were confirmed by late September.",
+   "sources": [
+    38
+   ]
+  },
+  {
+   "id": "HTI:vetiver",
+   "title": "Vetiver without Haiti",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "Perfume makers switched to vetiver brewed in tanks, and the stills around Les Cayes went cold",
+   "aside": "The bottles kept the word Haiti on the label, in smaller type.",
+   "earliest": 2038,
+   "latest": 2072,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [],
+   "today": "More than half of the world’s vetiver oil comes from Haiti, distilled from roots dug by small farmers.",
+   "sources": [
+    53,
+    36
+   ]
+  },
+  {
+   "id": "HTI:olympic-medal",
+   "title": "The medal after Amsterdam",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "A Haitian won an Olympic medal, the first in more than a century",
+   "aside": "The previous medallist had long since become a stadium.",
+   "earliest": 2030,
+   "latest": 2076,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [],
+   "cycle": "Summer Olympics",
+   "today": "Haiti’s last medal is the long jump silver of 1928. The national stadium that bears the winner’s name was held by gangs and retaken on 12 November 2026.",
+   "sources": [
+    54,
+    11
+   ]
+  },
+  {
+   "id": "HTI:army-again",
+   "title": "The army abolished, again",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Haiti abolished the army it had brought back",
+   "aside": "The furniture of the defence ministry went back to the depot it had left in 2017, and fitted.",
+   "earliest": 2034,
+   "latest": 2090,
+   "chance": 0.12,
+   "needs": [
+    "coup"
+   ],
+   "stops": [],
+   "quits": [
+    "HTI:army"
+   ],
+   "today": "The army was disbanded in 1995 after decades of coups and restored in 2017. The minister wants 15,000 soldiers within five years.",
+   "sources": [
+    8,
+    5
+   ]
+  },
+  {
+   "id": "HTI:labadee",
+   "title": "The beach at Labadee",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The cruise company’s lease ran out, and the beach at Labadee opened to Haitians without a wristband",
+   "aside": "For decades some passengers had not known which country they were swimming in; the new sign at the pier settled it.",
+   "earliest": 2050,
+   "latest": 2056,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [],
+   "today": "Royal Caribbean leases a fenced peninsula near Cap-Haïtien until 2050. Its ships have stayed away since September 2025.",
+   "sources": [
+    55
+   ]
+  },
+  {
+   "id": "HTI:artibonite-rice",
+   "title": "Rice from the Artibonite",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "The Artibonite grew most of the country’s rice again",
+   "aside": "The imported brand had been on the shelves so long that customers took the local one for the foreigner.",
+   "earliest": 2045,
+   "latest": 2084,
+   "chance": 0.18,
+   "needs": [],
+   "stops": [
+    "war",
+    "warming3"
+   ],
+   "today": "Haiti imports about 80% of its rice. Its main rice plain is where Gran Grif taxes farmers and burns villages.",
+   "sources": [
+    36,
+    2,
+    56
+   ]
+  },
+  {
+   "id": "HTI:peligre",
+   "title": "A dam full of soil",
+   "kind": "energy",
+   "tone": "bad",
+   "headline": "The last turbine at Péligre stopped, with more soil than water behind the dam",
+   "aside": "The plant remained in the national energy plan for two further editions.",
+   "earliest": 2048,
+   "latest": 2088,
+   "chance": 0.42,
+   "needs": [],
+   "stops": [],
+   "today": "The lake behind the country’s largest hydroelectric dam lost half its volume to silt in sixty years. A recent overhaul was meant to give it twenty more.",
+   "sources": [
+    57
+   ]
+  },
+  {
+   "id": "HTI:charcoal",
+   "title": "The end of charcoal",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "The last charcoal market in Port-au-Prince closed for want of customers",
+   "aside": "Decades of reforestation plans had preceded it; what worked was a cheap electric hob.",
+   "earliest": 2050,
+   "latest": 2090,
+   "chance": 0.38,
+   "needs": [
+    "cheapPower"
+   ],
+   "stops": [],
+   "today": "Haiti burns about 946,500 tonnes of charcoal a year. The trade is worth around 5% of GDP, and most kitchens depend on it.",
+   "sources": [
+    58
+   ]
+  },
+  {
+   "id": "HTI:southern-fault",
+   "title": "The southern fault",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "A strong earthquake struck near the capital, on the fault that had broken in the time of the French",
+   "aside": "The schools built to the new code stood. The list of buildings without a permit was made public the following month.",
+   "earliest": 2036,
+   "latest": 2099,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [],
+   "today": "The Enriquillo fault runs past the capital. Its zone produced the disaster of 2010 and a magnitude 7.2 earthquake in the south in 2021; in 2010 the country had no building code.",
+   "sources": [
+    59,
+    60
+   ]
+  },
+  {
+   "id": "HTI:southern-bridges",
+   "title": "The bridges of the south",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "A hurricane carried off the bridges of the southern peninsula, and the towns were supplied by sea for a season",
+   "aside": "The new bridges were built to the height engineers had asked for after the storm before.",
+   "earliest": 2062,
+   "latest": 2098,
+   "chance": 0.42,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "Hurricane Melissa killed 43 people in Haiti in October 2025 without making landfall there; 25 of them died when a river burst its banks at Petit-Goâve, on the road south.",
+   "sources": [
+    61
+   ]
+  },
+  {
+   "id": "HTI:navassa",
+   "title": "The island of Navassa",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Haiti and the United States agreed to leave Navassa to its birds under two flags",
+   "aside": "A quarrel that began over guano ended after two centuries, with the producers left in possession.",
+   "earliest": 2060,
+   "latest": 2100,
+   "chance": 0.1,
+   "needs": [],
+   "stops": [],
+   "today": "The island, uninhabited and off Haiti’s south-western tip, has been claimed by the United States since 1857 under a law on guano. Haiti claims it too, and wrote so in 1874.",
+   "sources": [
+    43
+   ]
+  },
+  {
+   "id": "HTI:tricentenary",
+   "title": "Getting ready for the tricentenary",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "A committee was named to prepare the three hundredth anniversary of independence, followed within the week by a second one",
+   "aside": "Both booked the Citadelle for the same evening; the fortress, built to hold out against France, coped.",
+   "earliest": 2093,
+   "latest": 2100,
+   "chance": 0.75,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Independence was declared on 1 January 1804. The bicentenary was overtaken by an armed revolt, and the president left the country on 29 February 2004.",
+   "sources": [
+    37,
+    36,
+    39
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2027 Haitian general election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2027_Haitian_general_election&oldid=1391989685",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Haitian political actors sign pact for stability and elections, approve Fils-Aimé’s leadership",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/02/24/haitian-political-actors-signed-a-pact/",
+   "date": "2026-02-24"
+  },
+  {
+   "title": "Haitian conflict",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Haitian_conflict&oldid=1392894816",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "The Long Road to Elections",
+   "publisher": "Le Nouvelliste",
+   "url": "https://lenouvelliste.com/en/article/275146/the-long-road-to-elections",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Haiti postpones elections to July 2027 after years of delays",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/10/29/haiti-postpones-elections-july-2027-decade-without-vote/",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Six security forces, one crisis: The numbers behind Haiti’s fight against gangs",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/11/23/what-are-haiti-security-forces/",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "Haitians praise Bukele and Salvadoran troops fighting gangs in Haiti",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/11/17/haitians-rally-bukele-salvadoran-troops-haiti/",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Haiti: ‘Atrocious abuses’ continue as UN warns anti-gang operations must prioritise civilian protection",
+   "publisher": "UN News",
+   "url": "https://news.un.org/en/story/2026/11/1168823",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Armed Forces of Haiti",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Armed_Forces_of_Haiti&oldid=1390284424",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Cooperation: A Training Program for 600 Haitian Soldiers Per Year Proposed by El Salvador",
+   "publisher": "Le Nouvelliste",
+   "url": "https://lenouvelliste.com/en/article/275031/cooperation-a-training-program-for-600-haitian-soldiers-per-year-proposed-by-el-salvador",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "World Report 2026: Haiti",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/world-report/2026/country-chapters/haiti",
+   "date": "2026-01-12"
+  },
+  {
+   "title": "Salvadoran military intervention in Haiti",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Salvadoran_military_intervention_in_Haiti&oldid=1392588759",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Is El Salvador’s military deployment in Haiti boosting anti-gang efforts?",
+   "publisher": "ACLED",
+   "url": "https://acleddata.com/expert-comment/el-salvadors-military-deployment-haiti-boosting-anti-gang-efforts",
+   "date": "2026-11-11"
+  },
+  {
+   "title": "Más de 300 efectivos de Bangladés llegan a Haití para reforzar la Fuerza antipandillas",
+   "publisher": "EFE",
+   "url": "https://efe.com/mundo/2026-12-21/fuerzas-banglades-haiti-pandillas/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Haiti, September 2026 Monthly Forecast",
+   "publisher": "Security Council Report",
+   "url": "https://www.securitycouncilreport.org/monthly-forecast/2026-09/haiti-36.php",
+   "date": "2026-09"
+  },
+  {
+   "title": "Haiti: Briefing and Consultations",
+   "publisher": "Security Council Report",
+   "url": "https://www.securitycouncilreport.org/whatsinblue/2026/10/haiti-briefing-and-consultations-19.php",
+   "date": "2026-10-19"
+  },
+  {
+   "title": "Viv Ansanm",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Viv_Ansanm&oldid=1392662264",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Haiti Forces Reclaim Gang-Controlled Territory in Carrefour",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/12/07/haiti-forces-reclaim-gang-territory-carrefour/",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "El Salvador’s Presence and a Gang’s Offer Test Haiti’s Security",
+   "publisher": "Americas Quarterly",
+   "url": "https://americasquarterly.org/article/el-salvadors-presence-and-a-gangs-offer-test-haitis-security/",
+   "date": "2026-11-09"
+  },
+  {
+   "title": "Haiti",
+   "publisher": "InSight Crime",
+   "url": "https://insightcrime.org/haiti-organized-crime-news/haiti/",
+   "date": "2026-11-20"
+  },
+  {
+   "title": "Haitians rally behind Bukele and Salvadoran troops in fight against gangs",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/11/07/haitians-rally-behind-bukele-salvadoran-troops-gangs/",
+   "date": "2026-11-07"
+  },
+  {
+   "title": "Le gouvernement haïtien prépare la professionnalisation de la BSAP",
+   "publisher": "À la minute info",
+   "url": "https://alaminuteinfo.com/le-gouvernement-haitien-prepare-la-professionnalisation-de-la-bsap/",
+   "date": "2026-08-28"
+  },
+  {
+   "title": "Fanmi Lavalas",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Fanmi_Lavalas&oldid=1388968915",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Haitian Tèt Kale Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Haitian_T%C3%A8t_Kale_Party&oldid=1389159866",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Platfòm Pitit Desalin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Platf%C3%B2m_Pitit_Desalin&oldid=1389022297",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Des signataires du Pacte national rompent avec le pouvoir en place et créent une nouvelle opposition",
+   "publisher": "Vant Bèf Info",
+   "url": "https://vantbefinfo.com/des-signataires-du-pacte-national-rompent-avec-alix-didier-fils-aime-et-creent-une-nouvelle-opposition/",
+   "date": "2026-06-24"
+  },
+  {
+   "title": "Haiti election decree sparks backlash over 30,000-party affiliation rule",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/05/12/haiti-revised-electoral-degree-controversial-party-requirement/",
+   "date": "2026-05-12"
+  },
+  {
+   "title": "The textile industry: between a breath of fresh air and hope for a longer renewal of HOPE/HELP",
+   "publisher": "Le Nouvelliste",
+   "url": "https://lenouvelliste.com/en/article/275081/the-textile-industry-between-a-breath-of-fresh-air-and-hope-for-a-longer-renewal-of-hope-help",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Haiti’s 2026 newsmakers of the year",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/12/20/2026-haiti-newsmakers-of-the-year/",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "There is a glimmer of hope, but authorities must take responsibility, calls Father Marc Henry Siméon",
+   "publisher": "Le Nouvelliste",
+   "url": "https://lenouvelliste.com/en/article/275053/there-is-a-glimmer-of-hope-but-authorities-must-take-responsibility-calls-father-marc-henry-simeon",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Religion in Haiti",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Religion_in_Haiti&oldid=1392518953",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Haitian Vodou",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Haitian_Vodou&oldid=1381207047",
+   "date": "2026-10-20"
+  },
+  {
+   "title": "La ONU confirma al menos 297 muertos en una operación policial contra las bandas en Haití",
+   "publisher": "EFE",
+   "url": "https://efe.com/mundo/2026-12-15/onu-confirma-muertos-operacion-policial-bandas-haiti/",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "A gang leader from the metropolitan area contacts the CNDDR",
+   "publisher": "Le Nouvelliste",
+   "url": "https://lenouvelliste.com/en/article/275061/a-gang-leader-from-the-metropolitan-area-contacts-the-cnddr",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Record 1.5 million displaced in Haiti, UN migration agency reports",
+   "publisher": "UN News",
+   "url": "https://news.un.org/en/story/2026/12/1168907",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Haiti police tout gains against gangs as civilian toll and human rights concerns grow",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/12/18/haiti-police-tout-gains-against-gangs/",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Haiti",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Haiti&oldid=1392663370",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "2004 Haitian coup d’état",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2004_Haitian_coup_d%27%C3%A9tat&oldid=1390338502",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "2010s Haiti cholera outbreak",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2010s_Haiti_cholera_outbreak&oldid=1390271985",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Is Bukele a ‘gift’ to Haiti or a Trojan horse? Experts weigh in",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/11/22/bukele-haiti-savior-or-bogeyman/",
+   "date": "2026-11-22"
+  },
+  {
+   "title": "Haiti overview",
+   "publisher": "World Bank",
+   "url": "https://www.worldbank.org/en/country/haiti/overview",
+   "date": null
+  },
+  {
+   "title": "Personal remittances received (% of GDP), Haiti",
+   "publisher": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/HTI/indicator/BX.TRF.PWKR.DT.GD.ZS?format=json",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Dominican Republic–Haiti border",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Dominican_Republic%E2%80%93Haiti_border&oldid=1386411937",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Navassa Island",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Navassa_Island&oldid=1390424056",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Haitian transporters await security guarantees before returning to southern route",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/12/21/haitian-transporters-await-security-guarantees-southern-route/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Haiti’s traditional metal art earns UNESCO recognition",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/12/04/haitis-traditional-metal-art-earns-unesco-recognition/",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "2021–25 Haitian constitutional referendum attempt",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9325_Haitian_constitutional_referendum_attempt&oldid=1346282399",
+   "date": "2026-03-31"
+  },
+  {
+   "title": "Haiti national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Haiti_national_football_team&oldid=1392802407",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "France’s National Assembly approves bill to restitute 1825 indemnity imposed on Haiti",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/12/03/french-lawmakers-approve-haiti-indemnity-restitution-bill/",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Haitian independence debt",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Haitian_independence_debt&oldid=1389510212",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Haitian Creole",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Haitian_Creole&oldid=1392409891",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Ouanaminthe canal is transforming agricultural production in northeast Haiti",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2024/07/29/ouanaminthe-canal-haiti-result/",
+   "date": "2024-07-29"
+  },
+  {
+   "title": "Dominican Republic–Haiti relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Dominican_Republic%E2%80%93Haiti_relations&oldid=1388594230",
+   "date": "2026-11-28"
+  },
+  {
+   "title": "Economy of Haiti",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Economy_of_Haiti&oldid=1384604544",
+   "date": "2026-11-09"
+  },
+  {
+   "title": "Haiti at the Olympics",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Haiti_at_the_Olympics&oldid=1392751730",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Labadee",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Labadee",
+   "date": null
+  },
+  {
+   "title": "Homes abandoned, harvests failing: Haiti’s farmers rebuild amid violence, hunger and El Niño",
+   "publisher": "UN News",
+   "url": "https://news.un.org/en/story/2026/11/1168834",
+   "date": "2026-11-21"
+  },
+  {
+   "title": "Péligre Dam",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=P%C3%A9ligre_Dam&oldid=1387545316",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "Deforestation in Haiti",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Deforestation_in_Haiti&oldid=1392638958",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Enriquillo–Plantain Garden fault zone",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Enriquillo%E2%80%93Plantain_Garden_fault_zone&oldid=1377980789",
+   "date": "2026-10-02"
+  },
+  {
+   "title": "2010 Haiti earthquake",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2010_Haiti_earthquake&oldid=1390638284",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Hurricane Melissa",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Hurricane_Melissa&oldid=1392219444",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "What’s behind the recent spike in gang violence in Haiti’s capital?",
+   "publisher": "ACLED",
+   "url": "https://acleddata.com/expert-comment/whats-behind-recent-spike-gang-violence-haitis-capital",
+   "date": "2026-05-20"
+  },
+  {
+   "title": "Who can contest a candidacy? Why and how…?",
+   "publisher": "Le Nouvelliste",
+   "url": "https://lenouvelliste.com/en/article/275136/who-can-contest-a-candidacy-why-and-how",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Coalition d’organisations haïtiennes réclame la démission immédiate du Premier ministre Alix Didier Fils‑Aimé",
+   "publisher": "À la minute info",
+   "url": "https://alaminuteinfo.com/coalition-dorganisations-haitiennes-reclame-la-demission-immediate-du-premier-ministre-alix-didier-fils-aime/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Cayes: Senate candidate Jean Gardy Forge arrested in Cayes for incitement to violence",
+   "publisher": "Le Nouvelliste",
+   "url": "https://lenouvelliste.com/en/article/275139/cayes-senate-candidate-jean-gardy-forge-arrested-in-cayes-for-incitement-to-violence",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Plus de 120 membres de gangs éliminés à Port-au-Prince depuis fin octobre, selon le Rnddh",
+   "publisher": "À la minute info",
+   "url": "https://alaminuteinfo.com/plus-de-120-membres-de-gangs-elimines-a-port-au-prince-depuis-fin-octobre-selon-le-rnddh/",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Le Rnddh dénonce le dysfonctionnement généralisé du système judiciaire haïtien (2024‑2026)",
+   "publisher": "À la minute info",
+   "url": "https://alaminuteinfo.com/le-rnddh-denonce-le-dysfonctionnement-generalise-du-systeme-judiciaire-haitien-2024-2026/",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Escalade de la crise humanitaire à Carrefour : la Pohdh alerte sur la détérioration des droits fondamentaux",
+   "publisher": "À la minute info",
+   "url": "https://alaminuteinfo.com/escalade-de-la-crise-humanitaire-a-carrefour-la-pohdh-alerte-sur-la-deterioration-des-droits-fondamentaux/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Haiti: ECLAC Foresees End of Economic Contraction by 2027",
+   "publisher": "Le Nouvelliste",
+   "url": "https://lenouvelliste.com/en/article/275077/haiti-eclac-foresees-end-of-economic-contraction-by-2027",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Haiti: Diaspora Transfers Expected to Exceed $5 Billion in 2026",
+   "publisher": "Le Nouvelliste",
+   "url": "https://lenouvelliste.com/en/article/275134/haiti-diaspora-transfers-expected-to-exceed-5-billion-in-2026",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Haiti extends deadline for presidential and legislative candidacy documents to Dec. 10",
+   "publisher": "The Haitian Times",
+   "url": "https://haitiantimes.com/2026/12/02/haiti-extends-candidate-registration-deadline-elections/",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Haitian crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Haitian_crisis&oldid=1390065974",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Battle of Plaine du Cul-de-Sac",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Plaine_du_Cul-de-Sac&oldid=1375306687",
+   "date": "2026-09-17"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Opposition candidates were called excluded: no file had been accepted or refused by 23 December, the first list being due on the 26th. Renamed, with the count of candidates and the arrest of 21 December.",
+   "The sides of the fighting between gangs were wrong: 400 Mawozo belongs to Viv Ansanm. The fighting of May 2026 set it, Chen Mechan and the gang of Canaan against Pierre VI and Terre Noire. Two actors added, side names, precedents and playbooks rewritten.",
+   "RNDDH was listed against the foreign troops without a statement from it; in December it reported no civilian deaths in their first weeks. It now stands with those who ask for corruption trials. POHDH, which asks for limits on the operations, takes its place.",
+   "Pitit Desalin removed from the critics of the Salvadoran troops, and the words of the bishops’ spokesman softened to what he said.",
+   "The 44 extrajudicial killings by police cover July to September 2026, not January to September.",
+   "Killings by self-defence groups: “many”, not “some”, of the victims had no verified link to a gang.",
+   "The 70% of the capital held by gangs is an estimate of mid-November 2026, not December.",
+   "The truce that lasted a few days was not the appeal of August; the ambush, not the truce, is what 400 Mawozo blames on Chen Mechan.",
+   "Added that, according to the UN, more than half of those killed or wounded by mid-September 2026 were hit during security operations.",
+   "Salvadoran troops: first landing on 22 October, six deaths by 15 December.",
+   "The contractors’ share of customs results had no source here; the text now says only that the contract covers customs.",
+   "“A handful of families” and “own the ports” replaced by what the source supports, few sellers in many markets; the Senate inquiry on PetroCaribe and the count of corruption rulings now have sources.",
+   "Precedents: the 2004 rebels were a gang turned front, former soldiers are cited apart; the attack on Kenscoff cites the page that gives 47 dead.",
+   "France: 49 abstentions added. Dominican dam on the Massacre River: approved in 2023, with no source that it is being built.",
+   "Economy: forecasts of December 2026 added for 2027 growth and for money sent home.",
+   "Chances lowered for the vote, the toll, the World Cup win, the French fund, exams in Creole, the river treaty, the palace, the Olympic medal, the abolition of the army, the earthquake and the bridges.",
+   "Two asides rewritten; the one on Noailles contradicted its own source on the price of metal."
+  ],
+  "unconfirmed": [
+   "Web searches were cut short by a limit, so events of late 2026 were checked on Wikipedia and on pages of Haitian newspapers opened directly; something from 2026 may be missing.",
+   "Civilian deaths in the operations since October are disputed: RNDDH recorded none by 30 November, ACLED identified at least 26 by 11 November, and the UN gives no breakdown of the 297 dead in Carrefour.",
+   "Counts differ by source: police 8,000 to 10,000, army 900 to 1,500, Salvadoran soldiers 2,000 to 2,500, Viv Ansanm 12,000 to 20,000.",
+   "The 3,000 agents of the BSAP are its own claim.",
+   "The entry on the Dominican Republic can cite only one page: its 10,000 soldiers at the border come from sources 2 and 11, and the 283,000 people sent back from source 34.",
+   "The aims given to gangs, to the BSAP and to political parties are read from what they do or say, not quoted from a programme.",
+   "Several articles of Le Nouvelliste show only their opening without an account; only that part is used.",
+   "The link check opens all 74 pages at once and between 28 and 58 time out, in varying sets; opened four at a time, with the same script identity, all 74 answered."
+  ]
+ }
+}

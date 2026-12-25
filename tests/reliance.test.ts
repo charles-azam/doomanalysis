@@ -1,8 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { nationalAccounts } from '../src/model/economy.ts'
+import { bilateralGoods, nationalAccounts } from '../src/model/economy.ts'
 import { concentration, netRatio, priorShare, type BackSeries } from '../src/model/reliance.ts'
-import { buyers } from '../src/data/atlas/product-routes.ts'
+import { buyers, economyBuyers, economyPurchases } from '../src/data/atlas/product-routes.ts'
 import { reliance } from '../src/data/atlas/reliance.ts'
 import { outputByCountry } from '../src/data/atlas/output.ts'
 
@@ -89,6 +89,29 @@ test('BACI history follows each current partner in both directions for the six r
     [10413705921, 48753303831],
   ])
 })
+test('Taiwan carries the trade BACI files under code 490, with the same flows seen from each partner', () => {
+  const books = nationalAccounts({ countries: ['TWN', 'CHN', 'S19'], buyers: economyBuyers() })
+  const goods = books.get('TWN')!
+  const sum = (key: 'sold' | 'bought') => goods.reduce((n, r) => n + r[key], 0)
+  assert.equal((sum('sold') / 1e9).toFixed(1), '526.1')
+  assert.equal((sum('bought') / 1e9).toFixed(1), '349.3')
+  assert.equal((goods.find((r) => r.code === '8542')!.sold / 1e9).toFixed(1), '220.8')
+  assert.deepEqual(books.get('S19'), [])
+  const pair = bilateralGoods({
+    country: 'CHN',
+    partner: 'TWN',
+    imports: economyPurchases('CHN')!,
+    foreign: economyPurchases('TWN')!,
+  })
+  assert.equal((pair.reduce((n, r) => n + r.bought, 0) / 1e9).toFixed(1), '104.6')
+  const { earlier } = reliance('TWN')
+  for (const side of ['imports', 'exports'] as const) {
+    const { rows, exposed } = concentration({ goods, side, earlier })
+    assert.ok(exposed > 0)
+    assert.equal(rows.length, Object.keys(earlier[side]).length)
+  }
+  assert.equal(economyPurchases('XKX'), null)
+})
 test('FAO balances preserve reported supply while power uses generation plus net imports', () => {
   const wheat = reliance('FRA').food.find((f) => f.code === '2511')!
   assert.deepEqual(wheat.series[2024], { production: 26607, imports: 3995, exports: 17863, supply: 16285 })
@@ -125,6 +148,25 @@ test('Output shares and ranks refer to the same product and country as the indus
       assert.ok(row.rank >= 1 && row.rank <= row.reporters)
     }
   }
+  const row = (id: string, label: string) => all[id].find((r) => r.label === label)!
+  const ranks = (label: string, ids: string[]) => ids.map((id) => row(id, label)?.rank)
+  assert.deepEqual(ranks('Iron ore', ['IRN', 'RUS', 'CAN', 'ZAF', 'UKR', 'USA', 'KAZ']), [5, 6, 7, 8, 9, 10, 11])
+  assert.deepEqual(ranks('Bauxite', ['GIN', 'IND', 'IDN', 'SAU', 'JAM', 'RUS']), [1, 5, 6, 7, 8, 9])
+  assert.equal(row('GIN', 'Bauxite').share!.toFixed(1), '33.2')
+  assert.match(row('UKR', 'Iron ore').source, /69837e43/)
+  assert.match(row('RUS', 'Iron ore').source, /6a849017/)
+  assert.deepEqual(ranks('Potash mining · K₂O', ['CAN', 'RUS', 'CHN', 'BLR']), [1, 2, 3, 4])
+  assert.equal(row('CHN', 'Potash mining · K₂O').value, 6.3)
+  assert.equal(row('CHN', 'Potash mining · K₂O').prior, undefined)
+  // An imputed output says so and shows no change, even when the earlier year was reported.
+  assert.ok(row('CHN', 'Nitrogen fertilizer · N').imputed)
+  for (const r of Object.values(all).flat()) if (r.imputed) assert.equal(r.prior, undefined)
+  assert.ok(row('RUS', 'Nitrogen fertilizer · N').prior)
+  assert.ok(
+    reliance('CHN')
+      .inputs.find((r) => r.code === 'k')!
+      .imputed!.includes(2024),
+  )
   assert.equal(all.CHN.find((r) => r.label === 'Crude steel')!.rank, 1)
   assert.equal(all.DEU.find((r) => r.label === 'Motor vehicles')!.rank, 7)
 })

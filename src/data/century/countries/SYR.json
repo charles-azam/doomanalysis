@@ -1,0 +1,2381 @@
+{
+ "iso3": "SYR",
+ "name": "Syria",
+ "asOf": "2026-12-23",
+ "summary": "Two years after the Assad government fell, Syria is run by the men who overthrew it. Sanctions are mostly gone, a hand-picked parliament has sat since July 2026, and the Kurdish-led forces of the north-east were beaten, then absorbed. Nearly four million refugees and displaced people have gone home. But a rival council governs the city of Suwayda, the coast has not recovered from the killings of 2025, Israel holds ground in the south and the Islamic State still kills. The argument to come is about who writes the permanent constitution, how much the provinces may decide and what a litre of diesel costs.",
+ "government": {
+  "system": "Transitional presidential republic without a prime minister, under an interim constitution; parliament two thirds indirectly elected, one third appointed by the president",
+  "since": 2025,
+  "lastElection": 2025,
+  "nextElection": 2029,
+  "everyYears": null,
+  "rules": "SYR:presidency"
+ },
+ "blocs": [
+  {
+   "actor": "SYR:presidency",
+   "share": 0.333,
+   "year": 2026,
+   "source": 1
+  },
+  {
+   "actor": "SYR:brotherhood",
+   "share": 0.119,
+   "year": 2026,
+   "source": 1
+  },
+  {
+   "actor": "SYR:knc",
+   "share": 0.029,
+   "year": 2026,
+   "source": 1
+  },
+  {
+   "actor": "SYR:pyd",
+   "share": 0.005,
+   "year": 2026,
+   "source": 1
+  }
+ ],
+ "actors": [
+  {
+   "id": "SYR:presidency",
+   "name": "Presidency of the Republic and its transitional government",
+   "short": "Presidency",
+   "kind": "institution",
+   "base": "The internationally recognised government in Damascus, led by men of the dissolved Hay’at Tahrir al-Sham, who governed Idlib until 2024. It says it speaks for all Syrians during a transition of five years.",
+   "aim": "Keep one centralised state, rebuild it with foreign money and decide the pace at which the transition ends.",
+   "status": "Headed by Ahmed al-Sharaa since January 2025, without a prime minister. It appoints ministers, governors and a third of parliament. Freed of most sanctions, it was taken off the US list of state sponsors of terrorism in August 2026. Ministers were changed in May, October, November and December 2026.",
+   "since": 2025,
+   "weight": 10,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    0,
+    16,
+    7,
+    33,
+    36
+   ]
+  },
+  {
+   "id": "SYR:army",
+   "name": "Syrian Arab Army (Ministry of Defence)",
+   "short": "Army",
+   "kind": "army",
+   "base": "The army rebuilt from December 2024 around former fighters of Hay’at Tahrir al-Sham and other opposition factions. The old army collapsed with the Assad government.",
+   "aim": "Be the only army in the country, from the coast to the Iraqi border, and take in every other force on its own terms.",
+   "status": "Took Raqqa, Deir ez-Zor and the oil fields in January 2026 and moved into the bases left by US troops. It is still absorbing brigades of the former Syrian Democratic Forces, and in November it confirmed sending soldiers to help defend Saudi Arabia against the Houthis. A UN inquiry and rights groups documented executions of civilians by its forces on the coast and in Suwayda in 2025.",
+   "since": 2024,
+   "weight": 8,
+   "arms": 5,
+   "size": {
+    "value": 100000,
+    "unit": "soldiers (estimate)",
+    "year": 2026,
+    "source": 13
+   },
+   "sources": [
+    13,
+    2,
+    7,
+    34
+   ]
+  },
+  {
+   "id": "SYR:interior",
+   "name": "Ministry of Interior and its Internal Security Forces",
+   "short": "Interior Ministry",
+   "kind": "institution",
+   "base": "The police and internal security of the new state, built on the security service of Idlib.",
+   "aim": "Hold the monopoly of policing, break Islamic State cells and the networks of the former government, and keep protest within bounds.",
+   "status": "In July 2026 its minister, Anas Khattab, was also put in charge of the National Security Bureau that oversees intelligence. Its men are the usual target of Islamic State attacks and face the National Guard along the Suwayda front.",
+   "since": 2025,
+   "weight": 8,
+   "arms": 4,
+   "size": null,
+   "sources": [
+    32,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "SYR:div84",
+   "name": "84th Division of the Syrian Army",
+   "short": "84th Division",
+   "kind": "army",
+   "base": "A division raised from foreign volunteers of the civil war: units of Uyghur, Central Asian, Caucasian and Arab fighters, with some Syrians.",
+   "aim": "Keep the place in Syria that its members won in the war, and not be handed over to the states they left.",
+   "status": "Formed in 2025 with the consent of Washington, which preferred it to defections towards the Islamic State. Placed under the direct eye of the presidency and stationed in the mountains of Latakia and along the Lebanese border. China has objected to it.",
+   "since": 2025,
+   "weight": 4,
+   "arms": 3,
+   "size": {
+    "value": 30000,
+    "unit": "fighters expected at full strength",
+    "year": 2025,
+    "source": 14
+   },
+   "sources": [
+    14
+   ]
+  },
+  {
+   "id": "SYR:factions",
+   "name": "Commands of the former Syrian National Army inside the new army",
+   "short": "Ex-SNA commands",
+   "kind": "armed group",
+   "base": "Factions of the north that Türkiye armed and paid during the war, such as the Hamza, Sultan Suleiman Shah and Sultan Murad divisions, now army units.",
+   "aim": "Keep their men, their commanders and their positions in the north within the new army.",
+   "status": "Dissolved on paper in 2025. Human Rights Watch reports that some of their commanders got influential posts despite past abuses, and that Türkiye still pays the wages of some factions. An MP from Afrin said in November 2026 that armed men from outside still kept residents from their homes and olive harvests.",
+   "since": 2017,
+   "weight": 4,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    9,
+    2,
+    1,
+    24,
+    34
+   ]
+  },
+  {
+   "id": "SYR:assembly",
+   "name": "Transitional People’s Assembly",
+   "short": "People’s Assembly",
+   "kind": "institution",
+   "base": "210 seats: two thirds picked by electoral bodies in the provinces, one third by the president. Four seats are empty, three of them for Suwayda.",
+   "aim": "Turn itself from a chamber of consultation into a real legislature before its thirty months run out.",
+   "status": "Sat for the first time on 12 July 2026. It abolished the Counter-Terrorism Court, wrote off taxes in areas that had left the old government’s hands, and called the energy minister to a hearing on fuel prices. It can question ministers but not dismiss them. Its first term ends in January 2029 unless renewed.",
+   "since": 2026,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 210,
+    "unit": "seats",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    1,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "SYR:brotherhood",
+   "name": "Muslim Brotherhood in Syria",
+   "short": "Muslim Brotherhood",
+   "kind": "party",
+   "base": "The old Sunni Islamist movement of the cities, decimated in the 1980s and long led from exile.",
+   "aim": "Return as a legal party and have a constituent assembly write a permanent constitution that the people vote on. It had proposed the text of 1950 for the time in between.",
+   "status": "Counted as the largest organised group in the Assembly, although no party is licensed and all members sit formally as independents. The law of 1980 that punishes membership with death is still on the books; members of the Assembly began collecting signatures to repeal it in September 2026.",
+   "since": 1945,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 25,
+    "unit": "of 210 seats",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    19,
+    1
+   ]
+  },
+  {
+   "id": "SYR:alliance",
+   "name": "Syrian National Democratic Alliance",
+   "short": "Democratic Alliance",
+   "kind": "movement",
+   "base": "Secular and liberal parties, currents and public figures.",
+   "aim": "A law on parties at once, a shorter parliamentary term and an end to a politics without parties.",
+   "status": "Founded in November 2025. It has no seats in its own name, and the Speaker of the Assembly has said that writing a law on parties is not on his list.",
+   "since": 2025,
+   "weight": 2,
+   "arms": 0,
+   "size": {
+    "value": 32,
+    "unit": "member parties, currents and figures",
+    "year": 2025,
+    "source": 1
+   },
+   "sources": [
+    1
+   ]
+  },
+  {
+   "id": "SYR:fuel-protests",
+   "name": "Fuel-price protest movement of September 2026",
+   "short": "Fuel protests",
+   "kind": "movement",
+   "base": "Minibus drivers, farmers and residents of Aleppo, Idlib, Daraa, Raqqa, Hasakah and Deir ez-Zor. It has no single leadership.",
+   "aim": "Cancel the rise in the price of diesel, petrol and gas, and make ministers answer for it.",
+   "status": "Blocked the Damascus–Aleppo motorway and convoys of oil tankers from 13 September 2026, in the widest protests since the fall of the Assad government, Idlib included. It won a three-tier price for diesel, not a cancellation, and had subsided by October.",
+   "since": 2026,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    10,
+    29
+   ]
+  },
+  {
+   "id": "SYR:national-guard",
+   "name": "National Guard (Suwayda)",
+   "short": "National Guard",
+   "kind": "armed group",
+   "base": "A merger of some forty Druze armed groups that follow Sheikh Hikmat al-Hijri. It claims to be the military institution of the Druze of Suwayda; other Druze groups reject it.",
+   "aim": "Keep the army and police of Damascus out of Suwayda.",
+   "status": "Holds the city of Suwayda and most of the province. Trades mortar and drone fire with government forces, went through a mutiny in its headquarters in June 2026, and stopped pupils from leaving to sit state exams. Jordan bombed drug and arms stores in its area in May; it denies trafficking.",
+   "since": 2025,
+   "weight": 6,
+   "arms": 3,
+   "size": {
+    "value": 12000,
+    "unit": "fighters (estimate)",
+    "year": 2025,
+    "source": 4
+   },
+   "sources": [
+    4,
+    6,
+    38,
+    5
+   ]
+  },
+  {
+   "id": "SYR:bashan",
+   "name": "Administrative Council of Jabal Bashan",
+   "short": "Jabal Bashan council",
+   "kind": "regional government",
+   "base": "The unrecognised administration of the area held by the National Guard, answerable to Sheikh Hikmat al-Hijri.",
+   "aim": "Self-rule for Suwayda, which some of its supporters want to turn into separation from Syria.",
+   "status": "Created on 7 April 2026 after residents protested against its predecessor over living conditions. More than fifteen local figures declined to join it. It has rejected the roadmap agreed by Jordan, Syria and the United States. Newspapers reported contacts with Damascus in August; no agreement followed.",
+   "since": 2026,
+   "weight": 5,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    5,
+    28,
+    12,
+    6
+   ]
+  },
+  {
+   "id": "SYR:dignity",
+   "name": "Men of Dignity",
+   "short": "Men of Dignity",
+   "kind": "armed group",
+   "base": "A Druze movement of Suwayda founded early in the civil war to spare local men conscription into Assad’s army.",
+   "aim": "Protect the province without handing it to one leader or to Damascus.",
+   "status": "Joined the National Guard in 2025 against its earlier line. Tension followed the kidnapping of its former leader in February 2026 and a quarrel over seized homes in the summer; by August it was unclear whether it still belonged.",
+   "since": 2013,
+   "weight": 3,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    21,
+    6
+   ]
+  },
+  {
+   "id": "SYR:tribes",
+   "name": "Syrian Council of Tribes and Clans",
+   "short": "Tribal council",
+   "kind": "community organisation",
+   "base": "Claims to speak for Arab tribes and clans of the east and north. Tribal fighters, not all under its orders, came to Suwayda from several provinces in 2025.",
+   "aim": "Weight for the tribes in the new state, and Arab control of the lands east of the Euphrates.",
+   "status": "Fought Druze factions in July 2025 before announcing its withdrawal. Tribal forces rose against the SDF in January 2026 and entered Raqqa ahead of the army.",
+   "since": 2018,
+   "weight": 5,
+   "arms": 2,
+   "size": {
+    "value": 150,
+    "unit": "clans and tribes at its founding",
+    "year": 2018,
+    "source": 20
+   },
+   "sources": [
+    20,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "SYR:pyd",
+   "name": "Democratic Union Party",
+   "short": "PYD",
+   "kind": "party",
+   "base": "The Kurdish left-wing party that led the self-administration of the north-east from the civil war until 2026.",
+   "aim": "Decentralisation, Kurdish rights in the permanent constitution and the return of displaced people to Afrin.",
+   "status": "Lost its administration, dissolved into the state in August 2026, and has one seat in parliament. Ilham Ahmad, who ran the administration’s foreign relations, was appointed to the Assembly in November.",
+   "since": 2003,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 1,
+    "unit": "of 210 seats",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    23,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "SYR:ex-sdf",
+   "name": "Brigades formed from the dissolved Syrian Democratic Forces, and the Women’s Protection Units",
+   "short": "Ex-SDF brigades and YPJ",
+   "kind": "armed group",
+   "base": "Fighters of the Kurdish-led force that beat the Islamic State with US support: three brigades in the army’s 60th Division, one from Kobani, and the all-women YPJ.",
+   "aim": "Stay together as units, at home and under commanders they trust.",
+   "status": "The SDF declared itself dissolved on 25 August 2026 and its commander, Mazloum Abdi, became an adviser to the president. The defence ministry refuses the YPJ, which has been talking with the interior ministry instead, and Arab units loyal to the SDF were left out of the merger. The Kobani brigade finished its retraining in October.",
+   "since": 2026,
+   "weight": 5,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    3,
+    2,
+    29
+   ]
+  },
+  {
+   "id": "SYR:knc",
+   "name": "Kurdish National Council in Syria",
+   "short": "ENKS",
+   "kind": "party",
+   "base": "Kurdish parties close to the Kurdistan Democratic Party of Iraq, rivals of the PYD.",
+   "aim": "Kurdish rights in the constitution, won by negotiation with Damascus.",
+   "status": "Its parties hold six of the Assembly’s 210 seats. One of its jurists there says Kurds are too few in the chamber to win anything by voting and must rely on understandings.",
+   "since": 2011,
+   "weight": 3,
+   "arms": 1,
+   "size": {
+    "value": 6,
+    "unit": "of 210 seats",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    22,
+    1
+   ]
+  },
+  {
+   "id": "SYR:alawite-council",
+   "name": "Supreme Alawite Islamic Council in Syria and the Diaspora",
+   "short": "Alawite council",
+   "kind": "religious body",
+   "base": "Claims to speak for Alawites of the coast and of Homs. A rival Alawite council exists, and Alawites also sit in the government.",
+   "aim": "Protection by foreign guarantee and a federal or decentralised Syria.",
+   "status": "Led by Sheikh Ghazal Ghazal. It called strikes and sit-ins in 2025; security forces fired on some of the crowds. It says it stands for peaceful protest.",
+   "since": 2025,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    11,
+    12,
+    9
+   ]
+  },
+  {
+   "id": "SYR:coast-insurgents",
+   "name": "Saraya al-Jawad, the Syrian Popular Resistance and allied insurgents",
+   "short": "Coast insurgents",
+   "kind": "armed group",
+   "base": "Small armed groups of officers and soldiers of the former government in the mountains of Latakia, Tartus, Homs and Hama.",
+   "aim": "Wear down the new authorities on the coast; some say openly that they want the old order back.",
+   "status": "Launched the attacks of March 2025 and have been broken into cells since. The leader of Saraya al-Jawad was killed in a raid in February 2026.",
+   "since": 2024,
+   "weight": 2,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    9,
+    8
+   ]
+  },
+  {
+   "id": "SYR:islamic-state",
+   "name": "Islamic State, Syria Province",
+   "short": "Islamic State",
+   "kind": "armed group",
+   "base": "What is left of the organisation that ruled Raqqa: cells in the Euphrates valley, the desert, Aleppo and around Damascus.",
+   "aim": "Bring down a government it calls apostate and set communities against one another.",
+   "status": "Its attacks worldwide are at their lowest in years, but it still kills soldiers and policemen almost every month. The state blames it for the Damascus bombings of July 2026. Its military chief in Syria was captured in August 2026; suicide attackers struck in Hasakah in November.",
+   "since": 2013,
+   "weight": 2,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    17,
+    8,
+    32
+   ]
+  },
+  {
+   "id": "SYR:ansar",
+   "name": "Saraya Ansar al-Sunnah",
+   "short": "Ansar al-Sunnah",
+   "kind": "armed group",
+   "base": "A Sunni extremist group founded by a man who left Hay’at Tahrir al-Sham because he found it too lenient.",
+   "aim": "An Islamic state without Alawites, Shia, Druze or Christians.",
+   "status": "Claimed killings of Alawites in 2025, the bombing of a Damascus church, which the state attributes to the Islamic State, and that of a mosque in an Alawite quarter of Homs in December 2025. A UN report says Islamic State operatives used its name, with its support, in plots against the president and two ministers.",
+   "since": 2025,
+   "weight": 1,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    18,
+    26
+   ]
+  },
+  {
+   "id": "SYR:orthodox",
+   "name": "Greek Orthodox Patriarchate of Antioch",
+   "short": "Orthodox Church",
+   "kind": "religious body",
+   "base": "The largest church of Syria, seated in Damascus since 1342, with faithful in Lebanon and abroad.",
+   "aim": "Safety for its parishes, equal citizenship and a reason for young Christians to stay.",
+   "status": "Lost worshippers to a suicide bomber in Damascus in June 2025. In November 2026 three patriarchs protested together against kidnappings and attacks. A Christian academic is second deputy speaker of parliament.",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    26,
+    7,
+    1,
+    27
+   ]
+  },
+  {
+   "id": "SYR:idf",
+   "name": "Israel Defense Forces in southern Syria",
+   "short": "Israeli army",
+   "kind": "foreign force",
+   "base": "The army of Israel, which has annexed most of the Golan Heights and moved beyond the 1974 line in December 2024.",
+   "aim": "A security zone up to the Yarmouk, no Turkish or Iranian-backed forces near it, and a say in what happens to Suwayda.",
+   "status": "Holds eleven positions on the Syrian side, eight of them in the UN zone, and the Syrian slope of Mount Hermon. The UN counted about 280 incursions in September 2026. A shell killed four Nepalese peacekeepers on 16 December; artillery fire was halted pending an inquiry.",
+   "since": 2024,
+   "weight": 6,
+   "arms": 5,
+   "size": {
+    "value": 11,
+    "unit": "positions on the Syrian side",
+    "year": 2026,
+    "source": 30
+   },
+   "sources": [
+    30,
+    35,
+    28,
+    7
+   ]
+  },
+  {
+   "id": "SYR:turkish-forces",
+   "name": "Turkish Armed Forces in northern Syria",
+   "short": "Turkish army",
+   "kind": "foreign force",
+   "base": "The army of Türkiye, the main outside sponsor of the new government.",
+   "aim": "No Kurdish autonomy on its border, a friendly army in Damascus and a road to the Gulf.",
+   "status": "Handed the zones it had held since 2016 to Damascus by January 2026 but keeps bases there, and supplies the new army with arms and drones. Israel bombed Abu al-Duhur air base in August 2026, saying Türkiye was about to deploy troops to it.",
+   "since": 2016,
+   "weight": 5,
+   "arms": 4,
+   "size": null,
+   "sources": [
+    24,
+    7,
+    25,
+    39
+   ]
+  },
+  {
+   "id": "SYR:russian-forces",
+   "name": "Russian forces at Khmeimim and Tartus",
+   "short": "Russian forces",
+   "kind": "foreign force",
+   "base": "What remains of the force that fought for the Assad government from 2015: an air base near Latakia and a naval facility at Tartus.",
+   "aim": "Keep a foothold on the Mediterranean and a staging post for Africa, under whoever governs in Damascus.",
+   "status": "A memorandum of 9 August 2026 gives the civilian airport and a commercial berth back to Syria and turns the bases into joint training centres. A Syrian source said some Russian forces would stay. Bashar al-Assad lives in Russia, which granted him asylum.",
+   "since": 2015,
+   "weight": 2,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    50,
+    51
+   ]
+  },
+  {
+   "id": "SYR:justice",
+   "name": "National Commission for Transitional Justice",
+   "short": "Justice commission",
+   "kind": "institution",
+   "base": "Set up by presidential decree in May 2025, beside a commission for the missing.",
+   "aim": "Prepare the law and the files with which the crimes of the Assad decades will be judged.",
+   "status": "Its mandate covers only the crimes of the former government, a limit that rights groups criticise and legislators debate; its bill reached the Assembly by November 2026. Trials began in April 2026, and in August a Damascus court sentenced Bashar al-Assad to death in his absence.",
+   "since": 2025,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    1,
+    34,
+    35,
+    7
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "SYR:suwayda",
+   "title": "Suwayda: one state, or a mountain that governs itself",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "The government and allied tribal fighters",
+     "actors": [
+      "SYR:presidency",
+      "SYR:army",
+      "SYR:interior",
+      "SYR:tribes"
+     ]
+    },
+    {
+     "name": "The council of Jabal Bashan and the National Guard",
+     "actors": [
+      "SYR:bashan",
+      "SYR:national-guard"
+     ]
+    },
+    {
+     "name": "Druze groups that want neither rule by one sheikh nor by force",
+     "actors": [
+      "SYR:dignity"
+     ]
+    }
+   ],
+   "about": "In July 2025 fighting between Druze factions and Bedouin tribes drew in government troops, then Israeli jets. UN experts counted about 1,000 dead, at least 539 of them Druze civilians, and more than 33 burned villages. Since then an administration loyal to Sheikh Hikmat al-Hijri has run the city of Suwayda, while Damascus holds the villages to the west and names its own governor. The roadmap of September 2025 is stalled. The two lines still fire at each other, though far fewer people died in 2026. Analysts say the sheikh’s support is not universal and grows whenever the Druze feel under attack.",
+   "regions": [
+    "Suwayda",
+    "Daraa",
+    "Jaramana and Sahnaya in Rif Dimashq"
+   ],
+   "local": true,
+   "since": 2025,
+   "rung": 4,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "Israel",
+     "iso3": "ISR",
+     "side": 1,
+     "how": "Bombed government forces in July 2025 and again in March 2026, saying it was protecting the Druze.",
+     "source": 6
+    },
+    {
+     "who": "Jordan",
+     "iso3": "JOR",
+     "side": 0,
+     "how": "Bombed drug and arms stores in the National Guard’s area in May 2026, and signed the roadmap with Damascus and Washington.",
+     "source": 38
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1925,
+     "what": "Sultan al-Atrash started from the Druze Mountain a revolt against French rule that spread to the whole country.",
+     "source": 27
+    },
+    {
+     "year": 2025,
+     "what": "Mass killings in July, a ceasefire, then the merger of some forty Druze groups into the National Guard.",
+     "source": 6
+    },
+    {
+     "year": 2025,
+     "what": "The Guard announced that it had foiled a coup in Suwayda; two sheikhs it had arrested were found dead.",
+     "source": 6
+    },
+    {
+     "year": 2026,
+     "what": "Sheikh al-Hijri dissolved the local legal committee and set up the council of Jabal Bashan.",
+     "source": 5
+    }
+   ],
+   "triggers": [
+    "An army offensive on the city or a new massacre in a mixed village",
+    "Israeli strikes on government columns",
+    "A declaration of independence by the council",
+    "A second mutiny inside the National Guard",
+    "Exams, wages or flour stopped at the Umm al-Zaytoun checkpoint"
+   ],
+   "restraints": [
+    "Israel’s air force over any government offensive",
+    "Mediation by Jordan and the United States, and a new Israeli government that Damascus hopes to deal with",
+    "Dependence of the province on Damascus for salaries, fuel and diplomas",
+    "Quarrels among Druze groups themselves"
+   ],
+   "settlement": "A police force recruited locally, trials for the killings of July 2025, an elected provincial council and the return of the displaced on both sides, under the roadmap of 2025.",
+   "rupture": "A government assault that Israel answers from the air, or a separate authority that hardens behind an Israeli corridor.",
+   "share": 0.25,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.35,
+      "repress": 0.2,
+      "fight": 0.2,
+      "campaign": 0.15,
+      "settle": 0.1
+     },
+     "high": {
+      "fight": 0.5,
+      "repress": 0.25,
+      "arm": 0.1,
+      "bargain": 0.15
+     },
+     "because": "It sent troops in July 2025 and pulled back under Israeli bombing; since then it combines a roadmap, checkpoints and occasional mortar and drone fire."
+    },
+    {
+     "side": 1,
+     "low": {
+      "arm": 0.3,
+      "campaign": 0.25,
+      "fight": 0.2,
+      "repress": 0.15,
+      "bargain": 0.1
+     },
+     "high": {
+      "fight": 0.5,
+      "arm": 0.25,
+      "split": 0.15,
+      "repress": 0.1
+     },
+     "because": "It rejected the roadmap, answered every advance with fire, arrested critics and had two factions fight each other in May 2026."
+    },
+    {
+     "side": 2,
+     "low": {
+      "bargain": 0.45,
+      "campaign": 0.25,
+      "arm": 0.15,
+      "split": 0.15
+     },
+     "high": {
+      "split": 0.35,
+      "arm": 0.25,
+      "bargain": 0.2,
+      "fight": 0.2
+     },
+     "because": "It joined the Guard in 2025, then put its men on alert against it when its former leader was kidnapped, and stepped back once he was freed."
+    }
+   ],
+   "sources": [
+    6,
+    34,
+    28,
+    29,
+    5,
+    53,
+    52
+   ]
+  },
+  {
+   "id": "SYR:coast",
+   "title": "The coast after Assad: security forces, federalists and insurgents",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "The state’s security forces",
+     "actors": [
+      "SYR:presidency",
+      "SYR:interior",
+      "SYR:army"
+     ]
+    },
+    {
+     "name": "The Supreme Alawite Islamic Council and its federalist allies",
+     "actors": [
+      "SYR:alawite-council"
+     ]
+    },
+    {
+     "name": "Insurgents tied to the former government",
+     "actors": [
+      "SYR:coast-insurgents"
+     ]
+    }
+   ],
+   "about": "The Assad family, which came from the coast, ruled for half a century. In March 2025 insurgents attacked government posts there, and government and allied fighters answered with killings in Alawite towns: Human Rights Watch puts the dead at 1,400 or more. Sectarian murders and kidnappings go on in Homs, Hama and the coast, and a mosque was bombed in an Alawite quarter of Homs in December 2025. The council asks for federalism and foreign protection. Damascus hears partition.",
+   "regions": [
+    "Latakia",
+    "Tartus",
+    "Homs",
+    "Western Hama"
+   ],
+   "local": true,
+   "since": 2024,
+   "rung": 3,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "Hezbollah",
+     "iso3": "LBN",
+     "side": 2,
+     "how": "Clashed with Syrian forces on the Lebanese border in 2025; Damascus accuses it of running cells in Syria, which it denies.",
+     "source": 9
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1982,
+     "what": "The Assad government crushed the Muslim Brotherhood’s uprising in Hama; estimates of the dead run from 2,000 to 40,000.",
+     "source": 27
+    },
+    {
+     "year": 2025,
+     "what": "Insurgent attacks on 6 March were followed by days of killings of Alawite civilians.",
+     "source": 34
+    },
+    {
+     "year": 2025,
+     "what": "A bomb in an Alawite mosque in Homs killed at least eight people in December; Saraya Ansar al-Sunnah claimed it.",
+     "source": 9
+    },
+    {
+     "year": 2025,
+     "what": "Security forces fired on a rally for federalism in Latakia in December: three protesters and one officer died and dozens were wounded.",
+     "source": 9
+    },
+    {
+     "year": 2026,
+     "what": "The leader of Saraya al-Jawad and four others were killed in a government raid in February.",
+     "source": 8
+    }
+   ],
+   "triggers": [
+    "A deadly ambush of security forces",
+    "The bombing of a mosque or shrine",
+    "Mass dismissals or evictions",
+    "An amnesty for those who took part in the killings of 2025"
+   ],
+   "restraints": [
+    "The insurgents are few, watched and without a state behind them",
+    "The government needs foreign investors and calm ports",
+    "The memory of March 2025 on every side"
+   ],
+   "settlement": "Trials for the killings of 2025 as well as those of the Assad years, local police recruited in the towns, and elected councils with real budgets.",
+   "rupture": "A second round of massacres that empties mixed neighbourhoods and turns the mountains into a refuge for an insurgency.",
+   "share": 0.18,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.4,
+      "bargain": 0.3,
+      "campaign": 0.2,
+      "settle": 0.1
+     },
+     "high": {
+      "repress": 0.5,
+      "fight": 0.35,
+      "bargain": 0.15
+     },
+     "because": "It named an inquiry and began a few trials after March 2025, but fired on demonstrators and still raids villages in search of former officers."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.45,
+      "protest": 0.35,
+      "bargain": 0.2
+     },
+     "high": {
+      "protest": 0.55,
+      "campaign": 0.35,
+      "split": 0.1
+     },
+     "because": "It has called sit-ins and a general strike on the anniversary of Assad’s fall, and asked for foreign protection, without calling for arms."
+    },
+    {
+     "side": 2,
+     "low": {
+      "arm": 0.45,
+      "fight": 0.35,
+      "split": 0.2
+     },
+     "high": {
+      "fight": 0.65,
+      "arm": 0.25,
+      "split": 0.1
+     },
+     "because": "They attacked in force in March 2025, went quiet by the summer, then returned to ambushes."
+    }
+   ],
+   "sources": [
+    9,
+    34,
+    12,
+    11,
+    8,
+    18
+   ]
+  },
+  {
+   "id": "SYR:northeast",
+   "title": "The north-east: absorbed by the state, or its partner",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "The government, the army and allied tribal forces",
+     "actors": [
+      "SYR:presidency",
+      "SYR:army",
+      "SYR:interior",
+      "SYR:tribes"
+     ]
+    },
+    {
+     "name": "Kurdish parties and the former SDF",
+     "actors": [
+      "SYR:pyd",
+      "SYR:ex-sdf",
+      "SYR:knc"
+     ]
+    }
+   ],
+   "about": "In January 2026 the army and Arab tribal forces took Raqqa, Deir ez-Zor and the oil fields from the Kurdish-led SDF; a monitor counted about 1,000 fighters killed, and each side was accused of executing prisoners. The agreement at the end of that month spared Hasakah, Qamishli and Kobani an assault. The self-administration and the SDF dissolved in August. Stateless Kurds can have papers and Kurdish is a national language. Still open are who commands the brigades, the fate of the women’s units, Kurdish in schools, homes in Afrin and what the constitution will say.",
+   "regions": [
+    "Hasakah",
+    "Qamishli",
+    "Kobani",
+    "Afrin",
+    "Raqqa",
+    "Deir ez-Zor"
+   ],
+   "since": 1962,
+   "rung": 3,
+   "trend": "easing",
+   "backers": [
+    {
+     "who": "Türkiye",
+     "iso3": "TUR",
+     "side": 0,
+     "how": "Offered military help against the SDF and demanded that it disarm.",
+     "source": 2
+    },
+    {
+     "who": "Kurdistan Democratic Party of Iraq",
+     "iso3": "IRQ",
+     "side": 1,
+     "how": "Sponsor of the Kurdish National Council since its founding in Erbil.",
+     "source": 22
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1962,
+     "what": "A census in Hasakah left many Kurds stateless; its effects were annulled in January 2026.",
+     "source": 2
+    },
+    {
+     "year": 2015,
+     "what": "The SDF was founded and went on to hold most of the land east of the Euphrates.",
+     "source": 3
+    },
+    {
+     "year": 2026,
+     "what": "Three weeks of war in January, two broken ceasefires, then an agreement on integration.",
+     "source": 2
+    },
+    {
+     "year": 2026,
+     "what": "Clashes between Arab and Kurdish groups in Qamishli killed one person on 8 December.",
+     "source": 28
+    }
+   ],
+   "triggers": [
+    "Breaking up the former SDF brigades or replacing their commanders",
+    "A constitution that leaves Kurdish rights out",
+    "Revenge killings between tribal and Kurdish fighters",
+    "A collapse of the peace talks between Türkiye and the PKK"
+   ],
+   "restraints": [
+    "The agreement gave both sides posts and salaries",
+    "US troops are gone, and with them the SDF’s shield",
+    "Kurdish leaders now sit in parliament and at the presidency",
+    "Shared fatigue after January 2026"
+   ],
+   "settlement": "Kurdish rights and local councils written into the permanent constitution, brigades that serve at home, and the return of Afrin’s displaced to their houses.",
+   "rupture": "The brigades leave the army with their weapons, and Türkiye enters on the side of Damascus.",
+   "share": 0.18,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.45,
+      "settle": 0.2,
+      "campaign": 0.2,
+      "repress": 0.15
+     },
+     "high": {
+      "fight": 0.4,
+      "repress": 0.3,
+      "bargain": 0.3
+     },
+     "because": "It launched an offensive when the deadline for the merger passed, then stopped at the edge of the Kurdish cities and signed."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.3,
+      "settle": 0.2
+     },
+     "high": {
+      "bargain": 0.3,
+      "protest": 0.25,
+      "arm": 0.2,
+      "fight": 0.15,
+      "split": 0.1
+     },
+     "because": "The SDF withdrew from Raqqa and Deir ez-Zor rather than fight on, and dissolved itself in exchange for posts; it had fought hard for Kobani and Hasakah."
+    }
+   ],
+   "sources": [
+    2,
+    3,
+    1,
+    28,
+    8
+   ]
+  },
+  {
+   "id": "SYR:jihadists",
+   "title": "The new state against the jihadists who call it a traitor",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The presidency, the interior ministry and the army",
+     "actors": [
+      "SYR:presidency",
+      "SYR:interior",
+      "SYR:army"
+     ]
+    },
+    {
+     "name": "The Islamic State and Saraya Ansar al-Sunnah",
+     "actors": [
+      "SYR:islamic-state",
+      "SYR:ansar"
+     ]
+    }
+   ],
+   "about": "The men who govern Syria once belonged to the same world as those who now try to kill them. Damascus joined the coalition against the Islamic State in November 2025. The group lost its prisoners’ camps to evacuation and its chiefs to raids and US strikes, but some detainees escaped when the SDF withdrew. It aims at policemen, soldiers, clerics and minorities.",
+   "regions": [
+    "Deir ez-Zor",
+    "Raqqa",
+    "Hasakah",
+    "Aleppo",
+    "Rif Dimashq",
+    "Daraa"
+   ],
+   "since": 2013,
+   "rung": 4,
+   "trend": "easing",
+   "backers": [
+    {
+     "who": "United States and the Global Coalition",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Air strikes on Islamic State leaders in 2026 and, since December, eligibility for US military aid.",
+     "source": 7
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2025,
+     "what": "A suicide bomber killed 30 people at Mass in the Mar Elias church in Damascus.",
+     "source": 26
+    },
+    {
+     "year": 2026,
+     "what": "Islamic State detainees escaped from the prison of al-Shaddadah during the January fighting: about 120 by the government’s count, 200 by an American one, 1,500 by the SDF’s.",
+     "source": 2
+    },
+    {
+     "year": 2026,
+     "what": "Bombs in Damascus in July killed at least ten people; the state blamed an Islamic State cell.",
+     "source": 32
+    },
+    {
+     "year": 2026,
+     "what": "Four attackers struck a security headquarters in Hasakah in November and killed two officers.",
+     "source": 7
+    }
+   ],
+   "triggers": [
+    "The killing of a senior official",
+    "A prison break",
+    "A peace treaty with Israel",
+    "The expulsion of foreign fighters from the army"
+   ],
+   "restraints": [
+    "Fighters who won the war have salaries and rank to lose",
+    "US, Turkish and Iraqi intelligence now work with Damascus",
+    "The Islamic State is at its weakest in years"
+   ],
+   "settlement": "None is offered: the cells are worn down by policing, by courts that hold up and by reintegration of families from the camps.",
+   "rupture": "The assassination of the leadership opens a war of succession among the factions that made the new army.",
+   "share": 0.14,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.65,
+      "campaign": 0.15,
+      "arm": 0.2
+     },
+     "high": {
+      "repress": 0.55,
+      "fight": 0.35,
+      "arm": 0.1
+     },
+     "because": "It announces the arrest of a cell almost every month and has worked with Turkish and US services since 2025."
+    },
+    {
+     "side": 1,
+     "low": {
+      "fight": 0.6,
+      "arm": 0.3,
+      "split": 0.1
+     },
+     "high": {
+      "fight": 0.75,
+      "arm": 0.2,
+      "split": 0.05
+     },
+     "because": "Shootings at checkpoints and roadside bombs every month in 2026, with suicide attacks in Raqqa, Hasakah and Aleppo and planted bombs in Damascus."
+    }
+   ],
+   "sources": [
+    17,
+    8,
+    32,
+    18,
+    7,
+    2,
+    26
+   ]
+  },
+  {
+   "id": "SYR:one-office",
+   "title": "Who ends the transition: the palace, the parties or the street",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The presidency",
+     "actors": [
+      "SYR:presidency"
+     ]
+    },
+    {
+     "name": "Parties that ask for a constituent assembly and a law on parties",
+     "actors": [
+      "SYR:alliance",
+      "SYR:brotherhood"
+     ]
+    },
+    {
+     "name": "The price protesters",
+     "actors": [
+      "SYR:fuel-protests"
+     ]
+    }
+   ],
+   "about": "The interim constitution gives the president the ministers, a third of parliament, the body that picked the rest, and the top judges. A permanent text and elections are promised within five years, yet the Speaker says that drafting it, or a law on parties, is not the Assembly’s task. Parties exist without being legal. In September 2026 a rise in fuel prices filled the roads, in Idlib too, where this leadership began; by October they had emptied again.",
+   "regions": [
+    "Damascus",
+    "Aleppo",
+    "Idlib",
+    "Homs",
+    "Daraa",
+    "Deir ez-Zor"
+   ],
+   "since": 2025,
+   "rung": 2,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1963,
+     "what": "The Baath took power in a coup and kept it for six decades.",
+     "source": 27
+    },
+    {
+     "year": 2011,
+     "what": "Protest met with force became a war that killed more than 580,000 people.",
+     "source": 35
+    },
+    {
+     "year": 2026,
+     "what": "The president replaced his brother at the head of the palace staff after complaints of nepotism.",
+     "source": 33
+    },
+    {
+     "year": 2026,
+     "what": "Fuel protests blocked the Damascus–Aleppo motorway and brought the energy minister to a hearing in the Assembly.",
+     "source": 10
+    }
+   ],
+   "triggers": [
+    "A postponed election or a longer transition",
+    "A new rise in the price of diesel or bread",
+    "A ruling circle of relatives and former companions seen as enriching itself",
+    "The arrest of a well-known critic"
+   ],
+   "restraints": [
+    "Fear of another war",
+    "Hope placed in returning investors and lifted sanctions",
+    "Weak parties without licences or newspapers",
+    "A public that still credits the government with ending Assad’s rule"
+   ],
+   "settlement": "A constituent assembly, a law on parties, an independent electoral commission and a date for a presidential vote with more than one real candidate.",
+   "rupture": "The transition is prolonged by decree, protest is met with fire, and the provinces stop obeying one after another.",
+   "share": 0.12,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.35,
+      "campaign": 0.4,
+      "repress": 0.15,
+      "settle": 0.1
+     },
+     "high": {
+      "repress": 0.45,
+      "bargain": 0.4,
+      "campaign": 0.15
+     },
+     "because": "It reshuffled ministers after criticism and cut some fuel prices after the protests, without giving up any of its powers of appointment."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.55,
+      "bargain": 0.35,
+      "split": 0.1
+     },
+     "high": {
+      "campaign": 0.4,
+      "protest": 0.35,
+      "split": 0.15,
+      "bargain": 0.1
+     },
+     "because": "They have issued programmes, coalitions and appeals; none has yet called its supporters into the street."
+    },
+    {
+     "side": 2,
+     "low": {
+      "protest": 0.6,
+      "bargain": 0.4
+     },
+     "high": {
+      "protest": 0.85,
+      "bargain": 0.1,
+      "fight": 0.05
+     },
+     "because": "Drivers and residents blocked the M5 and M4 and went on strike in September 2026 until the prices were tiered."
+    }
+   ],
+   "sources": [
+    16,
+    1,
+    10,
+    15,
+    29,
+    33
+   ]
+  },
+  {
+   "id": "SYR:one-army",
+   "title": "One army out of many: whose officers, whose men",
+   "kind": "military",
+   "sides": [
+    {
+     "name": "The presidency, the defence ministry and the interior ministry",
+     "actors": [
+      "SYR:presidency",
+      "SYR:army",
+      "SYR:interior"
+     ]
+    },
+    {
+     "name": "Commanders of absorbed factions and foreign units",
+     "actors": [
+      "SYR:factions",
+      "SYR:div84"
+     ]
+    }
+   ],
+   "about": "The new army was assembled from factions that had fought one another, mostly around former fighters of Hay’at Tahrir al-Sham. Commanders kept their men, some units answer to former patrons, and one division consists mostly of foreign volunteers. The top of the state comes from a single faction. In July 2026 it put police and intelligence under one minister, while discipline, pay and past abuses remain unsettled.",
+   "regions": [
+    "Latakia",
+    "Northern Aleppo",
+    "Afrin",
+    "Damascus"
+   ],
+   "since": 2025,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "Türkiye",
+     "iso3": "TUR",
+     "side": 1,
+     "how": "Armed the northern factions for years, still pays the wages of some, and keeps bases where they are stationed, while it also supplies the army itself.",
+     "source": 34
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1949,
+     "what": "The chief of staff seized power in the first of a series of coups that lasted until 1970.",
+     "source": 13
+    },
+    {
+     "year": 1970,
+     "what": "Hafez al-Assad, then an officer, took over from fellow officers of the Baath.",
+     "source": 27
+    },
+    {
+     "year": 2025,
+     "what": "The interior minister said that a coup by officers of the old army had been stopped.",
+     "source": 0
+    }
+   ],
+   "triggers": [
+    "An order to disband or deport foreign fighters",
+    "Unpaid wages",
+    "Peace with Israel signed without the commanders",
+    "The sudden death or removal of the president"
+   ],
+   "restraints": [
+    "Commanders have rank, pay and immunity as long as the state holds",
+    "Intelligence concentrated in loyal hands",
+    "Türkiye, the Gulf states and Washington all back the same government"
+   ],
+   "settlement": "Mixed units under officers appointed on merit, one payroll, military courts that judge abuses, and citizenship or departure for foreign fighters.",
+   "rupture": "A faction refuses an order and barracks in the north and on the coast choose sides.",
+   "share": 0.09,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.5,
+      "settle": 0.15,
+      "campaign": 0.15,
+      "repress": 0.2
+     },
+     "high": {
+      "repress": 0.5,
+      "bargain": 0.3,
+      "fight": 0.2
+     },
+     "because": "It has bought unity with ranks and commands, placed the foreign division under its own supervision, and concentrated intelligence in one ministry."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.6,
+      "arm": 0.25,
+      "split": 0.15
+     },
+     "high": {
+      "split": 0.45,
+      "arm": 0.25,
+      "fight": 0.2,
+      "bargain": 0.1
+     },
+     "because": "They accepted dissolution on paper while keeping commanders and ground; rival northern factions had a long habit of splitting and fighting among themselves."
+    }
+   ],
+   "sources": [
+    13,
+    14,
+    32,
+    2,
+    0,
+    34,
+    24
+   ]
+  },
+  {
+   "id": "SYR:whose-law",
+   "title": "Whose law: Islamic legislation and equal citizenship",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "The presidency’s religious office and the defence ministry",
+     "actors": [
+      "SYR:presidency",
+      "SYR:army"
+     ]
+    },
+    {
+     "name": "Churches, secular parties and the women’s units",
+     "actors": [
+      "SYR:orthodox",
+      "SYR:alliance",
+      "SYR:ex-sdf"
+     ]
+    }
+   ],
+   "about": "The interim constitution makes Islamic jurisprudence the main source of law, requires a Muslim president and promises freedom of belief. How far each half goes is decided case by case: the defence minister calls women soldiers contrary to Islam, 22 of 210 legislators are women, and Christian towns protest against kidnappings. A committee of the Assembly is studying a bill on public morals. The permanent constitution will have to choose its words.",
+   "regions": [
+    "Damascus",
+    "Aleppo",
+    "Wadi al-Nasara and al-Suqaylabiyah",
+    "Hasakah"
+   ],
+   "since": 2025,
+   "rung": 2,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1860,
+     "what": "Mobs destroyed the Christian quarter of Damascus and its churches.",
+     "source": 26
+    },
+    {
+     "year": 1973,
+     "what": "A constitution that did not require a Muslim president set off fierce demonstrations in Hama, Homs and Aleppo.",
+     "source": 27
+    },
+    {
+     "year": 2026,
+     "what": "Residents of al-Suqaylabiyah held a candlelit protest for security after a joint statement by three patriarchs.",
+     "source": 7
+    }
+   ],
+   "triggers": [
+    "The wording of the permanent constitution on religion",
+    "A law on public morals, personal status or dress",
+    "Another attack on a church",
+    "An unpunished kidnapping"
+   ],
+   "restraints": [
+    "Dependence on European and American goodwill",
+    "A long habit of living side by side in the cities",
+    "Christians and women in visible posts"
+   ],
+   "settlement": "A constitution that keeps the reference to Islam and gives every citizen the same rights before the same courts, with enforcement.",
+   "rupture": "Emigration does quietly what no decree would admit to: the oldest parishes close one by one.",
+   "share": 0.04,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.45,
+      "bargain": 0.45,
+      "repress": 0.1
+     },
+     "high": {
+      "campaign": 0.4,
+      "repress": 0.3,
+      "bargain": 0.3
+     },
+     "because": "It appoints Christians and women to high posts, and leaves the religious clauses and the ban on women soldiers in place."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.35,
+      "protest": 0.15
+     },
+     "high": {
+      "protest": 0.5,
+      "campaign": 0.4,
+      "bargain": 0.1
+     },
+     "because": "The patriarchs issue statements and residents hold vigils; the women’s units chose to negotiate with another ministry."
+    }
+   ],
+   "sources": [
+    16,
+    3,
+    1,
+    7
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "ISR",
+   "about": "Israel annexed most of the Golan Heights and has held ground beyond the 1974 line since December 2024, with raids, strikes and arrests. The two sides talk through Washington about a security agreement. A new Israeli government took office in December 2026; days later an Israeli shell killed four UN peacekeepers.",
+   "rung": 4,
+   "trend": "steady",
+   "source": 30
+  },
+  {
+   "iso3": "LBN",
+   "fighter": "LBN:hezbollah",
+   "about": "Relations between the two governments have improved, with talks on prisoners and railways. Damascus accuses Hezbollah of smuggling rockets and running cells in Syria, which it denies.",
+   "rung": 3,
+   "trend": "easing",
+   "source": 7
+  },
+  {
+   "iso3": "IRN",
+   "about": "Once the Assad government’s closest regional ally; relations have been frozen since its fall. Missile debris fell on Syria during the Iran war of 2026, and groups close to Tehran have targeted Syrian positions; Damascus declared itself neutral.",
+   "rung": 2,
+   "trend": "steady",
+   "source": 37
+  },
+  {
+   "iso3": "JOR",
+   "about": "Jordan bombed drug and arms stores in Suwayda in May 2026 and targets in Daraa in October, killing civilians. Syria closed the Nasib crossing afterwards; a joint committee is investigating.",
+   "rung": 3,
+   "trend": "steady",
+   "source": 7
+  },
+  {
+   "iso3": "TUR",
+   "about": "The government’s closest partner, yet Turkish bases remain in the north, and no treaty settles how much Euphrates water Türkiye must let through.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 24
+  },
+  {
+   "iso3": "IRQ",
+   "fighter": "IRQ:kataib",
+   "about": "Weapons still cross the border towards Lebanon and Iraqi armed factions distrust the new government. The crossings have reopened and the Iraqi prime minister visited Damascus in October 2026.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 7
+  }
+ ],
+ "tilt": {
+  "civilWar": 1.3,
+  "coup": 1.15,
+  "autocracy": 1.25,
+  "growth": 1.2,
+  "because": "Few countries leave a war with a rival administration inside their borders, foreign troops on two sides, fresh sectarian massacres and an army assembled from factions; yet the largest rival force dissolved itself in 2026 and monthly deaths fell to about 160 in November. Coups made and unmade governments from 1949 to 1970, but police, intelligence and army now sit with one circle. That circle names a third of parliament, which cannot dismiss it. Growth starts from ruins, with sanctions lifted, the oil fields recovered and returnees at work."
+ },
+ "economy": {
+  "engines": [
+   "Oil and gas of the north-east: the state’s share of national oil production rose from about 20% to 88% in early 2026",
+   "Wheat, cotton, olives and livestock",
+   "Gulf and Turkish money for airports, power plants, housing and telecoms",
+   "Transit between Türkiye, Iraq, Jordan and the Gulf, and the ports of Latakia and Tartus",
+   "Trades and shops reopened by returnees"
+  ],
+  "weakSpots": [
+   "Reconstruction put at 216 billion dollars, nearly ten times the output of 2024",
+   "About nine people in ten below the poverty line",
+   "Power cuts and dependence on imported fuel",
+   "Banks that barely lend, in an economy that still runs on cash",
+   "Drought, emptied aquifers and rivers that rise abroad",
+   "Mines and shells in fields and ruins"
+  ]
+ },
+ "threads": [
+  {
+   "id": "SYR:five-more-years",
+   "title": "The transition is given more time",
+   "kind": "politics",
+   "tone": "bad",
+   "headline": "Damascus gave its five-year transition a few years more",
+   "aside": "It was described as temporary, like the constitution, the anthem and the parliament.",
+   "earliest": 2029,
+   "latest": 2034,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "democracy",
+    "coup"
+   ],
+   "today": "The transition is due to end by 2030, and the president has said that elections need a census and a new constitution first. In December 2026 no body had been charged with writing one.",
+   "sources": [
+    28,
+    15,
+    1,
+    16
+   ]
+  },
+  {
+   "id": "SYR:permanent-constitution",
+   "title": "A constitution without the word interim",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Syrians voted on a permanent constitution",
+   "aside": "The longest debate concerned who had been entitled to write it.",
+   "earliest": 2028,
+   "latest": 2037,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "today": "The interim declaration of March 2025 concentrates power in the presidency. The Speaker of the Assembly says that drafting the permanent text is not the Assembly’s task.",
+   "sources": [
+    16,
+    34,
+    1
+   ]
+  },
+  {
+   "id": "SYR:head-count",
+   "title": "The census that everything waits for",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "Census takers knocked on every door in Syria for the first time in a generation",
+   "aside": "Everyone accepted the total. The breakdown went to committee.",
+   "earliest": 2028,
+   "latest": 2038,
+   "chance": 0.55,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "City populations are still quoted from the census of 2004. Voter rolls depend on a new one, with 5.5 million people displaced inside the country and 3.8 million refugees next door.",
+   "sources": [
+    15,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "SYR:exam-road",
+   "title": "The exam road to Suwayda",
+   "kind": "conflict",
+   "tone": "good",
+   "headline": "Pupils in Suwayda sat the state exams in their own schools after the checkpoint at Umm al-Zaytoun came down",
+   "aside": "The examiners arrived before the ministers did, which was judged the right order.",
+   "earliest": 2027,
+   "latest": 2038,
+   "chance": 0.45,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "In June and August 2026 the National Guard stopped pupils from travelling to take state exams outside the area it holds. The roadmap of 2025 for the province is stalled.",
+   "sources": [
+    5,
+    6,
+    28
+   ]
+  },
+  {
+   "id": "SYR:bashan-ballot",
+   "title": "A referendum nobody recognises",
+   "kind": "conflict",
+   "tone": "bad",
+   "headline": "The authorities of Jabal Bashan held a vote on leaving Syria that no state recognised",
+   "aside": "The question was printed in three languages and answered in advance.",
+   "earliest": 2028,
+   "latest": 2046,
+   "chance": 0.1,
+   "needs": [],
+   "stops": [
+    "settlement"
+   ],
+   "today": "Sheikh al-Hijri has called for an autonomous Druze region and a spokesman for independence. His council has governed the city of Suwayda since April 2026.",
+   "sources": [
+    12,
+    5,
+    29
+   ]
+  },
+  {
+   "id": "SYR:line-of-1974",
+   "title": "Back to the line of 1974",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "The last Israeli post beyond the disengagement line was taken down",
+   "aside": "One side had declared the line dead and both had kept the map.",
+   "earliest": 2027,
+   "latest": 2041,
+   "chance": 0.35,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "Israel holds eleven positions beyond the 1974 line. Its previous defence minister called the zone a lever in any deal; the prime minister who took office in December 2026 was reported to favour giving up some ground for stricter security terms. Damascus wants all of it back.",
+   "sources": [
+    30,
+    31,
+    28,
+    52
+   ]
+  },
+  {
+   "id": "SYR:party-licence",
+   "title": "Parties become legal",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Syria licensed its first political parties since the fall of the Baath",
+   "aside": "Dozens of independents discovered that they had belonged to something all along.",
+   "earliest": 2028,
+   "latest": 2040,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "today": "No law on parties has replaced the one of the Baath era. All 210 members of the Assembly are formally independents, although 25 are counted as Muslim Brothers.",
+   "sources": [
+    1,
+    27
+   ]
+  },
+  {
+   "id": "SYR:hasakah-university",
+   "title": "A university for Hasakah",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "A state university in Hasakah gave its first lectures in Kurdish",
+   "aside": "The syllabus had been approved in Arabic.",
+   "earliest": 2029,
+   "latest": 2045,
+   "chance": 0.33,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "Kurdish became a national language in January 2026 and may be taught in schools since August. A draft law for a university in Hasakah is waiting for a political decision, and officials say Arabic stays the only official language.",
+   "sources": [
+    1,
+    7,
+    0
+   ]
+  },
+  {
+   "id": "SYR:register-of-the-missing",
+   "title": "The register of the missing",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "Syria opened its register of the missing to the families",
+   "aside": "For many of them it was the first official answer.",
+   "earliest": 2031,
+   "latest": 2048,
+   "chance": 0.35,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "The UN inquiry recorded more than 130,000 arbitrary detentions, abductions or disappearances, most of them by the Assad government. A national commission for the missing was created in May 2025.",
+   "sources": [
+    35,
+    34
+   ]
+  },
+  {
+   "id": "SYR:seeds-home",
+   "title": "The seeds go home to Tel Hadya",
+   "kind": "science",
+   "tone": "good",
+   "headline": "The seed bank of the dry lands went home to its fields south of Aleppo",
+   "aside": "The wheat cleared customs at the first attempt, which the scientists recorded as an anomaly.",
+   "earliest": 2032,
+   "latest": 2052,
+   "chance": 0.35,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "The research centre for dry-land farming left Tel Hadya in 2012. It had held about 150,000 seed samples there; its station in Lebanon holds around 40,000.",
+   "sources": [
+    42
+   ]
+  },
+  {
+   "id": "SYR:qasioun-eagles",
+   "title": "The Qasioun Eagles reach a World Cup",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Syria kicked off at a football World Cup for the first time",
+   "aside": "The first attempt had ended seven-nil in Ankara, and nobody had wished to rush the second.",
+   "earliest": 2030,
+   "latest": 2058,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "football World Cup",
+   "today": "Syria first tried to qualify in November 1949, has never succeeded, and came closest before the 2018 tournament. FIFA has kept its home matches abroad since 2011.",
+   "sources": [
+    43
+   ]
+  },
+  {
+   "id": "SYR:women-soldiers",
+   "title": "Women in the army",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The Syrian army swore in women as combat soldiers",
+   "aside": "The ministry that had once cited religion now cited recruitment figures.",
+   "earliest": 2034,
+   "latest": 2060,
+   "chance": 0.28,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "The Women’s Protection Units fought the Islamic State for a decade. In 2026 the defence minister refused to take them into the army, saying it was against Islam; the interior ministry has been more open.",
+   "sources": [
+    3,
+    29
+   ]
+  },
+  {
+   "id": "SYR:hejaz-express",
+   "title": "Istanbul to Medina, by way of Damascus",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "A train left Istanbul for Medina and stopped in Damascus on the way",
+   "aside": "The treasure hunters who had dug up the old track bed were thanked for their surveying.",
+   "earliest": 2038,
+   "latest": 2062,
+   "chance": 0.2,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "once": "Istanbul–Medina railway",
+   "today": "The Hejaz railway reached Medina in 1908 and was broken by war within a decade. In June 2026 Saudi Arabia and Türkiye signed rail agreements for a corridor through Syria and Jordan, and Damascus plans to rebuild its share.",
+   "sources": [
+    39,
+    0
+   ]
+  },
+  {
+   "id": "SYR:elected-governors",
+   "title": "Governors chosen by their provinces",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Syria’s provinces elected their governors",
+   "aside": "Damascus called it administration, Latakia called it autonomy, and the ballot paper tactfully called it nothing.",
+   "earliest": 2036,
+   "latest": 2063,
+   "chance": 0.25,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "autocracy"
+   ],
+   "today": "Druze, Alawite and Kurdish leaders have asked for decentralisation or federalism. The president appoints the governors and rejects anything that looks like partition. A revision of the local administration law of 2011 is under discussion, and town elections were reported to be planned for 2027.",
+   "sources": [
+    12,
+    33,
+    1
+   ]
+  },
+  {
+   "id": "SYR:handover",
+   "title": "A president leaves by the front door",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "A president of Syria lost an election and handed over the keys of the palace",
+   "aside": "The protocol office had to invent the ceremony in an afternoon.",
+   "earliest": 2040,
+   "latest": 2066,
+   "chance": 0.35,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "Power changed hands by coup again and again between 1949 and 1970, by inheritance in 2000 and by war in 2024. The first presidential vote of the new era is due around the end of 2029.",
+   "sources": [
+    13,
+    27,
+    15
+   ]
+  },
+  {
+   "id": "SYR:baniyas-closes",
+   "title": "The last barrel at Baniyas",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "The refinery at Baniyas processed its last barrel",
+   "aside": "Its final renovation had been completed the previous spring.",
+   "earliest": 2048,
+   "latest": 2076,
+   "chance": 0.4,
+   "needs": [
+    "oilDecline"
+   ],
+   "stops": [],
+   "today": "A renovation at Baniyas in 2026 left the country leaning on imported fuel just before the price protests. Iraq has imported petrol through its port and wants to revive the pipeline from Kirkuk.",
+   "sources": [
+    10,
+    7,
+    40,
+    36
+   ]
+  },
+  {
+   "id": "SYR:last-minefield",
+   "title": "The last minefield",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Deminers declared the last known minefield in Syria clear",
+   "aside": "They had been at it for longer than the war had lasted.",
+   "earliest": 2050,
+   "latest": 2082,
+   "chance": 0.33,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "Between December 2024 and September 2026 mines, shells and depots caused more than 1,400 incidents and nearly 2,500 civilian casualties, 800 of them deaths.",
+   "sources": [
+    29,
+    28
+   ]
+  },
+  {
+   "id": "SYR:republic-name",
+   "title": "A shorter name for the republic",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The Syrian Arab Republic voted to call itself the Syrian Republic",
+   "aside": "The budget for new stationery passed with a larger majority than the amendment.",
+   "earliest": 2045,
+   "latest": 2080,
+   "chance": 0.15,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "The country became the Syrian Arab Republic after leaving its union with Egypt in 1961. Some Kurdish, Syriac and Assyrian groups asked in 2025 for “Syrian Republic”; the committee that drafted the interim constitution said the name was not its to change.",
+   "sources": [
+    27,
+    16,
+    0
+   ]
+  },
+  {
+   "id": "SYR:ibis-returns",
+   "title": "The bald ibis nests near Palmyra again",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "A pair of bald ibises raised chicks in the cliffs near Palmyra",
+   "aside": "They had flown in from Birecik, where they were registered as Turkish.",
+   "earliest": 2050,
+   "latest": 2088,
+   "chance": 0.14,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "A wild colony was found near Palmyra in 2002, thanks to what Bedouin herders remembered. The last lone bird came back in 2014. A semi-captive flock lives at Birecik in Türkiye, up the Euphrates.",
+   "sources": [
+    48
+   ]
+  },
+  {
+   "id": "SYR:wind-over-oil",
+   "title": "Wind pays more than oil",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "Syria earned more from exporting wind power than it had ever earned from oil",
+   "aside": "The auditors asked to see the barrels.",
+   "earliest": 2058,
+   "latest": 2090,
+   "chance": 0.12,
+   "needs": [
+    "cheapPower",
+    "peace"
+   ],
+   "stops": [
+    "debt"
+   ],
+   "today": "One estimate puts the country’s wind potential at 85,000 megawatts. In August 2025 the grid gave two hours of power for every four without.",
+   "sources": [
+    45,
+    49
+   ]
+  },
+  {
+   "id": "SYR:golan-treaty",
+   "title": "A treaty on the Golan",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Syria and Israel signed a peace treaty that settled the future of the Golan Heights",
+   "aside": "Negotiators had been leaving the heights for the next round since the previous century.",
+   "earliest": 2062,
+   "latest": 2098,
+   "chance": 0.13,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "Israel took most of the Golan in 1967 and annexed it in 1981, which most states do not recognise. The talks of 2025 and 2026 concern the 1974 line and leave the heights aside.",
+   "sources": [
+    30,
+    25
+   ]
+  },
+  {
+   "id": "SYR:figeh-spring",
+   "title": "Damascus outlives its spring",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "The Figeh spring no longer filled the taps of Damascus in summer",
+   "aside": "The spring had never sent a bill. The desalination company did.",
+   "earliest": 2064,
+   "latest": 2098,
+   "chance": 0.33,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "The Figeh spring is a critical source of water for the capital. Its peak flow is expected to fall by a fifth, and by as much as half by the end of the century, with less snow to feed it.",
+   "sources": [
+    45,
+    44
+   ]
+  },
+  {
+   "id": "SYR:jazira-wheat",
+   "title": "No more wheat on rain alone",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Farmers of the Jazira gave up sowing wheat without irrigation",
+   "aside": "The agronomists had published the date; the ministry had filed it.",
+   "earliest": 2062,
+   "latest": 2094,
+   "chance": 0.32,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "Only about a tenth of the farmland is irrigated. The drought of 2025, the worst in 36 years, left more than 14 million people short of food, and winter and spring rain is projected to keep falling.",
+   "sources": [
+    45,
+    27
+   ]
+  },
+  {
+   "id": "SYR:aramaic-easter",
+   "title": "Maaloula without Aramaic",
+   "kind": "culture",
+   "tone": "bad",
+   "headline": "Maaloula buried the last neighbour who had learned Aramaic at home",
+   "aside": "The recordings are excellent.",
+   "earliest": 2066,
+   "latest": 2099,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [],
+   "today": "Western Aramaic is now spoken in two villages north-east of Damascus, Maaloula and Jubb’adin, and is critically endangered as the young move to the cities. A third village lost it when the war destroyed its homes.",
+   "sources": [
+    41
+   ]
+  },
+  {
+   "id": "SYR:turbines-stop",
+   "title": "The great dam runs low",
+   "kind": "energy",
+   "tone": "bad",
+   "headline": "The turbines of the Euphrates Dam stopped for want of water",
+   "aside": "The castle of Ja’bar, an island since the 1970s, could be reached on foot again.",
+   "earliest": 2068,
+   "latest": 2100,
+   "chance": 0.18,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "The dam was finished in 1973, and its eight turbines can give 824 megawatts. The lake sank low in the war and stood 97% full in May 2026. No treaty fixes Syria’s share of the river, and runoff in the region is projected to fall by a quarter by the end of the century.",
+   "sources": [
+    47,
+    46,
+    44,
+    45
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Syrian transitional government",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Syrian_transitional_government&oldid=1390908386",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Transitional People’s Assembly of Syria",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Transitional_People%27s_Assembly_of_Syria&oldid=1390908154",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "2026 northeastern Syria offensive",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_northeastern_Syria_offensive&oldid=1392156591",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Syrian Democratic Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Syrian_Democratic_Forces&oldid=1392160261",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "National Guard (Suwayda)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=National_Guard_(Suwayda)&oldid=1388926685",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Administrative Council of Jabal Bashan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Administrative_Council_of_Jabal_Bashan&oldid=1392731434",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Southern Syria conflict (2025–present)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Southern_Syria_conflict_(2025%E2%80%93present)&oldid=1392158827",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "2026 in Syria",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Syria&oldid=1392626597",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Timeline of the Syrian civil war (November 2024–present)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Timeline_of_the_Syrian_civil_war_(November_2024%E2%80%93present)&oldid=1391640760",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Western Syria clashes",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Western_Syria_clashes&oldid=1392185719",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "2026 Syrian fuel protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_Syrian_fuel_protests&oldid=1392118168",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Supreme Alawite Islamic Council",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Supreme_Alawite_Islamic_Council&oldid=1391051133",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Federalization of Syria",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Federalization_of_Syria&oldid=1391101085",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Syrian Ground Force",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Syrian_Ground_Force&oldid=1392626678",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "84th Division (Syria)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=84th_Division_(Syria)&oldid=1391700441",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Next Syrian presidential election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Next_Syrian_presidential_election&oldid=1392735299",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Constitutional Declaration of the Syrian Arab Republic",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Constitutional_Declaration_of_the_Syrian_Arab_Republic&oldid=1391647560",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Timeline of the Islamic State (2026)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Timeline_of_the_Islamic_State_(2026)&oldid=1391608384",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Saraya Ansar al-Sunnah",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Saraya_Ansar_al-Sunnah&oldid=1382321087",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "Muslim Brotherhood in Syria",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Muslim_Brotherhood_in_Syria&oldid=1391617440",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Syrian Council of Tribes and Clans",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Syrian_Council_of_Tribes_and_Clans&oldid=1365301007",
+   "date": "2026-07-21"
+  },
+  {
+   "title": "Men of Dignity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Men_of_Dignity&oldid=1391624883",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Kurdish National Council",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Kurdish_National_Council&oldid=1389013855",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Democratic Union Party (Syria)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Democratic_Union_Party_(Syria)&oldid=1389013793",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Turkish occupation of northern Syria",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Turkish_occupation_of_northern_Syria&oldid=1392162213",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Israel–Syria relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Israel%E2%80%93Syria_relations&oldid=1391612165",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Greek Orthodox Patriarchate of Antioch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Greek_Orthodox_Patriarchate_of_Antioch&oldid=1392679466",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Syria",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Syria&oldid=1392841005",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Syria: Briefing and Consultations (December 2026)",
+   "publisher": "Security Council Report",
+   "url": "https://www.securitycouncilreport.org/whatsinblue/2026/12/syria-briefing-and-consultations-23.php",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Syria: Briefing and Consultations (September 2026)",
+   "publisher": "Security Council Report",
+   "url": "https://www.securitycouncilreport.org/whatsinblue/2026/09/syria-briefing-and-consultations-22.php",
+   "date": "2026-09-15"
+  },
+  {
+   "title": "Strike on UN peacekeepers: Why are Israeli troops in Syria?",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/17/strike-on-un-peacekeepers-why-are-israeli-troops-in-syria",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Israel strike kills four UN peacekeepers in Syria: What we know",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/16/israeli-strike-kills-four-un-peacekeepers-in-syria-what-we-know",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Syria’s al-Sharaa reshuffles security and intelligence leadership",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/7/19/syrias-al-sharaa-reshuffles-security-and-intelligence-leadership",
+   "date": "2026-07-19"
+  },
+  {
+   "title": "Syria sees first government reshuffle since al-Assad’s ouster",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/amp/news/2026/5/10/syria-sees-first-government-reshuffle-since-al-assads-ouster-state-media",
+   "date": "2026-05-10"
+  },
+  {
+   "title": "World Report 2026: Syria",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/world-report/2026/country-chapters/syria",
+   "date": "2026"
+  },
+  {
+   "title": "Populations at Risk: Syria",
+   "publisher": "Global Centre for the Responsibility to Protect",
+   "url": "https://www.globalr2p.org/countries/syria/",
+   "date": "2026"
+  },
+  {
+   "title": "Syria: Overview",
+   "publisher": "World Bank",
+   "url": "https://www.worldbank.org/en/country/syria/overview",
+   "date": "2026"
+  },
+  {
+   "title": "Syria in the 2026 Iran war",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Syria_in_the_2026_Iran_war&oldid=1392159883",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "2026 Jordanian strikes on Syria",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_Jordanian_strikes_on_Syria&oldid=1382175531",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Hejaz railway",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Hejaz_railway&oldid=1388231121",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Kirkuk–Baniyas pipeline",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Kirkuk%E2%80%93Baniyas_pipeline&oldid=1389683437",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "Western Neo-Aramaic",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Western_Neo-Aramaic&oldid=1391356472",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "International Center for Agricultural Research in the Dry Areas",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=International_Center_for_Agricultural_Research_in_the_Dry_Areas&oldid=1383432871",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Syria national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Syria_national_football_team&oldid=1391460389",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Water resources management in Syria",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Water_resources_management_in_Syria&oldid=1370566669",
+   "date": "2026-08-21"
+  },
+  {
+   "title": "Climate change in Syria",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Climate_change_in_Syria&oldid=1385193054",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "Euphrates Lake",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Euphrates_Lake&oldid=1383446531",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Euphrates Dam",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Euphrates_Dam&oldid=1362067391",
+   "date": "2026-07-01"
+  },
+  {
+   "title": "Northern bald ibis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Northern_bald_ibis&oldid=1390973606",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Electricity in Syria",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Electricity_in_Syria&oldid=1390218759",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Syria and Russia agree to transform military bases into joint training centres",
+   "publisher": "The National",
+   "url": "https://www.thenationalnews.com/news/mena/2026/08/09/syria-and-russia-agree-to-transform-military-bases-into-joint-training-centres/",
+   "date": "2026-08-09"
+  },
+  {
+   "title": "Russia Says Syria Base Deal Will Boost Ties, Source Says Some Russian Forces Will Stay",
+   "publisher": "The Moscow Times",
+   "url": "https://www.themoscowtimes.com/2026/08/11/russia-says-syria-base-deal-will-boost-ties-source-says-some-russian-forces-will-stay-a93444",
+   "date": "2026-08-11"
+  },
+  {
+   "title": "Syria Hopes for Breakthrough in Sweida Crisis after Netanyahu’s Departure",
+   "publisher": "Asharq Al-Awsat",
+   "url": "https://english.aawsat.com/node/5351687",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Suwayda remains in stasis as US signals differences with Israel on Syria",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/features/2026/10/26/suwayda-remains-in-deadlock-as-us-signals-differences-with-israel-on-syria",
+   "date": "2026-10-26"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Oil: the rise from 20% to 88% is the state’s share of national oil production, not of national output",
+   "Banks: ‘very small foreign reserves’ was in no cited page and is removed",
+   "Israel: the file quoted the defence minister of the government that left in December 2026; thread, rival and Suwayda now take in the new one",
+   "Muslim Brotherhood: the aim had the 1950 constitution as the start of the permanent text; it was proposed only for the interim. Added the 1980 law that still punishes membership with death",
+   "Coast: the dead of the Latakia rally of December 2025 include one officer; added the bombing of a mosque in an Alawite quarter of Homs, which was missing",
+   "Coast insurgents: removed a cell said to have been broken up near Tartus in November 2026, found in no source",
+   "Islamic State: the bombs in Damascus in July 2026 were planted; the suicide attacks of that year were in Raqqa, Hasakah and Aleppo",
+   "Prison of al-Shaddadah: the 120 who escaped is the government’s count; the American and SDF counts are now given",
+   "Ansar al-Sunnah: the UN report says the group supported the plots made in its name",
+   "North-east: the 1,000 dead are a monitor’s count; both sides were accused of executing prisoners; Arab units of the SDF were left out of the merger",
+   "Former Syrian National Army: a claim resting on a party to the conflict replaced by Human Rights Watch; Türkiye still pays some of the wages",
+   "Assembly: four empty seats, not three; the hearing of the energy minister was not shown to be televised",
+   "Fuel protests: they had subsided by October 2026; the divide over the transition goes from rising to steady",
+   "Army: added the soldiers sent to Saudi Arabia in November 2026 and the place of former Hay’at Tahrir al-Sham fighters in it",
+   "Added the Russian forces at Khmeimim and Tartus and the memorandum of August 2026 on their bases",
+   "Suwayda: added the contacts of August 2026, the fall in deaths and the limits of the sheikh’s support",
+   "Lebanon: trend from steady to easing",
+   "Kurdish National Council: its six seats are now cited to the page that counts them",
+   "Republic’s name, governors, Baniyas, the Figeh spring and the Euphrates Dam: the lines on today rewritten to match their sources",
+   "Chances lowered for the vote in Jabal Bashan, the train to Medina, the turbines and wind above oil"
+  ],
+  "unconfirmed": [
+   "The strength of the National Guard (12,000) and of the army (100,000) are single estimates",
+   "Suwayda is kept at armed conflict for its front line and monthly fire, although few deaths were reported there in 2026",
+   "The contacts between Damascus and Sheikh al-Hijri’s camp and the town elections of 2027 rest on newspaper reports with unnamed sources",
+   "Web searches ran out during the check: events after 18 December 2026 were looked for only in the cited pages"
+  ]
+ }
+}

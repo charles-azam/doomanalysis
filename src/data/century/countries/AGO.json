@@ -1,0 +1,2067 @@
+{
+ "iso3": "AGO",
+ "name": "Angola",
+ "asOf": "2026-12-23",
+ "summary": "Angola has had one ruling party since independence in 1975. The MPLA won a 27-year civil war against UNITA in 2002 and has lost ground at every election since 2008, down to an official 51% in 2022. The president cannot stand again in August 2027. In December 2026 he kept the leadership of the party and had his interior minister chosen as its candidate, so that party and state may soon have two different heads. Most Angolans are too young to remember the war. They judge the country by prices, jobs and power cuts, and at least 29 people died when a fuel price rise brought them into the street in 2025. Two regions that pay for much of the state, Cabinda with its oil and the Lundas with their diamonds, have movements that want to govern themselves.",
+ "government": {
+  "system": "Presidential republic run by the same party since independence. The first name on the list of the party with most votes becomes president, for at most two terms",
+  "since": 1975,
+  "lastElection": 2022,
+  "nextElection": 2027,
+  "everyYears": 5,
+  "rules": "AGO:mpla"
+ },
+ "blocs": [
+  {
+   "actor": "AGO:mpla",
+   "share": 0.5636,
+   "year": 2022,
+   "source": 0
+  },
+  {
+   "actor": "AGO:unita",
+   "share": 0.4091,
+   "year": 2022,
+   "source": 0
+  },
+  {
+   "actor": "AGO:prs",
+   "share": 0.0091,
+   "year": 2022,
+   "source": 0
+  },
+  {
+   "actor": "AGO:fnla",
+   "share": 0.0091,
+   "year": 2022,
+   "source": 0
+  }
+ ],
+ "actors": [
+  {
+   "id": "AGO:presidency",
+   "name": "Presidency of the Republic",
+   "short": "Presidency",
+   "kind": "institution",
+   "base": "The state, whose ministers and provincial governors it appoints, and a say in who sits on the highest courts",
+   "aim": "Hand over in 2027 to a successor it can work with, and keep oil money and creditors in balance",
+   "status": "Held since 2017 by João Lourenço, whose second and last term ends in 2027. In December 2026 he swore in five new judges of the Constitutional Court, eight months before the vote it will have to validate.",
+   "since": 1975,
+   "weight": 10,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    6,
+    14,
+    1
+   ]
+  },
+  {
+   "id": "AGO:mpla",
+   "name": "People’s Movement for the Liberation of Angola",
+   "short": "MPLA",
+   "kind": "party",
+   "base": "Voters in the south, the east and the countryside, and party committees that often double as local government",
+   "aim": "Stay in power, and give voters who no longer remember the war a reason to choose it",
+   "status": "Holds 124 of 220 seats with 51% of the vote, its lowest result. In December 2026 it re-elected the president as party leader with 98.5% and chose the interior minister, Manuel Homem, as candidate for 2027.",
+   "since": 1956,
+   "weight": 9,
+   "arms": 0,
+   "size": {
+    "value": 124,
+    "unit": "seats in the National Assembly",
+    "year": 2022,
+    "source": 0
+   },
+   "sources": [
+    0,
+    6,
+    7,
+    1
+   ]
+  },
+  {
+   "id": "AGO:mpla-rivals",
+   "name": "Supporters of the rejected bids for the MPLA leadership",
+   "short": "MPLA dissenters",
+   "kind": "movement",
+   "base": "Party members who wanted more than one candidate at the congress, some of them close to the circle of the former president",
+   "aim": "Contested elections inside the party and a way back for those pushed out",
+   "status": "A general’s bid for the leadership was struck out in 2026 over signatures the party calls forged. He says he will not give up; he also awaits word on whether he will be tried for embezzlement as a former governor. In December, 28 leaders were dropped from the Political Bureau.",
+   "since": 2026,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    9,
+    10,
+    8,
+    66,
+    67
+   ]
+  },
+  {
+   "id": "AGO:unita",
+   "name": "National Union for the Total Independence of Angola",
+   "short": "UNITA",
+   "kind": "party",
+   "base": "Urban and young voters in Luanda, Cabinda and Zaire, all of which it won in 2022, and its older base in the central highlands",
+   "aim": "Win in 2027 and see the votes counted in a way it can accept",
+   "status": "Holds 90 seats after its best result, which it said was still understated. It is trying to rebuild the opposition front of 2022 while former partners go their own way.",
+   "since": 1966,
+   "weight": 8,
+   "arms": 0,
+   "size": {
+    "value": 90,
+    "unit": "seats in the National Assembly",
+    "year": 2022,
+    "source": 0
+   },
+   "sources": [
+    0,
+    20,
+    12,
+    1
+   ]
+  },
+  {
+   "id": "AGO:praja",
+   "name": "PRA-JA Servir Angola",
+   "short": "PRA-JA",
+   "kind": "party",
+   "base": "Followers of its founder, who ran alongside UNITA in 2022, and voters tired of both big parties",
+   "aim": "Enough seats in 2027 to decide who governs",
+   "status": "Legal since October 2024 after five years of refusals. Its leader expects no absolute majority in 2027 and says he would deal with either UNITA or the MPLA.",
+   "since": 2019,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    15,
+    16,
+    20
+   ]
+  },
+  {
+   "id": "AGO:prs",
+   "name": "Social Renewal Party",
+   "short": "PRS",
+   "kind": "party",
+   "base": "Voters in the diamond provinces: 10.6% in Lunda Sul and 5.5% in Lunda Norte, against 1.1% nationwide",
+   "aim": "A federal state in which the provinces govern themselves",
+   "status": "Two seats, like the FNLA and the Humanist Party (PHA). It is the only party in parliament that asks for a federal model. All three voted for the 2027 budget with the MPLA.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": {
+    "value": 2,
+    "unit": "seats in the National Assembly",
+    "year": 2022,
+    "source": 0
+   },
+   "sources": [
+    0,
+    1,
+    19
+   ]
+  },
+  {
+   "id": "AGO:fnla",
+   "name": "National Liberation Front of Angola",
+   "short": "FNLA",
+   "kind": "party",
+   "base": "Voters in the north-west, above all in Zaire province, where it took 7.3%",
+   "aim": "Survive its own quarrels and the next election",
+   "status": "Two seats, and two rival congresses at the end of 2026. The Constitutional Court must say which one counts.",
+   "since": null,
+   "weight": 1,
+   "arms": 0,
+   "size": {
+    "value": 2,
+    "unit": "seats in the National Assembly",
+    "year": 2022,
+    "source": 0
+   },
+   "sources": [
+    0,
+    17
+   ]
+  },
+  {
+   "id": "AGO:faa",
+   "name": "Angolan Armed Forces",
+   "short": "Armed forces",
+   "kind": "army",
+   "base": "The state. It was formed in the 1990s to merge the government’s army with UNITA’s",
+   "aim": "Territorial integrity, Cabinda first, and a place among the armies that count in the region",
+   "status": "About 107,000 strong and under the president’s command. It fights a small guerrilla war in Cabinda whose existence the government denies.",
+   "since": 1991,
+   "weight": 8,
+   "arms": 5,
+   "size": {
+    "value": 107000,
+    "unit": "personnel",
+    "year": 2021,
+    "source": 25
+   },
+   "sources": [
+    25,
+    26,
+    2,
+    65
+   ]
+  },
+  {
+   "id": "AGO:police",
+   "name": "Angolan National Police",
+   "short": "Police",
+   "kind": "institution",
+   "base": "The Ministry of the Interior, whose minister is the MPLA’s candidate for president",
+   "aim": "Order in Luanda and the provincial capitals before and after the vote",
+   "status": "Human Rights Watch reports at least 29 deaths after police used unlawful force during the taxi strike of July 2025. The police denied any order to shoot to kill and announced an investigation; no result had been published by September 2025.",
+   "since": null,
+   "weight": 7,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    2,
+    4,
+    33
+   ]
+  },
+  {
+   "id": "AGO:flec",
+   "name": "Front for the Liberation of the Enclave of Cabinda – Armed Forces of Cabinda",
+   "short": "FLEC-FAC",
+   "kind": "armed group",
+   "base": "It claims to speak for the people of Cabinda, whose protectorate treaty of 1885 with Portugal it invokes",
+   "aim": "Independence for Cabinda, or at the least a negotiation outside the settlement of 2006",
+   "status": "Attacks army units in the forest around Belize and Buco-Zau; the government calls it terrorist. It declared a truce of its own in April 2025, and by June the fighting was the deadliest since 2016. No recent source gives its strength; it had some 600 men in 1992.",
+   "since": 1963,
+   "weight": 3,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    23,
+    1,
+    24,
+    2,
+    65,
+    70
+   ]
+  },
+  {
+   "id": "AGO:protectorate",
+   "name": "Lunda Tchokwe Protectorate movements",
+   "short": "Lunda Protectorate",
+   "kind": "movement",
+   "base": "They claim to speak for the Lunda and Chokwe communities of the diamond provinces and Moxico",
+   "aim": "Wide autonomy under the Angolan flag for one branch, a state of its own for the other",
+   "status": "Two rival branches, neither recognised. The Manifesto group was outlawed: 198 people got four to eight years after the marches of 2023, and its leader in Angola got 23 years for treason in June 2025. The other branch, which the state blames for the violence at Cafunfo in 2021, says it wants autonomy only.",
+   "since": 2007,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    5,
+    27,
+    2,
+    1,
+    59,
+    61,
+    62
+   ]
+  },
+  {
+   "id": "AGO:bishops",
+   "name": "Bishops’ Conference of Angola and São Tomé",
+   "short": "Catholic bishops",
+   "kind": "religious body",
+   "base": "Catholics, 44% of the population in the 2024 census, through parishes, schools and clinics in every province",
+   "aim": "Reconciliation, fair elections and care for the poor",
+   "status": "Held a national congress of reconciliation in November 2025 and received the Pope in April 2026. In December the archbishop of Saurimo, in the diamond region, was named a cardinal.",
+   "since": null,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 44,
+    "unit": "percent of the population",
+    "year": 2024,
+    "source": 56
+   },
+   "sources": [
+    1,
+    13,
+    29,
+    28,
+    56
+   ]
+  },
+  {
+   "id": "AGO:mudei",
+   "name": "Mudei Civic Movement and allied youth activists",
+   "short": "Mudei",
+   "kind": "community organisation",
+   "base": "Young urban Angolans, in a country where 62% of residents are under 25",
+   "aim": "Verified elections, and civic pressure that belongs to no party",
+   "status": "Monitors elections, goes to court and keeps its distance from UNITA. Laws on associations, “fake news” and vandalism have narrowed its room since 2024.",
+   "since": null,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    11,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "AGO:taxis",
+   "name": "National Association of Taxi Drivers of Angola",
+   "short": "ANATA",
+   "kind": "union or business",
+   "base": "Drivers of the shared minibuses on which most of Luanda depends",
+   "aim": "Fares that cover fuel, and roads that do not break the vehicles",
+   "status": "Its strike of July 2025 over diesel prices opened three days of unrest. In December 2026 passengers complain of routes cut short to collect more fares; the association blames bad roads and traffic.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    4,
+    32,
+    30
+   ]
+  },
+  {
+   "id": "AGO:unions",
+   "name": "General Confederation of Independent and Free Trade Unions of Angola and allied unions",
+   "short": "CG-SILA and unions",
+   "kind": "union or business",
+   "base": "Public employees; about four in five jobs are informal and outside its reach",
+   "aim": "The doubling of public pay promised in 2024 over three years",
+   "status": "Counts rises of 25% and 10% so far, against 100% promised. It called the 10% offered for 2027 far too low, and the budget kept it at that. The government says the agreement is 80% carried out.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    31,
+    19
+   ]
+  },
+  {
+   "id": "AGO:sonangol",
+   "name": "Sonangol and the state mining company Endiama",
+   "short": "State oil and diamonds",
+   "kind": "union or business",
+   "base": "The treasury, foreign partners such as ExxonMobil, and those who hold contracts with them",
+   "aim": "Slow the decline of oil, refine at home and buy a place in the diamond trade",
+   "status": "Oil brings about 60% of tax revenue and 95% of exports. In November 2026 Endiama announced the purchase of a tenth of De Beers, still to be completed.",
+   "since": null,
+   "weight": 7,
+   "arms": 0,
+   "size": {
+    "value": 95,
+    "unit": "percent of exports (oil)",
+    "year": 2026,
+    "source": 34
+   },
+   "sources": [
+    34,
+    45,
+    40,
+    46,
+    57
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "AGO:power",
+   "title": "The MPLA in power against those who want it voted out",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Presidency, MPLA and police",
+     "actors": [
+      "AGO:presidency",
+      "AGO:mpla",
+      "AGO:police"
+     ]
+    },
+    {
+     "name": "UNITA and the civic movements that watch the vote",
+     "actors": [
+      "AGO:unita",
+      "AGO:mudei"
+     ]
+    }
+   ],
+   "about": "The old enemies of the civil war now fight at the ballot box, and the gap has closed: 82% for the MPLA in 2008, 51% in 2022. Two unofficial counts of 2022 put UNITA ahead; the Constitutional Court dismissed its complaint. For August 2027 the quarrel has already begun, over the electoral roll, over 19 million people whom UNITA says have no identity card, and over new judges and new laws. In August 2026 police surrounded a UNITA gathering in Uíge and fired tear gas and, the party says, live rounds; the police said the place was unsuitable. Activists say that this time the street will not wait for UNITA’s signal. PRA-JA offers itself to whichever side falls short.",
+   "regions": [
+    "Luanda",
+    "Cabinda",
+    "Zaire",
+    "Uíge",
+    "Huambo",
+    "Benguela"
+   ],
+   "since": 1992,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "Frelimo, the ruling party of Mozambique",
+     "iso3": "MOZ",
+     "side": 0,
+     "how": "Sent the MPLA a message of “unconditional support” at its congress of December 2026",
+     "source": 58
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1992,
+     "what": "UNITA rejected the result of the first election and returned to war; MPLA forces killed thousands of its supporters in the days after the breakdown",
+     "source": 56
+    },
+    {
+     "year": 2002,
+     "what": "After the death of its leader, UNITA signed the Luena agreement, gave up its army and became a parliamentary party",
+     "source": 56
+    },
+    {
+     "year": 2022,
+     "what": "UNITA contested the closest result yet, lost in the Constitutional Court and called marches; there was no return to arms",
+     "source": 0
+    },
+    {
+     "year": 2026,
+     "what": "Police broke up a UNITA gathering in Uíge in honour of its founder, and several people were hurt; the party’s leaders came back in September to finish what had been interrupted",
+     "source": 64
+    }
+   ],
+   "triggers": [
+    "A result announced in August 2027 that parallel counts contradict",
+    "An internet cut or arrests of vote monitors on election night",
+    "A Constitutional Court ruling that shuts a party or a coalition out",
+    "Attacks on party offices in the provinces, as in 2022"
+   ],
+   "restraints": [
+    "Memory of a war that both parties agreed to end",
+    "UNITA has had no armed wing since 2002",
+    "Neither big party campaigns on ethnic lines",
+    "A Catholic Church heard by both sides",
+    "Investors and lenders who have paid for stability"
+   ],
+   "settlement": "An electoral commission both camps accept, results published polling station by polling station, and a pact of guarantees for whoever leaves power.",
+   "rupture": "Two winners proclaimed after the vote, weeks of riots in Luanda, and security forces told to choose between a court ruling and the street.",
+   "share": 0.36,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.45,
+      "bargain": 0.25,
+      "repress": 0.3
+     },
+     "high": {
+      "repress": 0.65,
+      "campaign": 0.12,
+      "bargain": 0.15,
+      "fight": 0.05,
+      "split": 0.03
+     },
+     "because": "It allows elections and debate but has answered each scare with laws and police: the vandalism law of 2024, live fire in July 2025 and the law on associations of 2026."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.7,
+      "protest": 0.2,
+      "bargain": 0.1
+     },
+     "high": {
+      "protest": 0.6,
+      "campaign": 0.25,
+      "bargain": 0.11,
+      "split": 0.03,
+      "arm": 0.01
+     },
+     "because": "After the disputed votes of 2017 and 2022 UNITA went to court, and in 2022 to the street, but not to arms. Mudei works by draft laws, court cases and monitoring."
+    }
+   ],
+   "sources": [
+    0,
+    1,
+    21,
+    22,
+    14,
+    11,
+    16,
+    13,
+    63,
+    64
+   ]
+  },
+  {
+   "id": "AGO:street",
+   "title": "The price of fuel: the government against drivers, unions and the young",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "Government and police",
+     "actors": [
+      "AGO:presidency",
+      "AGO:police"
+     ]
+    },
+    {
+     "name": "Taxi drivers, unions and youth movements",
+     "actors": [
+      "AGO:taxis",
+      "AGO:unions",
+      "AGO:mudei"
+     ]
+    }
+   ],
+   "about": "Cheap fuel is the share of the oil wealth that ordinary Angolans can see, though the better-off burn more of it, and the budget can no longer carry it. Each cut has brought people out: five were shot dead in Huambo in 2023, and at least 29 people died in three days of July 2025 after a rise in diesel. Income per head is still 31% below 2014. In 2026 dearer oil let the government put off the next rise at the pump, and the IMF warns that the delay will be paid for in debt and lost reserves. The 2027 budget more than halves the subsidy bill by making state companies pay for their own fuel.",
+   "regions": [
+    "Luanda",
+    "Huambo",
+    "Benguela",
+    "Huíla",
+    "Malanje"
+   ],
+   "since": 2023,
+   "rung": 3,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2011,
+     "what": "Youth activists began marches against the length of the president’s rule and the lack of basic services; the police broke them up",
+     "source": 1
+    },
+    {
+     "year": 2023,
+     "what": "Petrol almost doubled in price overnight; the protests that followed were met with force and five people were killed in Huambo",
+     "source": 1
+    },
+    {
+     "year": 2025,
+     "what": "A three-day taxi strike over diesel turned into riots and looting; at least 29 people died and more than 1,200 were arrested",
+     "source": 2
+    }
+   ],
+   "triggers": [
+    "A rise in pump prices after the 2027 election",
+    "A fall in the price of oil",
+    "Bread and transport rising together",
+    "A strike of drivers or public employees in Luanda"
+   ],
+   "restraints": [
+    "Cash transfers that reach over 1.5 million households",
+    "The oil money of 2026, while it lasts",
+    "Drivers and unions negotiate for their own members first",
+    "Fear after the deaths of 2025"
+   ],
+   "settlement": "Subsidies phased out in the open, with fares, wages and cash transfers raised first, and an inquiry into the dead of 2025 that names those responsible.",
+   "rupture": "A price rise decided overnight, a strike that empties the roads, and soldiers in the outer districts of Luanda for months.",
+   "share": 0.2,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.2,
+      "repress": 0.3
+     },
+     "high": {
+      "repress": 0.65,
+      "bargain": 0.25,
+      "settle": 0.1
+     },
+     "because": "It has talked with drivers and signed a pay agreement with unions, and it banned the march of July 2025, called it a rebellion and fired on crowds."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.45,
+      "protest": 0.35,
+      "campaign": 0.2
+     },
+     "high": {
+      "protest": 0.8,
+      "bargain": 0.15,
+      "split": 0.05
+     },
+     "because": "The associations call short strikes for precise demands; the crowds that join them have no organisation able to call them home."
+    }
+   ],
+   "sources": [
+    4,
+    30,
+    1,
+    34,
+    35,
+    31,
+    2,
+    68
+   ]
+  },
+  {
+   "id": "AGO:cabinda",
+   "title": "Cabinda: the state against the separatists of the oil enclave",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "Government and armed forces",
+     "actors": [
+      "AGO:presidency",
+      "AGO:faa"
+     ]
+    },
+    {
+     "name": "FLEC-FAC",
+     "actors": [
+      "AGO:flec"
+     ]
+    }
+   ],
+   "about": "Cabinda is cut off from the rest of Angola by a strip of Congo and its waters gave the country more than half of its oil. Separatists hold that it was a protectorate, never part of the colony, and that it was handed to Angola in 1975 without being asked. A pact of 2006 with one faction ended the larger fighting. FLEC-FAC refused it and still ambushes soldiers. The government says there is no armed conflict. Uppsala’s best estimate is 25 deaths in 2024 and 25 in 2025, with wide uncertainty: the guerrillas announce tolls and the government seldom confirms them. In 2022 the province gave 69% to UNITA. The MPLA’s candidate for 2027 was born there.",
+   "regions": [
+    "Cabinda city",
+    "Belize",
+    "Buco-Zau",
+    "Cacongo"
+   ],
+   "since": 1975,
+   "rung": 4,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1975,
+     "what": "Separatists proclaimed a Republic of Cabinda in August; MPLA troops took the territory in November and the guerrilla war began",
+     "source": 23
+    },
+    {
+     "year": 2006,
+     "what": "One faction signed a memorandum that gave Cabinda a special economic status inside Angola; its leader’s opponents in the movement rejected it, and the fighting fell sharply",
+     "source": 23
+    },
+    {
+     "year": 2010,
+     "what": "Separatists attacked the convoy of Togo’s football team at the Africa Cup of Nations; three people died and nine were wounded",
+     "source": 23
+    },
+    {
+     "year": 2025,
+     "what": "FLEC-FAC declared a two-month truce in April to help a peace proposal by UNITA; it broke down in May, and the clashes that followed were the deadliest since 2016",
+     "source": 23
+    }
+   ],
+   "triggers": [
+    "An attack on oil workers or an offshore rig",
+    "A national crisis after the 2027 vote that draws troops away",
+    "Killings of civilians in a forest village",
+    "Falling oil income while the province still waits for its power line and its ferries"
+   ],
+   "restraints": [
+    "FLEC-FAC is small, and no state is reported to arm it today",
+    "The oil lies offshore, out of its reach",
+    "An army of about 107,000 against a small guerrilla force",
+    "A ballot that lets the province vote against Luanda, as it did in 2022"
+   ],
+   "settlement": "An elected assembly for Cabinda, a fixed share of its oil revenue and an amnesty, negotiated with those who refused the pact of 2006.",
+   "rupture": "A collapse of order in Luanda, a guerrilla force armed again across the Congolese border, and a declaration of independence.",
+   "share": 0.2,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.45,
+      "fight": 0.4,
+      "bargain": 0.1,
+      "campaign": 0.05
+     },
+     "high": {
+      "fight": 0.6,
+      "repress": 0.32,
+      "bargain": 0.05,
+      "settle": 0.03
+     },
+     "because": "It has taken up no offer of talks since the pact of 2006 and relies on troops, arrests and denial."
+    },
+    {
+     "side": 1,
+     "low": {
+      "fight": 0.5,
+      "campaign": 0.25,
+      "bargain": 0.2,
+      "arm": 0.05
+     },
+     "high": {
+      "fight": 0.65,
+      "arm": 0.2,
+      "bargain": 0.1,
+      "split": 0.05
+     },
+     "because": "It mixes ambushes with truces and calls for talks, in 2012, 2020 and 2025, and has split many times."
+    }
+   ],
+   "sources": [
+    23,
+    24,
+    2,
+    1,
+    0,
+    6,
+    65,
+    70
+   ]
+  },
+  {
+   "id": "AGO:succession",
+   "title": "Two heads for one party: who rules the MPLA after 2027",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The party leadership and its candidate",
+     "actors": [
+      "AGO:mpla",
+      "AGO:presidency"
+     ]
+    },
+    {
+     "name": "Those shut out of the succession",
+     "actors": [
+      "AGO:mpla-rivals"
+     ]
+    }
+   ],
+   "about": "The outgoing president has a new five-year term at the head of the party while another man runs for the presidency. Angolans call this “bicefalia”, two-headedness, and have seen it before. In 2017 the old president kept the party; a year later the new one had taken it, and the courts turned to the old president’s children. In 2026 two men tried to stand against the leader. Both were struck out over signatures, one for forged ones, the party says, and one for too few.",
+   "regions": [
+    "Luanda"
+   ],
+   "since": 2017,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1977,
+     "what": "An uprising by a faction of the MPLA on 27 May was crushed; the killings that followed were taboo for decades, until the state apologised in 2021",
+     "source": 1
+    },
+    {
+     "year": 2017,
+     "what": "A new president took office while his predecessor still led the party; he took over the party in September 2018",
+     "source": 52
+    },
+    {
+     "year": 2026,
+     "what": "The Central Committee confirmed that a general could not stand for the party leadership, opened disciplinary proceedings and sent the file to the prosecutor; the Constitutional Court had declined to step in",
+     "source": 10
+    }
+   ],
+   "triggers": [
+    "Quarrels over ministers and the oil company after an MPLA victory",
+    "A defeat, and the search for someone to blame",
+    "A trial of the rejected contender",
+    "A new president who wants the party for himself"
+   ],
+   "restraints": [
+    "All camps live off the same state",
+    "Purges have so far been made by vote and by court",
+    "Fear of losing power together",
+    "A long habit of public unity"
+   ],
+   "settlement": "The new president takes over the party at an early congress, and the old one leaves with guarantees for himself and his family.",
+   "rupture": "A party split in two before a decisive vote, each half with its generals, its companies and its file on the other.",
+   "share": 0.1,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.45,
+      "campaign": 0.3,
+      "repress": 0.25
+     },
+     "high": {
+      "repress": 0.5,
+      "bargain": 0.25,
+      "split": 0.2,
+      "fight": 0.05
+     },
+     "because": "It has thinned the Political Bureau and used party discipline and the prosecutor against a contender."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.45,
+      "split": 0.05
+     },
+     "high": {
+      "split": 0.45,
+      "campaign": 0.3,
+      "bargain": 0.2,
+      "fight": 0.05
+     },
+     "because": "Its members have appealed, gone to court and asked for calm, and have not left the party."
+    }
+   ],
+   "sources": [
+    7,
+    6,
+    8,
+    9,
+    10,
+    1,
+    52,
+    53,
+    54,
+    66,
+    67
+   ]
+  },
+  {
+   "id": "AGO:lunda",
+   "title": "The Lundas: diamonds for the state, autonomy for the east",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "Government, police and the diamond companies",
+     "actors": [
+      "AGO:presidency",
+      "AGO:police",
+      "AGO:sonangol"
+     ]
+    },
+    {
+     "name": "Protectorate movement and federalists",
+     "actors": [
+      "AGO:protectorate",
+      "AGO:prs"
+     ]
+    }
+   ],
+   "about": "Angola was the third producer of diamonds in the world in 2025, and its main reserves lie in provinces counted among its poorest. The Protectorate movements hold that Portugal signed treaties with the Lunda and Chokwe chiefs and forgot them at independence. One branch asks for autonomy, the other asked for a state and was outlawed; the PRS wants a federal Angola by legal means. The government recognises no dispute and treats marches as rebellion. Rights groups report killings and torture by police, soldiers and mine guards. One of the big mines opened a village with a school for its neighbours in December 2026.",
+   "regions": [
+    "Lunda Norte",
+    "Lunda Sul",
+    "Moxico"
+   ],
+   "since": 2007,
+   "rung": 2,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2021,
+     "what": "Police fired on a march of the Protectorate movement at Cafunfo. They spoke of an attack on their station and six dead, civil society of more than 20. A journalist’s inquiry counted 13, and marchers with machetes who had been told that magic would stop the bullets",
+     "source": 60
+    },
+    {
+     "year": 2023,
+     "what": "Marches for autonomy in four towns ended in mass arrests; 198 people were sentenced in July 2024 after a trial closed to the press",
+     "source": 27
+    },
+    {
+     "year": 2025,
+     "what": "A court in Moxico outlawed the Manifesto group and sentenced its leader in Angola, an army sergeant, to 23 years for high treason",
+     "source": 59
+    }
+   ],
+   "triggers": [
+    "Shootings at a mine or a march",
+    "The appeal of the 198 rejected",
+    "Evictions for a new mine",
+    "Prison deaths of movement members"
+   ],
+   "restraints": [
+    "The movement is split, and one branch asks for no more than autonomy",
+    "A bishop of the region with a voice in Luanda and Rome",
+    "The PRS gives autonomy a legal party",
+    "Jobs that the mines bring"
+   ],
+   "settlement": "The prisoners released, a fixed share of diamond revenue for the two provinces, and elected local councils to spend it.",
+   "rupture": "A march shot down, young men turning to arms, and mines guarded by the army.",
+   "share": 0.08,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.6,
+      "campaign": 0.25,
+      "bargain": 0.15
+     },
+     "high": {
+      "repress": 0.8,
+      "fight": 0.08,
+      "bargain": 0.12
+     },
+     "because": "It bans or breaks up the marches, tries people in groups and has used the charge of treason, while the companies pay for schools and houses."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.65,
+      "protest": 0.25,
+      "bargain": 0.1
+     },
+     "high": {
+      "protest": 0.65,
+      "campaign": 0.22,
+      "arm": 0.06,
+      "split": 0.07
+     },
+     "because": "It has marched and petitioned the African Union and the United Nations. The state accuses it of armed rebellion at Cafunfo, which it denies; no lasting armed group has come of it."
+    }
+   ],
+   "sources": [
+    5,
+    27,
+    1,
+    41,
+    42,
+    0,
+    28,
+    59,
+    60,
+    61,
+    62,
+    24
+   ]
+  },
+  {
+   "id": "AGO:mayors",
+   "title": "Luanda against the municipalities: the local vote never held",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Presidency and MPLA",
+     "actors": [
+      "AGO:presidency",
+      "AGO:mpla"
+     ]
+    },
+    {
+     "name": "Opposition parties that want elected councils",
+     "actors": [
+      "AGO:unita",
+      "AGO:praja"
+     ]
+    }
+   ],
+   "about": "The constitution of 2010 provides for elected local councils. None has ever been elected. Governors are named in Luanda, and administrators often lead the local committee of the MPLA. The law has waited in parliament for years over one question: everywhere at once or step by step. Opposition parties say the real reason is that the MPLA would lose its hold on local power.",
+   "regions": [
+    "Luanda",
+    "Benguela",
+    "Huambo",
+    "Cabinda",
+    "Uíge"
+   ],
+   "since": 2010,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2020,
+     "what": "The first local elections were put off again, this time because of the Covid-19 pandemic",
+     "source": 1
+    },
+    {
+     "year": 2025,
+     "what": "Three new provinces came into being, with governors appointed in Luanda and no local vote",
+     "source": 1
+    }
+   ],
+   "triggers": [
+    "A general election that gives the opposition the big cities but not the presidency",
+    "Another year in which the bill is shelved",
+    "A coalition that needs a third party’s votes"
+   ],
+   "restraints": [
+    "Few people march for a voting system",
+    "Both sides accept the principle in public",
+    "The national vote of 2027 matters more to every party"
+   ],
+   "settlement": "Elections in all municipalities on one day, with taxes and staff transferred over a fixed number of years.",
+   "rupture": "Opposition cities that set up councils of their own and refuse the administrators sent from Luanda.",
+   "share": 0.06,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.4,
+      "repress": 0.1
+     },
+     "high": {
+      "bargain": 0.5,
+      "repress": 0.25,
+      "campaign": 0.15,
+      "settle": 0.1
+     },
+     "because": "It has agreed to the principle since 2010 and found a new reason for delay each time."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.75,
+      "bargain": 0.2,
+      "protest": 0.05
+     },
+     "high": {
+      "protest": 0.35,
+      "campaign": 0.4,
+      "bargain": 0.25
+     },
+     "because": "It has pressed the matter in parliament and in its campaigns, and has seldom put crowds in the street over it."
+    }
+   ],
+   "sources": [
+    1,
+    18
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "COD",
+   "about": "The two governments work together on the Lobito railway. The friction is over people: Kikongo speakers without papers in the north and east of Angola live under threat of violent expulsion as supposed Congolese migrants.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 1
+  },
+  {
+   "iso3": "COG",
+   "about": "Congo-Brazzaville borders Cabinda, and FLEC was founded in its port of Pointe-Noire in 1963. No open dispute between the two governments was found.",
+   "rung": 0,
+   "trend": "steady",
+   "source": 70
+  },
+  {
+   "iso3": "NAM",
+   "about": "No dispute. The two governments plan a shared dam at Baynes on the Cunene, with the power split in half; its start has slipped to 2028.",
+   "rung": 0,
+   "trend": "easing",
+   "source": 43
+  }
+ ],
+ "tilt": {
+  "civilWar": 0.85,
+  "coup": 0.7,
+  "autocracy": 1.2,
+  "growth": 0.85,
+  "because": "The civil war ended with one army and a rebel movement turned parliamentary party, and neither big party mobilises on ethnic lines, which makes a new one less likely than the past suggests; the small war in Cabinda keeps the risk from falling further. No coup has succeeded since independence and the last serious attempt was in 1977. The same party has ruled since 1975 and has tightened the laws since 2024. Oil, which still pays for most of the state, is in structural decline and income per head is 31% below 2014."
+ },
+ "economy": {
+  "engines": [
+   "Oil, about 20% of GDP and 95% of exports",
+   "Diamonds, third producer in the world by volume in 2025",
+   "Farming, with much good land unused",
+   "Trade, telecoms and manufacturing, which led growth in 2026",
+   "The Lobito railway and its copper traffic"
+  ],
+  "weakSpots": [
+   "Debt service that takes about 44% of the 2027 budget",
+   "Fuel subsidies worth about 2% of GDP in 2026, with the rise in pump prices put off",
+   "About four jobs in five are informal, and unemployment is above 21%",
+   "Oil fields in structural decline",
+   "Drought in the south, and floods in cities built without drains"
+  ]
+ },
+ "threads": [
+  {
+   "id": "AGO:alternation",
+   "title": "The MPLA leaves power",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The MPLA lost a general election and handed over the presidency for the first time since independence",
+   "aside": "The protocol office had to write the ceremony from nothing, since no one there had ever been asked for one.",
+   "earliest": 2027,
+   "latest": 2100,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "today": "The MPLA’s share of the vote has fallen from 82% in 2008 to 71%, 61% and 51% in 2022. UNITA won the capital with 63%, and the next general election is due in August 2027.",
+   "sources": [
+    1,
+    0,
+    12
+   ],
+   "power": {
+    "from": [
+     "AGO:mpla"
+    ]
+   }
+  },
+  {
+   "id": "AGO:mayors-vote",
+   "title": "The first mayors",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Angolans elected their mayors for the first time",
+   "aside": "The constitution had asked for this vote in 2010, and successive governments had replied that they were studying the question.",
+   "earliest": 2028,
+   "latest": 2046,
+   "chance": 0.45,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "Local elections have never been held. The bills are still pending in parliament, stuck on whether to vote everywhere at once or step by step.",
+   "sources": [
+    18,
+    1
+   ]
+  },
+  {
+   "id": "AGO:split",
+   "title": "The MPLA becomes two parties",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The MPLA split, and both halves claimed the flag",
+   "aside": "The dispute over the name lasted longer than the dispute over the programme, which neither side had finished reading.",
+   "earliest": 2028,
+   "latest": 2052,
+   "chance": 0.12,
+   "needs": [],
+   "stops": [],
+   "today": "The president has a new five-year term as party leader while another man runs for the presidency. Two contenders for the leadership were disqualified in 2026, and 28 leaders were dropped from the Political Bureau in December.",
+   "sources": [
+    8,
+    9,
+    6,
+    67
+   ]
+  },
+  {
+   "id": "AGO:cabinda-cable",
+   "title": "Cabinda joins the grid",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "Cabinda was joined to the national electricity grid",
+   "aside": "The enclave had kept the lights on in Luanda for half a century before anyone ran a cable the other way.",
+   "earliest": 2029,
+   "latest": 2038,
+   "chance": 0.6,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The president said in December 2026 that a link from Soyo should be finished by the middle of 2029. Until then the province makes most of its electricity from fossil fuels.",
+   "sources": [
+    44,
+    23
+   ]
+  },
+  {
+   "id": "AGO:zambia-train",
+   "title": "A railway to Zambia",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The first train direct from Zambia reached the port of Lobito",
+   "aside": "Its cargo was copper, its passengers were ministers, and it was thought best to weigh them separately.",
+   "earliest": 2030,
+   "latest": 2042,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [
+    "war",
+    "neighbourWar"
+   ],
+   "today": "Preferred bidders were named in October 2026 for 830 kilometres of new line between Angola and Zambia, and their contracts were still to be negotiated. Copper already travels to Lobito on the old railway from Congo.",
+   "sources": [
+    37,
+    38,
+    36
+   ]
+  },
+  {
+   "id": "AGO:own-petrol",
+   "title": "The end of imported petrol",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "Angola refined all of its own petrol for the first time",
+   "aside": "It had exported the oil and bought back the petrol for most of a century, and managed to stop just as drivers were turning to electric cars.",
+   "earliest": 2031,
+   "latest": 2046,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "In 2025 home refining met about 30% of the country’s fuel needs. Sonangol’s refinery at Lobito, planned at 200,000 barrels a day, was 23% built at the end of that year. The delayed one at Soyo found a new partner in November 2026.",
+   "sources": [
+    30,
+    46,
+    69
+   ]
+  },
+  {
+   "id": "AGO:de-beers",
+   "title": "A tenth of De Beers",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "Angola wrote off its stake in De Beers",
+   "aside": "The company had once taught the world that a diamond is forever; the auditors asked for a second opinion.",
+   "earliest": 2030,
+   "latest": 2048,
+   "chance": 0.15,
+   "needs": [],
+   "stops": [],
+   "today": "The state company Endiama announced in November 2026 that it would pay about 180 million dollars for 10% of De Beers. The purchase still needs agreements and approvals.",
+   "sources": [
+    40,
+    41
+   ]
+  },
+  {
+   "id": "AGO:papers",
+   "title": "A card for everyone",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The last province finished giving every adult an identity card",
+   "aside": "To obtain the paper that proved who they were, many had first been asked for a paper that proved who they were.",
+   "earliest": 2031,
+   "latest": 2052,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "UNITA says that only 17 million of 36 million Angolans hold an identity card, without which one cannot register to vote. Independent reports also find many people without papers, above all in rural areas.",
+   "sources": [
+    21,
+    1
+   ]
+  },
+  {
+   "id": "AGO:landmines",
+   "title": "The last minefield",
+   "kind": "conflict",
+   "tone": "good",
+   "headline": "Angola was declared free of landmines",
+   "aside": "Some of the deminers who closed the last field had been born after the war that laid it.",
+   "earliest": 2034,
+   "latest": 2060,
+   "chance": 0.45,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Mines and other explosives killed 11 people in 2026. The deadline has been extended three times, to the end of 2030, and the country is not on course to meet it.",
+   "sources": [
+    39
+   ]
+  },
+  {
+   "id": "AGO:direct-vote",
+   "title": "A vote for a president",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Angolans voted directly for their president again",
+   "aside": "The ballot asked one question. For a generation the answer had come bundled with a list of members of parliament.",
+   "earliest": 2033,
+   "latest": 2064,
+   "chance": 0.25,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "Angolans voted for a president once, in 1992, and the war resumed over the result. The constitution of 2010 did away with that ballot: the first name on the winning party’s list becomes president.",
+   "sources": [
+    1,
+    0,
+    56
+   ]
+  },
+  {
+   "id": "AGO:cabinda-assembly",
+   "title": "A statute for Cabinda",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Cabinda elected an assembly of its own",
+   "aside": "The agreement looked much like the one of 2006. What had changed was who had been asked to sign it.",
+   "earliest": 2034,
+   "latest": 2068,
+   "chance": 0.3,
+   "needs": [
+    "settlement"
+   ],
+   "stops": [],
+   "today": "The pact of 2006 promised Cabinda a special status, and the largest armed faction rejected it. The government has not answered later calls for talks.",
+   "sources": [
+    23,
+    1
+   ]
+  },
+  {
+   "id": "AGO:cup",
+   "title": "The Black Antelopes win the cup",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Angola won the Africa Cup of Nations",
+   "aside": "The basketball federation, which had long since run out of shelves for African titles, sent its congratulations and an offer of advice.",
+   "earliest": 2032,
+   "latest": 2068,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "Africa Cup of Nations",
+   "prize": "winner of the Africa Cup of Nations",
+   "today": "Angola hosted the football tournament in 2010 and played the World Cup of 2006, and has never won the continental title. In basketball it has won twelve, a record.",
+   "sources": [
+    56
+   ]
+  },
+  {
+   "id": "AGO:eastern-share",
+   "title": "The Lundas are paid in diamonds",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "Lunda Norte and Lunda Sul received a fixed share of their diamond revenue",
+   "aside": "The first transfer arrived eleven months late and was celebrated as if it had been early.",
+   "earliest": 2038,
+   "latest": 2070,
+   "chance": 0.25,
+   "needs": [
+    "settlement"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Angola mined 15.2 million carats in 2025, mostly in provinces counted among its poorest. The PRS asks for a federal state in which provinces would keep more.",
+   "sources": [
+    41,
+    5,
+    1
+   ]
+  },
+  {
+   "id": "AGO:may-archives",
+   "title": "The files of 27 May",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "The archives of 27 May were opened to the public",
+   "aside": "Families had asked for the files for two generations, and most of the first readers were grandchildren.",
+   "earliest": 2036,
+   "latest": 2068,
+   "chance": 0.3,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The repression that followed the uprising of 27 May 1977 was taboo for decades. In 2021 the president apologised for the state and began returning remains to families.",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "id": "AGO:cafu-dry",
+   "title": "The Cafu canal",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "The Cafu canal ran dry for a second year",
+   "aside": "It had been built to bring the river to the cattle. No one had drawn up a plan for a year without a river.",
+   "earliest": 2042,
+   "latest": 2078,
+   "chance": 0.35,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "A canal and two new dams have brought water to Cunene, and herders say drought no longer worries them. In 2025 about 2.2 million people in the south still needed aid.",
+   "sources": [
+    47,
+    2
+   ]
+  },
+  {
+   "id": "AGO:cavaco",
+   "title": "The Cavaco breaks its dike",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "The Cavaco river broke its dike and flooded Benguela again",
+   "aside": "Residents had warned the administration before the flood of 2026. They had warned it again before this one.",
+   "earliest": 2038,
+   "latest": 2072,
+   "chance": 0.45,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [
+    "rich"
+   ],
+   "today": "In April 2026 the dike gave way after heavy rain. At least 19 people died, 31 were missing and more than 8,000 families were affected; a local journalist said it had not been maintained since 2002.",
+   "sources": [
+    48
+   ]
+  },
+  {
+   "id": "AGO:luanda-thirst",
+   "title": "Luanda runs short of water",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "Luanda rationed the water of the Kwanza",
+   "aside": "The city had outgrown every plant built for it, usually between the ribbon and the last household connection.",
+   "earliest": 2050,
+   "latest": 2086,
+   "chance": 0.3,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [
+    "rich"
+   ],
+   "today": "A plant on the Kwanza opened in December 2026 and a second was due within months. Together they are meant to raise supply from 49 to 100 litres a head a day. The president warned that a growing population would soon need more.",
+   "sources": [
+    50
+   ]
+  },
+  {
+   "id": "AGO:sable",
+   "title": "The giant sable returns",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "The giant sable was taken off the list of critically endangered animals",
+   "aside": "The recovery went back to a single bull delivered by an air force helicopter in 2009, still regarded as the service’s least disputed operation.",
+   "earliest": 2056,
+   "latest": 2094,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "About 310 giant sable, found only in Angola, live in two reserves in Malanje. In 2004 cameras showed only females; a bull was flown in five years later and the herd grew again.",
+   "sources": [
+    55
+   ]
+  },
+  {
+   "id": "AGO:food-first",
+   "title": "More food than oil",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "Angola earned more from food than from oil",
+   "aside": "Governments had promised to diversify the economy since the end of the war. In the end the oil did part of the work by running out.",
+   "earliest": 2058,
+   "latest": 2092,
+   "chance": 0.35,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "warming3"
+   ],
+   "today": "In late colonial times Angola was a major exporter of food; it now imports most of what it eats, with vast arable land unused. Oil is still 95% of exports.",
+   "sources": [
+    57,
+    34
+   ]
+  },
+  {
+   "id": "AGO:malaria-end",
+   "title": "Angola without malaria",
+   "kind": "health",
+   "tone": "good",
+   "headline": "Angola was certified free of malaria",
+   "aside": "The last patient was well again in three days and spent three years being interviewed about it.",
+   "earliest": 2066,
+   "latest": 2099,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [
+    "war",
+    "poor"
+   ],
+   "before": [
+    "malaria-eradication"
+   ],
+   "today": "Cases have risen by 36% since 2015, to 229 for every thousand people at risk, and deaths by almost half in ten years. That is one of the worst records among the 14 hardest-hit countries.",
+   "sources": [
+    49
+   ]
+  },
+  {
+   "id": "AGO:last-platform",
+   "title": "The last oil platform",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "The last oil platform off Cabinda was shut down",
+   "aside": "The strategy of 2026 had planned production up to 2050 and had left the page after that to its successors.",
+   "earliest": 2064,
+   "latest": 2099,
+   "chance": 0.45,
+   "needs": [
+    "oilDecline"
+   ],
+   "stops": [],
+   "today": "Cabinda’s waters have given more than half of Angola’s oil. The government wants 600 billion dollars of investment by 2050 to keep output between 1.5 and 1.8 million barrels a day.",
+   "sources": [
+    45,
+    56
+   ]
+  },
+  {
+   "id": "AGO:kimbundu",
+   "title": "Kimbundu falls silent at home",
+   "kind": "culture",
+   "tone": "bad",
+   "headline": "A census found fewer than one Angolan in a hundred speaking Kimbundu at home",
+   "aside": "The question, like nearly all the answers, was in Portuguese.",
+   "earliest": 2068,
+   "latest": 2100,
+   "chance": 0.1,
+   "needs": [],
+   "stops": [],
+   "today": "In the census of 2024, 45.5% of Angolans had Portuguese as their mother tongue and 10.8% Kimbundu, although the Ambundu are 27% of the population. Semba joined UNESCO’s list in December 2026.",
+   "sources": [
+    56,
+    51
+   ]
+  },
+  {
+   "id": "AGO:new-capital",
+   "title": "The government leaves Luanda",
+   "kind": "infrastructure",
+   "tone": "neutral",
+   "headline": "The government moved out of Luanda to a new seat beside the airport",
+   "aside": "The ministries went first, the ministers somewhat later, and the traffic on both roads was unchanged.",
+   "earliest": 2062,
+   "latest": 2098,
+   "chance": 0.12,
+   "needs": [],
+   "stops": [
+    "debt",
+    "war"
+   ],
+   "today": "Icolo e Bengo, cut out of Luanda province in 2024, already holds the country’s largest airport, its special economic zone and the capital’s new water plant.",
+   "sources": [
+    14,
+    50
+   ]
+  },
+  {
+   "id": "AGO:centenary",
+   "title": "A stamp for three enemies",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "Neto, Roberto and Savimbi shared a postage stamp for the centenary of independence",
+   "aside": "The three had last agreed on anything in January 1975, and it had not lasted the summer.",
+   "earliest": 2075,
+   "latest": 2075,
+   "chance": 0.3,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The leaders of the three independence movements signed a pact in January 1975 and were at war within months. Savimbi, killed in 2002, was given a proper burial only in 2019.",
+   "sources": [
+    56,
+    1
+   ]
+  },
+  {
+   "id": "AGO:seafront",
+   "title": "Luanda gives up a seafront",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Luanda abandoned part of its seafront to the Atlantic",
+   "aside": "The plan called it a managed retreat. The management arrived after the retreat.",
+   "earliest": 2070,
+   "latest": 2100,
+   "chance": 0.3,
+   "needs": [
+    "warming3"
+   ],
+   "stops": [],
+   "today": "About half of the population lives near the coast, where rising seas are named as a significant risk. The capital itself stands on the shore.",
+   "sources": [
+    56
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2022 Angolan general election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2022_Angolan_general_election&oldid=1386390726",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "BTI 2026 Country Report: Angola",
+   "publisher": "Bertelsmann Stiftung",
+   "url": "https://bti-project.org/en/reports/country-report/AGO",
+   "date": "2026"
+  },
+  {
+   "title": "World Report 2026: Angola",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/world-report/2026/country-chapters/angola",
+   "date": "2025-12-17"
+  },
+  {
+   "title": "Angola’s top court turns anti-money laundering rules against NGOs",
+   "publisher": "Institute for Security Studies",
+   "url": "https://issafrica.org/iss-today/angola-s-top-court-turns-anti-money-laundering-rules-against-ngos",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Angola’s wave of protests reflects historic lows in MPLA support",
+   "publisher": "Institute for Security Studies",
+   "url": "https://issafrica.org/iss-today/angola-s-wave-of-protests-reflects-historic-lows-in-mpla-support",
+   "date": "2025-08-11"
+  },
+  {
+   "title": "Angola’s crackdown on protesters could fuel separatist violence",
+   "publisher": "Institute for Security Studies",
+   "url": "https://issafrica.org/iss-today/angola-s-crackdown-on-protesters-could-fuel-separatist-violence",
+   "date": "2024-08-14"
+  },
+  {
+   "title": "MPLA chooses Manuel Homem as candidate for President of the Republic",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Politics/51037/MPLA-chooses-Manuel-Homem-as-candidate-for-President-of-the-Republic.htm",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "João Lourenço re-elected leader of the MPLA with 98.5 percent of the votes",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Politics/51027/Jo%C3%A3o-Louren%C3%A7o-re-elected-leader-of-the-MPLA-with-985-percent-of-the-votes.htm",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "João Lourenço aperta controlo sobre o MPLA e reforça influência nos tribunais antes das eleições de 2027",
+   "publisher": "Angola 24 Horas",
+   "url": "https://www.angola24horas.com/opiniao/item/35527-joao-lourenco-aperta-controlo-sobre-o-mpla-e-reforca-influencia-nos-tribunais-antes-das-eleicoes-de-2027",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Higino Carneiro insists he is not giving up following the rejection of his bid for the MPLA leadership",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/102026/Politics/50520/Higino-Carneiro-insists-he-is-not-giving-up-following-the-rejection-of-his-bid-for-the-MPLA-leadership.htm",
+   "date": "2026-10-23"
+  },
+  {
+   "title": "Higino Carneiro intimado a responder perante Comissão de Disciplina do Comité Central",
+   "publisher": "Observador",
+   "url": "https://observador.pt/2026/10/29/higino-carneiro-intimado-a-responder-perante-comissao-de-disciplina-do-comite-central/",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Nas ruas, “ninguém vai esperar pelo apito da UNITA”",
+   "publisher": "Observador",
+   "url": "https://observador.pt/especiais/face-a-um-mpla-fraturado-jovens-angolanos-querem-mobilizar-se-nas-ruas-desta-vez-ninguem-vai-esperar-pelo-apito-da-unita/",
+   "date": "2026-10-18"
+  },
+  {
+   "title": "UNITA says it is prepared to defeat its opponent from the MPLA",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Politics/51052/UNITA-says-it-is-prepared-to-defeat-its-opponent-from-the-MPLA.htm",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Political scientist says Angola lacks comprehensive dialogue to avoid an electoral crisis in 2027",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Politics/51048/Political-scientist-says-Angola-lacks-comprehensive-dialogue-to-avoid-an-electoral-crisis-in-2027.htm",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "João Lourenço warns new Constitutional Court judges about their responsibility in the country’s elections",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Politics/51097/Jo%C3%A3o-Louren%C3%A7o-warns-new-Constitutional-Court-judges-about-their-responsibility-in-the-country%27s-elections.htm",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "PRAJA – Servir Angola prepara “assalto” ao poder com arrojado programa de Governo",
+   "publisher": "Novo Jornal",
+   "url": "https://novojornal.co.ao/politica/detalhe/praja-servir-angola-prepara-assalto-ao-poder-com-arrojado-programa-de-governo-76731.html",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Abel Chivukuvuku admite negociar com MPLA ou UNITA caso nenhum partido alcance maioria absoluta",
+   "publisher": "Angola 24 Horas",
+   "url": "https://www.angola24horas.com/component/k2/item/35542-abel-chivukuvuku-admite-negociar-com-mpla-ou-unita-caso-nenhum-partido-alcance-maioria-absoluta",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "FNLA: Ala do presidente Nimi-a-Nsimbi escolhe esta semana o cabeça de lista do partido às eleições de 2027",
+   "publisher": "Novo Jornal",
+   "url": "https://novojornal.co.ao/politica/detalhe/fnla-ala-do-presidente-nimi-a-nsimbi-escolhe-esta-semana-o-cabeca-de-lista-do-partido-as-eleicoes-de-2027-76744.html",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Parlamento despede-se de 2026 com UNITA a lamentar bloqueio a pedidos de debates e MPLA destaca o OGE 2027",
+   "publisher": "Novo Jornal",
+   "url": "https://novojornal.co.ao/politica/detalhe/parlamento-despede-se-de-2026-com-unita-a-lamentar-bloqueio-a-pedidos-de-debates-e-mpla-destaca-o-oge-2027-76716.html",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "MPLA aprova OGE 2027 com apoio de partidos da oposição e UNITA denuncia “sangria nacional”",
+   "publisher": "Angola 24 Horas",
+   "url": "https://www.angola24horas.com/component/k2/item/35512-mpla-aprova-oge-2027-com-apoio-de-partidos-da-oposicao-e-unita-denuncia-sangria-nacional",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "UNITA vai relançar Frente Patriótica para tirar MPLA do poder em 2027",
+   "publisher": "Angola 24 Horas",
+   "url": "https://www.angola24horas.com/politica/item/34999-unita-vai-relancar-frente-patriotica-para-tirar-mpla-do-poder-em-2027",
+   "date": "2026-09-05"
+  },
+  {
+   "title": "UNITA: 19 milhões de angolanos sem BI e sem voto",
+   "publisher": "Observador",
+   "url": "https://observador.pt/2026/11/10/unita-denuncia-que-19-milhoes-de-angolanos-nao-tem-bi-e-alerta-para-riscos-de-exclusao-eleitoral-nas-eleicoes-de-2027/",
+   "date": "2026-11-10"
+  },
+  {
+   "title": "Angola. Associações pedem inquérito ao registo eleitoral",
+   "publisher": "Observador",
+   "url": "https://observador.pt/2026/10/31/associacoes-civicas-pedem-inquerito-judicial-ao-registo-eleitoral-em-angola/",
+   "date": "2026-10-31"
+  },
+  {
+   "title": "Cabinda War",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Cabinda_War&oldid=1386424487",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "UCDP datasets on organised violence, version 26.1 (events and dyads)",
+   "publisher": "Uppsala Conflict Data Program",
+   "url": "https://ucdp.uu.se/downloads/",
+   "date": "2026"
+  },
+  {
+   "title": "Angolan Armed Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Angolan_Armed_Forces&oldid=1390160920",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "President congratulates the army on its 35th anniversary and reaffirms the need to continue modernizing the military force",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Politics/51111/President-congratulates-the-army-on-its-35th-anniversary-and-reaffirms-the-need-to-continue-modernizing-the-military-force.htm",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Angola: Protest Defendants Await Appeals a Year On",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2025/07/29/angola-protest-defendants-await-appeals-a-year-on",
+   "date": "2025-07-29"
+  },
+  {
+   "title": "José Manuel Imbamba among the new cardinals appointed by Pope Leo XIV",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Society/51058/Jos%C3%A9-Manuel-Imbamba-among-the-new-cardinals-appointed-by-Pope-Leo-XIV.htm",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Pope Leo tells Angola during huge Mass to ‘build hope’",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/4/19/pope-leo-tells-angola-during-huge-mass-to-build-hope",
+   "date": "2026-04-19"
+  },
+  {
+   "title": "Angola is oil rich. So why a fuel price hike that led to deadly protests?",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2025/8/5/in-oil-rich-angola-poverty-hunger-and-deadly-unrest-over-fuel-price-hikes",
+   "date": "2025-08-05"
+  },
+  {
+   "title": "The government proposes a 10 percent salary increase for 2027. Unions think it’s insufficient",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/102026/Economy/50550/The-government-proposes-a-10-percent-salary-increase-for-2027-Unions-think-it%27s-insufficient.htm",
+   "date": "2026-10-26"
+  },
+  {
+   "title": "Linhas curtas duplicam despesas dos passageiros e provocam revolta",
+   "publisher": "Expansão",
+   "url": "https://expansao.co.ao/angola/detalhe/linhas-curtas-duplicam-despesas-dos-passageiros-e-provocam-revolta-76737.html",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Ministro do Interior ordena reforço das acções operativas para reduzir a criminalidade violenta no país",
+   "publisher": "Novo Jornal",
+   "url": "https://novojornal.co.ao/politica/detalhe/ministro-do-interior-ordena-reforco-das-accoes-operativas-para-reduzir-a-criminalidade-violenta-no-pais-76740.html",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Angola: overview",
+   "publisher": "World Bank",
+   "url": "https://www.worldbank.org/ext/en/country/angola",
+   "date": "2026-09-28"
+  },
+  {
+   "title": "Angola arrisca mais endividamento e perda de reservas por adiar reformas, alerta FMI",
+   "publisher": "Expansão, in Angola 24 Horas",
+   "url": "https://www.angola24horas.com/sociedade/item/35507-angola-arrisca-mais-endividamento-e-perda-de-reservas-por-adiar-reformas-alerta-fmi",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Lobito Corridor with overall investment needs estimated at 16 billion dollars, Government announces",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Transports/51138/Lobito-Corridor-with-overall-investment-needs-estimated-at-16-billion-dollars-Government-announces.htm",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Mota-Engil and Odebrecht are chosen to build the new Lobito Corridor line",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/102026/Transports/50580/Mota-Engil-and-Odebrecht-are-chosen-to-build-the-new-Lobito-Corridor-line.htm",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "First shipment of copper from Angola arrives in the USA by sea",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Transports/51115/First-shipment-of-copper-from-Angola-arrives-in-the-USA-by-sea.htm",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Landmine accidents have caused 11 deaths and 19 injuries in the country this year",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Society/51131/Landmine-accidents-have-caused-11-deaths-and-19-injuries-in-the-country-this-year.htm",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Angola will buy 10 percent of De Beers for 180 million dollars",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/112026/RawMaterials/50838/Angola-will-buy-10-percent-of-De-Beers-for-180-million-dollars.htm",
+   "date": "2026-11-20"
+  },
+  {
+   "title": "Country among the world’s three largest diamond producers in 2025",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/102026/RawMaterials/50611/Country-among-the-world%27s-three-largest-diamond-producers-in-2025.htm",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "Diamantino Azevedo inaugurates residential village with 350 houses in Lunda Sul",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Society/51108/Diamantino-Azevedo-inaugurates-residential-village-with-350-houses-in-Lunda-Sul.htm",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Start of Baynes Angola-Namibia Hydroelectric Project remains to be defined",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Energy/51083/Start-of-Baynes-Angola-Namibia-Hydroelectric-Project-remains-to-be-defined.htm",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Cabinda should be connected to the national electricity grid by 2029, reveals João Lourenço",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Energy/50991/Cabinda-should-be-connected-to-the-national-electricity-grid-by-2029-reveals-Jo%C3%A3o-Louren%C3%A7o.htm",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "The government wants to mobilize 600 billion dollars for oil and gas over 25 years",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/112026/Energy/50909/The-government-wants-to-mobilize-600-billion-dollars-for-oil-and-gas-over-25-years.htm",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Angola signs agreement with Transafrica to advance the Soyo refinery",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/112026/Energy/50757/Angola-signs-agreement-with-Transafrica-to-advance-the-Soyo-refinery.htm",
+   "date": "2026-11-13"
+  },
+  {
+   "title": "Locals say drought is no longer a concern in Cunene province",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/112026/Environment/50791/Locals-say-drought-is-no-longer-a-concern-in-Cunene-province.htm",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Angola: Flood Survivors Living in Precarious Conditions",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2026/05/12/angola-flood-survivors-living-in-precarious-conditions",
+   "date": "2026-05-12"
+  },
+  {
+   "title": "Angola among the countries with the highest malaria rates in 2025",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Health/51008/Angola-among-the-countries-with-the-highest-malaria-rates-in-2025.htm",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "João Lourenço inaugurates Quilonga Grande water supply system that will benefit five million people",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Energy/50989/Jo%C3%A3o-Louren%C3%A7o-inaugurates-Quilonga-Grande-water-supply-system-that-will-benefit-five-million-people.htm",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Semba is classified as Intangible Cultural Heritage by UNESCO",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Culture/50948/Semba-is-classified-as-Intangible-Cultural-Heritage-by-UNESCO.htm",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "João Lourenço",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Jo%C3%A3o_Louren%C3%A7o&oldid=1392752056",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Jornalista revisita transição de 2017 com “A Sucessão, a Bicefalia e Outras Histórias”",
+   "publisher": "Novo Jornal",
+   "url": "https://novojornal.co.ao/cultura/detalhe/jornalista-revisita-transicao-de-2017-com-a-sucessao-a-bicefalia-e-outras-historias-76048.html",
+   "date": "2026-11-13"
+  },
+  {
+   "title": "PR chose Manuel Homem but cannot guarantee that he will follow his wishes, says analyst",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Politics/51117/PR-chose-Manuel-Homem-but-cannot-guarantee-that-he-will-follow-his-wishes-says-analyst.htm",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Giant sable antelope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Giant_sable_antelope&oldid=1380740015",
+   "date": "2026-10-17"
+  },
+  {
+   "title": "Angola",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Angola&oldid=1392233606",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Economy of Angola",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Economy_of_Angola&oldid=1381606251",
+   "date": "2026-10-23"
+  },
+  {
+   "title": "Mozambique’s Frelimo party expresses “unconditional support” for the MPLA in João Lourenço’s re-election",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122026/Politics/51036/Mozambique%27s-Frelimo-party-expresses-unconditional-support-for-the-MPLA-in-Jo%C3%A3o-Louren%C3%A7o%27s-re-election.htm",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Tribunal angolano condena líder de organização a 23 anos de prisão por alta traição",
+   "publisher": "Lusa, in RTP",
+   "url": "https://www.rtp.pt/noticias/mundo/tribunal-angolano-condena-lider-de-organizacao-a-23-anos-de-prisao-por-alta-traicao_n1664471",
+   "date": "2025-06-24"
+  },
+  {
+   "title": "Rituais de magia fomentaram violência em Cafunfo, Angola -- Rafael Marques de Morais",
+   "publisher": "Lusa, in RTP",
+   "url": "https://www.rtp.pt/noticias/mundo/rituais-de-magia-fomentaram-violencia-em-cafunfo-angola-rafael-marques-de-morais_n1356465",
+   "date": "2021-10-17"
+  },
+  {
+   "title": "Court orders release of “Zeca Mutchima”, leader of Lunda Norte Protectorate",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/022023/Defense/34517/Court-orders-release-of-%E2%80%9CZeca-Mutchima%E2%80%9D-leader-of-Lunda-Norte-Protectorate.htm",
+   "date": "2023-02-21"
+  },
+  {
+   "title": "Lunda Norte Province",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Lunda_Norte_Province&oldid=1378744413",
+   "date": "2026-10-06"
+  },
+  {
+   "title": "Bloco Democrático exige responsabilização por repressão policial contra a UNITA",
+   "publisher": "Lusa, in Angola 24 Horas",
+   "url": "https://www.angola24horas.com/politica/item/34846-bloco-democratico-exige-responsabilizacao-por-repressao-policial-contra-a-unita",
+   "date": "2026-08-09"
+  },
+  {
+   "title": "“Não façam mais o que fizeram”: Adalberto Costa Júnior apela à polícia no Uíge",
+   "publisher": "Lusa, in Angola 24 Horas",
+   "url": "https://www.angola24horas.com/politica/item/34992-nao-facam-mais-o-que-fizeram-adalberto-costa-junior-apela-a-policia-no-uige",
+   "date": "2026-09-03"
+  },
+  {
+   "title": "Government says situation in Cabinda is stable following FLEC-FAC ceasefire announcement",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/042025/Politics/44135/Government-says-situation-in-Cabinda-is-stable-following-FLEC-FAC-ceasefire-announcement.htm",
+   "date": "2025-04-16"
+  },
+  {
+   "title": "Higino Carneiro aceita decisão judicial mas questiona MPLA",
+   "publisher": "Observador",
+   "url": "https://observador.pt/2026/09/12/higino-carneiro-aceita-decisao-judicial-mas-questiona-mpla/",
+   "date": "2026-09-12"
+  },
+  {
+   "title": "MPLA rejeita candidatura de António Venâncio à liderança do partido por falta de assinaturas",
+   "publisher": "Angola 24 Horas",
+   "url": "https://www.angola24horas.com/politica/item/35267-mpla-rejeita-candidatura-de-antonio-venancio-a-lideranca-do-partido-por-falta-de-assinaturas",
+   "date": "2026-11-03"
+  },
+  {
+   "title": "Empresas públicas passam a pagar os próprios combustíveis e Estado corta subsídios em 57%",
+   "publisher": "Angola 24 Horas",
+   "url": "https://www.angola24horas.com/politica/item/35269-empresas-publicas-passam-a-pagar-os-proprios-combustiveis-e-estado-corta-subsidios-em-57",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "Angola re-evaluates the Soyo project but maintains its goals of three more refineries by 2027",
+   "publisher": "Ver Angola",
+   "url": "https://www.verangola.net/va/en/122025/Energy/47015/Angola-re-evaluates-the-Soyo-project-but-maintains-its-goals-of-three-more-refineries-by-2027.htm",
+   "date": "2025-12-05"
+  },
+  {
+   "title": "Front for the Liberation of the Enclave of Cabinda",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Front_for_the_Liberation_of_the_Enclave_of_Cabinda&oldid=1384619747",
+   "date": "2026-11-09"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Lundas: the file left out the treason trial of June 2025, in which the leader of the Manifesto group in Angola got 23 years and the group was outlawed. Added as a precedent and in the status of the movement, which is now described as two rival branches with different aims",
+   "Lundas, 2021: the precedent said only that government forces killed civilians. It now names Cafunfo and gives the police account, the one of civil society and an independent inquiry. The claims that the movement is “unarmed” and “has not taken up arms” are gone, since the state and that inquiry dispute them",
+   "Street, 2025: “more than 1,200 arrested” cited a page that says over 1,500. The figure is Human Rights Watch’s and now cites it",
+   "Succession: 28 leaders were dropped from the Political Bureau; the file said they “left”. A second rejected contender, the role of the Constitutional Court and the pending embezzlement case against the general were added",
+   "Succession: the prosecution of the former president’s children is no longer placed within one year of the handover",
+   "Power: added the police action against UNITA in Uíge in August 2026, which was missing",
+   "Presidency: it does not appoint the top judges on its own. The president names four of the eleven members of the Constitutional Court",
+   "Cabinda: added that the government denies any armed conflict and calls FLEC-FAC terrorist, that the truce of 2025 was declared by one side only, and that death tolls are announced by the guerrillas and seldom confirmed",
+   "Cabinda, 2006: no source says that rivals called the pact “a surrender”. Reworded to what the source reports",
+   "Fuel: subsidies are not a share “that everyone receives”, since the better-off use more. Added the 2027 budget, which cuts the bill by 57% by charging state companies",
+   "Congo-Brazzaville: removed the killing of three FLEC commanders in 2011, which Wikipedia itself marks as unsourced",
+   "Congo-Kinshasa: removed the mediation with the M23, which the cited page does not mention",
+   "Taxis and unions: passengers were complaining, not protesting; the association’s answer was added; the unions’ words on the 10% rise were corrected and the budget that kept it was added",
+   "PRS: the Humanist Party (PHA), which also holds two seats, was not named anywhere",
+   "Zambia railway: the consortia are preferred bidders without a contract; the file said they had been chosen",
+   "Direct vote: Angolans did vote for a president once, in 1992. Headline, aside and present state corrected",
+   "Luanda’s water: 73 litres a day is a target that depends on new connections; the second plant due within months was added, and an aside that contradicted the president’s own warning was rewritten",
+   "Refineries: added the Lobito project and its progress. Cabinda cable: “fossil fuels” became “most of its electricity”",
+   "Basketball: the source gives twelve titles but does not date the last one",
+   "Asides rewritten for the identity card (it said that the card was free, which no source supports), Kimbundu (an origin of the word semba that the source does not give), the cup, the direct vote and Luanda’s water",
+   "Twenty chances lowered, most of all the split of the MPLA (0.25 to 0.12), the loss on De Beers (0.3 to 0.15), the railway to Zambia (0.5 to 0.35) and Kimbundu below one in a hundred (0.3 to 0.1)"
+  ],
+  "unconfirmed": [
+   "No report of fighting in Cabinda in 2026 was found, and none that it stopped. The deaths for 2024 and 2025 come from the UCDP tables; the cited address is their download page, not a page with the figure",
+   "Whether the 198 people sentenced in Saurimo have had their appeal since September 2025, and whether the sentence of 23 years was appealed",
+   "The 28 leaders dropped from the MPLA’s Political Bureau come from one opinion article",
+   "The toll of July 2025 varies with the source from 22 to 30; the file uses Human Rights Watch’s “at least 29”",
+   "Web search was refused for most of this check because its shared limit had been reached. Events of 2026 were followed through the cited pages and the pages they link to, so something may be missing",
+   "Weights, shares, tilt, playbooks and chances are judgements",
+   "The bulk link check never came back clean: with 71 addresses opened at once, a different set timed out on each run and none was reported gone. Opened one at a time on 23 December 2026, all 71 answered"
+  ]
+ }
+}

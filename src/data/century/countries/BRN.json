@@ -1,0 +1,1836 @@
+{
+ "iso3": "BRN",
+ "name": "Brunei Darussalam",
+ "asOf": "2026-12-23",
+ "summary": "A sultanate of about 470,000 people on the coast of Borneo, under the same sultan since 1967 and a state of emergency declared in 1962. There is no national election, no income tax and almost no open quarrel. High prices since the war in the Gulf are easing a deficit that had reached 19 percent of output, but the fields are ageing and nearly one young worker in five has no job. In June 2026 two more of the sultan’s sons joined the cabinet. The open questions are who pays when the savings shrink, how the next reign begins, what becomes of a penal code whose harshest penalties are written but not applied, and when some 20,000 stateless residents will become citizens.",
+ "government": {
+  "system": "Absolute monarchy. The sultan is head of state and of government and appoints the cabinet, the senior judges and all members of an advisory council. Emergency powers have been renewed every two years since 1962. Village consultative councils are elected from approved candidates",
+  "since": 1984,
+  "lastElection": 1965,
+  "nextElection": null,
+  "everyYears": null,
+  "rules": "BRN:crown"
+ },
+ "blocs": [
+  {
+   "actor": "BRN:crown",
+   "share": 1,
+   "year": 2026,
+   "source": 1
+  }
+ ],
+ "actors": [
+  {
+   "id": "BRN:crown",
+   "name": "The Sultan and the Prime Minister’s Office",
+   "short": "Sultan’s government",
+   "kind": "institution",
+   "base": "The throne and the cabinet it appoints; under the state philosophy of Malay Islamic Monarchy it claims to speak for all citizens",
+   "aim": "Keep the monarchy, the faith and the free services in one bargain, and find an income beside oil and gas",
+   "status": "Sultan Hassanal Bolkiah, 80, on the throne since 1967, is also prime minister, defence minister and finance minister. In June 2026 he renewed the cabinet and gave two of his sons their first ministries, one of them foreign affairs.",
+   "since": 1984,
+   "weight": 10,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    18,
+    4,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "BRN:house",
+   "name": "The House of Bolkiah and the Council of Succession",
+   "short": "Royal family",
+   "kind": "institution",
+   "base": "The branches of the royal family and the high nobles who, with religious councillors, sit in the body that settles a disputed succession",
+   "aim": "Keep rank, allowances and offices, and pass the throne on without a quarrel",
+   "status": "Crown Prince Al-Muhtadee Billah, senior minister since 2005, acts for his father when he is away. No dispute over his place is known.",
+   "since": 1959,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    1,
+    5,
+    18,
+    4
+   ]
+  },
+  {
+   "id": "BRN:bia",
+   "name": "Brunei Investment Agency",
+   "short": "Investment agency",
+   "kind": "institution",
+   "base": "The arm of the finance ministry that holds the country’s savings abroad",
+   "aim": "Make the savings last longer than the oil",
+   "status": "Years of deficits have been paid from the country’s reserves. Since August 2025 it has owned nearly a fifth of the company behind Bridgewater, an American hedge fund. Outside economists ask for fuller public accounts of the funds; the government says that its reporting is being improved.",
+   "since": 1983,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 82,
+    "unit": "billion US dollars by an outside estimate; the true figure is secret",
+    "year": 2026,
+    "source": 52
+   },
+   "sources": [
+    15,
+    19,
+    4,
+    51,
+    52
+   ]
+  },
+  {
+   "id": "BRN:finance",
+   "name": "Ministry of Finance",
+   "short": "Finance ministry",
+   "kind": "institution",
+   "base": "The officials who write the budget and oversee the state’s companies",
+   "aim": "Shrink a deficit that oil no longer covers, without breaking the promise of no income tax",
+   "status": "The deficit reached 19 percent of output in the financial year 2025. War in the Gulf raised prices in 2026 and should cut it to about 11 percent.",
+   "since": null,
+   "weight": 7,
+   "arms": 0,
+   "size": {
+    "value": 6300000000,
+    "unit": "Brunei dollars of planned spending",
+    "year": 2026,
+    "source": 21
+   },
+   "sources": [
+    21,
+    19,
+    20
+   ]
+  },
+  {
+   "id": "BRN:security",
+   "name": "Royal Brunei Police Force and Internal Security Department",
+   "short": "Police and ISD",
+   "kind": "institution",
+   "base": "The police and the domestic intelligence service, which answer to the sultan’s ministers",
+   "aim": "Prevent organised opposition and unlicensed gatherings",
+   "status": "May hold suspects without charge for renewable terms of two years. In June 2026 the head of internal security was raised from deputy minister to minister for security and law, and kept his post.",
+   "since": null,
+   "weight": 6,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    6,
+    18,
+    37
+   ]
+  },
+  {
+   "id": "BRN:forces",
+   "name": "Royal Brunei Armed Forces",
+   "short": "Armed forces",
+   "kind": "army",
+   "base": "Army, navy and air force under the sultan as supreme commander, with volunteers only",
+   "aim": "Guard the oil platforms, the sea zone and the throne",
+   "status": "The sultan commands them as field marshal and is also minister of defence. Their budget for the financial year 2024 was 796 million Brunei dollars.",
+   "since": 1961,
+   "weight": 5,
+   "arms": 4,
+   "size": {
+    "value": 7200,
+    "unit": "active personnel",
+    "year": 2026,
+    "source": 8
+   },
+   "sources": [
+    8,
+    18
+   ]
+  },
+  {
+   "id": "BRN:garrison",
+   "name": "British Forces Brunei (Royal Gurkha Rifles)",
+   "short": "British garrison",
+   "kind": "foreign force",
+   "base": "A Gurkha infantry battalion of the British Army with a jungle warfare school, based near the oil town of Seria",
+   "aim": "Train for the jungle, keep a British foothold in Asia and be at hand if the sultan asks for help",
+   "status": "Stays under an agreement renewed in December 2024, by custom for five years at a time. The sultan pays part of the cost.",
+   "since": 1963,
+   "weight": 3,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    9,
+    43
+   ]
+  },
+  {
+   "id": "BRN:mora",
+   "name": "Ministry of Religious Affairs and the Islamic Religious Council",
+   "short": "Religious authorities",
+   "kind": "religious body",
+   "base": "The state’s religious officials, for the Shafi’i school of Sunni Islam, which most citizens follow",
+   "aim": "Enforce the Syariah Penal Code, run the religious schools and bring other laws into line with Islamic principles",
+   "status": "The minister, in the cabinet since 2005, retired in the reshuffle of June 2026. Twelve mosques are planned; every Friday sermon is approved in advance.",
+   "since": null,
+   "weight": 7,
+   "arms": 0.5,
+   "size": {
+    "value": 280300000,
+    "unit": "Brunei dollars of planned spending",
+    "year": 2026,
+    "source": 22
+   },
+   "sources": [
+    22,
+    18,
+    41
+   ]
+  },
+  {
+   "id": "BRN:legco",
+   "name": "Legislative Council",
+   "short": "Legislative Council",
+   "kind": "institution",
+   "base": "Ministers, title-holders and district figures chosen by the sultan; several raise local complaints in public",
+   "aim": "Be consulted on budgets and laws, which it cannot refuse",
+   "status": "Partly filled by direct vote only once, in 1965; disbanded weeks after independence in 1984 and revived in 2004. Since 2025 it meets twice a year.",
+   "since": 1959,
+   "weight": 2.5,
+   "arms": 0,
+   "size": {
+    "value": 33,
+    "unit": "members, all appointed",
+    "year": 2023,
+    "source": 37
+   },
+   "sources": [
+    23,
+    1,
+    37,
+    45,
+    44
+   ]
+  },
+  {
+   "id": "BRN:ndp",
+   "name": "National Development Party",
+   "short": "NDP",
+   "kind": "party",
+   "base": "The only legal party. It is royalist and speaks for citizens who want a party inside the Malay Islamic Monarchy, not against it",
+   "aim": "Exist legally beside the monarchy, as a partner of the government",
+   "status": "Its founder had commanded the rebels of 1962; it was registered after swearing loyalty to the sultan. It has no seat in the appointed council.",
+   "since": 2005,
+   "weight": 0.5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    37,
+    1,
+    3,
+    2,
+    53
+   ]
+  },
+  {
+   "id": "BRN:service",
+   "name": "The civil service",
+   "short": "Civil service",
+   "kind": "institution",
+   "base": "The ministries and their staff, whose pay and benefits still draw people away from private firms; it has no union",
+   "aim": "Keep pay, pensions and staff numbers while the budget shrinks",
+   "status": "Pay takes more than a third of the budget. Staff adjustments in 2025 helped to raise unemployment to 5 percent.",
+   "since": null,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 2310000000,
+    "unit": "Brunei dollars for pay and pensions",
+    "year": 2026,
+    "source": 21
+   },
+   "sources": [
+    21,
+    19
+   ]
+  },
+  {
+   "id": "BRN:shell",
+   "name": "Brunei Shell Petroleum",
+   "short": "Brunei Shell",
+   "kind": "union or business",
+   "base": "A company owned half by the government and half by Shell; the largest employer after the state",
+   "aim": "Keep ageing fields producing and find new ones near existing pipes",
+   "status": "The chief producer of oil and gas. National output averaged just under 100,000 barrels of crude a day in 2024, less than half the peak of 1979.",
+   "since": 1957,
+   "weight": 7,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    14,
+    35,
+    15
+   ]
+  },
+  {
+   "id": "BRN:hengyi",
+   "name": "Hengyi Industries",
+   "short": "Hengyi refinery",
+   "kind": "union or business",
+   "base": "A refinery on the island of Pulau Muara Besar, owned 70 percent by a Chinese group and 30 percent by a state fund",
+   "aim": "Turn mostly imported crude into fuel and chemicals for Asia, and enlarge the plant",
+   "status": "Covers the country’s own need for fuel. A second phase, meant to more than double its capacity by 2029, goes ahead with less than half of the investment first announced.",
+   "since": 2011,
+   "weight": 4.5,
+   "arms": 0,
+   "size": {
+    "value": 175000,
+    "unit": "barrels a day of refining capacity",
+    "year": 2019,
+    "source": 16
+   },
+   "sources": [
+    16,
+    19,
+    50
+   ]
+  },
+  {
+   "id": "BRN:chinese",
+   "name": "Chinese Chamber of Commerce and the Chinese associations",
+   "short": "Chinese associations",
+   "kind": "community organisation",
+   "base": "Business and dialect associations that claim to speak for the ethnic Chinese, a tenth of the population, many of them stateless",
+   "aim": "Citizenship, secure land titles and room for Chinese schools, sought through quiet contacts and an occasional question in the council",
+   "status": "Royal visitors attend their New Year celebrations; lion dances are limited to three days and a few approved places.",
+   "since": 1947,
+   "weight": 2.5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    10,
+    41,
+    48
+   ]
+  },
+  {
+   "id": "BRN:churches",
+   "name": "The six approved churches",
+   "short": "Churches",
+   "kind": "religious body",
+   "base": "Christian congregations and their schools; the census of 2022 counted 6.7 percent of residents as Christian",
+   "aim": "Permission to repair, enlarge and build, and to teach their own pupils their own faith",
+   "status": "The last church was built in the 1960s. Requests for permits wait for years, according to their leaders; more than half of the pupils in their schools are Muslim.",
+   "since": null,
+   "weight": 1,
+   "arms": 0,
+   "size": {
+    "value": 6,
+    "unit": "approved churches",
+    "year": 2023,
+    "source": 41
+   },
+   "sources": [
+    41
+   ]
+  },
+  {
+   "id": "BRN:monitors",
+   "name": "Human Rights Watch and exiled monitors",
+   "short": "Rights monitors",
+   "kind": "movement",
+   "base": "Organisations that speak from abroad for people exposed to the penal code",
+   "aim": "Repeal of the Syariah Penal Code and an end to detention without trial",
+   "status": "Human Rights Watch asked for repeal in 2019. The Brunei Project, run from exile, appears to have closed by 2023.",
+   "since": null,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    42,
+    37
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "BRN:ballot",
+   "title": "A throne that decides, and no national vote since 1965",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The palace and the forces that answer to it",
+     "actors": [
+      "BRN:crown",
+      "BRN:security",
+      "BRN:forces"
+     ]
+    },
+    {
+     "name": "The legal party and the appointed councillors, the only channels left for political demands",
+     "actors": [
+      "BRN:ndp",
+      "BRN:legco"
+     ]
+    }
+   ],
+   "about": "In 1962 a left-wing party won the district elections, quarrelled with the sultan and the British over Malaysia, rose in arms and was banned. The emergency declared that December has been renewed every two years since. The last general election, in March 1965, filled ten of the council’s 21 seats. In 2004 the sultan revived the council and announced elected seats; no date was ever set. No one campaigns for them in public today, and neither the legal party nor the councillors oppose the throne: they are only the places where a demand could be voiced. Gatherings of more than ten people need a permit, the daily press belongs to the state or the royal family, and complaints go through councillors and social media.",
+   "regions": [
+    "Bandar Seri Begawan",
+    "Brunei-Muara",
+    "Belait",
+    "Tutong"
+   ],
+   "since": 1962,
+   "rung": 0,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "United Kingdom",
+     "iso3": "GBR",
+     "side": 0,
+     "how": "British troops put down the revolt of 1962. A garrison has stayed since, today a Gurkha battalion, and is available to assist the sultan.",
+     "source": 9
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1962,
+     "what": "The Brunei People’s Party won the district elections, then its armed wing rose on 8 December. British troops ended the revolt in days: about 40 rebels were killed and 3,400 captured",
+     "source": 2
+    },
+    {
+     "year": 1965,
+     "what": "The only general election so far filled ten seats of the council. About 80 percent of the 19,144 registered voters took part, and three former members of the banned party were elected",
+     "source": 44
+    },
+    {
+     "year": 1973,
+     "what": "Detained leaders of the banned party escaped by sea to Limbang; the party was revived in exile the next year and is now believed defunct",
+     "source": 3
+    },
+    {
+     "year": 2004,
+     "what": "The Legislative Council was revived, and the sultan announced that 15 seats would be elected",
+     "source": 1
+    },
+    {
+     "year": 2008,
+     "what": "By this year the other small parties had been deregistered or had ceased to exist; only the National Development Party remained",
+     "source": 1
+    }
+   ],
+   "triggers": [
+    "A disputed or delayed succession",
+    "Cuts to pay, housing or free care announced without consultation",
+    "A corruption case that reaches the top of the state",
+    "Arrests over online criticism that citizens refuse to accept"
+   ],
+   "restraints": [
+    "Free health care and schooling, subsidised housing and no income tax",
+    "No organisation outside the state able to call people out",
+    "An online public that avoids the subject of the monarchy by habit",
+    "A foreign garrison beside the oil field"
+   ],
+   "settlement": "Part of the Legislative Council is elected on a published date, the emergency lapses and parties may register without an oath of partnership.",
+   "rupture": "In a year of cuts and a contested succession, crowds gather without permits, the security forces fire or refuse to, and the garrison is asked to choose.",
+   "share": 0.34,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.35,
+      "repress": 0.45,
+      "campaign": 0.2
+     },
+     "high": {
+      "repress": 0.7,
+      "bargain": 0.27,
+      "fight": 0.03
+     },
+     "because": "It crushed the revolt of 1962 with foreign troops and has kept the emergency since, but it also widens services and council sessions when it wants support."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.75,
+      "campaign": 0.25
+     },
+     "high": {
+      "bargain": 0.52,
+      "campaign": 0.38,
+      "protest": 0.1
+     },
+     "because": "The party registered only after an oath of loyalty, and councillors limit themselves to questions on roads, jobs and food."
+    }
+   ],
+   "sources": [
+    1,
+    2,
+    3,
+    37,
+    38,
+    39,
+    44,
+    45,
+    53
+   ]
+  },
+  {
+   "id": "BRN:purse",
+   "title": "Who gives up what as the oil money shrinks",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "The finance ministry and the investment agency",
+     "actors": [
+      "BRN:finance",
+      "BRN:bia"
+     ]
+    },
+    {
+     "name": "The civil service and the councillors who defend jobs and subsidies",
+     "actors": [
+      "BRN:service",
+      "BRN:legco"
+     ]
+    }
+   ],
+   "about": "Oil and gas still bring in nearly three quarters of public revenue, and there is no general sales tax and no personal income tax. The state has run large deficits since 2015, and savings fill the gap. The government has turned the post office into a company and ended free care for foreign residents; regional economists advise a consumption tax, dearer fuel and a smaller wage bill. Against that stand the habits of a state that employs, houses and heals its citizens, and the young: about 18 percent of those in the labour force are out of work, and the government hopes that citizens will take 5,000 posts now held by foreigners.",
+   "regions": [
+    "Bandar Seri Begawan",
+    "Belait",
+    "Tutong",
+    "Temburong"
+   ],
+   "since": 2015,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1998,
+     "what": "Amedeo, a building group run by a member of the royal family, collapsed under 10 billion US dollars of debt",
+     "source": 4
+    },
+    {
+     "year": 2025,
+     "what": "Free hospital care was ended for foreign permanent residents and spouses, to widespread dismay among those born in the country",
+     "source": 25
+    },
+    {
+     "year": 2026,
+     "what": "During the oil shock foreign cars were barred from subsidised fuel and had to arrive with their tanks three quarters full",
+     "source": 34
+    }
+   ],
+   "triggers": [
+    "Several years of oil below 60 dollars",
+    "A long failure at the ageing gas plant or its fields",
+    "A first sales tax or a rise in the price of petrol",
+    "Redundancies in the ministries"
+   ],
+   "restraints": [
+    "Savings abroad and almost no public debt",
+    "High prices since the war in the Gulf, which put off the choice",
+    "New gas expected from 2029 and 2030",
+    "Unions absent and strikes forbidden"
+   ],
+   "settlement": "A published rule for how much may be drawn from the savings each year, a low consumption tax and a cash payment to poorer households.",
+   "rupture": "The savings run short, salaries are paid late and civil servants stay at home together.",
+   "share": 0.28,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.4
+     },
+     "high": {
+      "bargain": 0.5,
+      "campaign": 0.3,
+      "repress": 0.2
+     },
+     "because": "It has cut slowly and at the edges: first foreigners, then agencies turned into companies, and always with an exemption for citizens."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.4
+     },
+     "high": {
+      "bargain": 0.42,
+      "campaign": 0.38,
+      "protest": 0.2
+     },
+     "because": "Councillors ask for jobs and farm support on the record; strikes are illegal and no union is active, so discontent shows in questions rather than in the street."
+    }
+   ],
+   "sources": [
+    19,
+    20,
+    21,
+    15,
+    28,
+    25,
+    33,
+    34,
+    30,
+    40,
+    36,
+    35
+   ]
+  },
+  {
+   "id": "BRN:palace",
+   "title": "The sultan’s line, the wider family and the state’s money",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The sultan’s household and the investment agency",
+     "actors": [
+      "BRN:crown",
+      "BRN:bia",
+      "BRN:forces"
+     ]
+    },
+    {
+     "name": "Branches of the family outside the direct line",
+     "actors": [
+      "BRN:house"
+     ]
+    }
+   ],
+   "about": "The throne passes to the eldest son and the crown prince has been prepared for decades. In 2026 two younger sons also entered the cabinet. No rival is known. What remains is the memory of another quarrel: the lawsuit between the state and a brother of the sultan over billions moved out of the investment agency, fought in public and in foreign courts for more than ten years. It showed how thin the line was between family money and public money.",
+   "regions": [
+    "Bandar Seri Begawan"
+   ],
+   "since": 1998,
+   "rung": 0,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1967,
+     "what": "A sultan abdicated in favour of his eldest son, who still reigns",
+     "source": 4
+    },
+    {
+     "year": 1998,
+     "what": "An inquiry into 40 billion dollars of special transfers from the investment agency found 14.8 billion paid to a brother of the sultan, finance minister until the year before, and 8 billion to accounts of the sultan; much of the rest was never traced",
+     "source": 4
+    },
+    {
+     "year": 2000,
+     "what": "The state asked for the brother’s assets to be frozen; he sued in New York, then signed a settlement whose terms stayed secret. He said he had been promised part of the property; the last court of appeal, in London, ruled for the state in 2007",
+     "source": 4
+    }
+   ],
+   "triggers": [
+    "A succession in which offices are redistributed",
+    "A public account of who owns what",
+    "Cuts to the allowances of the family",
+    "Ministries and commands shared out among rival branches of the family"
+   ],
+   "restraints": [
+    "A clear heir with twenty years in office",
+    "A council whose written task is to settle the succession",
+    "Officers, police and purse under one hand",
+    "A family that knows what the last quarrel cost"
+   ],
+   "settlement": "A law that separates the family’s property from the state’s, with fixed and published allowances.",
+   "rupture": "At a change of reign part of the family contests the council’s decision, and commanders are asked whose orders they follow.",
+   "share": 0.22,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.55,
+      "campaign": 0.2,
+      "repress": 0.25
+     },
+     "high": {
+      "bargain": 0.45,
+      "repress": 0.45,
+      "campaign": 0.1
+     },
+     "because": "After 1998 it used lawyers rather than soldiers, recovered hotels, cars and houses, then let the brother return to ceremonies."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.92,
+      "split": 0.08
+     },
+     "high": {
+      "bargain": 0.68,
+      "split": 0.22,
+      "campaign": 0.1
+     },
+     "because": "The only open quarrel ended in a settlement, years of lawsuits and a quiet return, not in a rival court."
+    }
+   ],
+   "sources": [
+    4,
+    5,
+    18,
+    1
+   ]
+  },
+  {
+   "id": "BRN:faith-law",
+   "title": "The Syariah Penal Code and those who live beside it",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "The religious authorities and the prosecutors",
+     "actors": [
+      "BRN:mora",
+      "BRN:security"
+     ]
+    },
+    {
+     "name": "The churches, which ask for permits, and the rights monitors abroad, who ask for repeal",
+     "actors": [
+      "BRN:churches",
+      "BRN:monitors"
+     ]
+    }
+   ],
+   "about": "Since 2014 an Islamic penal code has been added to the common law of the British period. Its last part, in force since April 2019, provides for amputation and for death by stoning for adultery and for sex between men. After protests abroad the sultan extended a moratorium on executions to it, and no such sentence was carried out in 2024. The religious courts deal with lesser offences, such as drinking or an unmarried couple found alone: 326 prosecutions in 2022. For others it acts through caution. Public Christmas displays are officially barred, though some shops put them up undisturbed in 2023; no church has been built since the 1960s; pupils of every faith take Islamic lessons in state primary schools. The sultan has called the code a duty of the faith and says that its critics misjudge it.",
+   "regions": [
+    "Brunei-Muara",
+    "Belait",
+    "Tutong",
+    "Temburong"
+   ],
+   "since": 2014,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2014,
+     "what": "The first phase of the code came into force, after some rare criticism online that the sultan publicly rejected",
+     "source": 4
+    },
+    {
+     "year": 2019,
+     "what": "The full code took effect in April; in May, after an international outcry, the sultan said the moratorium on executions would cover it",
+     "source": 42
+    },
+    {
+     "year": 2023,
+     "what": "Islamic lessons became compulsory in state primary schools for non-Muslim pupils too, which some parents and teachers criticised",
+     "source": 41
+    }
+   ],
+   "triggers": [
+    "A first sentence of amputation or death",
+    "A raid on a private gathering",
+    "A church school closed over a permit",
+    "An economic slump that makes piety the cheaper promise"
+   ],
+   "restraints": [
+    "The moratorium, and standards of proof that are very hard to meet",
+    "Foreign partners and investors who would object",
+    "A habit of settling religious matters out of sight",
+    "Tolerance in private, which both sides find convenient"
+   ],
+   "settlement": "The bodily penalties are struck out, the code applies to Muslims who accept its courts, and permits for churches follow an ordinary procedure.",
+   "rupture": "The moratorium is ended, a first sentence is carried out, and foreign companies, teachers and part of the young leave.",
+   "share": 0.1,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.55,
+      "repress": 0.35,
+      "bargain": 0.1
+     },
+     "high": {
+      "repress": 0.6,
+      "campaign": 0.25,
+      "bargain": 0.15
+     },
+     "because": "It extended the code step by step, delayed when pressed, and stopped short of the severest penalties without giving them up."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.55,
+      "campaign": 0.45
+     },
+     "high": {
+      "campaign": 0.6,
+      "bargain": 0.35,
+      "protest": 0.05
+     },
+     "because": "Church leaders file requests and wait; the campaigns of 2019 took place abroad."
+    }
+   ],
+   "sources": [
+    42,
+    41,
+    40,
+    37,
+    6,
+    22,
+    4
+   ]
+  },
+  {
+   "id": "BRN:citizens",
+   "title": "Born here, citizen of nowhere",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "The government, which grants citizenship by descent",
+     "actors": [
+      "BRN:crown"
+     ]
+    },
+    {
+     "name": "The Chinese associations, the only organised voice among those affected",
+     "actors": [
+      "BRN:chinese"
+     ]
+    }
+   ],
+   "about": "The nationality law of 1961 gives citizenship to seven Malay groups by descent. Others must apply, prove twenty years of residence and pass a hard test of Malay. The government counted 20,863 stateless residents in 2022, many of them ethnic Chinese whose families have been there for generations. The door opens slowly: 1,361 people received citizenship in December 2025 and 654 in July 2026, wives and children of citizens among them. In 2025 the stateless were given the same free care as citizens and easier access to land. The law itself has not changed.",
+   "regions": [
+    "Belait",
+    "Brunei-Muara"
+   ],
+   "since": 1961,
+   "rung": 1,
+   "trend": "easing",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1961,
+     "what": "The Nationality Act listed the groups that are citizens by descent and left the others to apply",
+     "source": 10
+    },
+    {
+     "year": 1984,
+     "what": "At independence many residents who had been British protected persons became stateless",
+     "source": 10
+    },
+    {
+     "year": 2016,
+     "what": "A Chinese member of the appointed council asked for citizenship for stateless people over 60 born in the country; the minister saw no need to change the law",
+     "source": 48
+    },
+    {
+     "year": 2025,
+     "what": "Months after giving stateless residents free hospital care, the sultan announced a land law that lets them own property more easily",
+     "source": 26
+    }
+   ],
+   "triggers": [
+    "New charges for non-citizens",
+    "A generation of graduates that leaves for good",
+    "An official speech that ties citizenship to conversion"
+   ],
+   "restraints": [
+    "Concessions of 2025 on health and land",
+    "Citizenship ceremonies that shorten the queue a little each year",
+    "Chinese-owned firms that employ and supply the country",
+    "Royal attendance at Chinese New Year, and Chinese Bruneians in high office",
+    "The habit of leaving for work abroad rather than protesting"
+   ],
+   "settlement": "Children born in the country to permanent residents become citizens at birth, and the language test is dropped for the old.",
+   "rupture": "Budget cuts fall on non-citizens first, and the shops, clinics and firms they run close one after another.",
+   "share": 0.06,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.7,
+      "campaign": 0.3
+     },
+     "high": {
+      "bargain": 0.55,
+      "campaign": 0.25,
+      "repress": 0.2
+     },
+     "because": "It has granted rights one at a time, health care in February 2025 and land in July, and hands out citizenship in batches, without touching the law on nationality."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.85,
+      "campaign": 0.15
+     },
+     "high": {
+      "bargain": 0.7,
+      "campaign": 0.28,
+      "protest": 0.02
+     },
+     "because": "The associations work inside the system of titles, receptions and council questions, and educated young people have tended to go abroad instead of campaigning."
+    }
+   ],
+   "sources": [
+    10,
+    23,
+    24,
+    26,
+    25,
+    37,
+    41,
+    46,
+    47,
+    48
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "MYS",
+   "about": "The land border and Limbang. Half of the 528 kilometres had been marked by August 2026, one stretch of six kilometres is contested, and Brunei says that it never gave up its claim to the district that cuts it in two. An exchange of letters in 2009 ended the quarrel over the oil blocks at sea, where gunboats had met in 2003.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 7
+  },
+  {
+   "iso3": "CHN",
+   "about": "The South China Sea. The Chinese claim overlaps Brunei’s zone of 200 nautical miles, as do those of Vietnam and Taiwan. Brunei claims water and a reef there, but no island. A Chinese group meanwhile owns most of the country’s largest foreign investment.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 7
+  }
+ ],
+ "tilt": {
+  "civilWar": 0.6,
+  "coup": 0.65,
+  "autocracy": 1.35,
+  "growth": 0.8,
+  "because": "There has been no political violence since 1962, the state is rich, small and well guarded, and a British battalion is stationed by the oil field, so war at home and a coup are less likely than in most monarchies. No body can check the ruler and no national vote has been held for more than sixty years, so an opening is less likely too. Output grew by only 0.6 percent a year between 2015 and 2025, and the regional monitoring office expects about 2 percent."
+ },
+ "economy": {
+  "engines": [
+   "Offshore oil and gas, and liquefied gas shipped to Japan",
+   "The refinery and petrochemical plant on Pulau Muara Besar",
+   "Fertiliser and methanol made from local gas",
+   "Income from savings held abroad"
+  ],
+  "weakSpots": [
+   "Oil and gas bring in nearly three quarters of public revenue",
+   "Ageing fields and plants with unplanned stoppages",
+   "About 80 percent of the refinery’s crude is imported",
+   "More than 70 percent of food comes from abroad",
+   "Youth unemployment of about 18 percent beside some 75,000 foreign workers"
+  ]
+ },
+ "threads": [
+  {
+   "id": "BRN:stock-exchange",
+   "title": "A stock exchange of its own",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "The Brunei stock exchange opened, with more bonds than companies",
+   "aside": "For its first nine years it had more regulators than listed firms.",
+   "earliest": 2027,
+   "latest": 2034,
+   "chance": 0.75,
+   "needs": [],
+   "stops": [
+    "war",
+    "slump"
+   ],
+   "today": "The exchange is due by the end of the third quarter of 2027, and Islamic bonds are expected to be listed first. The second finance minister named the difficulty: few companies are large enough.",
+   "sources": [
+    31,
+    54
+   ]
+  },
+  {
+   "id": "BRN:border-stones",
+   "title": "The last border stone",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Brunei and Malaysia set the last marker on their land border",
+   "aside": "Both governments had agreed from the start to follow the watershed; the years were spent finding it.",
+   "earliest": 2031,
+   "latest": 2046,
+   "chance": 0.6,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "By August 2026 half of the 528 kilometres had been surveyed and marked. The two governments aim to finish by 2034, and a special committee is looking for a single watershed along one contested stretch of six kilometres.",
+   "sources": [
+    7,
+    27
+   ]
+  },
+  {
+   "id": "BRN:new-gas",
+   "title": "A new field for the old plant",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "Gas from a new offshore field reached the plant at Lumut",
+   "aside": "The speeches called it the start of a new era, as they had for the field before.",
+   "earliest": 2030,
+   "latest": 2037,
+   "chance": 0.72,
+   "needs": [],
+   "stops": [
+    "war",
+    "oilDecline"
+   ],
+   "today": "Mitsubishi, Petronas and a state company are developing a gas field about 100 kilometres offshore, for production from 2030. The export plant can ship 7.7 million tons a year and has been shipping about 5, because the older fields are running down.",
+   "sources": [
+    36
+   ]
+  },
+  {
+   "id": "BRN:next-vision",
+   "title": "What comes after Vision 2035",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The government declared its national vision achieved and announced the next one",
+   "aside": "The goals that had been met were listed first, and the list was the whole of the report.",
+   "earliest": 2035,
+   "latest": 2037,
+   "chance": 0.85,
+   "needs": [],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "today": "Wawasan Brunei 2035 is the plan for an economy that no longer rests on oil and gas. The sultan reminded his new cabinet in June 2026 that less than ten years were left. Of the 305 projects in the present plan, 91 were still on the drawing board in 2026.",
+   "sources": [
+    18,
+    19,
+    21
+   ]
+  },
+  {
+   "id": "BRN:sales-tax",
+   "title": "The first sales tax",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "Bruneians paid a sales tax for the first time",
+   "aside": "The receipts said thank you, a formula on which three ministries had worked.",
+   "earliest": 2029,
+   "latest": 2046,
+   "chance": 0.42,
+   "needs": [],
+   "stops": [
+    "boom",
+    "coup"
+   ],
+   "today": "There is no broad sales tax and no personal income tax; oil and gas bring in nearly three quarters of public revenue. Economists of the regional monitoring office recommended a consumption tax in 2026, starting low.",
+   "sources": [
+    20,
+    19
+   ]
+  },
+  {
+   "id": "BRN:petrol-price",
+   "title": "The end of cheap petrol",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "The fixed price of petrol was abolished",
+   "aside": "Drivers from across the border, long forbidden to buy at the old price, were said to be very understanding.",
+   "earliest": 2028,
+   "latest": 2045,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "boom",
+    "war"
+   ],
+   "today": "Fuel subsidies cost about 2 percent of output in 2025. The second finance minister blamed low prices for the count of electric cars, 136 in March 2025. Since April 2026 foreign cars may not buy petrol at the subsidised price.",
+   "sources": [
+    19,
+    34,
+    32
+   ]
+  },
+  {
+   "id": "BRN:new-church",
+   "title": "A permit for a church",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The first new church in generations opened in Brunei",
+   "aside": "The application was by then the oldest open file in the building department.",
+   "earliest": 2030,
+   "latest": 2056,
+   "chance": 0.15,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "There are six approved churches, the last built in the 1960s, and when they are full, seats are set outdoors. One of them owns a plot and has waited years for an answer to its request to build.",
+   "sources": [
+    41
+   ]
+  },
+  {
+   "id": "BRN:executions",
+   "title": "The end of the moratorium",
+   "kind": "society",
+   "tone": "bad",
+   "headline": "Brunei ended its moratorium on executions",
+   "aside": "It had rested on a speech, and a speech was enough to end it.",
+   "earliest": 2029,
+   "latest": 2062,
+   "chance": 0.05,
+   "needs": [],
+   "stops": [
+    "livingWell",
+    "democracy"
+   ],
+   "today": "Nobody has been executed since 1957. In May 2019 the sultan said that the moratorium would also cover the new Syariah Penal Code. Human Rights Watch notes that it depends on his will and could be lifted at any time.",
+   "sources": [
+    37,
+    42
+   ]
+  },
+  {
+   "id": "BRN:elected-seats",
+   "title": "The elected seats of 2004",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Brunei voted for members of its Legislative Council",
+   "aside": "The promise was so old that most of the candidates were younger than it was.",
+   "earliest": 2034,
+   "latest": 2063,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "today": "In 2004 the sultan announced that 15 seats of the next council would be elected. No date was set, and every member is still appointed. The last general election was in 1965.",
+   "sources": [
+    1,
+    37,
+    44
+   ]
+  },
+  {
+   "id": "BRN:emergency",
+   "title": "An emergency ends",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "The state of emergency was allowed to lapse",
+   "aside": "It had been renewed every two years by officials who could no longer say what the emergency was.",
+   "earliest": 2036,
+   "latest": 2068,
+   "chance": 0.2,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "coup",
+    "protest"
+   ],
+   "today": "The emergency proclaimed during the revolt of December 1962 has been renewed every two years since. It gives the sultan full powers and limits gatherings.",
+   "sources": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "BRN:purple-card",
+   "title": "The last purple card",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The last stateless residents took the oath of citizenship",
+   "aside": "The language examiners, left without candidates, were moved to the department that writes official letters.",
+   "earliest": 2035,
+   "latest": 2062,
+   "chance": 0.22,
+   "needs": [],
+   "stops": [
+    "slump",
+    "war"
+   ],
+   "today": "The government counted 20,863 stateless residents in 2022. Citizens carry a yellow card; permanent residents carry a purple one, the “red IC” of daily speech. Ceremonies in December 2025 and July 2026 made about 2,000 new citizens, not all of them stateless before.",
+   "sources": [
+    23,
+    10,
+    48,
+    46,
+    47
+   ]
+  },
+  {
+   "id": "BRN:last-cargo",
+   "title": "The last cargo from Lumut",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "The last cargo of liquefied gas left Lumut for Japan",
+   "aside": "The buyers sent a letter of thanks, and an enquiry about the jetty.",
+   "earliest": 2046,
+   "latest": 2072,
+   "chance": 0.5,
+   "needs": [
+    "oilDecline"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Brunei has shipped liquefied gas to Japan since the early 1970s and still covers about 4 percent of Japanese imports. The fields that feed the plant are depleting; one more is due from 2030.",
+   "sources": [
+    36,
+    14
+   ]
+  },
+  {
+   "id": "BRN:pilgrims",
+   "title": "The pilgrims of the class of 2025",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The last pilgrims from the first year of online registration left for Mecca",
+   "aside": "Hardly any of the e-mail addresses they had given still existed.",
+   "earliest": 2046,
+   "latest": 2060,
+   "chance": 0.7,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Under the Saudi quota, Bruneians who registered online for the Haj in its first year, about 9,700 of them, are expected to leave between 2046 and 2059.",
+   "sources": [
+    22
+   ]
+  },
+  {
+   "id": "BRN:limbang",
+   "title": "The Limbang question",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Brunei put in writing that Limbang belongs to Malaysia",
+   "aside": "Each side’s communiqué added that the subject had not come up.",
+   "earliest": 2038,
+   "latest": 2068,
+   "chance": 0.22,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "Sarawak took Limbang in 1890 and cut Brunei in two. When the letters of 2009 were signed, Malaysia announced that the claim was over; a Brunei minister replied that it had never been discussed.",
+   "sources": [
+    7,
+    0
+   ]
+  },
+  {
+   "id": "BRN:gurkhas-leave",
+   "title": "The Gurkhas leave Seria",
+   "kind": "conflict",
+   "tone": "neutral",
+   "headline": "The last Gurkha battalion left its barracks at Seria",
+   "aside": "The jungle warfare school asked whether it might stay, and the jungle raised no objection.",
+   "earliest": 2039,
+   "latest": 2066,
+   "chance": 0.4,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war",
+    "neighbourWar"
+   ],
+   "quits": [
+    "BRN:garrison"
+   ],
+   "today": "British troops came in December 1962 to put down the revolt, and a garrison has stayed since, today a Gurkha battalion beside the oil field. The agreement was renewed in December 2024; it usually runs for five years.",
+   "sources": [
+    9,
+    43,
+    2
+   ]
+  },
+  {
+   "id": "BRN:borneo-train",
+   "title": "A railway round Borneo",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The first passenger train from Sarawak to Sabah stopped in Brunei",
+   "aside": "The feasibility studies, laid end to end, covered a fifth of the route.",
+   "earliest": 2042,
+   "latest": 2070,
+   "chance": 0.12,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war",
+    "debt",
+    "neighbourWar"
+   ],
+   "today": "In October 2026 the Sarawak assembly heard that a Malaysian study found a railway through Sarawak, Brunei and Sabah technically feasible, but not able to pay for itself. Brunei had said in 2025 that it had received no proposal and would need to study its part.",
+   "sources": [
+    29,
+    49
+   ]
+  },
+  {
+   "id": "BRN:refinery",
+   "title": "The island changes hands",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "The Chinese refinery on Pulau Muara Besar was handed to the state for one dollar",
+   "aside": "The bill for cleaning the island arrived separately.",
+   "earliest": 2042,
+   "latest": 2070,
+   "chance": 0.2,
+   "needs": [
+    "oilDecline"
+   ],
+   "stops": [
+    "boom"
+   ],
+   "today": "A Chinese group owns 70 percent of the refinery, which opened in 2019 and buys about 80 percent of its crude abroad. Its second phase, due by 2029, has been cut to less than half of the 13.2 billion dollars once planned.",
+   "sources": [
+    16,
+    19,
+    50
+   ]
+  },
+  {
+   "id": "BRN:seria-closes",
+   "title": "The last barrel at Seria",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "The oil field at Seria was shut, more than a century after the first well",
+   "aside": "The monument to its billionth barrel was reclassified as archaeology.",
+   "earliest": 2060,
+   "latest": 2094,
+   "chance": 0.45,
+   "needs": [
+    "oilDecline"
+   ],
+   "stops": [],
+   "today": "Oil was struck at Seria in 1929, and the second well was still producing eighty years later. The billionth barrel has had a monument since 1991.",
+   "sources": [
+    0,
+    14
+   ]
+  },
+  {
+   "id": "BRN:belait",
+   "title": "The Belait language falls silent",
+   "kind": "culture",
+   "tone": "bad",
+   "headline": "Linguists recorded the last fluent speaker of Belait",
+   "aside": "The recordings are complete; there is nobody left to correct them.",
+   "earliest": 2058,
+   "latest": 2090,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [],
+   "today": "Belait is the first language of only 9 percent of the younger generation in its own community, and has almost no younger speakers. About 1,200 people belong to it. The languages of all five recognised indigenous minorities are threatened as Brunei Malay spreads, Murut the least.",
+   "sources": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "BRN:water-village",
+   "title": "The water village is raised",
+   "kind": "climate",
+   "tone": "good",
+   "headline": "Kampong Ayer was lifted by a metre, house by house",
+   "aside": "It was the only district of the capital that had been built with this in mind.",
+   "earliest": 2062,
+   "latest": 2096,
+   "chance": 0.25,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [
+    "poor",
+    "war"
+   ],
+   "today": "Some 28,000 people lived on stilts over the Brunei River in 1981 and 8,902 at the census of 2021. Families move to land, and fires are common. Flood works along the coast are part of the national plan.",
+   "sources": [
+    13,
+    19
+   ]
+  },
+  {
+   "id": "BRN:medal",
+   "title": "A first Olympic medal",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Brunei won its first Olympic medal",
+   "aside": "The committee confirmed that the entry forms had been sent in on time.",
+   "earliest": 2044,
+   "latest": 2092,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "Summer Olympics",
+   "today": "Brunei has never won an Olympic medal. Its first delegation, in 1988, was one official and no athletes; in 2008 the country was excluded on the opening day for having registered nobody.",
+   "sources": [
+    17
+   ]
+  },
+  {
+   "id": "BRN:commoner",
+   "title": "A prime minister who is not the sultan",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Someone other than the sultan took office as prime minister",
+   "aside": "The post came with a car, a staff and a list of subjects reserved for the palace.",
+   "earliest": 2060,
+   "latest": 2100,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [
+    "coup",
+    "war"
+   ],
+   "today": "Since independence in 1984 the sultan has been his own prime minister, and he also holds defence and finance. In June 2026 he gave up foreign affairs, to one of his sons.",
+   "sources": [
+    1,
+    18,
+    4
+   ]
+  },
+  {
+   "id": "BRN:empty-fund",
+   "title": "The savings run out",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "The investment agency sold its last foreign holding to pay salaries",
+   "aside": "Its full accounts were published that year, when there was nothing left in them to keep secret.",
+   "earliest": 2062,
+   "latest": 2098,
+   "chance": 0.08,
+   "needs": [
+    "oilDecline"
+   ],
+   "stops": [
+    "boom",
+    "rich"
+   ],
+   "today": "Deficits have been covered from reserves for years, and the regional monitoring office expects a gap of about 13 percent of output a year until 2030. An outside estimate put the fund at 82 billion US dollars in January 2026; the true figure is secret.",
+   "sources": [
+    19,
+    52
+   ]
+  },
+  {
+   "id": "BRN:stoning-clauses",
+   "title": "The code without stoning",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The penalties of stoning and amputation were struck from the penal code",
+   "aside": "Both sides said that it would change nothing, one as a reproach and the other as an argument.",
+   "earliest": 2056,
+   "latest": 2096,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "today": "The code in force since April 2019 provides for both. The United States government found that no such sentence was imposed or carried out in 2024. Human rights organisations ask for its repeal.",
+   "sources": [
+    42,
+    40
+   ]
+  },
+  {
+   "id": "BRN:forest-wages",
+   "title": "The forest pays the wages",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Brunei earned more from its standing forest than from its oil",
+   "aside": "The trees had needed no licence round, no pipeline and no maintenance shutdown.",
+   "earliest": 2064,
+   "latest": 2100,
+   "chance": 0.12,
+   "needs": [
+    "oilDecline"
+   ],
+   "stops": [
+    "warming3",
+    "war"
+   ],
+   "today": "Forest covers about 72 percent of the country, more than two thirds of the natural forest is primary, and all of it is public. A government study of carbon pricing looks at selling credits abroad.",
+   "sources": [
+    0,
+    19
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Brunei",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brunei",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Politics of Brunei",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Politics_of_Brunei",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Brunei revolt",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brunei_revolt",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Brunei People’s Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brunei_People's_Party",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Hassanal Bolkiah",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hassanal_Bolkiah",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Al-Muhtadee Billah",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Al-Muhtadee_Billah",
+   "date": "2026-11-14"
+  },
+  {
+   "title": "Human rights in Brunei",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Human_rights_in_Brunei",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Brunei–Malaysia border",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brunei%E2%80%93Malaysia_border",
+   "date": "2026-08-26"
+  },
+  {
+   "title": "Royal Brunei Armed Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Royal_Brunei_Armed_Forces",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "British Forces Brunei",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/British_Forces_Brunei",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Ethnic Chinese in Brunei",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ethnic_Chinese_in_Brunei",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Belait people",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Belait_people",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Languages of Brunei",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Languages_of_Brunei",
+   "date": "2026-09-07"
+  },
+  {
+   "title": "Kampong Ayer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kampong_Ayer",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Brunei Shell Petroleum",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brunei_Shell_Petroleum",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Economy of Brunei",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Economy_of_Brunei",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Hengyi Industries",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hengyi_Industries",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Brunei at the Olympics",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brunei_at_the_Olympics",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Sultan shakes up Cabinet, names sons to govt roles",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2026/06/05/sultan-shakes-up-cabinet-names-sons-to-govt-roles/",
+   "date": "2026-06-05"
+  },
+  {
+   "title": "AMRO Annual Consultation Report: Brunei Darussalam 2026",
+   "publisher": "ASEAN+3 Macroeconomic Research Office",
+   "url": "https://www.amro-asia.org/wp-content/uploads/2026/10/AMRO-Annual-Consultation-Report-on-Brunei-2026.pdf",
+   "date": "2026-10"
+  },
+  {
+   "title": "Broadening Brunei’s Revenue Base",
+   "publisher": "ASEAN+3 Macroeconomic Research Office",
+   "url": "https://www.amro-asia.org/broadening-bruneis-revenue-base",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "$6.3 billion supply bill targets fiscal stability",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2026/03/15/6-3-billion-budget-bill-targets-fiscal-stability/",
+   "date": "2026-03-15"
+  },
+  {
+   "title": "MoRA tables $280M budget to bolster religious education, infrastructure",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2026/03/18/mora-tables-280m-budget-to-strengthen-religious-education-and-infrastructure/",
+   "date": "2026-03-18"
+  },
+  {
+   "title": "Legislative Council to meet twice a year; stateless PRs to get better medical benefits",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2025/02/26/legislative-council-to-meet-twice-a-year-stateless-prs-to-get-better-medical-benefits/",
+   "date": "2025-02-26"
+  },
+  {
+   "title": "Free healthcare extended to stateless permanent residents",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2025/02/27/free-healthcare-extended-to-stateless-permanent-residents/",
+   "date": "2025-02-27"
+  },
+  {
+   "title": "Brunei ends free healthcare for foreign PRs amid escalating costs",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2025/07/10/brunei-ends-free-healthcare-for-foreign-prs-amid-escalating-costs/",
+   "date": "2025-07-10"
+  },
+  {
+   "title": "Sultan announces major reforms to land ownership",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2025/07/15/sultan-announces-major-reforms-to-land-ownership/",
+   "date": "2025-07-15"
+  },
+  {
+   "title": "Brunei, Malaysia aim to settle land border by 2034",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2025/03/05/brunei-malaysia-aim-to-settle-land-border-by-2034-mfa/",
+   "date": "2025-03-05"
+  },
+  {
+   "title": "Govt aims to replace 5,000 foreign worker roles with local talent",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2025/03/10/govt-aims-to-replace-5000-foreign-worker-roles-with-local-talent/",
+   "date": "2025-03-10"
+  },
+  {
+   "title": "Brunei to study possible involvement in Trans-Borneo Railway project: MTIC",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2025/03/11/brunei-to-further-study-possible-involvement-in-trans-borneo-railway-mtic/",
+   "date": "2025-03-11"
+  },
+  {
+   "title": "LegCo: YB Lau calls for national food security framework, more subsidies to support farming",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2025/03/04/legco-yb-lau-calls-for-national-food-security-framework-more-subsidies-to-support-farming/",
+   "date": "2025-03-04"
+  },
+  {
+   "title": "Brunei sets Q3 2027 target for launch of domestic stock exchange",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2026/03/19/brunei-sets-q3-2027-target-for-launch-of-domestic-stock-exchange/",
+   "date": "2026-03-19"
+  },
+  {
+   "title": "Brunei cuts carbon emissions by 15% amid climate action efforts",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2025/03/11/brunei-cuts-greenhouse-gas-emissions-by-15-amid-climate-action-efforts/",
+   "date": "2025-03-11"
+  },
+  {
+   "title": "Brunei postal services to be corporatised",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2025/12/11/brunei-postal-services-to-be-corporatised/",
+   "date": "2025-12-11"
+  },
+  {
+   "title": "Foreign vehicles must have tank three-quarters full to enter Brunei from April 1",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2026/03/31/foreign-vehicles-must-have-3-4-tank-to-enter-brunei-from-april-1-doe/",
+   "date": "2026-03-31"
+  },
+  {
+   "title": "EnQuest secures Brunei’s offshore Block C, targets first gas by 2029",
+   "publisher": "Biz Brunei",
+   "url": "https://www.bizbrunei.com/2025/07/enquest-secures-bruneis-offshore-block-c-targets-first-gas-by-2029/",
+   "date": "2025-07-16"
+  },
+  {
+   "title": "Mitsubishi to invest in offshore gas field in Brunei in renewed LNG push",
+   "publisher": "Nikkei Asia",
+   "url": "https://asia.nikkei.com/business/energy/mitsubishi-to-invest-in-offshore-gas-field-in-brunei-in-renewed-lng-push",
+   "date": "2025-11-07"
+  },
+  {
+   "title": "Brunei: Freedom in the World 2024 Country Report",
+   "publisher": "Freedom House",
+   "url": "https://freedomhouse.org/country/brunei/freedom-world/2024",
+   "date": "2024"
+  },
+  {
+   "title": "Brunei: Freedom in the World 2026 Country Report",
+   "publisher": "Freedom House",
+   "url": "https://freedomhouse.org/country/brunei/freedom-world/2026",
+   "date": "2026"
+  },
+  {
+   "title": "Brunei",
+   "publisher": "Reporters Without Borders",
+   "url": "https://rsf.org/en/country/brunei",
+   "date": null
+  },
+  {
+   "title": "2024 Country Reports on Human Rights Practices: Brunei",
+   "publisher": "U.S. Department of State",
+   "url": "https://www.state.gov/reports/2024-country-reports-on-human-rights-practices/brunei/",
+   "date": "2025"
+  },
+  {
+   "title": "2023 Report on International Religious Freedom: Brunei",
+   "publisher": "U.S. Department of State",
+   "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/brunei/",
+   "date": "2024"
+  },
+  {
+   "title": "Brunei: New Report on Abusive Penal Code",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2019/05/22/brunei-new-report-abusive-penal-code",
+   "date": "2019-05-22"
+  },
+  {
+   "title": "PM meeting with His Majesty the Sultan of Brunei: 19 December 2024",
+   "publisher": "GOV.UK",
+   "url": "https://www.gov.uk/government/news/pm-meeting-with-his-majesty-the-sultan-of-brunei-19-december-2024",
+   "date": "2024-12-19"
+  },
+  {
+   "title": "1965 Bruneian general election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1965_Bruneian_general_election",
+   "date": "2026-08-25"
+  },
+  {
+   "title": "Legislative Council of Brunei",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Legislative_Council_of_Brunei",
+   "date": "2026-11-29"
+  },
+  {
+   "title": "1,361 receive Bruneian citizenship certificates",
+   "publisher": "Borneo Bulletin / Asia News Network",
+   "url": "https://asianews.network/1361-receive-bruneian-citizenship-certificates/",
+   "date": "2025-12-04"
+  },
+  {
+   "title": "654 awarded Brunei citizenship certificates",
+   "publisher": "Borneo Bulletin / Asia News Network",
+   "url": "https://asianews.network/654-awarded-brunei-citizenship-certificates/",
+   "date": "2026-07-10"
+  },
+  {
+   "title": "Brunei’s stateless left in a state of confusion",
+   "publisher": "New Mandala",
+   "url": "https://www.newmandala.org/bruneis-stateless-left-in-a-state-of-confusion/",
+   "date": "2016-04-08"
+  },
+  {
+   "title": "Federal study found Trans-Borneo Railway project feasible, S’wak assembly told",
+   "publisher": "The Star",
+   "url": "https://www.thestar.com.my/news/nation/2026/10/14/federal-study-found-trans-borneo-railway-project-feasible-s039wak-assembly-told",
+   "date": "2026-10-14"
+  },
+  {
+   "title": "Hengyi Industries enlists Honeywell Technologies for Brunei complex expansion",
+   "publisher": "Oil & Gas Journal",
+   "url": "https://www.ogj.com/refining-processing/news/55412176/hengyi-industries-taps-honeywell-technologies-for-brunei-complex-expansion",
+   "date": "2026-10-15"
+  },
+  {
+   "title": "Brunei Investment Agency",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brunei_Investment_Agency",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "List of Top Sovereign Wealth Funds in 2026",
+   "publisher": "Caproasia",
+   "url": "https://www.caproasia.com/2026/01/29/list-of-top-sovereign-wealth-funds-in-2026/",
+   "date": "2026-01-29"
+  },
+  {
+   "title": "National Development Party (Brunei)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/National_Development_Party_(Brunei)",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Brunei’s stock exchange: Building a market, not just a marketplace",
+   "publisher": "The Scoop",
+   "url": "https://thescoop.co/2026/11/16/bruneis-stock-exchange-building-a-market-not-just-a-marketplace/",
+   "date": "2026-11-16"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "The last national vote was the general election of March 1965, for ten council seats, not 1962: corrected in the government block, the summary of the first divide, its title and precedents, and the thread on elected seats",
+   "Legislative Council: it was disbanded in 1984, not after the revolt of 1962",
+   "Citizens divide: added the 1,361 citizenships granted in December 2025 and 654 in July 2026, and the request made in the council in 2016; the file read as if nobody was naturalised or had asked",
+   "The Gulf war has narrowed the deficit; it has not filled the treasury",
+   "Investment agency: founding year, an outside estimate of its size and its stake in Bridgewater added",
+   "National Development Party: described as royalist, with its founder’s past as commander of the 1962 rebels; the divide now says that neither the party nor the councillors oppose the throne",
+   "Palace divide: the brother was no longer finance minister when the inquiry began; his side of the settlement and the untraced transfers added; a trigger that pointed at two living princes reworded",
+   "Penal code: public Christmas displays were tolerated in some shops in 2023; the 326 prosecutions of 2022 added; churches and foreign monitors no longer read as one camp",
+   "The remarks on petrol and on the stock exchange came from the second finance minister; the sultan is the finance minister",
+   "Head of internal security: promoted from deputy minister, not newly brought into the cabinet",
+   "Purse divide: dated from 2015, when the large deficits began; removed the claim that there has never been a strike",
+   "Railway: added the feasibility study of August 2026; refinery: added the target of 2029",
+   "Water village: 8,902 people at the census of 2021 instead of the figure for 2016; Belait: size of the community added, Murut noted as the least threatened, English dropped as a cause",
+   "The garrison dates from 1963; the source does not say it was always a Gurkha battalion",
+   "Chances lowered: empty fund 0.17 to 0.08, new church 0.25 to 0.15, refinery 0.3 to 0.2, water village 0.35 to 0.25, purple card 0.3 to 0.22, emergency 0.27 to 0.2, elected seats 0.25 to 0.2, medal 0.25 to 0.2, forest 0.17 to 0.12, railway 0.15 to 0.12"
+  ],
+  "unconfirmed": [
+   "Freedom House and the current Wikipedia page on politics give 1962 as the last direct vote; the page on the 1965 election, citing a handbook of Asian elections, and the council’s own page give 1965",
+   "Size of the investment agency: an outside estimate only; others say 78 billion dollars",
+   "The second phase of the refinery: only the regional monitoring office reports the cut in investment; the company keeps its capacity target",
+   "No source shows a succession quarrel today; the palace divide rests on the lawsuit of 1998 to 2008",
+   "The claim to Limbang rests on Wikipedia alone",
+   "Church and religious-law facts come from United States reports on 2023 and 2024",
+   "The web search budget ran out after three searches: news from 2026 was read on the front pages of The Scoop and The Bruneian and may be incomplete"
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+---
+import type { Fan } from '../../../model/century/replay.ts'
+
+/** The range the engine gave at the start and the line that came. */
+type Props = { line: Fan['lines'][number]; from: number; name: string }
+const { line, from, name } = Astro.props
+const [width, height, top, bottom] = [220, 132, 16, 18]
+const truth = line.truth.flatMap((value, k) => (value === null ? [] : [{ k: k, value: value }]))
+const lowest = Math.min(...line.low, ...truth.map((point) => point.value)), highest = Math.max(...line.high, ...truth.map((point) => point.value))
+const span = line.low.length - 1
+const x = (k: number): number => 2 + ((width - 46) * k) / span
+const y = (value: number): number => top + ((height - top - bottom) * (highest - value)) / (highest - lowest)
+const area = (low: readonly number[], high: readonly number[]): string => `M${high.map((value, k) => `${x(k).toFixed(1)},${y(value).toFixed(1)}`).join('L')}L${low.map((value, k) => `${x(k).toFixed(1)},${y(value).toFixed(1)}`).reverse().join('L')}Z`
+const path = (points: readonly { k: number; value: number }[]): string => `M${points.map((point) => `${x(point.k).toFixed(1)},${y(point.value).toFixed(1)}`).join('L')}`
+const write = (value: number): string => (line.id === 'gdp' ? `$${value >= 9950 ? Math.round(value / 1000) : (value / 1000).toFixed(1)}k` : value.toFixed(0))
+const last = truth[truth.length - 1]
+const middle = line.middle[span]
+// Two figures at the right edge never touch: the lower one gives way.
+const apart = 13
+const seen = y(last.value), guess = y(middle)
+const guessAt = Math.abs(seen - guess) >= apart ? guess : guess >= seen ? seen + apart : seen - apart
+---
+
+<svg class="fan" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${name}, ${line.id === 'gdp' ? 'income per person' : 'life expectancy'}: ${write(line.truth[0] ?? line.middle[0])} in ${from}. In ${from + last.k} the engine expected ${write(line.low[last.k])} to ${write(line.high[last.k])}, middle ${write(line.middle[last.k])}; ${write(last.value)} came.`}>
+  <path d={area(line.low, line.high)} class="wide" />
+  <path d={area(line.quarter, line.threeQuarters)} class="narrow" />
+  <path d={path(line.middle.map((value, k) => ({ k: k, value: value })))} class="middle" />
+  <path d={path(truth)} class="truth" />
+  <circle cx={x(last.k)} cy={seen} r="3.5" class="came" />
+  <text x={x(span) + 7} y={seen + 4} class="now">{write(last.value)}</text>
+  <text x={x(span) + 7} y={guessAt + 4} class="guess">{write(middle)}</text>
+  <text x={x(0)} y={height - 3} class="tick">{from}</text>
+  <text x={x(span)} y={height - 3} text-anchor="end" class="tick">{from + span}</text>
+</svg>

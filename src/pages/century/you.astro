@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro'
+import '../../styles/century.css'
+import '../../styles/century-you.css'
+import type { ShelfFile } from '../../components/century/shelf.ts'
+import { turnsOf } from '../../components/century/today.ts'
+import { You } from '../../components/century/You.tsx'
+import shelf from '../../data/century/shelf.json'
+import { century } from '../../model/century/engine.ts'
+import { lifeOf } from '../../model/century/life.ts'
+import { firstFuture } from '../../model/century/lives-first.ts'
+import { loadOdds } from '../../model/century/load-odds.ts'
+import { loadSetup, loadWords } from '../../model/century/load.ts'
+import { placeOf } from '../../data/places.ts'
+
+// The page comes with a life already told, for whoever reads it without a program. Everybody else gets their own, in the future of the day.
+const person = { born: 1991, iso3: 'COL' }
+const setup = loadSetup({ from: 2025 }), words = loadWords()
+const odds = loadOdds({ iso3: person.iso3 })
+const life = lifeOf({ person: person, century: century({ setup: setup, seed: firstFuture(person), to: 2100 }), setup: setup, words: words, odds: odds })
+const { spines } = shelf as ShelfFile
+const plain = (name: string): string => name.replace(/^the /, '')
+const countries = setup.start.countries.map((country): [string, string] => [country.iso3, words.names[country.iso3] ?? country.name]).sort((a, b) => plain(a[1]).localeCompare(plain(b[1]), 'en'))
+const places = Object.fromEntries(setup.start.countries.flatMap(({ iso3 }) => { const place = placeOf({ iso3: iso3 }); return place ? [[iso3, { numeric: place.numeric, point: place.point.map((degrees) => Number(degrees.toFixed(1))) as [number, number] }]] : [] }))
+---
+<Base title="Your life in the 21st century" description={`One birth, one country, one of ${odds.futures.toLocaleString('en-US')} simulated futures: what happens, at what age, and how it ends. Then give your own year of birth.`} active="you">
+  <!-- Nobody is shown the life of a stranger while theirs is dealt. -->
+  <script is:inline>document.documentElement.classList.add('you-waits')</script>
+  <You client:load first={life} firstOdds={odds} countries={countries} places={places} turns={turnsOf({ spines: spines })} written={spines.map((spine) => spine.seed)}/>
+</Base>

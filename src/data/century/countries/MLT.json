@@ -1,0 +1,2280 @@
+{
+ "iso3": "MLT",
+ "name": "Malta",
+ "asOf": "2026-12-23",
+ "summary": "Malta is small, rich and full. Two parties share 96 percent of the vote and most of the village squares, and Labour won a fourth election in a row in May 2026. The economy has grown by adding people, and voters now name population growth as their first worry. In September a jury acquitted the businessman charged over the murder of the journalist Daphne Caruana Galizia, and thousands marched through Valletta. Residents fight cranes, hunters fight Brussels, and Gozo waits for a cable, a tunnel and an answer.",
+ "government": {
+  "system": "Parliamentary republic, with a House elected by single transferable vote",
+  "since": 2026,
+  "lastElection": 2026,
+  "nextElection": 2031,
+  "everyYears": 5,
+  "rules": "MLT:labour"
+ },
+ "blocs": [
+  {
+   "actor": "MLT:labour",
+   "share": 0.5177,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "MLT:nationalist",
+   "share": 0.4468,
+   "year": 2026,
+   "source": 0
+  }
+ ],
+ "actors": [
+  {
+   "id": "MLT:government",
+   "name": "Government of Malta",
+   "short": "Maltese government",
+   "kind": "institution",
+   "base": "Everyone in the country; it rests on the Labour Party alone, which holds 42 of the 79 seats",
+   "aim": "To keep growth near 4 percent a year, lean less on foreign labour and stay in office",
+   "status": "Third cabinet of Robert Abela, formed on 4 June 2026 with 21 ministers. Its tourism minister resigned on 22 December, weeks after a surprise rise in the tourist tax. From 2027 its budget ends free buses and free childcare for workers from outside the EU without long-term residence, and brings in new fees for them. It plans deficits of 2.6 percent of GDP in 2026 and 2027.",
+   "since": 2026,
+   "weight": 9,
+   "arms": 2,
+   "size": {
+    "value": 42,
+    "unit": "of 79 seats in the House",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    1,
+    0,
+    9,
+    81,
+    14,
+    55,
+    54,
+    89,
+    91
+   ]
+  },
+  {
+   "id": "MLT:labour",
+   "name": "Labour Party (Partit Laburista)",
+   "short": "Labour",
+   "kind": "party",
+   "base": "Voters who identify with Labour, by tradition the working-class towns of the south and the harbours",
+   "aim": "Rising incomes, energy subsidies, tax cuts and social spending, and a fifth mandate in a row",
+   "status": "In office since 2013 and the first party to win four elections in a row. Its president, the secretary of its women’s branch and the union closest to it have voiced unease over the budget measures on foreign workers. A survey in November 2026 gave it 50 percent.",
+   "since": 1921,
+   "weight": 9,
+   "arms": 0,
+   "size": {
+    "value": 158444,
+    "unit": "votes",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    0,
+    3,
+    2,
+    9,
+    82
+   ]
+  },
+  {
+   "id": "MLT:nationalist",
+   "name": "Nationalist Party (Partit Nazzjonalista)",
+   "short": "Nationalists",
+   "kind": "party",
+   "base": "Conservative, Christian democratic and liberal voters, strongest in the north of the main island",
+   "aim": "To return to office, with a national population plan, growth from productivity, the reforms asked for by the murder inquiry and a region of Gozo",
+   "status": "In opposition since 2013, led by Alex Borg since September 2025. It cut the gap to Labour by almost half in 2026 and won back Gozo. In December 2026 the House voted down its bill of reforms drawn from the inquiry into the journalist’s murder.",
+   "since": 1926,
+   "weight": 7,
+   "arms": 0,
+   "size": {
+    "value": 136723,
+    "unit": "votes",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    0,
+    4,
+    2,
+    45,
+    76,
+    88
+   ]
+  },
+  {
+   "id": "MLT:army",
+   "name": "Armed Forces of Malta",
+   "short": "Maltese army",
+   "kind": "army",
+   "base": "The defence of a neutral state; volunteers only, since Malta has no conscription",
+   "aim": "To watch the sea and the air, run rescues at sea and dispose of bombs",
+   "status": "A small volunteer force with a new aircraft and a helicopter on order. After two of its soldiers were charged with a racist killing in 2019, an internal inquiry found no racism in the ranks; the full report has never been made public. A jury acquitted one of the two of murder in November 2026; the other awaits trial.",
+   "since": null,
+   "weight": 3,
+   "arms": 3,
+   "size": {
+    "value": 1950,
+    "unit": "active personnel",
+    "year": 2017,
+    "source": 6
+   },
+   "sources": [
+    6,
+    13,
+    65,
+    86
+   ]
+  },
+  {
+   "id": "MLT:police",
+   "name": "Malta Police Force",
+   "short": "Maltese police",
+   "kind": "institution",
+   "base": "Everyone in the country",
+   "aim": "To keep order and investigate crime, corruption included",
+   "status": "An officer of its intervention unit was gravely wounded by gunfire in July 2026 and survived. The force also raids towns for people without papers: 71 arrests in one round in spring 2026.",
+   "since": null,
+   "weight": 4,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    27,
+    79,
+    21
+   ]
+  },
+  {
+   "id": "MLT:church",
+   "name": "Catholic Church in Malta (Archdiocese of Malta and Diocese of Gozo)",
+   "short": "Catholic Church",
+   "kind": "religious body",
+   "base": "The 82.6 percent of residents who were Catholic at the census of 2021; the constitution makes Catholicism the religion of the state",
+   "aim": "To defend its teaching on life and family, its schools, and decent treatment of foreigners",
+   "status": "Archbishop Charles Scicluna said in November 2026 that the Church must have no part in systems that discriminate against foreign workers. Several of its charitable services could not run without them.",
+   "since": null,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    72,
+    12,
+    60
+   ]
+  },
+  {
+   "id": "MLT:repubblika",
+   "name": "Repubblika",
+   "short": "Repubblika",
+   "kind": "movement",
+   "base": "Citizens who want equal justice and the full findings of the inquiry into the murder of Daphne Caruana Galizia carried out",
+   "aim": "Independent courts and police, protection for journalists and trials for corruption at the top",
+   "status": "It held two weeks of events in October 2026 for the ninth anniversary of the murder, a month after thousands had marched through Valletta over the acquittal. It gave the government’s media bill 3.6 out of 10.",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    22,
+    23,
+    21
+   ]
+  },
+  {
+   "id": "MLT:graffitti",
+   "name": "Moviment Graffitti and the Ġustizzja għal Artna campaign",
+   "short": "Graffitti",
+   "kind": "movement",
+   "base": "Residents of overbuilt towns, environmentalists and the anti-racist left",
+   "aim": "To stop building on open land and to defend migrants",
+   "status": "It helped win a law of December 2026 that stops works while a permit is under appeal. It is collecting money to fight a hotel and villa project on Comino.",
+   "since": 1994,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    33,
+    28,
+    32,
+    11
+   ]
+  },
+  {
+   "id": "MLT:developers",
+   "name": "Malta Development Association",
+   "short": "Developers’ lobby",
+   "kind": "union or business",
+   "base": "Developers, contractors and estate agents",
+   "aim": "More building, quicker permits and a say in planning law",
+   "status": "Three senior officials resigned in March 2026, reportedly over its request that Brussels examine an affordable housing scheme. Residents’ groups call the new appeals law a major setback for it.",
+   "since": null,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    34,
+    35,
+    29
+   ]
+  },
+  {
+   "id": "MLT:gwu",
+   "name": "General Workers’ Union",
+   "short": "GWU",
+   "kind": "union or business",
+   "base": "Employees in most sectors; the largest union in the country, by tradition close to Labour",
+   "aim": "Better pay and conditions, and equal treatment of all workers",
+   "status": "Its secretary general called the measures on workers from outside the EU “purely populist”. It opened a dispute in July 2026 over staff made to work on beaches in extreme heat.",
+   "since": 1943,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 53019,
+    "unit": "members, as listed in 2026",
+    "year": 2026,
+    "source": 36
+   },
+   "sources": [
+    36,
+    9,
+    70
+   ]
+  },
+  {
+   "id": "MLT:chamber",
+   "name": "Malta Chamber of Commerce, Enterprise and Industry",
+   "short": "Chamber of Commerce",
+   "kind": "union or business",
+   "base": "Private employers in trade, manufacturing and services",
+   "aim": "A national agreement on productivity, transport and energy that outlives one parliament",
+   "status": "It said in October 2026 that growth can no longer come mainly from adding workers: productivity rose by 0.1 percent while pay rose by 4.4.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    37
+   ]
+  },
+  {
+   "id": "MLT:hunters",
+   "name": "Federation for Hunting and Conservation Malta (FKNK)",
+   "short": "Hunters’ federation",
+   "kind": "community organisation",
+   "base": "Hunters and bird trappers, through about 23 local associations",
+   "aim": "To keep the spring hunting season and the trapping of live finches",
+   "status": "Its trapping season ran again in autumn 2026 as a “research” scheme, against two rulings of the EU court. Before the referendum of 2015 it said that 104,293 people had signed its petition.",
+   "since": 1973,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    38,
+    39,
+    40
+   ]
+  },
+  {
+   "id": "MLT:birdlife",
+   "name": "BirdLife Malta",
+   "short": "BirdLife",
+   "kind": "community organisation",
+   "base": "Members and volunteers who protect birds; it runs four nature reserves",
+   "aim": "An end to spring hunting and trapping, and real penalties for poaching",
+   "status": "In November 2026 children on one of its outings saw a protected shelduck shot. It is asking the government not to weaken the penalties.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    41,
+    40,
+    80
+   ]
+  },
+  {
+   "id": "MLT:tcn",
+   "name": "TCN Alliance and allied migrant associations",
+   "short": "TCN Alliance",
+   "kind": "movement",
+   "base": "Workers from outside the European Union, many from India, the Philippines, Serbia and Africa",
+   "aim": "Equal access to public services and an end to special fees",
+   "status": "It protested in front of the prime minister’s office on 20 November 2026. The African Media Association asked who protects Black residents, after a jury acquitted a former soldier of the murder in 2019 of an Ivorian man, Lassana Cisse.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    11,
+    13,
+    17
+   ]
+  },
+  {
+   "id": "MLT:gozo",
+   "name": "Gozo Tourism Association",
+   "short": "Gozo tourism lobby",
+   "kind": "union or business",
+   "base": "Hotels, guesthouses and flats for visitors on Gozo",
+   "aim": "Lower tourist taxes and a tourism policy of its own for the smaller island",
+   "status": "It wants a separate tourist tax of 4 euros a night for Gozo, against the 8 to 10 euros planned for the country. Foreign visitors to Gozo are 4.3 percent of arrivals.",
+   "since": null,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    43,
+    10
+   ]
+  },
+  {
+   "id": "MLT:smugglers",
+   "name": "Cappello-Bonaccorsi clan of Catania and its alleged partners in Malta",
+   "short": "Catania–Malta network",
+   "kind": "criminal group",
+   "base": "Nobody; a crime family of Catania, linked by Italian prosecutors to a network that reached Malta",
+   "aim": "To move cocaine, hashish and marijuana between Sicily and Malta, according to the prosecutors",
+   "status": "Under investigation: 28 suspects, 21 of them under precautionary arrest in July 2026. The charges have not been tried.",
+   "since": null,
+   "weight": 1,
+   "arms": 1,
+   "size": {
+    "value": 28,
+    "unit": "suspects under investigation",
+    "year": 2026,
+    "source": 26
+   },
+   "sources": [
+    26
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "MLT:two-parties",
+   "title": "Labour against the Nationalists",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Labour Party and its government",
+     "actors": [
+      "MLT:labour",
+      "MLT:government"
+     ]
+    },
+    {
+     "name": "Nationalist Party",
+     "actors": [
+      "MLT:nationalist"
+     ]
+    }
+   ],
+   "about": "Two parties took 96 percent of the vote in 2026, and in a survey that spring 65 percent of voters said that they had never changed party. Each party ends the year with a fundraising marathon on television; in 2026 Labour raised 3.2 million euros and the Nationalists almost 3 million. Small parties won no seat, and the one furthest to the right dissolved itself in October. The posts that need two thirds of the House stay unfilled: a new chief justice and a new auditor general were almost a year late in December 2026.",
+   "regions": [
+    "Southern Malta",
+    "Northern Malta",
+    "Valletta and the harbours",
+    "Gozo"
+   ],
+   "since": 1926,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1981,
+     "what": "The Nationalists won most of the votes and Labour most of the seats; Nationalist members refused to take their seats",
+     "source": 4
+    },
+    {
+     "year": 1986,
+     "what": "Supporters of the two parties fought at Tal-Barrani, outside Żejtun, over a Nationalist mass meeting",
+     "source": 7
+    },
+    {
+     "year": 1987,
+     "what": "A constitutional amendment guaranteed the government to the party with most votes",
+     "source": 3
+    }
+   ],
+   "triggers": [
+    "An election decided by a few hundred votes and a disputed count",
+    "A seat correction that gives power to the party with fewer votes",
+    "Charges against leaders of one party in the middle of a campaign",
+    "Appointments that stay blocked for years"
+   ],
+   "restraints": [
+    "The rule of 1987 that the majority of votes governs",
+    "Turnout above 87 percent in 2026",
+    "Membership of the European Union",
+    "Families and firms with members in both parties"
+   ],
+   "settlement": "The two parties agree on a deadlock rule for the high offices and open the electoral law, so that smaller parties can enter the House.",
+   "rupture": "A lost majority is not accepted, members leave the House as they did in 1981, and crowds meet again on the roads between red and blue towns.",
+   "share": 0.28,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.62,
+      "bargain": 0.25,
+      "protest": 0.03,
+      "settle": 0.05,
+      "repress": 0.05
+     },
+     "high": {
+      "campaign": 0.45,
+      "repress": 0.2,
+      "bargain": 0.2,
+      "protest": 0.08,
+      "split": 0.04,
+      "settle": 0.03
+     },
+     "because": "It spends freely before elections and calls them early when polls are good, as in 2026. In 1987 it still agreed to the amendment that cost it power."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.65,
+      "bargain": 0.22,
+      "protest": 0.08,
+      "split": 0.05
+     },
+     "high": {
+      "campaign": 0.4,
+      "protest": 0.35,
+      "bargain": 0.13,
+      "split": 0.1,
+      "settle": 0.02
+     },
+     "because": "It boycotted the House after 1981 and has gone to the street and the courts since. Under pressure it also changes leaders: three between 2017 and 2025."
+    }
+   ],
+   "sources": [
+    0,
+    4,
+    3,
+    5,
+    7,
+    75,
+    78,
+    76,
+    90
+   ]
+  },
+  {
+   "id": "MLT:foreign-workers",
+   "title": "Crowded islands and the foreign workers they run on",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "Labour government and Nationalist opposition, which both want fewer arrivals",
+     "actors": [
+      "MLT:government",
+      "MLT:labour",
+      "MLT:nationalist"
+     ]
+    },
+    {
+     "name": "Migrant associations, the Church, the left and the main union",
+     "actors": [
+      "MLT:tcn",
+      "MLT:church",
+      "MLT:graffitti",
+      "MLT:gwu"
+     ]
+    },
+    {
+     "name": "Employers who hire abroad",
+     "actors": [
+      "MLT:chamber",
+      "MLT:developers"
+     ]
+    }
+   ],
+   "about": "Malta had 588,254 residents at the start of 2026, against 542,051 three years before, almost all of the rise by immigration. Population growth is the first worry of voters. From 2027 the budget ends free buses and childcare for workers from outside the EU without long-term residence and adds fees; 62 percent of voters approve. The Nationalists criticised the budget and ask for a population plan. A study that foresaw the strain in 2018 was kept from the public until November 2026.",
+   "regions": [
+    "St Paul’s Bay",
+    "Sliema and St Julian’s",
+    "Ħamrun and Marsa",
+    "Ħal Far"
+   ],
+   "since": 2013,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2019,
+     "what": "Lassana Cisse, from Ivory Coast, was shot dead in Ħal Far and two other African men were wounded; two soldiers were charged",
+     "source": 86
+    },
+    {
+     "year": 2026,
+     "what": "A jury acquitted one of the soldiers of that murder, and convicted him of a racist attack with a car on another man two months before it; the second soldier awaits trial",
+     "source": 86
+    },
+    {
+     "year": 2026,
+     "what": "Migrant and left-wing groups rallied at the prime minister’s office against the budget measures",
+     "source": 11
+    }
+   ],
+   "triggers": [
+    "A slump that leaves Maltese and foreign workers competing for the same jobs",
+    "A crime that a campaign blames on a whole nationality",
+    "A new killing with a racist motive",
+    "Summers of power cuts and rents that rise faster than pay"
+   ],
+   "restraints": [
+    "Hospitals, care homes, buses and hotels that would stop without foreign staff",
+    "Unemployment of 2.9 percent",
+    "The Church, the President and part of Labour, which ask for restraint",
+    "European law on equal treatment"
+   ],
+   "settlement": "Permits are tied to housing and pay, long-settled families get residence on time, and growth comes from productivity instead of numbers.",
+   "rupture": "Groups patrol the streets where foreign workers live, attacks follow, and workers leave faster than hospitals can replace them.",
+   "share": 0.31,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.27,
+      "repress": 0.2,
+      "settle": 0.03
+     },
+     "high": {
+      "repress": 0.45,
+      "campaign": 0.38,
+      "bargain": 0.13,
+      "settle": 0.04
+     },
+     "because": "Raids, fees and lost benefits have followed the polls. In May 2026 the Nationalist leader proposed a joint task force of army and police against irregular migration; in November he asked for a gradual plan by sector."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.3,
+      "protest": 0.2
+     },
+     "high": {
+      "protest": 0.5,
+      "campaign": 0.32,
+      "bargain": 0.15,
+      "settle": 0.03
+     },
+     "because": "They write open letters, go to court and hold peaceful rallies; the Church speaks from the pulpit and runs services."
+    },
+    {
+     "side": 2,
+     "low": {
+      "bargain": 0.75,
+      "campaign": 0.25
+     },
+     "high": {
+      "bargain": 0.6,
+      "campaign": 0.35,
+      "protest": 0.05
+     },
+     "because": "Employers lobby for quicker permits and ask for time; they complain in public and settle in private."
+    }
+   ],
+   "sources": [
+    8,
+    9,
+    10,
+    14,
+    15,
+    16,
+    11,
+    12,
+    13,
+    5,
+    18,
+    79,
+    17,
+    53,
+    86,
+    88,
+    91,
+    54
+   ]
+  },
+  {
+   "id": "MLT:impunity",
+   "title": "The murder of Daphne Caruana Galizia and who answers for it",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Repubblika, the family’s supporters and the Nationalist Party",
+     "actors": [
+      "MLT:repubblika",
+      "MLT:nationalist"
+     ]
+    },
+    {
+     "name": "Labour and its government",
+     "actors": [
+      "MLT:labour",
+      "MLT:government"
+     ]
+    }
+   ],
+   "about": "A car bomb killed the investigative journalist in 2017. A public inquiry held the state responsible for a climate of impunity. In September 2026 a jury acquitted, by eight votes to one, a businessman charged with complicity; the prosecution has appealed. Most reforms the inquiry asked for are still not law. Some in Labour still resent how she wrote about them; Repubblika blames “toxic ties” between politicians and big business.",
+   "regions": [
+    "Valletta",
+    "Bidnija"
+   ],
+   "since": 2017,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2017,
+     "what": "Daphne Caruana Galizia was killed by a bomb under her car near her home in Bidnija",
+     "source": 19
+    },
+    {
+     "year": 2019,
+     "what": "After days of protest over arrests close to his office, the prime minister announced that he would resign",
+     "source": 20
+    },
+    {
+     "year": 2025,
+     "what": "Two men were sentenced to life in prison for supplying the bomb",
+     "source": 19
+    },
+    {
+     "year": 2026,
+     "what": "Thousands marched through Valletta after the acquittal",
+     "source": 22
+    }
+   ],
+   "triggers": [
+    "The ruling on the appeal, whichever way it goes",
+    "New recordings or messages from the files of the case",
+    "An attack on another journalist",
+    "The collapse of the trials over the hospitals contract"
+   ],
+   "restraints": [
+    "Protest that has stayed peaceful",
+    "Rival reform bills that overlap in part",
+    "The attention of the European Parliament and the foreign press",
+    "An appeal court that has still to rule"
+   ],
+   "settlement": "The inquiry’s reforms become law with the votes of both parties, and an independent prosecutor finishes the cases that remain.",
+   "rupture": "The trials collapse, a journalist is attacked again, and the police clear the square in front of the prime minister’s office by force.",
+   "share": 0.13,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.5,
+      "protest": 0.35,
+      "bargain": 0.15
+     },
+     "high": {
+      "protest": 0.65,
+      "campaign": 0.25,
+      "bargain": 0.08,
+      "settle": 0.02
+     },
+     "because": "Vigils, court cases and concerts, and large marches when a verdict or an arrest shocks the country, as in 2019 and 2026."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.4,
+      "campaign": 0.45,
+      "repress": 0.08,
+      "settle": 0.07
+     },
+     "high": {
+      "campaign": 0.4,
+      "bargain": 0.32,
+      "repress": 0.13,
+      "split": 0.07,
+      "settle": 0.08
+     },
+     "because": "It defends the institutions, puts reforms off and then brings its own version, as with the bill of December 2026. After the crisis of 2019 it changed its leader."
+    }
+   ],
+   "sources": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    76,
+    83
+   ]
+  },
+  {
+   "id": "MLT:land",
+   "title": "Builders against residents over the last open land",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "Developers and the building trade",
+     "actors": [
+      "MLT:developers"
+     ]
+    },
+    {
+     "name": "Residents’ groups and environmental organisations",
+     "actors": [
+      "MLT:graffitti",
+      "MLT:birdlife"
+     ]
+    }
+   ],
+   "about": "Construction and property took almost 60 percent of the growth in bank lending to business in the year to June 2026. Residents fight blocks of flats in villages such as Qrendi, and activists fight a plan for a hotel, 16 villas and 44 pools on Comino. In 2026 they won twice: Manoel Island is to be a park, and a permit under appeal no longer lets the cranes begin.",
+   "regions": [
+    "Gżira and Sliema",
+    "Qrendi",
+    "Comino",
+    "Marsaxlokk",
+    "Gozo"
+   ],
+   "since": 2006,
+   "rung": 2,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2016,
+     "what": "Activists and the mayor of Gżira took down fences and reopened the shore of Manoel Island",
+     "source": 30
+    },
+    {
+     "year": 2026,
+     "what": "The government struck a deal to take Manoel Island back from its developer",
+     "source": 30
+    },
+    {
+     "year": 2026,
+     "what": "Residents of Qrendi interrupted the minister’s opening of a garden to protest against a housing plan",
+     "source": 31
+    }
+   ],
+   "triggers": [
+    "Works on Comino that begin before the courts have ruled",
+    "A building site that collapses on neighbours or workers",
+    "A plan to build on land reclaimed from the sea",
+    "A new government bill that takes the right of appeal back"
+   ],
+   "restraints": [
+    "The law of December 2026, passed without a vote against",
+    "Courts that revoke permits",
+    "Many families who live from property as well as next to it"
+   ],
+   "settlement": "New local plans fix heights and green belts for a generation, and flats are built on ground that is already built on.",
+   "rupture": "Occupied sites are cleared by force, machines are set on fire at night, and residents stop using the courts.",
+   "share": 0.07,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.62,
+      "campaign": 0.38
+     },
+     "high": {
+      "bargain": 0.55,
+      "campaign": 0.42,
+      "split": 0.03
+     },
+     "because": "It works through ministers, the Planning Authority and the parties; its own ranks split over a complaint to Brussels in 2026."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.45,
+      "protest": 0.35,
+      "bargain": 0.2
+     },
+     "high": {
+      "protest": 0.55,
+      "campaign": 0.3,
+      "bargain": 0.13,
+      "settle": 0.02
+     },
+     "because": "It appeals permits, blocks and occupies sites without violence, and sits down with both parties when a law is in reach."
+    }
+   ],
+   "sources": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    77
+   ]
+  },
+  {
+   "id": "MLT:hunting",
+   "title": "Spring hunting, finch trapping and the bird law of Europe",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Hunters’ federation and the government that keeps the seasons open",
+     "actors": [
+      "MLT:hunters",
+      "MLT:government"
+     ]
+    },
+    {
+     "name": "BirdLife and the green organisations",
+     "actors": [
+      "MLT:birdlife",
+      "MLT:graffitti"
+     ]
+    }
+   ],
+   "about": "Malta is the only EU country that allows recreational hunting in spring, and voters kept it in 2015 by 2,220 votes. The EU court has ruled twice against finch trapping, which goes on as research. The European Commission gave Malta two months in November 2026 to answer, the last step before court. In March 2026 rangers said that masked men had watched them near illegal trapping sites in Gozo; their report did not link the men to the federation.",
+   "regions": [
+    "Gozo",
+    "Mellieħa",
+    "Rural north and west of Malta"
+   ],
+   "since": 1973,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "European Commission",
+     "iso3": null,
+     "side": 1,
+     "how": "Infringement proceedings against the trapping scheme, which can end in fines",
+     "source": 39
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2015,
+     "what": "A referendum kept the spring season with 50.44 percent of the votes",
+     "source": 40
+    },
+    {
+     "year": 2015,
+     "what": "The season was closed early after a shot kestrel fell into a school yard",
+     "source": 40
+    },
+    {
+     "year": 2024,
+     "what": "The EU court ruled that the research exemption for trapping broke the birds directive",
+     "source": 39
+    }
+   ],
+   "triggers": [
+    "A fine from the EU court",
+    "A new petition for a referendum",
+    "Rangers and trappers who meet at night in Gozo"
+   ],
+   "restraints": [
+    "Penalties for poaching, as long as they are not weakened",
+    "Both parties’ wish to keep the subject out of elections",
+    "Quotas and short seasons, which the government sets every year"
+   ],
+   "settlement": "Trapping ends with compensation, and spring hunting shrinks to a few days with real controls.",
+   "rupture": "Rangers and wardens are attacked in the countryside and nature reserves are vandalised.",
+   "share": 0.03,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.55,
+      "bargain": 0.4,
+      "protest": 0.05
+     },
+     "high": {
+      "campaign": 0.42,
+      "protest": 0.35,
+      "bargain": 0.23
+     },
+     "because": "The federation gathers signatures, goes to court and presses ministers; the government reopens the season each year and defends it in Brussels."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.75,
+      "bargain": 0.2,
+      "protest": 0.05
+     },
+     "high": {
+      "campaign": 0.7,
+      "bargain": 0.15,
+      "protest": 0.15
+     },
+     "because": "It films poaching, calls the police and takes the complaint to Brussels."
+    }
+   ],
+   "sources": [
+    40,
+    39,
+    38,
+    41,
+    42
+   ]
+  },
+  {
+   "id": "MLT:organised-crime",
+   "title": "Drug networks and hired killers against the police and courts",
+   "kind": "criminal",
+   "sides": [
+    {
+     "name": "Smuggling and drug networks",
+     "actors": [
+      "MLT:smugglers"
+     ]
+    },
+    {
+     "name": "Police, army and courts",
+     "actors": [
+      "MLT:police",
+      "MLT:army",
+      "MLT:government"
+     ]
+    }
+   ],
+   "about": "Malta lies between Sicily, Calabria and Libya, on routes for drugs and people. The bomb of October 2017 was the sixth in a car in less than two years. Italian prosecutors describe a network that ran cocaine between Catania and Malta. In Malta four men were charged in spring 2026 over the abduction and beating of a man in a shop in San Ġwann; one of them already faces charges of organised crime. Neither case has been tried. The inquiry into the journalist’s murder asked for a law against mafia-type association; there is none.",
+   "regions": [
+    "Marsa",
+    "Birżebbuġa and the south",
+    "St Julian’s"
+   ],
+   "since": null,
+   "rung": 3,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2017,
+     "what": "A car bomb killed a journalist, the sixth car bombing in Malta since the start of 2016",
+     "source": 19
+    },
+    {
+     "year": 2025,
+     "what": "A jury convicted the two men who supplied the bomb",
+     "source": 19
+    },
+    {
+     "year": 2026,
+     "what": "Four men were charged over an abduction and beating in San Ġwann; two of them pleaded not guilty at once",
+     "source": 87
+    },
+    {
+     "year": 2026,
+     "what": "Twenty-one people were under arrest in an Italian inquiry into drug traffic between Catania and Malta",
+     "source": 26
+    }
+   ],
+   "triggers": [
+    "A large load that is lost and has to be paid for",
+    "Trials that end in acquittal",
+    "Libyan and Italian groups that fight over the route",
+    "Evidence of police officers on the payroll"
+   ],
+   "restraints": [
+    "A small place where few things stay secret",
+    "Joint cases with Italian and European police",
+    "Life sentences for the suppliers of the bomb of 2017"
+   ],
+   "settlement": "A law on organised crime, judges protected from pressure and a financial police with staff make the island a poor place to work.",
+   "rupture": "Bombs return, witnesses are killed, and a judge or an officer is among the dead.",
+   "share": 0.16,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.6,
+      "arm": 0.17,
+      "fight": 0.13,
+      "split": 0.1
+     },
+     "high": {
+      "fight": 0.33,
+      "bargain": 0.35,
+      "arm": 0.17,
+      "split": 0.15
+     },
+     "because": "They prefer business and silence, and use bombs and guns against single targets when money or evidence is at stake."
+    },
+    {
+     "side": 1,
+     "low": {
+      "repress": 0.6,
+      "campaign": 0.25,
+      "bargain": 0.15
+     },
+     "high": {
+      "repress": 0.77,
+      "campaign": 0.13,
+      "bargain": 0.1
+     },
+     "because": "Police raid and arrest with foreign help; cases then take years, and some fail in court."
+    }
+   ],
+   "sources": [
+    26,
+    19,
+    21,
+    84,
+    87
+   ]
+  },
+  {
+   "id": "MLT:gozo-region",
+   "title": "Gozo and the decisions taken in Valletta",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "Government and its Ministry for Gozo",
+     "actors": [
+      "MLT:government",
+      "MLT:labour"
+     ]
+    },
+    {
+     "name": "Gozitan business and the Nationalist Party",
+     "actors": [
+      "MLT:gozo",
+      "MLT:nationalist"
+     ]
+    }
+   ],
+   "about": "Gozo and Comino have 7 percent of the people and 4 percent of the output. Output per resident is nearly 19,000 euros below that of the main island, and the gap grew in 2025. In summer 2026 cable faults left the island dark for hours. The Nationalists promise to make it a region and narrowly won it in May. No party asks for independence.",
+   "regions": [
+    "Gozo",
+    "Comino"
+   ],
+   "since": 1961,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1961,
+     "what": "Gozo got its own Civic Council, with the right to raise taxes",
+     "source": 46
+    },
+    {
+     "year": 1973,
+     "what": "A referendum abolished the council with 77 percent of the votes",
+     "source": 46
+    },
+    {
+     "year": 1987,
+     "what": "A ministry for Gozo was created",
+     "source": 46
+    }
+   ],
+   "triggers": [
+    "A long blackout or a winter without ferries",
+    "A decision to build the tunnel, or to bury it",
+    "A tourist tax at the same rate on both islands"
+   ],
+   "restraints": [
+    "Thousands who work or study on the main island",
+    "The weight of Gozo’s seats in close elections",
+    "Subsidies, jobs and a minister of its own"
+   ],
+   "settlement": "An elected regional council gets a budget of its own, and the ferries and cables have a spare.",
+   "rupture": "Gozitans block the harbour at Mġarr for weeks and local lists win the island against both parties.",
+   "share": 0.02,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.35,
+      "settle": 0.05
+     },
+     "high": {
+      "bargain": 0.65,
+      "campaign": 0.25,
+      "settle": 0.1
+     },
+     "because": "Every government pays more attention before elections: Labour promised about a hundred measures for Gozo in 2026."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.55,
+      "bargain": 0.45
+     },
+     "high": {
+      "campaign": 0.45,
+      "bargain": 0.35,
+      "protest": 0.2
+     },
+     "because": "Business groups send proposals and the opposition visits; protest has been rare."
+    }
+   ],
+   "sources": [
+    44,
+    45,
+    43,
+    47,
+    48,
+    46,
+    0
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "LBY",
+   "about": "The two work together on irregular migration, but both claim parts of the sea bed between them. In 1980 a Libyan gunboat stopped a rig that was drilling for Malta, and the court in The Hague settled only a small part of the line in 1985.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 50
+  },
+  {
+   "iso3": "AUT",
+   "about": "Austrian gamblers win judgments against betting companies licensed in Malta, and a Maltese law lets the companies ignore them. The EU court declined to rule in November 2026.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 51
+  },
+  {
+   "iso3": "RUS",
+   "about": "Ships that evade sanctions on Russia pass near Malta. In March 2026 the Russian gas tanker Arctic Metagaz was hit east of the island by sea drones, which Moscow blamed on Ukraine, and drifted for eight weeks through the rescue zones of Malta and Italy.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 52
+  }
+ ],
+ "tilt": {
+  "civilWar": 0.65,
+  "coup": 0.5,
+  "autocracy": 0.95,
+  "growth": 1.05,
+  "because": "No armed movement exists, no region wants to leave, and the army is tiny and has never taken power. The street violence between parties ended in the 1980s with a rule both accept. One party has governed since 2013, high offices stay unfilled, and cases that touch former ministers move slowly, which keeps the risk to democracy near that of its peers. Growth has been among the fastest in Europe but came from more workers rather than productivity."
+ },
+ "economy": {
+  "engines": [
+   "Tourism, in Valletta, St Julian’s, St Paul’s Bay and Gozo",
+   "Online betting companies licensed in Malta",
+   "Financial and business services",
+   "Construction and property",
+   "Electronics, medicines and ship and aircraft repair"
+  ],
+  "weakSpots": [
+   "Growth that depends on adding foreign workers, with productivity almost flat",
+   "Energy subsidies of about 400 million euros a year, and spending that grows faster than the path agreed with the EU",
+   "A power grid that failed again and again in the summer of 2026",
+   "Traffic, rents and water on 316 square kilometres",
+   "A reputation for weak rule of law, which rating agencies cite"
+  ]
+ },
+ "threads": [
+  {
+   "id": "MLT:chief-justice",
+   "title": "A chief justice by two thirds",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "The two large parties agreed on a new chief justice, long after the post should have been filled",
+   "aside": "The constitution asked for two thirds of the House. It had set no penalty for taking one’s time, which both parties had noticed.",
+   "earliest": 2027,
+   "latest": 2032,
+   "chance": 0.75,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "In December 2026 the President reminded the parties that the appointments of a chief justice and an auditor general were almost a year late.",
+   "sources": [
+    5
+   ]
+  },
+  {
+   "id": "MLT:gozo-cable",
+   "title": "A power cable that keeps Gozo lit",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "A new high-voltage cable went live, and Gozo kept its lights through a heatwave",
+   "aside": "The opening ceremony was held after dark, so that nobody could miss the point.",
+   "earliest": 2029,
+   "latest": 2037,
+   "chance": 0.72,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Enemalta consulted the market in 2026 on a 132-kilovolt cable of about 20 kilometres, after faults in older cables blacked out most of Gozo in the summer of 2026.",
+   "sources": [
+    47,
+    48
+   ]
+  },
+  {
+   "id": "MLT:manoel-park",
+   "title": "Manoel Island becomes a park",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Manoel Island opened as a national park, between the towers of Gżira and Sliema",
+   "aside": "It is the only project in the history of the site to have been finished by not building it.",
+   "earliest": 2028,
+   "latest": 2038,
+   "chance": 0.62,
+   "needs": [],
+   "stops": [
+    "slump"
+   ],
+   "today": "After ten years of protest the government reached a deal with the developer before the election of 2026, to take the island back and make it a national park.",
+   "sources": [
+    30
+   ]
+  },
+  {
+   "id": "MLT:trapping-ends",
+   "title": "The end of finch trapping",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Malta closed the finch-trapping season for good, after a fine from the European court",
+   "aside": "The research programme under which it had been run was wound up too. Its findings are still awaited.",
+   "earliest": 2028,
+   "latest": 2040,
+   "chance": 0.45,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "The European Commission sent Malta a formal opinion in November 2026: the trapping “research” scheme goes on in spite of two rulings of the EU court.",
+   "sources": [
+    39
+   ]
+  },
+  {
+   "id": "MLT:nationalists-return",
+   "title": "Labour’s long run ends",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The Nationalist Party won a general election and ended Labour’s longest run in office",
+   "aside": "On election night the car horns were heard in Sicily, a claim that was never tested and never withdrawn.",
+   "earliest": 2027,
+   "latest": 2100,
+   "chance": 0.72,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "Labour has governed since 2013. Its lead fell from 39,474 votes in 2022 to 21,721 in 2026, and to about 12,000 in a survey of November 2026.",
+   "sources": [
+    0,
+    2
+   ],
+   "power": {
+    "to": [
+     "MLT:nationalist"
+    ]
+   }
+  },
+  {
+   "id": "MLT:fireworks",
+   "title": "Village fireworks move away from homes",
+   "kind": "society",
+   "tone": "good",
+   "headline": "All village fireworks were moved to one guarded site, far from any house",
+   "aside": "In a country of 316 square kilometres, finding a place far from any house took the surveyors eleven months.",
+   "earliest": 2028,
+   "latest": 2041,
+   "chance": 0.24,
+   "needs": [],
+   "stops": [],
+   "today": "A fireworks factory at Salini that was waiting for a safety upgrade exploded in June 2026 and more than 300 reports of damage came in; another blast hurt three people in Siġġiewi in December.",
+   "sources": [
+    61,
+    85,
+    62
+   ]
+  },
+  {
+   "id": "MLT:inquiry-law",
+   "title": "The inquiry’s reforms become law",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Parliament passed the last of the reforms asked for by the inquiry into the murder of Daphne Caruana Galizia",
+   "aside": "The judges had published their report in 2021. Reading it took the House a good deal longer than writing it had taken them.",
+   "earliest": 2028,
+   "latest": 2045,
+   "chance": 0.35,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "Five years after the public inquiry reported, the vast majority of its recommendations had not been carried out, among them laws against mafia-type association and abuse of office.",
+   "sources": [
+    21,
+    23
+   ]
+  },
+  {
+   "id": "MLT:abortion-law",
+   "title": "Prison for abortion leaves the statute book",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "Parliament removed the prison sentence for women who end a pregnancy",
+   "aside": "The clause dated from 1854 and was older than the state whose law it was.",
+   "earliest": 2029,
+   "latest": 2046,
+   "chance": 0.45,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "The law allows abortion only when a woman’s life is at risk. In August 2026, 43 percent of voters wanted to end prison for women and 35 percent wanted to keep it.",
+   "sources": [
+    59,
+    60
+   ]
+  },
+  {
+   "id": "MLT:third-party",
+   "title": "A third party in the House",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "A third party won a seat in parliament on its own list, for the first time since independence",
+   "aside": "The chamber had been furnished for two sides, and the new member was offered the aisle.",
+   "earliest": 2031,
+   "latest": 2055,
+   "chance": 0.3,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "Small parties took 3.5 percent and no seat in 2026. The President pointed out that neither large party had offered to change the electoral law.",
+   "sources": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "MLT:la-valette-line",
+   "title": "The first railway since 1931",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The first train ran on the La Valette line, from St Paul’s Bay to the airport",
+   "aside": "It left four minutes late and overtook every car on the coast road.",
+   "earliest": 2040,
+   "latest": 2060,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "war",
+    "poor"
+   ],
+   "today": "A rapid transit line of 24 kilometres was announced in April 2026, after a metro costing about 6 billion euros was dropped. The plan opens a first section in 2036 and the whole line in 2041. An agency is due in 2027; the opposition wants to see its financial plan.",
+   "sources": [
+    56,
+    57
+   ]
+  },
+  {
+   "id": "MLT:gas-free-week",
+   "title": "A week without gas power",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "Malta went a whole week without burning gas for its electricity",
+   "aside": "It was a week in April. August was described as a separate project.",
+   "earliest": 2036,
+   "latest": 2056,
+   "chance": 0.5,
+   "needs": [
+    "cheapPower"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Power plants gave 56.5 percent of electricity in 2025, the cable from Sicily 32.1 and renewables 11.3. A battery of 180 megawatt-hours is planned at Corradino, if the hill can bear it.",
+   "sources": [
+    63,
+    64
+   ]
+  },
+  {
+   "id": "MLT:gozo-tunnel",
+   "title": "A tunnel to Gozo",
+   "kind": "infrastructure",
+   "tone": "neutral",
+   "headline": "Cars drove from Malta to Gozo under the sea",
+   "aside": "The first study of a fixed link had been made in 1972. The ferry kept running, for people who had come to see the sea.",
+   "earliest": 2050,
+   "latest": 2086,
+   "chance": 0.13,
+   "needs": [],
+   "stops": [
+    "war",
+    "poor"
+   ],
+   "today": "A road link was first studied in 1972, and a tunnel has been promoted since the 2010s. A study in 2018 found that about a million cubic metres of rock would have to come out.",
+   "sources": [
+    46,
+    58
+   ]
+  },
+  {
+   "id": "MLT:neutrality",
+   "title": "Neutrality is rewritten",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Parliament rewrote the neutrality clause, and Malta joined a common European defence",
+   "aside": "The clause had been drafted to keep Malta out of the quarrel of two blocs. One of them had lasted four more years.",
+   "earliest": 2032,
+   "latest": 2060,
+   "chance": 0.12,
+   "needs": [
+    "neighbourWar",
+    "democracy"
+   ],
+   "stops": [],
+   "today": "The constitution has bound Malta to neutrality and non-alignment since 1987. In March 2026 a Russian gas tanker was hit by drones about 50 nautical miles to the east and drifted for weeks.",
+   "sources": [
+    65,
+    52
+   ]
+  },
+  {
+   "id": "MLT:betting-leaves",
+   "title": "The betting companies move out",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "The last of the big online betting companies gave up its Maltese licence",
+   "aside": "Several of them had offered odds on it.",
+   "earliest": 2032,
+   "latest": 2056,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [],
+   "today": "A Maltese law shields betting companies from foreign court rulings. Austria and Germany object, and Austria is writing licence rules that would make the companies settle old debts first.",
+   "sources": [
+    51
+   ]
+  },
+  {
+   "id": "MLT:population-falls",
+   "title": "The islands begin to empty",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "The census counted fewer people in Malta than the one before",
+   "aside": "The traffic showed no sign of having been informed.",
+   "earliest": 2042,
+   "latest": 2070,
+   "chance": 0.37,
+   "needs": [],
+   "stops": [],
+   "levels": [
+    {
+     "of": "people",
+     "under": 1,
+     "against": 10,
+     "first": true
+    }
+   ],
+   "cycle": "census in years ending in 1",
+   "today": "The fertility rate fell to 0.98 in 2025, when births exceeded deaths by 98. Immigration makes nearly all of the growth, and the government says that it wants less of it.",
+   "sources": [
+    16,
+    14
+   ]
+  },
+  {
+   "id": "MLT:minister-child",
+   "title": "A minister born to foreign workers",
+   "kind": "society",
+   "tone": "good",
+   "headline": "A child of foreign workers who came for a short contract became a minister of Malta",
+   "aside": "The first speech was in Maltese, and so was the heckling.",
+   "earliest": 2042,
+   "latest": 2068,
+   "chance": 0.36,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "Residents born in India and the Philippines were about 7,900 and 7,800 at the census of 2021. The President has spoken up for their children, who go to school with Maltese children.",
+   "sources": [
+    17,
+    5
+   ]
+  },
+  {
+   "id": "MLT:eurovision",
+   "title": "Malta wins Eurovision",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "Malta won the Eurovision Song Contest at last",
+   "aside": "The money to host the next one was found the same night, a speed that no other public project has matched.",
+   "earliest": 2027,
+   "latest": 2062,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "prize": "winner of Eurovision",
+   "today": "Malta has come second twice, in 2002 and 2005, and has taken part every year since 1991. In 2026 Maltese was heard in its song again, for the first time since three lines in 2000.",
+   "sources": [
+    66
+   ]
+  },
+  {
+   "id": "MLT:disputed-count",
+   "title": "A count that both sides claim",
+   "kind": "conflict",
+   "tone": "bad",
+   "headline": "Both large parties claimed victory after a disputed count, and their supporters fought in the streets",
+   "aside": "The recount changed eleven votes.",
+   "earliest": 2031,
+   "latest": 2064,
+   "chance": 0.05,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "settlement"
+   ],
+   "today": "Fighting between supporters of the two parties at Żejtun in 1986 led to the rule that the majority of votes governs. On the day of the count in 2026 the size of the gap was itself in dispute for some hours.",
+   "sources": [
+    7,
+    3,
+    0
+   ]
+  },
+  {
+   "id": "MLT:heat-ban",
+   "title": "No outdoor work in high summer",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Outdoor work was banned by day in July and August",
+   "aside": "The village feasts moved to October. The saints were not consulted.",
+   "earliest": 2052,
+   "latest": 2082,
+   "chance": 0.36,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "July 2026 brought 43.3 degrees and three days in a row above 42, a first on record. The largest union opened a dispute over staff who worked on the beaches in the heat.",
+   "sources": [
+    69,
+    70
+   ]
+  },
+  {
+   "id": "MLT:last-fields",
+   "title": "The last vegetable fields",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "The last commercial vegetable grower on the main island gave up the land",
+   "aside": "The farmhouses are still full. Breakfast is served until eleven.",
+   "earliest": 2066,
+   "latest": 2092,
+   "chance": 0.26,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "Vegetable output fell by 38 percent between 2001 and 2021 as autumns and winters grew warmer. Rain in recent years has been 17 percent below the long average.",
+   "sources": [
+    68,
+    72
+   ]
+  },
+  {
+   "id": "MLT:sea-wall",
+   "title": "A wall along the Sliema front",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Sliema and Gżira finished a sea wall along the whole of their front",
+   "aside": "The flats behind it are advertised with a view of the wall, which is said to be a good example of its kind.",
+   "earliest": 2068,
+   "latest": 2100,
+   "chance": 0.3,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [
+    "poor"
+   ],
+   "today": "Storm Harry brought high seas in January 2026, blocked roads and damaged public works. The sea around Malta has warmed by 2 degrees in a century, and flooding of the coast has grown.",
+   "sources": [
+    71,
+    72
+   ]
+  },
+  {
+   "id": "MLT:state-religion",
+   "title": "The state stops having a religion",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Malta took the state religion out of its constitution",
+   "aside": "The public holidays were left exactly as they were.",
+   "earliest": 2066,
+   "latest": 2094,
+   "chance": 0.3,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "The second article of the constitution makes Catholicism the religion of the state. At the census of 2021, 82.6 percent of residents were Catholic.",
+   "sources": [
+    72
+   ]
+  },
+  {
+   "id": "MLT:no-deaths-at-sea",
+   "title": "A year without a death on the crossing",
+   "kind": "society",
+   "tone": "good",
+   "headline": "A full year passed without a recorded death on the sea route between Libya and Malta",
+   "aside": "The register of the earlier years is kept in Valletta and is still being completed.",
+   "earliest": 2066,
+   "latest": 2096,
+   "chance": 0.27,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "At least ten people died when a boat capsized south-east of Malta on 7 June 2026. Malta plans to train Libyan crews in rescue and border patrols.",
+   "sources": [
+    62,
+    49
+   ]
+  },
+  {
+   "id": "MLT:maltese-at-home",
+   "title": "English takes over at home",
+   "kind": "culture",
+   "tone": "bad",
+   "headline": "For the first time, more children in Malta spoke English at home than Maltese",
+   "aside": "The alarm was raised in a forceful article, in English.",
+   "earliest": 2066,
+   "latest": 2098,
+   "chance": 0.27,
+   "needs": [],
+   "stops": [],
+   "today": "English words make up between 6 and 20 percent of the vocabulary and are gaining ground, though most people still prefer Maltese. In 2026 candidates complained of mistakes in the Maltese version of EU recruitment tests.",
+   "sources": [
+    73,
+    72,
+    74
+   ]
+  },
+  {
+   "id": "MLT:football-finals",
+   "title": "Malta reaches a football finals",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Malta qualified for the finals of a football tournament for the first time",
+   "aside": "The team went out in the group stage. The motorcade had been held in advance, as a precaution.",
+   "earliest": 2044,
+   "latest": 2096,
+   "chance": 0.1,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "football tournament",
+   "today": "Malta has never reached the finals of a World Cup or European Championship. Its next campaign begins against Scotland on Good Friday 2027.",
+   "sources": [
+    67
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2026 Maltese general election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_Maltese_general_election&oldid=1392091188",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Maltese Government 2026–2031",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Maltese_Government_2026%E2%80%932031&oldid=1392847359",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "MaltaToday survey: Budget bounce pushes Labour four points ahead",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/data_and_surveys/145869/maltatoday_survey__budget_bounce_pushes_labour_four_points_ahead",
+   "date": "2026-11-22"
+  },
+  {
+   "title": "Labour Party (Malta)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Labour_Party_(Malta)&oldid=1392913277",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Nationalist Party (Malta)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Nationalist_Party_(Malta)&oldid=1389109212",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "President warns foreign workers and their families could bear brunt of Budget measures",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146321/president_warns_budget_measures_could_hit_foreign_workers_with_families_hardest",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Armed Forces of Malta",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Armed_Forces_of_Malta&oldid=1388295988",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Żejtun",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=%C5%BBejtun&oldid=1384101997",
+   "date": "2026-11-06"
+  },
+  {
+   "title": "Population growth, traffic are Malta’s top concerns",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/data_and_surveys/145091/population_growth_traffic_are_maltas_top_concerns",
+   "date": "2026-10-18"
+  },
+  {
+   "title": "Cabinet blindsided by budget measures against non-EU workers",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/145392/cabinet_blindsided_by_budget_measures_against_noneu_workers",
+   "date": "2026-11-01"
+  },
+  {
+   "title": "MaltaToday survey: Strong support for non-EU worker measures, not for tourist eco tax",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/data_and_surveys/145871/maltatoday_survey__strong_support_for_noneu_worker_measures_not_for_tourist_eco_tax",
+   "date": "2026-11-22"
+  },
+  {
+   "title": "Demonstrators urge government to withdraw anti-TCN measures",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/145858/demonstrators_urge_government_to_withdraw_antitcn_measures",
+   "date": "2026-11-20"
+  },
+  {
+   "title": "“We have a duty to treat TCNs as human beings,” Archbishop Scicluna says",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/145872/we_have_a_duty_to_treat_tcns_as_human_beings_archbishop_scicluna_says",
+   "date": "2026-11-21"
+  },
+  {
+   "title": "“Who will protect us”: African Media Association questions black community safety after Cisse murder acquittal",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/145439/who_will_protect_us_african_media_association_questions_black_community_safety_after_cisse_murder_acquittal",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Abela again avoids saying whether annual population growth of 14,000 is sustainable",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146091/abela_again_avoids_saying_whether_annual_population_growth_of_14000_is_sustainable",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Clyde Caruana reveals hidden study that predicted Malta’s overpopulation woes",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146046/watch__clyde_caruana_reveals_hidden_study_that_predicted_maltas_overpopulation_woes",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Demographics of Malta",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Demographics_of_Malta&oldid=1389820282",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "Immigration to Malta",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Immigration_to_Malta&oldid=1392074483",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Graffitti rejects deportation push as “fascist” and calls for migrant solidarity",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/142047/graffitti_rejects_deportation_push_as_fascist_and_calls_for_migrant_solidarity",
+   "date": "2026-05-24"
+  },
+  {
+   "title": "Daphne Caruana Galizia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Daphne_Caruana_Galizia&oldid=1389247573",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "2019 Malta political crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2019_Malta_political_crisis&oldid=1381036881",
+   "date": "2026-10-19"
+  },
+  {
+   "title": "What the inquiry proposed, the government disposed",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/144496/what_the_inquiry_proposed_the_government_disposed",
+   "date": "2026-09-20"
+  },
+  {
+   "title": "Protest concert to mark ninth anniversary of Daphne Caruana Galizia assassination",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/144667/protest_concert_to_mark_ninth_anniversary_of_daphne_caruana_galizia_assassination",
+   "date": "2026-09-28"
+  },
+  {
+   "title": "Repubblika gives media freedom bill low rating, warns journalist protection measures remain inadequate",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146451/repubblika_gives_bill_16_low_rating_warns_journalist_protection_measures_remain_inadequate",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Yorgen Fenech’s request for chief justice’s recusal in murder appeal proceedings denied",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/court_and_police/146255/yorgen_fenechs_request_for_chief_justices_recusal_in_murder_appeal_proceedings_denied",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Jeremy Harbinson says report was never intended to be used in criminal prosecution",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/court_and_police/146372/live__vitals_inquiry_expert_jeremy_harbinson_testifies_from_uk_court_",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Malta-Catania drug trafficking ring investigation after discovery of two tonne cocaine shipment",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/143396/drug_trafficking_ring_between_catania_and_malta_under_investigation",
+   "date": "2026-07-24"
+  },
+  {
+   "title": "Police officer Johann Vella receives standing ovation at Republic Day ceremony",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146323/police_officer_johann_vella_receives_standing_ovation_at_republic_day_ceremony",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "NGOs welcome planning law changes after three years of campaigning",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/environment/planning/146371/ngos_welcome_planning_law_changes_after_three_years_of_campaigning_",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Kollettiv hails planning reform as victory for residents after unanimous parliamentary approval",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/environment/planning/146361/kollettiv_hails_planning_reform_as_victory_for_residents_after_unanimous_parliamentary_approval_",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Manoel Island pivot: How public pressure rewrote Malta’s development playbook",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/140466/manoel_island_pivot_how_public_pressure_rewrote_maltas_development_playbook",
+   "date": "2026-03-22"
+  },
+  {
+   "title": "Qrendi residents crash garden inauguration in protest over massive development",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/145384/qrendi_residents_crash_garden_inauguration_in_protest_over_massive_development",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "Moviment Graffitti launches crowdfunding campaign to appeal Comino permit",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/143747/moviment_graffitti_launches_crowdfunding_campaign_to_appeal_comino_permit",
+   "date": "2026-08-13"
+  },
+  {
+   "title": "Moviment Graffitti",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Moviment_Graffitti&oldid=1387564198",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "MDA: the highest body and voice of the real estate and construction industry in Malta",
+   "publisher": "Malta Developers Association",
+   "url": "https://mda.com.mt/",
+   "date": null
+  },
+  {
+   "title": "MDA appoints four new council members after March resignations",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/142509/mda_appoints_four_new_council_members_after_march_resignations",
+   "date": "2026-06-12"
+  },
+  {
+   "title": "General Workers’ Union (Malta)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=General_Workers'_Union_(Malta)&oldid=1352040052",
+   "date": "2026-05-01"
+  },
+  {
+   "title": "Chamber of Commerce says Malta must decide economic model’s place in the next decades",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/144886/chamber_of_commerce_says_malta_must_decide_economic_models_place_in_the_next_decades",
+   "date": "2026-10-08"
+  },
+  {
+   "title": "Federation for Hunting and Conservation Malta (FKNK)",
+   "publisher": "FKNK",
+   "url": "https://www.huntinginmalta.org.mt/",
+   "date": null
+  },
+  {
+   "title": "European Commission calls on Malta to stop finch trapping",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/europe/145823/european_commission_calls_on_malta_to_stop_finch_trapping",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "2015 Maltese spring hunting referendum",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2015_Maltese_spring_hunting_referendum&oldid=1372675619",
+   "date": "2026-09-01"
+  },
+  {
+   "title": "BirdLife Malta urges government not to weaken hunting penalties after protected bird is shot in front of children",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146176/birdlife_malta_urges_government_not_to_weaken_hunting_penalties_after_protected_bird_is_shot_in_front_of_children",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "MRU urges Environmental Police presence in Gozo after being stalked by masked men",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/140151/mru_urges_environmental_police_presence_in_gozo_after_being_stalked_by_masked_men_",
+   "date": "2026-03-06"
+  },
+  {
+   "title": "Gozo Tourism Association calls for separate €4 eco-tax rate for island",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/145969/gozo_tourism_association_calls_for_separate_4_ecotax_rate_for_island",
+   "date": "2026-11-26"
+  },
+  {
+   "title": "Gozo’s economy tops €1 billion but gap with Malta widens",
+   "publisher": "The Shift News",
+   "url": "https://theshiftnews.com/2026/12/21/gozos-economy-tops-e1-billion-but-gap-with-malta-widens/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Gozo needs its own economic policy, PN says",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146418/gozo_needs_its_own_economic_policy_pn_says",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Gozo",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Gozo&oldid=1380252623",
+   "date": "2026-10-14"
+  },
+  {
+   "title": "Enemalta seeking bidders for new Malta-Gozo interconnector",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/144487/enemalta_seeking_bidders_for_new_maltagozo_interconnector",
+   "date": "2026-09-25"
+  },
+  {
+   "title": "Widespread power cuts hit Malta and Gozo after LNG plant interruption",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/144286/widespread_power_cuts_hit_malta_and_gozo_again",
+   "date": "2026-09-09"
+  },
+  {
+   "title": "Bedingfield meets Libyan home affairs minister to discuss irregular migration",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/145022/bedingfield_meets_libyan_interior_minister_to_discuss_irregular_migration",
+   "date": "2026-10-14"
+  },
+  {
+   "title": "Libya–Malta relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Libya%E2%80%93Malta_relations&oldid=1350405256",
+   "date": "2026-04-21"
+  },
+  {
+   "title": "European Court of Justice throws out case on Malta’s controversial Bill 55",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146007/european_court_of_justice_throws_out_case_on_maltas_controversial_bill_55",
+   "date": "2026-11-28"
+  },
+  {
+   "title": "Arctic Metagaz",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Arctic_Metagaz&oldid=1361519950",
+   "date": "2026-06-28"
+  },
+  {
+   "title": "Economy of Malta",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Economy_of_Malta&oldid=1390003096",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Malta’s strong economy held back by spending and rule-of-law shortcomings, credit agency says",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/145389/maltas_strong_economy_held_back_by_spending_and_ruleoflaw_shortcomings_credit_agency_says",
+   "date": "2026-10-31"
+  },
+  {
+   "title": "MFAC publishes its Assessment of the Fiscal Forecasts within the Draft Budgetary Plan 2027",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/business/business_news/146348/mfac_publishes_its_assessment_of_the_fiscal_forecasts_within_the_draft_budgetary_plan_2027",
+   "date": null
+  },
+  {
+   "title": "Malta Metro",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Malta_Metro&oldid=1386611818",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "PN wants financial plan of Malta in Motion agency published",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146394/pn_wants_financial_plan_of_malta_in_motion_agency_published",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Malta–Gozo Tunnel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Malta%E2%80%93Gozo_Tunnel&oldid=1383403561",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Abortion survey: No jail for women but yes for doctors",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/data_and_surveys/143798/abortion_survey_no_jail_for_women_but_yes_for_doctors",
+   "date": "2026-08-16"
+  },
+  {
+   "title": "Abortion in Malta",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Abortion_in_Malta&oldid=1346124771",
+   "date": "2026-03-30"
+  },
+  {
+   "title": "Lourdes Fireworks Factory was awaiting safety upgrade when it exploded",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/142530/lourdes_fireworks_factory_was_awaiting_safety_upgrade_when_it_exploded",
+   "date": "2026-06-14"
+  },
+  {
+   "title": "2026 in Malta",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Malta&oldid=1390251600",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Electricity supply growth slows as demand continues to rise",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/144883/electricity_supply_growth_slows_as_demand_continues_to_rise",
+   "date": "2026-10-08"
+  },
+  {
+   "title": "A weighty matter: Can Corradino Hill support Malta’s giant power bank?",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/environment/planning/146021/a_weighty_matter_can_corradino_hill_support_maltas_giant_power_bank",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "Neutral member states in the European Union",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Neutral_member_states_in_the_European_Union&oldid=1392816156",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Malta in the Eurovision Song Contest",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Malta_in_the_Eurovision_Song_Contest&oldid=1390416431",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Malta national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Malta_national_football_team&oldid=1392034726",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Vegetable production down 38% between 2001 and 2021",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/144637/vegetable_production_down_38_between_2001_and_2021",
+   "date": null
+  },
+  {
+   "title": "Met Office registers highest July temperature in past century",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/143376/met_office_registers_highest_july_temperature_in_past_century",
+   "date": "2026-07-22"
+  },
+  {
+   "title": "GWU launches industrial dispute over contractors’ employees working in extreme heat",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/143227/gwu_launches_industrial_dispute_over_contractors_employees_working_in_extreme_heat",
+   "date": "2026-07-16"
+  },
+  {
+   "title": "Malta secures €3.7 million in EU funding following Storm Harry",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146377/malta_secures_37_million_in_eu_funding_following_storm_harry",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Malta",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Malta&oldid=1391998657",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Maltese language",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Maltese_language&oldid=1391351562",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "MEP Peter Agius says Maltese errors are being found in EU recruitment tests",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/europe/145817/mep_peter_agius_says_maltese_errors_are_being_found_in_eu_recruitment_tests",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "65% have always voted for the same party",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/data_and_surveys/140337/65_have_always_voted_for_the_same_party",
+   "date": "2026-03-15"
+  },
+  {
+   "title": "Government votes against PN’s omnibus bill on public inquiry reforms",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146336/government_votes_against_pns_omnibus_bill_on_public_inquiry_reforms",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Construction and property account for almost 60% of growth in business lending in Malta",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146365/construction_and_property_account_for_almost_60_of_growth_in_business_lending_in_malta",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Big parties end year with fundraising telethons",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146327/big_parties_end_year_with_fundraising_telethons_as_pl_collects_13_million_and_pn_nets_483880",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "71 arrested in immigration inspections across Malta and Gozo",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/140699/71_arrested_in_immigration_inspections_across_malta_and_gozo",
+   "date": "2026-04-01"
+  },
+  {
+   "title": "BirdLife Malta",
+   "publisher": "BirdLife Malta",
+   "url": "https://birdlifemalta.org/",
+   "date": null
+  },
+  {
+   "title": "Abela sets growth, debt, and wellbeing targets at MCESD meeting",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/142555/abela_sets_growth_debt_and_wellbeing_targets_at_mcesd_meeting",
+   "date": "2026-06-15"
+  },
+  {
+   "title": "PL President believes budget measures unintentionally stirred anti-foreigner sentiment",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146011/pl_president_believes_budget_measures_unintentionally_stirred_antiforeigner_sentiment",
+   "date": "2026-11-28"
+  },
+  {
+   "title": "Agius Saliba: Labourites still sore over Caruana Galizia’s writings",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/144802/agius_saliba_labourites_still_sore_over_caruana_galizias_writings",
+   "date": "2026-10-04"
+  },
+  {
+   "title": "Libya seeks extradition of Lilu King from Malta",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/145429/libya_seeks_extradition_of_lilu_king_from_malta",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Reports of damage from fireworks factory blast soar to over 300",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/142471/watch__reports_of_damage_from_fireworks_factory_blast_soar_to_over_300",
+   "date": "2026-06-11"
+  },
+  {
+   "title": "Lassana Cisse",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Lassana_Cisse&oldid=1383387171",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "‘Lilu King’ and butcher shop worker arraigned over ‘extremely graphic’ San Ġwann assault",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/court_and_police/141477/lilu_king_and_butcher_shop_worker_arraigned_over_extremely_graphic_san_wann_assault",
+   "date": "2026-05-04"
+  },
+  {
+   "title": "Almost 70% of Malta’s economic growth driven by workforce expansion, Alex Borg warns",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/budget-2027/145576/almost_70_of_maltas_economic_growth_driven_by_workforce_expansion_alex_borg_warns",
+   "date": "2026-11-08"
+  },
+  {
+   "title": "Jo Etienne Abela hands in resignation",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/national/146481/jo_etienne_abela_hands_in_resignation",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Aħwa Maltin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=A%C4%A7wa_Maltin&oldid=1389032883",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Budget 2027: More fees, less benefits for third-country nationals",
+   "publisher": "MaltaToday",
+   "url": "https://www.maltatoday.com.mt/news/budget-2027/145287/budget_2027__more_fees_less_benefits_for_thirdcountry_nationals",
+   "date": null
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Killing of Lassana Cisse: two other men were shot and wounded, not three shot at; the soldier’s conviction in November 2026 was for a separate racist attack with a car two months earlier; the second soldier, who still awaits trial, was missing",
+   "Government: added the resignation of the tourism minister on 22 December 2026; the measures on non-EU workers start in 2027 and spare long-term residents",
+   "Nationalist Party: aims rewritten from what it says now (population plan, productivity, inquiry reforms); the file placed it beside the government on the budget measures, which it criticised",
+   "Developers’ lobby: its name is Malta Development Association",
+   "Hunters’ federation: removed the suggestion that it fights and that masked men seen by rangers were its people; no source links them. Two unsupported restraints replaced",
+   "Organised crime: added the San Ġwann abduction case of spring 2026, which supports the rung better than past car bombs do",
+   "Murder of Daphne Caruana Galizia: replaced a claim on Repubblika that its sources did not carry with its own words; the protests of 2019 before the resignation lasted days, not weeks; the summary now says who was acquitted",
+   "Two parties: both parties’ fundraising given, not only Labour’s; a claim that losers concede on the day had no source and is gone; the dissolution of Aħwa Maltin added",
+   "Arctic Metagaz was hit east of Malta, not south-east, and by sea drones",
+   "Budget: it is net spending that breaks the path agreed with the EU, not the deficit",
+   "Gozo cable: the market consultation is closed; La Valette line: official dates of 2036 and 2041 added",
+   "Land: a trigger on Bengħajsa and one on an earlier collapse had no source and were made general",
+   "Fireworks aside: 316 square kilometres is the whole country, not one island; asides on the inquiry and the Gozo tunnel rewritten",
+   "Chances lowered: fireworks, neutrality, minister, disputed count, heat ban, last fields, sea wall; raised a little: La Valette line"
+  ],
+  "unconfirmed": [
+   "Most facts of 2026 rest on one newspaper, MaltaToday, and on Wikipedia. The web-search budget ran out after two searches, so nothing beyond the front pages of MaltaToday and Times of Malta was searched for missed events",
+   "Who shot the police officer in July 2026, and why: not found, so the file ties the shooting to no group",
+   "The size of the army (1,950) is a figure of 2017; the same Wikipedia page gives 1,500 without a date",
+   "A deadly collapse of a building site in 2022, known to the checker only from memory, is left out: no page on it could be opened",
+   "The link check never came back clean: it opens all 92 addresses at once and 24 to 46 of them do not answer, different ones each time. None is reported gone, and each of the 92 opened when read one at a time"
+  ]
+ }
+}

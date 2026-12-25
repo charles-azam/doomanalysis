@@ -1,0 +1,2512 @@
+{
+ "iso3": "CYP",
+ "name": "Cyprus",
+ "asOf": "2026-12-23",
+ "summary": "Two administrations, two armies and two police forces share an island of about 1.4 million people by the count of the United Nations, and one of the administrations is recognised only by Turkey. In December 2026 the two leaders, both in favour of a federation, agreed on two more gates in the Green Line and on no date for talks; four days earlier voters in the north had given the pro-federation party half the seats. In the south, a president without a majority faces an election in 2028, a far right that has doubled its seats, blackouts, dams that almost ran dry in January, herds culled by foot-and-mouth disease and a gas terminal that has never received any gas. The war with Iran reached the British base at Akrotiri in March 2026 and brought fighter jets from both Greece and Turkey.",
+ "government": {
+  "system": "Presidential republic, elected in two rounds every five years; the House of Representatives is elected separately, last in May 2026. In the north, a parliamentary administration recognised only by Turkey",
+  "since": 2023,
+  "lastElection": 2023,
+  "nextElection": 2028,
+  "everyYears": 5,
+  "rules": "CYP:presidency"
+ },
+ "blocs": [
+  {
+   "actor": "CYP:disy",
+   "share": 0.2715,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "CYP:akel",
+   "share": 0.2386,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "CYP:elam",
+   "share": 0.109,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "CYP:diko",
+   "share": 0.1,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "CYP:alma",
+   "share": 0.0583,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "CYP:direct",
+   "share": 0.0542,
+   "year": 2026,
+   "source": 0
+  }
+ ],
+ "actors": [
+  {
+   "id": "CYP:presidency",
+   "name": "Presidency and Government of the Republic of Cyprus",
+   "short": "Government in Nicosia",
+   "kind": "institution",
+   "base": "Every citizen of the Republic, Turkish Cypriots included by law; in practice it governs only the south",
+   "aim": "Reunification as a federation under United Nations resolutions, entry into the Schengen area, and Western defence ties",
+   "status": "Nikos Christodoulides, elected in 2023 as an independent, governs without a majority: two of the three centrist parties behind him lost all their seats in May 2026. The House still passed his budget for 2027 by 35 votes to 18. The next presidential election is due in February 2028.",
+   "since": 1960,
+   "weight": 9,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    0,
+    45,
+    84,
+    21,
+    35,
+    18
+   ]
+  },
+  {
+   "id": "CYP:disy",
+   "name": "Democratic Rally (DISY)",
+   "short": "DISY",
+   "kind": "party",
+   "base": "Conservative, liberal and business voters",
+   "aim": "To win back the presidency in 2028, the cable to Greece, and talks resumed where they stopped in 2017",
+   "status": "First party with 17 of the 56 filled seats. Averof Neophytou won its primary for the presidency. An elder of the party warns that courting nationalist voters costs it liberals.",
+   "since": 1976,
+   "weight": 8,
+   "arms": 0,
+   "size": {
+    "value": 17,
+    "unit": "of 56 filled seats in the House",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    0,
+    44,
+    46,
+    61
+   ]
+  },
+  {
+   "id": "CYP:akel",
+   "name": "Progressive Party of Working People (AKEL)",
+   "short": "AKEL",
+   "kind": "party",
+   "base": "Workers and the left, with long ties to left-wing unions and to Turkish Cypriot parties",
+   "aim": "A federal settlement, social spending, and an end to scandals it blames on DISY’s years in office",
+   "status": "Second party with 15 seats, the same as in 2021, and still communist in doctrine, though not in name. It voted against the budget and has yet to choose its candidate for 2028; its candidate of 2023 is thinking about a second run and ALMA proposes a joint one. It wants energy brought into the talks.",
+   "since": 1926,
+   "weight": 7,
+   "arms": 0,
+   "size": {
+    "value": 15,
+    "unit": "of 56 filled seats in the House",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    0,
+    28,
+    45,
+    83,
+    93
+   ]
+  },
+  {
+   "id": "CYP:elam",
+   "name": "National People’s Front (ELAM)",
+   "short": "ELAM",
+   "kind": "party",
+   "base": "Nationalist voters in the south, many of them former supporters of DISY",
+   "aim": "A unitary state instead of a federation, no new crossing points, and deportation of migrants without papers",
+   "status": "Doubled its seats to 8 in May 2026. It began as the Cypriot branch of Golden Dawn and says it cut those ties in 2020; it rejects the label neo-Nazi. Politicians of DISY disagree in public on whether they could govern with it.",
+   "since": 2008,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 40567,
+    "unit": "votes",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    0,
+    6,
+    26,
+    44,
+    53,
+    90
+   ]
+  },
+  {
+   "id": "CYP:diko",
+   "name": "Democratic Party (DIKO)",
+   "short": "DIKO",
+   "kind": "party",
+   "base": "Voters of the centre who distrust concessions in the talks; strongest in Paphos and Larnaca",
+   "aim": "Negotiations on the basis of United Nations resolutions, without giving ground to Ankara",
+   "status": "Level with ELAM at 8 seats, and the only party of the president’s original coalition still in the House.",
+   "since": 1976,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 8,
+    "unit": "of 56 filled seats in the House",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    0,
+    27
+   ]
+  },
+  {
+   "id": "CYP:alma",
+   "name": "ALMA – Citizens for Cyprus",
+   "short": "ALMA",
+   "kind": "party",
+   "base": "Voters angry about corruption, many of whom know its leader as the former auditor general",
+   "aim": "Accountability, reform of the state and a federal settlement",
+   "status": "Entered the House in 2026 with 4 seats, well below what polls had promised. Its leader, Odysseas Michaelides, was dismissed as auditor general before he founded it.",
+   "since": 2025,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 21700,
+    "unit": "votes",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    0,
+    44,
+    34
+   ]
+  },
+  {
+   "id": "CYP:direct",
+   "name": "Direct Democracy Cyprus",
+   "short": "Direct Democracy",
+   "kind": "party",
+   "base": "Voters tired of the old parties, drawn by its founder, a social media personality",
+   "aim": "Members who decide by app, and corruption cases free from political interference",
+   "status": "Won 4 seats in May 2026 and lost one in December, when a deputy resigned hours after a speech on Christ, and he and the party accused each other of misconduct.",
+   "since": 2025,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 20159,
+    "unit": "votes",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    0,
+    43,
+    85,
+    102
+   ]
+  },
+  {
+   "id": "CYP:national-guard",
+   "name": "Cypriot National Guard",
+   "short": "National Guard",
+   "kind": "army",
+   "base": "The Republic; conscripts serve 14 months and reservists fill the ranks",
+   "aim": "To deter an attack from the north until allies arrive",
+   "status": "Its officers took part in the coup of 1974; it has obeyed elected governments since. The arms budget more than doubles to 430 million euros in 2027. Its commander is by custom a general from Greece, which keeps a regiment of about 950 on the island and, since March 2026, fighter jets and a warship. Israel is building it a patrol ship.",
+   "since": 1964,
+   "weight": 5,
+   "arms": 3,
+   "size": {
+    "value": 12000,
+    "unit": "active personnel",
+    "year": 2026,
+    "source": 5
+   },
+   "sources": [
+    5,
+    34,
+    33,
+    86,
+    82
+   ]
+  },
+  {
+   "id": "CYP:church",
+   "name": "Church of Cyprus",
+   "short": "Church of Cyprus",
+   "kind": "religious body",
+   "base": "Orthodox Christians in the south",
+   "aim": "To keep the memory of the lost towns alive, and its own word in public life",
+   "status": "Archbishop Georgios says that the talks serve only to pass the time and that the problem is occupation, not a quarrel between communities; he also condemns hatred of Turkish Cypriots. The synod removed the bishop of Paphos in 2025 and a successor was elected in May 2026, over protests by the old bishop’s followers.",
+   "since": null,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    13,
+    29,
+    80
+   ]
+  },
+  {
+   "id": "CYP:unions",
+   "name": "Trade unions of the south (PEO, SEK, and the teachers’ POED and OELMEK)",
+   "short": "Southern trade unions",
+   "kind": "union or business",
+   "base": "Workers in ports, hotels and building, and public school teachers",
+   "aim": "Wages that follow prices, binding collective agreements and permanent posts",
+   "status": "Port workers struck for 24 hours on 18 December 2026 over an expired agreement and short rests between shifts. The two teachers’ unions have called a two-hour stoppage for 13 January against exams that become compulsory for permanent posts.",
+   "since": null,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    56,
+    55,
+    57,
+    101
+   ]
+  },
+  {
+   "id": "CYP:keve",
+   "name": "Cyprus Chamber of Commerce and Industry (KEVE)",
+   "short": "Chamber of Commerce",
+   "kind": "union or business",
+   "base": "Private employers, above all in trade, shipping, services and tourism",
+   "aim": "A law that limits strikes in essential services, and lower energy costs",
+   "status": "It said in December 2026 that small groups of port workers hold the economy hostage.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    56
+   ]
+  },
+  {
+   "id": "CYP:tc-admin",
+   "name": "Turkish Cypriot administration (Turkish Republic of Northern Cyprus, recognised only by Turkey)",
+   "short": "Turkish Cypriot authorities",
+   "kind": "regional government",
+   "base": "Residents of the north; the United Nations and the Republic call its declaration of independence invalid",
+   "aim": "Political equality, direct trade and flights, and an end to isolation; its leader since 2025 wants a federation",
+   "status": "Led by Tufan Erhürman, elected with 63 percent in October 2025. After the vote of 6 December 2026 the leader of the CTP was to be invited to form a coalition. It fields a security force of about 8,000 led by a Turkish general.",
+   "since": 1983,
+   "weight": 7,
+   "arms": 2,
+   "size": {
+    "value": 8000,
+    "unit": "members of the Security Forces Command",
+    "year": 2026,
+    "source": 4
+   },
+   "sources": [
+    4,
+    2,
+    1,
+    25,
+    94
+   ]
+  },
+  {
+   "id": "CYP:ctp",
+   "name": "Republican Turkish Party (CTP)",
+   "short": "CTP",
+   "kind": "party",
+   "base": "Turkish Cypriot voters of the centre-left who want a federation and closer ties with Europe",
+   "aim": "A federal Cyprus, clean administration and pay that keeps up with prices",
+   "status": "Won 25 of 50 seats on 6 December 2026, one short of a majority, with 11 women among them. Its leader, Sıla Usar İncirli, is expected to head the next administration, most likely with the TDP, a smaller party of the centre-left that also wants a federation and won 3 seats.",
+   "since": 1970,
+   "weight": 7,
+   "arms": 0,
+   "size": {
+    "value": 25,
+    "unit": "of 50 seats in the northern assembly",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    1,
+    38,
+    40,
+    94
+   ]
+  },
+  {
+   "id": "CYP:ubp",
+   "name": "National Unity Party (UBP) and its outgoing partners YDP and DP",
+   "short": "UBP",
+   "kind": "party",
+   "base": "Nationalist and conservative voters in the north; the YDP grew out of a party of settlers from Turkey, though it rejects that label",
+   "aim": "Two states on the island, and the closest possible ties with Ankara",
+   "status": "The UBP lost the election of December 2026 after seven and a half years in office and keeps 18 seats; the YDP has 3 and the DP 1. An undersecretary of the outgoing prime minister was held on suspicion of bribery that month; the case has not been tried.",
+   "since": 1975,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 18,
+    "unit": "of 50 seats in the northern assembly",
+    "year": 2026,
+    "source": 1
+   },
+   "sources": [
+    1,
+    39,
+    41,
+    103,
+    94
+   ]
+  },
+  {
+   "id": "CYP:teachers-north",
+   "name": "Turkish Cypriot teachers’ unions (KTÖS and KTOEÖS) and allied unions",
+   "short": "Northern teachers’ unions",
+   "kind": "union or business",
+   "base": "Teachers in the north and the forty or so organisations that marched with them",
+   "aim": "Secular schools and a community that decides for itself",
+   "status": "They led the protests of April 2025 under the slogan “Cyprus will stay secular”, after a rule that allowed headscarves in schools; the rule did not last. Unions struck again in April 2026 over cost-of-living pay.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    2,
+    40,
+    92
+   ]
+  },
+  {
+   "id": "CYP:turkish-forces",
+   "name": "Turkish Armed Forces in Cyprus",
+   "short": "Turkish garrison",
+   "kind": "foreign force",
+   "base": "The Turkish state, which says that it protects Turkish Cypriots as a guarantor power",
+   "aim": "To hold the ceasefire line and Turkey’s place in the eastern Mediterranean",
+   "status": "Two divisions, commonly put at 30,000 to 40,000 troops. Ankara added six F-16s and air defences in March 2026. In April a convoy of 15 armed vehicles gathered by the buffer zone near Pyla.",
+   "since": 1974,
+   "weight": 8,
+   "arms": 5,
+   "size": {
+    "value": 30000,
+    "unit": "troops, the lower estimate",
+    "year": 2026,
+    "source": 4
+   },
+   "sources": [
+    4,
+    32,
+    30
+   ]
+  },
+  {
+   "id": "CYP:british-bases",
+   "name": "British Forces Cyprus and the Sovereign Base Areas of Akrotiri and Dhekelia",
+   "short": "British bases",
+   "kind": "foreign force",
+   "base": "The United Kingdom, which kept two areas under its own sovereignty in 1960; about 11,000 Cypriots work in them or farm land inside them",
+   "aim": "To keep an airfield and listening posts at the eastern end of the Mediterranean",
+   "status": "A drone struck the runway at Akrotiri at the start of March 2026, during the war with Iran, and nearby residents were moved out. President Christodoulides wants the bases gone; London says that their sovereignty is not on offer. The two governments held a first structured dialogue in October 2026 and agreed on a defence roadmap to 2030 in December.",
+   "since": 1960,
+   "weight": 4,
+   "arms": 4,
+   "size": {
+    "value": 7195,
+    "unit": "service personnel",
+    "year": 2010,
+    "source": 7
+   },
+   "sources": [
+    7,
+    35,
+    36
+   ]
+  },
+  {
+   "id": "CYP:networks",
+   "name": "Organised crime networks on both sides of the line",
+   "short": "Crime networks",
+   "kind": "criminal group",
+   "base": "Nobody; separate rings in the towns of the south and in the north",
+   "aim": "Protection money, cocaine and murder for hire",
+   "status": "A businessman who had chaired a football club was shot dead in his car in Limassol in October 2025, and three men are on trial. Police found 62 kilos of cocaine in one case in February 2026; in November they arrested 26 people linked to it and released 22 within a day. Several suspects were held in December over an alleged contract to kill five people.",
+   "since": null,
+   "weight": 3,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    48,
+    47,
+    49,
+    88,
+    96
+   ]
+  },
+  {
+   "id": "CYP:antifa",
+   "name": "Antifa groups and allied anti-racist organisations",
+   "short": "Anti-racist groups",
+   "kind": "movement",
+   "base": "Left-wing youth and defenders of migrants’ rights, mostly in Limassol and Nicosia",
+   "aim": "An end to attacks on migrants, and equal rights",
+   "status": "They answered ELAM’s march in Limassol in February 2025 with one of their own, a hundred or so against several hundred. Police kept the two apart.",
+   "since": null,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    50,
+    51
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "CYP:line",
+   "title": "Two administrations and a ceasefire line across the island",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "Government of the Republic, the National Guard and the parties of the south",
+     "actors": [
+      "CYP:presidency",
+      "CYP:national-guard",
+      "CYP:disy",
+      "CYP:diko",
+      "CYP:elam",
+      "CYP:akel"
+     ]
+    },
+    {
+     "name": "Turkish Cypriot authorities and the Turkish garrison",
+     "actors": [
+      "CYP:tc-admin",
+      "CYP:turkish-forces",
+      "CYP:ubp"
+     ]
+    }
+   ],
+   "about": "Turkish troops have held the northern third since 1974, after a coup in Nicosia backed by the junta in Athens. The Republic speaks of invasion and occupation; Ankara speaks of protection, after the killings of 1963 and 1964. Both leaders now in office want a federation, and in December 2026 they agreed on two more crossing points but on no date for talks. Property in the north, the ghost town of Varosha, political equality and the Turkish army’s right to stay are what the rounds have broken on.",
+   "regions": [
+    "Nicosia",
+    "Famagusta and Varosha",
+    "Pyla",
+    "Kyrenia",
+    "Morphou"
+   ],
+   "since": 1963,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "Greece",
+     "iso3": "GRC",
+     "side": 0,
+     "how": "A guarantor power; has kept fighter jets and a warship on the island since March 2026, beside its regiment",
+     "source": 33
+    },
+    {
+     "who": "Turkey",
+     "iso3": "TUR",
+     "side": 1,
+     "how": "Garrison, money and the only recognition; its foreign minister says that two states are the only realistic solution",
+     "source": 2
+    },
+    {
+     "who": "Israel",
+     "iso3": "ISR",
+     "side": 0,
+     "how": "Sells arms to the National Guard, a patrol ship among them",
+     "source": 33
+    },
+    {
+     "who": "France",
+     "iso3": "FRA",
+     "side": 0,
+     "how": "Signed an agreement on defence and the status of its forces in June 2026, which the House ratified in December",
+     "source": 86
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1963,
+     "what": "Fighting between the communities spread from Nicosia; 364 Turkish Cypriots and 174 Greek Cypriots were killed and 25,000 Turkish Cypriots were displaced",
+     "source": 3
+    },
+    {
+     "year": 1974,
+     "what": "Officers and EOKA-B, backed by the junta in Athens, overthrew President Makarios; Turkey invaded five days later and took the north, from which about 160,000 Greek Cypriots fled or were evicted. Some 51,000 Turkish Cypriots then moved from the south",
+     "source": 3
+    },
+    {
+     "year": 1996,
+     "what": "Two Greek Cypriot protesters were killed in the buffer zone at Deryneia, one beaten and one shot",
+     "source": 3
+    },
+    {
+     "year": 2004,
+     "what": "The Annan plan went to two referendums; the north backed it by almost two to one and the south rejected it by about three to one",
+     "source": 3
+    },
+    {
+     "year": 2017,
+     "what": "Talks in Crans-Montana in Switzerland collapsed without a deal; no full talks have been held since",
+     "source": 3
+    },
+    {
+     "year": 2023,
+     "what": "Personnel from the north attacked United Nations soldiers who blocked a road near Pyla, and hurt three",
+     "source": 5
+    }
+   ],
+   "triggers": [
+    "A death in the buffer zone at Pyla or Deryneia",
+    "New settlement or demolition in Varosha",
+    "A drilling ship or a cable survey escorted by warships",
+    "A war between Turkey and Israel, or Turkey and Greece",
+    "The end of the United Nations force"
+   ],
+   "restraints": [
+    "United Nations peacekeepers in the buffer zone since 1964",
+    "Crossings used every day since 2003",
+    "Membership of the European Union, and Turkey’s wish for a better customs deal with it",
+    "Two leaders who both favour a federation",
+    "Decades almost without deaths on the line"
+   ],
+   "settlement": "A federation of two zones with political equality is approved in two votes on one day; Varosha returns first, most Turkish troops leave, and a commission settles homes and land one by one.",
+   "rupture": "A clash in the buffer zone kills soldiers, the crossings close, and Turkish and Greek jets are over Nicosia before the United Nations can bring the two commanders to a telephone.",
+   "share": 0.61,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.42,
+      "campaign": 0.39,
+      "arm": 0.13,
+      "protest": 0.02,
+      "settle": 0.04
+     },
+     "high": {
+      "bargain": 0.2,
+      "campaign": 0.3,
+      "arm": 0.36,
+      "protest": 0.06,
+      "fight": 0.06,
+      "settle": 0.02
+     },
+     "because": "It takes the quarrel to Brussels, New York and the courts, and has rearmed since the drone strike of 2026. It has not used force across the line since 1974."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.37,
+      "campaign": 0.37,
+      "arm": 0.17,
+      "repress": 0.05,
+      "settle": 0.04
+     },
+     "high": {
+      "bargain": 0.17,
+      "campaign": 0.28,
+      "arm": 0.33,
+      "repress": 0.13,
+      "fight": 0.08,
+      "settle": 0.01
+     },
+     "because": "Under pressure Ankara adds jets, and police push into the buffer zone, as at Pyla in 2023 and 2026; then a compromise on the ground follows. The leader elected in 2025 trades step for step."
+    }
+   ],
+   "sources": [
+    3,
+    4,
+    21,
+    22,
+    23,
+    24,
+    30,
+    31,
+    29,
+    84
+   ]
+  },
+  {
+   "id": "CYP:terms",
+   "title": "A federation, and on what terms: the quarrel inside the south",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Parties that want a federal settlement soon",
+     "actors": [
+      "CYP:akel",
+      "CYP:disy",
+      "CYP:alma"
+     ]
+    },
+    {
+     "name": "Parties and church leaders who reject a federation or distrust its terms",
+     "actors": [
+      "CYP:elam",
+      "CYP:diko",
+      "CYP:church"
+     ]
+    }
+   ],
+   "about": "Greek Cypriots have argued since the 1970s over what a settlement may cost. AKEL and the leaders of DISY want the talks taken up where they broke off in 2017, and ALMA too is for a federation. ELAM rejects a federation of two zones outright and asks for a unitary state. DIKO accepts the United Nations’ basis and suspects most offers made on it, and the archbishop says that negotiations only pass the time. The president says that he wants talks; his critics answer that he will need the votes of those who do not. The parties are divided inside as well: DISY split over the plan of 2004.",
+   "regions": [
+    "Nicosia",
+    "Limassol",
+    "Paphos",
+    "Larnaca"
+   ],
+   "since": 1974,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1974,
+     "what": "Officers of the National Guard and EOKA-B rose against President Makarios; loyalists and left-wing volunteers, many of them from AKEL, took up arms against the coup",
+     "source": 82
+    },
+    {
+     "year": 2004,
+     "what": "The leaders of DISY backed the Annan plan and part of the party left over it; the president, DIKO, AKEL and the Church opposed it, and three voters in four said no",
+     "source": 3
+    },
+    {
+     "year": 2014,
+     "what": "ELAM members broke into a conference on reunification in Limassol and threw a flare; a Turkish Cypriot journalist was slightly hurt",
+     "source": 6
+    }
+   ],
+   "triggers": [
+    "A date for a referendum",
+    "The publication of what was agreed up to 2017",
+    "A presidential run-off in 2028 decided by the voters of ELAM",
+    "Direct trade for the north before a settlement"
+   ],
+   "restraints": [
+    "Any deal must pass a referendum, so its opponents can win without leaving home",
+    "All parties sit on the National Council and hear the same briefing",
+    "The memory of what the coup of 1974 brought"
+   ],
+   "settlement": "DISY and AKEL campaign for the same text, it passes in the south as well as in the north, and the parties that opposed it stand for election to the new parliament.",
+   "rupture": "A deal passes by a few thousand votes, its opponents call the count and the text illegitimate, and crowds surround the House for weeks.",
+   "share": 0.05,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.55,
+      "bargain": 0.43,
+      "protest": 0.02
+     },
+     "high": {
+      "campaign": 0.5,
+      "bargain": 0.32,
+      "split": 0.12,
+      "protest": 0.06
+     },
+     "because": "They speak for talks and rarely act together: in 2004 AKEL turned against the plan and DISY split over it."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.78,
+      "bargain": 0.17,
+      "protest": 0.05
+     },
+     "high": {
+      "campaign": 0.56,
+      "protest": 0.32,
+      "bargain": 0.05,
+      "split": 0.05,
+      "fight": 0.02
+     },
+     "because": "They fight it in the National Council, from the pulpit and at the polls, and won in 2004. ELAM also stormed a conference in 2014."
+    }
+   ],
+   "sources": [
+    3,
+    26,
+    27,
+    28,
+    29,
+    44,
+    46,
+    84,
+    0,
+    6,
+    82
+   ]
+  },
+  {
+   "id": "CYP:ankara",
+   "title": "Turkish Cypriots who want distance from Ankara, and those who do not",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "CTP and the teachers’ unions",
+     "actors": [
+      "CYP:ctp",
+      "CYP:teachers-north"
+     ]
+    },
+    {
+     "name": "UBP and its allies, close to Ankara",
+     "actors": [
+      "CYP:ubp"
+     ]
+    }
+   ],
+   "about": "The north lives on Turkish money, water and protection, and argues about the price. In April 2025 about forty organisations protested against a rule that allowed headscarves in schools, which they saw as a threat to secular life; its defenders called it a matter of personal freedom, and it did not last. Voters then chose a leader Ankara had not backed, and in December 2026 gave his party half the seats. How many people live there, and how many were made citizens, is disputed: the outgoing prime minister has said 590,000 and then half a million; the mayor of Kyrenia says at least 800,000.",
+   "regions": [
+    "North Nicosia",
+    "Kyrenia",
+    "Famagusta"
+   ],
+   "since": 1983,
+   "rung": 2,
+   "trend": "easing",
+   "backers": [
+    {
+     "who": "Turkey",
+     "iso3": "TUR",
+     "side": 1,
+     "how": "Financial protocols, public backing for the losing candidate in 2025, and refusal of entry to some critics",
+     "source": 19
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2025,
+     "what": "Teachers’ unions and nearly forty organisations protested against the rule on headscarves in schools",
+     "source": 2
+    },
+    {
+     "year": 2025,
+     "what": "Tufan Erhürman beat the candidate backed by Ankara with 63 percent",
+     "source": 2
+    },
+    {
+     "year": 2026,
+     "what": "Strikes and protests against a cut in cost-of-living pay that followed a protocol signed in Ankara",
+     "source": 40
+    }
+   ],
+   "triggers": [
+    "A financial protocol that cuts pay or adds religious schooling",
+    "A new wave of citizenships before an election",
+    "A call from Ankara for annexation, as one of its coalition leaders made in 2025",
+    "A deal with the south that Ankara blocks"
+   ],
+   "restraints": [
+    "Elections that change governments, twice in fourteen months",
+    "Turkish subsidies that no party wants to lose",
+    "An electorate of 228,000, in which candidates are known by their first names",
+    "A leader and, before long, an administration from the same camp"
+   ],
+   "settlement": "A new protocol with Ankara leaves schools, citizenship and pay to the assembly in Nicosia, and the money arrives without conditions attached.",
+   "rupture": "Ankara stops the transfers, salaries go unpaid, and the assembly is surrounded by strikers on one side and police on the other.",
+   "share": 0.07,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.6,
+      "bargain": 0.27,
+      "protest": 0.13
+     },
+     "high": {
+      "protest": 0.48,
+      "campaign": 0.34,
+      "bargain": 0.14,
+      "split": 0.04
+     },
+     "because": "It marches and strikes, as in 2025 and 2026, and then wins at the polls; none of it has been armed."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.38,
+      "repress": 0.12
+     },
+     "high": {
+      "campaign": 0.36,
+      "repress": 0.36,
+      "bargain": 0.2,
+      "split": 0.08
+     },
+     "because": "It pushed the rule on schools and the pay cut through against protests, and turned to Ankara when its own party was in turmoil; it accepted defeat in 2025 and 2026."
+    }
+   ],
+   "sources": [
+    2,
+    1,
+    40,
+    75,
+    19,
+    39,
+    16,
+    92,
+    94
+   ]
+  },
+  {
+   "id": "CYP:newcomers",
+   "title": "Who may live here: ELAM’s marches and the anti-racist answer",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "ELAM and its supporters",
+     "actors": [
+      "CYP:elam"
+     ]
+    },
+    {
+     "name": "Anti-racist groups and the left",
+     "actors": [
+      "CYP:antifa",
+      "CYP:akel"
+     ]
+    }
+   ],
+   "about": "Foreign citizens are a fifth of the population of the south. Arrivals without papers fell from 17,434 in 2022 to 1,708 in 2026, nearly all across the Green Line, but the argument did not fall with them. Police counted 51 attacks on delivery riders in 2023 and 2024, and the Council of Europe reported beatings by right-wing extremists. ELAM says that it defends safety and identity; the commissioner for children says that it blames whole groups for the acts of a few.",
+   "regions": [
+    "Limassol",
+    "Nicosia",
+    "Paphos",
+    "Larnaca"
+   ],
+   "since": 2008,
+   "rung": 2,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2023,
+     "what": "After a march against a “ghetto” in Chloraka near Paphos, groups split off, attacked migrants and damaged property; eight people were sent to trial and others were fined",
+     "source": 95
+    },
+    {
+     "year": 2025,
+     "what": "About 750 marched with ELAM in Limassol and over a hundred against it, with riot police and a water cannon between them",
+     "source": 50
+    }
+   ],
+   "triggers": [
+    "A crime by a foreigner that fills the news before the police have spoken",
+    "A new war in the Levant and boats from Lebanon",
+    "A place in government for ELAM",
+    "Rents in Limassol"
+   ],
+   "restraints": [
+    "An economy that cannot run without foreign workers",
+    "Arrivals down by nine tenths since 2022",
+    "Police who have learned to keep marches apart",
+    "European courts and money"
+   ],
+   "settlement": "Parliament ties residence to work and language, attacks on riders are tried within months, and the marches shrink to a photograph.",
+   "rupture": "After a killing in Limassol, gangs go from street to street against the shops and homes of migrants for a week, and the police lose two districts of the city.",
+   "share": 0.12,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.72,
+      "protest": 0.22,
+      "bargain": 0.06
+     },
+     "high": {
+      "protest": 0.44,
+      "campaign": 0.4,
+      "arm": 0.05,
+      "fight": 0.05,
+      "split": 0.06
+     },
+     "because": "It moved from street to parliament and doubled its seats. It has denied attacks that its members were accused of, and still calls marches when tempers are high; in Chloraka in 2023 a march ended in assaults."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.62,
+      "protest": 0.3,
+      "bargain": 0.08
+     },
+     "high": {
+      "protest": 0.55,
+      "campaign": 0.38,
+      "bargain": 0.05,
+      "split": 0.02
+     },
+     "because": "It answers marches with smaller ones, and raises the attacks in parliament and before rights bodies."
+    }
+   ],
+   "sources": [
+    50,
+    51,
+    52,
+    53,
+    54,
+    0,
+    91,
+    95
+   ]
+  },
+  {
+   "id": "CYP:crime",
+   "title": "Extortion, cocaine and contract killers against the state",
+   "kind": "criminal",
+   "sides": [
+    {
+     "name": "Government and its police",
+     "actors": [
+      "CYP:presidency"
+     ]
+    },
+    {
+     "name": "Crime networks",
+     "actors": [
+      "CYP:networks"
+     ]
+    }
+   ],
+   "about": "Two criminal markets work on one small island, and neither police force has any authority across the line. In the south a new directorate that the press calls the Cypriot FBI hunts drug rings and people hired online to kill. A lawyer and a police officer go on trial in February 2027, accused of trying to turn a witness; the lawyer denies it. In the north cars burned in a showroom after a demand for money, and a witness alleged that cash from a businessman linked to crime had reached the outgoing prime minister, who rejects every allegation and has not been charged.",
+   "regions": [
+    "Limassol",
+    "Larnaca",
+    "Famagusta",
+    "Kyrenia",
+    "North Nicosia"
+   ],
+   "since": null,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2025,
+     "what": "A businessman and former football chairman was shot dead in his car in Limassol; three men are on trial",
+     "source": 96
+    },
+    {
+     "year": 2026,
+     "what": "Eight people were arrested over an alleged order to kill twin brothers on holiday, after a Danish officer posed as the killer",
+     "source": 97
+    },
+    {
+     "year": 2026,
+     "what": "A car dealer’s showroom in north Nicosia was set alight after threats and a demand for 400,000 euros",
+     "source": 49
+    },
+    {
+     "year": 2026,
+     "what": "Operation Plegma: 27 searches in one day and 26 arrests; 22 of those arrested were released after questioning",
+     "source": 48
+    }
+   ],
+   "triggers": [
+    "The murder of a prosecutor, a witness or an officer",
+    "A large seizure that leaves a debt between rings",
+    "Proof that a politician or a police chief was paid"
+   ],
+   "restraints": [
+    "A police directorate set up in 2026 for this alone",
+    "European police and prosecutors who share cases",
+    "Seizures of homes, land and cars"
+   ],
+   "settlement": "The two police forces share warrants and files, the leading rings lose their property in court, and the arson stops.",
+   "rupture": "A car bomb kills an investigator in Limassol, and within a month there are guards outside every court.",
+   "share": 0.09,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.4,
+      "repress": 0.5,
+      "bargain": 0.1
+     },
+     "high": {
+      "repress": 0.72,
+      "campaign": 0.22,
+      "fight": 0.06
+     },
+     "because": "It answered with a new directorate, large raids and asset seizures in 2026, and let most of those arrested in its largest raid go within a day."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.42,
+      "arm": 0.28,
+      "fight": 0.18,
+      "split": 0.12
+     },
+     "high": {
+      "fight": 0.38,
+      "arm": 0.3,
+      "split": 0.22,
+      "bargain": 0.1
+     },
+     "because": "They prefer money to noise, and turn to arson and hired killers when a debt or a witness threatens them."
+    }
+   ],
+   "sources": [
+    47,
+    48,
+    88,
+    49,
+    89,
+    96,
+    97
+   ]
+  },
+  {
+   "id": "CYP:trust",
+   "title": "The palace, the parties and the bill for the gas terminal",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Government and the parties that have governed",
+     "actors": [
+      "CYP:presidency",
+      "CYP:disy",
+      "CYP:diko"
+     ]
+    },
+    {
+     "name": "New parties and the left",
+     "actors": [
+      "CYP:alma",
+      "CYP:direct",
+      "CYP:akel"
+     ]
+    }
+   ],
+   "about": "A gas terminal at Vasiliko carries a price of 542 million euros and has yet to receive any gas; the European prosecutor made a first arrest in December 2026. A former minister and others are on trial over passports sold to investors, and contest the evidence. The government says that the president has no part in the gas affair. Two new parties entered the House in 2026 on the promise to clean up, though the wave was smaller than expected.",
+   "regions": [
+    "Nicosia",
+    "Vasiliko",
+    "Limassol"
+   ],
+   "since": 2020,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2011,
+     "what": "An explosion at the naval base of Mari killed 13 people, injured 62 and badly damaged the power station at Vasiliko",
+     "source": 83
+    },
+    {
+     "year": 2025,
+     "what": "The dismissed auditor general founded a party against corruption, which won four seats a year later",
+     "source": 0
+    },
+    {
+     "year": 2026,
+     "what": "The director of the president’s office resigned amid allegations that he had offered favours to investors for cash",
+     "source": 14
+    }
+   ],
+   "triggers": [
+    "Charges against someone who has held high office",
+    "Blackouts in a heatwave",
+    "A presidential run-off in 2028 with ELAM as arbiter"
+   ],
+   "restraints": [
+    "A European prosecutor who does not depend on Nicosia",
+    "Elections every five years that losers accept",
+    "Budget surpluses that pay for calm"
+   ],
+   "settlement": "The attorney general’s two roles, adviser and prosecutor, are split, the terminal case ends in a verdict, and party money is audited by an outsider.",
+   "rupture": "Former ministers are convicted, their party calls it a political trial, and half of the House walks out for a year.",
+   "share": 0.03,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.52,
+      "bargain": 0.46,
+      "repress": 0.02
+     },
+     "high": {
+      "campaign": 0.5,
+      "bargain": 0.34,
+      "split": 0.12,
+      "repress": 0.04
+     },
+     "because": "It promises full inquiries and blames the previous government, whichever that is."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.8,
+      "protest": 0.08,
+      "bargain": 0.12
+     },
+     "high": {
+      "campaign": 0.58,
+      "protest": 0.26,
+      "split": 0.12,
+      "bargain": 0.04
+     },
+     "because": "They work through parliament, the press and European bodies; one of them lost a deputy seven months after it won its first seats."
+    }
+   ],
+   "sources": [
+    59,
+    60,
+    81,
+    0,
+    44,
+    43,
+    85,
+    18
+   ]
+  },
+  {
+   "id": "CYP:wages",
+   "title": "Strikes, indexed wages and the limits of a surplus",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "Trade unions",
+     "actors": [
+      "CYP:unions"
+     ]
+    },
+    {
+     "name": "Employers and the finance ministry",
+     "actors": [
+      "CYP:keve",
+      "CYP:presidency"
+     ]
+    }
+   ],
+   "about": "The state ran a surplus of 3.6 percent of GDP in 2025, and unions ask who it is for. Port workers stopped for a day in December 2026; teachers and hourly state workers threatened to. The employers want strikes in essential services limited by law. In Limassol the median price of a home rose by 89 percent in ten years, and foreigners buy most of the homes in every district but Nicosia.",
+   "regions": [
+    "Limassol",
+    "Larnaca",
+    "Nicosia",
+    "Paphos"
+   ],
+   "since": null,
+   "rung": 2,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2026,
+     "what": "Hourly state workers called off a strike of 24 hours when the president himself took over the talks",
+     "source": 57
+    },
+    {
+     "year": 2026,
+     "what": "Port workers struck for a day over an agreement that had expired a year earlier; the chamber of commerce said that they held the economy hostage",
+     "source": 101
+    }
+   ],
+   "triggers": [
+    "A law that restricts strikes",
+    "A summer without tourists",
+    "Rents that rise faster than indexed wages"
+   ],
+   "restraints": [
+    "Automatic indexing of wages, paid in full from 2027",
+    "Unemployment at a historic low",
+    "A labour ministry that mediates, and a president who does so too"
+   ],
+   "settlement": "Unions and employers sign a code for ports, power and hospitals, with arbitration first and a minimum service after.",
+   "rupture": "Ports, power and schools stop together in August, and the government orders strikers back to work by decree.",
+   "share": 0.03,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.62,
+      "protest": 0.24,
+      "campaign": 0.14
+     },
+     "high": {
+      "protest": 0.6,
+      "bargain": 0.28,
+      "campaign": 0.1,
+      "split": 0.02
+     },
+     "because": "They strike for hours or a day, with notice, and usually settle at the ministry or the palace."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.62,
+      "campaign": 0.38
+     },
+     "high": {
+      "campaign": 0.46,
+      "bargain": 0.38,
+      "repress": 0.16
+     },
+     "because": "They denounce each strike, ask for a law, and sign."
+    }
+   ],
+   "sources": [
+    56,
+    55,
+    57,
+    17,
+    79,
+    101
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "TUR",
+   "about": "Turkish troops hold the northern third, which only Ankara recognises as a state. Turkey has harassed ships looking for gas in the Republic’s waters and sent warships in 2024 to stop surveys for the cable to Greece; it moved jets to the north in March 2026. The surveys began again in November, and two crossings were agreed in December.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 12
+  },
+  {
+   "iso3": "GBR",
+   "about": "Two sovereign bases, 254 square kilometres kept in 1960. A drone hit Akrotiri in March 2026. Nicosia calls the bases a colonial remnant and wants talks on their status; London says that sovereignty is not on offer, but signed a joint defence roadmap to 2030.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 35
+  },
+  {
+   "iso3": "ISR",
+   "about": "Close partners in defence, with one open bill: the family of an Israeli developer, convicted in Nicosia over the sale of Greek Cypriot land in the north, claims 394.6 million euros from Cyprus in arbitration.",
+   "rung": 0,
+   "trend": "steady",
+   "source": 42
+  }
+ ],
+ "tilt": {
+  "civilWar": 1.2,
+  "coup": 0.6,
+  "autocracy": 0.9,
+  "growth": 1.05,
+  "because": "A foreign garrison of at least 30,000, an open ceasefire line and no treaty make this riskier than any other rich democracy, and fighter jets came from both Greece and Turkey in 2026. Against that, the line has cost almost no lives in decades, people cross it every day, and both leaders want a federation. The coup of 1974 ruined the island and is remembered by every party as a disaster. Institutions pass power peacefully on both sides. Growth near 3 percent and falling debt outdo most of the euro area, though they lean on foreign firms and foreign workers."
+ },
+ "economy": {
+  "engines": [
+   "Software and other business services sold by foreign firms based in Limassol",
+   "Tourism, about 4.1 million arrivals from January to November 2026",
+   "Shipping and ship management",
+   "Construction and homes sold to foreigners",
+   "Halloumi, more than 350 million euros of exports a year"
+  ],
+  "weakSpots": [
+   "The only European Union grid with no link to another, run on fuel oil and diesel, with rolling cuts in December 2026",
+   "Reservoirs that fell to 9.4 percent in January 2026 and were back to about 35 percent by the end of the year",
+   "A current-account deficit above 8 percent of GDP",
+   "A north tied to the Turkish lira and to transfers from Ankara",
+   "Tourism that empties when there is war in the Levant",
+   "Foot-and-mouth disease, for which more than 84,000 animals were culled in 2026, and the milk for halloumi with them"
+  ]
+ },
+ "threads": [
+  {
+   "id": "CYP:crossings",
+   "title": "Four new gates in the Green Line",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The crossing at Mia Milia opened, and Nicosia’s two rush hours became one",
+   "aside": "The barrier took two years to negotiate and four minutes to lift; the queue behind it formed in three.",
+   "earliest": 2027,
+   "latest": 2032,
+   "chance": 0.75,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The two leaders agreed in November and December 2026 to open crossings at Kambos, Louroujina, Mia Milia and on the road from Athienou to Aglandjia. The president says that the last two will open in 2027; the envoy of the United Nations says that no date is set.",
+   "sources": [
+    21,
+    22,
+    87,
+    25,
+    23
+   ]
+  },
+  {
+   "id": "CYP:schengen",
+   "title": "Into Schengen, with the line still there",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Cyprus joined the Schengen area, and officers at the Green Line went on checking papers as before",
+   "aside": "Larnaca airport gained a hall without passport control, which was closed on the first day because nobody had found its key.",
+   "earliest": 2027,
+   "latest": 2033,
+   "chance": 0.8,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The European Commission declared Cyprus ready in December 2026 and Nicosia hopes for July 2027. Every member must agree, and Germany has raised two questions about the Green Line.",
+   "sources": [
+    69,
+    70
+   ]
+  },
+  {
+   "id": "CYP:kronos",
+   "title": "First gas from Kronos",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "The first Cypriot gas reached a tanker, in Egypt, after a generation of announcements",
+   "aside": "Every ministry that had announced it over the years was thanked, which took longer than the loading.",
+   "earliest": 2028,
+   "latest": 2035,
+   "chance": 0.72,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Eni signed contracts of 1.8 billion dollars in October 2026 to pipe gas from the Kronos field to the plant at Damietta. It hopes to sell the first gas in 2028.",
+   "sources": [
+    62
+   ]
+  },
+  {
+   "id": "CYP:desalination",
+   "title": "The towns drink from the sea",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The last town in the south stopped drawing on the dams, and the reservoirs were left to the farmers",
+   "aside": "The minister drank a glass for the cameras, and the dam at Kouris overflowed that same spring.",
+   "earliest": 2030,
+   "latest": 2038,
+   "chance": 0.62,
+   "needs": [],
+   "stops": [
+    "war",
+    "slump"
+   ],
+   "today": "Reservoirs fell to 9.4 percent in January 2026 and were near 35 percent by the end of the year. Four permanent desalination plants approved in September 2026 are due between 2029 and 2031, to cover all the needs of households.",
+   "sources": [
+    63,
+    64
+   ]
+  },
+  {
+   "id": "CYP:halloumi",
+   "title": "Halloumi meets its own recipe",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "Halloumi was at last made mostly from sheep and goat milk, as its protected name had promised",
+   "aside": "Inspectors confirmed the 51 percent; grandmothers in the Karpas and in Paphos confirmed that it had always been more.",
+   "earliest": 2029,
+   "latest": 2041,
+   "chance": 0.27,
+   "needs": [],
+   "stops": [],
+   "today": "The protected name requires at least 51 percent sheep and goat milk from July 2029, after a long reprieve. Foot-and-mouth disease cost 56,632 sheep and goats in 2026, and the legal minimum was cut from 25 to 15 percent until the end of the year. Farmers defend the 51 percent; cheesemakers think of asking for less.",
+   "sources": [
+    67,
+    68,
+    99,
+    98,
+    100
+   ]
+  },
+  {
+   "id": "CYP:blackout",
+   "title": "A week of blackouts",
+   "kind": "energy",
+   "tone": "bad",
+   "headline": "The lights went out across the south for a week in July, and hospitals ran on diesel",
+   "aside": "The unit built for natural gas stood ready throughout, waiting for the gas.",
+   "earliest": 2027,
+   "latest": 2036,
+   "chance": 0.18,
+   "needs": [],
+   "stops": [
+    "cheapPower"
+   ],
+   "today": "Four units failed on one cold day in December 2026 and power was cut in turns. Demand reached 1,321 megawatts in July. The exemptions that let the old stations burn heavy oil end with 2029, and a unit that cost 160 million euros stands idle because it burns only gas.",
+   "sources": [
+    58,
+    83
+   ]
+  },
+  {
+   "id": "CYP:vasiliko",
+   "title": "The terminal without gas",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "The state gave up on the gas terminal at Vasiliko and sold what was left of it for parts",
+   "aside": "The file at the European prosecutor’s office was by then the only part of the project delivered in full.",
+   "earliest": 2029,
+   "latest": 2040,
+   "chance": 0.27,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The terminal carries a price of 542 million euros and was first due in 2022. The contract was ended before the work was, and European prosecutors are investigating. The state has taken the project up again; the most hopeful forecasts are for gas in 2030.",
+   "sources": [
+    59,
+    58
+   ]
+  },
+  {
+   "id": "CYP:kyrenia-3",
+   "title": "A satellite built in Nicosia",
+   "kind": "science",
+   "tone": "good",
+   "headline": "Kyrenia 3, built in a clean room in Nicosia, sent its first signal from orbit",
+   "aside": "It passed over the Green Line without being asked for a document, a first for anything built in Nicosia.",
+   "earliest": 2027,
+   "latest": 2031,
+   "chance": 0.72,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The first satellite built in Cyprus was unveiled in November 2026. No launch date is set, and a place on a rocket can take 18 months.",
+   "sources": [
+    71
+   ]
+  },
+  {
+   "id": "CYP:cable",
+   "title": "The cable to Crete",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "Power flowed between Crete and Cyprus, and the last island grid of the European Union was an island no more",
+   "aside": "The project had been inaugurated once, paused once and renamed once; the electrons noticed nothing.",
+   "earliest": 2031,
+   "latest": 2047,
+   "chance": 0.38,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "once": "cable from Crete to Cyprus",
+   "today": "A French investor took 66 percent of the project in August 2026 and seabed surveys began again in November. Turkey objects, and Nicosia had still not paid its first 25 million euros in December.",
+   "sources": [
+    12,
+    61
+   ]
+  },
+  {
+   "id": "CYP:varosha",
+   "title": "Varosha goes home",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The fence around Varosha came down, and its first former residents slept in their own street",
+   "aside": "Most of the keys no longer fitted, but almost everyone had brought one.",
+   "earliest": 2031,
+   "latest": 2062,
+   "chance": 0.22,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Varosha had up to 39,000 residents before 1974, when they fled. The president says that he offered in December 2026 to pay for control by the United Nations and that the Turkish Cypriot side refused. The outgoing administration in the north has announced a plan of its own to rebuild it.",
+   "sources": [
+    22,
+    37,
+    15
+   ]
+  },
+  {
+   "id": "CYP:bases",
+   "title": "Dhekelia is handed back",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The British flag came down at Dhekelia, and Britain kept Akrotiri on a lease",
+   "aside": "The cricket pitch was the last item agreed, and had its own annex.",
+   "earliest": 2036,
+   "latest": 2070,
+   "chance": 0.18,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "President Christodoulides calls the two bases a colonial remnant and wants talks on their status. London says that sovereignty is not on offer. A first structured dialogue took place in October 2026.",
+   "sources": [
+    35,
+    7,
+    36
+   ]
+  },
+  {
+   "id": "CYP:census",
+   "title": "One count for the whole island",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "Cyprus counted everyone on both sides of the line, for the first time since the year of independence",
+   "aside": "Both administrations had published figures for years; the census found that the most accurate had been those of the bakeries.",
+   "earliest": 2033,
+   "latest": 2070,
+   "chance": 0.22,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The last count of the whole island was in 1960. For the north, officials have given 590,000 and then about 500,000 in little more than a year; the mayor of Kyrenia says at least 800,000, going by water and rubbish.",
+   "sources": [
+    75,
+    4
+   ]
+  },
+  {
+   "id": "CYP:aquifers",
+   "title": "Salt in the wells",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "The state sealed the last coastal wells between Larnaca and Limassol after the sea had filled them",
+   "aside": "A full register of boreholes was completed the same year.",
+   "earliest": 2043,
+   "latest": 2070,
+   "chance": 0.42,
+   "needs": [],
+   "stops": [],
+   "today": "Fourteen of the 22 groundwater bodies in the south are in poor condition, some from seawater. The state cannot say how much is pumped; boreholes supply about three quarters of irrigation.",
+   "sources": [
+    65
+   ]
+  },
+  {
+   "id": "CYP:missing",
+   "title": "The last search",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "The committee on the missing closed its last excavation, and read out the names it had not found",
+   "aside": "The reading, in Greek and Turkish in the order of the alphabet and not of the communities, took most of an afternoon.",
+   "earliest": 2040,
+   "latest": 2066,
+   "chance": 0.6,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "A committee of both communities looks for 2,002 people who went missing in 1963 to 1964 and in 1974: 1,510 Greek Cypriots and 492 Turkish Cypriots. By the middle of 2026 it had identified 1,076 of them, seven in the last six months it reported on.",
+   "sources": [
+    20,
+    31
+   ]
+  },
+  {
+   "id": "CYP:train",
+   "title": "A train, again",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "A train carried passengers from Limassol to Nicosia, and older residents asked what had been wrong with the bus",
+   "aside": "The timetable was printed in three languages and kept in none of them.",
+   "earliest": 2042,
+   "latest": 2076,
+   "chance": 0.14,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war",
+    "slump"
+   ],
+   "today": "No train has run in Cyprus since 1951. The European rail industry called in January 2026 for a return, and the European commissioner for transport told journalists not to laugh at the idea of a line between Larnaca airport, Limassol and Nicosia.",
+   "sources": [
+    72
+   ]
+  },
+  {
+   "id": "CYP:sanna",
+   "title": "The last voice of Sanna",
+   "kind": "culture",
+   "tone": "bad",
+   "headline": "The last person raised in Sanna died, and the language of Kormakitis passed to the archives",
+   "aside": "Children in the village choir still sing in it, with a teacher who learned it from recordings.",
+   "earliest": 2046,
+   "latest": 2080,
+   "chance": 0.55,
+   "needs": [],
+   "stops": [],
+   "today": "Cypriot Maronite Arabic, or Sanna, is listed by UNESCO as severely endangered. Most people left its village, Kormakitis, after 1974, and before 2000 all its speakers were already over 30.",
+   "sources": [
+    9
+   ]
+  },
+  {
+   "id": "CYP:seats",
+   "title": "Twenty-four empty chairs",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Twenty-four Turkish Cypriot members took the seats that the House had kept empty for them for generations",
+   "aside": "The chairs had been dusted every week, on the instruction of nobody now identifiable.",
+   "earliest": 2034,
+   "latest": 2078,
+   "chance": 0.5,
+   "needs": [
+    "settlement"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The constitution gives Turkish Cypriots three seats in ten, 24 of the 80 since the House was enlarged in 1985. No vote has been held for them since the crisis of 1963 and 1964. Both leaders now in office favour a federation, but talks have no date.",
+   "sources": [
+    0,
+    104,
+    21,
+    23
+   ]
+  },
+  {
+   "id": "CYP:two-states",
+   "title": "A signed separation",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Nicosia and the north signed a separation, with open gates and two seats in Brussels",
+   "aside": "The commission that divided the archives sat for longer than the one that drew the border.",
+   "earliest": 2050,
+   "latest": 2096,
+   "chance": 0.1,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Turkey’s foreign minister calls two states the only realistic solution. The president of the Republic says that he will not consider it, and voters in the north chose a federalist leader in 2025 and put a federalist party first in 2026.",
+   "sources": [
+    2,
+    1,
+    87
+   ]
+  },
+  {
+   "id": "CYP:anthem",
+   "title": "An anthem of its own",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "Cyprus adopted an anthem of its own and stopped borrowing the one from Athens",
+   "aside": "After a contest with 900 entries the jury chose a tune without words, so that nobody could object to them; there were objections to the tempo.",
+   "earliest": 2045,
+   "latest": 2094,
+   "chance": 0.15,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The Republic uses the national anthem of Greece. A tune without words was proposed with the Annan plan in 2004, and the letters page of the Cyprus Mail was still asking for one in October 2026.",
+   "sources": [
+    74
+   ]
+  },
+  {
+   "id": "CYP:peak",
+   "title": "Fewer Cypriots than before",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "Cyprus counted fewer residents than ten years earlier, and closed the first of its newer schools",
+   "aside": "The ministry blamed the method, then the weather, and then opened an office for the matter with nine staff.",
+   "earliest": 2056,
+   "latest": 2090,
+   "chance": 0.62,
+   "needs": [],
+   "stops": [],
+   "levels": [
+    {
+     "of": "people",
+     "under": 1,
+     "against": 10,
+     "first": true
+    }
+   ],
+   "cycle": "census in years ending in 1",
+   "today": "Each woman in the south has 1.4 children on average, and growth now comes mainly from migration. The United Nations expects about 1.51 million people on the island in 2054 and 1.28 million by the end of the century.",
+   "sources": [
+    76,
+    77
+   ]
+  },
+  {
+   "id": "CYP:blue-helmets",
+   "title": "The blue helmets leave",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "The last peacekeepers left Nicosia, and the buffer zone was handed to foresters",
+   "aside": "The mandate had been renewed so often that the clerk in New York sent the next draft by habit.",
+   "earliest": 2052,
+   "latest": 2098,
+   "chance": 0.45,
+   "needs": [
+    "settlement"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The United Nations force came in 1964. It had 727 soldiers and 60 police officers in October 2025, and its mandate runs to the end of January 2027.",
+   "sources": [
+    8
+   ]
+  },
+  {
+   "id": "CYP:flamingos",
+   "title": "The lake without flamingos",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "For the tenth winter in a row no flamingo landed on the salt lake at Akrotiri",
+   "aside": "The bird stayed on the logo of the municipality, which could not agree on another.",
+   "earliest": 2058,
+   "latest": 2094,
+   "chance": 0.25,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "A count in January 2025 found 30 flamingos at Akrotiri, the fewest since counts began in 1992; earlier winters brought thousands. Building upstream and drought have changed the water of the lake.",
+   "sources": [
+    73
+   ]
+  },
+  {
+   "id": "CYP:august",
+   "title": "Closed for August",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Hotels in Ayia Napa shut for August and moved the high season to November",
+   "aside": "The sunshine guarantee in the old brochures was kept, and had become the problem.",
+   "earliest": 2064,
+   "latest": 2099,
+   "chance": 0.32,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The Cyprus Institute expects ever more days too hot for work outdoors, at a cost of about 300 million euros a year by 2050. About 4.1 million visitors came from January to November 2026, fewer than the year before because of war nearby.",
+   "sources": [
+    66,
+    78
+   ]
+  },
+  {
+   "id": "CYP:mesaoria",
+   "title": "The plain stops sowing",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "The last rain-fed barley field on the Mesaoria was left unsown",
+   "aside": "The cooperative kept its name, its hall and its annual dinner, and imported the bread.",
+   "earliest": 2072,
+   "latest": 2100,
+   "chance": 0.36,
+   "needs": [
+    "warming3"
+   ],
+   "stops": [],
+   "today": "Average rain fell from 533 millimetres in the middle of the last century to about 461 in the past decade. Projections for the end of this one add 3.6 to 5 degrees.",
+   "sources": [
+    10,
+    64
+   ]
+  },
+  {
+   "id": "CYP:football",
+   "title": "A summer tournament at last",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Cyprus qualified for its first major football tournament, by a goal in added time that was reviewed for six minutes",
+   "aside": "Shops in both halves of Nicosia ran out of televisions, and the federation ran out of excuses for the old stadium.",
+   "earliest": 2034,
+   "latest": 2100,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "football tournament",
+   "today": "The men’s team has never reached a World Cup or a European Championship. It stood 127th in the world in November 2026, and lost every match of its campaign for the European Championship of 2024.",
+   "sources": [
+    11
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2026 Cypriot legislative election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_Cypriot_legislative_election&oldid=1391173177",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "2026 Northern Cypriot parliamentary election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_Northern_Cypriot_parliamentary_election&oldid=1391545021",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "2025 Northern Cypriot presidential election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2025_Northern_Cypriot_presidential_election&oldid=1382257701",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Cyprus problem",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Cyprus_problem&oldid=1392713669",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Northern Cyprus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Northern_Cyprus&oldid=1392899517",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Cypriot National Guard",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Cypriot_National_Guard&oldid=1382790218",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "ELAM (Cyprus)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=ELAM_(Cyprus)&oldid=1389011329",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Akrotiri and Dhekelia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Akrotiri_and_Dhekelia&oldid=1390287679",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "United Nations Peacekeeping Force in Cyprus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=United_Nations_Peacekeeping_Force_in_Cyprus&oldid=1386286092",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Cypriot Arabic",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Cypriot_Arabic&oldid=1391815283",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Climate change in Cyprus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Climate_change_in_Cyprus&oldid=1391217845",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Cyprus national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Cyprus_national_football_team&oldid=1392706211",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Great Sea Interconnector",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Great_Sea_Interconnector&oldid=1390562490",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Church of Cyprus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Church_of_Cyprus&oldid=1391930502",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "2026 in Cyprus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Cyprus&oldid=1389887666",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "Varosha, Famagusta",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Varosha,_Famagusta&oldid=1388524039",
+   "date": "2026-11-28"
+  },
+  {
+   "title": "Turkey–Northern Cyprus water pipeline",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Turkey%E2%80%93Northern_Cyprus_water_pipeline&oldid=1380796120",
+   "date": "2026-10-17"
+  },
+  {
+   "title": "Economic forecast for Cyprus, autumn 2026",
+   "publisher": "European Commission",
+   "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-economies/cyprus/economic-forecast-cyprus_en",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Cyprus: Freedom in the World 2026",
+   "publisher": "Freedom House",
+   "url": "https://freedomhouse.org/country/cyprus/freedom-world/2026",
+   "date": "2026"
+  },
+  {
+   "title": "Northern Cyprus: Freedom in the World 2026",
+   "publisher": "Freedom House",
+   "url": "https://freedomhouse.org/country/northern-cyprus/freedom-world/2026",
+   "date": "2026"
+  },
+  {
+   "title": "Committee on Missing Persons in Cyprus",
+   "publisher": "Committee on Missing Persons in Cyprus",
+   "url": "https://www.cmp-cyprus.org/",
+   "date": null
+  },
+  {
+   "title": "Leaders agree two new crossings at final Guterres meeting",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/11/leaders-agree-two-new-crossings-at-final-guterres-meeting",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Christodoulides offered €5m for UN control of Varosha after crossings agreed",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/11/christodoulides-offered-e5m-for-un-control-of-varosha-after-crossings-agreed",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Holguin: future of UN mission in Cyprus rests on leaders’ next steps",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/14/holguin-future-of-un-mission-in-cyprus-rests-on-leaders-next-steps",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Holguin welcomes Turkish port proposal, calls for ‘irreversible steps’ in Cyprus talks",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/21/holguin-welcomes-turkish-port-proposal-calls-for-irreversible-steps-in-cyprus-talks",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Erhurman says work on new crossing points to begin after ‘government’ formation",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/21/erhurman-says-work-on-new-crossing-points-to-begin-after-government-formation",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Elam’s Ioannou stresses opposition to federal Cyprus solution after National Council",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/18/elams-ioannou-stresses-opposition-to-federal-cyprus-solution-after-national-council",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Papadopoulos: We must not abandon efforts on Cyprus problem",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/18/papadopoulos-we-must-not-abandon-efforts-on-cyprus-problem",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Stefanou: Guterres’ retirement ‘exacerbates’ Cyprus problem difficulties",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/18/stefanou-guterres-retirement-exacerbates-cyprus-problem-difficulties",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Archbishop warns against ‘falling into the Turks’ trap’ in Cyprus talks",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/22/archbishop-warns-against-falling-into-the-turks-trap-in-cyprus-talks",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Guterres expresses ‘deep concern’ over advances into Pyla buffer zone",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/07/12/guterres-expresses-deep-concern-over-advances-into-pyla-buffer-zone",
+   "date": "2026-07-12"
+  },
+  {
+   "title": "Cyprus’ buffer zone remains fragile, UNSG warns in Unficyp report",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/07/06/cyprus-buffer-zone-remains-fragile-unsg-warns-in-unficyp-report",
+   "date": "2026-07-06"
+  },
+  {
+   "title": "Six Turkish F-16s in north a ‘reaction’ to EU support",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/03/09/six-turkish-f-16s-in-north-due-to-regional-conflict",
+   "date": "2026-03-09"
+  },
+  {
+   "title": "Greek F-16 fighter jets, Greek Navy vessel stationed in Cyprus",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/10/28/palmas-says-greek-f-16s-now-have-permanent-presence-in-cyprus",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "Armaments spending to more than double in 2027",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/13/armaments-spending-to-more-than-double-in-2027",
+   "date": "2026-11-13"
+  },
+  {
+   "title": "Christodoulides: British bases must go, Cyprus ready to join NATO",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/02/christodoulides-british-bases-must-go-cyprus-ready-to-join-nato",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Cyprus-UK defence roadmap places emphasis on safety around British bases",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/18/cyprus-uk-defence-roadmap-places-emphasis-on-safety-around-british-bases",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Ustel announces Varosha redevelopment plan",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/16/ustel-announces-varosha-redevelopment-plan",
+   "date": "2026-11-16"
+  },
+  {
+   "title": "14 women, 11 from CTP, elected to new Turkish Cypriot legislature",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/07/14-women-11-from-ctp-elected-to-new-turkish-cypriot-legislature",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Turkish Cypriots head to polls for legislative, local elections",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/06/turkish-cypriots-head-to-polls-for-legislative-local-elections",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "Incirli warns of early elections as cost-of-living dispute in north deepens",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/04/10/incirli-warns-of-early-elections-as-cost-of-living-dispute-in-north-deepens",
+   "date": "2026-04-10"
+  },
+  {
+   "title": "Ustel’s undersecretary remanded for suspected bribery",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/19/ustels-undersecretary-remanded-for-suspected-bribery",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Aykut family launches €394m claim against Cyprus",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/16/aykut-family-launches-e394m-claim-against-cyprus",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Direct Democracy crisis exposes Cyprus political divisions",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/20/baros-walks-direct-democracy-implodes",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Kasoulides: ‘We sanctified Christodoulides before he betrayed Disy’",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/15/kasoulides-we-sanctified-christodoulides-before-he-betrayed-disy",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Keravnos pledges further social support as House approves €14.4bn budget",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/16/keravnos-pledges-further-social-support-as-house-approves-e14-4bn-budget",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Annita laments Cyprus problem ‘stagnation’ after National Council meeting",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/18/annita-laments-cyprus-problem-stagnation-after-national-council-meeting",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Cyprus Police Chief on Financial and Organised Crime",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/13/police-chief-we-must-get-ahead-of-crime",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Police launch sweeping crime crackdown",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/05/police-launch-sweeping-crime-crackdown",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "Mafia hit in north Nicosia suspected after €400,000 protection demand",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/09/09/mafia-hit-in-north-nicosia-suspected-after-e400000-protection-demand",
+   "date": "2026-09-09"
+  },
+  {
+   "title": "Far-right and Antifa face off in Limassol migration protests",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2025/02/08/far-right-and-antifa-face-off-in-limassol-migration-protests",
+   "date": "2025-02-08"
+  },
+  {
+   "title": "Council of Europe warns of rising intolerance in Cyprus",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2025/11/21/council-of-europe-warns-of-rising-intolerance-in-cyprus",
+   "date": "2025-11-21"
+  },
+  {
+   "title": "Racially motivated crimes on the rise in Cyprus",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2025/05/27/racially-motivated-crimes-on-the-rise-in-cyprus",
+   "date": "2025-05-27"
+  },
+  {
+   "title": "Our View: School bullying must not fuel xenophobia",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/12/our-view-school-bullying-must-not-fuel-xenophobia",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "Irregular migrant arrivals fall 30% as Cyprus steps up Schengen preparations",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/22/irregular-migrant-arrivals-fall-30-as-cyprus-steps-up-schengen-preparations",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Our View: Laws cannot be bent to benefit unions",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/22/our-view-laws-cannot-be-bent-to-benefit-unions",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Keve calls for tighter rules on strikes as port workers prepare for walkout",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/17/keve-calls-for-tighter-rules-on-strikes-as-port-workers-prepare-for-walkout",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Our View: Labour disputes are not the president’s business",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/09/18/our-view-labour-disputes-are-not-the-presidents-business",
+   "date": "2026-09-18"
+  },
+  {
+   "title": "Power cuts expose looming electricity crisis",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/13/power-cuts-expose-looming-electricity-crisis",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "‘No timeframe for completion of Vasiliko gas terminal investigation’",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/08/no-timeframe-for-completion-of-vasiliko-gas-terminal-investigation",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Govt insists Christodoulides not compromised in Vasilikos scandal",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/05/govt-insists-christodoulides-not-compromised-in-vasilikos-scandal",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "‘Matter of days’ before govt releases €25 million for GSI",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/21/matter-of-days-before-govt-releases-e25-million-for-gsi",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Eni signs $1.8bn contracts for Kronos gas field infrastructure",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/10/26/eni-signs-1-8bn-contracts-for-kronos-gas-field-infrastructure",
+   "date": "2026-10-26"
+  },
+  {
+   "title": "Cyprus commits €200m to desalination to secure national water supply",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/17/cyprus-commits-e200m-to-desalination-to-secure-national-water-supply",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Cyprus’ water and power crises: the cost of bypassing oversight",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/14/cyprus-water-and-power-crises-the-cost-of-bypassing-oversight",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Cyprus blind to real scale of its groundwater extraction",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/09/18/cyprus-blind-to-real-scale-of-its-groundwater-extraction",
+   "date": "2026-09-18"
+  },
+  {
+   "title": "Heatwave risks could cost Cyprus billions by 2050",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/08/05/heatwave-risks-could-cost-cyprus-billions-by-2050",
+   "date": "2026-08-05"
+  },
+  {
+   "title": "Halloumi exports exceed €350m per year",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/10/13/halloumi-exports-exceed-e350m-per-year",
+   "date": "2026-10-13"
+  },
+  {
+   "title": "Farmers reject changes to PDO halloumi standard",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/06/14/farmers-reject-changes-to-pdo-halloumi-standard",
+   "date": "2026-06-14"
+  },
+  {
+   "title": "Demetriou seeks EPP backing for Schengen entry",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/22/demetriou-seeks-epp-backing-for-schengen-entry",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Erhurman pledges to ‘closely monitor’ Schengen developments",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/02/erhurman-pledges-to-closely-monitor-schengen-developments",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Cyprus unveils first locally built satellite, marking new era in space exploration",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/16/cyprus-unveils-first-locally-built-satellite-marking-new-era-in-space-exploration",
+   "date": "2026-11-16"
+  },
+  {
+   "title": "European railway association calls for trains to return to Cyprus",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/01/07/european-railway-association-calls-for-trains-to-return-to-cyprus",
+   "date": "2026-01-07"
+  },
+  {
+   "title": "Akrotiri wetlands: The cost of neglect",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2025/12/10/akrotiri-wetlands-the-cost-of-neglect",
+   "date": "2025-12-10"
+  },
+  {
+   "title": "It really is time for a truly Cypriot national anthem",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/10/24/it-really-is-time-for-a-truly-cypriot-national-anthem",
+   "date": "2026-10-24"
+  },
+  {
+   "title": "‘Kyrenia’s actual population is between 150,000 and 160,000’",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/08/25/kyrenias-actual-population-is-between-150000-and-160000",
+   "date": "2026-08-25"
+  },
+  {
+   "title": "Cyprus’ population to grow 5.3% by 2054, says UN",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2025/02/20/cyprus-population-to-grow-5-3-by-2054-says-un",
+   "date": "2025-02-20"
+  },
+  {
+   "title": "President sets out family support package to tackle demographic decline",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/01/president-sets-out-family-support-package-to-tackle-demographic-decline",
+   "date": "2026-11-01"
+  },
+  {
+   "title": "Cyprus eyes 2027 tourism rebound after a bruising 2026",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/22/cyprus-eyes-2027-tourism-rebound-after-a-bruising-2026",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Home prices in Limassol up 90 per cent in past ten years",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/16/home-prices-in-limassol-up-90-per-cent-in-past-ten-years",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Protest held outside Paphos hall in support of former bishop Tychikos",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/05/25/protest-held-outside-paphos-hall-in-support-of-former-bishop-tychikos",
+   "date": "2026-05-25"
+  },
+  {
+   "title": "Golden passports trial continues in Nicosia",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/16/golden-passports-trial-continues-in-nicosia",
+   "date": "2026-11-16"
+  },
+  {
+   "title": "1974 coup was ‘treachery, not folly’, says Akel",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/05/1974-coup-was-treachery-not-folly-says-akel",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "Government under fire for power outages",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/09/government-under-fire-for-power-outages",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Our View: Another UN initiative on Cyprus problem ends in failure",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/12/our-view-another-un-initiative-on-cyprus-problem-ends-in-failure",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Fidias praises EU prosecutor, calls on Cypriot authorities to do more on scandals",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/16/fidias-praises-eu-prosecutor-calls-on-cypriot-authorities-to-do-more-on-scandals",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Four Mirage fighter jets replace F-16s in Cyprus",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/14/four-mirage-fighter-jets-replace-f-16s-in-cyprus",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Two-state solution ‘not even a consideration’, Christodoulides says",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/12/two-state-solution-not-even-a-consideration-christodoulides-says",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Clerides sent to trial over alleged attempt to influence Xiourouppas witness",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/16/clerides-sent-to-trial-over-alleged-attempt-to-influence-xiourouppas-witness",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Allegations of corruption engulf north’s ‘prime minister’",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/02/17/allegations-of-corruption-engulf-norths-prime-minister",
+   "date": "2026-02-17"
+  },
+  {
+   "title": "Pamboridis leaves door open to Elam in ‘national unity government’",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/02/pamboridis-leaves-door-open-to-elam-in-national-unity-government",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Edon lambast govt for appointing Elam member to youth organisation board",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/09/10/edon-lambast-govt-for-appointing-elam-member-to-youth-organisation-board",
+   "date": "2026-09-10"
+  },
+  {
+   "title": "Ustel ‘heads to Ankara’ with UBP in turmoil",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/10/26/ustel-heads-to-ankara-with-ubp-in-turmoil",
+   "date": "2026-10-26"
+  },
+  {
+   "title": "Mavroyiannis challenges Michaelides over Akel presidential cooperation",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/22/mavroyiannis-challenges-michaelides-over-akel-presidential-cooperation",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Erhurman to invite Incirli to form next Turkish Cypriot administration on Monday",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/18/erhurman-to-invite-incirli-to-form-next-turkish-cypriot-administration-on-monday",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Trial for eight involved in Chlorakas violence to begin in December",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2023/11/21/trial-for-eight-involved-in-chlorakas-violence-to-begin-in-december",
+   "date": "2023-11-21"
+  },
+  {
+   "title": "Trial opens of three men charged over Demosthenous murder",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/10/26/trial-opens-of-three-men-charged-over-demosthenous-murder",
+   "date": "2026-10-26"
+  },
+  {
+   "title": "Irish Kinahan cartel suspected behind Cyprus murder plot",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/09/09/irish-kinahan-cartel-suspected-behind-cyprus-murder-plot",
+   "date": "2026-09-09"
+  },
+  {
+   "title": "Cyprus unveils €610 million plan to rebuild livestock sector",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/09/11/cyprus-unveils-e610-million-plan-to-rebuild-livestock-sector",
+   "date": "2026-09-11"
+  },
+  {
+   "title": "FMD sees reduction in goat milk in halloumi",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/05/13/fmd-sees-reduction-in-goat-milk-in-halloumi",
+   "date": "2026-05-13"
+  },
+  {
+   "title": "Farmers expect halloumi milk quota to stay at 51 per cent",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/02/farmers-expect-halloumi-milk-quota-to-stay-at-51-per-cent",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Port workers go on strike, complaining of being overworked",
+   "publisher": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/12/18/port-workers-go-on-strike-complaining-of-being-overworked",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Direct Democracy Cyprus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Direct_Democracy_Cyprus&oldid=1391688032",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Rebirth Party (Northern Cyprus)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Rebirth_Party_(Northern_Cyprus)&oldid=1391941995",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "House of Representatives (Cyprus)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=House_of_Representatives_(Cyprus)&oldid=1391994592",
+   "date": "2026-12-17"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "New divide: the quarrel inside the south over a federation and its terms, which split DISY in 2004 and set Greek Cypriots against each other in 1974; the file showed the south as one camp",
+   "The line: AKEL was missing from “the parties of the south”; Greece’s standing regiment and the French agreement of June 2026 added; the figures of the displaced of 1974 given for both communities; a flippant sentence in the rupture made sober",
+   "Turkish Cypriot seats in the House: three in ten by the constitution, 24 of 80 only since 1985; the file gave 24 of 80 to the constitution of 1960",
+   "Newcomers: the attacks on migrants in Chloraka in August 2023 were missing; added as the main precedent, and to the record of the side that called marches",
+   "Crime: the businessman shot dead in Limassol in 2025 and the plot against the twin brothers added; two cars burned, not a showroom; 22 of the 26 people arrested in November were released within a day; the outgoing prime minister in the north rejects all allegations, he does not only deny a cover-up",
+   "New actor: the British bases, struck by a drone in March 2026 and disputed by the president",
+   "The north: the new administration was not yet formed; its likely partner, the TDP, added; the UBP now stands with its partners YDP and DP; the headscarf rule did not last",
+   "AKEL is no longer communist by name; its search for a candidate updated. Direct Democracy’s app now has a source. The deputy who left resigned, and both sides’ accounts are given",
+   "The Church: a new bishop of Paphos was elected in May 2026",
+   "Strikes: the port strike of 18 December took place; the teachers’ stoppage of 13 January lasts two hours",
+   "Reservoirs were back near 35 percent by late 2026, so the dams are no longer called empty; the foot-and-mouth culls of 2026 added to the summary, the weak spots and halloumi",
+   "Vasiliko: the contract was ended and gas is hoped for in 2030 at best; “has yet to receive a ship” replaced by what the sources say",
+   "Varosha: the refusal is told as the president’s account, and the north’s own plan is added",
+   "Train: the claim about a deputy mayor and an elevated line was not in the source; replaced by the words of the European commissioner for transport",
+   "Population: 1.51 million in 2054 and 1.28 million by 2100; the source does not name the year of the peak",
+   "The missing: 1,076 identified, with the United Nations report as source",
+   "Chances lowered for blackout, terminal, Varosha, bases, census, train, halloumi, flamingos, the August closures, barley, the anthem and gas exports; the cable cannot open before 2031; the seats and the departure of the peacekeepers now need a settlement",
+   "Shares of the divides lowered slightly to make room for the new one; civil war tilt from 1.25 to 1.2"
+  ],
+  "unconfirmed": [
+   "The search tool reached its limit during this check: what is new was found on the pages of newspapers and Wikipedia opened directly, nearly all in English and most from one paper, the Cyprus Mail",
+   "The start of the divide on newcomers is set at 2008, the year ELAM was founded; no source dates the quarrel itself",
+   "The figure of 7,195 British service personnel dates from 2010; no later one was found",
+   "The link check in one go did not come out clean, because connections kept dropping; no address was reported as gone, and each of the 105 sources answered when opened one at a time"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+---
+import type { Score } from '../../../model/century/replay.ts'
+
+/** The countries at peace expected to see a conflict, beside those that did, for every start there is. */
+type Props = { scores: Score[] }
+const scores = [...Astro.props.scores].sort((a, b) => a.from - b.from)
+const reach = Math.max(...scores.flatMap((score) => [score.conflict.expected, score.conflict.happened]))
+const wide = (count: number): string => `${((100 * count) / reach).toFixed(1)}%`
+---
+
+<figure class="expected">
+  <figcaption>Countries that would see a new conflict by {scores[0].to}, by starting year</figcaption>
+  <div class="key small"><span><i class="box engine" />expected</span><span><i class="dot came" />came</span></div>
+  <ol class="risk-rows">
+    {scores.map(({ from, conflict }) => (
+      <li title={`From ${from}: ${Math.round(conflict.expected)} expected, ${conflict.happened} came`}>
+        <span class="name figures">{from}</span>
+        <span class="track" aria-hidden="true"><i class="fill" style={`width:${wide(conflict.expected)}`} /><i class="dot came" style={`left:${wide(conflict.happened)}`} /></span>
+        <span class="chance figures">{Math.round(conflict.expected)}, and {conflict.happened} came</span>
+      </li>
+    ))}
+  </ol>
+</figure>

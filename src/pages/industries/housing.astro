@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro'
+import 'computer-modern/cmu-serif.css'
+import '../../styles/atlas.css'
+import '../../styles/energy.css'
+import '../../styles/housing.css'
+import { places } from '../../data/atlas/energy.ts'
+import { housingHistory } from '../../data/atlas/housing-history.ts'
+import { coverage, observation, sources } from '../../model/housing.ts'
+import { HousingAtlas } from '../../components/HousingAtlas.tsx'
+import ProductionMap from '../../components/ProductionMap.astro'
+const zeros = coverage('slum').filter((id) => observation({ id, key: 'slum' })!.value === 0).length
+const atlas = places.map(({ id, name, numeric, point }) => ({ id, name, numeric, point }))
+---
+<Base active="industries" title="Housing" description="How homes are built, what they cost, and how many people live in overcrowded or unaffordable housing, by country.">
+<article class="today energy-page housing">
+ <div class="mast"><h1>Housing</h1><a href="/industries/">All industries →</a></div>
+ <ProductionMap slug="housing"/>
+ <HousingAtlas places={atlas} world={housingHistory({ id: 'WLD' })} client:load/>
+ <details class="notes"><summary>Data, units &amp; coverage</summary>
+ <p><a href={sources.bis}>BIS real residential property prices</a>. Nominal prices deflated by consumer prices, averaged over the four quarters of each year. Countries report different prices: all dwellings or existing ones, the whole country or its large cities. The world figure is the BIS average of its reporting countries.</p>
+ <p><a href={sources.oecdPrices}>OECD house price database</a>. Price to income divides house prices by disposable income per person. Rents are the rent index of consumer prices, so they follow all tenants and move more slowly than the rents asked for new leases. We remove inflation with the OECD’s own consumption deflator. These index levels cannot be compared between countries, so the page shows changes since 2015.</p>
+ <p><a href={sources.costs}>OECD Affordable Housing Database</a>. Rent burden covers private and subsidised rents, without energy or water, over income after taxes and transfers. Chile, Colombia, Mexico and the United States use income before tax. Years run from 2017 to 2024. Hungary is under revision at the OECD. <a href={sources.space}>Overcrowding by income</a> counts households, and leaves out New Zealand, whose year the source does not give.</p>
+ <p><a href={sources.burden}>Eurostat cost overburden</a> counts rent or mortgage interest, energy, water, repairs and taxes, net of housing allowances. <a href={sources.crowd}>Eurostat overcrowding</a> asks for one room for the household, one per couple, one per other adult, one per pair of teenagers of the same sex and one per pair of younger children. Both cover the whole population, tenants and owners.</p>
+ <p><a href={sources.slum}>UN-Habitat slum housing</a>. A household counts when it lacks at least one of five things: safe water, a toilet, enough space, a durable home or secure tenure. Security of tenure is rarely measured. Many national figures are modelled from surveys that are years apart. It publishes a share of zero for {zeros} countries and territories, among them France and Germany. Countries marked † send a figure on their own definition, and it stays off the map.</p>
+ <p>Homes completed divides the count of each statistics office by the <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank population</a> of the same year. France, Japan, Italy, Belgium and New Zealand publish permits or starts. The table leaves them out, together with countries whose yearly count we could not open. The median is ours.</p>
+ <p><a href={sources.jobs}>ILO modelled estimates</a> of employment and <a href={sources.output}>UN national accounts</a> at current prices define construction as ISIC section F. It covers homes, offices, roads and other civil works. Informal building work is partly missing.</p>
+ <p><a href={sources.nahb}>The US cost survey</a> is small: 41 usable answers for single-family houses of 2,647 square feet on average. <a href={sources.months}>US Census building times</a> run from the first excavation to completion.</p>
+ </details>
+</article>
+</Base>

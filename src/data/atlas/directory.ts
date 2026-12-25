@@ -1,5 +1,5 @@
 import type { Chapter } from '../../model/atlas-sections.ts'
-import { futurePages } from '../../model/site-navigation.ts'
+import { centuryPages, futurePages } from '../../model/site-navigation.ts'
 import { industryGroups } from './industry-index.ts'
 import { indicators } from './metrics.ts'
 import { landIndicators } from '../../model/earth/land.ts'
@@ -14,7 +14,7 @@ import { facets } from '../../model/relations/peacemaking.ts'
 // A chapter entry uses its real query string. A country in the fourth field
 // means that *only* that country has the named study. Nothing here loads a map.
 type Row = [name: string, link: string, aliases?: string, place?: string]
-export type Section = Chapter | 'world' | 'profile' | 'trade' | 'dependencies' | 'industry' | 'futures'
+export type Section = Chapter | 'world' | 'profile' | 'trade' | 'dependencies' | 'industry' | 'futures' | 'century'
 export type Directory = Record<Section, Row[]>
 const extras: Record<string, string> = {
   WHR: 'happiness wellbeing',
@@ -435,6 +435,7 @@ export const directory: Directory = {
       'Europe Eurostat fertility maternal age native foreign born motherhood immigrant origins EU births',
     ],
     ['Work & education by birthplace', '#outcomes', 'immigrant employment labour European integration parents'],
+    ['The same origin, in different countries', '#same-origin', 'immigrant crime suspects convicted employment country of origin Denmark public finances'],
     [
       'France · Immigration & nationality',
       '#france',
@@ -601,6 +602,13 @@ export const directory: Directory = {
       'European social ties EU support inclusion Eurostat',
     ]),
   ],
+  divides: [
+    [
+      'World map of divides',
+      '',
+      'actors organizations organisations parties armed groups tension polarization feud factions unions church army escalation civil war',
+    ],
+  ],
   conflict: [
     ['Armed conflict & direct deaths', 'measure=deaths', 'wars battle fatalities violence UCDP military'],
     [
@@ -707,4 +715,5 @@ export const directory: Directory = {
     ['Compare steel & copper', 'steel-copper', 'metals'],
   ],
   futures: futurePages.map(({ title, href, terms }) => [title, href, terms]),
+  century: centuryPages.map(({ title, href, terms }) => [title, href, terms]),
 }

@@ -1,0 +1,2348 @@
+{
+  "iso3": "GRC",
+  "name": "Greece",
+  "asOf": "2026-12-23",
+  "summary": "Greece repays its bailout loans early, fills its islands with visitors and buys frigates, and three in four of its people told a pollster that corruption has grown. Three files will not close: a train crash, a spyware and the farm subsidies. The ruling party leads every poll and can no longer count on governing alone. Fires set at officials’ homes killed a woman in July, farmers have pencilled in their roadblocks for January, boats from Libya land on Crete, frigates argue by radio with Turkish ones, and for every birth there are nearly two funerals.",
+  "government": {
+    "system": "Parliamentary republic with a seat bonus for the party that comes first",
+    "since": 2023,
+    "lastElection": 2023,
+    "nextElection": 2027,
+    "everyYears": 4,
+    "rules": "GRC:nd"
+  },
+  "blocs": [
+    {
+      "actor": "GRC:nd",
+      "share": 0.285,
+      "year": 2026,
+      "source": 1
+    },
+    {
+      "actor": "GRC:elas",
+      "share": 0.16,
+      "year": 2026,
+      "source": 1
+    },
+    {
+      "actor": "GRC:pasok",
+      "share": 0.125,
+      "year": 2026,
+      "source": 1
+    },
+    {
+      "actor": "GRC:greek-solution",
+      "share": 0.07,
+      "year": 2026,
+      "source": 1
+    },
+    {
+      "actor": "GRC:kke",
+      "share": 0.06,
+      "year": 2026,
+      "source": 1
+    },
+    {
+      "actor": "GRC:alliance",
+      "share": 0.04,
+      "year": 2026,
+      "source": 1
+    },
+    {
+      "actor": "GRC:course-of-freedom",
+      "share": 0.06,
+      "year": 2026,
+      "source": 1
+    }
+  ],
+  "actors": [
+    {
+      "id": "GRC:government",
+      "name": "Government of the Hellenic Republic",
+      "short": "Greek government",
+      "kind": "institution",
+      "base": "Everyone in the country; it rests on New Democracy alone, with 156 of the 300 seats in Parliament",
+      "aim": "To win a third term, cut taxes, rearm against Turkey and revise the constitution",
+      "status": "Led by Kyriakos Mitsotakis, in office since 2019. It told Parliament in 2022 that the state had never bought the Predator spyware; since documents to the contrary were shown in court in December 2026 it says that the prime minister had been told of no such purchase.",
+      "since": 2023,
+      "weight": 9,
+      "arms": 2,
+      "size": {
+        "value": 156,
+        "unit": "of 300 seats in Parliament",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        5,
+        62
+      ]
+    },
+    {
+      "id": "GRC:nd",
+      "name": "New Democracy",
+      "short": "New Democracy",
+      "kind": "party",
+      "base": "Conservative and centrist voters, business owners, pensioners and, until recently, nearly half the farmers",
+      "aim": "To govern alone again, with lower taxes, private universities and a hard line on migration",
+      "status": "First in every poll of December 2026 at about 28 percent, twelve points ahead of the next party and some ten points short of a majority. It loses votes in the countryside, and in the north they seem to go to parties on its right.",
+      "since": 1974,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 40.56,
+        "unit": "percent of the vote",
+        "year": 2023,
+        "source": 3
+      },
+      "sources": [
+        3,
+        2,
+        4,
+        1,
+        11
+      ]
+    },
+    {
+      "id": "GRC:elas",
+      "name": "Greek Left Alliance (ELAS)",
+      "short": "ELAS",
+      "kind": "party",
+      "base": "Voters of the left and centre-left, many of them from Syriza",
+      "aim": "A fairer tax system, a stronger welfare state and an end to impunity for people in office",
+      "status": "Launched in May 2026 by the former prime minister Alexis Tsipras, and second in the polls ever since. Syriza, which he once led, voted to line up behind it and was turned away. Its initials are also those of the Greek police and, for the old, of the wartime resistance army.",
+      "since": 2026,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 16,
+        "unit": "percent in a poll",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        15,
+        0,
+        1,
+        90
+      ]
+    },
+    {
+      "id": "GRC:pasok",
+      "name": "PASOK – Movement for Change",
+      "short": "PASOK",
+      "kind": "party",
+      "base": "Centre-left voters, public employees, and old strongholds on Crete and in Elis",
+      "aim": "To bring down the government over the wiretaps and win back the centre-left",
+      "status": "Official opposition in Parliament. Its leader was himself a target of Predator and has promised a motion of no confidence once more evidence is in. Its leadership kept its distance from its own mayor of Athens when he asked for local votes for migrants.",
+      "since": 1974,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 11.84,
+        "unit": "percent of the vote",
+        "year": 2023,
+        "source": 3
+      },
+      "sources": [
+        3,
+        0,
+        7,
+        16
+      ]
+    },
+    {
+      "id": "GRC:kke",
+      "name": "Communist Party of Greece (KKE)",
+      "short": "KKE",
+      "kind": "party",
+      "base": "Workers, students and trade unionists of the disciplined left, organised in the front PAME",
+      "aim": "Socialism, out of NATO and the European Union, and no part in any other party’s government",
+      "status": "The oldest party in the country, legal again since 1974 and in every Parliament since. Polls give it about 6 percent. Its unions and students are a steady part of the strikes.",
+      "since": 1918,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 21,
+        "unit": "of 300 seats in Parliament",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        61,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "GRC:greek-solution",
+      "name": "Greek Solution",
+      "short": "Greek Solution",
+      "kind": "party",
+      "base": "Nationalist and religious conservative voters, strongest in the north",
+      "aim": "Refused migrants held on uninhabited islands, an end to the Prespa Agreement, and money for farming and industry",
+      "status": "Fourth in the polls at about 7 percent, the largest of several parties to the right of New Democracy, some of which gain in the farming regions of the north.",
+      "since": 2016,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 11,
+        "unit": "of 300 seats in Parliament",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        11,
+        89
+      ]
+    },
+    {
+      "id": "GRC:course-of-freedom",
+      "name": "Course of Freedom",
+      "short": "Course of Freedom",
+      "kind": "party",
+      "base": "Voters who trust none of the parties that have governed, many of them once on the left",
+      "aim": "An end to the privileges of politicians, referendums on major questions and a new constitution written with citizens",
+      "status": "Level with the KKE at 6 percent in the polls of December 2026, about twice its result of 2023. Founded by a former Speaker of Parliament, it says that it looks neither right nor left.",
+      "since": 2016,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 3.17,
+        "unit": "percent of the vote",
+        "year": 2023,
+        "source": 91
+      },
+      "sources": [
+        91,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "GRC:alliance",
+      "name": "Alliance of Greeks",
+      "short": "Alliance of Greeks",
+      "kind": "party",
+      "base": "Far-right voters who earlier chose the Spartans or Golden Dawn",
+      "aim": "To enter Parliament at the next election on a programme against corruption, poverty and the housing crisis",
+      "status": "Has three independent members of Parliament and about 4 percent in a poll. A former deputy leader of Golden Dawn, convicted of directing a criminal organisation and freed in September 2026, supports it. The Supreme Court can keep it off the ballot if it finds that he really leads it, as it did with another party in 2023.",
+      "since": 2025,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 3,
+        "unit": "of 300 seats in Parliament",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        23,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "GRC:tempi-families",
+      "name": "Tempi 2023 Victims’ Association",
+      "short": "Tempi families",
+      "kind": "movement",
+      "base": "Relatives of the 57 people killed in the train crash of 28 February 2023",
+      "aim": "A trial that reaches ministers as well as stationmasters, and the truth about the fire after the crash",
+      "status": "Rallies for its cause filled squares in more than 262 places in February 2025. Its president left in January 2026 to found a party, Hope for Democracy, now at about 4 percent; most of the association had asked her to resign. Its members now sit through the trial in Larissa.",
+      "since": 2023,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        9,
+        0,
+        10,
+        1
+      ]
+    },
+    {
+      "id": "GRC:adedy",
+      "name": "ADEDY, the civil servants’ confederation",
+      "short": "ADEDY",
+      "kind": "union or business",
+      "base": "Teachers, hospital staff, municipal workers and other public employees",
+      "aim": "Higher wages, more staff and no loosening of permanent posts",
+      "status": "Called a one-day strike against prices on 25 November 2026, joined by hundreds of private-sector unions, and a stoppage of three hours on 15 December, the day Parliament voted the budget.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        26,
+        27
+      ]
+    },
+    {
+      "id": "GRC:farmers",
+      "name": "Panhellenic Committee of Roadblocks",
+      "short": "Farmers’ committee",
+      "kind": "movement",
+      "base": "Farmers, livestock breeders, beekeepers and fishermen, first of all in Thessaly",
+      "aim": "Subsidies paid on time, cheap diesel and power, guaranteed prices and compensation for culled flocks",
+      "status": "Blocked main roads through Christmas and New Year in the winter of 2025, and drove tractors to Parliament in February 2026. In December 2026 it set new roadblocks for 11 to 20 January 2027 unless a meeting with the prime minister brings results.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 4000,
+        "unit": "tractors at one junction near Larissa",
+        "year": 2025,
+        "source": 13
+      },
+      "sources": [
+        12,
+        13,
+        11,
+        14
+      ]
+    },
+    {
+      "id": "GRC:church",
+      "name": "Church of Greece",
+      "short": "Church of Greece",
+      "kind": "religious body",
+      "base": "Orthodox believers, about nine Greeks in ten; the constitution calls theirs the prevailing religion",
+      "aim": "To keep its place in schools, ceremonies and the constitution, and its clergy on the state payroll",
+      "status": "The state pays its priests at rates close to those of teachers. It did not stop same-sex marriage in 2024, a first for an Orthodox country.",
+      "since": 1833,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        60,
+        53
+      ]
+    },
+    {
+      "id": "GRC:armed-forces",
+      "name": "Hellenic Armed Forces",
+      "short": "Armed forces",
+      "kind": "army",
+      "base": "The Greek state, with conscripts from the whole country",
+      "aim": "To deter Turkey, which the defence minister says spends seven times as much on defence",
+      "status": "Under civilian control since the colonels fell in 1974. New frigates arrive while a reform is to close or merge 56 units and 126 facilities; associations of its personnel dispute the new pay and rank systems.",
+      "since": 1828,
+      "weight": 6,
+      "arms": 5,
+      "size": {
+        "value": 110800,
+        "unit": "military personnel",
+        "year": 2024,
+        "source": 51
+      },
+      "sources": [
+        51,
+        52,
+        44,
+        79,
+        80
+      ]
+    },
+    {
+      "id": "GRC:police",
+      "name": "Hellenic Police",
+      "short": "Greek police",
+      "kind": "institution",
+      "base": "The Greek state; its riot units stand between nearly every march and the Parliament",
+      "aim": "To hold the streets of Athens, break the crime networks and stop bombings",
+      "status": "Its two-year-old organised crime unit counts 3,254 arrests and 259 groups broken up. It sent more than 5,000 officers to the march of 17 November 2026, and has officers of its own under investigation for ties to a gang in Chania.",
+      "since": null,
+      "weight": 6,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        34,
+        25,
+        31
+      ]
+    },
+    {
+      "id": "GRC:eyp",
+      "name": "National Intelligence Service (EYP)",
+      "short": "Intelligence service",
+      "kind": "institution",
+      "base": "The Greek state; it has answered to the prime minister’s office since July 2019",
+      "aim": "To watch Turkey, foreign agents and armed groups, and to keep its own files closed",
+      "status": "Documents shown in court in December 2026 name it as the user of Predator. Its former chief refused to answer, citing official secrecy; the court has yet to assess them.",
+      "since": null,
+      "weight": 4,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        6,
+        5,
+        8
+      ]
+    },
+    {
+      "id": "GRC:class-self-defence",
+      "name": "Revolutionary Class Self-Defense and other anarchist cells",
+      "short": "Anarchist cells",
+      "kind": "armed group",
+      "base": "Small clandestine groups on the edge of the anti-authoritarian scene of Athens and Thessaloniki",
+      "aim": "To strike the state, banks and companies in the name of the working class",
+      "status": "Claimed bombs at the Labour Ministry in 2024 and at the railway company Hellenic Train in 2025. Three people whom state television described as anti-authoritarians were arrested over the arson attacks of July 2026, which no group is known to have claimed.",
+      "since": 2024,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        19,
+        18
+      ]
+    },
+    {
+      "id": "GRC:propatria",
+      "name": "Propatria and other neo-fascist street groups",
+      "short": "Neo-fascist groups",
+      "kind": "movement",
+      "base": "Small nationalist clubs, with some veterans of Golden Dawn’s assault squads and recruits of school age",
+      "aim": "To drive migrants and left-wing activists off the street",
+      "status": "Propatria calls itself a martial arts club. A shirt with its name was found when two young men were charged with stabbing an antifascist in Elefsina in October 2026. Teachers report swastikas and leaflets in schools.",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "GRC:crete-clans",
+      "name": "Crime families of Crete",
+      "short": "Cretan crime families",
+      "kind": "criminal group",
+      "base": "A few armed families and extortion rings in mountain villages and in Chania",
+      "aim": "Protection money, cannabis, and European farm subsidies for land and animals of others",
+      "status": "Leaders of a family from the area of Vorizia were arrested in May 2026 over arson, extortion and false farm claims that brought them 580,000 euros, according to police. In Chania, taped calls between a gang leader and a police commander are part of a case.",
+      "since": null,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        30,
+        31,
+        81
+      ]
+    },
+    {
+      "id": "GRC:attica-networks",
+      "name": "Extortion and contract-killing networks of Attica",
+      "short": "Attica crime networks",
+      "kind": "criminal group",
+      "base": "Local bosses of the night, and gangs that have moved in from Turkey, such as the Daltons",
+      "aim": "To control protection, drugs, gambling and fuel fraud, and settle accounts abroad",
+      "status": "Seven people were arrested in December 2026 over three murders with burned cars. Rival gangs from Turkey have killed one another in Attica since 2023 and in 2025 three of their men fired at Greek intelligence officers near Thessaloniki. Two men were convicted of the six murders of Artemida.",
+      "since": null,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "id": "GRC:minority-movement",
+      "name": "Turkish Minority Movement for Human and Minority Rights",
+      "short": "Turkish Minority Movement",
+      "kind": "community organisation",
+      "base": "Those members of the Muslim minority of Thrace who call themselves Turks",
+      "aim": "Recognition as a Turkish minority, muftis chosen by the faithful and more bilingual schools",
+      "status": "Works by petition, court case and appeal abroad. Associations of Pomaks reject its claim to speak for all Muslims of the region.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        40,
+        42,
+        41
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "GRC:impunity",
+      "title": "A crash, a spyware and the farm money: who answers for the state",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The opposition and the Tempi families",
+          "actors": [
+            "GRC:elas",
+            "GRC:pasok",
+            "GRC:kke",
+            "GRC:course-of-freedom",
+            "GRC:tempi-families"
+          ]
+        },
+        {
+          "name": "The government and its intelligence service",
+          "actors": [
+            "GRC:government",
+            "GRC:nd",
+            "GRC:eyp"
+          ]
+        }
+      ],
+      "about": "Three files have merged into one reproach, that nobody powerful ever pays. 57 people died at Tempi in 2023 on a line without working signals. Politicians, journalists and officers were spied on with Predator. European farm money went to people without fields. The constitution leaves the prosecution of ministers to Parliament, where their own party has the majority. In December 2026, 88 percent called the wiretaps a serious matter.",
+      "regions": [
+        "Athens",
+        "Thessaloniki",
+        "Larissa",
+        "Crete"
+      ],
+      "since": 2022,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2008,
+          "what": "Police killed a 15-year-old in Exarchia, and weeks of riots spread from Athens to the whole country",
+          "source": 24
+        },
+        {
+          "year": 2025,
+          "what": "Crowds in more than 262 places marked the second anniversary of Tempi, with clashes outside Parliament",
+          "source": 9
+        },
+        {
+          "year": 2025,
+          "what": "A motion of no confidence over the crash failed by 157 votes to 136",
+          "source": 9
+        },
+        {
+          "year": 2026,
+          "what": "The trial of 36 defendants opened in Larissa and was adjourned because of disturbances",
+          "source": 9
+        }
+      ],
+      "triggers": [
+        "A verdict at Larissa that stops at the stationmaster",
+        "Proof in court that a minister ordered the wiretaps",
+        "An election law changed weeks before the vote"
+      ],
+      "restraints": [
+        "An election due by July 2027 at the latest",
+        "Courts that have begun to convict and to summon ministers",
+        "European prosecutors whom no Greek party controls"
+      ],
+      "settlement": "Parliament gives up the shield of its ministers, trials end with names and sentences, and a new majority leaves the judges alone.",
+      "rupture": "Courts close the files, a government without a majority clings to office, and the squares fill every week until the police fire on a crowd.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.5,
+            "protest": 0.35,
+            "bargain": 0.07,
+            "split": 0.08
+          },
+          "high": {
+            "protest": 0.57,
+            "campaign": 0.3,
+            "split": 0.08,
+            "settle": 0.03,
+            "fight": 0.02
+          },
+          "because": "They filled the streets in 2025 and then took the anger to Parliament and into two new parties, ELAS and Hope for Democracy. The left also splits often: three parties have come out of Syriza since 2023."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.25,
+            "repress": 0.15,
+            "settle": 0.1
+          },
+          "high": {
+            "campaign": 0.38,
+            "repress": 0.35,
+            "bargain": 0.17,
+            "settle": 0.1
+          },
+          "because": "It denied, let ministers resign one by one and voted down inquiries. Riot police clear the square when violence begins at a march."
+        }
+      ],
+      "sources": [
+        9,
+        5,
+        2,
+        0,
+        8,
+        62
+      ]
+    },
+    {
+      "id": "GRC:street-war",
+      "title": "Anarchist cells, neo-fascist groups and the police",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Anarchist cells",
+          "actors": [
+            "GRC:class-self-defence"
+          ]
+        },
+        {
+          "name": "Neo-fascist street groups",
+          "actors": [
+            "GRC:propatria"
+          ]
+        },
+        {
+          "name": "Police and government",
+          "actors": [
+            "GRC:police",
+            "GRC:government"
+          ]
+        }
+      ],
+      "about": "Greece has had small armed groups of the far left for fifty years and a neo-Nazi party in Parliament for seven. Both traditions have heirs. In July 2026 fires were set at the homes of three officials of the ruling party in Thessaloniki; the mother of one of them died. In October an antifascist was stabbed in Elefsina, and police stopped a march in Thessaloniki against a freed leader of Golden Dawn with tear gas.",
+      "regions": [
+        "Athens",
+        "Thessaloniki",
+        "Piraeus",
+        "Elefsina"
+      ],
+      "since": 1975,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1975,
+          "what": "17 November shot the CIA station chief in Athens, the first of its 23 killings before it was broken in 2002",
+          "source": 19
+        },
+        {
+          "year": 2010,
+          "what": "A parcel bomb killed an aide of the minister for public order inside his ministry",
+          "source": 19
+        },
+        {
+          "year": 2013,
+          "what": "The rapper Pavlos Fyssas was murdered by a member of Golden Dawn, later convicted as a criminal organisation",
+          "source": 22
+        },
+        {
+          "year": 2026,
+          "what": "Coordinated arson at the homes of three New Democracy officials in Thessaloniki killed one woman and injured four people",
+          "source": 19
+        }
+      ],
+      "triggers": [
+        "A person killed by police at a march or a checkpoint",
+        "A far-right party kept off the ballot, or let onto it",
+        "The verdict in the Thessaloniki arson case"
+      ],
+      "restraints": [
+        "Golden Dawn’s leaders were convicted, and an appeals court upheld the convictions in 2026",
+        "Groups of a few dozen people at most",
+        "Most parties in Parliament closed ranks after the killing of July 2026"
+      ],
+      "settlement": "The cells age and are not replaced, schools stop the recruiters, and Exarchia is known for its rents.",
+      "rupture": "Bombs kill officials, assault squads patrol whole districts with friends in the police, and each funeral ends in the next attack.",
+      "share": 0.27,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.44,
+            "protest": 0.35,
+            "arm": 0.11,
+            "fight": 0.06,
+            "split": 0.04
+          },
+          "high": {
+            "fight": 0.22,
+            "arm": 0.2,
+            "protest": 0.4,
+            "campaign": 0.15,
+            "split": 0.03
+          },
+          "because": "Bombs came at long intervals in 2024 and 2025. Attacks have multiplied when a death or an economic crisis fills the streets, as in 2008 to 2010."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.64,
+            "protest": 0.2,
+            "arm": 0.09,
+            "fight": 0.04,
+            "split": 0.03
+          },
+          "high": {
+            "campaign": 0.4,
+            "protest": 0.27,
+            "fight": 0.18,
+            "arm": 0.12,
+            "split": 0.03
+          },
+          "because": "They recruit in schools and clubs while the law watches. Under Golden Dawn, in the worst years of the crisis, squads attacked migrants and left-wing activists."
+        },
+        {
+          "side": 2,
+          "low": {
+            "repress": 0.62,
+            "campaign": 0.25,
+            "bargain": 0.13
+          },
+          "high": {
+            "repress": 0.82,
+            "campaign": 0.13,
+            "bargain": 0.05
+          },
+          "because": "Counter-terrorism officers arrested suspects in the arson case within ten days, and police banned outdoor gatherings in the centre of Thessaloniki when a far-right speaker came in October."
+        }
+      ],
+      "sources": [
+        19,
+        18,
+        21,
+        22,
+        20,
+        86
+      ]
+    },
+    {
+      "id": "GRC:living-costs",
+      "title": "Prices, rents and farm gates: strikes and tractors",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Unions, farmers and the Communist front",
+          "actors": [
+            "GRC:adedy",
+            "GRC:farmers",
+            "GRC:kke"
+          ]
+        },
+        {
+          "name": "The government",
+          "actors": [
+            "GRC:government",
+            "GRC:nd"
+          ]
+        }
+      ],
+      "about": "Greece runs a budget surplus and pays its debt early, while prices were 5.4 percent higher in November 2026 than a year before, and a flat in Athens with its bills costs one and a half gross minimum wages. Farmers wait for subsidies held up by the fraud scandal and have lost 500,000 sheep and goats to disease control. In a poll of December 2026, 42 percent said that the cost of living would decide their vote.",
+      "regions": [
+        "Athens",
+        "Thessaly",
+        "Central Macedonia",
+        "Crete"
+      ],
+      "since": 2010,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2010,
+          "what": "A general strike against the first bailout ended with three bank employees dead in an arson attack; the first suspects were jailed in 2026",
+          "source": 82
+        },
+        {
+          "year": 2015,
+          "what": "Voters worn out by austerity elected the first prime minister from outside the two old main parties",
+          "source": 53
+        },
+        {
+          "year": 2025,
+          "what": "Farmers clashed with police at the airports of Heraklion and Chania and cut the road between Athens and Thessaloniki",
+          "source": 13
+        },
+        {
+          "year": 2026,
+          "what": "Tractors drove to Syntagma Square and parked before Parliament",
+          "source": 14
+        }
+      ],
+      "triggers": [
+        "The roadblocks announced for January 2027",
+        "A winter of high gas and power prices",
+        "Homes auctioned by the companies that bought the banks’ bad loans"
+      ],
+      "restraints": [
+        "Money for tax cuts and rises before the election",
+        "Unemployment down from 28 to about 8 percent in thirteen years",
+        "A long habit of one-day strikes that end the same evening"
+      ],
+      "settlement": "Wages catch up with prices, subsidies arrive on time through a system that works, and January becomes an ordinary month on the motorway.",
+      "rupture": "A new debt crisis brings cuts back, strikes last for weeks, tractors close the ports, and the government sends the army to open them.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "protest": 0.45,
+            "bargain": 0.33,
+            "campaign": 0.17,
+            "settle": 0.05
+          },
+          "high": {
+            "protest": 0.72,
+            "campaign": 0.1,
+            "bargain": 0.1,
+            "split": 0.05,
+            "fight": 0.03
+          },
+          "because": "Unions strike for a day several times a year. Farmers blocked roads for weeks in the winter of 2025 and meet the prime minister before they do it again; during the debt crisis strikes turned into riots."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.25,
+            "settle": 0.15,
+            "repress": 0.1
+          },
+          "high": {
+            "bargain": 0.42,
+            "repress": 0.28,
+            "campaign": 0.2,
+            "settle": 0.1
+          },
+          "because": "It pays part of what is asked, such as tax relief for small farmers, and offers meetings. Riot police used tear gas when farmers reached the airports of Crete."
+        }
+      ],
+      "sources": [
+        26,
+        27,
+        12,
+        11,
+        28,
+        1,
+        54,
+        35
+      ]
+    },
+    {
+      "id": "GRC:guns-and-money",
+      "title": "Crime families, hired killers and the police",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Crime families of Crete and networks of Attica",
+          "actors": [
+            "GRC:crete-clans",
+            "GRC:attica-networks"
+          ]
+        },
+        {
+          "name": "Police and government",
+          "actors": [
+            "GRC:police",
+            "GRC:government"
+          ]
+        }
+      ],
+      "about": "Two worlds meet in the files of one police unit. In a few villages of Crete feuds and rackets run on hidden rifles, and lately on farm subsidies. In Attica gangs sell protection and contract killings, and since 2023 rivals from Turkey have fought out their wars there. The question behind both is how many police officers are on the payroll.",
+      "regions": [
+        "Crete",
+        "Attica"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Turkish crime networks",
+          "iso3": null,
+          "side": 0,
+          "how": "The Daltons and their rivals use Attica as a refuge and a battlefield, with hired gunmen",
+          "source": 33
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2023,
+          "what": "Six Turkish citizens were shot dead in a car in Artemida, east of Athens, in a war between gangs",
+          "source": 33
+        },
+        {
+          "year": 2025,
+          "what": "Two families fired some 2,000 bullets in the village of Vorizia; at least two people died and 14 were injured",
+          "source": 29
+        },
+        {
+          "year": 2026,
+          "what": "Seven people were arrested over three contract killings, one of them said to have cost 240,000 euros",
+          "source": 32
+        }
+      ],
+      "triggers": [
+        "The murder of a police officer, a judge or a reporter",
+        "A feud revived at a wedding or a trial",
+        "The release of a gang leader on a procedural error"
+      ],
+      "restraints": [
+        "No political aim and no wish to govern",
+        "A police unit built for the purpose, with European support in the farm cases",
+        "Villagers who want the shooting to stop and special units ready to enter"
+      ],
+      "settlement": "Corrupt officers are tried, the subsidies are checked by satellite, and the rifles of Crete go to a museum or a furnace.",
+      "rupture": "Gangs kill prosecutors and mayors, villages are closed to the police, and the state answers with armoured vehicles.",
+      "share": 0.16,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.47,
+            "arm": 0.28,
+            "fight": 0.15,
+            "split": 0.1
+          },
+          "high": {
+            "fight": 0.34,
+            "arm": 0.33,
+            "split": 0.15,
+            "bargain": 0.18
+          },
+          "because": "They buy protection and settle quietly when they can; a feud or a rival’s murder brings out rifles, as in Vorizia in 2025 and Artemida in 2023."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.7,
+            "campaign": 0.18,
+            "bargain": 0.12
+          },
+          "high": {
+            "repress": 0.86,
+            "campaign": 0.1,
+            "bargain": 0.04
+          },
+          "because": "Raids follow each scandal: special units entered Vorizia in 2025, and the new organised crime unit reports 259 groups broken up in two years."
+        }
+      ],
+      "sources": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "id": "GRC:arrivals",
+      "title": "The boats to Crete and the vote in Athens: who may stay and belong",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The government",
+          "actors": [
+            "GRC:government",
+            "GRC:nd"
+          ]
+        },
+        {
+          "name": "The parties to its right",
+          "actors": [
+            "GRC:greek-solution",
+            "GRC:alliance"
+          ]
+        },
+        {
+          "name": "The left and the groups that help migrants",
+          "actors": [
+            "GRC:elas",
+            "GRC:kke"
+          ]
+        }
+      ],
+      "about": "By the end of November 2026, 28,596 people had reached Crete that year; on the route from Libya at least 62 had died and about 113 were missing. Residents tried to stop buses bound for a new centre near Heraklion, while 44 organisations accused the state of leaving people in mud and cold. In December the city council of Athens asked that legal migrants may vote in local elections. The prime minister refused, and PASOK’s leaders kept their distance from their own mayor. The government also wants to send several thousand refused asylum seekers to a centre in Rwanda.",
+      "regions": [
+        "Crete",
+        "Athens",
+        "Lesbos",
+        "Evros"
+      ],
+      "since": 2015,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2013,
+          "what": "The Pakistani worker Shehzad Luqman was murdered by members of Golden Dawn",
+          "source": 21
+        },
+        {
+          "year": 2020,
+          "what": "Turkey opened its side of the Evros border to tens of thousands of migrants, and Greek police and soldiers held the other side closed",
+          "source": 83
+        },
+        {
+          "year": 2026,
+          "what": "Residents near Heraklion used their cars to block buses with migrants on the way to a new centre",
+          "source": 37
+        }
+      ],
+      "triggers": [
+        "A shipwreck with the coastguard in view",
+        "A crime blamed on an asylum seeker before the election",
+        "Libya’s eastern commander opening the coast to put pressure on Europe",
+        "The first flight of refused asylum seekers to Rwanda, planned for April 2027"
+      ],
+      "restraints": [
+        "Farms, hotels and building sites that cannot find workers",
+        "Transfers from the islands to the mainland",
+        "European money and border officers on Crete"
+      ],
+      "settlement": "Legal ways to come and work empty the boats, and people who have lived in Greece for decades get papers, then votes.",
+      "rupture": "Centres are burned, armed patrols meet boats on the beaches of the south coast, and migrants are hunted in the cities as in 2012.",
+      "share": 0.11,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.4,
+            "repress": 0.38,
+            "bargain": 0.22
+          },
+          "high": {
+            "repress": 0.5,
+            "campaign": 0.35,
+            "bargain": 0.15
+          },
+          "because": "The government deals with Libya, detains and prosecutes, and moves its language to the right when parties there gain, as in the dispute over local votes."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.85,
+            "protest": 0.15
+          },
+          "high": {
+            "campaign": 0.64,
+            "protest": 0.36
+          },
+          "because": "Greek Solution asks for closed borders and the closing of aid groups, in Parliament and on the campaign trail. Parties to the right of New Democracy seem to gain in the north what it loses there."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.55,
+            "protest": 0.3,
+            "bargain": 0.15
+          },
+          "high": {
+            "protest": 0.5,
+            "campaign": 0.42,
+            "bargain": 0.08
+          },
+          "because": "Parties and aid groups publish, sue and march. They have not turned to violence on this subject."
+        }
+      ],
+      "sources": [
+        36,
+        37,
+        38,
+        39,
+        16,
+        17,
+        87,
+        89,
+        11
+      ]
+    },
+    {
+      "id": "GRC:thrace",
+      "title": "Muslim or Turkish: the name of the minority in Thrace",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The Turkish Minority Movement and the elected muftis",
+          "actors": [
+            "GRC:minority-movement"
+          ]
+        },
+        {
+          "name": "The Greek state",
+          "actors": [
+            "GRC:government"
+          ]
+        }
+      ],
+      "about": "The Treaty of Lausanne of 1923 protects a Muslim minority, about 100,000 people. Athens uses that word and adds that it includes Pomaks and Roma; the movement and Ankara say Turkish. The quarrel is fought over muftis, of whom Komotini and Xanthi have two each, one appointed and one elected, over the names of associations and over small schools. Eight minority schools were among 47 schools suspended in the region in 2026; Athens says that they have too few pupils and can open again.",
+      "regions": [
+        "Rhodope",
+        "Xanthi",
+        "Evros"
+      ],
+      "since": 1923,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Government of Turkey",
+          "iso3": "TUR",
+          "side": 0,
+          "how": "It speaks of a Turkish minority, backs the elected muftis and protests at each closed school",
+          "source": 41
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1923,
+          "what": "The Treaty of Lausanne left Muslims in Western Thrace when Greece and Turkey exchanged their other minorities",
+          "source": 40
+        },
+        {
+          "year": 1985,
+          "what": "The state began to appoint muftis after the death of the mufti of Komotini",
+          "source": 40
+        },
+        {
+          "year": 1988,
+          "what": "Some 10,000 people demonstrated in Thrace after the Supreme Court closed a union of associations over the word Turkish in its name",
+          "source": 88
+        },
+        {
+          "year": 1998,
+          "what": "Greece abolished the article under which 46,638 Muslims of Thrace and the Dodecanese had lost their citizenship since 1955",
+          "source": 40
+        }
+      ],
+      "triggers": [
+        "A military crisis with Turkey",
+        "A mufti sentenced again for using his title",
+        "A minority secondary school closed"
+      ],
+      "restraints": [
+        "Members of the minority in Parliament and town halls",
+        "Judgments of the European Court of Human Rights",
+        "Emigration, and different groups that want different things"
+      ],
+      "settlement": "The faithful take part in choosing one mufti per town, associations use the name they like, and the subject leaves the foreign ministries.",
+      "rupture": "A war at sea turns the minority into suspects, leaders are arrested and Ankara announces that it will protect its kin.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.7,
+            "bargain": 0.2,
+            "protest": 0.1
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.42,
+            "bargain": 0.08
+          },
+          "because": "The organisations of the minority have gone to courts, Parliament and the United Nations for decades, with rare demonstrations such as that of 1988 and no armed group."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.35,
+            "repress": 0.1,
+            "settle": 0.1
+          },
+          "high": {
+            "repress": 0.4,
+            "campaign": 0.4,
+            "bargain": 0.2
+          },
+          "because": "It repealed the citizenship article and tolerates the elected muftis, but it prosecuted them in the past and its courts have closed associations with the word Turkish in their names."
+        }
+      ],
+      "sources": [
+        40,
+        41,
+        42,
+        88
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "TUR",
+      "about": "The seabed, islands and airspace of the Aegean, and Cyprus. A Turkish frigate challenged a survey for the cable to Cyprus in November 2026 and a Greek one answered; Paris and Washington reportedly calmed the crisis. The Turkish threat of war of 1995 still stands.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 45
+    },
+    {
+      "iso3": "LBY",
+      "about": "A sea border between Libya and Turkey that ignores Crete: the Libyan parliament approved it in October 2026, and Athens calls it illegal while it asks eastern Libya to stop the boats.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 47
+    },
+    {
+      "iso3": "MKD",
+      "about": "The name: ministers in Skopje say Macedonia without North, against the Prespa Agreement of 2018, and the European Commission has warned them.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 48
+    },
+    {
+      "iso3": "ALB",
+      "about": "An undrawn sea border, since Albania’s Constitutional Court struck down the agreement of 2009, and the rights of the Greek minority in southern Albania, above all to property and schools.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 49
+    },
+    {
+      "iso3": "IRN",
+      "about": "Greek services say that a network linked to Tehran prepared an attack on a businessman in Greece with Israeli ties in 2026. Iran’s embassy denies it.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 50
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.85,
+    "coup": 0.65,
+    "autocracy": 1.15,
+    "growth": 0.88,
+    "because": "No region wants to leave, and the civil war of 1946 to 1949 is history to every party. Small armed groups, hidden rifles on Crete and frequent clashes keep the risk above that of the calmest countries. The army took power in 1967, officers overthrew its leader in 1973, and it has obeyed elected governments since 1974. The V-Dem Institute no longer counts Greece as a liberal democracy and dates the decline from 2019, while the Economist still calls it a full democracy. Nearly two deaths for each birth, a debt forecast at 136 percent of GDP and the end of European recovery money weigh on growth."
+  },
+  "economy": {
+    "engines": [
+      "Tourism, with 22 billion euros earned from January to September 2026",
+      "The largest merchant fleet in the world",
+      "Fuel refining, food, metals and medicines for export",
+      "Sun and wind, which at noon make more power than the grid can use",
+      "Ports, gas terminals and pipelines towards the Balkans and Ukraine"
+    ],
+    "weakSpots": [
+      "Nearly twice as many deaths as births each year",
+      "Prices up by 5.4 percent in a year, and rents beyond the minimum wage",
+      "A current account deficit of about 6.6 percent of GDP",
+      "Water, fire and flood: 42 percent of the forests of Attica burned from 2017 to 2026",
+      "European recovery grants that end just as an election begins"
+    ]
+  },
+  "threads": [
+    {
+      "id": "GRC:tempi-verdict",
+      "title": "The Tempi trial ends",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The court in Larissa gave its judgment on the Tempi crash, and trains across Greece stood still for 57 minutes",
+      "aside": "The families read the names of the dead aloud on the steps of the court, one for each minute.",
+      "earliest": 2027,
+      "latest": 2034,
+      "chance": 0.85,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "A trial of 36 railway employees and officials over the crash of 2023, which killed 57 people, has been under way in Larissa since March 2026. Survivors and stationmasters testified in December.",
+      "sources": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "GRC:coalition",
+      "title": "The end of single-party rule",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "New Democracy lost its majority, and two parties that had ruled each other out formed a government in Athens",
+      "aside": "The agreement was described as temporary by both sides, a word with a long career in Greek administration.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.62,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "Polls of December 2026 give the ruling party about 28 percent. It needs 37 to 38 percent to govern alone. Only 6 percent of voters want a coalition of New Democracy and PASOK.",
+      "sources": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": "GRC:kastelli",
+      "title": "Crete’s new airport",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first passengers landed at Crete’s new airport in Kastelli",
+      "aside": "For its first summer it was quicker to fly there from Frankfurt than to drive there from Chania.",
+      "earliest": 2028,
+      "latest": 2033,
+      "chance": 0.85,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The airport at Kastelli is about three quarters built and is due to open fully in November 2028. The minister says that the date also depends on the roads.",
+      "sources": [
+        63
+      ]
+    },
+    {
+      "id": "GRC:article-86",
+      "title": "Ministers before ordinary judges",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Parliament gave up its power to shield ministers from the courts",
+      "aside": "The vote was unanimous. Several of those who cast it had voted the other way on each earlier occasion.",
+      "earliest": 2028,
+      "latest": 2042,
+      "chance": 0.42,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "Article 86 of the constitution leaves the prosecution of ministers to Parliament. The government put its change on the list of a constitutional revision in February 2026. The revision needs 180 of the 300 votes, so the opposition has to agree. Europe’s chief prosecutor has called for the article to be abolished.",
+      "sources": [
+        62,
+        0
+      ]
+    },
+    {
+      "id": "GRC:line-four",
+      "title": "Metro Line 4 under Kypseli",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Trains ran on Line 4 of the Athens metro, under the houses it had cracked",
+      "aside": "The residents’ association travelled in the first carriage and measured the vibrations.",
+      "earliest": 2032,
+      "latest": 2044,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The machine digging Line 4 has stood still under Kypseli since May 2026, after the ground sank and buildings were damaged. A British expert advised in December how to start it again. About 60 percent is dug, and the official date is September 2032.",
+      "sources": [
+        64
+      ]
+    },
+    {
+      "id": "GRC:cyprus-cable",
+      "title": "The cable to Cyprus",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Electricity flowed from Crete to Cyprus through the deepest and most debated cable in the Mediterranean",
+      "aside": "It had been declared of strategic importance eleven times and surveyed twice.",
+      "earliest": 2031,
+      "latest": 2046,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "once": "cable from Crete to Cyprus",
+      "today": "A French ship resumed the survey of the seabed in November 2026 while a Turkish and a Greek frigate disputed by radio whose shelf it was. By December the survey went on in calm. Payments to the maker of the cable have been frozen since 2025, and operation is planned for 2031.",
+      "sources": [
+        46,
+        45
+      ]
+    },
+    {
+      "id": "GRC:marbles",
+      "title": "The Parthenon sculptures",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The Parthenon sculptures came back to Athens and took their empty places in the museum",
+      "aside": "The British side called it a loan and the Greek side a return. The forms were filled in twice.",
+      "earliest": 2028,
+      "latest": 2050,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "once": "Parthenon sculptures",
+      "today": "British law forbids the museum to give the sculptures away, and talks about a loan stalled in 2026. London has ordered a review of the charities act, which could open another way; a decision is expected in early 2027.",
+      "sources": [
+        66
+      ]
+    },
+    {
+      "id": "GRC:koronia",
+      "title": "Lake Koronia",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Lake Koronia, once the fifth largest in Greece, was taken off the map",
+      "aside": "The file on its rescue is well preserved. It fills several metres of shelf.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [],
+      "today": "The lake near Thessaloniki has shrunk from 42.8 square kilometres in 1984 to about 2.7 in 2026, mostly in the last three years. It had shrunk before and recovered for a time.",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "id": "GRC:casus-belli",
+      "title": "The vote of 1995",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The Turkish parliament withdrew the threat of war against Greece that had stood for longer than most of its members had lived",
+      "aside": "The original resolution had to be fetched from the archive, where it had been filed under fisheries.",
+      "earliest": 2031,
+      "latest": 2064,
+      "chance": 0.22,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In June 1995 the Turkish parliament declared that Greek territorial waters of twelve miles would be a cause for war. Athens raised it again at the NATO summit in Ankara in July 2026.",
+      "sources": [
+        43,
+        44
+      ]
+    },
+    {
+      "id": "GRC:debt-sixty",
+      "title": "Public debt under the European limit",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Greek public debt fell below 60 percent of national income, the limit it had promised to respect on joining the euro",
+      "aside": "The finance ministry framed the graph and hung it in the lobby, with the left half covered by a plant.",
+      "earliest": 2039,
+      "latest": 2064,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "slump",
+        "war"
+      ],
+      "today": "Public debt is forecast at 136 percent of GDP in 2026 and 128.5 percent in 2027, and the bailout loans are being repaid early. The IMF expects growth of only 1.8 percent, and European grants are ending.",
+      "sources": [
+        54,
+        53,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "GRC:santorini-quota",
+      "title": "Entry to Santorini by lottery",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Santorini limited its visitors, and places for August were drawn by lot",
+      "aside": "Winners complained of the empty streets, which they had seen in no photograph.",
+      "earliest": 2030,
+      "latest": 2060,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "today": "Greece received 36 million foreign tourists in 2024 and earned a tenth more from them in 2026 than a year before. In November 2026 the prime minister said that Santorini and Mykonos were near the limit of what their services can bear and floated curbs on building.",
+      "sources": [
+        67,
+        53,
+        57
+      ]
+    },
+    {
+      "id": "GRC:santorini-erupts",
+      "title": "The volcano of Santorini",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Santorini’s volcano woke, and the ferries emptied the island in three days",
+      "aside": "The ferries all left on time. The ministry asked that this not be taken as a precedent.",
+      "earliest": 2027,
+      "latest": 2064,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [],
+      "today": "A study presented in 2026 puts the chance of an eruption at 13 percent within five years and 25 percent within ten. The last one was in 1950. More than 30,000 earthquakes shook the area in early 2025.",
+      "sources": [
+        68,
+        84
+      ]
+    },
+    {
+      "id": "GRC:kastellorizo-school",
+      "title": "The school on Kastellorizo",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "The secondary school of Kastellorizo closed for lack of pupils",
+      "aside": "The ministry kept the post of head teacher open for some years, on principle.",
+      "earliest": 2036,
+      "latest": 2065,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "children",
+          "under": 1,
+          "against": 10
+        }
+      ],
+      "today": "Sixteen pupils share the middle and high school of the easternmost Greek island. Births in the country have fallen by about 44 percent since 2009.",
+      "sources": [
+        69,
+        59
+      ]
+    },
+    {
+      "id": "GRC:thessaly-cotton",
+      "title": "Cotton in Thessaly",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last cotton was picked in the plain of Thessaly, for want of water",
+      "aside": "The plain had been flooded, drained, dried and flooded again within one lifetime, and no reservoir caught any of it.",
+      "earliest": 2042,
+      "latest": 2068,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Greece grows more cotton than any other country in the European Union. Fields around Larissa dried out in 2025 when promised water came too late, two years after the same plain was flooded.",
+      "sources": [
+        70,
+        53
+      ]
+    },
+    {
+      "id": "GRC:one-mufti",
+      "title": "One mufti for each town",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Komotini and Xanthi each had a single mufti, chosen by the faithful and recognised by the state",
+      "aside": "The two rival offices were merged, and with them two complete sets of stamps.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.22,
+      "needs": [
+        "democracy",
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Each town has one mufti appointed by the state and one elected by some of the faithful. A Pomak association questioned the elections at the United Nations in December 2026.",
+      "sources": [
+        40,
+        42
+      ]
+    },
+    {
+      "id": "GRC:first-reactor",
+      "title": "A Greek reactor",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The first Greek nuclear reactor sent power to the grid, on the site of an old lignite plant",
+      "aside": "It had been moved four times on the map, always towards voters of the other party.",
+      "earliest": 2041,
+      "latest": 2064,
+      "chance": 0.14,
+      "needs": [],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "today": "A government committee was set up in September 2026 to study nuclear power and is to report in 12 to 18 months. The last lignite plants were due to close by the end of the year, and sun and wind already pushed the wholesale price of power to zero for 942 hours in 2026.",
+      "sources": [
+        71,
+        85,
+        58
+      ]
+    },
+    {
+      "id": "GRC:esphigmenou",
+      "title": "The rebel monastery",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The last rebel monks left Esphigmenou, after refusing for generations to pray for the Patriarch",
+      "aside": "The new brotherhood, formed to replace them, had waited so long that it was by then an old one.",
+      "earliest": 2034,
+      "latest": 2072,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [],
+      "today": "The monks of Esphigmenou on Mount Athos have been at odds with the Patriarch since the early 1970s and in schism since 2002. Courts have ordered them out; in 2024 the police were still preparing.",
+      "sources": [
+        72
+      ]
+    },
+    {
+      "id": "GRC:euro-title",
+      "title": "A second European title",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Greece won the European football championship for the second time",
+      "aside": "The team had scored four goals in the tournament, one of which the coach considered unnecessary.",
+      "earliest": 2028,
+      "latest": 2080,
+      "chance": 0.11,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "European football championship",
+      "prize": "winner of the football tournament",
+      "today": "Greece won the championship in 2004 in one of the great surprises of the sport. It was ranked 40th in the world in 2026.",
+      "sources": [
+        53
+      ]
+    },
+    {
+      "id": "GRC:eight-million",
+      "title": "Fewer than eight million",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "The census counted fewer than eight million people in Greece",
+      "aside": "In some villages the form was longer than the list of people who had to fill it in.",
+      "earliest": 2057,
+      "latest": 2085,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "people",
+          "under": 8000000,
+          "first": true
+        }
+      ],
+      "cycle": "census in years ending in 1",
+      "today": "The population is 10.37 million. In 2025 there were 65,451 births and 120,800 deaths, and arrivals from abroad made up most of the difference.",
+      "sources": [
+        59
+      ]
+    },
+    {
+      "id": "GRC:delos",
+      "title": "The sea at Delos",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "The sea closed the harbour quarter of ancient Delos to visitors for good",
+      "aside": "The island had once been forbidden to the dying and to women in labour. The sea applied for no permit.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.5,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The land and the sea are moving towards each other at Delos by about a centimetre a year. A study projects a relative rise of 48 to 87 centimetres by 2100.",
+      "sources": [
+        74
+      ]
+    },
+    {
+      "id": "GRC:polytechnic",
+      "title": "A hundred years since the Polytechnic",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The hundredth march for the Polytechnic uprising reached the American embassy without a riot policeman in sight",
+      "aside": "Three metro stations were closed all the same, out of respect for tradition.",
+      "earliest": 2073,
+      "latest": 2073,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup",
+        "war"
+      ],
+      "today": "Every 17 November a march recalls the student uprising of 1973 against the colonels. In 2026 more than 5,000 police officers were deployed and three metro stations closed.",
+      "sources": [
+        25,
+        19
+      ]
+    },
+    {
+      "id": "GRC:olympus-snow",
+      "title": "A winter without snow on Olympus",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "No snow lay on Mount Olympus for a whole winter",
+      "aside": "The mountain refuges stayed open and served the same soup to people in shirtsleeves.",
+      "earliest": 2075,
+      "latest": 2100,
+      "chance": 0.1,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "Snow cover on the Greek mountains has fallen by 58 percent since 1984, faster than in many other ranges, and the villages below depend on the meltwater. Lower down, 42 percent of the forests of Attica burned from 2017 to 2026.",
+      "sources": [
+        75,
+        78
+      ]
+    },
+    {
+      "id": "GRC:athos-gate",
+      "title": "Women on Mount Athos",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The first woman entered Mount Athos with a permit in her own name",
+      "aside": "The monasteries had resisted for a thousand years and then asked only that she keep to the paths.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.07,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Women have been banned from the peninsula by religious tradition for about a thousand years. The European Parliament asked for an end to the ban in 2003, and ten women climbed the fence in protest in 2008.",
+      "sources": [
+        73
+      ]
+    },
+    {
+      "id": "GRC:cretan-voice",
+      "title": "The voices of Anogeia",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Children in Anogeia learned the Cretan dialect from a machine taught by their great-grandparents",
+      "aside": "It knew every couplet ever sung in the village, and which families should not hear certain ones.",
+      "earliest": 2066,
+      "latest": 2097,
+      "chance": 0.36,
+      "needs": [
+        "strongAI"
+      ],
+      "stops": [],
+      "today": "In 2026 researchers and a voice company recorded some 100 hours of speech in the mountain village of Anogeia, to teach the Cretan dialect to computers.",
+      "sources": [
+        76
+      ]
+    },
+    {
+      "id": "GRC:rethymno-wave",
+      "title": "The wave at Rethymno",
+      "kind": "environment",
+      "tone": "neutral",
+      "headline": "The sirens sounded in Rethymno, the whole seafront walked uphill, and the wave found the hotels empty",
+      "aside": "The drill had been held every year for decades, and every year someone had called it a waste of money.",
+      "earliest": 2065,
+      "latest": 2100,
+      "chance": 0.1,
+      "needs": [],
+      "stops": [],
+      "today": "The head of the state’s earthquake agency warned in November 2026 that Rethymno must prepare for a tsunami and plan how to move thousands of summer visitors from the shore.",
+      "sources": [
+        77
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2027 Greek parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2027_Greek_parliamentary_election",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Pulse Poll: New Democracy at 28.5%, with a 12.5-point lead over EL.A.S.",
+      "publisher": "Proto Thema",
+      "url": "https://en.protothema.gr/2026/12/18/pulse-poll-new-democracy-at-28-5-with-a-12-5-point-lead-over-el-a-s-42-say-the-cost-of-living-will-determine-their-vote/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Greece’s political landscape through four polls",
+      "publisher": "Proto Thema",
+      "url": "https://en.protothema.gr/2026/12/18/greeces-political-landscape-through-four-polls-new-democracy-is-losing-voters-but-neither-tsipras-nor-androulakis-is-winning-them-over/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "June 2023 Greek parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/June_2023_Greek_parliamentary_election",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "New Electoral Law? A Diversion or an Admission of Weakness?",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/new-electoral-law-a-diversion-or-an-admission-of-weakness/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Predator Documents Put Government’s Denials to the Test",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/predator-documents-put-governments-denials-to-the-test/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Predatorgate Back in Global Spotlight After New Court Evidence",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/predatorgate-back-in-global-spotlight-after-new-court-evidence/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Androulakis: Predator Scandal Borders on ‘High Treason’",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/androulakis-predator-scandal-borders-on-high-treason/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2022 Greek surveillance scandal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2022_Greek_surveillance_scandal",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Tempi train crash",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tempi_train_crash",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Tempi Trial Continues as Stationmaster Testifies in Court",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/tempi-trial-continues-as-stationmaster-testifies-in-court/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "New Democracy’s Growing Problem With Greek Farmers",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/new-democracys-growing-problem-with-greek-farmers/",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Greek Farmers Gear Up for January Protests if Talks With PM Fail",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/greek-farmers-gear-up-for-january-protests-if-talks-with-pm-fail/",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "2025 Greek farmer protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Greek_farmer_protests",
+      "date": "2026-06-25"
+    },
+    {
+      "title": "Farmers with tractors and supporters at the big Athens protest rally",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/02/13/farmers-big-protest-rally-athens-videos/",
+      "date": "2026-02-13"
+    },
+    {
+      "title": "Former PM Alexis Tsipras presents his new party ELAS",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/05/27/tsipras-new-party-elas/",
+      "date": "2026-05-27"
+    },
+    {
+      "title": "Athens City Council adopts “legal migrants’ vote”, triggers reactions",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/12/18/migrants-vote-local-elections/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Mitsotakis Turns Migrant Voting Rights Into a Political Fight",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/mitsotakis-turns-migrant-voting-rights-into-a-political-fight/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Three arrested for the arson attacks at ND officials in Thessaloniki",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/07/10/three-arrests-for-arson-attacks-nd-officials-thessaloniki/",
+      "date": "2026-07-10"
+    },
+    {
+      "title": "Terrorism in Greece",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Terrorism_in_Greece",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Chaos night in Exarchia with Molotov cocktail bombs and tear gas",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2025/04/13/exarchia-antiauthoritarians-police/",
+      "date": "2025-04-13"
+    },
+    {
+      "title": "Far-Right Violence in Greece Raises Fears of a Resurgence",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/far-right-violence-in-greece-raises-fears-of-a-resurgence/",
+      "date": "2026-11-04"
+    },
+    {
+      "title": "Golden Dawn: Appeals court rules all 42 defendants of neo-Nazi party guilty",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/03/04/godlen-dawn-neo-nazi-party-court-appeals/",
+      "date": "2026-03-04"
+    },
+    {
+      "title": "Ex neo-Nazi Golden Dawn official declares support for new far-right party",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/09/21/ex-neo-nazi-golden-dawn-support-new-far-right-party/",
+      "date": "2026-09-21"
+    },
+    {
+      "title": "2008 Greek riots",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2008_Greek_riots",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Metro stations close, strong police forces in central Athens, Nov 17",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/11/16/metro-stations-public-transport-police-nov-17/",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Greece Braces for Nationwide Strike on Nov. 25",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/greece-braces-for-nationwide-strike-on-nov-25/",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Public-Sector, Taxi Unions Call Strike on Tues. Over 2027 Tabled Budget",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/public-sector-taxi-unions-call-strike-on-tues-over-2027-tabled-budget/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Athens is 6th most expensive city in Europe for housing",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/06/09/athens-sixth-most-expensive-city-europe-housing/",
+      "date": "2026-06-09"
+    },
+    {
+      "title": "Vendetta in Cretan village: At least two dead, 14 injured",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2025/11/01/vendetta-in-crete-village-at-least-two-dead-14-injured/",
+      "date": "2025-11-01"
+    },
+    {
+      "title": "Family on Crete terrified locals for OPEKEPE subsidies; 6 arrests",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/05/18/crete-vorizia-family-opekepe-subsidies-extorion-arson/",
+      "date": "2026-05-18"
+    },
+    {
+      "title": "Crete: Video Shows Crime Boss Beating Man",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/crete-video-shows-crime-boss-beating-man/",
+      "date": "2026-07-27"
+    },
+    {
+      "title": "Contract killers active in Greece: Police arrests 7 people",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/12/18/contract-killers-active-in-greece-police-arrests-7-people/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Turkish Crime Gangs Export Turf Wars to Greece, W. Europe",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/world/turkish-crime-gangs-export-turf-wars-to-greece-w-europe/",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Chrysochoidis Warns of New Organized Crime Cases and Possible Official Links",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/chrysochoidis-warns-of-new-organized-crime-cases-and-possible-official-links/",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Inflation in Greece Eases to 5.4% in November",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/finance/inflation-in-greece-eases-to-5-4-in-november/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "44 Organizations Denounce Inhumane Treatment of Migrants in Crete",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/44-organizations-denounce-inhumane-treatment-of-migrants-in-crete/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Tensions Flare as Crete Opens New Migrant Reception Facility",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/tensions-flare-as-crete-opens-new-migrant-reception-facility/",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Tensions at Crete Holding Facility; 16 Foreign Nationals Arrested",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/tensions-at-crete-holding-facility-16-foreign-nationals-arrested/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Greece at Center of EU Migration Dealings With Eastern Libya",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/greece-at-center-of-eu-migration-dealings-with-eastern-libya/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Muslim minority of Greece",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Muslim_minority_of_Greece",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Turkey Protests Suspension of Minority Schools in Greece",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/turkey-protests-suspension-of-minority-schools-in-greece/",
+      "date": "2026-07-20"
+    },
+    {
+      "title": "Athens at UN Reaffirms Position on Muslim Minority in Thrace",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/athens-at-un-reaffirms-position-on-muslim-minority-in-thrace/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Aegean dispute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aegean_dispute",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Greek PM raises the “casus belli” problem with Turkey at NATO Summit",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/07/08/greek-pm-raises-casus-belli-problems-with-turkey-at-nato-summit/",
+      "date": "2026-07-08"
+    },
+    {
+      "title": "War of “continental shelf” between Greece & Turkey accompany GSI mission vessel",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/11/12/gsi-mission-vessel-greece-turkey-continental-shelf/",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Great Sea Interconnector Enters New Phase as Tensions Ease",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/great-sea-interconnector-enters-new-phase-as-tensions-ease/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Libya approves Maritime Memorandum with Turkey",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/10/20/turkey-libya-maritime-memorandum/",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "EU Warns North Macedonia Over Prespa Agreement Violations",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/world/eu-warns-north-macedonia-over-prespa-agreement-violations/",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "Albania–Greece relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Albania%E2%80%93Greece_relations",
+      "date": "2026-11-07"
+    },
+    {
+      "title": "Athens on Alert Over Alleged New Iranian Plot Targeting Israeli Interests",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/athens-on-alert-over-alleged-new-iranian-plot-targeting-israeli-interests/",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Hellenic Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hellenic_Armed_Forces",
+      "date": "2026-10-04"
+    },
+    {
+      "title": "Greece Targets €1.13 Billion in Military Savings Under Dendias Plan",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/greece-targets-e1-13-billion-in-military-savings-under-dendias-plan/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Greece",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Greece",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Economy of Greece",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Economy_of_Greece",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "IMF forecasts Greek economy growth at 1.8%",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/10/13/imf-greece-growth-forecast-2026-2027/",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Greek Budget Office Sees 2% Growth in 2027, Cites Election Risks",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/finance/greek-budget-office-sees-2-growth-in-2027-cites-election-risks/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Tourism Receipts Near 22bln€ in First Nine Months of 2026",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/finance/tourism-receipts-near-22blne-in-first-nine-months-of-2026/",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Greece races to build batteries for surplus electricity",
+      "publisher": "Proto Thema",
+      "url": "https://en.protothema.gr/2026/12/22/greece-races-to-build-batteries-for-surplus-electricity-we-sell-it-cheap-and-buy-it-back-at-a-premium/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Demographic Crisis Deepens as Deaths Nearly Double Births",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/demographic-crisis-deepens-as-deaths-nearly-double-births/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Church of Greece",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Church_of_Greece",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Communist Party of Greece",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Communist_Party_of_Greece",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Mitsotakis launches revision of the Greek Constitution",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/02/02/greece-constitution-revision-mitsotakis/",
+      "date": "2026-02-02"
+    },
+    {
+      "title": "Crete’s New International Airport Set to Open in 2028",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/cretes-new-international-airport-set-to-open-in-2028/",
+      "date": "2026-10-16"
+    },
+    {
+      "title": "UK Expert Outlines Measures to Restart Athens Metro Line 4 Works",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/uk-expert-outlines-measures-to-restart-athens-metro-line-4-works/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Lake Koronia Has Lost 94% of Its Water Area",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/lake-koroneia-has-lost-94-of-its-water-area/",
+      "date": "2026-09-23"
+    },
+    {
+      "title": "Telegraph: UK Reviews Law That Could Open Path for Parthenon Sculptures’ Return",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/world/telegraph-uk-reviews-law-that-could-open-path-for-parthenon-sculptures-return/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Greek PM signals construction restrictions on Mykonos & Santorini",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/11/19/greece-pm-mitsotakis-construction-restrictions-mykonos-santorini/",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Santorini Volcano Could Erupt Within the Decade",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/santorini-volcano-eruption-risk-put-at-25-within-a-decade/",
+      "date": "2026-05-20"
+    },
+    {
+      "title": "Greece’s Remote Border Schools Struggle With Empty Desks",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/greeces-remote-border-schools-struggle-with-empty-desks/",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Greece’s Water Crisis Deepens: Farmers in Larissa Left Without Harvest After Irrigation Fiasco",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/climate/greeces-water-crisis-deepens-farmers-in-larissa-left-without-harvest-after-irrigation-fiasco/",
+      "date": "2025-08-29"
+    },
+    {
+      "title": "Greece Sets Up New Committee to Explore Nuclear Power",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/uncategorized/greece-sets-up-new-committee-to-explore-nuclear-power/",
+      "date": "2026-09-10"
+    },
+    {
+      "title": "Esphigmenou",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Esphigmenou",
+      "date": "2026-07-03"
+    },
+    {
+      "title": "Monastic community of Mount Athos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Monastic_community_of_Mount_Athos",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "Delos Faces Gradual Submersion as Sea Levels Rise, Study Warns",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/science/delos-faces-gradual-submersion-as-sea-levels-rise-study-warns/",
+      "date": "2026-06-03"
+    },
+    {
+      "title": "Greek Mountains Lose Over Half Their Snow Cover",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/greek-mountains-lose-over-half-their-snow-cover/",
+      "date": "2026-04-30"
+    },
+    {
+      "title": "New Project to Teach AI Models the Cretan Dialect",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/new-project-to-teach-ai-models-the-cretan-dialect/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "“Rethymno must be prepared for a tsunami,” warns Lekkas, chief of EPPO",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/11/03/lekkas-eppo-tsunami-preparation-for-rethymno/",
+      "date": "2026-11-03"
+    },
+    {
+      "title": "Absolute destruction: 42% of forests in Attica burned 2017-2026",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/08/04/42-of-forests-in-attica-burned-in-2017-2026-aug-3/",
+      "date": "2026-08-04"
+    },
+    {
+      "title": "Greek junta",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Greek_junta",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Dendias Announces New Military Robotics Directorate",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/dendias-announces-new-military-robotics-directorate/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Greek mafia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Greek_mafia",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Marfin Bank arson: Authorities seek to identify sender of anonymous e-mail",
+      "publisher": "Keep Talking Greece",
+      "url": "https://www.keeptalkinggreece.com/2026/07/15/marfin-bank-arson-e-mail-sender/",
+      "date": "2026-07-15"
+    },
+    {
+      "title": "2020 Greek–Turkish border crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2020_Greek%E2%80%93Turkish_border_crisis",
+      "date": "2026-09-27"
+    },
+    {
+      "title": "Fiber-Optic Cable to Monitor Santorini’s Underwater Volcano",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/fiber-optic-cable-to-monitor-santorinis-underwater-volcano/",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "PPC CEO: End of Lignite Power Generation by End of 2026",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/finance/ppc-ceo-end-of-lignite-power-generation-by-end-of-2026/",
+      "date": "2026-05-20"
+    },
+    {
+      "title": "Clashes Erupt in Thessaloniki as Police Block Protesters",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/society/clashes-erupt-in-thessaloniki-as-police-block-protesters/",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "Migration Minister Says Thousands of Migrants to Be Sent to Rwanda Under Scheme",
+      "publisher": "To Vima",
+      "url": "https://www.tovima.com/politics/migration-minister-says-thousands-of-migrants-to-be-sent-to-rwanda-under-scheme/",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Turks of Western Thrace",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Turks_of_Western_Thrace",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Greek Solution",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Greek_Solution",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Greek Left Alliance",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Greek_Left_Alliance",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Course of Freedom",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Course_of_Freedom",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Global Instances of Coups, version of 29 August 2026",
+      "publisher": "Jonathan Powell and Clayton Thyne",
+      "url": "https://jonathanmpowell.com/coups/",
+      "date": "2026-08-29"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Street violence: the file said that marches for and against a freed leader of Golden Dawn ended in clashes. There was one march, against him; police had banned it and stopped it with tear gas. Source added.",
+      "Course of Freedom was missing. It polls 6 percent, level with the Communist Party; added as an actor, to the shares of the vote and to the opposition side of the first divide.",
+      "Arrivals: the government shared one side with Greek Solution and the Alliance of Greeks. Now three sides, each with its own playbook.",
+      "Arrivals: added the plan to send refused asylum seekers to Rwanda and the 113 people missing at sea. The 28,596 are all arrivals on Crete, not only boats from Libya. PASOK’s leaders kept their distance from their mayor; they did not disown him.",
+      "Civil servants: the action of 15 December 2026 was a stoppage of three hours, not a general strike.",
+      "Golden Dawn: the appeals court upheld the convictions; the source says nothing of the sentences. The man freed in 2026 was its deputy leader.",
+      "The claim that every party in Parliament condemns the killings had no source; the prime minister spoke of most of them.",
+      "Alliance of Greeks: its stated programme is corruption, poverty and housing; migration was not in the source.",
+      "Greek Solution: aims rewritten from a source, which also confirms its foundation in 2016.",
+      "New Democracy had 48 percent of the farm vote in 2023, not most of it.",
+      "Albania: the agreement of 2020 to go to the court in The Hague is not in the page cited; replaced by the court ruling that struck down the border of 2009. The rung goes from dormant to contested in politics, as in Albania’s file.",
+      "Thrace: only Komotini and Xanthi have two muftis, not each town; Athens calls the closed schools suspended; added the demonstration of 1988.",
+      "Evros 2020: the source was an article on housing for soldiers; replaced.",
+      "Crete: a source on the island’s history that says nothing of feuds is removed.",
+      "Sizes that measured something else (people killed, euros, gangs broken up across the country) are gone from three actors; the figures are in the text.",
+      "Armed forces: the 56 units are to be closed or merged, and the plan is not yet carried out.",
+      "Marfin bank: added the arrests of 2026. ELAS: added its refusal of Syriza. Inflation: source replaced by the figures of the statistics office.",
+      "Chances lowered: a winter without any snow on Olympus from 0.35 to 0.1, the last cotton in Thessaly, the evacuation of Santorini, Lake Koronia, the cable to Cyprus and the march of 2073. Metro Line 4 cannot open before its official date of 2032.",
+      "Fewer fights in the playbooks of the anarchist cells, the neo-fascist groups and the crime families, in line with the files of Italy and Spain.",
+      "Two flat asides rewritten."
+    ],
+    "unconfirmed": [
+      "Web search was not available for this check, so an event of 2026 that no cited page or its links mentions could be missing. Above all, no source says whether Parliament has voted on the constitutional revision since February 2026.",
+      "The shares of the vote are one poll of December 2026 and leave out the parties at 4 percent or less, except the Alliance of Greeks.",
+      "The Predator documents have not been assessed by the court, the suspects in the Thessaloniki arson have not been tried, and Iran denies the plot of 2026.",
+      "Rungs, weights, playbooks, tilt and chances are judgements."
+    ]
+  }
+}

@@ -1,0 +1,2635 @@
+{
+  "iso3": "IND",
+  "name": "India",
+  "asOf": "2026-12-23",
+  "summary": "India is the most populous country and one of the fastest-growing large economies. The Bharatiya Janata Party governs with allies in Delhi and, since May 2026, most of the north and east; the far south votes for others. Parliament has just voted to enlarge itself by half, a caste census begins in February, and Uttar Pradesh, Punjab and Manipur vote early in 2027. The Maoist insurgency is nearly over and Kashmir is quieter, while Manipur has a new front between Naga and Kuki-Zo armed groups. The deepest quarrel is over what the state is: neutral between faiths, as the opposition holds, or the expression of a Hindu civilisation, as the ruling party’s movement holds.",
+  "government": {
+    "system": "Federal parliamentary republic of 28 states and 8 union territories; the prime minister governs with a majority of the lower house, under the constitution of 1950",
+    "since": 1950,
+    "lastElection": 2024,
+    "nextElection": 2029,
+    "everyYears": 5,
+    "rules": "IND:bjp"
+  },
+  "blocs": [
+    {
+      "actor": "IND:bjp",
+      "share": 0.3656,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IND:congress",
+      "share": 0.2119,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IND:samajwadi",
+      "share": 0.0458,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IND:trinamool",
+      "share": 0.0437,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IND:bsp",
+      "share": 0.0204,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IND:tdp",
+      "share": 0.0198,
+      "year": 2024,
+      "source": 0
+    },
+    {
+      "actor": "IND:dmk",
+      "share": 0.0182,
+      "year": 2024,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "IND:union-government",
+      "name": "Government of India (Union cabinet and Home Ministry)",
+      "short": "Union government",
+      "kind": "institution",
+      "base": "Governs all 28 states and 8 union territories from New Delhi; controls the army, the central police forces and most tax revenue",
+      "aim": "Keep the Union together, grow fast, and end the insurgencies it still counts",
+      "status": "Coalition of the National Democratic Alliance under Prime Minister Narendra Modi, in power since 2014 and in its third term since 2024; 293 of 543 seats at the 2024 election",
+      "since": 1947,
+      "weight": 10,
+      "arms": 4,
+      "size": {
+        "value": 293,
+        "unit": "Lok Sabha seats won by the ruling alliance",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        54
+      ]
+    },
+    {
+      "id": "IND:bjp",
+      "name": "Bharatiya Janata Party",
+      "short": "BJP",
+      "kind": "party",
+      "base": "Hindu voters across castes, strongest in the north, west and, since 2026, the east; weak in the far south",
+      "aim": "A strong centre guided by Hindu nationalism, business-friendly growth, and a win in every state",
+      "status": "Largest party in parliament and head of the ruling alliance. It won West Bengal for the first time in May 2026 and leads the governments of 16 states; Nitin Nabin became its president in January 2026",
+      "since": 1980,
+      "weight": 10,
+      "arms": 0,
+      "size": {
+        "value": 240,
+        "unit": "Lok Sabha seats",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "IND:rss",
+      "name": "Rashtriya Swayamsevak Sangh and its affiliates",
+      "short": "RSS",
+      "kind": "movement",
+      "base": "Volunteer branches in most districts; claims to speak for Hindu society as a whole",
+      "aim": "Unite Hindus and make India a Hindu nation in culture and institutions",
+      "status": "A century old in 2025. Parent organisation of the ruling party, with which it sometimes disagrees; it keeps no membership register",
+      "since": 1925,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 4000000,
+        "unit": "members (estimate)",
+        "year": 2024,
+        "source": 7
+      },
+      "sources": [
+        7,
+        1
+      ]
+    },
+    {
+      "id": "IND:congress",
+      "name": "Indian National Congress",
+      "short": "Congress",
+      "kind": "party",
+      "base": "A secular, cross-community electorate; strongest in Karnataka, Telangana, Kerala and Himachal Pradesh",
+      "aim": "Return to national power, defend minorities, welfare and state autonomy, and count castes",
+      "status": "Leads the national opposition with Rahul Gandhi as Leader of the Opposition. It took Kerala back in May 2026; its alliance cracked in December, when the DMK and some members of two other partners voted for the seats amendment",
+      "since": 1885,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 99,
+        "unit": "Lok Sabha seats",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "IND:armed-forces",
+      "name": "Indian Armed Forces",
+      "short": "Armed forces",
+      "kind": "army",
+      "base": "All-volunteer national force, deployed on the Pakistani and Chinese lines, in Kashmir and in the north-east",
+      "aim": "Defend the borders and stay out of politics",
+      "status": "Under civilian control since 1947. In late 2026 border forces reported face-offs with Chinese troops in Arunachal Pradesh",
+      "since": 1947,
+      "weight": 5,
+      "arms": 5,
+      "size": {
+        "value": 1431000,
+        "unit": "active personnel",
+        "year": 2026,
+        "source": 12
+      },
+      "sources": [
+        12,
+        48
+      ]
+    },
+    {
+      "id": "IND:supreme-court",
+      "name": "Supreme Court of India and the High Courts",
+      "short": "Supreme Court",
+      "kind": "institution",
+      "base": "Final court of a legal system with more than 59 million pending cases",
+      "aim": "Hold governments to the constitution without colliding with them",
+      "status": "In 2026 it upheld the revision of the voter rolls but denied the Election Commission the last word on citizenship",
+      "since": 1950,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        13,
+        3,
+        39
+      ]
+    },
+    {
+      "id": "IND:election-commission",
+      "name": "Election Commission of India",
+      "short": "Election Commission",
+      "kind": "institution",
+      "base": "Runs every national and state election for close to a billion voters",
+      "aim": "Clean rolls and orderly elections, on its own account; the opposition says it leans to the ruling party",
+      "status": "Its Special Intensive Revision removed more than 130 million names from draft rolls in 30 states and territories. In September 2026 a newspaper reported that two of its three members had objected 14 times; opposition parties and youth groups want its chief to resign",
+      "since": 1950,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        3,
+        14,
+        4,
+        76
+      ]
+    },
+    {
+      "id": "IND:samajwadi",
+      "name": "Samajwadi Party",
+      "short": "SP",
+      "kind": "party",
+      "base": "Backward castes, Dalits and Muslims in Uttar Pradesh, whom it groups under the letters PDA",
+      "aim": "Win back Uttar Pradesh and widen caste quotas",
+      "status": "Third-largest party in the lower house and main challenger in the Uttar Pradesh election due in early 2027. It promises a caste census of the state by 2028",
+      "since": 1992,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 37,
+        "unit": "Lok Sabha seats",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        47,
+        88
+      ]
+    },
+    {
+      "id": "IND:trinamool",
+      "name": "All India Trinamool Congress (now split)",
+      "short": "TMC",
+      "kind": "party",
+      "base": "Bengali voters and most Muslims of West Bengal, by its own account",
+      "aim": "Survive the loss of West Bengal and keep Bengali politics out of Delhi’s hands",
+      "status": "Lost power in May 2026 after 15 years. Most of its legislators then broke with its founder, and 20 of its 28 members of the lower house now back the government; in September the Election Commission froze its name and symbol",
+      "since": 1998,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 80,
+        "unit": "West Bengal assembly seats",
+        "year": 2026,
+        "source": 4
+      },
+      "sources": [
+        8,
+        2,
+        4,
+        83
+      ]
+    },
+    {
+      "id": "IND:dmk",
+      "name": "Dravida Munnetra Kazhagam",
+      "short": "DMK",
+      "kind": "party",
+      "base": "Tamil voters attached to the Dravidian movement",
+      "aim": "State autonomy, two languages instead of three, and social-justice quotas",
+      "status": "Lost Tamil Nadu to a two-year-old party in 2026. It opposed the seats bill in April and voted for the revised one in December",
+      "since": 1949,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 59,
+        "unit": "Tamil Nadu assembly seats",
+        "year": 2026,
+        "source": 2
+      },
+      "sources": [
+        2,
+        3,
+        42
+      ]
+    },
+    {
+      "id": "IND:tvk",
+      "name": "Tamilaga Vettri Kazhagam",
+      "short": "TVK",
+      "kind": "party",
+      "base": "Young voters and women in Tamil Nadu above all",
+      "aim": "Govern Tamil Nadu on social justice, and keep Hindi and Delhi at a distance",
+      "status": "Founded in 2024 by the film actor Vijay, now chief minister. It fell ten seats short of a majority and governs with Congress; the left supports it from outside",
+      "since": 2024,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 108,
+        "unit": "Tamil Nadu assembly seats",
+        "year": 2026,
+        "source": 2
+      },
+      "sources": [
+        9,
+        2,
+        4,
+        87
+      ]
+    },
+    {
+      "id": "IND:aap",
+      "name": "Aam Aadmi Party",
+      "short": "AAP",
+      "kind": "party",
+      "base": "Voters of Punjab and of the poorer districts of Delhi, won with cheap power, schools and clinics",
+      "aim": "Keep Punjab, take back Delhi, and be the party against corruption",
+      "status": "Governs Punjab, its last state since it lost Delhi in 2025. A poll in August 2026 put it narrowly ahead for the state election due in February 2027",
+      "since": 2012,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 92,
+        "unit": "Punjab assembly seats",
+        "year": 2022,
+        "source": 82
+      },
+      "sources": [
+        82,
+        43
+      ]
+    },
+    {
+      "id": "IND:tdp",
+      "name": "Telugu Desam Party",
+      "short": "TDP",
+      "kind": "party",
+      "base": "Telugu voters of Andhra Pradesh",
+      "aim": "Money and a finished capital for Andhra Pradesh, in exchange for votes in Delhi",
+      "status": "Governs Andhra Pradesh. With 16 seats it was the largest partner of the BJP in 2024; since 20 Trinamool rebels joined the alliance in June 2026, the majority no longer hangs on it",
+      "since": 1982,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 16,
+        "unit": "Lok Sabha seats",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        55,
+        93
+      ]
+    },
+    {
+      "id": "IND:bsp",
+      "name": "Bahujan Samaj Party",
+      "short": "BSP",
+      "kind": "party",
+      "base": "Dalit voters, mainly in Uttar Pradesh",
+      "aim": "Political power for Dalits in their own name",
+      "status": "Won 13 million votes and no seat in 2024. Larger parties now compete for its voters",
+      "since": 1984,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 13153830,
+        "unit": "votes",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "IND:muslim-law-board",
+      "name": "All India Muslim Personal Law Board",
+      "short": "Muslim Law Board",
+      "kind": "religious body",
+      "base": "Clerics and jurists of several Muslim schools; its claim to represent Indian Muslims is disputed by some of them",
+      "aim": "Keep Muslim family law and religious endowments under Muslim rules",
+      "status": "In 2025 it led protests against the new law on religious endowments and challenged it in the Supreme Court; its officers say the law must be withdrawn",
+      "since": 1973,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        11,
+        84
+      ]
+    },
+    {
+      "id": "IND:national-conference",
+      "name": "Jammu and Kashmir National Conference",
+      "short": "National Conference",
+      "kind": "party",
+      "base": "Voters of the Kashmir valley and parts of Jammu who want autonomy inside India",
+      "aim": "Restore statehood, then the autonomy ended in 2019",
+      "status": "Runs the elected government of the union territory under Omar Abdullah, with limited powers and no date for statehood",
+      "since": 1932,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        22,
+        21
+      ]
+    },
+    {
+      "id": "IND:lashkar",
+      "name": "Lashkar-e-Taiba and its fronts (The Resistance Front, PAFF)",
+      "short": "Lashkar and fronts",
+      "kind": "armed group",
+      "base": "Pakistan-based organisation that claims to fight for the Kashmiris; its fronts use local names",
+      "aim": "End Indian rule in Kashmir and join the territory to Pakistan, by armed attacks",
+      "status": "India says its last local fighter in the valley was killed in November 2026. Between 75 and 85 militants of all groups were counted in the territory in 2026, mostly in Jammu",
+      "since": 1986,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        20,
+        21,
+        85
+      ]
+    },
+    {
+      "id": "IND:maoists",
+      "name": "Communist Party of India (Maoist)",
+      "short": "CPI (Maoist)",
+      "kind": "armed group",
+      "base": "Forest districts of Chhattisgarh, Jharkhand and neighbouring states; claims to speak for landless and Adivasi villagers",
+      "aim": "Overthrow the state by a rural people’s war",
+      "status": "Delhi declared victory on 30 March 2026. The general secretary was killed in 2025 and the last active politburo member arrested in July 2026; two commanders vowed to go on",
+      "since": 2004,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 350,
+        "unit": "fighters (government estimate)",
+        "year": 2026,
+        "source": 36
+      },
+      "sources": [
+        36,
+        37
+      ]
+    },
+    {
+      "id": "IND:farm-unions",
+      "name": "Samyukt Kisan Morcha and allied farm unions",
+      "short": "Farm unions (SKM)",
+      "kind": "union or business",
+      "base": "Landowning farmers of Punjab, Haryana and western Uttar Pradesh first, with left unions elsewhere",
+      "aim": "A legal guarantee of crop prices and no farm concessions in trade deals",
+      "status": "Forced the repeal of three farm laws in 2021. Called protests in December 2026 against the trade agreement with the United States, which was signed on 14 December all the same",
+      "since": 2020,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        15,
+        16,
+        5
+      ]
+    },
+    {
+      "id": "IND:cockroach-party",
+      "name": "Cockroach Janta Party",
+      "short": "Cockroach Janta Party",
+      "kind": "movement",
+      "base": "Students and unemployed graduates angry about leaked exam papers",
+      "aim": "Fair exams, jobs, and a new head of the Election Commission",
+      "status": "Began as a joke online in May 2026; by July the education minister had resigned. It has since lost momentum, suffered a split and says it will not stand in elections",
+      "since": 2026,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 15000000,
+        "unit": "Instagram followers",
+        "year": 2026,
+        "source": 14
+      },
+      "sources": [
+        14,
+        4,
+        3
+      ]
+    },
+    {
+      "id": "IND:cocomi",
+      "name": "Coordinating Committee on Manipur Integrity",
+      "short": "COCOMI",
+      "kind": "community organisation",
+      "base": "Umbrella of Meitei civic organisations in the Imphal valley",
+      "aim": "Keep Manipur undivided and end the truce with the Kuki-Zo armed groups",
+      "status": "Held rallies in Imphal on 15 December 2026, the day a march for a separate Kuki-Zo administration reached Delhi",
+      "since": 2019,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        80,
+        81
+      ]
+    },
+    {
+      "id": "IND:arambai-tenggol",
+      "name": "Arambai Tenggol",
+      "short": "Arambai Tenggol",
+      "kind": "armed group",
+      "base": "Young Meitei men of the Imphal valley; claims to defend the Meitei and Manipur’s borders",
+      "aim": "No separate administration for the hills, and removal of people it calls illegal immigrants",
+      "status": "Grew by looting state armouries in 2023. Amnesty International attributes sexual violence and other abuses to it, and the national investigation agency has two cases against its commander. The arrest of a Meitei militia chief in June 2025 led to a curfew",
+      "since": 2020,
+      "weight": 2,
+      "arms": 2,
+      "size": {
+        "value": 60000,
+        "unit": "volunteers (its own claim)",
+        "year": 2024,
+        "source": 30
+      },
+      "sources": [
+        30,
+        26,
+        86
+      ]
+    },
+    {
+      "id": "IND:kuki-zo-council",
+      "name": "Kuki-Zo Council and the armed groups under truce (KNO, UPF)",
+      "short": "Kuki-Zo Council",
+      "kind": "community organisation",
+      "base": "Tribal councils of the Kuki-Zo hill districts of Manipur",
+      "aim": "An administration separate from Imphal and inside India, as a union territory with its own legislature",
+      "status": "The Council talks to Imphal and Delhi. About 25 armed groups under a truce first signed in 2008 keep some 2,200 cadres in camps; others are accused of attacks on Naga villages, which the Council denies",
+      "since": 2024,
+      "weight": 2,
+      "arms": 2,
+      "size": {
+        "value": 2200,
+        "unit": "cadres in truce camps",
+        "year": 2025,
+        "source": 32
+      },
+      "sources": [
+        31,
+        32,
+        26,
+        80
+      ]
+    },
+    {
+      "id": "IND:nscn-im",
+      "name": "National Socialist Council of Nagalim (Isak-Muivah)",
+      "short": "NSCN-IM",
+      "kind": "armed group",
+      "base": "Naga-inhabited areas of Nagaland, Manipur, Assam, Arunachal Pradesh and Myanmar",
+      "aim": "One Naga homeland with its own flag and constitution",
+      "status": "In ceasefire since 1997 and in talks since. It says Delhi is sabotaging the 2015 framework agreement; a new mediator was appointed in February 2026",
+      "since": 1988,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "IND:united-naga-council",
+      "name": "United Naga Council",
+      "short": "United Naga Council",
+      "kind": "community organisation",
+      "base": "Naga tribes of the hill districts of Manipur",
+      "aim": "Protect Naga land claims in Manipur against Kuki-Zo and state projects",
+      "status": "Called shutdowns and a boycott of the Kuki-Zo in April 2026; joined church talks in Kolkata in November that asked for a Christmas truce",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        26,
+        28,
+        27
+      ]
+    },
+    {
+      "id": "IND:waris-punjab-de",
+      "name": "Akali Dal (Waris Punjab De)",
+      "short": "Waris Punjab De",
+      "kind": "party",
+      "base": "Younger Sikh voters in the border districts of Punjab",
+      "aim": "Sikh nationalism, action on drugs and the release of Sikh prisoners",
+      "status": "Founded in 2025 around the jailed member of parliament Amritpal Singh. A poll in August 2026 gave it 14 per cent before the 2027 state election",
+      "since": 2025,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 1,
+        "unit": "Lok Sabha seats",
+        "year": 2026,
+        "source": 44
+      },
+      "sources": [
+        44,
+        43
+      ]
+    },
+    {
+      "id": "IND:bishnoi-gang",
+      "name": "Bishnoi gang",
+      "short": "Bishnoi gang",
+      "kind": "criminal group",
+      "base": "Extortion and drug networks from Punjab and Haryana to Canada",
+      "aim": "Money and reputation through contract killing and extortion",
+      "status": "Listed as a terrorist entity by Canada in September 2025; its founder has been in prison since 2014",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        46
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "IND:hindu-nation",
+      "title": "A Hindu nation or a secular republic",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The BJP, the RSS and allied Hindu organisations",
+          "actors": [
+            "IND:bjp",
+            "IND:rss"
+          ]
+        },
+        {
+          "name": "Secular parties and Muslim organisations",
+          "actors": [
+            "IND:congress",
+            "IND:samajwadi",
+            "IND:trinamool",
+            "IND:muslim-law-board"
+          ]
+        }
+      ],
+      "about": "The ruling party and its parent movement say the state favoured minorities for decades and should express the culture of the Hindu majority. The opposition and Muslim bodies say this makes 200 million Muslims second-class citizens. The quarrel runs through temples and mosques, endowments, cattle, voter rolls, the word \"infiltrator\", and family law: by December 2026 five states had passed a common civil code.",
+      "regions": [
+        "Uttar Pradesh",
+        "West Bengal",
+        "Assam",
+        "Maharashtra",
+        "Gujarat",
+        "Delhi"
+      ],
+      "since": 1947,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1984,
+          "what": "After Indira Gandhi was killed by her Sikh guards, mobs killed thousands of Sikhs in Delhi and north India",
+          "source": 17
+        },
+        {
+          "year": 1992,
+          "what": "The Babri mosque in Ayodhya was demolished; the riots that followed killed at least 1,200 people",
+          "source": 17
+        },
+        {
+          "year": 2002,
+          "what": "Riots in Gujarat killed 1,044 people by the government’s count; other estimates go up to 2,000",
+          "source": 17
+        },
+        {
+          "year": 2020,
+          "what": "Riots in Delhi during protests against the citizenship law left more than 40 dead",
+          "source": 17
+        },
+        {
+          "year": 2026,
+          "what": "The day after the BJP won West Bengal, its supporters were reported to have broken into a Muslim prayer ground, renamed a street called after a mosque and pressed a biryani shop to move",
+          "source": 19
+        }
+      ],
+      "triggers": [
+        "A court ruling or demolition at a disputed shrine",
+        "A bomb or massacre blamed on Muslims or on Pakistan",
+        "Deletion of Muslim voters or deportations in Bengal and Assam",
+        "A state election fought on religion"
+      ],
+      "restraints": [
+        "Elections still change governments in the states",
+        "Hindu voters are divided by caste, region and language",
+        "Courts, and an army outside politics",
+        "Trade and daily work across communities"
+      ],
+      "settlement": "Courts and parliament freeze the status of shrines, the rolls are audited by all parties, and hate crimes are prosecuted whoever commits them",
+      "rupture": "Rioting spreads across several large states at once while local police stand aside, and self-defence groups on both sides arm",
+      "share": 0.32,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.1,
+            "repress": 0.2,
+            "protest": 0.1
+          },
+          "high": {
+            "repress": 0.4,
+            "campaign": 0.35,
+            "protest": 0.1,
+            "fight": 0.1,
+            "bargain": 0.05
+          },
+          "because": "It wins mostly through elections, laws and police powers; street violence by affiliated groups has clustered around elections and disputed shrines"
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.25,
+            "protest": 0.15,
+            "split": 0.1
+          },
+          "high": {
+            "protest": 0.45,
+            "campaign": 0.3,
+            "bargain": 0.1,
+            "split": 0.12,
+            "fight": 0.03
+          },
+          "because": "It goes to court, to elections and to sit-ins; defeats have mainly led it to split, as the Trinamool did in 2026"
+        }
+      ],
+      "sources": [
+        1,
+        2,
+        17,
+        19,
+        18,
+        54,
+        77
+      ]
+    },
+    {
+      "id": "IND:kashmir",
+      "title": "Kashmir: Delhi, the elected government and the armed groups",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Union government and armed forces",
+          "actors": [
+            "IND:union-government",
+            "IND:armed-forces"
+          ]
+        },
+        {
+          "name": "Armed separatist groups",
+          "actors": [
+            "IND:lashkar"
+          ]
+        },
+        {
+          "name": "Autonomy parties of the valley",
+          "actors": [
+            "IND:national-conference"
+          ]
+        }
+      ],
+      "about": "India governs the most populous part of a territory that Pakistan also claims. In 2019 it ended the region’s autonomy and statehood. Armed groups, run from Pakistan by India’s account, attack soldiers and civilians, now mainly from the forests of Jammu; 32 people were killed in 2026, against 92 the year before. The elected local government asks Delhi for statehood and is not given a date.",
+      "regions": [
+        "Kashmir valley",
+        "Jammu hills",
+        "Line of Control"
+      ],
+      "since": 1989,
+      "rung": 3,
+      "trend": "easing",
+      "backers": [
+        {
+          "who": "Pakistan, according to India; Pakistan denies it",
+          "iso3": "PAK",
+          "side": 1,
+          "how": "India accuses it of sheltering and arming the groups. Islamabad says its support is moral and diplomatic; its former ruler Musharraf admitted training fighters in the 1990s",
+          "source": 21
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1987,
+          "what": "A state election widely seen as rigged pushed some of the losers into armed groups",
+          "source": 21
+        },
+        {
+          "year": 2019,
+          "what": "A suicide bomber of Jaish-e-Mohammed killed 40 policemen at Pulwama; six months later Delhi ended the region’s special status",
+          "source": 21
+        },
+        {
+          "year": 2025,
+          "what": "Gunmen killed 26 people at Pahalgam; India struck Pakistan and the two fought for four days",
+          "source": 23
+        },
+        {
+          "year": 2025,
+          "what": "A car exploded near the Red Fort in Delhi and killed at least 15 people; police traced it to a doctor from Pulwama",
+          "source": 78
+        },
+        {
+          "year": 2026,
+          "what": "Delhi announced that the last local Lashkar fighter in the valley had been killed",
+          "source": 20
+        }
+      ],
+      "triggers": [
+        "An attack that kills many civilians or pilgrims",
+        "Statehood refused again after a promise",
+        "Settlement or land rules that valley parties see as a change of population",
+        "A new war with Pakistan"
+      ],
+      "restraints": [
+        "Hardly any local recruits left, by the official count",
+        "A dense army and police presence",
+        "An elected government with something to lose",
+        "Income from tourism"
+      ],
+      "settlement": "Statehood is restored with firm guarantees on land and jobs, and Delhi and Islamabad reopen trade and travel across the line",
+      "rupture": "An attack leads to strikes on Pakistan that neither army can stop, and the valley is again under curfew for months",
+      "share": 0.17,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.5,
+            "bargain": 0.2,
+            "campaign": 0.3
+          },
+          "high": {
+            "repress": 0.6,
+            "fight": 0.35,
+            "bargain": 0.05
+          },
+          "because": "It has answered every wave of violence with troops, detentions and, in 2016, 2019 and 2025, strikes across the line"
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.6,
+            "fight": 0.35,
+            "split": 0.05
+          },
+          "high": {
+            "fight": 0.7,
+            "arm": 0.3
+          },
+          "because": "It changes names and terrain when pressed and has never negotiated as an organisation"
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.4,
+            "protest": 0.05
+          },
+          "high": {
+            "campaign": 0.4,
+            "protest": 0.35,
+            "bargain": 0.25
+          },
+          "because": "The National Conference collects signatures and goes to court; it has avoided the street since taking office"
+        }
+      ],
+      "sources": [
+        20,
+        21,
+        22,
+        23,
+        72
+      ]
+    },
+    {
+      "id": "IND:manipur-hills",
+      "title": "Manipur and the Naga hills: who governs which land",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Meitei organisations of the Imphal valley",
+          "actors": [
+            "IND:cocomi",
+            "IND:arambai-tenggol"
+          ]
+        },
+        {
+          "name": "Kuki-Zo Council and allied armed groups",
+          "actors": [
+            "IND:kuki-zo-council"
+          ]
+        },
+        {
+          "name": "Naga organisations",
+          "actors": [
+            "IND:united-naga-council",
+            "IND:nscn-im"
+          ]
+        },
+        {
+          "name": "Union government and its forces",
+          "actors": [
+            "IND:union-government",
+            "IND:armed-forces"
+          ]
+        }
+      ],
+      "about": "Meitei organisations want the state kept whole and tribal rights for the Meitei; the Kuki-Zo Council wants a separate administration; Naga organisations claim part of the same hills for a Naga homeland. The conflict began in May 2023 between the first two. Since February 2026 the deadliest fighting has been between Naga and Kuki-Zo armed groups. By September 2026 it had killed 306 people and displaced 60,000, by government figures.",
+      "regions": [
+        "Manipur",
+        "Nagaland",
+        "Border with Myanmar"
+      ],
+      "since": 2023,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1992,
+          "what": "Naga and Kuki armed groups fought in the hills until 1997",
+          "source": 26
+        },
+        {
+          "year": 1997,
+          "what": "The NSCN-IM and Delhi agreed the ceasefire that still holds",
+          "source": 33
+        },
+        {
+          "year": 2023,
+          "what": "Violence between Meitei and Kuki-Zo groups divided Manipur into zones kept apart by troops",
+          "source": 29
+        },
+        {
+          "year": 2026,
+          "what": "Three Kuki church leaders were killed after a peace meeting with Naga pastors; hostages were taken on both sides",
+          "source": 25
+        },
+        {
+          "year": 2026,
+          "what": "Church leaders asked for a Christmas truce; on 19 December three Kuki villagers were shot and wounded on their way home from the market",
+          "source": 79
+        }
+      ],
+      "triggers": [
+        "An ambush on a highway",
+        "Hostages found dead",
+        "A vote or decree on tribal status or separate administration",
+        "Weapons and fighters coming over from Myanmar"
+      ],
+      "restraints": [
+        "Churches that Naga and Kuki-Zo groups share",
+        "Central forces between the zones",
+        "The wish of all sides to stay in or bargain with India",
+        "Two deputy chief ministers from the hill communities"
+      ],
+      "settlement": "An elected hill authority with its own budget inside Manipur, looted weapons handed back, and the Naga accord signed without moving state borders",
+      "rupture": "The truces with the Naga and Kuki-Zo armed groups end together, and the army fights in Manipur and Nagaland at once",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.4,
+            "protest": 0.35,
+            "arm": 0.15,
+            "bargain": 0.1
+          },
+          "high": {
+            "fight": 0.35,
+            "protest": 0.35,
+            "arm": 0.2,
+            "bargain": 0.1
+          },
+          "because": "Meitei civic groups hold rallies and shutdowns; Arambai Tenggol looted armouries in 2023 and pressed elected members to sign its demands"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "protest": 0.3,
+            "arm": 0.2,
+            "campaign": 0.05
+          },
+          "high": {
+            "fight": 0.4,
+            "protest": 0.35,
+            "arm": 0.15,
+            "bargain": 0.1
+          },
+          "because": "Its bodies hold talks with Delhi and shut highways when talks stall, while armed groups fight over villages"
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.55,
+            "protest": 0.25,
+            "arm": 0.15,
+            "split": 0.05
+          },
+          "high": {
+            "fight": 0.35,
+            "protest": 0.35,
+            "bargain": 0.2,
+            "split": 0.1
+          },
+          "because": "Naga organisations have kept a ceasefire since 1997 and use blockades; clashes with Kuki-Zo groups resumed in 2026"
+        },
+        {
+          "side": 3,
+          "low": {
+            "bargain": 0.45,
+            "repress": 0.35,
+            "campaign": 0.2
+          },
+          "high": {
+            "repress": 0.6,
+            "bargain": 0.3,
+            "fight": 0.1
+          },
+          "because": "It separates the sides with troops, imposes direct rule when the state fails, and lets talks run for years"
+        }
+      ],
+      "sources": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        73,
+        80
+      ]
+    },
+    {
+      "id": "IND:caste-quotas",
+      "title": "Caste: who is counted, who gets the quota",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Parties that want larger quotas",
+          "actors": [
+            "IND:samajwadi",
+            "IND:bsp",
+            "IND:congress",
+            "IND:dmk"
+          ]
+        },
+        {
+          "name": "BJP and the Union government",
+          "actors": [
+            "IND:bjp",
+            "IND:union-government"
+          ]
+        }
+      ],
+      "about": "About half of central government posts and public university places are reserved by caste, close to a ceiling the Supreme Court set in 1992; since 2019 another tenth goes to poorer applicants outside those castes. The census of February 2027 will count every caste for the first time since 1931, and each party expects the numbers to prove it right. The opposition wants larger quotas; the ruling party wants the backward castes without losing the upper castes.",
+      "regions": [
+        "Uttar Pradesh",
+        "Bihar",
+        "Maharashtra",
+        "Tamil Nadu",
+        "Karnataka"
+      ],
+      "since": 1950,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1990,
+          "what": "Upper-caste students protested against job quotas for the backward castes",
+          "source": 39
+        },
+        {
+          "year": 1997,
+          "what": "The Ranvir Sena, a landlords’ militia, killed 58 Dalits at Laxmanpur Bathe in Bihar",
+          "source": 38
+        },
+        {
+          "year": 2016,
+          "what": "Jats in Haryana blocked roads and railways to be classed as a backward caste; about 30 people were killed",
+          "source": 39
+        },
+        {
+          "year": 2018,
+          "what": "Protests against a ruling that weakened the law protecting Dalits left 14 dead",
+          "source": 38
+        },
+        {
+          "year": 2026,
+          "what": "Students protested across the country against new rules on caste discrimination in universities, others marched for them, and the Supreme Court suspended the rules",
+          "source": 75
+        }
+      ],
+      "triggers": [
+        "Publication of the caste tables of the 2027 census",
+        "A court striking down a state’s larger quota",
+        "A killing of Dalits by landowners that the police ignore",
+        "A dominant farming caste asking to be classed as backward"
+      ],
+      "restraints": [
+        "Every large party needs votes from all castes",
+        "Quotas are written into the constitution",
+        "Most jobs are private, where no quota applies"
+      ],
+      "settlement": "Parliament raises the ceiling, divides the quotas between richer and poorer castes, and extends part of them to private firms",
+      "rupture": "Rival caste mobilisations shut down several northern states for weeks, and old landlord militias find new names",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.25,
+            "protest": 0.15
+          },
+          "high": {
+            "protest": 0.45,
+            "campaign": 0.4,
+            "bargain": 0.1,
+            "split": 0.05
+          },
+          "because": "They fight in elections, assemblies and courts; protests turned deadly in 2018 when a protection was cut"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.45,
+            "repress": 0.1
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.3,
+            "repress": 0.3
+          },
+          "because": "It resisted a caste count for years, then adopted it in 2025, and tends to absorb caste demands before elections"
+        }
+      ],
+      "sources": [
+        39,
+        40,
+        38,
+        47,
+        75
+      ]
+    },
+    {
+      "id": "IND:centre-states",
+      "title": "Delhi and the states: seats, money and language",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Union government and BJP",
+          "actors": [
+            "IND:union-government",
+            "IND:bjp"
+          ]
+        },
+        {
+          "name": "Southern parties and governments",
+          "actors": [
+            "IND:tvk",
+            "IND:dmk",
+            "IND:congress"
+          ]
+        },
+        {
+          "name": "Sikh nationalists in Punjab",
+          "actors": [
+            "IND:waris-punjab-de"
+          ]
+        }
+      ],
+      "about": "The southern states had fewer children and earn more. They fear losing weight in parliament and paying for a north that votes differently. In December 2026 parliament voted to enlarge the lower house by half, to as many as 850 seats, and froze each state’s share of them until 2051. Hindi, exams and tax shares remain in dispute. In Punjab a new Sikh nationalist party revives an older quarrel with Delhi; Ladakh, governed from Delhi since 2019, asks for statehood.",
+      "regions": [
+        "Tamil Nadu",
+        "Kerala",
+        "Karnataka",
+        "Telangana",
+        "Punjab",
+        "Ladakh"
+      ],
+      "since": 1956,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1965,
+          "what": "Riots in Tamil Nadu against Hindi as sole official language killed about 70 people by the official count",
+          "source": 42
+        },
+        {
+          "year": 1984,
+          "what": "The army stormed the Golden Temple in Amritsar; the insurgency in Punjab lasted into the 1990s",
+          "source": 45
+        },
+        {
+          "year": 2025,
+          "what": "Police killed four people in Leh when a protest for the statehood of Ladakh turned violent",
+          "source": 86
+        },
+        {
+          "year": 2026,
+          "what": "Southern parties and the opposition defeated the first seats bill in April",
+          "source": 3
+        }
+      ],
+      "triggers": [
+        "The freeze on each state’s share of seats running out in 2051",
+        "Hindi made compulsory in schools or exams",
+        "A governor blocking an elected state government",
+        "Police firing on a Sikh protest",
+        "New constituency boundaries that favour one party"
+      ],
+      "restraints": [
+        "The south is richer inside the common market than outside it",
+        "Regional parties can win ministries in Delhi",
+        "No southern party asks for secession",
+        "Memory of the 1980s in Punjab"
+      ],
+      "settlement": "A lasting formula fixes each state’s share of seats and of tax money, whatever its population does",
+      "rupture": "Southern governments refuse to apply central laws and withhold taxes, and Delhi dismisses two of them",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.45,
+            "repress": 0.15
+          },
+          "high": {
+            "repress": 0.4,
+            "bargain": 0.35,
+            "campaign": 0.25
+          },
+          "because": "It lost the vote in April 2026, came back with a formula that kept state shares, and won in December"
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.4,
+            "protest": 0.1
+          },
+          "high": {
+            "protest": 0.4,
+            "campaign": 0.35,
+            "bargain": 0.25
+          },
+          "because": "It moves through assemblies, courts and rallies, and settled in 1967 and in 2026 once a guarantee was written down"
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.65,
+            "protest": 0.25,
+            "split": 0.1
+          },
+          "high": {
+            "protest": 0.5,
+            "campaign": 0.25,
+            "split": 0.15,
+            "arm": 0.1
+          },
+          "because": "The party contests elections and stages marches; the Sikh nationalist camp has split repeatedly"
+        }
+      ],
+      "sources": [
+        41,
+        6,
+        4,
+        42,
+        44,
+        45,
+        5,
+        91,
+        89
+      ]
+    },
+    {
+      "id": "IND:street-delhi",
+      "title": "Jobs, crops and ballots: the street against the government",
+      "kind": "generational",
+      "sides": [
+        {
+          "name": "Union government and Election Commission",
+          "actors": [
+            "IND:union-government",
+            "IND:election-commission",
+            "IND:bjp"
+          ]
+        },
+        {
+          "name": "Youth movement, farm unions and opposition",
+          "actors": [
+            "IND:cockroach-party",
+            "IND:farm-unions",
+            "IND:congress",
+            "IND:aap"
+          ]
+        }
+      ],
+      "about": "Graduates without work, exam papers sold before the exam, crop prices without a guarantee, and tens of millions of names struck off the voter rolls: separate angers that met in Delhi in 2026. The education minister resigned in July; the head of the Election Commission did not, in spite of protests all autumn. The government signed the trade deal the farm unions oppose and says the rolls are being cleaned.",
+      "regions": [
+        "Delhi",
+        "Punjab",
+        "Haryana",
+        "Uttar Pradesh",
+        "Bihar",
+        "Maharashtra"
+      ],
+      "since": 2020,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "Farm unions camped at the gates of Delhi for a year; the three farm laws were repealed",
+          "source": 16
+        },
+        {
+          "year": 2026,
+          "what": "A march on parliament on 18 July ended in clashes with at least 178 injured; the education minister resigned a week later",
+          "source": 14
+        },
+        {
+          "year": 2026,
+          "what": "On 10 October police closed central Delhi to stop a protest against the head of the Election Commission and detained at least 2,500 people, most of them for the day",
+          "source": 76
+        }
+      ],
+      "triggers": [
+        "Another leaked national exam",
+        "A close election after mass deletions from the rolls",
+        "Cheap farm imports after the trade deal",
+        "A protester killed by police"
+      ],
+      "restraints": [
+        "The government gives way on persons and single laws",
+        "Farm, caste and student leaders rarely agree for long",
+        "Fast growth",
+        "State elections every year let voters vent"
+      ],
+      "settlement": "An independent exam authority, a guaranteed price for the main crops, and an Election Commission appointed by all sides",
+      "rupture": "A disputed national result brings students, farmers and opposition parties into Delhi together, and the police lose control of the capital",
+      "share": 0.11,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.4,
+            "repress": 0.3,
+            "bargain": 0.3
+          },
+          "high": {
+            "repress": 0.6,
+            "bargain": 0.3,
+            "campaign": 0.1
+          },
+          "because": "It detains leaders and seals Delhi, as in October 2026, then concedes when an election is near, as in 2021 and July 2026"
+        },
+        {
+          "side": 1,
+          "low": {
+            "protest": 0.45,
+            "campaign": 0.4,
+            "bargain": 0.1,
+            "split": 0.05
+          },
+          "high": {
+            "protest": 0.7,
+            "campaign": 0.15,
+            "split": 0.1,
+            "fight": 0.05
+          },
+          "because": "It marches, camps and fasts; the youth movement split within four months of its birth"
+        }
+      ],
+      "sources": [
+        3,
+        14,
+        15,
+        16,
+        5,
+        4,
+        76
+      ]
+    },
+    {
+      "id": "IND:maoist-forest",
+      "title": "The Maoist insurgency and the forest districts",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Union and state security forces",
+          "actors": [
+            "IND:union-government"
+          ]
+        },
+        {
+          "name": "CPI (Maoist)",
+          "actors": [
+            "IND:maoists"
+          ]
+        }
+      ],
+      "about": "A guerrilla war fought since 1967 in the name of the landless, in forests that also hold coal and iron ore. It touched nearly 180 districts in the 2000s and has now almost ended through killings, surrenders and roads: 83 people died in 2026, against 477 the year before. The grievances over land, mines and displacement are still there.",
+      "regions": [
+        "Bastar (Chhattisgarh)",
+        "West Singhbhum (Jharkhand)",
+        "Gadchiroli (Maharashtra)",
+        "Odisha"
+      ],
+      "since": 1967,
+      "rung": 3,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2013,
+          "what": "Maoists killed the leaders of the Congress in Chhattisgarh in the Darbha valley ambush; ten men were sentenced to death for it in 2026",
+          "source": 5
+        },
+        {
+          "year": 2025,
+          "what": "The general secretary of the party was killed with 26 others; 477 people died in the conflict that year",
+          "source": 36
+        },
+        {
+          "year": 2026,
+          "what": "Delhi declared the insurgency defeated on 30 March",
+          "source": 36
+        }
+      ],
+      "triggers": [
+        "New mines on village land without consent",
+        "Police abuses after the victory",
+        "Broken promises to the thousands who surrendered"
+      ],
+      "restraints": [
+        "Almost no leadership left",
+        "Roads, phones and rations have reached the forest",
+        "Voters in these districts now have parties that seek their votes"
+      ],
+      "settlement": "Forest rights are recorded village by village, and a share of mining income goes to the councils that live beside the pits",
+      "rupture": "A new organisation recruits among displaced villagers and former fighters, under another name and with better weapons",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.55,
+            "campaign": 0.25,
+            "bargain": 0.2
+          },
+          "high": {
+            "repress": 0.75,
+            "fight": 0.2,
+            "bargain": 0.05
+          },
+          "because": "It combined large operations with cash and housing for those who surrendered"
+        },
+        {
+          "side": 1,
+          "low": {
+            "split": 0.45,
+            "settle": 0.35,
+            "arm": 0.15,
+            "fight": 0.05
+          },
+          "high": {
+            "arm": 0.4,
+            "fight": 0.35,
+            "split": 0.25
+          },
+          "because": "Under pressure most units gave up in groups; two commanders promised to continue"
+        }
+      ],
+      "sources": [
+        36,
+        37,
+        74
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "PAK",
+      "about": "Kashmir, armed groups based in Pakistan, and the Indus waters. The two fought for four days in May 2025; the ceasefire holds, the water treaty is suspended by India, and there are no talks.",
+      "rung": 3,
+      "trend": "steady",
+      "source": 24
+    },
+    {
+      "iso3": "CHN",
+      "about": "A 3,500-kilometre border that was never agreed. China claims Arunachal Pradesh; face-offs between patrols were reported there in the autumn of 2026, weeks after a summit in Delhi.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 48
+    },
+    {
+      "iso3": "BGD",
+      "about": "River water, migration and the former prime minister Sheikh Hasina, whom India shelters and Dhaka wants back. The Ganges treaty lapsed in December 2026.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 51
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.95,
+    "coup": 0.5,
+    "autocracy": 1.15,
+    "growth": 1.2,
+    "because": "Its insurgencies stay in border regions and forests, and two of the three are fading, though Manipur is getting worse; size and federalism keep a national civil war unlikely. The army has stayed under civilian control since independence. Observers report democratic backsliding, disputed voter rolls and pressure on opponents. The IMF expects growth of about 7 per cent in 2026–27, above most countries at this income."
+  },
+  "economy": {
+    "engines": [
+      "Software, business services and global tech centres",
+      "A large home market and public spending on roads, rail and power",
+      "Generic medicines and vaccines",
+      "Fast growth of renewable electricity"
+    ],
+    "weakSpots": [
+      "Too few good jobs for graduates",
+      "Public debt above 80 per cent of GDP",
+      "Imported oil",
+      "Groundwater overdrawn in the grain states",
+      "Dependence on China for drug ingredients"
+    ]
+  },
+  "threads": [
+    {
+      "id": "IND:kashmir-statehood",
+      "title": "Jammu and Kashmir a state again",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Jammu and Kashmir became a state again, after years of being told \"soon\"",
+      "aside": "The word \"soon\" was retired from the official file with full honours.",
+      "earliest": 2027,
+      "latest": 2040,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The region lost its statehood in 2019. Its chief minister collected signatures to ask the Supreme Court for it back, and said he was losing hope.",
+      "sources": [
+        22,
+        21
+      ]
+    },
+    {
+      "id": "IND:women-third",
+      "title": "A third of parliament for women",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Women took a third of the seats in a parliament that had to be enlarged to fit them",
+      "aside": "It had required two constitutional amendments, one lost vote and a great many chairs.",
+      "earliest": 2029,
+      "latest": 2036,
+      "chance": 0.8,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The amendment of December 2026 reserves a third of seats for women in a lower house of up to 850. New constituencies must be drawn first, and the plan is to have them ready before the election of 2029.",
+      "sources": [
+        4,
+        3,
+        6,
+        92
+      ]
+    },
+    {
+      "id": "IND:bullet-train",
+      "title": "The Mumbai–Ahmedabad bullet train",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The bullet train ran the whole way from Mumbai to Ahmedabad",
+      "aside": "It arrived on time. Historians prefer not to discuss the decade before it left.",
+      "earliest": 2029,
+      "latest": 2036,
+      "chance": 0.8,
+      "needs": [],
+      "stops": [],
+      "today": "The first section, in Gujarat, is due to open in 2027 and the minister promises the full line by the end of 2029.",
+      "sources": [
+        57
+      ]
+    },
+    {
+      "id": "IND:quota-ceiling",
+      "title": "The fifty per cent ceiling on quotas",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Parliament lifted the ceiling on caste quotas",
+      "aside": "The caste count was meant to settle the argument. It supplied it with decimals.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.35,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "A ruling of 1992 capped caste quotas at half of places. In 2022 the Supreme Court let another tenth go to poorer applicants of other castes and said the cap was not absolute. The census of February 2027 will count every caste.",
+      "sources": [
+        39,
+        40
+      ]
+    },
+    {
+      "id": "IND:naga-accord",
+      "title": "The Naga accord",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "Delhi and the Naga groups signed the final accord",
+      "aside": "The flag took longer to negotiate than the territory, and fitted in a smaller drawer.",
+      "earliest": 2028,
+      "latest": 2048,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The largest Naga armed group has been in ceasefire since 1997 and signed a framework agreement in 2015. It still insists on its own flag and constitution; Delhi refuses.",
+      "sources": [
+        34,
+        35,
+        33
+      ]
+    },
+    {
+      "id": "IND:ganges-treaty",
+      "title": "A new Ganges treaty with Bangladesh",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Delhi and Dhaka signed a new treaty on the Ganges and, at last, one on the Teesta",
+      "aside": "The Teesta clause had been ready for signature since 2011, which made it older than some of the diplomats.",
+      "earliest": 2027,
+      "latest": 2044,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "once": "new Ganges treaty",
+      "today": "The thirty-year treaty that shared the Ganges with Bangladesh lapsed on 12 December 2026 without renewal. Talks on the Teesta have been stuck since 2011.",
+      "sources": [
+        51,
+        50,
+        5
+      ]
+    },
+    {
+      "id": "IND:manipur-zones",
+      "title": "The buffer zones of Manipur",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "Troops took down the last barrier between Imphal and the hills",
+      "aside": "Some families found their houses. Others found the place where the house had been.",
+      "earliest": 2029,
+      "latest": 2052,
+      "chance": 0.3,
+      "needs": [
+        "settlement"
+      ],
+      "stops": [],
+      "today": "Central forces have kept communities apart in Manipur since 2023; 60,000 people were displaced. Church leaders asked for a truce at Christmas 2026; three villagers were shot six days before it.",
+      "sources": [
+        29,
+        26,
+        28,
+        79
+      ]
+    },
+    {
+      "id": "IND:olympics",
+      "title": "The Ahmedabad Olympics",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Ahmedabad opened India’s first Olympic Games",
+      "aside": "The Games were declared a success a full week before they began.",
+      "earliest": 2036,
+      "latest": 2048,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "cycle": "Summer Olympics",
+      "prize": "host of the Summer Olympics",
+      "today": "India presented Ahmedabad for the 2036 Games in November 2026, against six other countries. The city already has the 2030 Commonwealth Games.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "IND:yamuna",
+      "title": "Swimming in the Yamuna",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Delhi went swimming in the Yamuna",
+      "aside": "The river had been due to be clean in 2010, and again in 2027. The river itself had never committed to a date.",
+      "earliest": 2038,
+      "latest": 2070,
+      "chance": 0.22,
+      "needs": [
+        "rich"
+      ],
+      "stops": [],
+      "today": "The 22 kilometres that run through Delhi account for nearly 80 per cent of the pollution of the whole river. The city promised a clean-up by 2027.",
+      "sources": [
+        62
+      ]
+    },
+    {
+      "id": "IND:punjab-paddy",
+      "title": "The last paddy of central Punjab",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Tubewells ran dry across central Punjab, and the rice went with them",
+      "aside": "The canals were reopened to help. Several turned out to have existed only in the records.",
+      "earliest": 2036,
+      "latest": 2062,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "Punjab pumps 156 per cent of the groundwater that returns each year, down from 164 in 2023; 111 of its 153 blocks are overdrawn.",
+      "sources": [
+        61
+      ]
+    },
+    {
+      "id": "IND:moon-landing",
+      "title": "An Indian on the Moon",
+      "kind": "science",
+      "tone": "good",
+      "headline": "An Indian walked on the Moon",
+      "aside": "Vyommitra, the robot that had flown first, issued no statement.",
+      "earliest": 2040,
+      "latest": 2064,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The space agency aims for a crewed landing by 2040. Its first crewed flight to orbit was once planned for 2022; by November 2026 even the test flight without a crew had slipped to February 2027.",
+      "sources": [
+        59,
+        58
+      ]
+    },
+    {
+      "id": "IND:siang-dam",
+      "title": "The dam on the Siang",
+      "kind": "infrastructure",
+      "tone": "bad",
+      "headline": "The Siang was dammed, and twenty-seven villages went under the water",
+      "aside": "The dam was built as an answer to another dam. The villages had not asked the question.",
+      "earliest": 2042,
+      "latest": 2068,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [],
+      "today": "India plans an 11,200-megawatt dam in Arunachal Pradesh, downstream of the giant one China is building in Tibet. Adi villagers protested in October 2026; dozens were hurt.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "IND:indus-treaty",
+      "title": "A second Indus treaty",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "India and Pakistan signed a new treaty on the Indus",
+      "aside": "The first one had survived every war between them. A pause nearly finished it.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "once": "new Indus treaty",
+      "today": "India suspended the Indus Waters Treaty in April 2025. A court in The Hague ruled in August 2026 that it could not; India rejected the ruling.",
+      "sources": [
+        24
+      ]
+    },
+    {
+      "id": "IND:amaravati",
+      "title": "A finished capital for Andhra Pradesh",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "Andhra Pradesh declared its capital finished",
+      "aside": "By then the state had planned one capital, then three, then one again, and the farmers had kept every map.",
+      "earliest": 2036,
+      "latest": 2060,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "Amaravati was founded in 2015, demoted in 2020 and made sole capital by an act of parliament in 2026. The first phase of building is due in 2028.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "IND:gir-lions",
+      "title": "Lions outside Gujarat",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Lions from Gir arrived in Madhya Pradesh",
+      "aside": "The Supreme Court had ordered the transfer in 2013. Gujarat had been looking for a suitable crate.",
+      "earliest": 2034,
+      "latest": 2068,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "All 891 wild Asiatic lions live in Gujarat. The state has resisted sending any away, although villages in Madhya Pradesh were moved to make room.",
+      "sources": [
+        63
+      ]
+    },
+    {
+      "id": "IND:football-world-cup",
+      "title": "India at the football World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "India qualified for the football World Cup, and turned up",
+      "aside": "It had qualified once before, in 1950, and stayed at home.",
+      "earliest": 2038,
+      "latest": 2078,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "cycle": "football World Cup",
+      "today": "India ranks 141st in the world in men’s football and has never played at a World Cup.",
+      "sources": [
+        64
+      ]
+    },
+    {
+      "id": "IND:thorium",
+      "title": "Power from thorium",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "A thorium reactor fed the national grid",
+      "aside": "Stage three had been described as \"next\" for the better part of a century.",
+      "earliest": 2055,
+      "latest": 2095,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "cheapPower"
+      ],
+      "today": "The fast breeder reactor at Kalpakkam started its first chain reaction in April 2026. It is the second of three stages; the third is meant to burn India’s own thorium.",
+      "sources": [
+        60
+      ]
+    },
+    {
+      "id": "IND:court-backlog",
+      "title": "The backlog of the courts",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The courts of India heard their last overdue case",
+      "aside": "An official study had once put the wait at 324 years, so the judges counted it as early.",
+      "earliest": 2055,
+      "latest": 2096,
+      "chance": 0.2,
+      "needs": [
+        "strongAI"
+      ],
+      "stops": [],
+      "today": "More than 59 million cases were pending in October 2026. A government paper of 2018 estimated that clearing the backlog would take 324 years.",
+      "sources": [
+        13
+      ]
+    },
+    {
+      "id": "IND:uttar-pradesh-split",
+      "title": "Dividing Uttar Pradesh",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Uttar Pradesh was divided into smaller states",
+      "aside": "Each of the new states was larger than most countries, and each asked for an airport.",
+      "earliest": 2058,
+      "latest": 2096,
+      "chance": 0.25,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Uttar Pradesh has more than 240 million people. Its own government proposed new states in its east and south in 2009 and 2011; nothing came of it.",
+      "sources": [
+        71,
+        1
+      ]
+    },
+    {
+      "id": "IND:sundarbans",
+      "title": "The retreat from the Sundarbans",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last villages of the outer Sundarbans were moved inland",
+      "aside": "Islands had gone under before, without a plan. This time there was a list of names.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "More than four million people live in the delta shared with Bangladesh. Lohachara, once home to 6,000 of them, had gone under by 2006, and Ghoramara has lost half of its land.",
+      "sources": [
+        66,
+        67,
+        90
+      ]
+    },
+    {
+      "id": "IND:gangotri",
+      "title": "The source of the Ganges",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The ice at the source of the Ganges drew back beyond the pilgrims’ path",
+      "aside": "The maps were corrected every few years. The prayers kept the old address.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.45,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The Gangotri Glacier has been shrinking since measurements began in 1780: by some 19 metres a year from 1936 to 1996, and lately by about 34. Pilgrims walk to its mouth, Gomukh.",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "id": "IND:darjeeling",
+      "title": "The end of Darjeeling tea",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The last tea garden of Darjeeling stopped picking",
+      "aside": "The name stayed on the boxes for years, since nobody had informed the boxes.",
+      "earliest": 2066,
+      "latest": 2099,
+      "chance": 0.2,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The hills produced 14 million kilograms of tea in 1994 and about 9 million a year in the late 2010s, on 87 estates.",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "id": "IND:kaveri",
+      "title": "The Kaveri runs short",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The Kaveri failed to reach the sea for a whole year",
+      "aside": "Two states went to court over water that both agreed was not there.",
+      "earliest": 2065,
+      "latest": 2098,
+      "chance": 0.25,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Karnataka and Tamil Nadu have fought over the river for more than a century, sometimes in the street. In November 2026 the Supreme Court refused Tamil Nadu extra water.",
+      "sources": [
+        70
+      ]
+    },
+    {
+      "id": "IND:great-andamanese",
+      "title": "A language returns to the Andamans",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Children on the Andaman Islands recited a poem in Great Andamanese",
+      "aside": "They learned it from recordings made by linguists who thought they were writing an obituary.",
+      "earliest": 2065,
+      "latest": 2098,
+      "chance": 0.1,
+      "needs": [
+        "livingWell"
+      ],
+      "stops": [],
+      "today": "Three people of the community still had some knowledge of Akajeru, one of the Great Andamanese languages, in 2020. The others are gone.",
+      "sources": [
+        69
+      ]
+    },
+    {
+      "id": "IND:caste-question",
+      "title": "The last caste census",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The census stopped asking about caste, because too many people had left the box empty",
+      "aside": "The question had been brought back in 2027, partly to help make it unnecessary.",
+      "earliest": 2071,
+      "latest": 2100,
+      "chance": 0.15,
+      "needs": [
+        "rich",
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The census of 2027 will record the caste of every Indian for the first time since 1931.",
+      "sources": [
+        40,
+        54
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2024 Indian general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_Indian_general_election",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "India’s Domestic Political Setting (IF10298)",
+      "publisher": "Congressional Research Service",
+      "url": "https://www.everycrsreport.com/files/2026-05-07_IF10298_74a1eecbef8312cea5dcda6af9412cdf25504180.html",
+      "date": "2026-05-07"
+    },
+    {
+      "title": "India’s 2026 State Elections: Upsets in Tamil Nadu and West Bengal",
+      "publisher": "Institute of South Asian Studies, National University of Singapore",
+      "url": "https://www.isas.nus.edu.sg/papers/indias-2026-state-elections-upsets-in-tamil-nadu-and-west-bengal/",
+      "date": null
+    },
+    {
+      "title": "2026 Year-Ender: How Elections, Gen Z Protests And Delimitation Reshaped Indian Politics",
+      "publisher": "Oneindia",
+      "url": "https://www.oneindia.com/india/2026-year-ender-how-elections-gen-z-protests-and-delimitation-reshaped-indian-politics-8282669.html",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "2026 in Review: 15 moments that defined Indian politics",
+      "publisher": "Open Magazine",
+      "url": "https://openthemagazine.com/politics/2026-in-review-from-modis-melody-to-vijays-unscripted-oath-15-moments-that-defined-indian-politics",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2026 in India",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_India",
+      "date": null
+    },
+    {
+      "title": "Delimitation showdown, INDIA Bloc cracks, BJP’s Tripura sweep and more",
+      "publisher": "News24",
+      "url": "https://news24online.com/india/delimitation-showdown-india-bloc-cracks-bjps-tripura-sweep-and-more-5-big-political-developments-this-week/960292/",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Rashtriya Swayamsevak Sangh",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rashtriya_Swayamsevak_Sangh",
+      "date": null
+    },
+    {
+      "title": "All India Trinamool Congress",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/All_India_Trinamool_Congress",
+      "date": null
+    },
+    {
+      "title": "Tamilaga Vettri Kazhagam",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tamilaga_Vettri_Kazhagam",
+      "date": null
+    },
+    {
+      "title": "Bahujan Samaj Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bahujan_Samaj_Party",
+      "date": null
+    },
+    {
+      "title": "All India Muslim Personal Law Board",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/All_India_Muslim_Personal_Law_Board",
+      "date": null
+    },
+    {
+      "title": "Indian Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Indian_Armed_Forces",
+      "date": null
+    },
+    {
+      "title": "Pendency of court cases in India",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pendency_of_court_cases_in_India",
+      "date": null
+    },
+    {
+      "title": "Cockroach Janta Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cockroach_Janta_Party",
+      "date": null
+    },
+    {
+      "title": "SKM urges PM Modi not to sign India-US trade deal, plans nationwide protests",
+      "publisher": "Deccan Herald",
+      "url": "https://www.deccanherald.com/india/skm-urges-pm-modi-not-to-sign-india-us-trade-deal-plans-nationwide-protests-4247137",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "2020–2021 Indian farmers’ protest",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2020%E2%80%932021_Indian_farmers%27_protest",
+      "date": null
+    },
+    {
+      "title": "Religious violence in India",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Religious_violence_in_India",
+      "date": null
+    },
+    {
+      "title": "Muslims and Christians Faced 322 Hate Crimes in 9 Months, State Actors Involved in 119: Report",
+      "publisher": "The Wire",
+      "url": "https://thewire.in/communalism/muslims-and-christians-faced-322-hate-crimes-in-9-months-state-actors-involved-in-119-report",
+      "date": null
+    },
+    {
+      "title": "Bengal: Communal intimidation, vandalism reported a day after BJP comes to power",
+      "publisher": "Scroll.in",
+      "url": "https://scroll.in/latest/1092669/bengal-communal-intimidation-vandalism-reported-a-day-after-bjp-comes-to-power",
+      "date": "2026-05-06"
+    },
+    {
+      "title": "'Last local militant’: India declares victory but Kashmir’s rebels adapt",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/28/last-local-militant-india-declares-victory-but-kashmirs-rebels-adapt",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Insurgency in Jammu and Kashmir",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Insurgency_in_Jammu_and_Kashmir",
+      "date": null
+    },
+    {
+      "title": "Losing hope on Jammu and Kashmir being granted statehood, says CM Omar Abdullah",
+      "publisher": "Scroll.in",
+      "url": "https://scroll.in/latest/1085584/losing-hope-on-jammu-and-kashmir-being-granted-statehood-says-cm-omar-abdullah",
+      "date": "2025-08-15"
+    },
+    {
+      "title": "2025 India–Pakistan conflict",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_India%E2%80%93Pakistan_conflict",
+      "date": null
+    },
+    {
+      "title": "Pakistan wins Indus waters battle at The Hague, but India threat remains",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/9/1/pakistan-wins-indus-waters-battle-at-the-hague-but-india-threat-remains",
+      "date": "2026-09-01"
+    },
+    {
+      "title": "India: Renewed Ethnic Violence in Manipur",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/09/03/india-renewed-ethnic-violence-in-manipur",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "Beyond the Valley: Naga-Kuki tensions pile pressure on Manipur’s new government",
+      "publisher": "Newslaundry",
+      "url": "https://www.newslaundry.com/2026/04/23/beyond-the-valley-naga-kuki-tensions-pile-pressure-on-manipurs-new-government",
+      "date": "2026-04-23"
+    },
+    {
+      "title": "Church-led Naga-Kuki peace talks resume, but outcome hinges on armed groups’ will",
+      "publisher": "The Federal",
+      "url": "https://thefederal.com/category/states/north-east/manipur/church-led-naga-kuki-peace-talks-resume-but-outcome-hinges-on-armed-groups-will-264074",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Manipur: Kuki, Naga leaders call for Christmas truce, agree to further peace talks",
+      "publisher": "Northeast Now",
+      "url": "https://nenow.in/north-east-news/manipur/manipur-kuki-naga-leaders-call-for-christmas-truce-agree-to-further-peace-talks.html",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Manipur conflict (2023–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Manipur_conflict_(2023%E2%80%93present)",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Arambai Tenggol",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Arambai_Tenggol",
+      "date": null
+    },
+    {
+      "title": "Kuki-Zo Council",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kuki-Zo_Council",
+      "date": null
+    },
+    {
+      "title": "Kuki National Organisation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kuki_National_Organisation",
+      "date": null
+    },
+    {
+      "title": "National Socialist Council of Nagalim",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Socialist_Council_of_Nagalim",
+      "date": null
+    },
+    {
+      "title": "Leaders trying to sabotage peace process: NSCN-IM on Naga conflict",
+      "publisher": "Deccan Herald",
+      "url": "https://www.deccanherald.com/amp/story/india/nagaland/leaders-trying-to-sabotage-peace-process-nscn-im-on-naga-conflict-4097689",
+      "date": "2026-08-03"
+    },
+    {
+      "title": "Nagaland CM Sees Renewed Hope for Naga Peace Talks",
+      "publisher": "GKToday",
+      "url": "https://www.gktoday.in/nagaland-cm-sees-renewed-hope-for-naga-peace-talks/",
+      "date": null
+    },
+    {
+      "title": "Naxalite–Maoist insurgency",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Naxalite%E2%80%93Maoist_insurgency",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Top Maoist leader Misir Besra arrested in Jharkhand with Rs 2.2 crore bounty",
+      "publisher": "Telangana Today",
+      "url": "https://telanganatoday.com/top-maoist-leader-misir-besra-arrested-in-jharkhand-with-rs-2-2-crore-bounty",
+      "date": "2026-07-29"
+    },
+    {
+      "title": "Caste-related violence in India",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Caste-related_violence_in_India",
+      "date": null
+    },
+    {
+      "title": "Reservation in India",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Reservation_in_India",
+      "date": null
+    },
+    {
+      "title": "2027 census of India",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2027_census_of_India",
+      "date": null
+    },
+    {
+      "title": "Delimitation explained: Why southern states are fighting against it",
+      "publisher": "The Siasat Daily",
+      "url": "https://www.siasat.com/delimitation-explained-why-southern-states-are-fighting-against-it-3454763/amp/",
+      "date": "2026-04-17"
+    },
+    {
+      "title": "Anti-Hindi agitations of Tamil Nadu",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Anti-Hindi_agitations_of_Tamil_Nadu",
+      "date": null
+    },
+    {
+      "title": "AAP holds slight edge ahead of Punjab Assembly polls; People’s Pulse survey predicts close multi-cornered contest",
+      "publisher": "The South First",
+      "url": "https://thesouthfirst.com/beyond-south/aap-holds-slight-edge-ahead-of-punjab-assembly-polls-peoples-pulse-survey-predicts-close-multi-cornered-contest/",
+      "date": "2026-08-06"
+    },
+    {
+      "title": "Akali Dal (Waris Punjab De)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Akali_Dal_(Waris_Punjab_De)",
+      "date": null
+    },
+    {
+      "title": "Khalistan movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Khalistan_movement",
+      "date": null
+    },
+    {
+      "title": "Federal government lists Bishnoi Gang as terrorist entity",
+      "publisher": "CBC News",
+      "url": "https://www.cbc.ca/lite/story/1.7646153",
+      "date": "2025-09-29"
+    },
+    {
+      "title": "UP Election 2027: How a 2% voter swing could change the political fortunes of BJP and SP",
+      "publisher": "Business Today",
+      "url": "https://www.businesstoday.in/india/story/up-election-2027-how-a-2-voter-swing-could-change-the-political-fortunes-of-bjp-and-sp-573550-2026-12-16",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "India-China border face-offs test Modi six years after deadly clash",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/10/27/india-china-border-face-offs-test-modi-six-years-after-deadly-clash",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "'Will die fighting’: Tribals in Indian border state protest Modi’s dam plan",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/1/will-die-fighting-tribals-in-indian-border-state-protest-modis-dam-plan",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Bangladesh–India relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bangladesh%E2%80%93India_relations",
+      "date": null
+    },
+    {
+      "title": "Sharing of Ganges Waters",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sharing_of_Ganges_Waters",
+      "date": null
+    },
+    {
+      "title": "IMF Executive Board Concludes 2025 Article IV Consultation with India",
+      "publisher": "International Monetary Fund",
+      "url": "https://www.imf.org/en/news/articles/2025/11/24/pr-25392-india-imf-executive-board-concludes-2025-article-iv-consultation",
+      "date": "2025-11-24"
+    },
+    {
+      "title": "IMF Turns More Optimistic on India, Raises FY27 Growth Forecast from 6.4% to 7%",
+      "publisher": "Oneindia",
+      "url": "https://www.oneindia.com/business/imf-turns-more-optimistic-on-india-raises-fy27-growth-forecast-from-6-4-to-7-8233491.html",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "India",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/India",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Amaravati",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Amaravati",
+      "date": null
+    },
+    {
+      "title": "India upbeat about first Olympic Games after 'very good’ 2036 presentation",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/sports/2026/11/27/india-upbeat-about-first-olympics-after-very-good-2036-presentation",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Entire High Speed Rail corridor connecting Ahmedabad & Mumbai will be completed by end of 2029: Railways Minister",
+      "publisher": "Akashvani News",
+      "url": "https://newsonair.gov.in/entire-high-speed-rail-corridor-connecting-ahmedabad-mumbai-will-be-completed-by-the-end-of-2029-railways-minister-ashwini-vaishnaw/",
+      "date": "2026-07-04"
+    },
+    {
+      "title": "When will Indians fly to space? ISRO’s Gaganyaan mission may face another launch delay",
+      "publisher": "Business Today",
+      "url": "https://www.businesstoday.in/science/story/when-will-indians-fly-to-space-isros-gaganyaan-mission-may-face-another-launch-delay-568958-2026-11-23",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "ISRO",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/ISRO",
+      "date": null
+    },
+    {
+      "title": "Prototype Fast Breeder Reactor at Kalpakkam, Tamil Nadu attains First Criticality",
+      "publisher": "Department of Atomic Energy, Government of India",
+      "url": "https://dae.gov.in/prototype-fast-breeder-reactor-at-kalpakkam-tamil-nadu-attains-first-criticality",
+      "date": null
+    },
+    {
+      "title": "Groundwater extraction drops in Punjab as canal irrigation expands: Report",
+      "publisher": "The Tribune",
+      "url": "https://www.tribuneindia.com/news/punjab/groundwater-extraction-drops-in-punjab-as-canal-irrigation-expands-report/",
+      "date": "2026-06-22"
+    },
+    {
+      "title": "Yamuna",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yamuna",
+      "date": null
+    },
+    {
+      "title": "Asiatic lion",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Asiatic_lion",
+      "date": null
+    },
+    {
+      "title": "India national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/India_national_football_team",
+      "date": null
+    },
+    {
+      "title": "Gangotri Glacier",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gangotri_Glacier",
+      "date": null
+    },
+    {
+      "title": "Sundarbans",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sundarbans",
+      "date": null
+    },
+    {
+      "title": "Ghoramara Island",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ghoramara_Island",
+      "date": null
+    },
+    {
+      "title": "Darjeeling tea",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Darjeeling_tea",
+      "date": null
+    },
+    {
+      "title": "Great Andamanese languages",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Great_Andamanese_languages",
+      "date": null
+    },
+    {
+      "title": "Kaveri River water dispute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kaveri_River_water_dispute",
+      "date": null
+    },
+    {
+      "title": "Proposed states and union territories of India",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Proposed_states_and_union_territories_of_India",
+      "date": null
+    },
+    {
+      "title": "Fatalities in Jammu and Kashmir, by year",
+      "publisher": "South Asia Terrorism Portal, Institute for Conflict Management",
+      "url": "https://www.satp.org/datasheet-terrorist-attack/fatalities/india-jammukashmir",
+      "date": null
+    },
+    {
+      "title": "Fatalities in Manipur, by year",
+      "publisher": "South Asia Terrorism Portal, Institute for Conflict Management",
+      "url": "https://www.satp.org/datasheet-terrorist-attack/fatalities/india-insurgencynortheast-manipur",
+      "date": null
+    },
+    {
+      "title": "Fatalities in the Maoist insurgency, by year",
+      "publisher": "South Asia Terrorism Portal, Institute for Conflict Management",
+      "url": "https://www.satp.org/datasheet-terrorist-attack/fatalities/india-maoistinsurgency",
+      "date": null
+    },
+    {
+      "title": "UGC Equity Regulations, 2026",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/UGC_Equity_Regulations,_2026",
+      "date": null
+    },
+    {
+      "title": "2026 anti-CEC protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_anti-CEC_protests",
+      "date": null
+    },
+    {
+      "title": "Uniform Civil Code",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uniform_Civil_Code",
+      "date": null
+    },
+    {
+      "title": "2025 Delhi Red Fort blast",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Delhi_Red_Fort_blast",
+      "date": null
+    },
+    {
+      "title": "Manipur: CoTU sets January 7 deadline for govt over Kangpokpi ambush, missing villager",
+      "publisher": "Northeast Now",
+      "url": "https://nenow.in/north-east-news/manipur/manipur-cotu-sets-january-7-deadline-for-govt-over-kangpokpi-ambush-missing-villager.html",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Manipur: COCOMI slams Kuki-Zo narrative at Delhi march; warns of fresh unrest",
+      "publisher": "Northeast Now",
+      "url": "https://nenow.in/north-east-news/manipur/manipur-cocomi-slams-kuki-zo-narrative-at-delhi-march-warns-of-fresh-unrest.html",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Coordinating Committee on Manipur Integrity",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Coordinating_Committee_on_Manipur_Integrity",
+      "date": null
+    },
+    {
+      "title": "Aam Aadmi Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aam_Aadmi_Party",
+      "date": null
+    },
+    {
+      "title": "2026 Trinamool Congress split",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Trinamool_Congress_split",
+      "date": null
+    },
+    {
+      "title": "Waqf (Amendment) Act, 2025",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Waqf_(Amendment)_Act,_2025",
+      "date": null
+    },
+    {
+      "title": "Lashkar-e-Taiba",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lashkar-e-Taiba",
+      "date": null
+    },
+    {
+      "title": "World Report 2026: India",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2026/country-chapters/india",
+      "date": null
+    },
+    {
+      "title": "2026 Tamil Nadu Legislative Assembly election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Tamil_Nadu_Legislative_Assembly_election",
+      "date": null
+    },
+    {
+      "title": "2027 Uttar Pradesh Legislative Assembly election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2027_Uttar_Pradesh_Legislative_Assembly_election",
+      "date": null
+    },
+    {
+      "title": "Why the delimitation exercise will face stiff resistance in Jharkhand",
+      "publisher": "Scroll.in",
+      "url": "https://scroll.in/article/1097862/why-the-delimitation-exercise-will-face-stiff-resistance-in-jharkhand",
+      "date": null
+    },
+    {
+      "title": "Lohachara Island",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lohachara_Island",
+      "date": null
+    },
+    {
+      "title": "Ladakh protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ladakh_protests",
+      "date": null
+    },
+    {
+      "title": "Delimitation Commission of India",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Delimitation_Commission_of_India",
+      "date": null
+    },
+    {
+      "title": "National Democratic Alliance",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Democratic_Alliance",
+      "date": null
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Telugu Desam: it was said to hold seats the coalition needs for its majority. Without its 16 seats the alliance still had 277 of 543 in 2024, and 20 Trinamool members have backed the government since June 2026.",
+      "Kashmir: rung lowered from 4 to 3. The South Asia Terrorism Portal counts 32 deaths in 2026, against 92 in 2025. That the armed groups are run from Pakistan is now given as India’s account, and the Delhi car bomb of November 2025 added.",
+      "Caste: rung raised from 1 to 2, after the national protests of January 2026 over university rules, which the file had missed; the deadly Jat protests of 2016 added. “Half of public jobs” limited to central posts, with the tenth for poorer applicants added. The first side is named for what it asks, since Congress is not a caste party.",
+      "Manipur: the only Meitei organisation listed was an armed militia. Added COCOMI, the civic umbrella. The Christmas truce asked for in November did not hold: three villagers were shot on 19 December. Share up from 0.17 to 0.20.",
+      "Arambai Tenggol: “its senior leaders were free in 2025” removed; a Meitei militia chief was arrested that June.",
+      "Added the Aam Aadmi Party, which governs Punjab and was missing.",
+      "Seats law: the states’ shares are frozen until 2051, not “for now”; trigger rewritten. Ladakh’s demand for statehood and the four deaths in Leh added.",
+      "Congress: its alliance cracked, it did not split. Trinamool, TVK, the Samajwadi Party and the Muslim Law Board brought up to date and dated.",
+      "West Bengal, May 2026: “shops and street signs with Muslim names were attacked” replaced by the incidents the source reports, as reports. The common civil codes of five states added.",
+      "Autumn protests against the head of the Election Commission added, with the closing of central Delhi on 10 October.",
+      "Summary: the last sentence used one side’s wording for the religious quarrel; both are now given.",
+      "Dates: NSCN-IM 1988 (was 1980), Lashkar 1986 (was 1987).",
+      "Threads: Darjeeling made 9 million kilograms in the late 2010s (“7 million in 2021” had no source); Gangotri 19 then 34 metres a year; the crewed space flight has no date, only its test flight; Lohachara, the Yamuna and Akajeru reworded to what the pages say.",
+      "Shares: religious quarrel 0.34 to 0.32, Kashmir 0.18 to 0.17, Maoists 0.07 to 0.05, street 0.09 to 0.11. Chances: women’s third 0.70 to 0.80 now that it is law, bullet train 0.75 to 0.80, Ganges and Teesta 0.45 to 0.35, Sundarbans 0.45 to 0.35, Moon 0.40 to 0.35, football 0.35 to 0.30, thorium 0.30 to 0.25, courts 0.25 to 0.20.",
+      "Economy: “over 70 per cent” of drug ingredients from China had no source; the figure is gone."
+    ],
+    "unconfirmed": [
+      "Web search was not available for this check (its shared limit was reached). Events of 2026 were followed through the cited pages, the pages they link to and Wikipedia, so something may be missing.",
+      "Tamil Nadu’s and Karnataka’s official reaction to the seats law of December, any step on Kashmir’s statehood late in 2026, and what the Muslim Law Board did in 2026: nothing found.",
+      "Whether the truce with the Kuki-Zo armed groups was renewed after 3 September 2026, the end date a Kuki body gives. The 19 December shooting: a tribal committee blames the NSCN-IM; police have not identified anyone.",
+      "Human Rights Watch does not name the Meitei group whose chief was arrested in June 2025. The Wikipedia page on Arambai Tenggol is flagged there as partly written by a language model; its 60,000 volunteers are its own claim.",
+      "The Maoist deaths of 2026: 83 in the South Asia Terrorism Portal, 47 on Wikipedia. The 350 fighters are a government estimate.",
+      "The page of The Wire shows only its title to a reader without a browser; the title carries the figure used.",
+      "The checker’s link test does not come out clean: it opens all 94 pages at once and dozens time out. Opened one at a time on 23 December 2026, all answered except the IMF page (52), which refuses robots but opens in a reader; it supports the debt figure.",
+      "Where each party is strongest, and the poorer districts of Delhi as a base of the Aam Aadmi Party, are from general knowledge.",
+      "Weights, arms, shares, playbooks, tilt and chances are judgements."
+    ]
+  }
+}

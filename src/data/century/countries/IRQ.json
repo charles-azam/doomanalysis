@@ -1,0 +1,2563 @@
+{
+  "iso3": "IRQ",
+  "name": "Iraq",
+  "asOf": "2026-12-23",
+  "summary": "Iraq has voted regularly since 2005 and shares its ministries among Shia, Sunni and Kurdish parties, several of which keep their own armed men. In 2026 a war next door closed the strait that carries its oil, factions close to Iran were bombed from the air, and the last US troops left. A new prime minister, a banker without a party, is trying to bring every weapon, border post and oil well under Baghdad. In December Kata’ib Hezbollah gave up its closed town of Jurf al-Sakhar, though not its claim to bear arms, and the Kurds were still bargaining. He pays 15 million people from a treasury whose monthly oil income fell from 6.8 billion dollars in February to about 2.3 billion in May and June.",
+  "government": {
+    "system": "Federal parliamentary republic",
+    "since": 2005,
+    "lastElection": 2025,
+    "nextElection": 2029,
+    "everyYears": 4,
+    "rules": "IRQ:government"
+  },
+  "blocs": [
+    {
+      "actor": "IRQ:rdc",
+      "share": 0.14,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "IRQ:taqaddum",
+      "share": 0.109,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "IRQ:state-of-law",
+      "share": 0.088,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "IRQ:asaib",
+      "share": 0.082,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "IRQ:kdp",
+      "share": 0.079,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "IRQ:badr",
+      "share": 0.055,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "IRQ:state-forces",
+      "share": 0.055,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "IRQ:puk",
+      "share": 0.055,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "IRQ:basra",
+      "share": 0.018,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "IRQ:turkmen-front",
+      "share": 0.006,
+      "year": 2025,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "IRQ:government",
+      "name": "Federal government and Office of the Prime Minister",
+      "short": "Federal government",
+      "kind": "institution",
+      "base": "The whole state from Baghdad; ministries are shared out among Shia, Sunni, Kurdish and Turkmen parties",
+      "aim": "Bring weapons, borders, crossings and oil sales under federal command, and keep salaries paid",
+      "status": "Led since 14 May 2026 by Ali al-Zaidi, a banker with no party, chosen by the Coordination Framework after Washington rejected Nouri al-Maliki. He took charge of the intelligence service in October, and an anti-corruption campaign has put dozens of senior figures of all camps under arrest.",
+      "since": 2005,
+      "weight": 9,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        2,
+        13,
+        5,
+        64
+      ]
+    },
+    {
+      "id": "IRQ:army",
+      "name": "Iraqi Army, Counter-Terrorism Service and Federal Police",
+      "short": "Army and federal forces",
+      "kind": "army",
+      "base": "National forces under the prime minister as commander-in-chief; the defence ministry goes to a Sunni party, the interior ministry to a Shia one",
+      "aim": "Hold the whole territory, including the Kurdish borders and the factions’ enclaves, without splitting along party lines",
+      "status": "The last US troops left on 30 September 2026. In December the 9th Armoured Division was sent towards Jurf al-Sakhar while federal forces closed its entrances, and Baghdad asked for the army to lead a joint command on the borders of the Kurdistan Region.",
+      "since": 1921,
+      "weight": 7,
+      "arms": 5,
+      "size": null,
+      "sources": [
+        43,
+        1,
+        6,
+        58
+      ]
+    },
+    {
+      "id": "IRQ:judiciary",
+      "name": "Supreme Judicial Council and Federal Supreme Court",
+      "short": "Top courts",
+      "kind": "institution",
+      "base": "The federal courts; the president of the judicial council also chairs talks between parties",
+      "aim": "Be the arbiter of the federal order and of who may form a government",
+      "status": "The council’s president helped settle on Zaidi in April 2026 and hosted the Baghdad–Erbil talks in December. In November the Supreme Court upheld federal control of all borders.",
+      "since": 2005,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        2,
+        8,
+        1
+      ]
+    },
+    {
+      "id": "IRQ:framework",
+      "name": "Coordination Framework",
+      "short": "Coordination Framework",
+      "kind": "party",
+      "base": "Alliance of most Shia parties, several of them with armed wings; does not include Sadr’s movement",
+      "aim": "Keep the premiership and the largest share of ministries inside the alliance",
+      "status": "Declared itself the largest bloc after the November 2025 election and named the prime minister in April 2026. Divided over how far to press the armed factions.",
+      "since": 2021,
+      "weight": 9,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        0,
+        2,
+        5
+      ]
+    },
+    {
+      "id": "IRQ:rdc",
+      "name": "Reconstruction and Development Coalition",
+      "short": "Reconstruction Coalition",
+      "kind": "party",
+      "base": "Voters of former prime minister Mohammed Shia al-Sudani, first in Baghdad and in most provinces of the centre and south",
+      "aim": "Return its leader’s record of public works to power, within the Framework",
+      "status": "Won the most seats in 2025 but gave up the premiership in the Framework’s bargain.",
+      "since": 2025,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 46,
+        "unit": "seats of 329",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "IRQ:state-of-law",
+      "name": "State of Law Coalition",
+      "short": "State of Law",
+      "kind": "party",
+      "base": "Shia voters of the Dawa tradition and part of the civil service",
+      "aim": "Hold the interior ministry and a veto inside the Framework",
+      "status": "Its leader, former prime minister Nouri al-Maliki, was the Framework’s first choice in January 2026 until the US president objected. His son-in-law became interior minister in October.",
+      "since": 2009,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 29,
+        "unit": "seats of 329",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        0,
+        13,
+        2
+      ]
+    },
+    {
+      "id": "IRQ:asaib",
+      "name": "Asa’ib Ahl al-Haq and its Sadiqoun bloc",
+      "short": "Asa’ib Ahl al-Haq",
+      "kind": "armed group",
+      "base": "Broke away from Sadr’s movement between 2004 and 2006; strong in Baghdad and the south, with brigades in the Popular Mobilization Forces",
+      "aim": "Turn an armed movement into a party of government without losing its network",
+      "status": "Offered in June 2026 to place its weapons under the state, and holds a deputy premiership since October. On the US list of terrorist organisations.",
+      "since": 2006,
+      "weight": 6,
+      "arms": 2,
+      "size": {
+        "value": 27,
+        "unit": "seats of 329",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        39,
+        13,
+        0
+      ]
+    },
+    {
+      "id": "IRQ:badr",
+      "name": "Badr Organization",
+      "short": "Badr",
+      "kind": "party",
+      "base": "Shia parties and brigades formed in exile in Iran, strong in Diyala and the security services",
+      "aim": "Keep the Popular Mobilization Forces inside the state and out of a war among Shia groups",
+      "status": "Its leader was a party to the December 2026 deal on Jurf al-Sakhar, according to coalition sources quoted by Alhurra, and said there would be no fighting.",
+      "since": 1982,
+      "weight": 5,
+      "arms": 2,
+      "size": {
+        "value": 18,
+        "unit": "seats of 329",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        0,
+        6,
+        36
+      ]
+    },
+    {
+      "id": "IRQ:state-forces",
+      "name": "Alliance of Nation State Forces (Hikma and Victory)",
+      "short": "Nation State Forces",
+      "kind": "party",
+      "base": "Shia voters who want a party without a militia, in Baghdad and the south",
+      "aim": "Hold the middle of the Coordination Framework, between the state and the factions",
+      "status": "One of the few members of the Framework without an armed wing. Won as many seats as Badr in 2025, and its Hikma movement holds the youth ministry.",
+      "since": 2021,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 18,
+        "unit": "seats of 329",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        0,
+        62,
+        13
+      ]
+    },
+    {
+      "id": "IRQ:pmf",
+      "name": "Popular Mobilization Commission (Hashd al-Shaabi)",
+      "short": "PMF",
+      "kind": "armed group",
+      "base": "State-paid umbrella of about 67 mainly Shia factions, with some Sunni, Turkmen, Christian and Yazidi units",
+      "aim": "Secure a law, ranks and pensions of its own beside the army",
+      "status": "About 238,000 members on a public budget of 3.6 billion dollars. Lost more than 100 members to US and Israeli strikes in the spring of 2026 and at least 20 to US–Saudi strikes in July. A bill on its ranks and pensions, withdrawn in 2025, is due back in parliament in January.",
+      "since": 2014,
+      "weight": 7,
+      "arms": 4,
+      "size": {
+        "value": 238000,
+        "unit": "members",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        38,
+        3,
+        41,
+        42,
+        63
+      ]
+    },
+    {
+      "id": "IRQ:kataib",
+      "name": "Kata’ib Hezbollah",
+      "short": "Kata’ib Hezbollah",
+      "kind": "armed group",
+      "base": "Close to Iran’s Quds Force; held Jurf al-Sakhar south of Baghdad from 2014 to December 2026 and staffed three PMF brigades",
+      "aim": "Keep its arsenal until it has guarantees that US forces will not return, Turkish troops have left and the Peshmerga is dissolved",
+      "status": "Its three brigades were dissolved on 15 December 2026, and by the government’s account its men left Jurf al-Sakhar within days. Its leader rejects handing over weapons and still calls the town a sanctuary. A drone killed one of its commanders and three Iranians on 21 December; US officials told Axios that it was theirs.",
+      "since": 2003,
+      "weight": 6,
+      "arms": 3,
+      "size": {
+        "value": 4000,
+        "unit": "men moved to other PMF brigades, according to the government",
+        "year": 2026,
+        "source": 56
+      },
+      "sources": [
+        37,
+        7,
+        14,
+        56,
+        57
+      ]
+    },
+    {
+      "id": "IRQ:nujaba",
+      "name": "Harakat al-Nujaba and other groups of the Islamic Resistance in Iraq",
+      "short": "Nujaba and allies",
+      "kind": "armed group",
+      "base": "Smaller factions aligned with Iran that claim attacks on US targets under a common label",
+      "aim": "Attack US and Israeli interests and refuse disarmament on Washington’s timetable",
+      "status": "Nujaba refused to disarm in the autumn of 2026; a commander arrested in August was released a day later. Kata’ib Sayyid al-Shuhada has both refused and, in October, promised to comply.",
+      "since": 2013,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        3,
+        14,
+        2
+      ]
+    },
+    {
+      "id": "IRQ:sadr",
+      "name": "Patriotic Shiite Movement (Sadrists)",
+      "short": "Sadr’s movement",
+      "kind": "movement",
+      "base": "Poorer Shia districts, above all Sadr City in Baghdad, and the southern provinces",
+      "aim": "Break the Framework’s hold on the state, from the street rather than from parliament",
+      "status": "Boycotted the 2025 election. Filled Tahrir Square on 4 December 2026 for a prayer against corruption; its armed wing, the Peace Brigades, is being folded into state forces.",
+      "since": 2003,
+      "weight": 7,
+      "arms": 2,
+      "size": {
+        "value": 73,
+        "unit": "seats won in 2021, given up in 2022",
+        "year": 2021,
+        "source": 35
+      },
+      "sources": [
+        12,
+        35,
+        2,
+        14
+      ]
+    },
+    {
+      "id": "IRQ:najaf",
+      "name": "Shia religious authority of Najaf",
+      "short": "Najaf",
+      "kind": "religious body",
+      "base": "Shia believers in Iraq and abroad who follow the senior clergy of Najaf",
+      "aim": "Keep clerics out of office, foreign states out of Iraq and weapons in the hands of the state",
+      "status": "Its 2014 call to arms filled the ranks of what became the PMF; since then its representatives have repeatedly asked for a state monopoly on weapons.",
+      "since": null,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        38,
+        14
+      ]
+    },
+    {
+      "id": "IRQ:taqaddum",
+      "name": "Progress Party (Taqaddum)",
+      "short": "Taqaddum",
+      "kind": "party",
+      "base": "Sunni voters, first of all in Anbar",
+      "aim": "Be the first Sunni party and hold the posts reserved by custom for Sunni politicians",
+      "status": "Largest Sunni party with 36 seats counting allied lists; belongs to the National Political Council.",
+      "since": 2019,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 36,
+        "unit": "seats of 329, allied lists included",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        0,
+        29
+      ]
+    },
+    {
+      "id": "IRQ:npc",
+      "name": "National Political Council",
+      "short": "Sunni council",
+      "kind": "party",
+      "base": "Five Sunni party groups from Anbar, Nineveh, Salah al-Din, Diyala and Baghdad",
+      "aim": "Negotiate as one bloc for posts, the return of the displaced, an amnesty and news of the disappeared",
+      "status": "Formed in November 2025 on the model of the Shia alliance; its members hold ministries, including defence, but compete with each other.",
+      "since": 2025,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 65,
+        "unit": "seats, at least",
+        "year": 2025,
+        "source": 29
+      },
+      "sources": [
+        29,
+        30,
+        13
+      ]
+    },
+    {
+      "id": "IRQ:islamic-state",
+      "name": "Islamic State",
+      "short": "Islamic State",
+      "kind": "armed group",
+      "base": "Clandestine cells in the desert and hills of the north and west; claims to speak for Sunni Muslims, whose parties and clergy reject it",
+      "aim": "Rebuild a caliphate; for now, survive, recruit and free its prisoners",
+      "status": "At its weakest in Iraq, with a few hundred fighters at most, according to the UN in July 2026. Killed a policeman near Hawija in October. More than 5,700 detainees were moved from Syria to Iraqi prisons.",
+      "since": 2006,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        15,
+        16,
+        1,
+        36
+      ]
+    },
+    {
+      "id": "IRQ:krg",
+      "name": "Kurdistan Regional Government and its Peshmerga",
+      "short": "Kurdistan government",
+      "kind": "regional government",
+      "base": "The three-province federal region in the north; the Peshmerga ministry announced in September 2026 that the parties’ units were unified, though loyalties remain partisan",
+      "aim": "Keep its own borders, forces, budget and oil within a federal Iraq",
+      "status": "In place since the 2024 regional election only as an outgoing cabinet, which the PUK said in November 2026 that it was leaving. In December it was negotiating with Baghdad over oil, salaries and a joint border command.",
+      "since": 1992,
+      "weight": 7,
+      "arms": 4,
+      "size": {
+        "value": 138000,
+        "unit": "Peshmerga, planned strength",
+        "year": 2026,
+        "source": 40
+      },
+      "sources": [
+        40,
+        8,
+        11,
+        58
+      ]
+    },
+    {
+      "id": "IRQ:kdp",
+      "name": "Kurdistan Democratic Party",
+      "short": "KDP",
+      "kind": "party",
+      "base": "Erbil and Dohuk",
+      "aim": "Lead the regional government in proportion to its 39 seats and defend the region’s powers against Baghdad",
+      "status": "Reconvened the regional parliament on 4 November 2026 with 51 members present and without the PUK. Since 22 December it negotiates with Baghdad in one team with the PUK.",
+      "since": 1946,
+      "weight": 7,
+      "arms": 3,
+      "size": {
+        "value": 26,
+        "unit": "seats of 329 in the federal parliament",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        10,
+        11,
+        0,
+        59
+      ]
+    },
+    {
+      "id": "IRQ:puk",
+      "name": "Patriotic Union of Kurdistan",
+      "short": "PUK",
+      "kind": "party",
+      "base": "Sulaymaniyah, Halabja and part of Kirkuk",
+      "aim": "Share power in the region half and half, as agreed in 2006, and keep the federal presidency",
+      "status": "Announced that it was leaving the regional government in November 2026 and threatened one of its own in Sulaymaniyah, then joined the KDP in one team against Baghdad’s terms. Its Nizar Amedi is president of Iraq.",
+      "since": 1975,
+      "weight": 6,
+      "arms": 3,
+      "size": {
+        "value": 18,
+        "unit": "seats of 329, allied lists included",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        10,
+        11,
+        1,
+        0,
+        59
+      ]
+    },
+    {
+      "id": "IRQ:turkmen-front",
+      "name": "Iraqi Turkmen Front",
+      "short": "Turkmen Front",
+      "kind": "party",
+      "base": "Turkmen voters in Kirkuk, Tal Afar and Tuz Khurmatu",
+      "aim": "A guaranteed share of power in Kirkuk and no annexation of the province by the Kurdistan Region",
+      "status": "Gave Kirkuk its first Turkmen governor in about a century in April 2026; he became a federal minister in October.",
+      "since": 1995,
+      "weight": 2,
+      "arms": 1,
+      "size": {
+        "value": 2,
+        "unit": "seats of 329",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        17,
+        18,
+        0
+      ]
+    },
+    {
+      "id": "IRQ:kirkuk-arabs",
+      "name": "Arab parties of the Kirkuk provincial council",
+      "short": "Kirkuk Arab parties",
+      "kind": "party",
+      "base": "Arab voters of Kirkuk and Hawija",
+      "aim": "Take the governorship when the rotation reaches them and keep Kirkuk under Baghdad",
+      "status": "Hold six of 16 council seats. The Turkmen turn was to end in January 2027, and theirs to follow until the provincial elections expected that year.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 6,
+        "unit": "seats of 16 on the provincial council",
+        "year": 2026,
+        "source": 17
+      },
+      "sources": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "IRQ:basra",
+      "name": "Basra provincial council and Tasmim Alliance",
+      "short": "Basra council",
+      "kind": "regional government",
+      "base": "The province that ships most of Iraq’s oil",
+      "aim": "A larger share of the oil money, by turning Basra into a federal region if necessary",
+      "status": "In December 2025 the electoral commission issued the forms for a petition and council members began to sign a request to Baghdad. No date for a referendum exists.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 6,
+        "unit": "seats of 329, all in Basra",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        27,
+        28,
+        0
+      ]
+    },
+    {
+      "id": "IRQ:october",
+      "name": "October protest movement (Tishreen) and electricity protesters",
+      "short": "October movement",
+      "kind": "movement",
+      "base": "Young people and job seekers in Baghdad and the south, without a central leadership",
+      "aim": "An end to government by party quotas, and power, water and work",
+      "status": "Brought down a government in 2019 at the cost of at least 600 lives; now scattered. In the summer of 2026 people in six provinces protested against power cuts.",
+      "since": 2019,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        33,
+        26
+      ]
+    },
+    {
+      "id": "IRQ:ybs",
+      "name": "Sinjar Resistance Units (YBS)",
+      "short": "YBS",
+      "kind": "armed group",
+      "base": "A Yazidi force on Mount Sinjar, linked to the PKK, that fought the Islamic State there from 2014",
+      "aim": "Local self-defence in a district where the Islamic State killed and enslaved Yazidis",
+      "status": "Declared part of the state’s forces on 26 October 2026, when it began to hand its positions to the army; about 2,000 members were due to disarm first.",
+      "since": 2007,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 2000,
+        "unit": "members due to disarm in the first stage",
+        "year": 2026,
+        "source": 20
+      },
+      "sources": [
+        20,
+        21,
+        66
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "IRQ:weapons",
+      "title": "Who may bear arms: the state, or the factions close to Iran",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The prime minister, the federal forces and those who back a state monopoly",
+          "actors": [
+            "IRQ:government",
+            "IRQ:army",
+            "IRQ:judiciary",
+            "IRQ:sadr",
+            "IRQ:najaf"
+          ]
+        },
+        {
+          "name": "Factions that refuse to disarm",
+          "actors": [
+            "IRQ:kataib",
+            "IRQ:nujaba"
+          ]
+        },
+        {
+          "name": "Factions and commanders who offer to integrate, on terms",
+          "actors": [
+            "IRQ:pmf",
+            "IRQ:asaib",
+            "IRQ:badr"
+          ]
+        }
+      ],
+      "about": "Since 2014 the state has paid the factions that fought the Islamic State without commanding all of them. In 2026 some of them fired on US bases and were blamed for drones sent at Kurdistan and Saudi Arabia, and faction bases were bombed in return. The new prime minister wants every weapon in state hands by 30 June 2027. Several factions offered plans; Kata’ib Hezbollah lost three brigades, its stronghold of Jurf al-Sakhar and, according to a security source, depots full of drones in December without a battle, and says it will not disarm.",
+      "regions": [
+        "Jurf al-Sakhar (Babil)",
+        "Baghdad",
+        "Al-Qa’im and western Anbar",
+        "Diyala",
+        "Maysan",
+        "Basra"
+      ],
+      "since": 2014,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Presses for disarmament and strikes the factions itself, which Baghdad calls a breach of sovereignty",
+          "source": 3
+        },
+        {
+          "who": "Saudi Arabia",
+          "iso3": "SAU",
+          "side": 0,
+          "how": "Presses Baghdad to act; bombed faction bases with US forces in July 2026 after drones hit its oil sites",
+          "source": 41
+        },
+        {
+          "who": "Iran’s Quds Force",
+          "iso3": "IRN",
+          "side": 1,
+          "how": "Long-time sponsor of the factions; its commander came to Baghdad in November 2026 and agreed the terms of the withdrawal from Jurf al-Sakhar, according to sources quoted by Alhurra",
+          "source": 6
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2008,
+          "what": "Iraqi and US forces cracked down on the “Special Groups”; at least 30 Kata’ib Hezbollah members were captured and much of the leadership left for Iran.",
+          "source": 37
+        },
+        {
+          "year": 2016,
+          "what": "Parliament passed a law making the Popular Mobilization Forces part of the state’s forces.",
+          "source": 38
+        },
+        {
+          "year": 2020,
+          "what": "Federal forces raided a Kata’ib Hezbollah base in south Baghdad and detained at least 14 members.",
+          "source": 37
+        },
+        {
+          "year": 2026,
+          "what": "The deadline for disarmament was moved from September 2026 to June 2027; three brigades were dissolved in December.",
+          "source": 5
+        },
+        {
+          "year": 2026,
+          "what": "In December federal forces seized nearly 200 drones, with missiles and warheads, in raids around Baghdad and in the south.",
+          "source": 56
+        }
+      ],
+      "triggers": [
+        "The June 2027 deadline passes with missiles still in the factions’ depots",
+        "An arrest of a senior commander that turns into a siege",
+        "A US or Israeli strike that kills a faction leader in Baghdad",
+        "Unpaid wages for the 238,000 members of the PMF"
+      ],
+      "restraints": [
+        "Najaf’s refusal of a war among Shia Muslims",
+        "All sides draw their pay from the same treasury",
+        "Iran’s wish to keep its network rather than lose it in a battle",
+        "The habit of a last-minute deal, kept at Jurf al-Sakhar"
+      ],
+      "settlement": "Heavy weapons go to army depots, brigades are mixed and renumbered, commanders receive ranks or pensions, and the parties keep their seats.",
+      "rupture": "A raid is met with drones and rockets in and around Baghdad, PMF brigades choose sides and part of the police stays at home.",
+      "share": 0.32,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.2,
+            "repress": 0.2,
+            "settle": 0.1,
+            "arm": 0.05
+          },
+          "high": {
+            "bargain": 0.35,
+            "repress": 0.4,
+            "fight": 0.15,
+            "settle": 0.1
+          },
+          "because": "It set deadlines, moved the main one by nine months, dismissed officials, raided depots and closed off Jurf al-Sakhar, but left room for a deal each time shooting came close."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.2,
+            "protest": 0.1,
+            "arm": 0.4
+          },
+          "high": {
+            "bargain": 0.25,
+            "protest": 0.1,
+            "arm": 0.35,
+            "fight": 0.3
+          },
+          "because": "Kata’ib Hezbollah fought US forces for years and paused when strikes or Tehran required it; it left Jurf al-Sakhar without fighting and still refuses to disarm."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.35,
+            "arm": 0.15
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.15,
+            "split": 0.2,
+            "arm": 0.15,
+            "settle": 0.05
+          },
+          "because": "Asa’ib Ahl al-Haq offered its arms in June 2026 and received a deputy premiership in October; Badr’s leader was a party to the December deal."
+        }
+      ],
+      "sources": [
+        5,
+        6,
+        7,
+        3,
+        14,
+        1,
+        56
+      ]
+    },
+    {
+      "id": "IRQ:shia-house",
+      "title": "Sadr’s movement against the parties of the Coordination Framework",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Sadr’s movement",
+          "actors": [
+            "IRQ:sadr"
+          ]
+        },
+        {
+          "name": "The Coordination Framework",
+          "actors": [
+            "IRQ:framework",
+            "IRQ:state-of-law",
+            "IRQ:asaib",
+            "IRQ:badr",
+            "IRQ:state-forces"
+          ]
+        }
+      ],
+      "about": "Both sides claim the majority of the Shia vote. Sadr’s list came first in 2021 with 73 seats, could not form a government and walked out of parliament in 2022; that August his followers stormed a palace in the Green Zone and a night of fighting left at least 30 dead. He boycotted the 2025 election. In December 2026 he filled Tahrir Square for the anti-corruption drive of a prime minister whose majority belongs to his rivals.",
+      "regions": [
+        "Sadr City (Baghdad)",
+        "Najaf",
+        "Maysan",
+        "Dhi Qar",
+        "Basra"
+      ],
+      "since": 2006,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Iran",
+          "iso3": "IRN",
+          "side": 1,
+          "how": "Long ties of money, training and arms with several member parties",
+          "source": 39
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2007,
+          "what": "More than 50 pilgrims died in fighting in Karbala; Sadr ordered his Mahdi Army to stand down.",
+          "source": 35
+        },
+        {
+          "year": 2008,
+          "what": "During the battle of Basra the movement launched civil disobedience across the country against raids on the Mahdi Army.",
+          "source": 35
+        },
+        {
+          "year": 2019,
+          "what": "In Maysan, protests turned into clashes between Sadr’s Peace Brigades and Asa’ib Ahl al-Haq and Badr; a commander and his brother were killed.",
+          "source": 33
+        },
+        {
+          "year": 2022,
+          "what": "In June all 73 Sadrist deputies resigned, and the Framework took over the formation of the government.",
+          "source": 35
+        },
+        {
+          "year": 2022,
+          "what": "On 29 August Sadr announced that he was leaving politics; his supporters stormed the Republican Palace and fought rival factions until he sent them home the next day. At least 30 people died.",
+          "source": 60
+        }
+      ],
+      "triggers": [
+        "A vote of no confidence in the government that Sadr’s movement supports",
+        "A new election law or an early election that shuts one side out",
+        "Assassinations in Maysan or Basra",
+        "A provincial election in the south in which each side claims fraud"
+      ],
+      "restraints": [
+        "Najaf’s authority over both",
+        "The Peace Brigades’ entry into the state forces",
+        "Sadr’s record of calling his followers home",
+        "Neither side can win Baghdad’s streets without losing its ministries or its following"
+      ],
+      "settlement": "Sadr’s movement returns to parliament under rules both accept, with a share of ministries and governorships in the south.",
+      "rupture": "Crowds occupy the Green Zone, guards of rival parties open fire, and Baghdad and the southern cities divide district by district.",
+      "share": 0.14,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.35,
+            "protest": 0.45,
+            "bargain": 0.2
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.1,
+            "bargain": 0.1,
+            "fight": 0.15,
+            "arm": 0.05
+          },
+          "because": "It has alternated boycotts, mass prayers and occupations of the centre of Baghdad with sudden orders to go home; its militia fought in 2004, 2007 and 2008 and for one night in 2022."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.4,
+            "repress": 0.1
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.15,
+            "repress": 0.25,
+            "arm": 0.1,
+            "fight": 0.1
+          },
+          "because": "It prefers courts, quorums and coalition arithmetic, as in 2022, and leaves force to its member groups."
+        }
+      ],
+      "sources": [
+        12,
+        35,
+        0,
+        33,
+        60
+      ]
+    },
+    {
+      "id": "IRQ:kurdistan-region",
+      "title": "Baghdad and the Kurdistan Region: oil, borders and Kirkuk",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The federal government, the army and the Supreme Court",
+          "actors": [
+            "IRQ:government",
+            "IRQ:army",
+            "IRQ:judiciary",
+            "IRQ:framework"
+          ]
+        },
+        {
+          "name": "The Kurdistan Regional Government and its two main parties",
+          "actors": [
+            "IRQ:krg",
+            "IRQ:kdp",
+            "IRQ:puk"
+          ]
+        },
+        {
+          "name": "Turkmen and Arab parties of Kirkuk",
+          "actors": [
+            "IRQ:turkmen-front",
+            "IRQ:kirkuk-arabs"
+          ]
+        }
+      ],
+      "about": "The 2005 constitution made the north a federal region and left oil, revenue, border posts and the disputed districts to later laws that were never settled. On 24 November 2026 Baghdad ordered its ministries to take over the crossings and the oilfields held by Kurdish forces; Kurds protested in Erbil and Dohuk. Baghdad announced a joint border command on 20 December, after a meeting without the KDP. Two days later the Kurdish parties were still asking for changes, and for 14% of the 2027 budget where the draft gave 12.7%.",
+      "regions": [
+        "Kirkuk",
+        "Erbil",
+        "Dohuk",
+        "Khanaqin (Diyala)",
+        "Tuz Khurmatu",
+        "Makhmur",
+        "Sinjar"
+      ],
+      "since": 1961,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Türkiye",
+          "iso3": "TUR",
+          "side": 2,
+          "how": "Political support for the Turkmen Front, whose leader’s promotion to minister it welcomed",
+          "source": 17
+        },
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Supports the extension of federal authority over borders and oil, and sent an envoy to the December talks",
+          "source": 9
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1974,
+          "what": "A second war between Baghdad and Kurdish forces began; it ended after Iran withdrew its support to the Kurds in 1975.",
+          "source": 43
+        },
+        {
+          "year": 2017,
+          "what": "After an independence referendum, federal forces took Kirkuk and 40% of the land the region then controlled.",
+          "source": 34
+        },
+        {
+          "year": 2026,
+          "what": "Federal forces closed two crossings run by the region, one on the Syrian and one on the Iranian border.",
+          "source": 8
+        }
+      ],
+      "triggers": [
+        "The army moves up to a crossing before the committee has agreed where it stands",
+        "Regional salaries stop again because the budget ties them to the border question",
+        "A disputed vote for governor in Kirkuk in 2027",
+        "Drones on the Khor Mor gas field"
+      ],
+      "restraints": [
+        "The region sells its oil through Baghdad and pays salaries with federal money",
+        "A US envoy and the head of the judiciary at the table",
+        "The memory of October 2017",
+        "The two Kurdish parties are not ready to fight on the same side"
+      ],
+      "settlement": "An oil and gas law with a fixed share of the budget, mixed posts on the borders, and a rotating or shared administration in Kirkuk.",
+      "rupture": "Federal troops and Peshmerga exchange fire around Kirkuk or a border post, and Baghdad cuts salaries, flights and the pipeline.",
+      "share": 0.17,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.15,
+            "repress": 0.2,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.35,
+            "repress": 0.4,
+            "fight": 0.15,
+            "settle": 0.1
+          },
+          "because": "It uses salaries, courts and customs posts first; it sent the army in 2017 when a referendum had been held, and threatened to in November 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.25,
+            "protest": 0.15
+          },
+          "high": {
+            "bargain": 0.45,
+            "protest": 0.25,
+            "arm": 0.15,
+            "fight": 0.1,
+            "split": 0.05
+          },
+          "because": "It held a referendum and lost Kirkuk in 2017; since then it has protested, gone to Baghdad and signed."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.45,
+            "protest": 0.1
+          },
+          "high": {
+            "campaign": 0.35,
+            "protest": 0.35,
+            "bargain": 0.25,
+            "arm": 0.05
+          },
+          "because": "These parties boycotted the Kirkuk council in 2024 or bargained over it, and obtained a rotation of the governorship."
+        }
+      ],
+      "sources": [
+        8,
+        7,
+        9,
+        54,
+        17,
+        18,
+        1,
+        58,
+        59
+      ]
+    },
+    {
+      "id": "IRQ:two-kurdistans",
+      "title": "Erbil and Sulaymaniyah: one Kurdish government or two",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The Kurdistan Democratic Party",
+          "actors": [
+            "IRQ:kdp"
+          ]
+        },
+        {
+          "name": "The Patriotic Union of Kurdistan",
+          "actors": [
+            "IRQ:puk"
+          ]
+        }
+      ],
+      "about": "The two parties fought a civil war in the 1990s and have shared the region since 2006. After the 2024 election gave the KDP 39 seats and the PUK 23, they could not agree on ministries for two years. In November 2026 the KDP opened parliament without its partner; the PUK said it was leaving the government, sued, and promised to answer every appointment in Erbil with one in Sulaymaniyah. The quarrel with Baghdad has since put them back at one table, with the cabinet still unformed.",
+      "regions": [
+        "Erbil",
+        "Sulaymaniyah",
+        "Dohuk",
+        "Halabja",
+        "Kirkuk"
+      ],
+      "since": 1992,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1996,
+          "what": "KDP fighters took Erbil from the PUK with the help of Saddam Hussein’s army; the PUK, allied with Iran, retook Sulaymaniyah that autumn.",
+          "source": 61
+        },
+        {
+          "year": 1998,
+          "what": "The Washington Agreement ended the war and promised shared revenue and power.",
+          "source": 40
+        },
+        {
+          "year": 2018,
+          "what": "The KDP convened parliament without the PUK, which joined the government later.",
+          "source": 10
+        },
+        {
+          "year": 2026,
+          "what": "The PUK announced its withdrawal from the regional government.",
+          "source": 11
+        }
+      ],
+      "triggers": [
+        "The KDP names a cabinet without the PUK",
+        "Baghdad starts paying Sulaymaniyah’s salaries directly",
+        "A dispute over who commands the former units 70 and 80 of the Peshmerga",
+        "Arrests of the rival party’s officials"
+      ],
+      "restraints": [
+        "US pressure for a single partner in the north",
+        "A Peshmerga command declared unified in September 2026",
+        "A common opponent: in December 2026 they agreed to face Baghdad as one team",
+        "Two governments would have less to bargain with in Baghdad"
+      ],
+      "settlement": "A joint cabinet with an agreed split of the interior ministry, the Peshmerga and the oil revenue, and a date for the next election.",
+      "rupture": "Two cabinets, two budgets and two sets of checkpoints, with Baghdad choosing whom to pay.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.5
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.35,
+            "repress": 0.15,
+            "arm": 0.1
+          },
+          "because": "It wins elections and then forms majorities on its own terms, as in 2018 and 2026, while leaving a chair free for the PUK."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.35,
+            "protest": 0.1
+          },
+          "high": {
+            "bargain": 0.35,
+            "protest": 0.2,
+            "split": 0.35,
+            "arm": 0.1
+          },
+          "because": "It boycotts, sues in Baghdad and threatens a government of its own; it returned to the coalition after 2018."
+        }
+      ],
+      "sources": [
+        11,
+        10,
+        40,
+        8,
+        59
+      ]
+    },
+    {
+      "id": "IRQ:sunni-provinces",
+      "title": "Sunni parties and Shia factions: land, prisoners and posts",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Sunni parties of the west and north",
+          "actors": [
+            "IRQ:npc",
+            "IRQ:taqaddum"
+          ]
+        },
+        {
+          "name": "Factions and parties that hold the ground or the files",
+          "actors": [
+            "IRQ:pmf",
+            "IRQ:kataib",
+            "IRQ:badr",
+            "IRQ:framework"
+          ]
+        }
+      ],
+      "about": "Towns retaken from the Islamic State were held for a decade by mainly Shia factions, and many residents could not go home. Sunni parties ask for their return, an amnesty, news of the disappeared and a real share of command. In December 2026 Al-Awja reopened after twelve years, and the government began to register about 6,000 families who want to go back to Jurf al-Sakhar.",
+      "regions": [
+        "Jurf al-Sakhar (Babil)",
+        "Salah al-Din",
+        "Anbar",
+        "Nineveh",
+        "Diyala"
+      ],
+      "since": 2003,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2006,
+          "what": "The bombing of the Al-Askari shrine opened two years of sectarian war; some 4 million people were displaced.",
+          "source": 36
+        },
+        {
+          "year": 2013,
+          "what": "Protests against the Maliki government were followed by an insurgency in Anbar, which the Islamic State took over.",
+          "source": 43
+        },
+        {
+          "year": 2014,
+          "what": "Jurf al-Sakhar was retaken from the Islamic State; most of its residents were kept out.",
+          "source": 31
+        }
+      ],
+      "triggers": [
+        "Security vetting turns the return to Jurf al-Sakhar into a waiting list",
+        "A mass-casualty attack on pilgrims answered with revenge",
+        "Sunni ministers dismissed or tried in a corruption campaign",
+        "A shrine bombed"
+      ],
+      "restraints": [
+        "Sunni parties hold ministries and the speaker’s chair",
+        "The memory of 2006–2008 and of the caliphate on both sides",
+        "The state’s Sunni Endowment held its own mass prayer for the prime minister on the day Sadr filled Tahrir Square",
+        "Provinces that need federal money to rebuild"
+      ],
+      "settlement": "Displaced families home, prisoners’ cases reviewed, local police in the towns and an agreed procedure for the missing.",
+      "rupture": "Returns stop, attacks resume on both communities, and local guards rearm in Anbar, Diyala and the Baghdad belt.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.35,
+            "protest": 0.05
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.2,
+            "protest": 0.25,
+            "split": 0.15
+          },
+          "because": "They have mostly traded votes for posts and quarrelled with each other; the protest camps of 2013 are the exception they do not want to repeat."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.25,
+            "repress": 0.3
+          },
+          "high": {
+            "repress": 0.55,
+            "bargain": 0.2,
+            "arm": 0.15,
+            "fight": 0.1
+          },
+          "because": "Factions kept residents out of retaken towns for up to twelve years, citing security, and gave way in 2026 only to federal orders."
+        }
+      ],
+      "sources": [
+        31,
+        32,
+        29,
+        30,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "IRQ:islamic-state",
+      "title": "What remains of the Islamic State, in the hills and in the prisons",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Federal forces, the PMF and the Peshmerga",
+          "actors": [
+            "IRQ:army",
+            "IRQ:pmf",
+            "IRQ:krg"
+          ]
+        },
+        {
+          "name": "The Islamic State",
+          "actors": [
+            "IRQ:islamic-state"
+          ]
+        }
+      ],
+      "about": "The group that held Mosul in 2014 has a few hundred fighters left in Iraq and can manage only simple attacks; the Uppsala programme has counted 58 deaths in this fighting from January to November 2026. The risk has moved to the prisons, which received more than 5,700 detainees from Syria in 2026, and to the gaps between federal and Kurdish lines. The US-led coalition that fought it closed its last base in September.",
+      "regions": [
+        "Hawija and the Hamrin hills",
+        "Western Anbar",
+        "Diyala",
+        "Nineveh",
+        "Baghdad’s prisons"
+      ],
+      "since": 2006,
+      "rung": 4,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2014,
+          "what": "The Islamic State took Mosul, and a call from Najaf raised the volunteers who became the PMF.",
+          "source": 38
+        },
+        {
+          "year": 2026,
+          "what": "A federal police post near Hawija was attacked; one policeman died and four were wounded.",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "The transfer of detainees from north-east Syria to Iraq began in January.",
+          "source": 1
+        }
+      ],
+      "triggers": [
+        "A mass escape",
+        "Fighting between Baghdad and the factions or the Peshmerga that empties the front line",
+        "A collapse of order in eastern Syria",
+        "Trials without proof that fill the cells with recruits"
+      ],
+      "restraints": [
+        "Local hostility in the provinces it once ruled",
+        "Experienced counter-terrorism units",
+        "Annual income down to about 500,000 dollars",
+        "Camp families brought home from Syria by February 2026"
+      ],
+      "settlement": "No talks are possible with the group; it ends through trials, reintegration of families and police work.",
+      "rupture": "Prisoners escape in large numbers while the security forces are busy with each other, and a town changes hands.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.55,
+            "fight": 0.35,
+            "campaign": 0.1
+          },
+          "high": {
+            "fight": 0.6,
+            "repress": 0.35,
+            "arm": 0.05
+          },
+          "because": "They keep up raids, air strikes and arrests every month, with little coordination across the Kurdish line."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.6,
+            "fight": 0.4
+          },
+          "high": {
+            "fight": 0.7,
+            "arm": 0.3
+          },
+          "because": "It lives on small ambushes when weak and used the disorder of 2013 and 2014 to take cities."
+        }
+      ],
+      "sources": [
+        15,
+        16,
+        1,
+        42,
+        67
+      ]
+    },
+    {
+      "id": "IRQ:street-and-quota",
+      "title": "The street and the oil south against government by party quota",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "October movement and electricity protesters",
+          "actors": [
+            "IRQ:october"
+          ]
+        },
+        {
+          "name": "Basra’s council and Tasmim Alliance",
+          "actors": [
+            "IRQ:basra"
+          ]
+        },
+        {
+          "name": "The governing parties and the security forces",
+          "actors": [
+            "IRQ:government",
+            "IRQ:framework",
+            "IRQ:state-of-law",
+            "IRQ:asaib"
+          ]
+        }
+      ],
+      "about": "Ministries are shared among parties, and the parties fill them with jobs: about 15 million people live on a public salary, pension or allowance. Oil paid for it until the closure of Hormuz cut the monthly income by two thirds in the spring of 2026. Salaries came late, the dinar was devalued, and the grid met about half of summer demand. Protesters ask for services; Basra asks for a region of its own.",
+      "regions": [
+        "Basra",
+        "Dhi Qar",
+        "Wasit",
+        "Diwaniyah",
+        "Baghdad"
+      ],
+      "since": 2011,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "Contaminated water sent 118,000 people in Basra to hospital and set off mass protests.",
+          "source": 22
+        },
+        {
+          "year": 2019,
+          "what": "Protests in Baghdad and the south brought down the prime minister; at least 600 people were killed by January 2020.",
+          "source": 33
+        },
+        {
+          "year": 2026,
+          "what": "In August hundreds of people protesting against power cuts in Wasit were dispersed with water cannon and tear gas, days after marches in six provinces.",
+          "source": 26
+        }
+      ],
+      "triggers": [
+        "Salaries more than a month late",
+        "A total blackout in July",
+        "A budget that cuts the ration card or public jobs",
+        "A protester killed by a party’s guards"
+      ],
+      "restraints": [
+        "Millions of households depend on the same payroll they protest against",
+        "A prime minister who has made the anti-corruption campaign his own",
+        "Fear left by the killings of 2019",
+        "No common leadership"
+      ],
+      "settlement": "Ministries filled by competition, a payroll shrunk by retirement, and provinces that keep a fixed part of what they pump.",
+      "rupture": "Occupied squares and ports, live fire, and an oil province that stops the flow to Baghdad.",
+      "share": 0.12,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "protest": 0.6,
+            "campaign": 0.4
+          },
+          "high": {
+            "protest": 0.85,
+            "campaign": 0.05,
+            "fight": 0.1
+          },
+          "because": "It marches every summer when the power fails, and held squares for months in 2019 without taking up arms."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.4
+          },
+          "high": {
+            "campaign": 0.45,
+            "bargain": 0.35,
+            "protest": 0.2
+          },
+          "because": "It has raised the regional petition in 2008, in 2018 and in 2025, each time over services or money that it said Baghdad withheld, and never yet reached a vote."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.55,
+            "repress": 0.25,
+            "campaign": 0.2
+          },
+          "high": {
+            "repress": 0.55,
+            "bargain": 0.35,
+            "split": 0.1
+          },
+          "because": "Governments answered with jobs, arrests and, in 2019, live fire, and then with a change of prime minister and of the election law."
+        }
+      ],
+      "sources": [
+        23,
+        48,
+        26,
+        25,
+        33,
+        27,
+        28,
+        4,
+        55
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "IRN",
+      "fighter": "IRQ:krg",
+      "about": "Iran and groups close to it made more than 1,000 attacks on the Kurdistan Region in 2026, according to Foreign Policy, and it sponsors factions that Baghdad wants to disarm. The two governments nevertheless set up a joint economic committee the same year.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 11
+    },
+    {
+      "iso3": "SAU",
+      "fighter": "IRQ:kataib",
+      "about": "Riyadh says drones from Iraq struck its oil sites, bombed faction bases with US forces in July 2026 and shut its East–West pipeline after an attack from Maysan in September, for which Baghdad dismissed the local commander.",
+      "rung": 3,
+      "trend": "steady",
+      "source": 1
+    },
+    {
+      "iso3": "KWT",
+      "about": "The sea border beyond marker 162 and navigation in Khor Abdullah. Kuwaiti coast guards killed an Iraqi fisherman in July 2026; leaders met in December and a joint committee is at work.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 19
+    },
+    {
+      "iso3": "TUR",
+      "about": "Turkish bases in the north and the water of the Tigris and Euphrates. Türkiye agreed in September 2026 to hand over Bashiqa step by step as PKK-linked groups leave Sinjar.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 21
+    },
+    {
+      "iso3": "ISR",
+      "fighter": "IRQ:kataib",
+      "about": "No relations. Israel struck factions in 2026 and, according to the New York Times, ran two hidden outposts in the western desert, near which a shepherd and an Iraqi soldier were killed.",
+      "rung": 3,
+      "trend": "steady",
+      "source": 42
+    },
+    {
+      "iso3": "SYR",
+      "fighter": "IRQ:kataib",
+      "about": "Syria warned in 2026 that it might intervene if Baghdad did not stop the factions’ drones. Trade went the other way: a crossing closed since 2011 reopened in April, and Iraq imports gasoline through the port of Baniyas.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 3
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.2,
+    "coup": 0.8,
+    "autocracy": 1.1,
+    "growth": 0.85,
+    "because": "Several armed organisations remain outside full command, and a war is under way next door, which raises the risk above that of countries with a similar past; but the standoffs of 2026 have so far ended without a battle, and every side lives on the same oil budget. Forces are too divided among parties for one of them to seize Baghdad easily. The prime minister now runs intelligence himself, bans applications and leans on the courts, against parties strong enough to stop him. Dependence on oil, one sea route and shrinking rivers holds growth down."
+  },
+  "economy": {
+    "engines": [
+      "Oil: 57.8% of GDP and 95.8% of exports in 2025",
+      "Public salaries, pensions and allowances for about 15 million people",
+      "Pilgrimage to Najaf and Karbala",
+      "Trade and transit towards Türkiye, planned around the port of Grand Faw"
+    ],
+    "weakSpots": [
+      "Nearly all exports pass through the Strait of Hormuz; output fell from 4.1 to 1.5 million barrels a day between February and April 2026",
+      "GDP expected to shrink by 12.4% in 2026 and debt to reach 75.5% of GDP by 2028 without reform",
+      "A grid that meets about half of summer demand and depends on Iranian gas",
+      "Rivers whose flow has fallen by about 40% in four decades",
+      "Youth unemployment of 35.8%"
+    ]
+  },
+  "threads": [
+    {
+      "id": "IRQ:last-rockets",
+      "title": "The factions hand in their heavy weapons",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The last faction handed its rockets to the state and asked for a receipt",
+      "aside": "The deadline had moved so often that the ministry printed the forms without a date.",
+      "earliest": 2028,
+      "latest": 2040,
+      "chance": 0.22,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The government wants all weapons in state hands by 30 June 2027. It seized nearly 200 drones in December 2026; Kata’ib Hezbollah refuses to disarm.",
+      "sources": [
+        6,
+        7,
+        5,
+        56
+      ]
+    },
+    {
+      "id": "IRQ:jurf-return",
+      "title": "Jurf al-Sakhar fills up again",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Jurf al-Sakhar counted as many residents as before it was emptied",
+      "aside": "The school had reopened first, and for a year it was also the clinic, the town hall and the place where one asked after neighbours.",
+      "earliest": 2031,
+      "latest": 2048,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The district had about 89,000 residents at the start of 2014. After twelve years in which they were kept out, registration for the return of some 6,000 families opened in December 2026.",
+      "sources": [
+        31,
+        65
+      ]
+    },
+    {
+      "id": "IRQ:two-cabinets",
+      "title": "Two governments in Kurdistan",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "Erbil and Sulaymaniyah each swore in a government of the same region",
+      "aside": "Both cabinets appointed a minister for unity, and the two are said to have got on well.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.12,
+      "needs": [],
+      "stops": [
+        "settlement"
+      ],
+      "today": "The PUK said in November 2026 that it was leaving the regional government and would match every appointment made in Erbil. In December the two parties agreed to negotiate with Baghdad as one team.",
+      "sources": [
+        10,
+        11,
+        59
+      ]
+    },
+    {
+      "id": "IRQ:dinar-zeros",
+      "title": "The dinar loses its zeros",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The new dinar arrived two zeros shorter",
+      "aside": "Shopkeepers rounded upwards, which the central bank described as arithmetic.",
+      "earliest": 2027,
+      "latest": 2038,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "A plan to cut two zeros from the dinar, first floated in 2003, was revived in August 2026 to bring hoarded cash into the banks.",
+      "sources": [
+        48,
+        24
+      ]
+    },
+    {
+      "id": "IRQ:basra-votes",
+      "title": "Basra votes on becoming a region",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Basra voted on becoming a federal region of its own",
+      "aside": "Both campaigns agreed that Basra produced the oil, and differed only on who had been sent the money.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.12,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In December 2025 the electoral commission issued petition forms and members of the provincial council began to sign a formal request. The law asks for one council member in three or one voter in ten.",
+      "sources": [
+        27,
+        28
+      ]
+    },
+    {
+      "id": "IRQ:prison-break",
+      "title": "A mass escape of Islamic State prisoners",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "Islamic State detainees broke out of a prison near Baghdad",
+      "aside": "The inquiry found that three ministries had each believed another was responsible for the outer gate.",
+      "earliest": 2027,
+      "latest": 2040,
+      "chance": 0.07,
+      "needs": [],
+      "stops": [
+        "livingWell"
+      ],
+      "today": "More than 5,700 detainees were moved from Syria to Iraq in 2026; in March the justice ministry warned that strikes near Baghdad airport endangered the prison that held many of them.",
+      "sources": [
+        16,
+        42,
+        1
+      ]
+    },
+    {
+      "id": "IRQ:marker-162",
+      "title": "A sea border with Kuwait",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Iraq and Kuwait signed a line through the last stretch of sea between them",
+      "aside": "The disputed water begins after marker 162, where the negotiators had by then spent longer than most ships.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "once": "sea border of Iraq and Kuwait",
+      "today": "The border is drawn at sea only as far as marker 162. Iraq filed new coordinates with the UN in early 2026, Kuwait protested, and a joint committee was formed in September.",
+      "sources": [
+        19,
+        1
+      ]
+    },
+    {
+      "id": "IRQ:payroll",
+      "title": "The state can no longer pay everyone",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Baghdad missed two monthly payrolls and closed the public service to new graduates",
+      "aside": "The finance ministry published the salary calendar under the heading of forecasts.",
+      "earliest": 2029,
+      "latest": 2046,
+      "chance": 0.35,
+      "needs": [
+        "oilDecline"
+      ],
+      "stops": [
+        "boom"
+      ],
+      "today": "About 15 million Iraqis receive a state salary, pension or allowance, financed mostly by oil; delays began in the summer of 2026.",
+      "sources": [
+        23,
+        55,
+        4
+      ]
+    },
+    {
+      "id": "IRQ:faw-railway",
+      "title": "A railway from Faw to the Turkish border",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first freight train from Faw reached the Turkish border",
+      "aside": "It carried air conditioners north and returned, on the first trip, with the inspector and his luggage.",
+      "earliest": 2034,
+      "latest": 2055,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The Development Road, 1,200 kilometres of rail and highway from the port of Grand Faw, is due to enter a new phase of works in 2027.",
+      "sources": [
+        44,
+        21
+      ]
+    },
+    {
+      "id": "IRQ:july-without-cuts",
+      "title": "A summer without power cuts",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Iraq got through July without a scheduled power cut",
+      "aside": "The owners of the neighbourhood generators sent the ministry flowers, without a card.",
+      "earliest": 2035,
+      "latest": 2058,
+      "chance": 0.4,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In 2026 demand stood near 60,000 megawatts in summer against about 25,000 produced. A one-gigawatt solar plant near Basra began trial operation in March, with its first 61 megawatts.",
+      "sources": [
+        26,
+        25,
+        47
+      ]
+    },
+    {
+      "id": "IRQ:basra-tap",
+      "title": "Drinkable water in Basra",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Basra’s tap water was declared fit to drink",
+      "aside": "The minister drank a glass for the cameras, as ministers do, and this time finished it.",
+      "earliest": 2036,
+      "latest": 2060,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "Contaminated water sent 118,000 people in Basra to hospital in 2018, and rising salt still makes tap water unusable in many districts.",
+      "sources": [
+        22
+      ]
+    },
+    {
+      "id": "IRQ:world-cup-win",
+      "title": "A first win at the World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Iraq won a match at the World Cup",
+      "aside": "Offices in Baghdad closed for two days, the second of them officially.",
+      "earliest": 2030,
+      "latest": 2058,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "Iraq returned to the World Cup in 2026 after 40 years, and lost to Norway, France and Senegal.",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "id": "IRQ:last-buffalo",
+      "title": "The marshes lose their buffalo",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last buffalo herd left the Hawizeh marshes",
+      "aside": "One reed house was taken down with care and rebuilt in a museum in Baghdad, where the humidity is controlled.",
+      "earliest": 2040,
+      "latest": 2066,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Buffalo herds in the marshes had fallen by more than 76% by a 2023 assessment, and nearly half of the population has left since 2018. Rains in 2026 brought only a respite.",
+      "sources": [
+        46,
+        45,
+        22
+      ]
+    },
+    {
+      "id": "IRQ:dam-pumps",
+      "title": "Mosul Dam no longer needs its cement",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The grouting machines under Mosul Dam were switched off",
+      "aside": "Crews had been filling the same rock since 1986, and several asked to stay on until it was full.",
+      "earliest": 2038,
+      "latest": 2064,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "The dam stands on gypsum that dissolves; it survives by constant injections of cement. Engineers have proposed a wall 67 metres deep as a permanent repair.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "IRQ:tigris-treaty",
+      "title": "A number for the Tigris",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Iraq and Türkiye signed a treaty that fixed how much water each keeps",
+      "aside": "The figure was the average of two others, and the river was not consulted.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Flows of the two rivers have fallen by about 40% in four decades. A 2025 framework deal pays Turkish firms for water works with oil money, without a guaranteed share.",
+      "sources": [
+        22
+      ]
+    },
+    {
+      "id": "IRQ:pilgrims-in-august",
+      "title": "Pilgrimage comes back to summer",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The road from Najaf to Karbala was roofed before the pilgrimage returned to August",
+      "aside": "The lunar calendar brings the walk back to high summer about every thirty-three years, and for once the planning ministry was early.",
+      "earliest": 2046,
+      "latest": 2056,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Arbaeen, when Shia pilgrims converge on Karbala, fell on 5 August in 2026 and moves about eleven days earlier each year; summer highs often pass 48 °C. A rail link between the two cities is under way.",
+      "sources": [
+        1,
+        43
+      ]
+    },
+    {
+      "id": "IRQ:quota-ends",
+      "title": "A cabinet without sectarian shares",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Parliament approved a cabinet in which no post had been reserved for a sect",
+      "aside": "The first draft had balanced the football clubs instead, out of habit.",
+      "earliest": 2042,
+      "latest": 2070,
+      "chance": 0.14,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Since 2003 ministries have been divided among sectarian and political blocs under an informal arrangement known as muhasasa. Ending it was a central demand of the 2019 protests.",
+      "sources": [
+        23,
+        22,
+        33
+      ]
+    },
+    {
+      "id": "IRQ:second-referendum",
+      "title": "Kurdistan votes on independence again",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Kurdistan Region held a second vote on independence",
+      "aside": "The question still fitted on one line; the legal opinions had grown to eleven volumes.",
+      "earliest": 2045,
+      "latest": 2078,
+      "chance": 0.07,
+      "needs": [
+        "autocracy"
+      ],
+      "stops": [
+        "settlement"
+      ],
+      "today": "A referendum in September 2017 was annulled after federal forces retook Kirkuk and 40% of the land the region held.",
+      "sources": [
+        34,
+        8
+      ]
+    },
+    {
+      "id": "IRQ:reactor",
+      "title": "A nuclear reactor, this time inspected",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Iraq connected its first nuclear power reactor to the grid",
+      "aside": "The international inspectors stayed for lunch, an improvement on earlier decades.",
+      "earliest": 2048,
+      "latest": 2082,
+      "chance": 0.15,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In 2024 Iraq discussed small reactors for power and desalination with the UN’s atomic agency, which dismantled its weapons programme in the 1990s.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "IRQ:last-tanker",
+      "title": "The end of oil exports",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The last crude tanker left the terminal off Basra",
+      "aside": "The harbour master entered it as routine, having been told the same about the two before it.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.35,
+      "needs": [
+        "oilDecline"
+      ],
+      "stops": [],
+      "today": "Oil made up 95.8% of exports and 87.9% of public revenue in 2025.",
+      "sources": [
+        4,
+        43
+      ]
+    },
+    {
+      "id": "IRQ:salt-line",
+      "title": "The salt takes the south of Basra",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The state stopped draining the fields south of Basra and left them to the salt",
+      "aside": "The register of date palms was closed with the name of the last grower and the year of his last harvest.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The banks of the Shatt al-Arab once held the largest date palm forest in the world; war, salt and pests had destroyed some 9 million palms on the Iraqi side by 2002.",
+      "sources": [
+        51,
+        22
+      ]
+    },
+    {
+      "id": "IRQ:green-zone-park",
+      "title": "The Green Zone becomes a park",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The walls of the Green Zone came down and the river bank opened to the public",
+      "aside": "The blast walls were offered free to collectors, but people in Baghdad felt they had seen enough of them.",
+      "earliest": 2066,
+      "latest": 2094,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "autocracy",
+        "war"
+      ],
+      "today": "The seat of government and the largest embassy in the world sit in a guarded district on the Tigris, which was hit by a missile and by drones in March 2026.",
+      "sources": [
+        43,
+        42
+      ]
+    },
+    {
+      "id": "IRQ:aramaic",
+      "title": "Aramaic comes back to the classroom",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Schools in the Nineveh Plain held final exams in Aramaic in every subject",
+      "aside": "It had been the office language of empires, and took to the forms at once.",
+      "earliest": 2066,
+      "latest": 2096,
+      "chance": 0.1,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Between 150,000 and 400,000 Christians remain in Iraq, down from 1.1 million in 2003. The constitution recognises Aramaic where they live.",
+      "sources": [
+        52,
+        2
+      ]
+    },
+    {
+      "id": "IRQ:drowned-palace",
+      "title": "A palace comes out of the water",
+      "kind": "environment",
+      "tone": "neutral",
+      "headline": "Low water left the Bronze Age palace under Mosul’s reservoir on dry land for good",
+      "aside": "It had been built with a view of the Tigris, and after one dam and thirty-four centuries had it back.",
+      "earliest": 2065,
+      "latest": 2095,
+      "chance": 0.22,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "A drought in 2010 uncovered a palace about 3,400 years old, thought to be of the Mitanni, in the reservoir of Mosul Dam; it was first excavated in 2019. The flow of the Tigris and the Euphrates has fallen by 30 to 40% in forty years.",
+      "sources": [
+        50,
+        53
+      ]
+    },
+    {
+      "id": "IRQ:women-quota",
+      "title": "The women’s quota becomes unnecessary",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Parliament repealed the quota for women after they had passed it at three elections in a row",
+      "aside": "The bill was carried by a majority the authors of the quota had not provided for.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.18,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "The election law reserves 83 of 329 seats for women.",
+      "sources": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2025 Iraqi parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Iraqi_parliamentary_election",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "2026 in Iraq",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Iraq",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Ali al-Zaidi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ali_al-Zaidi",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "2026 United States-led conflict with pro-Iranian Iraqi militias",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_United_States-led_conflict_with_pro-Iranian_Iraqi_militias",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Macro Poverty Outlook: Iraq",
+      "publisher": "World Bank",
+      "url": "https://thedocs.worldbank.org/en/doc/65cf93926fdb3ea23b72f277fc249a72-0500042021/related/mpo-irq.pdf",
+      "date": "2026-10"
+    },
+    {
+      "title": "Can Al-Zaidi disarm Kataeb Hezbollah without tipping Iraq into armed confrontation?",
+      "publisher": "Arab News",
+      "url": "https://www.arabnews.pk/middle-east/can-al-zaidi-disarm-kataeb-hezbollah-without-tipping-iraq-into-armed-confrontation-3010224",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Exclusive: Iraq Deal Pulls Kataib Hezbollah Out of Jurf al-Sakhar, Sets 2027 Weapons Deadline",
+      "publisher": "Alhurra",
+      "url": "https://alhurra.com/en/62771",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Iraqi, Kurdish authorities strike international borders deal after tensions",
+      "publisher": "Reuters, via Al-Monitor",
+      "url": "https://www.al-monitor.com/originals/2026/12/iraqi-kurdish-authorities-strike-international-borders-deal-after-tensions",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Baghdad and Erbil agree to Iraqi army deployment on international borders",
+      "publisher": "The National",
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/20/baghdad-and-erbil-agree-iraqi-army-deployment-on-international-borders/",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Baghdad, Erbil reach agreement on three of four longstanding issues",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/2/baghdad-erbil-reach-agreement-on-three-of-four-longstanding-issues",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Could Iraq’s Kurdish region return to two separate administrations?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/8/could-iraqs-kurdish-region-return-to-two-separate-administrations",
+      "date": "2026-11-08"
+    },
+    {
+      "title": "Will Iraqi Kurdistan Break Apart?",
+      "publisher": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/11/17/kurdistan-iraq-puk-kdp-talabani-barzani-split/",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Thousands rally in Iraq as Shia cleric al-Sadr calls for prayers for reform",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/4/huge-crowd-answers-leader-sadrs-call-to-pray-for-reform-in-baghdad",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Iraqi parliament approves most remaining cabinet appointments, including Iran-backed militia figures",
+      "publisher": "FDD’s Long War Journal",
+      "url": "https://www.longwarjournal.org/archives/2026/10/iraqi-parliament-approves-most-remaining-cabinet-appointments-including-iran-backed-militia-figures.php",
+      "date": "2026-10-26"
+    },
+    {
+      "title": "Iraq’s disarmament deadline pits Baghdad against Iran-aligned factions",
+      "publisher": "Shafaq News",
+      "url": "https://shafaq.com/en/Report/Iraq-s-disarmament-deadline-pits-Baghdad-against-Iran-aligned-factions",
+      "date": "2026-08-19"
+    },
+    {
+      "title": "Twenty-third report of the Secretary-General on the threat posed by ISIL (Da’esh), S/2026/638",
+      "publisher": "United Nations Security Council, via ecoi.net",
+      "url": "https://www.ecoi.net/en/file/local/2143668/n2618511.pdf",
+      "date": "2026-07-31"
+    },
+    {
+      "title": "Counter-Terrorism: Briefing on the Secretary-General’s Strategic-Level Report on ISIL/Da’esh",
+      "publisher": "Security Council Report",
+      "url": "https://www.securitycouncilreport.org/whatsinblue/2026/08/counter-terrorism-briefing-on-the-secretary-generals-strategic-level-report-on-isil-daesh-11.php",
+      "date": "2026-08"
+    },
+    {
+      "title": "Turkmen seek to retain Kirkuk governorship amid Arab demands",
+      "publisher": "Rudaw",
+      "url": "https://www.rudaw.net/english/categories/iraq/1079790/turkmen-seek-to-retain-kirkuk-governorship-amid-arab-demands",
+      "date": "2026-10-18"
+    },
+    {
+      "title": "Explainer: Kirkuk installs its first Turkmen Governor in two decades, but not everyone accepts it",
+      "publisher": "Shafaq News",
+      "url": "https://shafaq.com/en/Report/EXPLAINER-Kirkuk-installs-its-first-Turkmen-Governor-in-two-decades-but-not-everyone-accepts-it",
+      "date": "2026-04-16"
+    },
+    {
+      "title": "Iraqi PM, Kuwaiti amir urge deeper ties, resolving maritime borders",
+      "publisher": "Rudaw",
+      "url": "https://rudaw.net/english/categories/middleeast/1080600/iraqi-pm-kuwaiti-amir-urge-deeper-ties-resolving-maritime-borders",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "PKK-linked group in Iraq’s Sinjar begins disarmament, integration process",
+      "publisher": "Hürriyet Daily News",
+      "url": "https://www.hurriyetdailynews.com/pkk-linked-group-in-iraqs-sinjar-begins-disarmament-integration-process-228611",
+      "date": "2026-10-26"
+    },
+    {
+      "title": "Turkiye agrees to gradual handover of Bashiqa base to Iraq",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/9/24/turkiye-agrees-to-gradual-handover-of-bashiqa-base-to-iraq",
+      "date": "2026-09-24"
+    },
+    {
+      "title": "Iraq’s Water Crisis is a Governance Crisis",
+      "publisher": "Arab Center Washington DC",
+      "url": "https://arabcenterdc.org/resource/iraqs-water-crisis-is-a-governance-crisis/",
+      "date": "2026-09-22"
+    },
+    {
+      "title": "15 million reliant on state income strain Iraq’s dinar and 2027 budget",
+      "publisher": "Shafaq News",
+      "url": "https://shafaq.com/en/Report/15-million-reliant-on-state-income-strain-Iraq-s-dinar-and-2027-budget",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Why has Iraq devalued its currency, and why are some MPs against it?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/economy/2026/10/8/why-has-iraq-devalued-its-currency-and-why-are-some-mps-against-it",
+      "date": "2026-10-08"
+    },
+    {
+      "title": "How decades of instability, dependence on Iranian gas hollowed out Iraq’s power sector",
+      "publisher": "Arab News",
+      "url": "https://www.arabnews.com/node/2646442/middle-east",
+      "date": "2026-06-08"
+    },
+    {
+      "title": "Crisis Looms in Southern Iraq over Water, Electricity Shortages",
+      "publisher": "Asharq Al-Awsat",
+      "url": "https://english.aawsat.com/arab-world/5306404-crisis-looms-southern-iraq-over-water-electricity-shortages",
+      "date": "2026-08-13"
+    },
+    {
+      "title": "Basra Council moves to activate region proposal",
+      "publisher": "Shafaq News",
+      "url": "https://www.shafaq.com/en/Iraq/Basra-Council-moves-to-activate-region-proposal",
+      "date": "2025-12-23"
+    },
+    {
+      "title": "Iraq’s electoral body takes key step in Basra autonomy push",
+      "publisher": "Rudaw",
+      "url": "https://www.rudaw.net/english/categories/iraq/920145/iraq-s-electoral-body-takes-key-step-in-basra-autonomy-push",
+      "date": "2025-12-18"
+    },
+    {
+      "title": "Sunnis of Iraq Form ‘National Political Council’ Similar to Shiite ‘Coordination Framework’",
+      "publisher": "Asharq Al-Awsat",
+      "url": "https://english.aawsat.com/node/5212497",
+      "date": "2025-11-25"
+    },
+    {
+      "title": "Iraq’s National Political Council: A True Sunni Platform or Just a Power-Sharing Alliance?",
+      "publisher": "Al-Estiklal",
+      "url": "https://www.alestiklal.net/en/article/iraq-s-national-political-council-a-true-sunni-platform-or-just-a-power-sharing-alliance",
+      "date": "2025-12"
+    },
+    {
+      "title": "‘Turn this page’: Iraq to start process of returning Jurf Al Sakhar’s displaced",
+      "publisher": "The National",
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/20/turn-this-page-iraq-to-start-process-of-returning-jurf-al-sakhars-displaced/",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Residents of Saddam Hussein’s birthplace return home after long Iraq exile",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/10/residents-of-saddam-husseins-birthplace-return-home-after-long-iraq-exile",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "2019–2021 Iraqi protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2019%E2%80%932021_Iraqi_protests",
+      "date": "2026-10-24"
+    },
+    {
+      "title": "2017 Iraqi–Kurdish conflict",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2017_Iraqi%E2%80%93Kurdish_conflict",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Muqtada al-Sadr",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Muqtada_al-Sadr",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Iraqi civil war (2006–2008)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Iraqi_civil_war_(2006%E2%80%932008)",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Kata’ib Hezbollah",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kata'ib_Hezbollah",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Popular Mobilization Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Popular_Mobilization_Forces",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Asa’ib Ahl al-Haq",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Asa'ib_Ahl_al-Haq",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Peshmerga",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Peshmerga",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "United States–Saudi strikes on Iraqi militias",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/United_States%E2%80%93Saudi_strikes_on_Iraqi_militias",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Iraq in the 2026 Iran war",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Iraq_in_the_2026_Iran_war",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Iraq",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Iraq",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Iraq plans 2027 start on Development Road project",
+      "publisher": "Hürriyet Daily News",
+      "url": "https://www.hurriyetdailynews.com/iraq-plans-2027-start-on-development-road-project-228682",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "How drought and oil expansion are eroding livelihoods in Iraq’s Hawizeh Marshes",
+      "publisher": "Middle East Eye",
+      "url": "https://www.middleeasteye.net/news/how-drought-and-oil-expansion-are-eroding-livelihoods-iraqs-hawizeh-marshes",
+      "date": "2026-09-02"
+    },
+    {
+      "title": "The Mesopotamian Marshes: A World Heritage on the Brink",
+      "publisher": "United Nations in Iraq",
+      "url": "https://iraq.un.org/en/308406-mesopotamian-marshes-world-heritage-brink",
+      "date": "2026-01"
+    },
+    {
+      "title": "Iraq’s largest solar project enters trial operation",
+      "publisher": "pv magazine",
+      "url": "https://www.pv-magazine.com/2026/03/04/iraqs-largest-solar-project-enters-trial-operation/",
+      "date": "2026-03-04"
+    },
+    {
+      "title": "Iraq considers deleting zeros from dinar as officials revive currency overhaul",
+      "publisher": "The National",
+      "url": "https://www.thenationalnews.com/business/economy/2026/08/18/iraq-considers-deleting-zeros-from-dinar-as-officials-revive-currency-overhaul/",
+      "date": "2026-08-18"
+    },
+    {
+      "title": "Iraq discusses nuclear energy plans with IAEA",
+      "publisher": "World Nuclear News",
+      "url": "https://world-nuclear-news.org/articles/iraq-meets-with-iaea-to-discuss-nuclear-energy-pla",
+      "date": "2024-03-19"
+    },
+    {
+      "title": "Mosul Dam",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mosul_Dam",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Shatt al-Arab",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Shatt_al-Arab",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Christianity in Iraq",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Christianity_in_Iraq",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Climate change in the Middle East and North Africa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Climate_change_in_the_Middle_East_and_North_Africa",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Baghdad and Erbil agree on oil, gas and budget disputes",
+      "publisher": "Shafaq News",
+      "url": "https://shafaq.com/en/Iraq/Baghdad-and-Erbil-agree-on-oil-gas-and-budget-disputes",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "‘There is no money’: Is Iraq entering a phase of lean years?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/8/6/there-is-no-money-is-iraq-entering-a-phase-of-lean-years",
+      "date": "2026-08-06"
+    },
+    {
+      "title": "Iraq seizes Kataib Hezbollah weapons: Inside the push to disarm groups",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news-analysis/2026/12/19/iraq-seizes-kataib-hezbollah-weapons-inside-the-push-to-disarm-groups",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Mystery drone attack kills one Iraqi and three Iranians: What do we know?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/22/mystery-drone-attack-kills-one-iraqi-and-three-iranians-what-do-we-know",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "KRI parties to propose shared border control with Baghdad",
+      "publisher": "Shafaq News",
+      "url": "https://shafaq.com/en/Kurdistan/KRI-parties-to-propose-shared-border-control-with-Baghdad",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "KDP, PUK affirm ‘united stance’ amid discussions with Baghdad",
+      "publisher": "Rudaw",
+      "url": "https://www.rudaw.net/english/categories/kurdistan/1080730/kdp-puk-affirm-united-stance-amid-discussions-with-baghdad",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2022 Baghdad clashes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2022_Baghdad_clashes",
+      "date": "2026-07-02"
+    },
+    {
+      "title": "Iraqi Kurdish Civil War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Iraqi_Kurdish_Civil_War",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Alliance of Nation State Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alliance_of_Nation_State_Forces",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Source: Parliament to prioritize PMF service and retirement bill",
+      "publisher": "Shafaq News",
+      "url": "https://shafaq.com/en/Iraq/Source-Parliament-to-prioritize-PMF-service-and-retirement-bill",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Iraq’s al-Zaidi wins support with bid to tackle corruption and armed groups",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/17/iraqs-al-zaidi-wins-support-with-bid-to-tackle-corruption-and-armed-groups",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Jurf al-Sakhar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jurf_al-Sakhar",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Can Baghdad finally resolve the crisis in Sinjar?",
+      "publisher": "Middle East Eye",
+      "url": "https://www.middleeasteye.net/news/will-iraqs-latest-move-finally-resolve-sinjar-crisis",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "UCDP Candidate Events Dataset, January to November 2026 (provisional)",
+      "publisher": "Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "date": "2026-12"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Basra: the council began to sign its request to Baghdad in December 2025, not in 2026; petition rules added, and the claim that Basra shelves the petition when money comes removed",
+      "Kurdistan: the joint border command of 20 December 2026 was described as agreed by both sides; the KDP was not at the meeting and the Kurdish parties were still asking for changes on 22 December",
+      "Erbil and Sulaymaniyah: trend from rising to steady after the KDP and the PUK agreed to face Baghdad as one team; a restraint that quoted only a KDP member as if both parties had spoken replaced",
+      "1996: the help of Saddam Hussein’s army to the KDP and the PUK’s alliance with Iran were missing",
+      "Oil income: ‘half’ was unsupported; the monthly figure fell from 6.8 to about 2.3 billion dollars",
+      "Kata’ib Hezbollah: aim rewritten in the terms it states since the US withdrawal; size updated; withdrawal from Jurf al-Sakhar given as the government’s account; strike of 21 December attributed to US officials quoted by Axios",
+      "Army: the 9th Armoured Division moved towards Jurf al-Sakhar while other federal forces closed the entrances",
+      "Badr was a party to the December deal according to sources; it neither signed nor brokered it on the record",
+      "Seizure of nearly 200 drones in December 2026 added",
+      "Drones sent at Kurdistan and Saudi Arabia are now what the factions were blamed for; they deny the attacks on Saudi Arabia",
+      "Popular Mobilization: more than 100 dead in the spring strikes, not 73, which was the count of 7 April; pensions bill due in January added",
+      "Sadr and the Framework: the fighting of 29 August 2022 in the Green Zone, with at least 30 dead, was missing; the rally of December 2026 was for the anti-corruption drive",
+      "Asa’ib Ahl al-Haq broke with Sadr between 2004 and 2006",
+      "Alliance of Nation State Forces added: 18 seats, as many as Badr, and no armed wing",
+      "Sinjar Resistance Units: founded in 2007, declared integrated on 26 October 2026",
+      "Sunni provinces: 6,000 families, not people; the prayer was held by the state’s Sunni Endowment",
+      "Wasit: hundreds of protesters over two days in August, days after marches in six provinces",
+      "Israel’s outposts credited to the New York Times; Syria’s warning now cites the page that reports it",
+      "Government: arrests of the anti-corruption campaign added",
+      "Threads: the return to Jurf al-Sakhar, which has begun, became the recovery of its population; the summer pilgrimage must be covered by 2056, because Arbaeen is back in August in 2057; solar plant, buffalo, reactor, Green Zone and palace facts corrected or dated",
+      "Chances lowered for two cabinets, a prison escape, the Basra vote, missed payrolls, the dinar, the railway, the Kuwait border, a second referendum, a cabinet without quotas and four others",
+      "Publication dates filled in for 17 sources, eleven sources added",
+      "The fight against the Islamic State brought from rung 3 to 4: 58 deaths counted up to November 2026."
+    ],
+    "unconfirmed": [
+      "The web search allowance was spent before this check: only cited pages, the pages they link to and known addresses were opened",
+      "The link checker opens all 67 sources at once and dozens time out; opened a few at a time, every one answers (Arab News refuses some robots)",
+      "No ruling was found on the PUK’s suit against the November session of the Kurdistan parliament",
+      "Reuters could not verify on 20 December that all Kata’ib Hezbollah fighters had left Jurf al-Sakhar; Al Jazeera reports it as done",
+      "Seats differ by source: PUK 18 or 15, Sadiqoun 27 or 28, Tasmim 6 in the results table and 12 in a Rudaw report",
+      "Sinjar Resistance Units: 2,000 members in the first stage, or 2,500 in all, according to the source",
+      "Turkmen Front: the founding year 1995 is marked as unsourced on Wikipedia",
+      "A rival carries one source: Syria’s reopened crossing and Baniyas gasoline are in source 1, the economic committee with Iran in source 2",
+      "Weights, arms, rungs, shares, playbooks, tilt and chances are judgements"
+    ]
+  }
+}

@@ -128,7 +128,7 @@ function Origins({ context, items }: { context: Context; items: [Product, string
             : '/economy/?country=' + id + '&partner=' + peer + '&product=' + code.slice(0, 4) + '&flow=imports'
           return (
             <div key={code}>
-              <a href={home}>{label} →</a>
+              <a href={home}>{label}{'\u00a0'}→</a>
               {peer ? (
                 <a href={extra[peer] ? baci : url}>
                   <span>{names.get(peer) ?? extra[peer] ?? peer}</span>
@@ -382,6 +382,48 @@ export function IndustryLinks(context: Context) {
         </p>
       </section>
     )
+  if (slug === 'medicine') {
+    const items: [Product, string][] = [
+      ['3004', 'Packaged medicines'],
+      ['3002', 'Vaccines & blood products'],
+      ['2941', 'Antibiotics in bulk'],
+      ['2937', 'Hormones in bulk'],
+      ['9018', 'Medical instruments'],
+      ['9022', 'X-ray apparatus'],
+    ]
+    const inputs: [Sector, Metric, string][] = [
+      ['plastics', 'resinOut', 'Polymer exports'],
+      ['semiconductors', '8542', 'Chip exports'],
+      ['electricity', 'power', 'All electricity'],
+    ]
+    return (
+      <section className="connections">
+        <div className="en-line">
+          <h2>{name} · Supply chain</h2>
+          <a href={sectorFile(id)} download>
+            2024 ↧
+          </a>
+        </div>
+        <div className="en-pair">
+          <section className="input-ledger">
+            <h3>Related industries · All uses</h3>
+            {inputs.map(([sector, key, label]) => (
+              <a key={key} href={to(sector, 'measure=' + key)}>
+                <span>{label}</span>
+                <b>{series[key][1] === 'USD' ? amount({ value: r[key], unit: 'USD' }) : fmt(r[key], series[key][1])}</b>
+                <span>{series[key][3].split(' ')[0]} →</span>
+              </a>
+            ))}
+          </section>
+          <Origins context={context} items={items} />
+        </div>
+        <p className="sub">
+          Shares by trade value · {id === 'WLD' ? 'World exports' : 'Country imports'} · Bulk antibiotics and hormones
+          sit outside chapter 30. Instruments and X-ray apparatus include veterinary and industrial use.
+        </p>
+      </section>
+    )
+  }
   const links: [string, string, string][] = []
   if (slug === 'automotive' || slug === 'railways' || slug === 'shipping')
     links.push(['Crude steel', fmt(r.crudeSteel, 'Mt'), to('steel', 'measure=crudeSteel')])

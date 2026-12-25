@@ -1,0 +1,44 @@
+---
+import { scaleOf, signed } from '../hinge-scale.ts'
+import { listedLow, readings, slow, spread, still } from '../../../data/century/hinges.ts'
+import '../../../styles/century-hinge-tables.css'
+
+/** What builds up slowly, from its worst end to its best, and how far apart centuries end. */
+const { at, bar, ticks } = scaleOf({ reach: Math.ceil(Math.max(...slow.flatMap((range) => [Math.abs(range.low.value), Math.abs(range.high.value)]), 1)) })
+const widest = Math.max(...spread.map((entry) => entry.high)), lowest = Math.min(...spread.map((entry) => entry.low))
+const floor = Math.floor(lowest / 10) * 10, top = Math.ceil(widest / 10) * 10
+const on = (value: number): string => `${((100 * (value - floor)) / (top - floor)).toFixed(2)}%`
+const [came] = spread
+---
+
+<div class="hinge-tables">
+  <div class="rank">
+    <div class="axis small grey"><h3>What builds up</h3><div class="scale figures" aria-hidden="true">{ticks.map((tick) => <span style={`left:${at(tick)}%`}>{tick === 0 ? '0' : signed(tick).replace('.0', '')}</span>)}</div><span class="note ends"><span>Worst end</span><em>Best end</em></span></div>
+    <ol>
+      {slow.map((range) => (
+        <li>
+          <span class="name">{range.title}</span>
+          <span class="scale" role="img" aria-label={`From ${signed(range.low.value)} to ${signed(range.high.value)} points`}>
+            {ticks.map((tick) => <i class:list={['line', tick === 0 && 'zero']} style={`left:${at(tick)}%`} />)}
+            <i class="bar" style={bar(range.low.value, range.high.value)} />
+          </span>
+          <span class="note ends small grey figures"><span>{range.low.name} {signed(range.low.value)}</span><em>{range.high.name} {signed(range.high.value)}</em></span>
+        </li>
+      ))}
+    </ol>
+    <p class="rest small grey">Each end is one that a century in ten goes beyond; AI has four paths. What history cannot measure, one language model read {readings} times over the same evidence, and five panels of forecasters gave their own view. {still.length > 0 && `Under half a point from end to end: ${listedLow(still.map((range) => range.title))}.`}</p>
+  </div>
+  <div class="hinge-spread">
+    <h3>How far apart centuries end</h3>
+    <p class="grey small">Life score of the world in 2100, out of 100 · the bar holds eight futures in ten, the mark is the middle one · {came.replays} futures</p>
+    <ol>
+      {spread.map((entry) => (
+        <li>
+          <span class="name">{entry.title}</span>
+          <span class="scale"><i class="bar" style={`left:${on(entry.low)};width:calc(${on(entry.high)} - ${on(entry.low)})`} /><i class="middle" style={`left:${on(entry.middle)}`} /></span>
+          <span class="note small grey figures">{Math.round(entry.low)} to {Math.round(entry.high)}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>

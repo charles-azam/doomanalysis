@@ -1,0 +1,2436 @@
+{
+  "iso3": "MLI",
+  "name": "Mali",
+  "asOf": "2026-12-23",
+  "summary": "About 25 million people, nearly half of them under fifteen, live in a country that sells gold and buys almost all its fuel. Generals have ruled since 2020; they dissolved the parties in 2025 and gave the president a term that needs no vote. Since September 2025 the jihadists of JNIM have attacked the convoys that bring fuel to Bamako. In April 2026 they and the separatists of the north struck the main cities together and killed the defence minister. The army and its Russian allies returned to Kidal in October, after the separatists left it. The economy still grew by about 4% in 2025, and the World Bank expected 5% for 2026, because the large mines kept working.",
+  "government": {
+    "system": "Military rule under the presidential constitution of 2023. A law of July 2025 gives the president a five-year term that can be renewed without an election. Parties are dissolved and an appointed council votes the laws.",
+    "since": 2020,
+    "lastElection": 2020,
+    "nextElection": null,
+    "everyYears": 5,
+    "rules": "MLI:presidency"
+  },
+  "blocs": [],
+  "actors": [
+    {
+      "id": "MLI:presidency",
+      "name": "Presidency of the Republic and the ruling generals",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "Officers who took power in August 2020 and May 2021; they speak for the whole country and say sovereignty comes before elections",
+      "aim": "Win back the whole territory by force, control the mines and stay in office until the country is pacified",
+      "status": "Held by General Assimi Goïta. A law of July 2025 gives him a five-year term that can be renewed without a vote. He made himself defence minister on 4 May 2026, after his minister was killed in the April offensive.",
+      "since": 2020,
+      "weight": 9,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        3,
+        0,
+        14
+      ]
+    },
+    {
+      "id": "MLI:army",
+      "name": "Malian Armed Forces (FAMa)",
+      "short": "Malian army",
+      "kind": "army",
+      "base": "Recruited across the country and paid by the state; holds the cities and the air, and few of the roads between them",
+      "aim": "Break the sieges, hold the northern towns and keep the armed groups away from Bamako",
+      "status": "Lost Kidal in April 2026 and more than a hundred soldiers at Dioura in September; back in Kidal since 6 October. It counted 366 air strikes between 1 November and 14 December.",
+      "since": 1960,
+      "weight": 9,
+      "arms": 4,
+      "size": {
+        "value": 41000,
+        "unit": "troops, military and paramilitary",
+        "year": 2025,
+        "source": 2
+      },
+      "sources": [
+        8,
+        18,
+        0,
+        33,
+        2
+      ]
+    },
+    {
+      "id": "MLI:cnt",
+      "name": "National Transitional Council",
+      "short": "Transitional council",
+      "kind": "institution",
+      "base": "An appointed legislature that has sat in place of the elected National Assembly since the coup of 2020",
+      "aim": "Give the generals’ programme the form of law",
+      "status": "Voted the renewable presidential term in July 2025, ratified the rules for village chiefs in November 2026 and, on 17 December 2026, gave wider powers to the appointed councils that run towns. The last two votes were unanimous.",
+      "since": 2020,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        3,
+        38,
+        39,
+        63
+      ]
+    },
+    {
+      "id": "MLI:africa-corps",
+      "name": "Africa Corps",
+      "short": "Africa Corps",
+      "kind": "foreign force",
+      "base": "Answers to the Russian defence ministry; took over from the Wagner Group in June 2025",
+      "aim": "Protect the government and the air bases, and keep Russia’s place in the Sahel",
+      "status": "Left Kidal under escort in April 2026 and returned with the army in October. A count based on leaked data gives 349 Russians killed between September 2023 and September 2026. Rights groups accuse it of killing civilians.",
+      "since": 2025,
+      "weight": 6,
+      "arms": 3,
+      "size": {
+        "value": 2000,
+        "unit": "troops in Mali, high estimate",
+        "year": 2026,
+        "source": 7
+      },
+      "sources": [
+        7,
+        0,
+        18
+      ]
+    },
+    {
+      "id": "MLI:aes-force",
+      "name": "Unified Force of the Alliance of Sahel States",
+      "short": "AES unified force",
+      "kind": "foreign force",
+      "base": "Soldiers of Mali, Burkina Faso and Niger under one command in Niamey",
+      "aim": "Fight armed groups across the three borders without help from ECOWAS or the West",
+      "status": "In service since 20 December 2025. Its legal status was approved in July 2026 and the announced goal is 18,000 soldiers.",
+      "since": 2025,
+      "weight": 3,
+      "arms": 2,
+      "size": {
+        "value": 5000,
+        "unit": "soldiers, announced",
+        "year": 2025,
+        "source": 37
+      },
+      "sources": [
+        37,
+        6
+      ]
+    },
+    {
+      "id": "MLI:jnim",
+      "name": "Jama’at Nusrat al-Islam wal-Muslimin",
+      "short": "JNIM",
+      "kind": "armed group",
+      "base": "A coalition of jihadist groups formed in 2017 and loyal to al-Qaeda; recruits in the centre, the north and now the south, and claims to defend Muslims against the state",
+      "aim": "Bring down the government in Bamako and impose its reading of Islamic law",
+      "status": "Has attacked fuel convoys since September 2025 and declared a siege of Bamako on 28 April 2026. Took the camp at Dioura in September. It taxes villages, sells hostages back and signs local pacts.",
+      "since": 2017,
+      "weight": 8,
+      "arms": 3,
+      "size": {
+        "value": 10000,
+        "unit": "fighters across the Sahel, estimate",
+        "year": 2026,
+        "source": 4
+      },
+      "sources": [
+        4,
+        0,
+        19,
+        22
+      ]
+    },
+    {
+      "id": "MLI:fla",
+      "name": "Azawad Liberation Front",
+      "short": "FLA",
+      "kind": "armed group",
+      "base": "A merger of mostly Tuareg and Arab rebel movements that claims to speak for the peoples of the north, which it calls Azawad",
+      "aim": "Self-determination for the north: independence, or autonomy with guarantees",
+      "status": "Took Kidal beside JNIM in April 2026 and left it on 6 October, in what it calls a controlled withdrawal. In August it freed about 140 captured soldiers, some of them in exchange for one of its leaders.",
+      "since": 2024,
+      "weight": 6,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        5,
+        18,
+        0,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "MLI:issp",
+      "name": "Islamic State – Sahel Province",
+      "short": "Islamic State (Sahel)",
+      "kind": "armed group",
+      "base": "A branch of the Islamic State in the borderlands of Ménaka and Gao, where it also has bases in the countryside",
+      "aim": "Hold and tax the tri-border zone, against the state, the Tuareg movements and JNIM alike",
+      "status": "Entered Labbezanga in 2026 and was pushed back at Ménaka. It is blamed for the killing of at least 48 civilians south of Ménaka on 18 October 2026.",
+      "since": 2015,
+      "weight": 5,
+      "arms": 3,
+      "size": {
+        "value": 2000,
+        "unit": "fighters in three countries, low estimate",
+        "year": 2025,
+        "source": 9
+      },
+      "sources": [
+        9,
+        0,
+        26,
+        25
+      ]
+    },
+    {
+      "id": "MLI:dan-na",
+      "name": "Dan Na Ambassagou",
+      "short": "Dan Na Ambassagou",
+      "kind": "armed group",
+      "base": "A militia of hunters founded in 2016 that says it protects Dogon villages of the Bandiagara plateau",
+      "aim": "Keep jihadists off the plateau and keep its weapons",
+      "status": "Ordered to disband in 2019 after a massacre it denies having committed, and still armed. Its men patrolled with Russian fighters in September 2026, when they were ambushed near Sofara.",
+      "since": 2016,
+      "weight": 3,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        10,
+        1
+      ]
+    },
+    {
+      "id": "MLI:dozo",
+      "name": "Dozo hunters’ groups of Ségou and Mopti",
+      "short": "Dozo groups",
+      "kind": "armed group",
+      "base": "Local hunting societies, largely Bambara, that have acted as self-defence militias since 2014",
+      "aim": "Defend their villages, often beside the army",
+      "status": "Human Rights Watch documents killings of Fulani civilians by some of these groups in 2025 and 2026, several during army operations. JNIM kills their members too.",
+      "since": 2014,
+      "weight": 3,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        22,
+        21,
+        23
+      ]
+    },
+    {
+      "id": "MLI:platform",
+      "name": "Pro-government movements of the north (GATIA and MSA)",
+      "short": "GATIA and MSA",
+      "kind": "armed group",
+      "base": "Armed movements of Gao and Ménaka that split from the rebellion or opposed it; parts have since crossed to the other side",
+      "aim": "Keep Ménaka and Gao out of the hands of the Islamic State and of rival rebels",
+      "status": "Sided with the state when war resumed in 2023, except for a faction of GATIA that joined the rebels and was merged into the FLA in 2024.",
+      "since": 2014,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "MLI:rpm",
+      "name": "Rally for Mali",
+      "short": "RPM",
+      "kind": "party",
+      "base": "The party of the president overthrown in 2020; centre-left, a member of the Socialist International",
+      "aim": "Recover a legal existence and an election to stand in",
+      "status": "Dissolved with every other party on 13 May 2025. It won the presidency in 2013 and 2018, with 41.7% in the first round of 2018.",
+      "since": 2001,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        67,
+        3,
+        29
+      ]
+    },
+    {
+      "id": "MLI:urd",
+      "name": "Union for the Republic and Democracy",
+      "short": "URD",
+      "kind": "party",
+      "base": "The main opposition party before the coup of 2020, born of a split in the former ruling party",
+      "aim": "A return to elections with several parties",
+      "status": "Dissolved on 13 May 2025. Its candidate came second in the presidential election of 2018, and it won 17 of 147 seats in 2020.",
+      "since": 2003,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        68,
+        3,
+        29
+      ]
+    },
+    {
+      "id": "MLI:m5",
+      "name": "Movement of 5 June – Rally of Patriotic Forces",
+      "short": "M5-RFP",
+      "kind": "movement",
+      "base": "The coalition of parties, imams and associations that filled the squares of Bamako in 2020",
+      "aim": "First the fall of the elected president, then a share in the transition",
+      "status": "One of its leaders was prime minister beside the officers from June 2021 to November 2024. He was arrested in August 2025 in a corruption inquiry, which is still an accusation. Its other leaders have lost their influence.",
+      "since": 2020,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        30,
+        14,
+        11,
+        48
+      ]
+    },
+    {
+      "id": "MLI:cmas",
+      "name": "Coordination of Movements around Imam Dicko (CMAS)",
+      "short": "CMAS",
+      "kind": "movement",
+      "base": "Followers of a Salafi imam who once chaired the High Islamic Council; strong in the mosques of Bamako",
+      "aim": "Talks with the jihadist leaders and a civilian transition",
+      "status": "Dissolved by the government in March 2024. The imam has lived in Algiers since December 2023 and now leads the exile coalition CFR. The movement’s former coordinator was arrested again in May 2026.",
+      "since": 2019,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        11,
+        0,
+        58
+      ]
+    },
+    {
+      "id": "MLI:cfr",
+      "name": "Coalition of Forces for the Republic",
+      "short": "CFR",
+      "kind": "movement",
+      "base": "Politicians, academics and activists in exile, led by Imam Mahmoud Dicko; launched in December 2025",
+      "aim": "The resignation of the generals, a civilian transition, and talks with JNIM and the FLA inside one republic",
+      "status": "Asked for the junta’s resignation the day after the attacks of April 2026, and condemned the attacks on civilians. In May its spokesman proposed federalism and a legal place for Islamic judges. It has no legal existence in Mali.",
+      "since": 2025,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        58,
+        59,
+        60,
+        0
+      ]
+    },
+    {
+      "id": "MLI:hcim",
+      "name": "High Islamic Council of Mali",
+      "short": "High Islamic Council",
+      "kind": "religious body",
+      "base": "The federation through which Muslim organisations and leaders deal with the state; led since 2019 by a preacher of the Malikite majority",
+      "aim": "Keep a voice for the mosques in public life",
+      "status": "Its presidency has passed between Malikite and Salafi leaders. Under its former Salafi president it acted as a go-between with the jihadists of the north.",
+      "since": 2002,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        12,
+        11
+      ]
+    },
+    {
+      "id": "MLI:tabital",
+      "name": "Tabital Pulaaku Mali",
+      "short": "Tabital Pulaaku",
+      "kind": "community organisation",
+      "base": "A cultural association that speaks up for Fulani communities, among them the herders of the centre",
+      "aim": "Protection from the army, the militias and the jihadists, and fair access to pasture",
+      "status": "The international association it belongs to has had two rival presidents since the autumn of 2026. The press links the contest in Mali to rivalries between generals.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        28,
+        27
+      ]
+    },
+    {
+      "id": "MLI:chiefs",
+      "name": "Village, fraction and neighbourhood councils",
+      "short": "Village councils",
+      "kind": "institution",
+      "base": "Chiefs and councillors named by local custom, often from the founding families; the constitution of 2023 gives them a part in keeping the peace",
+      "aim": "Keep custom, land and local disputes in their hands",
+      "status": "An ordinance of August 2026, ratified on 19 November, says that chiefs are named by custom and not by vote, must be impartial and answer to the state’s local representative. It ends the fixed terms of the councils.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        39,
+        63
+      ]
+    },
+    {
+      "id": "MLI:temedt",
+      "name": "Temedt",
+      "short": "Temedt",
+      "kind": "community organisation",
+      "base": "An association against inherited slavery, founded in 2006 in Essakane; more than 30,000 members",
+      "aim": "Trials for those who hold people in servitude, and an end to inherited status",
+      "status": "Brings cases to court and pays for lawyers. Its roots are in the north, where the war has moved some courts out of reach.",
+      "since": 2006,
+      "weight": 1,
+      "arms": 0,
+      "size": {
+        "value": 30000,
+        "unit": "members, more than",
+        "year": 2026,
+        "source": 13
+      },
+      "sources": [
+        13,
+        40,
+        70
+      ]
+    },
+    {
+      "id": "MLI:ramlcdf",
+      "name": "Malian network of associations against corruption (RAMLCDF)",
+      "short": "RAMLCDF",
+      "kind": "community organisation",
+      "base": "A network of associations that follows public money",
+      "aim": "Trials for embezzlement, and the right to go on asking for them",
+      "status": "One of 22 associations whose permits were withdrawn on 18 December 2026. The ministry gave no detailed reason; the network’s president says it will fight the decision in court.",
+      "since": null,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        34,
+        72,
+        24
+      ]
+    },
+    {
+      "id": "MLI:cnpm",
+      "name": "National Council of Employers of Mali",
+      "short": "CNPM",
+      "kind": "union or business",
+      "base": "The federation that speaks for private employers",
+      "aim": "Fuel, power and roads that stay open, and investors who come back",
+      "status": "Backed an investment forum in December 2026, in the second year of attacks on the fuel road.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        44
+      ]
+    },
+    {
+      "id": "MLI:barrick",
+      "name": "Barrick Mining, operator of Loulo-Gounkoto",
+      "short": "Barrick",
+      "kind": "union or business",
+      "base": "A Canadian company that owns 80% of Loulo-Gounkoto, one of Africa’s largest gold mines; the state owns the rest",
+      "aim": "Run the mine under terms it can predict",
+      "status": "Settled a two-year dispute over tax and the mining code of 2023 in November 2025, for 430 million dollars.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        49,
+        6
+      ]
+    },
+    {
+      "id": "MLI:untm",
+      "name": "National Workers’ Union of Mali",
+      "short": "UNTM",
+      "kind": "union or business",
+      "base": "The trade union federation founded in 1963; long tied to the single party, it joined the protests of 1991 that ended military rule",
+      "aim": "Wages that keep up with prices, and public services that work",
+      "status": "Held a five-day general strike in December 2020 over pay, the cost of living and the closed railway. The gold mines were among the workplaces affected.",
+      "since": 1963,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        69
+      ]
+    },
+    {
+      "id": "MLI:gambana",
+      "name": "Malian Rally for Fraternity and Progress (RMFP-Gambana)",
+      "short": "RMFP-Gambana",
+      "kind": "community organisation",
+      "base": "The Malian branch of a Soninke movement against inherited slavery, active in Kayes and among emigrants; its name for itself means equality",
+      "aim": "An end to the word slave in village life, and safety for the families who refuse it",
+      "status": "Its movement spans Senegal, Gambia, Mauritania and Mali, and its message groups count more than 70,000 people. Large demonstrations took place in Kayes in 2020 and 2022, after killings of people who had refused slave status.",
+      "since": null,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        70
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "MLI:jnim-state",
+      "title": "The road to Bamako: the state against JNIM",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The government, its army and its foreign allies",
+          "actors": [
+            "MLI:presidency",
+            "MLI:army",
+            "MLI:africa-corps",
+            "MLI:aes-force"
+          ]
+        },
+        {
+          "name": "JNIM and its local units",
+          "actors": [
+            "MLI:jnim"
+          ]
+        }
+      ],
+      "about": "JNIM began in the north and the inland delta and now fights for the roads that feed the capital. It has attacked fuel convoys since September 2025, struck Bamako and the garrison town of Kati in April 2026 and declared a siege. The army answers with escorts, drones and Russian troops. Villages between the two pay tax to one and are searched by the other. From April to August 2026 one count gives 268 civilians killed by Malian forces and 134 by JNIM.",
+      "regions": [
+        "Bamako and Kati",
+        "Kayes",
+        "Ségou",
+        "Mopti",
+        "Sikasso",
+        "Koulikoro",
+        "Timbuktu"
+      ],
+      "since": 2017,
+      "rung": 5,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Government of Russia",
+          "iso3": "RUS",
+          "side": 0,
+          "how": "Up to about 2,000 Africa Corps troops, aircraft and trainers",
+          "source": 7
+        },
+        {
+          "who": "Baykar, Turkish drone maker",
+          "iso3": "TUR",
+          "side": 0,
+          "how": "Sold the TB2 drones used since 2022 and the Akinci drones used since 2024",
+          "source": 21
+        },
+        {
+          "who": "Government of China",
+          "iso3": "CHN",
+          "side": 0,
+          "how": "Gave armoured vehicles; its companies hold gold and lithium mines",
+          "source": 20
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2012,
+          "what": "Jihadist groups took the northern cities from the separatists and held them until French troops came in January 2013",
+          "source": 1
+        },
+        {
+          "year": 2025,
+          "what": "From September JNIM burned fuel tankers on the roads from Senegal and Côte d’Ivoire; fuel, power and schooling failed in Bamako",
+          "source": 19
+        },
+        {
+          "year": 2026,
+          "what": "On 25 April JNIM and the FLA attacked Bamako, Kati, Mopti, Gao and Kidal at once and killed the defence minister",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "On 23 June local talks ended a two-year blockade of Mourdiah and Nara",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "JNIM burned at least 40 buses, cars and lorries at Zambougou on 9 May, after making the passengers get off",
+          "source": 22
+        },
+        {
+          "year": 2026,
+          "what": "On 5 November soldiers killed five Fulani civilians at Daba, in Koulikoro, according to Human Rights Watch",
+          "source": 65
+        },
+        {
+          "year": 2026,
+          "what": "Fighting reached Niono on 21 November; the hospital was hit, a health worker was killed and 26 wounded people were treated there",
+          "source": 64
+        }
+      ],
+      "triggers": [
+        "A new cut of the fuel roads in the dry season",
+        "The loss of a large garrison on the scale of Dioura",
+        "The departure of the Russian troops",
+        "A strike that kills many people at a market or a wedding",
+        "The death of a leader on either side"
+      ],
+      "restraints": [
+        "JNIM’s estimated 10,000 fighters are spread over several countries and are few for a capital of more than four million people",
+        "Local pacts that reopen a road or a market",
+        "Releases of prisoners, which keep a channel open",
+        "Traders and transporters who lose money every day the road is shut"
+      ],
+      "settlement": "A truce that starts with the roads and the prisoners, then talks in Algiers or another capital on local courts, amnesties and the place of Islamic law, under one flag.",
+      "rupture": "Garrisons around the capital give up one after the other, fuel stops for months, and officers in Bamako bargain separately for their own safety.",
+      "share": 0.42,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.18,
+            "campaign": 0.05,
+            "repress": 0.2,
+            "arm": 0.25,
+            "fight": 0.29,
+            "settle": 0.03
+          },
+          "high": {
+            "bargain": 0.09,
+            "repress": 0.17,
+            "arm": 0.22,
+            "fight": 0.5,
+            "split": 0.02
+          },
+          "because": "The generals say they do not negotiate, and denied freeing prisoners for a truce reported in March 2026. After each defeat they bought drones or called in allies; after April 2026 they arrested suspected accomplices and bombed more."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.22,
+            "campaign": 0.13,
+            "arm": 0.2,
+            "fight": 0.41,
+            "split": 0.01,
+            "settle": 0.03
+          },
+          "high": {
+            "bargain": 0.09,
+            "campaign": 0.06,
+            "arm": 0.16,
+            "fight": 0.67,
+            "settle": 0.02
+          },
+          "because": "It lifts a blockade when villages accept its terms, as at Mourdiah and Nara in June 2026, and strikes when an army column leaves. It reportedly eased the fuel blockade for 100 prisoners in March 2026 and attacked the capital a month later."
+        }
+      ],
+      "sources": [
+        0,
+        1,
+        4,
+        19,
+        21,
+        22,
+        33,
+        65
+      ]
+    },
+    {
+      "id": "MLI:azawad",
+      "title": "Bamako against the FLA over the north",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The government and the movements loyal to it",
+          "actors": [
+            "MLI:presidency",
+            "MLI:army",
+            "MLI:africa-corps",
+            "MLI:platform"
+          ]
+        },
+        {
+          "name": "The FLA and its allies",
+          "actors": [
+            "MLI:fla",
+            "MLI:jnim"
+          ]
+        }
+      ],
+      "about": "Since 1962 armed movements in the north have fought four times for autonomy or independence. The Algiers accords of 2015 promised regional powers and army posts, were carried out slowly and were ended by Bamako in January 2024. The FLA, founded that November, took Kidal in April 2026 with the help of JNIM, whose aims it does not share, and left it in October. The army holds the towns again. The desert between them is open.",
+      "regions": [
+        "Kidal",
+        "Tessalit",
+        "Tinzaouaten",
+        "Gao",
+        "Timbuktu",
+        "Ménaka"
+      ],
+      "since": 1962,
+      "rung": 4,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Government of Russia",
+          "iso3": "RUS",
+          "side": 0,
+          "how": "Troops and aircraft; it took part in the return to Kidal",
+          "source": 18
+        },
+        {
+          "who": "Government of Algeria",
+          "iso3": "DZA",
+          "side": 1,
+          "how": "Often accused by Bamako of supporting the FLA; Algiers says that it stands for the unity of Mali",
+          "source": 5
+        },
+        {
+          "who": "Ukrainian military intelligence",
+          "iso3": "UKR",
+          "side": 1,
+          "how": "Reported to have given information and drone training; Kyiv denies any substantial cooperation",
+          "source": 5
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2012,
+          "what": "The MNLA declared the independence of Azawad on 6 April and lost its cities to jihadist groups within weeks",
+          "source": 1
+        },
+        {
+          "year": 2015,
+          "what": "The Algiers accords promised regional powers and places in the army for former rebels",
+          "source": 1
+        },
+        {
+          "year": 2023,
+          "what": "War resumed as the UN mission left; the army entered Kidal in November with the Wagner Group",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "The FLA took Kidal in April; the army returned on 6 October. The FLA speaks of a withdrawal, not a defeat",
+          "source": 18
+        },
+        {
+          "year": 2026,
+          "what": "At least 19 soldiers who had surrendered were killed at Tabrichat on 18 July, according to Human Rights Watch; the FLA denies that its men did it",
+          "source": 21
+        }
+      ],
+      "triggers": [
+        "An army column towards Tinzaouaten and the Algerian border",
+        "A drone strike on a market or a gathering of chiefs",
+        "The execution of prisoners",
+        "A break between the FLA and JNIM over Islamic law"
+      ],
+      "restraints": [
+        "Algeria, which mediated the Russian withdrawal from Kidal in April 2026 and, by several accounts, the release of prisoners",
+        "The release of about 140 soldiers in August 2026, part of it an exchange",
+        "The quarrel between separatists and jihadists over aims",
+        "Wells, fuel and salt routes that both sides need"
+      ],
+      "settlement": "A statute for the northern regions with an elected assembly, a share of mining income and mixed units, guaranteed by Algeria and written so that Bamako can call it decentralisation.",
+      "rupture": "The FLA holds Kidal and Tessalit for good and runs them as a state no one recognises, while Bamako governs the river towns by air.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.23,
+            "campaign": 0.08,
+            "repress": 0.17,
+            "arm": 0.22,
+            "fight": 0.25,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.1,
+            "repress": 0.15,
+            "arm": 0.22,
+            "fight": 0.5,
+            "settle": 0.03
+          },
+          "because": "Governments signed in 2013 and 2015, when the army was weak, and the clauses lapsed. The generals ended the last accord in 2024, once they had Kidal and an ally."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.17,
+            "arm": 0.2,
+            "fight": 0.21,
+            "split": 0.07,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.15,
+            "campaign": 0.05,
+            "arm": 0.17,
+            "fight": 0.52,
+            "split": 0.08,
+            "settle": 0.03
+          },
+          "because": "The movements of the north have signed, split and merged for thirty years. They leave towns they cannot hold, fight in the desert, and have worked with JNIM since 2024, as some of them had with jihadists in 2012."
+        }
+      ],
+      "sources": [
+        1,
+        2,
+        5,
+        18,
+        0,
+        16,
+        21,
+        61,
+        62,
+        60
+      ]
+    },
+    {
+      "id": "MLI:centre",
+      "title": "Hunters’ militias and jihadist units in the villages of the centre",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Village militias and the soldiers beside them",
+          "actors": [
+            "MLI:dan-na",
+            "MLI:dozo",
+            "MLI:army"
+          ]
+        },
+        {
+          "name": "JNIM’s units of the centre",
+          "actors": [
+            "MLI:jnim"
+          ]
+        }
+      ],
+      "about": "In Mopti and Ségou, fields have spread into pasture, and since 2015 the jihadist units that later joined JNIM have offered herders protection and revenge. Militias formed to defend Dogon and Bambara villages. Fulani civilians are treated as accomplices by militias and soldiers; farmers are killed or taxed by jihadists. Associations on every side ask for judges. Few courts sit.",
+      "regions": [
+        "Bandiagara",
+        "Koro and Bankass",
+        "Mopti",
+        "Djenné",
+        "Ségou",
+        "Office du Niger"
+      ],
+      "since": 2015,
+      "rung": 4,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Africa Corps",
+          "iso3": "RUS",
+          "side": 0,
+          "how": "Joint patrols with hunters of Dan Na Ambassagou in September 2026",
+          "source": 1
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "The Centre for Humanitarian Dialogue obtained a ceasefire from Dan Na Ambassagou",
+          "source": 10
+        },
+        {
+          "year": 2019,
+          "what": "About 160 people were killed in a Fulani village on 24 March; the government ordered Dan Na Ambassagou to disband, and it denied the attack",
+          "source": 2
+        },
+        {
+          "year": 2025,
+          "what": "Soldiers and Dozo members killed at least 31 people in two villages of Ségou in October, according to Human Rights Watch",
+          "source": 23
+        },
+        {
+          "year": 2026,
+          "what": "Soldiers and Dozo members killed at least 31 civilians at Sarkala Werè on 14 May, according to Human Rights Watch",
+          "source": 22
+        },
+        {
+          "year": 2026,
+          "what": "JNIM killed at least 30 people in the villages of Korikori and Gomossogou on 7 May, in reprisal against Dan Na Ambassagou, and dozens more in the next days",
+          "source": 0
+        }
+      ],
+      "triggers": [
+        "Herds that enter the fields before the harvest",
+        "The killing of a village chief or an imam",
+        "An army operation with militia guides",
+        "A jihadist blockade of a market town"
+      ],
+      "restraints": [
+        "Pacts between villages on harvest and grazing dates",
+        "Imams and customary chiefs who still mediate",
+        "The weekly markets, which need both herds and grain"
+      ],
+      "settlement": "Village pacts joined into one agreement, with mixed patrols, a land court that sits and the militias paid to disarm.",
+      "rupture": "Massacres on both sides empty whole districts, and the plateau and the delta are run by rival armed groups.",
+      "share": 0.15,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.27,
+            "campaign": 0.08,
+            "repress": 0.17,
+            "arm": 0.25,
+            "fight": 0.19,
+            "settle": 0.04
+          },
+          "high": {
+            "bargain": 0.1,
+            "repress": 0.2,
+            "arm": 0.25,
+            "fight": 0.43,
+            "split": 0.02
+          },
+          "because": "Dan Na Ambassagou signed a ceasefire in 2018, was ordered to disband in 2019 and is still armed. The army denounces the militias after a massacre and takes them along as guides before the next operation."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.12,
+            "arm": 0.18,
+            "fight": 0.36,
+            "settle": 0.04
+          },
+          "high": {
+            "bargain": 0.12,
+            "arm": 0.18,
+            "fight": 0.68,
+            "settle": 0.02
+          },
+          "because": "The units of the centre besiege a village, then offer it a pact: no weapons, a tax and their judges. Villages that keep a militia are attacked again."
+        }
+      ],
+      "sources": [
+        22,
+        21,
+        23,
+        10,
+        2,
+        0,
+        40
+      ]
+    },
+    {
+      "id": "MLI:generals-parties",
+      "title": "Generals against parties, the press and associations",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The ruling generals and their council",
+          "actors": [
+            "MLI:presidency",
+            "MLI:cnt"
+          ]
+        },
+        {
+          "name": "Banned parties, exiles and associations",
+          "actors": [
+            "MLI:rpm",
+            "MLI:urd",
+            "MLI:m5",
+            "MLI:cmas",
+            "MLI:cfr",
+            "MLI:ramlcdf"
+          ]
+        }
+      ],
+      "about": "Elections were promised for 2022, then for 2024, then put off without a date. When people demonstrated in May 2025 the government dissolved every party. Critics have been jailed, abducted or driven abroad, and 22 associations lost their permits in December 2026. From exile, a coalition around Imam Dicko asks for a civilian transition. The quarrel is over who may say when the emergency ends.",
+      "regions": [
+        "Bamako",
+        "Kati",
+        "The diaspora in France, Côte d’Ivoire and Algeria"
+      ],
+      "since": 2020,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Government of Algeria",
+          "iso3": "DZA",
+          "side": 1,
+          "how": "Lets Imam Mahmoud Dicko, who leads the exile coalition, live in Algiers since December 2023",
+          "source": 58
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1991,
+          "what": "Mass protests and mutinous officers ended 23 years of rule by Moussa Traoré in March; a free election followed in 1992",
+          "source": 2
+        },
+        {
+          "year": 2020,
+          "what": "Protests by the M5-RFP and Imam Dicko’s followers opened the way for the coup of 18 August",
+          "source": 11
+        },
+        {
+          "year": 2025,
+          "what": "The first protests for democracy since 2021 were answered with the dissolution of all parties on 13 May",
+          "source": 14
+        },
+        {
+          "year": 2026,
+          "what": "Gunmen abducted the lawyer and former minister Mountaga Tall in Bamako on 2 May; six months later his family still had no news",
+          "source": 66
+        }
+      ],
+      "triggers": [
+        "Another long shortage of fuel and electricity in Bamako",
+        "A death in custody of a known figure",
+        "The renewal of the five-year term in 2030",
+        "Salaries paid late"
+      ],
+      "restraints": [
+        "The war, which makes many people unwilling to weaken the army",
+        "Leaders in prison or abroad and parties without a legal name",
+        "Memory of how little the elected governments delivered"
+      ],
+      "settlement": "A dated election, parties legal again, prisoners freed and an amnesty that lets the officers leave without a trial.",
+      "rupture": "A fuel shortage fills the squares as in 2020, soldiers are ordered to fire, and part of the garrison refuses.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.18,
+            "campaign": 0.25,
+            "repress": 0.5,
+            "arm": 0.03,
+            "settle": 0.04
+          },
+          "high": {
+            "bargain": 0.13,
+            "campaign": 0.1,
+            "repress": 0.65,
+            "split": 0.07,
+            "settle": 0.05
+          },
+          "because": "They hold consultations whose conclusions match their plans, and answer dissent with decrees: parties in May 2025, associations in December 2026. Some critics were taken away by hooded men."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.27,
+            "campaign": 0.5,
+            "protest": 0.15,
+            "split": 0.06,
+            "settle": 0.02
+          },
+          "high": {
+            "bargain": 0.18,
+            "campaign": 0.27,
+            "protest": 0.45,
+            "split": 0.06,
+            "settle": 0.04
+          },
+          "because": "They filled the squares in 1991 and 2020, but the protests of May 2025 stopped within days once activists disappeared. Since then they go to court or speak from abroad."
+        }
+      ],
+      "sources": [
+        3,
+        14,
+        34,
+        24,
+        29,
+        23,
+        11,
+        58,
+        66
+      ]
+    },
+    {
+      "id": "MLI:barracks",
+      "title": "The palace and the barracks",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The president and the officers around him",
+          "actors": [
+            "MLI:presidency",
+            "MLI:africa-corps"
+          ]
+        },
+        {
+          "name": "Officers passed over, blamed or arrested",
+          "actors": [
+            "MLI:army"
+          ]
+        }
+      ],
+      "about": "Five presidents have been removed by soldiers since 1968; the coup of 2012 followed defeats in the north. The government said in August 2025 that it had stopped another and arrested two generals. After the attacks of April 2026 a military court opened a case against five serving or former soldiers for collusion. The defence minister, one of the officers at the centre of power, was killed in those attacks, and the press reports rivalries among the generals who remain.",
+      "regions": [
+        "Kati",
+        "Bamako"
+      ],
+      "since": 1968,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Government of Russia",
+          "iso3": "RUS",
+          "side": 0,
+          "how": "Its troops guard the government they serve beside",
+          "source": 7
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1968,
+          "what": "Young officers overthrew the first president, Modibo Keïta",
+          "source": 2
+        },
+        {
+          "year": 2012,
+          "what": "Soldiers angry at defeats in the north took power on 22 March, a month before an election",
+          "source": 1
+        },
+        {
+          "year": 2020,
+          "what": "Colonels from Kati arrested the president on 18 August; nine months later they arrested his successor",
+          "source": 3
+        },
+        {
+          "year": 2025,
+          "what": "Two generals, other soldiers, several civilians and a French national were arrested in August over what the government called a plot",
+          "source": 14
+        }
+      ],
+      "triggers": [
+        "Another garrison lost with its men",
+        "Promotions and mining money kept inside a small circle",
+        "Arrests of popular officers",
+        "The departure of the Russian troops"
+      ],
+      "restraints": [
+        "The siege, which makes a quarrel in Bamako dangerous to everyone in uniform",
+        "Russian troops, and an intelligence service run by one of the ruling officers",
+        "The promotion of the ruling colonels to general, which gives each of them something to lose"
+      ],
+      "settlement": "The generals agree on a successor and a rule for replacing him, and the officers in prison are released quietly.",
+      "rupture": "Units from the front drive on Kati after a defeat, and for some days Bamako has two radio stations and two presidents.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.37,
+            "campaign": 0.13,
+            "repress": 0.42,
+            "arm": 0.05,
+            "settle": 0.03
+          },
+          "high": {
+            "bargain": 0.2,
+            "repress": 0.52,
+            "arm": 0.08,
+            "fight": 0.13,
+            "split": 0.04,
+            "settle": 0.03
+          },
+          "because": "The rulers promote rivals or arrest them. They took power that way themselves in 2020 and 2021, and struck first in August 2025."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.51,
+            "campaign": 0.12,
+            "protest": 0.12,
+            "arm": 0.08,
+            "fight": 0.03,
+            "split": 0.14
+          },
+          "high": {
+            "bargain": 0.27,
+            "protest": 0.16,
+            "arm": 0.1,
+            "fight": 0.2,
+            "split": 0.25,
+            "settle": 0.02
+          },
+          "because": "The mutiny of 2012 began with anger over weapons at the front and ended in the palace the next day; that of 2020 took one day. Most grievances stop at a complaint."
+        }
+      ],
+      "sources": [
+        14,
+        0,
+        27,
+        31,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "MLI:jihadists",
+      "title": "JNIM against the Islamic State in the east",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "JNIM",
+          "actors": [
+            "MLI:jnim"
+          ]
+        },
+        {
+          "name": "Islamic State – Sahel Province",
+          "actors": [
+            "MLI:issp"
+          ]
+        }
+      ],
+      "about": "The two groups left each other alone until 2019. Since then they have fought over wells, cattle tax, gold sites and recruits between Ménaka, Gao and the borders of Niger and Burkina Faso. One count gives about 2,200 fighters killed across the Sahel. Both punish villages for paying the other. The fighting grew again in the autumn of 2026, with a large battle in Burkina Faso.",
+      "regions": [
+        "Ménaka",
+        "Ansongo",
+        "Labbezanga",
+        "Gourma"
+      ],
+      "since": 2019,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2019,
+          "what": "Years in which the two groups left each other alone ended, and open war followed",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "The Islamic State claimed to have killed more than 400 fighters of JNIM in Burkina Faso on 10 October; JNIM gives another account",
+          "source": 25
+        },
+        {
+          "year": 2026,
+          "what": "Fighters of the Islamic State killed at least 48 civilians near Ménaka on 18 October",
+          "source": 26
+        }
+      ],
+      "triggers": [
+        "Control of a gold site or a well",
+        "Defections from one group to the other",
+        "An army withdrawal that leaves a town to be taken",
+        "Raids on herds"
+      ],
+      "restraints": [
+        "Distance and the dry season",
+        "Army and Russian strikes on both",
+        "Clan chiefs who trade access for quiet"
+      ],
+      "settlement": "A tacit line between two zones, respected as long as neither group needs the other’s taxes.",
+      "rupture": "One group absorbs the other’s fighters and holds the whole border zone from the river to Niger.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.14,
+            "campaign": 0.12,
+            "arm": 0.24,
+            "fight": 0.47,
+            "settle": 0.03
+          },
+          "high": {
+            "bargain": 0.07,
+            "campaign": 0.05,
+            "arm": 0.23,
+            "fight": 0.65
+          },
+          "because": "It tolerated its rival until 2019 and has tried to push it out of the west since. It presents itself to villages as the lesser tax."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.05,
+            "campaign": 0.08,
+            "arm": 0.27,
+            "fight": 0.57,
+            "split": 0.03
+          },
+          "high": {
+            "bargain": 0.03,
+            "campaign": 0.03,
+            "arm": 0.22,
+            "fight": 0.69,
+            "split": 0.03
+          },
+          "because": "It rarely makes pacts. It attacks communities it accuses of helping the army or JNIM, as near Ménaka in October 2026."
+        }
+      ],
+      "sources": [
+        25,
+        26,
+        1,
+        9
+      ]
+    },
+    {
+      "id": "MLI:slavery",
+      "title": "Families kept in inherited slavery against those who uphold it",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Associations against inherited slavery",
+          "actors": [
+            "MLI:temedt",
+            "MLI:gambana"
+          ]
+        },
+        {
+          "name": "Notables who uphold inherited status in some village councils",
+          "actors": [
+            "MLI:chiefs"
+          ]
+        }
+      ],
+      "about": "In parts of Kayes and the north, some families are still treated as the slaves of others because their ancestors were. Estimates speak of about 800,000 people of such descent, some 200,000 of them in servitude. A law of October 2024 made inherited slavery a crime in its own name; in one year 234 people were prosecuted for it and two convicted. In Kayes more than 3,000 people have had to leave their villages since 2018. One of the associations banned in December 2026 worked on this subject.",
+      "regions": [
+        "Kayes",
+        "Yélimané",
+        "Gao",
+        "Timbuktu",
+        "Ménaka"
+      ],
+      "since": 2006,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2011,
+          "what": "The first person prosecuted for slavery in Mali went on trial in Gao; the rebellion of 2012 interrupted the case",
+          "source": 13
+        },
+        {
+          "year": 2012,
+          "what": "Associations reported that some freed families were taken back by former masters during the rebellion",
+          "source": 13
+        },
+        {
+          "year": 2020,
+          "what": "Four activists against slavery were beaten to death at Djandjoumé, in Kayes; large demonstrations followed in the town",
+          "source": 70
+        },
+        {
+          "year": 2024,
+          "what": "The appointed council made all forms of slavery a crime in October, inherited slavery included",
+          "source": 71
+        },
+        {
+          "year": 2026,
+          "what": "Women of Kayes held a round table on 18 December on inherited slavery and violence against women",
+          "source": 43
+        }
+      ],
+      "triggers": [
+        "A family that refuses the word slave at a wedding or a funeral",
+        "The expulsion of families from a village",
+        "A trial of notables",
+        "A dispute over a field or a well"
+      ],
+      "restraints": [
+        "Imams, chiefs and emigrants who mediate",
+        "Lawyers paid by associations, and some judges",
+        "The law of 2024, which makes the practice a crime"
+      ],
+      "settlement": "Trials that end in sentences, land titles in the names of the families concerned, and chiefs who say the status is over.",
+      "rupture": "Families are driven out by the hundred, and young men on both sides look for protection from an armed group.",
+      "share": 0.02,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.32,
+            "campaign": 0.5,
+            "protest": 0.15,
+            "settle": 0.03
+          },
+          "high": {
+            "bargain": 0.23,
+            "campaign": 0.35,
+            "protest": 0.36,
+            "arm": 0.02,
+            "settle": 0.04
+          },
+          "because": "They pay lawyers, march, hold public meetings and argue in message groups that reach the emigrants. They asked for a law from 2006 and obtained it in 2024. They have no weapons."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.42,
+            "campaign": 0.25,
+            "repress": 0.28,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.24,
+            "campaign": 0.1,
+            "repress": 0.52,
+            "arm": 0.04,
+            "fight": 0.06,
+            "settle": 0.04
+          },
+          "because": "Former masters have pressed dependants to vote as told, and in 2012 some took families back by force. The judge of the first trial had to leave Gao for his safety. Others accept mediation."
+        }
+      ],
+      "sources": [
+        13,
+        2,
+        43,
+        48,
+        34,
+        70,
+        71
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "DZA",
+      "about": "In December 2023 Bamako accused Algeria’s ambassador of meeting rebel leaders. On 31 March 2025 Algeria shot down a Malian drone that it said had crossed the border; both sides then closed their skies and withdrew ambassadors. In July 2026 the ambassadors returned and the airspace reopened.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 16
+    },
+    {
+      "iso3": "MRT",
+      "about": "A border of 2,236 km that herders, refugees and fighters all cross. Mauritania has protested over incidents involving its civilians; it rejects the claim that armed groups use its refugee camps. Both have kept their diplomats talking.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 17
+    },
+    {
+      "iso3": "CIV",
+      "about": "The road from Abidjan carries much of Mali’s fuel, and JNIM threatens it. After several years of tension, the head of Ivorian intelligence was invited to Bamako in October 2026 to restart cooperation.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 31
+    },
+    {
+      "iso3": "FRA",
+      "about": "French troops fought in Mali from 2013 to 2022 and were told to leave. Bamako accused French intelligence of a plot in August 2025. The French national held in the case was sentenced in June 2026 and pardoned in August.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 15
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.45,
+    "coup": 1.4,
+    "autocracy": 1.3,
+    "growth": 0.95,
+    "because": "Three wars at once, a declared siege of the capital and an alliance of jihadists and separatists put it above countries with a similar past, though the armed groups also fight one another. The army has taken power in 1968, 1991, 2012, 2020 and 2021 and investigated its own soldiers in 2025 and 2026. With no parties and no election date, a return to open politics is unlikely soon. Gold and lithium support growth; the cost of fuel, drones and lost farmland holds it back."
+  },
+  "economy": {
+    "engines": [
+      "Gold: about 40 tonnes in 2025, and four fifths of exports",
+      "Cotton, on which about a fifth of the population depends",
+      "Farming, herding and fishing, the work of about 80% of people",
+      "Lithium from Goulamina and nearby mines",
+      "Money sent home by emigrants"
+    ],
+    "weakSpots": [
+      "About 95% of fuel comes by road through Senegal and Côte d’Ivoire, under attack since 2025",
+      "Four people in ten have electricity, two in ten in the countryside",
+      "One metal brings most of the export income",
+      "About 235,000 young people look for a first job every year",
+      "Rain and the flood of the Niger decide the harvest"
+    ]
+  },
+  "threads": [
+    {
+      "id": "MLI:classes-suspended",
+      "title": "Bamako closes its schools for want of fuel",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "Bamako closed its schools again for want of fuel",
+      "aside": "The announcement was made on television, about an hour after the power went.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.45,
+      "needs": [
+        "war"
+      ],
+      "stops": [],
+      "today": "Schools and universities closed across the country from 27 October to 9 November 2025, because attacks on tankers had cut the fuel supply. The attacks went on in 2026.",
+      "sources": [
+        14,
+        19
+      ]
+    },
+    {
+      "id": "MLI:tankers",
+      "title": "Fuel without an escort",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Fuel tankers drove into Bamako without an escort",
+      "aside": "The commander of the convoys was thanked for his service and posted to road traffic.",
+      "earliest": 2027,
+      "latest": 2041,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The country imports about 95% of its fuel by road. The army escorted some 900 tankers to the capital in one convoy in September 2026.",
+      "sources": [
+        2,
+        19
+      ]
+    },
+    {
+      "id": "MLI:ecowas-accord",
+      "title": "Terms with ECOWAS",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The Sahel states and ECOWAS signed an accord on trade and travel",
+      "aside": "The buses between Bamako and Abidjan had never been informed of the separation.",
+      "earliest": 2027,
+      "latest": 2034,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "Mali left ECOWAS in January 2025. The two blocs want a framework accord by the middle of 2027.",
+      "sources": [
+        35,
+        6
+      ]
+    },
+    {
+      "id": "MLI:gold-bar",
+      "title": "A refinery for Malian gold",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Bamako poured its first refined bar of gold",
+      "aside": "London asked to see the refinery’s certificate. Bamako asked to see London’s.",
+      "earliest": 2027,
+      "latest": 2038,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "Precious metals made 82% of exports in 2025 and leave mostly unrefined. Mali is planning a refinery; Burkina Faso opened one in September 2026.",
+      "sources": [
+        32,
+        36
+      ]
+    },
+    {
+      "id": "MLI:russians-leave",
+      "title": "The Africa Corps goes home",
+      "kind": "conflict",
+      "tone": "neutral",
+      "headline": "The last Russian soldiers flew out of Bamako",
+      "aside": "They left from the runway that the French and the United Nations had used. The airport had a form for it.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [],
+      "quits": [
+        "MLI:africa-corps"
+      ],
+      "today": "French troops left in 2022 and the UN mission in 2023. Between 1,000 and 2,000 Russian troops remain.",
+      "sources": [
+        7,
+        1
+      ]
+    },
+    {
+      "id": "MLI:ballot",
+      "title": "The election that kept its date",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Malians chose a president at the ballot box again",
+      "aside": "The date had moved so often that the printer of the ballots asked to be paid first.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "A vote was promised for 2022, then for 2024, then put off without a date. All parties were dissolved in May 2025.",
+      "sources": [
+        3,
+        14
+      ]
+    },
+    {
+      "id": "MLI:lithium",
+      "title": "Lithium leaves as more than rock",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Mali shipped its first battery-grade lithium",
+      "aside": "One sack weighed twenty-five kilos. As rock, the same lithium had needed a donkey and a cart.",
+      "earliest": 2031,
+      "latest": 2050,
+      "chance": 0.15,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Mines at Goulamina and nearby gave about 9,400 tonnes of lithium in 2025. Chinese interests in the country’s mines centre on Goulamina.",
+      "sources": [
+        20,
+        46
+      ]
+    },
+    {
+      "id": "MLI:herds",
+      "title": "The herds’ road north closes",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Mauritania closed its pastures to Malian herds for a whole dry season",
+      "aside": "Herders had crossed there long before there was a line to cross. That year the line was guarded, and many sold their animals.",
+      "earliest": 2028,
+      "latest": 2052,
+      "chance": 0.2,
+      "needs": [
+        "war"
+      ],
+      "stops": [],
+      "today": "Mali and Mauritania share 2,236 kilometres of border. Tension there already limits the movements of herders and refugees, and Mauritania has tightened its border measures.",
+      "sources": [
+        17,
+        45
+      ]
+    },
+    {
+      "id": "MLI:northern-statute",
+      "title": "A statute for the north",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The north of Mali elected its own assembly under a new statute",
+      "aside": "The archivist filed the agreement beside the earlier ones and left some space on the shelf.",
+      "earliest": 2030,
+      "latest": 2062,
+      "chance": 0.3,
+      "needs": [
+        "settlement"
+      ],
+      "stops": [],
+      "today": "The Algiers accords of 2015 promised regional powers. Bamako ended them in January 2024.",
+      "sources": [
+        1,
+        18
+      ]
+    },
+    {
+      "id": "MLI:schools-centre",
+      "title": "The schools of the centre reopen",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Mopti and Ségou reopened the last of their closed schools",
+      "aside": "Some registers still held the old class lists. A few of the new teachers found their own names in them.",
+      "earliest": 2030,
+      "latest": 2056,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Insecurity had closed 1,950 schools across the country by October 2022 and 1,792 were still shut in November 2024, which kept more than half a million children out of class.",
+      "sources": [
+        41,
+        71
+      ]
+    },
+    {
+      "id": "MLI:manuscripts",
+      "title": "The manuscripts go back to Timbuktu",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The manuscripts of Timbuktu went home",
+      "aside": "They had left in secret and in a hurry. They came back with insurance forms in triplicate.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "About 350,000 manuscripts were smuggled out in 2012 and 2013. Some 300,000 were still in Bamako in 2022.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "MLI:world-cup",
+      "title": "The first World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Mali qualified for its first World Cup",
+      "aside": "The under-17s had been promising it to the country for as long as anyone could remember.",
+      "earliest": 2029,
+      "latest": 2062,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [],
+      "cycle": "football World Cup",
+      "today": "The senior team has never qualified. The youth teams reach the last rounds of their World Cups; the under-17s went out on penalties in the quarter-final in December 2026.",
+      "sources": [
+        56,
+        42
+      ]
+    },
+    {
+      "id": "MLI:diesel",
+      "title": "Diesel goes quiet",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Mali switched off its last large diesel power station",
+      "aside": "The engineers held a minute of silence, mostly to find out what it sounded like.",
+      "earliest": 2036,
+      "latest": 2062,
+      "chance": 0.5,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [],
+      "today": "Diesel made 66% of electricity in 2023 and solar 2.7%. Four people in ten have power.",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "MLI:dakar-train",
+      "title": "The train to Dakar",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "A passenger train ran from Bamako to Dakar again",
+      "aside": "It arrived the day after it was expected, which older passengers took as proof that it was the same line.",
+      "earliest": 2034,
+      "latest": 2066,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "No passenger train has crossed the border since 2010. The Malian section, Bamako to Kayes, reopened in 2023.",
+      "sources": [
+        53,
+        2
+      ]
+    },
+    {
+      "id": "MLI:moura",
+      "title": "A trial for Moura",
+      "kind": "society",
+      "tone": "good",
+      "headline": "A Malian court opened the trial over the killings at Moura",
+      "aside": "The hearing began with the reading of the names. It took the whole of the first day.",
+      "earliest": 2036,
+      "latest": 2072,
+      "chance": 0.15,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Human Rights Watch reported that soldiers and allied fighters executed more than 300 men in custody there in March 2022. The case has not reached a public trial.",
+      "sources": [
+        41,
+        23,
+        2
+      ]
+    },
+    {
+      "id": "MLI:bambara",
+      "title": "The exam in Bambara",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Pupils sat the baccalauréat in Bambara",
+      "aside": "The reform was announced in French, so that the ministries would understand it.",
+      "earliest": 2038,
+      "latest": 2070,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [],
+      "today": "French lost its official rank in 2023 and is still the language of offices and schools. About 80% of people speak Bambara, and thirteen national languages are recognised.",
+      "sources": [
+        57,
+        2
+      ]
+    },
+    {
+      "id": "MLI:aes-closes",
+      "title": "The Sahel confederation closes",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The confederation of Sahel states closed its offices",
+      "aside": "Mali had left a federation before, in its first summer of independence. This one had lasted long enough to have pensioners.",
+      "earliest": 2036,
+      "latest": 2078,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "once": "end of the Sahel confederation",
+      "today": "Mali, Burkina Faso and Niger formed a confederation in 2024. It has a passport, a parliament of 45 members and a bank that has yet to publish a loan.",
+      "sources": [
+        6,
+        37,
+        2
+      ]
+    },
+    {
+      "id": "MLI:faguibine",
+      "title": "Water in Lake Faguibine",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The Niger reached Lake Faguibine again",
+      "aside": "Families who had farmed the lake bed for three generations asked for notice in writing.",
+      "earliest": 2042,
+      "latest": 2084,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The lake, once 590 square kilometres, has been mostly dry since the droughts of the 1970s and was empty in 2021. An office to clear its channels dates from 2006.",
+      "sources": [
+        52
+      ]
+    },
+    {
+      "id": "MLI:loulo",
+      "title": "The last gold of Loulo",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The last bar of gold left Loulo-Gounkoto",
+      "aside": "The pit filled with rain. The dispute over its tax bill remained open for another six years.",
+      "earliest": 2046,
+      "latest": 2078,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [],
+      "today": "The mine, one of Africa’s largest, gave 723,000 ounces of gold in 2024 and restarted after a two-year dispute with the state.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "MLI:delta-flood",
+      "title": "The flood that did not come",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The flood failed in the inner Niger delta for a third year",
+      "aside": "For centuries fishers, herders and rice farmers had used the same water in turn. The calendar of turns was still read out that year.",
+      "earliest": 2054,
+      "latest": 2096,
+      "chance": 0.25,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The annual flood feeds fishing, herding and rice over 4.1 million hectares of protected wetland. It already varies greatly from year to year.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "MLI:djenne",
+      "title": "Two coats for the mosque",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Djenné plastered its great mosque twice in one year",
+      "aside": "Heavier rain was the reason. It meant two festivals, and no one in the town asked for a second opinion.",
+      "earliest": 2058,
+      "latest": 2100,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The largest mud-brick building in the world gets a new coat from the whole town every year. Part of a tower fell in 2009 after 75 millimetres of rain in a day.",
+      "sources": [
+        54
+      ]
+    },
+    {
+      "id": "MLI:bamako-flood",
+      "title": "The river comes into Bamako",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The Niger flooded a third of Bamako",
+      "aside": "The maps of the flood zone had been ready for years. The river had not needed them.",
+      "earliest": 2064,
+      "latest": 2100,
+      "chance": 0.2,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Floods struck the country in 2024 and 2025. The capital, more than four million people, has grown along both banks of the river.",
+      "sources": [
+        47,
+        2
+      ]
+    },
+    {
+      "id": "MLI:markala",
+      "title": "The canals catch up with the plan",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The canals of Markala watered their five hundred thousandth hectare",
+      "aside": "That was a little over a quarter of the plan of the nineteen-twenties. The office called it progress and corrected the date.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.12,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Office du Niger irrigates about 100,000 hectares. Its founders planned 1.85 million and used forced labour to begin.",
+      "sources": [
+        51
+      ]
+    },
+    {
+      "id": "MLI:last-case",
+      "title": "The last case of inherited slavery",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The court in Kayes closed its last case of inherited slavery",
+      "aside": "The registers filled several shelves. Most of the people in them had waited longer than their judges had lived.",
+      "earliest": 2064,
+      "latest": 2100,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Associations estimate that about 200,000 people live in direct servitude. The first trial opened in 2011, and a law of October 2024 made inherited slavery a crime in its own name.",
+      "sources": [
+        13,
+        71,
+        43
+      ]
+    },
+    {
+      "id": "MLI:timbuktu-university",
+      "title": "A university in Timbuktu",
+      "kind": "science",
+      "tone": "good",
+      "headline": "Timbuktu opened a university",
+      "aside": "Its prospectus described the previous four centuries as a break between terms.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Families of the city kept hundreds of thousands of manuscripts on law, medicine and the stars. Most have never been studied, and the country’s main university is in Bamako.",
+      "sources": [
+        55,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 Mali offensives",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Mali_offensives&oldid=1392240546",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Mali War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mali_War&oldid=1392108525",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Mali",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mali&oldid=1392191045",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Politics of Mali",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Politics_of_Mali&oldid=1380083888",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Jama’at Nusrat al-Islam wal-Muslimin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jama'at_Nusrat_al-Islam_wal-Muslimin&oldid=1389677960",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Azawad Liberation Front",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Azawad_Liberation_Front&oldid=1389207969",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Alliance of Sahel States",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alliance_of_Sahel_States&oldid=1392001960",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Africa Corps (Russia)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Africa_Corps_(Russia)&oldid=1392880827",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Malian Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Malian_Armed_Forces&oldid=1392725192",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Islamic State – Sahel Province",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Islamic_State_%E2%80%93_Sahel_Province&oldid=1383781371",
+      "date": "2026-11-04"
+    },
+    {
+      "title": "Dan Na Ambassagou",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dan_Na_Ambassagou&oldid=1388265085",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Mahmoud Dicko",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mahmoud_Dicko&oldid=1387479480",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "High Islamic Council of Mali",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=High_Islamic_Council_of_Mali&oldid=1349996218",
+      "date": "2026-04-19"
+    },
+    {
+      "title": "Slavery in Mali",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Slavery_in_Mali&oldid=1348252392",
+      "date": "2026-04-11"
+    },
+    {
+      "title": "2025 in Mali",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025_in_Mali&oldid=1332853191",
+      "date": "2026-01-14"
+    },
+    {
+      "title": "2026 in Mali",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Mali&oldid=1380072754",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Algeria–Mali relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Algeria%E2%80%93Mali_relations&oldid=1387833470",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Mali–Mauritania relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mali%E2%80%93Mauritania_relations&oldid=1392526716",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Tuareg rebels withdraw from strategic town of Kidal in northern Mali",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/10/6/tuareg-rebels-withdraw-from-strategic-town-of-kidal-in-northern-mali",
+      "date": "2026-10-06"
+    },
+    {
+      "title": "Mali marks independence amid a worsening security crisis",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/9/22/mali-marks-independence-amid-a-worsening-security-crisis",
+      "date": "2026-09-22"
+    },
+    {
+      "title": "Malian armed forces rescue 18 Chinese hostages abducted from mines",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/16/malian-armed-forces-rescue-18-chinese-hostages-abducted-from-mines",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Mali: Military Attacks on Civilians, Insurgent Abuses",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/10/19/mali-military-attacks-on-civilians-insurgent-abuses",
+      "date": "2026-10-19"
+    },
+    {
+      "title": "Mali: Grave Abuses Amid Renewed Fighting",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/06/28/mali-grave-abuses-amid-renewed-fighting",
+      "date": "2026-06-28"
+    },
+    {
+      "title": "World Report 2026: Mali",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2026/country-chapters/mali",
+      "date": "2026"
+    },
+    {
+      "title": "Au Mali, Assimi Goïta fait interdire une vingtaine d’associations critiques envers la junte",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1872964/societe/au-mali-assimi-goita-fait-interdire-une-vingtaine-dassociations-critiques-envers-la-junte/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Rançons, zakat, territoire : la guerre entre le Jnim et l’État islamique s’intensifie au Sahel",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1852646/politique/rancons-zakat-territoire-la-guerre-entre-le-jnim-et-letat-islamique-sintensifie-au-sahel/",
+      "date": "2026-10"
+    },
+    {
+      "title": "Massacre au Mali : l’État islamique s’attaque à la communauté idaksahak dans la région de Ménaka",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1854056/politique/massacre-au-mali-letat-islamique-sattaque-a-la-communaute-idaksahak-dans-la-region-de-menaka/",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Mali : les raisons des tensions entre Ismaël Wagué et Sékou Bolly",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1854322/politique/mali-les-raisons-des-tensions-entre-ismael-wague-et-sekou-bolly/",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Guerre de pouvoir à la tête de Tabital Pulaaku : la communauté peule face à ses divisions",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1858032/politique/guerre-de-pouvoir-a-la-tete-de-tabital-pulaaku-la-communaute-peule-face-a-ses-divisions/",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "Mali : que sont devenus les anciens ténors de la classe politique ?",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1855289/politique/mali-que-sont-devenus-les-anciens-tenors-de-la-classe-politique/",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "Au Mali, la lente déchéance des figures du M5-RFP",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1855371/politique/au-mali-la-lente-decheance-des-figures-du-m5-rfp/",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Côte d’Ivoire-Mali : le patron des renseignements ivoiriens attendu à Bamako",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1851614/politique/cote-divoire-mali-le-patron-des-renseignements-ivoiriens-attendu-a-bamako/",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Burkina, Mali, Guinée : le pari de la reprise en main de l’or porte-t-il ses fruits ?",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1854104/economie-entreprises/burkina-mali-guinee-le-pari-de-la-reprise-en-main-de-lor-porte-t-il-ses-fruits/",
+      "date": "2026-10-21"
+    },
+    {
+      "title": "Armée malienne : 366 frappes aériennes en six semaines",
+      "publisher": "Journal du Mali",
+      "url": "https://journaldumali.com/armee-malienne-366-frappes-aeriennes-en-six-semaines/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Contrôle des associations : le gouvernement retire 22 récépissés",
+      "publisher": "Journal du Mali",
+      "url": "https://journaldumali.com/controle-des-associations-le-gouvernement-retire-22-recepisses/",
+      "date": "2026-12"
+    },
+    {
+      "title": "CEDEAO–AES : Abuja fixe un cap aux négociations",
+      "publisher": "Journal du Mali",
+      "url": "https://journaldumali.com/cedeao-aes-abuja-fixe-un-cap-aux-negociations/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Exportations : la transformation locale face au poids des métaux précieux",
+      "publisher": "Journal du Mali",
+      "url": "https://journaldumali.com/exportations-la-transformation-locale-face-au-poids-des-metaux-precieux/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Confédération AES : les effets concrets encore à mesurer",
+      "publisher": "Journal du Mali",
+      "url": "https://journaldumali.com/confederation-aes-les-effets-concrets-encore-a-mesurer/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Délégations spéciales : le CNT adopte l’élargissement de leurs compétences",
+      "publisher": "Journal du Mali",
+      "url": "https://journaldumali.com/delegations-speciales-le-cnt-adopte-lelargissement-de-leurs-competences/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Autorités et légitimités traditionnelles : quelle autonomie face à l’État ?",
+      "publisher": "Journal du Mali",
+      "url": "https://journaldumali.com/autorites-et-legitimites-traditionnelles-quelle-autonomie-face-a-letat/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Carte judiciaire : la réforme bute sur les effectifs et l’insécurité",
+      "publisher": "Journal du Mali",
+      "url": "https://journaldumali.com/carte-judiciaire-la-reforme-bute-sur-les-effectifs-et-linsecurite/",
+      "date": "2026-12"
+    },
+    {
+      "title": "World Report 2023: Mali",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2023/country-chapters/mali",
+      "date": "2023"
+    },
+    {
+      "title": "Mondial U17 2026 : les leçons d’une désillusion pour le Mali",
+      "publisher": "Journal du Mali",
+      "url": "https://journaldumali.com/mondial-u17-2026-les-lecons-dune-desillusion-pour-le-mali/",
+      "date": "2026-12"
+    },
+    {
+      "title": "VBG et esclavage par ascendance : les femmes de Kayes en première ligne",
+      "publisher": "Studio Tamani",
+      "url": "https://www.studiotamani.org/211754-vbg-et-esclavage-par-ascendance-les-femmes-de-kayes-en-premiere-ligne",
+      "date": "2026-12"
+    },
+    {
+      "title": "Forum Mali Kura : le Mali à la conquête des investisseurs",
+      "publisher": "Studio Tamani",
+      "url": "https://www.studiotamani.org/211454-forum-mali-kura-le-mali-a-la-conquete-des-investisseurs",
+      "date": "2026-12"
+    },
+    {
+      "title": "Les éleveurs et l’angoisse de la saison sèche",
+      "publisher": "Studio Tamani",
+      "url": "https://www.studiotamani.org/211848-les-eleveurs-et-langoisse-de-la-saison-seche",
+      "date": "2026-12"
+    },
+    {
+      "title": "Mali: country overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/ext/en/country/mali",
+      "date": "2026"
+    },
+    {
+      "title": "Mali",
+      "publisher": "United Nations OCHA",
+      "url": "https://www.unocha.org/mali",
+      "date": "2026"
+    },
+    {
+      "title": "Freedom in the World 2025: Mali",
+      "publisher": "Freedom House",
+      "url": "https://freedomhouse.org/country/mali/freedom-world/2025",
+      "date": "2025"
+    },
+    {
+      "title": "Barrick Mining",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Barrick_Mining&oldid=1390979567",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Inner Niger Delta",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inner_Niger_Delta&oldid=1391420668",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Office du Niger",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Office_du_Niger&oldid=1368533008",
+      "date": "2026-08-09"
+    },
+    {
+      "title": "Lake Faguibine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lake_Faguibine&oldid=1387585120",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Dakar–Niger Railway",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dakar%E2%80%93Niger_Railway&oldid=1355945529",
+      "date": "2026-05-24"
+    },
+    {
+      "title": "Great Mosque of Djenné",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Great_Mosque_of_Djenn%C3%A9&oldid=1388315671",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Timbuktu Manuscripts",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Timbuktu_Manuscripts&oldid=1387428177",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Mali national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mali_national_football_team&oldid=1392830849",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Languages of Mali",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Languages_of_Mali&oldid=1392773393",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Mali : en exil à Alger, l’imam Dicko rejoint une nouvelle coalition clandestine d’opposition",
+      "publisher": "KOACI",
+      "url": "https://www.koaci.com/index.php/article/2025/12/05/mali/politique/mali-en-exil-a-alger-limam-dicko-rejoint-une-nouvelle-coalition-clandestine-dopposition_192566.html",
+      "date": "2025-12-05"
+    },
+    {
+      "title": "Mali : la CFR de l’imam Mahmoud Dicko exige la démission de la junte",
+      "publisher": "Seneweb",
+      "url": "https://www.seneweb.com/fr/news/Afrique/mali-imam-mahmoud-dickos-cfr-demands-the-juntas-resignation_n_490798.html",
+      "date": "2026-04"
+    },
+    {
+      "title": "Mali : la coalition d’opposition CFR veut discuter avec les groupes armés, pour quel projet ?",
+      "publisher": "RFI, via allAfrica",
+      "url": "https://fr.allafrica.com/stories/202605050793.html",
+      "date": "2026-05-05"
+    },
+    {
+      "title": "Mali says 82 soldiers captured by armed groups have been freed",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/8/14/mali-says-82-soldiers-captured-by-armed-groups-have-been-freed",
+      "date": "2026-08-14"
+    },
+    {
+      "title": "Tuareg rebels free more Malian soldiers in prisoner swap, sources say",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/8/29/tuareg-rebels-free-more-malian-soldiers-in-prisoner-swap-sources-say",
+      "date": "2026-08-29"
+    },
+    {
+      "title": "Chefferies locales : un nouveau cadre pour les désignations",
+      "publisher": "Journal du Mali",
+      "url": "https://journaldumali.com/chefferies-locales-un-nouveau-cadre-pour-les-designations/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Niono : l’hôpital soigne les blessés malgré les dégâts",
+      "publisher": "Journal du Mali",
+      "url": "https://journaldumali.com/niono-lhopital-soigne-les-blesses-malgre-les-degats/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Mali: Military Killed, Mutilated Civilians on Ethnic Basis",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/12/08/mali-military-killed-mutilated-civilians-on-ethnic-basis",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Critic of Mali’s Junta Forcibly Disappeared Six Months On",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/10/30/critic-of-malis-junta-forcibly-disappeared-six-months-on",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Rally for Mali",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rally_for_Mali&oldid=1388984214",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Union for the Republic and Democracy",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Union_for_the_Republic_and_Democracy&oldid=1388986603",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "National Workers’ Union of Mali",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Workers%27_Union_of_Mali&oldid=1350003508",
+      "date": "2026-04-19"
+    },
+    {
+      "title": "Descent-based slavery",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Descent-based_slavery&oldid=1382293522",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "2025 Trafficking in Persons Report: Mali",
+      "publisher": "US Department of State",
+      "url": "https://www.state.gov/reports/2025-trafficking-in-persons-report/mali/",
+      "date": "2025"
+    },
+    {
+      "title": "Dissolution de 22 associations : le Réseau anticorruption menace de saisir la justice",
+      "publisher": "Studio Tamani",
+      "url": "https://www.studiotamani.org/211795-dissolution-de-22-associations-le-reseau-anticorruption-menace-de-saisir-la-justice",
+      "date": "2026-12-21"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "CFR: the file knew only one sentence about it. It is the coalition that Imam Dicko has led from Algiers since December 2025, with a programme of its own; founding date, aims, status, weight and three sources added.",
+      "Slavery divide: the file said only that slavery is illegal. A law of October 2024 made inherited slavery a crime; the law, one year of trials, the killings at Djandjoumé and the 3,000 people driven out in Kayes are now in, with RMFP-Gambana as an actor.",
+      "Algeria: the source given did not mention an exiled imam or mediation. The rivalry now follows its source, and hosting the imam is cited to KOACI.",
+      "Mauritania: the source speaks of incidents involving civilians, not of citizens killed by Malian and Russian troops. Reworded.",
+      "Côte d’Ivoire: the source announces a visit by the head of Ivorian intelligence after years of tension. It does not say that Bamako accused Abidjan of hostility.",
+      "JNIM and Islamic State: the figures of 10,000 and 2,000 fighters cover several countries, not Mali alone.",
+      "Army: 40,000 was an undated figure; replaced by 41,000 military and paramilitary troops in 2025.",
+      "Dan Na Ambassagou: the figure of 5,000 has no date and was not the claim of 2018 that the file described. Removed.",
+      "Transitional council: a vote on the budget for 2027 had no source. Replaced by the vote on village chiefs.",
+      "FLA: about 140 soldiers freed in August, part of them in an exchange. Togo as an intermediary had no source; Algeria has one. Its cooperation with JNIM dates from 2024, not 2026.",
+      "Truce of March 2026: what the government denied is the release of prisoners. Both playbook lines corrected.",
+      "August 2025 arrests: two generals, other soldiers and civilians, not dozens of soldiers. The case after April 2026 concerns five serving or former soldiers, not officers.",
+      "Jihadists: the battle of 10 October took place in Burkina Faso.",
+      "Centre: JNIM did not exist in 2015. A massacre by JNIM in May 2026 was added; the list showed only killings by soldiers and militias.",
+      "Road to Bamako: civilian deaths on both sides, the burned buses of Zambougou, the five men killed at Daba and the hospital of Niono were added.",
+      "Village councils: the status now follows the ordinance of August 2026. A sentence on chiefs who defend inherited status had no source.",
+      "Tabital Pulaaku: the source is about the international association and its two presidents.",
+      "Schools: 900 closed schools was a figure of about 2020; replaced by 1,950 in 2022 and 1,792 in 2024. The nationwide closure of autumn 2025 is now dated.",
+      "Growth: 4.1% in 2025 and a forecast of 5% for 2026, where the file said about 5% a year.",
+      "RPM, URD and M5-RFP: founding years, results and time in government now have a source. The UNTM, the trade union federation, was missing and was added.",
+      "Loulo-Gounkoto is one of Africa’s largest gold mines; that it is the largest in Mali had no source.",
+      "A sentence that many Malians had little love left for the parties had no source and was removed.",
+      "All 25 thread chances lowered by 0.05 to 0.2, among them Moura, the World Cup, the canals of Markala and the departure of the Russians; three asides rewritten."
+    ],
+    "unconfirmed": [
+      "Village councils stand for the other side of the slavery divide by inference: sources speak of local slave elites and complicit officials, and none names an organisation that defends the practice.",
+      "Most Jeune Afrique articles could be read only up to the paywall. The rivalries between generals and the contest inside Tabital Pulaaku rest on their opening paragraphs.",
+      "The battle of 10 October 2026 rests on claims by both groups; neither figure is verified.",
+      "Whether the anti-corruption network has already gone to court: Journal du Mali says it has, its president says that it will.",
+      "The UNTM: no source was found on its activity since the parties were dissolved.",
+      "Whether a public university for Timbuktu has already been decreed could not be checked.",
+      "Links: all 73 sources open one at a time. The checker opens them together and never had a clean pass; a different set of links timed out on each run, and none failed on all of them. allAfrica sometimes refuses robots.",
+      "Weights, shares, tilt, playbooks and chances are judgements. The search tool ran out after a few queries, so events of late 2026 were looked for only on the front pages of a few publishers."
+    ]
+  }
+}

@@ -5,20 +5,25 @@ import WhyHer from '../components/WhyHer.astro'
 
 import 'computer-modern/cmu-serif.css'
 import { AtlasFinder } from '../components/AtlasFinder.tsx'
-import { sections, futurePages, mainSection, type SitePage } from '../model/site-navigation.ts'
+import { sections, futurePages, centuryPages, mainSection, type SitePage } from '../model/site-navigation.ts'
 import observations from '../data/atlas/observations.json'
+import { pictures, pictureSize } from '../data/share.ts'
 
 type Props = {
   title: string
   description: string
   active?: SitePage
+  /** False on a page search engines should leave out: the 404 page. */
+  indexed?: boolean
 }
 
-const { title, description, active } = Astro.props
+const { title, description, active, indexed = true } = Astro.props
 const current = mainSection({ page: active })
 const atlas = current === 'world'
 const countries = atlas ? [] : observations.rows.map(({ id, name }) => ({ id, name }))
 const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipedia and Jev' : `${title} · Doom Analysis`
+const address = new URL(Astro.url.pathname, Astro.site)
+const picture = pictures[current === undefined || active === 'home' ? 'site' : current]
 ---
 
 <!doctype html>
@@ -29,9 +34,18 @@ const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipe
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {indexed ? <link rel="canonical" href={address} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Doom Analysis" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {indexed && <meta property="og:url" content={address} />}
+    <meta property="og:image" content={new URL(picture.path, Astro.site)} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={pictureSize.width} />
+    <meta property="og:image:height" content={pictureSize.height} />
+    <meta property="og:image:alt" content={picture.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="min-h-screen">
     <header class="site-head">
@@ -53,19 +67,21 @@ const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipe
         </div>
       </div>
     </header>
-    {current === 'futures' && (
-      <nav class="future-links" aria-label="Futures">
-        {futurePages.map(page => (
+    {(current === 'futures' || current === 'century') && (
+      <nav class="future-links" aria-label={current === 'futures' ? 'Futures' : 'Century'}>
+        {(current === 'futures' ? futurePages : centuryPages).map(page => (
           <a href={page.href} aria-current={page.key === active ? (page.href === Astro.url.pathname ? 'page' : 'location') : undefined}>{page.title}</a>
         ))}
       </nav>
     )}
-    <main class:list={['mx-auto max-w-[71.5rem] px-5 pb-16', !atlas && 'pt-6', current === 'futures' && 'future-main']}>
+    <main class:list={['mx-auto max-w-[71.5rem] px-5 pb-16', !atlas && 'pt-6', (current === 'futures' || current === 'century') && 'future-main', current === 'century' && 'century-main']}>
       <slot />
     </main>
-    <footer class="border-t py-8 text-sm" style="border-color: var(--line)">
+    <footer class="border-t py-8" style="border-color: var(--line); font-family: 'CMU Serif', 'Latin Modern Roman', Georgia, serif; font-size: 1rem">
       <div class="mx-auto flex max-w-[71.5rem] flex-wrap justify-between gap-2 px-5 muted">
-        <span>P(doom), based on Wikipedia and Jev · <a class="underline" href="/method/">Method</a></span>
+        {current === 'century'
+          ? <span>A simulation, not a prediction · <a class="underline" href="/century/method/">Method</a></span>
+          : <span>P(doom), based on Wikipedia and Jev · <a class="underline" href="/method/">Method</a></span>}
         <span>Doom Analysis, by <a class="underline" href="https://charlesazam.com">Charles Azam</a></span>
       </div>
     </footer>
@@ -192,13 +208,14 @@ const fullTitle = title === 'P(doom)' ? 'Doom Analysis: P(doom), based on Wikipe
   @media (max-width: 535px) {
     .wordmark span { display: none; }
     .wordmark img { width: 24px; height: 24px; }
-    .site-links { flex: 1; justify-content: space-evenly; gap: .65rem; }
-    .head-inner { gap: .65rem; }
+    .site-links { flex: 1; justify-content: space-evenly; gap: .5rem; font-size: clamp(.78rem, 3.7vw, 1rem); }
+    .head-inner { gap: .5rem; }
   }
   @media (max-width: 374px) {
     .head-inner, main, footer > div, .future-links { padding-inline: .75rem; }
     .future-links::before { inset-inline: .75rem; }
-    .site-links { font-size: .94rem; }
+    .head-inner { gap: .35rem; }
+    .site-links { gap: .35rem; }
     .future-links { font-size: .82rem; }
   }
 </style>

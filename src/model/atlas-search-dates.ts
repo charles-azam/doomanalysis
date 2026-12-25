@@ -1,5 +1,5 @@
 import type { Section } from '../data/atlas/directory.ts'
-import { firstYear, lastYear } from '../data/atlas/metrics.ts'
+import { historyStart, lastYear } from '../data/atlas/metrics.ts'
 import { acceptsYear, datedPanel } from './atlas-period.ts'
 import { inventory } from './earth/forests.ts'
 import { isEurope, silc } from './relations/europe.ts'
@@ -19,6 +19,33 @@ for (const [end, codes] of [
   ],
 ] as const)
   for (const id of codes.split(' ')) through[id] = end
+const since: Record<string, number> = {}
+for (const [start, codes] of [
+  [
+    1961,
+    'NY.GDP.MKTP.KD.ZG SP.POP.GROW EN.POP.DNST AG.LND.TOTL.K2 AG.LND.ARBL.HA AG.LND.ARBL.ZS AG.LND.ARBL.HA.PC AG.PRD.CREL.MT AG.YLD.CREL.KG AG.CON.FERT.ZS ER.H2O.INTR.PC',
+  ],
+  [
+    1962,
+    'ER.H2O.FWST.ZS TX.VAL.FOOD.ZS.UN TX.VAL.FUEL.ZS.UN TX.VAL.MMTL.ZS.UN TX.VAL.MANF.ZS.UN TX.VAL.AGRI.ZS.UN TM.VAL.FOOD.ZS.UN TM.VAL.FUEL.ZS.UN TM.VAL.MMTL.ZS.UN TM.VAL.MANF.ZS.UN TM.VAL.AGRI.ZS.UN',
+  ],
+  [1970, 'BX.KLT.DINV.WD.GD.ZS BX.TRF.PWKR.DT.GD.ZS IS.AIR.PSGR'],
+  [1985, 'SH.STA.MMRT SP.M18.2024.FE.ZS'],
+  [
+    1990,
+    'NY.GDP.PCAP.PP.CD AG.LND.FRST.K2 AG.LND.FRST.ZS VC.IHR.PSRC.P5 EG.ELC.ACCS.ZS IT.NET.USER.ZS EN.ATM.PM25.MC.M3 SL.TLF.CACT.FE.ZS EG.USE.ELEC.KH.PC EG.ELC.RNEW.ZS EG.USE.COMM.FO.ZS EG.IMP.CONS.ZS',
+  ],
+  [1991, 'SL.UEM.TOTL.ZS SL.AGR.EMPL.ZS SL.IND.EMPL.ZS'],
+  [1996, 'GB.XPD.RSDV.GD.ZS'],
+  [1997, 'SG.GEN.PARL.ZS'],
+  [2000, 'SH.H2O.SMDW.ZS SH.STA.SMSS.ZS SH.XPD.CHEX.PC.CD'],
+  [2001, 'SN.ITK.DEFC.ZS'],
+  [2005, 'IS.SHP.GOOD.TU'],
+  [2007, 'TX.VAL.TECH.CD'],
+  [2011, 'WHR'],
+  [2025, 'GD_WBL_OVL_LAW'],
+] as const)
+  for (const id of codes.split(' ')) since[id] = start
 
 // The year parameter belongs to a specific panel. In particular, changing
 // the national water account cannot re-date the Egyptian irrigation survey.
@@ -31,7 +58,9 @@ export function topicDate({ key, link, year }: { key: Section; link: URL; year: 
   switch (key) {
     case 'world': {
       const code = q.get('metric') ?? ''
-      return span(code === 'GD_WBL_OVL_LAW' ? 2025 : firstYear, through[code] ?? lastYear)
+      // The World Happiness Report has no figure for 2013.
+      if (code === 'WHR' && year === 2013) return
+      return span(since[code] ?? historyStart, through[code] ?? lastYear)
     }
     case 'climate':
       if (q.get('layer') === 'humidity') return span(1973, 2024, 'airYear')

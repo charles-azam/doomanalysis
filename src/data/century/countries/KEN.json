@@ -1,0 +1,2209 @@
+{
+  "iso3": "KEN",
+  "name": "Kenya",
+  "asOf": "2026-12-23",
+  "summary": "Kenya votes on 10 August 2027, and politics is already lived as if it were next week. The president governs with ODM, the party he narrowly beat in 2022. ODM’s rebels now have a party of their own, and in November its candidate polled between level and eight points behind him. Hired gangs break up rallies and killed at least 11 people in 2026. Young people who forced a tax bill out in 2024 have not forgotten their dead, and a third of state revenue goes to interest. Al-Shabaab fights in the border counties and armed raiders in the dry north. Against all this stand courts that have annulled a presidential election, a loud press, and a political class that usually ends its quarrels with a handshake.",
+  "government": {
+    "system": "Presidential republic with two houses of parliament and 47 elected county governments",
+    "since": 2022,
+    "lastElection": 2022,
+    "nextElection": 2027,
+    "everyYears": 5,
+    "rules": "KEN:uda"
+  },
+  "blocs": [
+    {
+      "actor": "KEN:uda",
+      "share": 0.413,
+      "year": 2026,
+      "source": 5
+    },
+    {
+      "actor": "KEN:odm",
+      "share": 0.244,
+      "year": 2026,
+      "source": 4
+    },
+    {
+      "actor": "KEN:jubilee",
+      "share": 0.08,
+      "year": 2022,
+      "source": 1
+    },
+    {
+      "actor": "KEN:wiper",
+      "share": 0.072,
+      "year": 2026,
+      "source": 7
+    },
+    {
+      "actor": "KEN:dcp",
+      "share": 0.003,
+      "year": 2026,
+      "source": 6
+    }
+  ],
+  "actors": [
+    {
+      "id": "KEN:uda",
+      "name": "United Democratic Alliance",
+      "short": "UDA",
+      "kind": "party",
+      "base": "Rural and small-trader voters, strongest in the Kalenjin-speaking counties of the Rift Valley and in the north; it lost much of Mount Kenya after 2024",
+      "aim": "Win a second term in 2027 at the head of a wider coalition that includes ODM",
+      "status": "Governing party and the largest in both houses. President William Ruto leads it. A written pact with ODM was still being negotiated in December 2026.",
+      "since": 2020,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 144,
+        "unit": "of 349 seats in the National Assembly",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        5,
+        8,
+        12,
+        65,
+        66
+      ]
+    },
+    {
+      "id": "KEN:odm",
+      "name": "Orange Democratic Movement",
+      "short": "ODM",
+      "kind": "party",
+      "base": "Long the main party of Nyanza, Western Kenya and the Coast, with its deepest roots among Luo voters; part of that vote now leans to Linda Mwananchi",
+      "aim": "Keep its place in government through a written power-sharing agreement with UDA before the 2027 election",
+      "status": "Has had ministers in the government since July 2024 and a cooperation pact since 2025. Lost its founder Raila Odinga in October 2025, elected Oburu Oginga leader in March 2026 and removed its secretary-general in July. It polled 10% in November, half its score of June, and was still negotiating a coalition with UDA in December.",
+      "since": 2005,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 85,
+        "unit": "of 349 seats in the National Assembly",
+        "year": 2026,
+        "source": 4
+      },
+      "sources": [
+        4,
+        8,
+        23,
+        2,
+        65,
+        66
+      ]
+    },
+    {
+      "id": "KEN:linda",
+      "name": "Linda Mwananchi Movement (Protect the Citizen)",
+      "short": "Linda Mwananchi",
+      "kind": "party",
+      "base": "Former ODM voters who reject the pact with the government; strongest in Western Kenya and Nairobi, with support in the South Rift and Mount Kenya",
+      "aim": "Unite the opposition behind one candidate, preferably its own, and win the presidency in 2027",
+      "status": "A registered party since October 2026, when Nairobi senator Edwin Sifuna took over The Equitable Party and renamed it. He polled level with the president or second to him in November. Its gatherings in Kisumu, Homa Bay and Eldoret were attacked, and the opposition has yet to agree on one candidate.",
+      "since": 2026,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 29,
+        "unit": "percent of respondents for its candidate (Infotrak poll)",
+        "year": 2026,
+        "source": 11
+      },
+      "sources": [
+        63,
+        64,
+        65,
+        10,
+        11,
+        12,
+        13,
+        2,
+        67
+      ]
+    },
+    {
+      "id": "KEN:dcp",
+      "name": "Democracy for the Citizens Party",
+      "short": "DCP",
+      "kind": "party",
+      "base": "Voters of the Mount Kenya counties angered by the removal of the deputy president in 2024",
+      "aim": "Unite Mount Kenya’s vote behind one party and defeat the president in 2027",
+      "status": "Founded by the deputy president impeached in 2024. Won the Ol Kalou by-election of July 2026 with 35,440 votes against 5,450 for UDA. Threatens demonstrations in January 2027 over the voting technology. New parties formed in the region in December compete for the same voters.",
+      "since": 2025,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 35440,
+        "unit": "votes in the Ol Kalou by-election",
+        "year": 2026,
+        "source": 6
+      },
+      "sources": [
+        6,
+        14,
+        68
+      ]
+    },
+    {
+      "id": "KEN:wiper",
+      "name": "Wiper Patriotic Front",
+      "short": "Wiper",
+      "kind": "party",
+      "base": "Voters of the lower eastern counties of Machakos, Makueni and Kitui, mostly Kamba",
+      "aim": "Carry its leader to the opposition’s single ticket",
+      "status": "Part of the united opposition. Its leader polled 55% in Lower Eastern in November 2026 and single digits nationally.",
+      "since": 2006,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 25,
+        "unit": "of 349 seats in the National Assembly",
+        "year": 2026,
+        "source": 7
+      },
+      "sources": [
+        7,
+        12,
+        11
+      ]
+    },
+    {
+      "id": "KEN:jubilee",
+      "name": "Jubilee Party",
+      "short": "Jubilee",
+      "kind": "party",
+      "base": "Supporters of the previous government, mainly in Mount Kenya and Nairobi",
+      "aim": "Help the opposition choose one candidate and recover some of the ground it lost in 2022",
+      "status": "Has endorsed former interior minister Fred Matiang’i for president. The former president left its leadership in September 2026, after the High Court upheld the law barring retired presidents from party office, and still helps broker the opposition’s choice of candidate.",
+      "since": 2016,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 28,
+        "unit": "seats won in the National Assembly",
+        "year": 2022,
+        "source": 1
+      },
+      "sources": [
+        1,
+        2,
+        10,
+        15,
+        69
+      ]
+    },
+    {
+      "id": "KEN:genz",
+      "name": "Gen Z protest movement",
+      "short": "Gen Z protesters",
+      "kind": "movement",
+      "base": "Young, mostly urban Kenyans organised on social media, without leaders or membership",
+      "aim": "Lower taxes, an end to police killings and abductions, and officials who answer for the money",
+      "status": "Forced the withdrawal of the 2024 finance bill and returned to the streets in 2025. Fewer marches in 2026, but 355 arrests were reported at the June anniversary.",
+      "since": 2024,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        23,
+        24,
+        2,
+        17
+      ]
+    },
+    {
+      "id": "KEN:presidency",
+      "name": "Presidency of Kenya",
+      "short": "State House",
+      "kind": "institution",
+      "base": "The national executive, elected directly every five years",
+      "aim": "Keep control of the budget, the police and appointments, and secure a second term",
+      "status": "Held by William Ruto since 2022, with Kithure Kindiki as deputy since 2024. Governs with ODM ministers since July 2024.",
+      "since": 1964,
+      "weight": 9,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        1,
+        23,
+        9,
+        2
+      ]
+    },
+    {
+      "id": "KEN:kdf",
+      "name": "Kenya Defence Forces",
+      "short": "KDF",
+      "kind": "army",
+      "base": "The state; the president is commander-in-chief",
+      "aim": "Hold southern Somalia and the border against al-Shabaab, and stay out of party politics",
+      "status": "Deployed with the African Union force in Jubaland, along the Somali border and in the North Rift disarmament operation. It has not tried to seize power since a revolt of airmen in 1982.",
+      "since": null,
+      "weight": 6,
+      "arms": 4,
+      "size": null,
+      "sources": [
+        3,
+        33,
+        26,
+        37
+      ]
+    },
+    {
+      "id": "KEN:police",
+      "name": "National Police Service",
+      "short": "Police",
+      "kind": "institution",
+      "base": "The national government, through the interior ministry",
+      "aim": "Keep order through the election and contain armed groups in the north",
+      "status": "Accused by rights bodies of killing protesters and of standing by while hired gangs attack rallies. The interior minister blames the opposition for the gangs.",
+      "since": null,
+      "weight": 7,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        19,
+        16,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "KEN:courts",
+      "name": "Supreme Court and the High Court",
+      "short": "The courts",
+      "kind": "institution",
+      "base": "The 2010 constitution",
+      "aim": "Bind the executive and the electoral commission to the constitution",
+      "status": "Annulled a presidential election in 2017 and a constitutional revision in 2021–2022. In 2026 the High Court suspended a United States quarantine site and ordered the Cabinet recomposed. Lawyers boycotted several courts in July over alleged corruption.",
+      "since": 2010,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        3,
+        25,
+        2
+      ]
+    },
+    {
+      "id": "KEN:iebc",
+      "name": "Independent Electoral and Boundaries Commission",
+      "short": "IEBC",
+      "kind": "institution",
+      "base": "All registered voters; appointed under the constitution",
+      "aim": "Run a vote in August 2027 that the losers will accept",
+      "status": "Had no commissioners from January 2023 to July 2025. Has put off new constituency boundaries until after the vote and faces an opposition campaign against its voting technology.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        44,
+        14,
+        0
+      ]
+    },
+    {
+      "id": "KEN:shabaab",
+      "name": "Al-Shabaab",
+      "short": "Al-Shabaab",
+      "kind": "armed group",
+      "base": "Claims to fight for Muslims in Somalia and north-eastern Kenya; the land it governs is all in Somalia",
+      "aim": "Make Kenya pull its troops out of Somalia by raising the cost at home, and weaken the state in the border counties",
+      "status": "Kills police, chiefs and teachers in Mandera, Garissa, Wajir and Lamu from bases in Lower Juba and the Boni forest. ACLED counted at least 25 events in June and July 2026.",
+      "since": 2006,
+      "weight": 2,
+      "arms": 3,
+      "size": {
+        "value": 12000,
+        "unit": "fighters at most, almost all in Somalia (UN estimate, 7,000 to 12,000)",
+        "year": 2023,
+        "source": 29
+      },
+      "sources": [
+        29,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "KEN:raiders",
+      "name": "Armed cattle-raiding bands of the north",
+      "short": "Raiding bands",
+      "kind": "armed group",
+      "base": "No constituency they answer to; they operate in Baringo, West Pokot, Turkana, Samburu and Isiolo",
+      "aim": "Take livestock, pasture and water, and lately a share of local mining",
+      "status": "Targets of the police and army operation Maliza Uhalifu. The government says it collected more than 1,000 guns in six months of 2025; trouble was then reported in the Turkwel belt and in Isiolo.",
+      "since": null,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "id": "KEN:borana",
+      "name": "Borana Council of Elders",
+      "short": "Borana elders",
+      "kind": "community organisation",
+      "base": "Speaks for Borana clans in Isiolo and Marsabit, often with the Gabra and Sakuye councils",
+      "aim": "Stop revenge attacks and keep herding land under customary control",
+      "status": "Called for calm after nine people were killed at Janju, on the Isiolo–Garissa boundary, in November 2026. The toll later reached 19.",
+      "since": null,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        39,
+        2
+      ]
+    },
+    {
+      "id": "KEN:gangs",
+      "name": "Political gangs for hire",
+      "short": "Hired gangs",
+      "kind": "criminal group",
+      "base": "No one; young men paid by politicians, with home bases in Nairobi’s poorer districts, Kisumu and Homa Bay",
+      "aim": "Earn money by breaking up rallies, guarding politicians and extorting traders",
+      "status": "At least 11 people were killed in their attacks in 2026. ACLED traces most hiring to politicians near the ruling bloc and some to the opposition. Few paymasters have been charged.",
+      "since": null,
+      "weight": 3,
+      "arms": 1,
+      "size": {
+        "value": 309,
+        "unit": "criminal gangs of every kind counted in 11 counties",
+        "year": 2026,
+        "source": 18
+      },
+      "sources": [
+        17,
+        18,
+        13,
+        16
+      ]
+    },
+    {
+      "id": "KEN:bishops",
+      "name": "Kenya Conference of Catholic Bishops",
+      "short": "Catholic bishops",
+      "kind": "religious body",
+      "base": "Kenya’s Catholics, across every region",
+      "aim": "Peaceful elections, honest government and an end to abductions",
+      "status": "Banned political speeches from Catholic churches in November 2026 and told young people to refuse money for violence.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        41,
+        23
+      ]
+    },
+    {
+      "id": "KEN:nurses",
+      "name": "Kenya National Union of Nurses",
+      "short": "Nurses’ union",
+      "kind": "union or business",
+      "base": "Nurses in public hospitals of the 47 counties",
+      "aim": "Make county governments honour pay agreements dating from 2017",
+      "status": "Struck from 28 July to 9 September 2026, until the governors signed. Lecturers, aviation staff and matatu crews also stopped work that year.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "KEN:mrc",
+      "name": "Mombasa Republican Council",
+      "short": "MRC",
+      "kind": "movement",
+      "base": "Claims to speak for the former Coast Province under the slogan “Pwani si Kenya”, the Coast is not Kenya",
+      "aim": "Secession of the Coast, or at least redress over land and jobs",
+      "status": "Small and quiet. A court lifted its ban; 81 suspected members were arrested in Kilifi in June 2022.",
+      "since": 1999,
+      "weight": 1,
+      "arms": 0,
+      "size": {
+        "value": 81,
+        "unit": "suspected members arrested in one raid",
+        "year": 2022,
+        "source": 30
+      },
+      "sources": [
+        30
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "KEN:state-house",
+      "title": "Who takes State House: the broad-based government or the opposition",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Broad-based government: UDA, ODM and State House",
+          "actors": [
+            "KEN:uda",
+            "KEN:odm",
+            "KEN:presidency"
+          ]
+        },
+        {
+          "name": "Opposition: Linda Mwananchi, DCP, Wiper and Jubilee",
+          "actors": [
+            "KEN:linda",
+            "KEN:dcp",
+            "KEN:wiper",
+            "KEN:jubilee"
+          ]
+        }
+      ],
+      "about": "The presidency is the prize that matters most in Kenya, and most parties are built around one leader and his home region. For the vote of 10 August 2027 the president has joined forces with ODM, the party he narrowly beat in 2022. Those left out agree on removing him but not on who should replace him. Hired gangs are already attacking rallies, and the losers’ confidence in the electoral commission is thin.",
+      "regions": [
+        "Nairobi",
+        "Nyanza",
+        "Western",
+        "Mount Kenya",
+        "Rift Valley"
+      ],
+      "since": 1992,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2007,
+          "what": "A disputed presidential result set off weeks of ethnic attacks and police shootings: 800 to 1,500 dead and up to 600,000 or more displaced",
+          "source": 22
+        },
+        {
+          "year": 2008,
+          "what": "African Union mediation ended the crisis with a power-sharing accord and a post of prime minister",
+          "source": 22
+        },
+        {
+          "year": 2017,
+          "what": "The Supreme Court annulled the presidential election; the opposition boycotted the rerun",
+          "source": 3
+        },
+        {
+          "year": 2018,
+          "what": "The president and the opposition leader shook hands in public and governed in understanding",
+          "source": 25
+        },
+        {
+          "year": 2022,
+          "what": "A result of 50.49% to 48.85% was disowned by four electoral commissioners, upheld by the Supreme Court and accepted without large-scale killing",
+          "source": 1
+        }
+      ],
+      "triggers": [
+        "A result announced while commissioners disagree",
+        "Failure or rejection of the voting technology",
+        "Killing of a party leader or a massacre at a rally",
+        "Demonstrations against the electoral commission announced for January 2027"
+      ],
+      "restraints": [
+        "Courts that have already annulled a presidential election once",
+        "Results published polling station by polling station",
+        "Leaders who have repeatedly preferred a deal to a long fight",
+        "Churches, business and foreign partners who remember 2008"
+      ],
+      "settlement": "A clear or court-tested result, followed by offices for part of the losing side, and prosecution of those who paid the gangs.",
+      "rupture": "Two camps claim the presidency, gangs and police enforce rival claims in Nairobi, Kisumu and the Rift Valley, and the courts are ignored.",
+      "share": 0.38,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.3,
+            "repress": 0.15,
+            "split": 0.05,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.45,
+            "bargain": 0.2,
+            "campaign": 0.2,
+            "settle": 0.1,
+            "split": 0.05
+          },
+          "because": "Governments here take in their rivals: the 2008 accord, the 2018 handshake and the 2025 pact with ODM. Under strain they have used police force, and in 2025 took television stations off the air."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "split": 0.25,
+            "bargain": 0.2,
+            "protest": 0.05
+          },
+          "high": {
+            "protest": 0.45,
+            "campaign": 0.2,
+            "bargain": 0.15,
+            "split": 0.1,
+            "settle": 0.05,
+            "arm": 0.05
+          },
+          "because": "Opposition alliances form late and quarrel over the ticket. After disputed counts in 2007, 2017 and 2022 they went to the street or to court, and later into government."
+        }
+      ],
+      "sources": [
+        0,
+        9,
+        10,
+        17,
+        16,
+        13,
+        14,
+        63,
+        65,
+        67,
+        66
+      ]
+    },
+    {
+      "id": "KEN:rift-land",
+      "title": "Mount Kenya and the Rift Valley: a broken ticket on disputed land",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "UDA’s organisation in the Rift Valley",
+          "actors": [
+            "KEN:uda"
+          ]
+        },
+        {
+          "name": "DCP and its allies in Mount Kenya and Nakuru",
+          "actors": [
+            "KEN:dcp"
+          ]
+        }
+      ],
+      "about": "The worst election killings in independent Kenya were over who may live and farm in the Rift Valley, where many families from Mount Kenya settled after independence. From 2013 leading politicians of the two regions ran on one ticket, and the farms were mostly quiet. The ticket broke in October 2024, when Parliament removed the deputy president, a Mount Kenya politician who now leads a rival party.",
+      "regions": [
+        "Uasin Gishu",
+        "Nakuru",
+        "Nandi",
+        "Nyandarua",
+        "Nyeri"
+      ],
+      "since": 1992,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1992,
+          "what": "Gangs organised by allies of the ruling party KANU attacked presumed opponents before the first multiparty vote; about 300,000 people were displaced",
+          "source": 18
+        },
+        {
+          "year": 2007,
+          "what": "After the disputed vote, Kikuyu families were attacked across the Rift Valley; more than 50 people were burned alive in a church at Kiambaa",
+          "source": 22
+        },
+        {
+          "year": 2022,
+          "what": "A joint ticket of the two regions took 78% in Uasin Gishu, in the Rift Valley, and 83% in Nyeri, in Mount Kenya",
+          "source": 1
+        }
+      ],
+      "triggers": [
+        "Leaflets or speeches telling settlers to leave",
+        "A close presidential result decided by Mount Kenya’s swing",
+        "Attacks on rival rallies in Nakuru or Eldoret"
+      ],
+      "restraints": [
+        "The memory of 2008 in both regions",
+        "Mixed towns with shared trade",
+        "The case of six leaders before the International Criminal Court, though it ended without a conviction"
+      ],
+      "settlement": "A new pact between the two regions’ parties and secure titles for families who settled in the Rift Valley.",
+      "rupture": "Local militias attack farms and towns along the old settlement schemes, and mirror attacks follow in Nakuru and Naivasha.",
+      "share": 0.14,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.3,
+            "split": 0.1
+          },
+          "high": {
+            "campaign": 0.35,
+            "repress": 0.3,
+            "bargain": 0.2,
+            "arm": 0.1,
+            "settle": 0.05
+          },
+          "because": "Leading politicians of the two regions shared a ticket from 2013, and in 2024 the break went through Parliament, not through militias. The tail rests on the election violence of 1992 and 2007."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.7,
+            "bargain": 0.25,
+            "split": 0.05
+          },
+          "high": {
+            "campaign": 0.45,
+            "protest": 0.35,
+            "bargain": 0.15,
+            "arm": 0.05
+          },
+          "because": "DCP has fought by-elections and now threatens demonstrations. ACLED records that armed men suspected of ties to it blocked roads with stones in Ol Kalou in July 2026, which is why the tail is not zero."
+        }
+      ],
+      "sources": [
+        22,
+        18,
+        1,
+        6,
+        21,
+        27,
+        17,
+        14
+      ]
+    },
+    {
+      "id": "KEN:street-and-state",
+      "title": "The young street against taxes, police and impunity",
+      "kind": "generational",
+      "sides": [
+        {
+          "name": "State House and the police",
+          "actors": [
+            "KEN:presidency",
+            "KEN:police"
+          ]
+        },
+        {
+          "name": "Gen Z protesters and rights groups",
+          "actors": [
+            "KEN:genz"
+          ]
+        }
+      ],
+      "about": "In June 2024 young Kenyans who belonged to no party stormed Parliament over a tax bill and got it withdrawn. At least 60 people were killed, and at least 65 more in 2025 after a blogger died in police custody. Others were seized by officers in plain clothes, and the state’s human rights commission counts 26 from 2024 who are still missing. Nearly three Kenyans in four are under 30, secure jobs are scarce, and a third of state revenue goes to interest.",
+      "regions": [
+        "Nairobi",
+        "Mombasa",
+        "Kisumu",
+        "Nakuru",
+        "Nyeri"
+      ],
+      "since": 2024,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1990,
+          "what": "The Saba Saba demonstrations opened the way to multiparty politics",
+          "source": 23
+        },
+        {
+          "year": 2024,
+          "what": "Protesters entered Parliament on 25 June; the president withdrew the finance bill and dismissed almost the whole Cabinet",
+          "source": 23
+        },
+        {
+          "year": 2025,
+          "what": "New marches after a blogger died in custody; 65 people were killed in June and July",
+          "source": 24
+        },
+        {
+          "year": 2026,
+          "what": "Four people were killed on 18 May in protests and a transport strike over fuel prices",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "A new tax on basic goods or phones",
+        "A death in custody caught on video",
+        "Fuel price shocks",
+        "The anniversaries of 25 June and 7 July"
+      ],
+      "restraints": [
+        "High Court orders against shutdowns and unlawful force",
+        "Compensation payments to protest victims, announced in 2026",
+        "The ballot of 2027 as another way out",
+        "A free and inventive press"
+      ],
+      "settlement": "Convictions of officers who shot protesters, published accounts of public money, and taxes agreed before they are announced.",
+      "rupture": "A disputed election and a massacre merge the youth protest with the party opposition, and the police lose control of the big towns for weeks.",
+      "share": 0.18,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.4,
+            "bargain": 0.35,
+            "campaign": 0.25
+          },
+          "high": {
+            "repress": 0.65,
+            "bargain": 0.2,
+            "settle": 0.15
+          },
+          "because": "The state answered with live fire, abductions and a broadcast ban, but also withdrew the bill, dismissed ministers and announced compensation."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "protest": 0.45,
+            "split": 0.05
+          },
+          "high": {
+            "protest": 0.85,
+            "campaign": 0.1,
+            "settle": 0.05
+          },
+          "because": "The movement works online between waves and fills the streets within days when provoked, as in June 2024 and June 2025. It has never fielded an armed wing."
+        }
+      ],
+      "sources": [
+        23,
+        24,
+        19,
+        20,
+        2,
+        42,
+        3
+      ]
+    },
+    {
+      "id": "KEN:north-east",
+      "title": "Al-Shabaab’s war in the north-east and Lamu",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Kenya Defence Forces and police",
+          "actors": [
+            "KEN:kdf",
+            "KEN:police"
+          ]
+        },
+        {
+          "name": "Al-Shabaab",
+          "actors": [
+            "KEN:shabaab"
+          ]
+        }
+      ],
+      "about": "Kenya sent troops into Somalia in 2011 and al-Shabaab has struck back ever since, first in Nairobi and Garissa, now mostly with roadside bombs and ambushes in the border counties. The state there is thin and long distrusted: a secession war in the 1960s was put down harshly. Chiefs, teachers and police are the usual targets. Attacks rose in mid-2026 as offensives in Jubaland pushed fighters towards Kenya.",
+      "regions": [
+        "Mandera",
+        "Garissa",
+        "Wajir",
+        "Lamu"
+      ],
+      "local": true,
+      "since": 2011,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Al-Qaeda",
+          "iso3": null,
+          "side": 1,
+          "how": "The group pledged allegiance in 2012; it raises its own money, largely through taxes and extortion in Somalia",
+          "source": 29
+        },
+        {
+          "who": "Jubaland administration",
+          "iso3": "SOM",
+          "side": 0,
+          "how": "Fights the group on the Somali side of the border and works with the Kenyan contingent in Kismayo",
+          "source": 33
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1963,
+          "what": "The Shifta War: insurgents sought to join the north-east to Somalia; more than 4,200 people were killed before the 1967 ceasefire",
+          "source": 28
+        },
+        {
+          "year": 2013,
+          "what": "The Westgate shopping mall attack in Nairobi",
+          "source": 29
+        },
+        {
+          "year": 2015,
+          "what": "The attack on Garissa University College, in which 148 people were killed",
+          "source": 29
+        },
+        {
+          "year": 2026,
+          "what": "Five members of the security forces were killed in an ambush at Wantey Dam in Mandera on 28 July",
+          "source": 31
+        }
+      ],
+      "triggers": [
+        "The end of United States logistics support for the African Union force in Somalia, announced in July 2026",
+        "A hurried withdrawal of the African Union force from Somalia",
+        "Collective punishment of Somali Kenyans after an attack",
+        "A border reopened without checks",
+        "A quarrel with Mogadishu, where the speaker of parliament accused Kenya’s intelligence chief of backing the group in December 2026, without showing evidence"
+      ],
+      "restraints": [
+        "Local informants and police reservists",
+        "County governments run by local politicians since 2013",
+        "Joint work with Jubaland’s forces"
+      ],
+      "settlement": "A stable southern Somalia, an open and policed border, and schools and clinics that function in Mandera and Garissa.",
+      "rupture": "After foreign troops leave Somalia, the group holds Kenyan border villages by night and strikes the port and refinery at Lamu.",
+      "share": 0.14,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.55,
+            "fight": 0.4,
+            "bargain": 0.05
+          },
+          "high": {
+            "fight": 0.65,
+            "repress": 0.35
+          },
+          "because": "Kenya answers with patrols, raids such as that of 13 July 2026 and troops in Jubaland. Border closures come and go."
+        },
+        {
+          "side": 1,
+          "low": {
+            "fight": 0.7,
+            "arm": 0.25,
+            "campaign": 0.05
+          },
+          "high": {
+            "fight": 0.85,
+            "arm": 0.15
+          },
+          "because": "It has kept up attacks in Kenya since 2011, and no talks with Nairobi are known."
+        }
+      ],
+      "sources": [
+        31,
+        32,
+        33,
+        29,
+        28,
+        72
+      ]
+    },
+    {
+      "id": "KEN:cattle-guns",
+      "title": "Guns, cattle and pasture in the dry counties",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Armed raiding bands",
+          "actors": [
+            "KEN:raiders"
+          ]
+        },
+        {
+          "name": "Police and army operation Maliza Uhalifu",
+          "actors": [
+            "KEN:police",
+            "KEN:kdf"
+          ]
+        },
+        {
+          "name": "Councils of elders",
+          "actors": [
+            "KEN:borana"
+          ]
+        }
+      ],
+      "about": "In the dry north, cattle raids turned into a business with assault rifles, and drought and new boundaries made water worth fighting for. The state sends soldiers to collect guns, and its own human rights commission accuses them of shooting herds, destroying property and closing markets and water points. In November 2026 revenge killings on the Isiolo–Garissa line left 19 dead. Fighting in southern Ethiopia the same autumn drove more than 60,000 people into Moyale.",
+      "regions": [
+        "Baringo",
+        "West Pokot",
+        "Turkana",
+        "Samburu",
+        "Isiolo",
+        "Marsabit"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "Police and army collected more than 1,000 guns in the Kerio Valley in six months, by the government’s count",
+          "source": 37
+        },
+        {
+          "year": 2026,
+          "what": "The human rights commission likened an operation at Silale to scorched earth after livestock was shot",
+          "source": 36
+        },
+        {
+          "year": 2026,
+          "what": "Nine people, then nineteen, were killed in revenge attacks between Isiolo and Garissa",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "A failed rainy season",
+        "Killing of an elder or schoolchildren",
+        "New county or ward boundaries drawn through pasture",
+        "Weapons and refugees crossing from Moyale"
+      ],
+      "restraints": [
+        "Elders’ councils that can still stop a feud",
+        "County jobs and roads",
+        "Livestock markets that need both sides"
+      ],
+      "settlement": "Shared grazing agreements enforced by elders and police together, compensation for seized herds, and guns handed in on both sides of each boundary.",
+      "rupture": "Several drought years turn the feuds into standing militias tied to county politicians, and roads north of Isiolo close.",
+      "share": 0.12,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "fight": 0.35,
+            "arm": 0.35,
+            "bargain": 0.15,
+            "settle": 0.15
+          },
+          "high": {
+            "fight": 0.65,
+            "arm": 0.3,
+            "bargain": 0.05
+          },
+          "because": "Raids and revenge raids recur. Guns were collected in the Kerio Valley in 2025, and trouble was reported around Turkwel the same year."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.5,
+            "bargain": 0.3,
+            "campaign": 0.1,
+            "settle": 0.1
+          },
+          "high": {
+            "repress": 0.65,
+            "fight": 0.25,
+            "bargain": 0.1
+          },
+          "because": "Surges of raids bring disarmament sweeps with closed markets and water points, and then meetings with local leaders, as in November 2026."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.6,
+            "settle": 0.4
+          },
+          "high": {
+            "bargain": 0.55,
+            "settle": 0.3,
+            "campaign": 0.15
+          },
+          "because": "After the Janju killings the Borana, Gabra and Sakuye councils called for restraint and more police rather than for revenge."
+        }
+      ],
+      "sources": [
+        36,
+        37,
+        38,
+        39,
+        2,
+        40
+      ]
+    },
+    {
+      "id": "KEN:coast",
+      "title": "The Coast: whose land, whose port",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "State House and the national government",
+          "actors": [
+            "KEN:presidency"
+          ]
+        },
+        {
+          "name": "Mombasa Republican Council and coast land claimants",
+          "actors": [
+            "KEN:mrc"
+          ]
+        }
+      ],
+      "about": "Many people on the Coast feel that land, port jobs and hotel money went to outsiders. A small separatist movement once put it in three words: Pwani si Kenya. It is quiet today. The new quarrel is at Lamu, where more than 100 residents claim the ground given to a $16 billion refinery as ancestral land. The ceremony went ahead in September 2026; in October a court had construction halted until it hears them.",
+      "regions": [
+        "Mombasa",
+        "Kilifi",
+        "Kwale",
+        "Lamu"
+      ],
+      "since": 1999,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2008,
+          "what": "Protests in Mombasa over the presidential result mixed with grievances over coast land held by people from up-country",
+          "source": 22
+        },
+        {
+          "year": 2013,
+          "what": "Violence around the general election was linked to members of the Mombasa Republican Council",
+          "source": 30
+        },
+        {
+          "year": 2022,
+          "what": "Police arrested 81 suspected members taking oaths in Kilifi before the election",
+          "source": 30
+        },
+        {
+          "year": 2026,
+          "what": "Lamu residents protested for compensation on the eve of the refinery’s groundbreaking",
+          "source": 47
+        }
+      ],
+      "triggers": [
+        "Evictions for the port, the refinery or housing",
+        "Port jobs moved inland again",
+        "A ban or mass arrest that revives the movement"
+      ],
+      "restraints": [
+        "Elected county governments since 2013",
+        "National parties that win on the Coast",
+        "A court that lifted the movement’s ban"
+      ],
+      "settlement": "Titles for families without papers, and a fixed share of port and refinery income for the coastal counties.",
+      "rupture": "Evictions at Lamu and Kilifi bring lasting protest to the coastal towns and revive the separatists.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "repress": 0.25,
+            "campaign": 0.2
+          },
+          "high": {
+            "repress": 0.55,
+            "bargain": 0.35,
+            "settle": 0.1
+          },
+          "because": "Nairobi banned the movement, lost in court and arrested its members, and otherwise deals through coastal politicians."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.75,
+            "protest": 0.2,
+            "bargain": 0.05
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.3,
+            "arm": 0.05,
+            "bargain": 0.05
+          },
+          "because": "It has mostly campaigned and gone to court; members were linked to violence around the 2013 election."
+        }
+      ],
+      "sources": [
+        30,
+        47,
+        46,
+        22,
+        73
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "SOM",
+      "about": "Kenya does not recognise the 2021 ruling of the International Court of Justice that divided a disputed stretch of the Indian Ocean between the two. Its troops in Jubaland, a land border shut in 2011 and only partly reopened, and accusations between officials are the other irritants.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 78
+    },
+    {
+      "iso3": "SDN",
+      "about": "Sudan’s army-led government accuses Nairobi of helping the Rapid Support Forces, whose allies planned a rival government there in February 2025. It recalled its ambassador and banned Kenyan imports. Kenya denies taking sides.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 59
+    },
+    {
+      "iso3": "ETH",
+      "about": "Fighting between communities around Moyale drove more than 60,000 people from Ethiopia into Kenya from October 2026. The Omo dams, upstream of Lake Turkana, are an older complaint.",
+      "rung": 0,
+      "trend": "steady",
+      "source": 40
+    },
+    {
+      "iso3": "SSD",
+      "about": "Both claim the Ilemi Triangle, about 11,000 square kilometres of grazing land that Kenya administers. Herders raid across it; the governments have left the line unsettled.",
+      "rung": 0,
+      "trend": "steady",
+      "source": 58
+    },
+    {
+      "iso3": "TZA",
+      "about": "Traders and transport firms compete, with border checks and occasional protests, and the two countries race to build railways to the same inland customers.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 60
+    },
+    {
+      "iso3": "UGA",
+      "about": "Both have claimed the tiny island of Migingo in Lake Victoria and the fishing around it. Uganda depends on the port of Mombasa and joined the refinery launch at Lamu, but insists on building a refinery of its own.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 74
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.85,
+    "coup": 0.6,
+    "autocracy": 0.95,
+    "growth": 1.05,
+    "because": "Large violence here has come in bursts around elections and has ended in deals, not in rival armies. The last coup attempt was in 1982, and an inquiry praised the army’s conduct in 2008. Courts overrule presidents, though the state kills protesters and Freedom House lowered its score. The economy is diverse and grows by nearly 5% a year under a heavy debt."
+  },
+  "economy": {
+    "engines": [
+      "Tea, cut flowers and vegetables for export",
+      "Mobile money, banking and technology in Nairobi",
+      "Money sent home by Kenyans abroad",
+      "The port of Mombasa and trade with inland neighbours",
+      "Geothermal power from the Rift Valley",
+      "Safari and beach tourism"
+    ],
+    "weakSpots": [
+      "Interest that takes a third of government revenue",
+      "Imported fuel and its price",
+      "Too few secure jobs for a very young population",
+      "Drought and floods",
+      "Corruption in public contracts"
+    ]
+  },
+  "threads": [
+    {
+      "id": "KEN:runoff",
+      "title": "A second round for president",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Kenya went to a presidential runoff, and whoever had come third was suddenly popular",
+      "aside": "The constitution had provided for a runoff all along; the parties had provided for everything except that.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "A candidate needs more than half the votes and a quarter of them in at least 24 of 47 counties. In 2022 the winner had 50.49%.",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "KEN:group-stage",
+      "title": "Harambee Stars leave the group stage",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Harambee Stars reached the knockout round of the Africa Cup, and Nairobi did not sleep",
+      "aside": "The federation appointed a committee to establish how it had happened.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.72,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Africa Cup of Nations",
+      "today": "Kenya co-hosts the 2027 Africa Cup of Nations with Tanzania and Uganda. In six earlier tournaments it never got past the group stage.",
+      "sources": [
+        56,
+        57
+      ]
+    },
+    {
+      "id": "KEN:mandera-gate",
+      "title": "The Mandera crossing reopens",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "The Mandera border post opened to all traffic, and this time it stayed open",
+      "aside": "It had been announced so often that the first lorry driver asked to see it in writing.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Closed in 2011 after attacks. Lorries of khat were let through from February 2026 and a full reopening was promised for April; accounts differ on how far it went. In December the two governments agreed on one-stop posts, one of them at Mandera.",
+      "sources": [
+        34,
+        71,
+        35,
+        70
+      ]
+    },
+    {
+      "id": "KEN:debt-pause",
+      "title": "Kenya reschedules its debt",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Nairobi asked its creditors for more time",
+      "aside": "The statement explained that this was not a default, in the tone reserved for defaults.",
+      "earliest": 2028,
+      "latest": 2041,
+      "chance": 0.28,
+      "needs": [
+        "debt"
+      ],
+      "stops": [],
+      "today": "Interest took 34% of government revenue in the year to June 2026, public debt is about 70% of GDP, and there is no IMF programme.",
+      "sources": [
+        42,
+        43
+      ]
+    },
+    {
+      "id": "KEN:lamu-refinery",
+      "title": "The Lamu refinery runs",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The Lamu refinery loaded its first tanker of petrol",
+      "aside": "It was late, though less late than the road to it.",
+      "earliest": 2030,
+      "latest": 2041,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war",
+        "oilDecline"
+      ],
+      "today": "Ground was broken on 30 September 2026 for a $16 billion plant of 700,000 barrels a day, promised within 40 months. In October a court had construction halted until it hears residents who claim the land.",
+      "sources": [
+        45,
+        46,
+        73
+      ]
+    },
+    {
+      "id": "KEN:rail-malaba",
+      "title": "The railway reaches Uganda",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The standard-gauge line reached the Ugandan border at Malaba",
+      "aside": "For years it had ended near Naivasha, at the point where the money had.",
+      "earliest": 2028,
+      "latest": 2041,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Work restarted in 2026 on the Naivasha–Kisumu–Malaba extension after a six-year halt. Kenya Railways aims to deliver most of it by June 2027.",
+      "sources": [
+        48,
+        49,
+        2
+      ]
+    },
+    {
+      "id": "KEN:somalia-exit",
+      "title": "The troops come home from Somalia",
+      "kind": "conflict",
+      "tone": "neutral",
+      "headline": "The last Kenyan contingent drove home from Somalia",
+      "aside": "The exit plan was found in the original folder, under short-term measures.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "Kenyan troops have been in Somalia since 2011. In July 2026 the United States said it would end its logistics support for the African Union force, and in November Kenya’s army warned of gaps if the three-phase drawdown goes ahead.",
+      "sources": [
+        33,
+        32,
+        3
+      ]
+    },
+    {
+      "id": "KEN:white-rhino",
+      "title": "A northern white rhino is born",
+      "kind": "science",
+      "tone": "good",
+      "headline": "A northern white rhino calf stood up at Ol Pejeta",
+      "aside": "Its papers listed two mothers, a laboratory in Italy and three ministries.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The last two northern white rhinos, both female, live at Ol Pejeta. By August 2025 scientists had made 38 pure embryos and begun transferring them to surrogates.",
+      "sources": [
+        54,
+        55
+      ]
+    },
+    {
+      "id": "KEN:count-and-map",
+      "title": "Kenya agrees how many Kenyans there are",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "New constituency boundaries took effect, long after the constitution’s deadline",
+      "aside": "The deadline had been treated by the commission as advice and by the courts as material.",
+      "earliest": 2029,
+      "latest": 2047,
+      "chance": 0.5,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "New boundaries were due by March 2024. They wait for a court to settle the 2019 census in Garissa, Wajir and Mandera, annulled there in January 2025.",
+      "sources": [
+        44
+      ]
+    },
+    {
+      "id": "KEN:last-ice",
+      "title": "The last glacier on Mount Kenya",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The last ice on Mount Kenya was declared gone",
+      "aside": "The maps kept the glaciers’ names, since no office had a procedure for removing them.",
+      "earliest": 2031,
+      "latest": 2051,
+      "chance": 0.85,
+      "needs": [],
+      "stops": [],
+      "today": "A 2024 study measured 6.9 hectares of ice, a tenth of the area of the 1980s. The World Meteorological Organization expects the rest to go in the 2030s.",
+      "sources": [
+        52,
+        53
+      ]
+    },
+    {
+      "id": "KEN:siaya-reactor",
+      "title": "A reactor on Lake Victoria",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The first reactor at Siaya delivered power to the grid",
+      "aside": "The promise to listen to residents had by then outlasted several generations of liaison officer.",
+      "earliest": 2036,
+      "latest": 2060,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "A plant of about 2,000 megawatts is planned for 2034. The site moved from Kilifi to Siaya after residents refused it, and Siaya residents marched in May 2026.",
+      "sources": [
+        50,
+        51
+      ]
+    },
+    {
+      "id": "KEN:two-thirds",
+      "title": "The two-thirds gender rule is met",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Parliament met the two-thirds gender rule at last",
+      "aside": "It had been law for so long that several members had taken it for a preamble.",
+      "earliest": 2032,
+      "latest": 2060,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "In June 2026 the High Court ordered the Cabinet recomposed because it broke the constitution’s rule that no more than two-thirds may be of one gender.",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "KEN:prime-minister",
+      "title": "The return of the prime minister",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "A referendum gave Kenya back the office of prime minister",
+      "aside": "The post was meant to give the losers of elections somewhere to sit, and was oversubscribed within the week.",
+      "earliest": 2034,
+      "latest": 2062,
+      "chance": 0.28,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The post ended a crisis in 2008 and lapsed in 2013. A plan to restore it was struck down by the courts in 2021 and 2022.",
+      "sources": [
+        25,
+        22,
+        79
+      ]
+    },
+    {
+      "id": "KEN:world-cup",
+      "title": "A first World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Kenya played its first match at a World Cup",
+      "aside": "Employers reported a wave of illness that began, unusually, two hours before kick-off.",
+      "earliest": 2034,
+      "latest": 2066,
+      "chance": 0.48,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "Kenya has never qualified. It won three of its ten qualifiers for the 2026 tournament.",
+      "sources": [
+        57
+      ]
+    },
+    {
+      "id": "KEN:kakuma-city",
+      "title": "Kakuma stops being a camp",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Kakuma, once a refugee camp, voted as an ordinary Kenyan town",
+      "aside": "It had been classed as temporary for so long that the paperwork had grandchildren.",
+      "earliest": 2038,
+      "latest": 2065,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Shirika Plan of March 2025 promises refugees work, schools and public services. Cuts in foreign aid have put the plan in doubt.",
+      "sources": [
+        20
+      ]
+    },
+    {
+      "id": "KEN:coast-titles",
+      "title": "Land titles on the Coast",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A land settlement gave families in Lamu and Kilifi title to where they lived",
+      "aside": "Surveyors found several plots that had been allocated more often than they had been visited.",
+      "earliest": 2035,
+      "latest": 2064,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "More than 100 residents claim the site of the Lamu refinery as ancestral land, and others marched for compensation in September 2026. Land has fed coastal separatism since 1999.",
+      "sources": [
+        73,
+        47,
+        30
+      ]
+    },
+    {
+      "id": "KEN:last-matatu",
+      "title": "The last matatu driver",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The last human-driven matatu finished its route in Nairobi",
+      "aside": "The replacements obeyed every traffic rule, and for some months nobody knew how to board them.",
+      "earliest": 2045,
+      "latest": 2074,
+      "chance": 0.42,
+      "needs": [
+        "robots"
+      ],
+      "stops": [],
+      "today": "The matatu, a privately run minibus, is how much of Nairobi gets to work. A strike by the crews on 2 February 2026 paralysed transport in the city.",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "KEN:sheng-hansard",
+      "title": "Sheng enters the parliamentary record",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Parliament accepted a speech in Sheng, and the clerks asked for a dictionary",
+      "aside": "By the time the dictionary was printed, the young had stopped using every word in it.",
+      "earliest": 2050,
+      "latest": 2086,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [],
+      "today": "Swahili and English are the official languages. Sheng, which mixes them, is spoken across the country and has no official status.",
+      "sources": [
+        75,
+        3
+      ]
+    },
+    {
+      "id": "KEN:vision-due",
+      "title": "The national vision falls due",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The national vision fell due and was declared substantially achieved",
+      "aside": "Its successor, two hundred pages longer, was launched at the same ceremony, in the same tent.",
+      "earliest": 2060,
+      "latest": 2064,
+      "chance": 0.65,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "In July 2026 the government proposed Vision 2060, a plan to make Kenya an industrial economy, to replace Vision 2030.",
+      "sources": [
+        43
+      ]
+    },
+    {
+      "id": "KEN:tea-uphill",
+      "title": "Tea runs out of hill",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The lower tea estates of Kericho pulled up their bushes",
+      "aside": "Planting had moved uphill every decade, until the hills, which had not been consulted, ran out.",
+      "earliest": 2055,
+      "latest": 2090,
+      "chance": 0.33,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Tea is one of Kenya’s main exports and Kericho its best-known district. Warming of up to 2.5 °C by 2050 is predicted for the country.",
+      "sources": [
+        3
+      ]
+    },
+    {
+      "id": "KEN:park-closed",
+      "title": "Nairobi’s lions are fenced in",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Nairobi National Park closed its last open side",
+      "aside": "The lions remained on the city’s postcards, where they had always been easiest to see.",
+      "earliest": 2045,
+      "latest": 2088,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "The park is fenced on three sides and its herds use the open south to reach the plains. In June 2026 a former chief justice was briefly arrested at a protest against building inside it.",
+      "sources": [
+        62,
+        2
+      ]
+    },
+    {
+      "id": "KEN:one-fifty-five",
+      "title": "The marathon under 1:55",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "A Kenyan ran the marathon in under one hour and fifty-five minutes",
+      "aside": "The shoes were examined first, then the runner, then the road.",
+      "earliest": 2055,
+      "latest": 2096,
+      "chance": 0.18,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "In April 2026 a Kenyan became the first to break two hours in an official marathon. The same year several leading Kenyan runners were banned in doping cases.",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "KEN:turkana-split",
+      "title": "Lake Turkana divides",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Lake Turkana split into two lakes, and two countries disputed the river",
+      "aside": "A joint commission on the river was agreed in principle the week after there was less of it to share.",
+      "earliest": 2062,
+      "latest": 2100,
+      "chance": 0.06,
+      "needs": [],
+      "stops": [],
+      "today": "The Omo River, dammed in Ethiopia, brings about 90% of the lake’s water. A 2010 study for the African Development Bank found that filling the Gibe III dam would lower the lake by two metres, and that irrigation would lower it further.",
+      "sources": [
+        61,
+        77
+      ]
+    },
+    {
+      "id": "KEN:lamu-wall",
+      "title": "Lamu raises its waterfront",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Lamu’s old waterfront was taken down and rebuilt behind a sea wall",
+      "aside": "The carved doors were numbered, stored and hung again a little higher.",
+      "earliest": 2065,
+      "latest": 2100,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The sea on Africa’s Indian Ocean coast rises about 4.1 mm a year, faster than the world average. Lamu, thought to date from 1370, is Kenya’s oldest continually inhabited town and a World Heritage Site.",
+      "sources": [
+        52,
+        76
+      ]
+    },
+    {
+      "id": "KEN:last-speakers",
+      "title": "Languages without children",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "A quarter of Kenya’s languages no longer had a speaker under forty",
+      "aside": "The recordings are excellent.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "Sixty-nine languages are spoken in Kenya. Schools, offices and commerce use two of them.",
+      "sources": [
+        3
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2027 Kenyan general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2027_Kenyan_general_election",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "2022 Kenyan general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2022_Kenyan_general_election",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 in Kenya",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Kenya",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Kenya",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kenya",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Orange Democratic Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Orange_Democratic_Movement",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "United Democratic Alliance (Kenya)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/United_Democratic_Alliance_(Kenya)",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Democracy for the Citizens Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Democracy_for_the_Citizens_Party",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Wiper Patriotic Front",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wiper_Patriotic_Front",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Ruto to sign pact with ODM before February, Mbadi says, as zoning tussle persists",
+      "publisher": "The Eastleigh Voice",
+      "url": "https://eastleighvoice.co.ke/news/426455/ruto-to-sign-pact-with-odm-before-february-mbadi-says-as-zoning-tussle-persists",
+      "date": "2026-11-21"
+    },
+    {
+      "title": "Ruto, Oburu agree on team to negotiate coalition agreement and power-sharing framework",
+      "publisher": "The Standard",
+      "url": "https://www.standardmedia.co.ke/national/article/2001555011/ruto-oburu-agree-on-team-to-negotiate-coalition-agreement-and-power-sharing-framework",
+      "date": "2026-08-10"
+    },
+    {
+      "title": "Sifuna backs opposition unity as Linda Mwananchi mobilises in Kwale",
+      "publisher": "The Standard",
+      "url": "https://standardmedia.co.ke/business/politics/article/2001561270/sifuna-rallies-opposition-leaders-to-unite-against-ruto-in-2027",
+      "date": "2026-10-31"
+    },
+    {
+      "title": "Ruto leads 2027 presidential race with 37pc as Sifuna emerges second at 29pc in Infotrak poll",
+      "publisher": "Capital FM / allAfrica",
+      "url": "https://allafrica.com/stories/202612010189.html",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Sifuna leads Ruto in Western, Nairobi and Coast as regional voting preferences emerge",
+      "publisher": "Capital FM / allAfrica",
+      "url": "https://allafrica.com/stories/202611120601.html",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "11 killed in political attacks in 2026, KHRC reveals after Linda Mwananchi rally chaos",
+      "publisher": "The Eastleigh Voice",
+      "url": "https://eastleighvoice.co.ke/national/437213/11-killed-in-political-attacks-in-2026-khrc-reveals-after-linda-mwananchi-rally-chaos",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "PS Omollo warns armed protesters as Gachagua threatens January demos over IEBC",
+      "publisher": "The Eastleigh Voice",
+      "url": "https://eastleighvoice.co.ke/news/437193/ps-omollo-warns-armed-protesters-as-gachagua-threatens-january-demos-over-iebc",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Ruto frames 2027 as dynasties vs the people after Uhuru, Moi, Sifuna meet at Kabarak",
+      "publisher": "The Eastleigh Voice",
+      "url": "https://eastleighvoice.co.ke/news/437173/ruto-frames-2027-as-dynasties-vs-the-people-after-uhuru-moi-sifuna-meet-at-kabarak",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Kenya: Organized gang attacks in lead-up to elections",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/09/11/kenya-organized-gang-attacks-in-lead-up-to-elections",
+      "date": "2026-09-11"
+    },
+    {
+      "title": "Goon violence and retaliatory mob justice are escalating ahead of Kenya’s 2027 elections",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/report/goon-violence-and-retaliatory-mob-justice-are-escalating-ahead-kenyas-2027-elections",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Can Kenya keep hired goons out of its 2027 election?",
+      "publisher": "Institute for Security Studies",
+      "url": "https://issafrica.org/iss-today/can-kenya-keep-hired-goons-out-of-its-2027-election",
+      "date": "2026-09-22"
+    },
+    {
+      "title": "World Report 2026: Kenya",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2026/country-chapters/kenya",
+      "date": "2026"
+    },
+    {
+      "title": "Human rights in Kenya",
+      "publisher": "Amnesty International",
+      "url": "https://www.amnesty.org/en/location/africa/east-africa-the-horn-and-great-lakes/kenya/report-kenya/",
+      "date": "2026"
+    },
+    {
+      "title": "Kenya: Freedom in the World 2026",
+      "publisher": "Freedom House",
+      "url": "https://freedomhouse.org/country/kenya/freedom-world/2026",
+      "date": "2026"
+    },
+    {
+      "title": "2007–2008 Kenyan crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2007%E2%80%932008_Kenyan_crisis",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Kenya Finance Bill protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kenya_Finance_Bill_protests",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "2025 Kenyan protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Kenyan_protests",
+      "date": "2026-08-24"
+    },
+    {
+      "title": "2021 Kenyan constitutional referendum attempt",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2021_Kenyan_constitutional_referendum_attempt",
+      "date": "2026-09-21"
+    },
+    {
+      "title": "1982 Kenyan coup attempt",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1982_Kenyan_coup_attempt",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Hired gangs unleashed on demonstrators in Nairobi",
+      "publisher": "Global Initiative Against Transnational Organized Crime",
+      "url": "https://globalinitiative.net/analysis/hired-gangs-unleashed-on-demonstrators-in-nairobi/",
+      "date": "2025"
+    },
+    {
+      "title": "Shifta War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Shifta_War",
+      "date": "2026-10-24"
+    },
+    {
+      "title": "Al-Shabaab (militant group)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Al-Shabaab_(militant_group)",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Mombasa Republic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mombasa_Republic",
+      "date": "2025-11-21"
+    },
+    {
+      "title": "Why are al-Shabaab attacks rising in north eastern Kenya?",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/expert-comment/why-are-al-shabaab-attacks-rising-north-eastern-kenya",
+      "date": "2026-08"
+    },
+    {
+      "title": "Al-Shabab kills five Kenyan security personnel in ambush",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/7/29/al-shabab-kills-five-kenyan-security-personnel-in-ambush",
+      "date": "2026-07-29"
+    },
+    {
+      "title": "KDF warns of security gaps as AU plans Somalia troop drawdown",
+      "publisher": "Kenyans.co.ke",
+      "url": "https://www.kenyans.co.ke/news/129788-kdf-warns-security-gaps-au-plans-somalia-troop-drawdown",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Kenya–Somalia border to reopen in April after 15 years",
+      "publisher": "Eyewitness News / AFP",
+      "url": "https://ewn.co.za/2026/02/12/kenya-somalia-border-to-reopen-in-april-after-15-years",
+      "date": "2026-02-12"
+    },
+    {
+      "title": "Duale: Kenya–Somali border to re-open soon",
+      "publisher": "The Star",
+      "url": "https://www.the-star.co.ke/news/2026-05-03-duale-kenya-somali-border-to-re-open-soon",
+      "date": "2026-05-03"
+    },
+    {
+      "title": "KNCHR slams police, KDF over killings in Operation Maliza Uhalifu",
+      "publisher": "Kenyans.co.ke",
+      "url": "https://www.kenyans.co.ke/news/120622-knchr-slams-police-kdf-over-killings-operation-maliza-uhalifu",
+      "date": "2026-02-09"
+    },
+    {
+      "title": "Murkomen: We’ve mopped up 1,000 guns in Kerio Valley in six months",
+      "publisher": "The Star",
+      "url": "https://www.the-star.co.ke/news/2025-12-25-murkomen-weve-mopped-up-1000-guns-in-kerio-valley-in-six-months",
+      "date": "2025-12-25"
+    },
+    {
+      "title": "Murkomen orders police crackdown after 9 killed in Isiolo-Garissa clashes",
+      "publisher": "Kenyans.co.ke",
+      "url": "https://www.kenyans.co.ke/news/129635-murkomen-orders-police-crackdown-after-9-killed-isiolo-garissa-clashes",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Elders concerned about Garissa-Isiolo border retaliatory attacks after nine people killed",
+      "publisher": "The Standard",
+      "url": "https://standardmedia.co.ke/rift-valley/article/2001562845/elders-concerned-about-garissa-isiolo-border-retaliatory-attacks-after-nine-people-killed",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Ethiopian refugees ordered out of Kenyan schools in Moyale ahead of January reopening",
+      "publisher": "The Eastleigh Voice",
+      "url": "https://eastleighvoice.co.ke/headlines/437472/ethiopian-refugees-ordered-out-of-kenyan-schools-in-moyale-ahead-of-january-reopening",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Kenyan Catholic Bishops call for responsible leadership ahead of 2027 elections",
+      "publisher": "Vatican News",
+      "url": "https://www.vaticannews.va/en/africa/news/2026-11/kenyan-catholic-bishops-call-for-responsible-leadership-ahead-of.html",
+      "date": "2026-11"
+    },
+    {
+      "title": "IMF warns Kenya as debt interest swallows 34pc of government revenue",
+      "publisher": "The Standard",
+      "url": "https://www.standardmedia.co.ke/national/article/2001564427/imf-warns-kenya-as-debt-interest-swallows-34pc-of-government-revenue",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Kenya: Finances in the spotlight ahead of August 2027 elections",
+      "publisher": "NTU-SBF Centre for African Studies",
+      "url": "https://www.ntu.edu.sg/cas/news-events/news/detail/kenya---finances-in-the-spotlight-ahead-of-august-2027-elections",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "IEBC drops pre-2027 boundary changes: here’s why",
+      "publisher": "Capital FM / allAfrica",
+      "url": "https://allafrica.com/stories/202601270307.html",
+      "date": "2026-01-27"
+    },
+    {
+      "title": "Dangote’s 40-month race to build Sh2.2 trillion Lamu refinery",
+      "publisher": "The Standard",
+      "url": "https://www.standardmedia.co.ke/national/article/2001559050/dangotes-40-month-race-to-build-sh22-trillion-lamu-refinery",
+      "date": "2026-09-30"
+    },
+    {
+      "title": "Work starts on $16B Dangote refinery in Kenya",
+      "publisher": "Semafor",
+      "url": "https://www.semafor.com/article/09/30/2026/work-starts-on-16b-dangote-refinery-in-kenya",
+      "date": "2026-09-30"
+    },
+    {
+      "title": "A $16 billion oil refinery is coming to East Africa with capacity for 700,000 barrels a day",
+      "publisher": "Fortune / AP",
+      "url": "https://fortune.com/2026/09/30/east-africa-16-billion-oil-refinery/",
+      "date": "2026-09-30"
+    },
+    {
+      "title": "Kenya Railways sets June 2027 SGR completion date, allocates Ksh25 billion for compensation",
+      "publisher": "Kenyans.co.ke",
+      "url": "https://www.kenyans.co.ke/news/127704-kenya-railways-sets-june-2027-sgr-completion-date-allocates-ksh25-billion-compensation",
+      "date": "2026-10-08"
+    },
+    {
+      "title": "Kenya, Tanzania renew drive to link SGR with neighbours",
+      "publisher": "Business Daily",
+      "url": "https://www.businessdailyafrica.com/bd/corporate/shipping-logistics/kenya-tanzania-renew-drive-to-link-sgr-with-neighbours-5556952",
+      "date": "2026-08"
+    },
+    {
+      "title": "Kenyan agency responds to protests rejecting proposed nuclear power plant near Lake Victoria",
+      "publisher": "Mongabay",
+      "url": "https://news.mongabay.com/short-article/2026/05/kenyan-agency-responds-to-protests-rejecting-proposed-nuclear-power-plant-near-lake-victoria/",
+      "date": "2026-05"
+    },
+    {
+      "title": "NuPEA pledges nuclear power production takeoff by 2034",
+      "publisher": "Kenya News Agency",
+      "url": "https://www.kenyanews.go.ke/nupea-pledges-nuclear-power-production-takeoff-by-2034/",
+      "date": null
+    },
+    {
+      "title": "Climate change triggers mounting food insecurity, poverty and displacement in Africa",
+      "publisher": "World Meteorological Organization",
+      "url": "https://wmo.int/news/media-centre/climate-change-triggers-mounting-food-insecurity-poverty-and-displacement-africa",
+      "date": "2021-10-19"
+    },
+    {
+      "title": "Mount Kenya",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mount_Kenya",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Rhinos",
+      "publisher": "Ol Pejeta Conservancy",
+      "url": "https://www.olpejetaconservancy.org/wildlife/rhinos/",
+      "date": null
+    },
+    {
+      "title": "BioRescue scientists produced three new embryos and began using northern white rhino embryos in embryo transfers",
+      "publisher": "BioRescue / Leibniz-IZW",
+      "url": "https://www.biorescue.org/en/news/biorescue-scientists-produced-three-new-embryos-and-began-using-northern-white-rhino-embryos",
+      "date": "2025-08-25"
+    },
+    {
+      "title": "2027 Africa Cup of Nations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2027_Africa_Cup_of_Nations",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Kenya national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kenya_national_football_team",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Ilemi Triangle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ilemi_Triangle",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Kenya–Sudan relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kenya%E2%80%93Sudan_relations",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Kenya–Tanzania relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kenya%E2%80%93Tanzania_relations",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Lake Turkana",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lake_Turkana",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Nairobi National Park",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nairobi_National_Park",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Edwin Sifuna",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Edwin_Sifuna",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "IEBC clears Sifuna’s Linda Mwananchi for 2027 nominations ahead of General Election",
+      "publisher": "The Star",
+      "url": "https://www.the-star.co.ke/news/2026-12-22-iebc-clears-sifunas-linda-mwananchi-for-2027-nominations-ahead-of-polls",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Kenya’s 2027 electoral landscape: political alignment and the evolving presidential contest",
+      "publisher": "TIFA Research",
+      "url": "https://www.tifaresearch.com/kenyas-2027-electoral-landscape-political-alignment-and-the-evolving-presidential-contest/",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Luo Nyanza is behind your bid, Oburu tells Ruto as ODM negotiates coalition deal",
+      "publisher": "Capital FM / allAfrica",
+      "url": "https://allafrica.com/stories/202612210073.html",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Karua calls for public poll to pick opposition presidential candidate ahead of 2027 elections",
+      "publisher": "Capital FM / allAfrica",
+      "url": "https://allafrica.com/stories/202612210071.html",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Mt Kenya leaders form new parties, challenging Gachagua’s DCP grip ahead of 2027",
+      "publisher": "The Eastleigh Voice",
+      "url": "https://eastleighvoice.co.ke/politics/436354/mt-kenya-leaders-form-new-parties-challenging-gachaguas-dcp-grip-ahead-of-2027",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Fred Matiang’i",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fred_Matiang%27i",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Kenya, Somalia agree on two new border posts to boost cross-border trade",
+      "publisher": "Kenyans.co.ke",
+      "url": "https://kenyans.co.ke/news/130107-kenya-somalia-agree-two-new-border-posts-boost-cross-border-trade",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Kenya reopens land border with Somalia for miraa trade after 15 years",
+      "publisher": "Garowe Online",
+      "url": "https://www.garoweonline.com/en/world/africa/kenya-reopens-land-border-with-somalia-for-miraa-trade-after-15-years",
+      "date": "2026-02-06"
+    },
+    {
+      "title": "Somali parliament speaker accuses Kenyan intelligence chief of backing Al-Shabaab",
+      "publisher": "Shabelle / allAfrica",
+      "url": "https://allafrica.com/stories/202612180310.html",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Dangote’s Kenya refinery triggers high-stakes political battle",
+      "publisher": "Semafor",
+      "url": "https://www.semafor.com/article/10/12/2026/dangotes-kenya-refinery-triggers-high-stakes-political-battle",
+      "date": "2026-10-12"
+    },
+    {
+      "title": "Migingo Island",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Migingo_Island",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Sheng slang",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sheng_slang",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Lamu",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lamu",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Gilgel Gibe III Dam",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gilgel_Gibe_III_Dam",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Kenya–Somalia relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kenya%E2%80%93Somalia_relations",
+      "date": "2025-11-14"
+    },
+    {
+      "title": "Prime Minister of Kenya",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Prime_Minister_of_Kenya",
+      "date": "2026-09-07"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Linda Mwananchi was described as a movement; it has been a registered party since October 2026 with its own presidential candidate. Name, kind, base, status and sources rewritten",
+      "ODM: added its fall from 20% to 10% in the TIFA polls and the coalition talks of December; aim no longer worded as a trade of votes",
+      "Jubilee: added its endorsement of a presidential candidate. DCP: added the rival parties formed in Mount Kenya in December",
+      "Al-Shabaab: removed an unsourced sentence on Kenya’s Muslim politicians; its aim and the note on Al-Qaeda now follow the cited pages",
+      "Border with Somalia: not simply closed since 2011; khat lorries pass since February 2026 and new posts were agreed in December. Relations set to steady",
+      "Maritime ruling of 2021: had a source that did not mention it, now cited and worded as the source has it",
+      "Uganda: added the dispute over Migingo Island, rung 0 to 1. Ethiopia: trend rising to steady, since the refugees are not a quarrel between the states",
+      "Youth protest: removed a joke about the abducted and an unsourced “unmarked cars”; added the count of the missing; “most under 35” corrected to 73% under 30",
+      "Rift Valley: “worst killings” limited to election killings, since the Shifta War killed more; a playbook that blamed DCP for the gangs of 2008 now cites July 2026",
+      "Coast: added the residents’ suit and the court order halting the Lamu refinery; removed an unsourced link between the separatists and al-Shabaab",
+      "North-east: added the end of American support for the African Union force and the accusation by Somalia’s speaker of parliament as triggers",
+      "Gangs: 309 counts all criminal gangs in 11 counties, not only political ones",
+      "Mount Kenya’s ice, Sheng, Lamu and Lake Turkana: facts that the cited page did not give replaced and sourced; Lake Turkana no longer waits for warming",
+      "Kakuma: Kenyan towns do not elect mayors, headline rewritten. Dying languages: half lowered to a quarter",
+      "Chances lowered: refinery 0.42 to 0.35, marathon 0.30 to 0.18, Kakuma 0.28 to 0.22, Turkana 0.12 to 0.06, languages 0.35 to 0.30. Raised: Mandera crossing 0.45 to 0.50",
+      "All headlines put in the past tense, two asides rewritten, the state placed first in three divides"
+    ],
+    "unconfirmed": [
+      "Whether the Mandera crossing has fully reopened: reports of 2026 disagree",
+      "What the court has decided about the land of the Lamu refinery since October 2026",
+      "Whether Lake Turkana is rising or falling today: the recent United Nations page could not be opened",
+      "The last weeks of December 2026 were read on news pages, not searched widely; no signed pact between UDA and ODM was found",
+      "Weights, armed strength, shares, playbooks, tilt and the chances of the stories are judgements, not figures from a source",
+      "All 80 links answer when opened one at a time; when they are all opened at once some time out, and which ones changes from run to run"
+    ]
+  }
+}

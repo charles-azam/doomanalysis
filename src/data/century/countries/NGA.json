@@ -1,0 +1,2631 @@
+{
+  "iso3": "NGA",
+  "name": "Nigeria",
+  "asOf": "2026-12-23",
+  "summary": "Africa’s most populous country votes on 16 January 2027 with armed conflicts across its north and centre and a ruling party that has absorbed most of the governors. Oil and gas earn most of the export money but only about a third of public revenue. What holds the federation together is trade, courts that still tell the government no, and a rule that nobody becomes president without a quarter of the vote in two thirds of the states.",
+  "government": {
+    "system": "Federal presidential republic of 36 states; two terms of four years at most",
+    "since": 1999,
+    "lastElection": 2023,
+    "nextElection": 2027,
+    "everyYears": 4,
+    "rules": "NGA:apc"
+  },
+  "blocs": [
+    {
+      "actor": "NGA:apc",
+      "share": 0.403,
+      "year": 2026,
+      "source": 6
+    },
+    {
+      "actor": "NGA:ndc",
+      "share": 0.326,
+      "year": 2026,
+      "source": 6
+    },
+    {
+      "actor": "NGA:adc",
+      "share": 0.232,
+      "year": 2026,
+      "source": 6
+    }
+  ],
+  "actors": [
+    {
+      "id": "NGA:presidency",
+      "name": "Presidency of the Federal Republic",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "Elected by the whole federation; it needs a quarter of the vote in two thirds of the states, so it must win in north and south alike",
+      "aim": "Keep one federation, keep the oil revenue flowing and be re-elected",
+      "status": "Held since May 2023 by Bola Tinubu (APC), who is standing again on 16 January 2027. Signed the state police amendment on 8 December 2026",
+      "since": 1999,
+      "weight": 10,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        0,
+        13
+      ]
+    },
+    {
+      "id": "NGA:armed-forces",
+      "name": "Nigerian Armed Forces",
+      "short": "Armed forces",
+      "kind": "army",
+      "base": "The federation; recruits from every state",
+      "aim": "Defeat the insurgents, hold the federation together, and keep its own ranks quiet",
+      "status": "Fighting in the north-east, north-west and centre at once. Helped put down a coup in Benin in December 2025, while a court martial tries 36 of its own officers over an alleged plot at home",
+      "since": 1960,
+      "weight": 8,
+      "arms": 5,
+      "size": {
+        "value": 143000,
+        "unit": "active personnel, as listed",
+        "year": 2026,
+        "source": 16
+      },
+      "sources": [
+        16,
+        14,
+        15,
+        60,
+        86
+      ]
+    },
+    {
+      "id": "NGA:apc",
+      "name": "All Progressives Congress",
+      "short": "APC",
+      "kind": "party",
+      "base": "Born of a merger of south-western and northern parties in 2013; since 2023 it has absorbed defectors from every zone",
+      "aim": "Keep the presidency in 2027 and its majorities in both houses",
+      "status": "Governs. 283 of 360 representatives counted in May 2026, 88 of 109 senators and 31 of 36 governors in December",
+      "since": 2013,
+      "weight": 9,
+      "arms": 0,
+      "size": {
+        "value": 283,
+        "unit": "seats of 360 in the House of Representatives",
+        "year": 2026,
+        "source": 11
+      },
+      "sources": [
+        7,
+        11,
+        0
+      ]
+    },
+    {
+      "id": "NGA:ndc",
+      "name": "Nigeria Democratic Congress",
+      "short": "NDC",
+      "kind": "party",
+      "base": "Strongest in the South-East and South-South, with an ally from Kano as running mate",
+      "aim": "Win the presidency with Peter Obi’s ticket and break the hold of the two old parties",
+      "status": "Founded in February 2026. The Supreme Court upheld its registration, three judges to two, on 18 December 2026",
+      "since": 2026,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 19,
+        "unit": "seats of 360 in the House of Representatives",
+        "year": 2026,
+        "source": 11
+      },
+      "sources": [
+        10,
+        11,
+        6
+      ]
+    },
+    {
+      "id": "NGA:adc",
+      "name": "African Democratic Congress",
+      "short": "ADC",
+      "kind": "party",
+      "base": "An old small party taken over in 2025 by former ministers, governors and a former vice-president; strongest in the North-West",
+      "aim": "Unseat the APC in 2027 behind Atiku Abubakar",
+      "status": "Saved from deregistration by the Supreme Court in December 2026. In November a lower court set aside the choice of its leaders and of its candidate; the party appealed and he is still on the ballot",
+      "since": 2005,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 8,
+        "unit": "seats of 109 in the Senate",
+        "year": 2026,
+        "source": 8
+      },
+      "sources": [
+        8,
+        9,
+        6,
+        80
+      ]
+    },
+    {
+      "id": "NGA:pdp",
+      "name": "Peoples Democratic Party",
+      "short": "PDP",
+      "kind": "party",
+      "base": "Governed from 1999 to 2015 and once had branches in every ward",
+      "aim": "Survive its own split and the defections",
+      "status": "No governor left. The Supreme Court annulled its 2025 convention in April 2026. Two factions named two candidates, and the electoral commission recognised one, Sandy Onor",
+      "since": 1998,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 27,
+        "unit": "seats of 360 in the House of Representatives",
+        "year": 2026,
+        "source": 11
+      },
+      "sources": [
+        12,
+        11,
+        80
+      ]
+    },
+    {
+      "id": "NGA:iswap",
+      "name": "Islamic State West Africa Province",
+      "short": "ISWAP",
+      "kind": "armed group",
+      "base": "Claims to rule for Muslims of the Lake Chad basin; taxes farmers, fishers and traders in rural Borno",
+      "aim": "An Islamic State province from Lake Chad outwards",
+      "status": "The most active Islamic State affiliate in the world in early 2026, with armed drones. In May 2026 a US and Nigerian strike killed the Nigerian whom both governments call the Islamic State’s second in command",
+      "since": 2015,
+      "weight": 6,
+      "arms": 3,
+      "size": {
+        "value": 10000,
+        "unit": "fighters (middle of an estimate of 8,000 to 12,000)",
+        "year": 2025,
+        "source": 20
+      },
+      "sources": [
+        20,
+        18,
+        19,
+        22
+      ]
+    },
+    {
+      "id": "NGA:jas",
+      "name": "Jama’atu Ahlis Sunna Lidda’awati wal-Jihad",
+      "short": "JAS (Boko Haram)",
+      "kind": "armed group",
+      "base": "The original Boko Haram; the lake islands, the Mandara mountains, and a cell far west in Niger and Kwara states",
+      "aim": "An Islamic state and an end to secular schooling and government",
+      "status": "Rebuilt while the army watched ISWAP, which it also fights. The president, ACLED and other researchers blame its western cell for the massacre of more than 160 villagers at Woro and Nuku in February 2026; the local member of parliament blamed Lakurawa",
+      "since": 2002,
+      "weight": 5,
+      "arms": 2.5,
+      "size": null,
+      "sources": [
+        23,
+        18,
+        24,
+        81
+      ]
+    },
+    {
+      "id": "NGA:lakurawa",
+      "name": "Lakurawa (Islamic State Sahel Province)",
+      "short": "Lakurawa",
+      "kind": "armed group",
+      "base": "Came to border villages of Sokoto and Kebbi as protection against gangs; now taxes and punishes them",
+      "aim": "Extend the Islamic State’s Sahel province into the north-west",
+      "status": "Hit by US missiles in December 2025 and still attacking villages in 2026. The province behind it counted about 2,000 members in all, most of them in Niger",
+      "since": 2017,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        18,
+        19,
+        24,
+        22
+      ]
+    },
+    {
+      "id": "NGA:ansaru",
+      "name": "Ansaru, the Mahmuda group and JNIM",
+      "short": "Ansaru and JNIM",
+      "kind": "armed group",
+      "base": "Al-Qaeda’s side of the jihad: forest camps around Kainji Lake, in Kwara and Niger states along the Benin border",
+      "aim": "Tie north-central Nigeria to al-Qaeda’s war in the Sahel",
+      "status": "Two Nigerian leaders were arrested in 2025. JNIM claimed its first attack on Nigerian soil in October 2025. UN experts call the Mahmuda group a faction of Ansaru; ACLED finds its allegiance unclear",
+      "since": 2012,
+      "weight": 2,
+      "arms": 1.5,
+      "size": null,
+      "sources": [
+        18,
+        24,
+        25
+      ]
+    },
+    {
+      "id": "NGA:bandits",
+      "name": "North-western armed gangs (“bandits”)",
+      "short": "Bandit gangs",
+      "kind": "criminal group",
+      "base": "Dozens to hundreds of separate gangs, each under a commander called a kachalla; they speak for nobody but themselves",
+      "aim": "Ransom, cattle, gold, protection money and freedom from arrest",
+      "status": "Under no single command. They tax and raid villages in Zamfara, Katsina, Sokoto, Kaduna and Niger states, and few of the truces signed with them have lasted",
+      "since": 2011,
+      "weight": 5,
+      "arms": 3,
+      "size": {
+        "value": 30000,
+        "unit": "gunmen, the officials’ upper estimate, which researchers think too high",
+        "year": 2025,
+        "source": 25
+      },
+      "sources": [
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "NGA:nw-governors",
+      "name": "North-West state governments",
+      "short": "North-West governors",
+      "kind": "regional government",
+      "base": "Seven states with elected governors; several fund their own guards beside the federal army",
+      "aim": "End the raids, by force since 2026, by payment and pardon before that",
+      "status": "Declared in May 2026 that they will no longer negotiate. A month later gunmen in Zamfara seized 39 people during a community’s own talks with them",
+      "since": 1999,
+      "weight": 6,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        27,
+        26,
+        2
+      ]
+    },
+    {
+      "id": "NGA:sw-governors",
+      "name": "South-West state governments and Amotekun",
+      "short": "South-West and Amotekun",
+      "kind": "regional government",
+      "base": "The six mostly Yoruba-speaking states and the uniformed corps they set up in 2020",
+      "aim": "Keep kidnappers out of the forests and take policing back from Abuja",
+      "status": "Under pressure since pupils and teachers were seized in Oyo in May 2026. A volunteer network led by a Yoruba nation activist now searches the forests too",
+      "since": 2020,
+      "weight": 6,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        49,
+        50
+      ]
+    },
+    {
+      "id": "NGA:macban",
+      "name": "Miyetti Allah Cattle Breeders Association of Nigeria",
+      "short": "Miyetti Allah (MACBAN)",
+      "kind": "community organisation",
+      "base": "Speaks for Fulani cattle breeders across the country",
+      "aim": "Grazing land, safety for herders and compensation for stolen cattle",
+      "status": "Said 40 cattle breeders were killed and 200 houses burnt in Barkin Ladi in December 2026, and blamed Berom militias. Says no Fulani herder was taken into Plateau’s guard in the affected districts",
+      "since": 1979,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        34,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "NGA:bym",
+      "name": "Berom Youth Moulders Association",
+      "short": "Berom Youth Moulders",
+      "kind": "community organisation",
+      "base": "Speaks for Berom farming communities in northern Plateau State",
+      "aim": "Protection for the villages, aid for the displaced and prosecution of the attackers",
+      "status": "Counted 98 dead, 11 missing and 2,000 houses destroyed in Barkin Ladi in December 2026. Has no confidence in some of the soldiers of the military task force, whom it accuses of negligence",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        30,
+        33
+      ]
+    },
+    {
+      "id": "NGA:plateau",
+      "name": "Plateau State Government and Operation Rainbow",
+      "short": "Plateau government",
+      "kind": "regional government",
+      "base": "The elected government in Jos and its community guard",
+      "aim": "Stop the raids and protect the villages with its own guards",
+      "status": "Recruited 1,400 guards in 2025. Miyetti Allah says no Fulani herder was among them in the affected districts; the state had not answered when the complaint was published",
+      "since": null,
+      "weight": 3,
+      "arms": 1,
+      "size": {
+        "value": 1400,
+        "unit": "community guards recruited",
+        "year": 2025,
+        "source": 32
+      },
+      "sources": [
+        32,
+        30
+      ]
+    },
+    {
+      "id": "NGA:mb-militias",
+      "name": "Village militias of the Middle Belt",
+      "short": "Village militias",
+      "kind": "armed group",
+      "base": "Vigilantes raised in farming villages that do not trust the state to protect them; no common command",
+      "aim": "Guard the villages; some have joined in the reprisals",
+      "status": "Accused of reprisals on herding camps: Miyetti Allah blames Berom militias in Plateau, and 41 Fulani herders were killed in Borgu in April 2026 by a pro-government militia and Beninese vigilantes",
+      "since": null,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        35,
+        31,
+        2
+      ]
+    },
+    {
+      "id": "NGA:mb-bands",
+      "name": "Raiding bands of the Middle Belt that no organisation claims",
+      "short": "Unclaimed raiding bands",
+      "kind": "armed group",
+      "base": "Gunmen without a name or a spokesman, most often described as Fulani militias; they raid Fulani communities too",
+      "aim": "Never stated; land, stolen cattle, revenge and plain robbery have all been offered as reasons",
+      "status": "Attacks killed at least 1,336 people in Plateau in the winter of 2023 and about 150 at Yelwata in 2025, for which nine men were charged",
+      "since": null,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        35,
+        29,
+        2
+      ]
+    },
+    {
+      "id": "NGA:ipob",
+      "name": "Indigenous People of Biafra and its Eastern Security Network",
+      "short": "IPOB",
+      "kind": "movement",
+      "base": "Claims to speak for the Igbo and neighbouring peoples of the former Eastern Region; polls have not shown majority support",
+      "aim": "An independence referendum and a restored Biafra",
+      "status": "Banned. Its founder was sentenced to life in November 2025 and his appeal still had no date a year later. Its leaders split in June 2026 over who commands",
+      "since": 2012,
+      "weight": 4,
+      "arms": 1.5,
+      "size": null,
+      "sources": [
+        37,
+        38,
+        36
+      ]
+    },
+    {
+      "id": "NGA:brgie",
+      "name": "Biafra Republic Government in Exile",
+      "short": "Biafra exile government",
+      "kind": "movement",
+      "base": "A rival wing run from the diaspora, with armed followers in Imo and Anambra",
+      "aim": "Force independence by strikes, sit-at-home days and attacks",
+      "status": "Its leader was convicted in Finland in 2025 of arming groups in Nigeria. An appeal court cut six years to four in October 2026, and he was released on parole in November",
+      "since": 2022,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        39,
+        36
+      ]
+    },
+    {
+      "id": "NGA:can",
+      "name": "Christian Association of Nigeria",
+      "short": "CAN",
+      "kind": "religious body",
+      "base": "Umbrella of the Catholic, Protestant and Pentecostal churches",
+      "aim": "Protection for Christians and a new constitution that treats all faiths alike",
+      "status": "One of its senior officials said in February 2026, without giving his name, that American pressure to abolish sharia could raise tension, and asked for a new constitution instead",
+      "since": 1976,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        46,
+        43
+      ]
+    },
+    {
+      "id": "NGA:nscia",
+      "name": "Nigerian Supreme Council for Islamic Affairs",
+      "short": "NSCIA",
+      "kind": "religious body",
+      "base": "Umbrella of Muslim organisations, presided over by the Sultan of Sokoto",
+      "aim": "One voice for Muslims, north and south, and the place of Muslim law in the constitution",
+      "status": "The usual counterpart of CAN in talks between the faiths; leaders of both faiths signed a peace accord in Abuja in August 2026",
+      "since": 1974,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        45,
+        2
+      ]
+    },
+    {
+      "id": "NGA:scsn",
+      "name": "Supreme Council for Shariah in Nigeria",
+      "short": "Shariah Council",
+      "kind": "religious body",
+      "base": "Clerics and jurists who defend the sharia codes of twelve northern states",
+      "aim": "Keep and extend sharia courts",
+      "status": "Replied to American lawmakers in February 2026 that no power can make Muslims give up sharia",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        44,
+        47
+      ]
+    },
+    {
+      "id": "NGA:tantita",
+      "name": "Tantita Security Services and allied former militants",
+      "short": "Tantita (Delta contracts)",
+      "kind": "union or business",
+      "base": "Former militant commanders and their networks in the western Niger Delta creeks",
+      "aim": "Keep the federal contract to guard the oil pipelines",
+      "status": "Guards pipelines for the state oil company since 2022; a committee of lawmakers backed a renewal in 2026",
+      "since": 2022,
+      "weight": 3,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        28
+      ]
+    },
+    {
+      "id": "NGA:nda",
+      "name": "Niger Delta Avengers and other Delta militants",
+      "short": "Delta militants",
+      "kind": "armed group",
+      "base": "Armed men of the creeks who say the oil land gets the spills and others get the money",
+      "aim": "A larger share of the oil money, or control of the oil itself",
+      "status": "Cut output to a twenty-year low in 2016, then declared a ceasefire. Most earlier fighters took the 2009 amnesty. Pipelines were attacked again in early 2025, yet deaths in the zone fell that year",
+      "since": 2016,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        41,
+        28
+      ]
+    },
+    {
+      "id": "NGA:nlc",
+      "name": "Nigeria Labour Congress",
+      "short": "NLC",
+      "kind": "union or business",
+      "base": "Wage earners, above all in public service, hospitals, schools and oil",
+      "aim": "A higher minimum wage and payment of allowances already agreed",
+      "status": "Threatened a nationwide strike in December 2026 and wants a new minimum wage for 2027",
+      "since": 1978,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 4000000,
+        "unit": "members",
+        "year": 2016,
+        "source": 52
+      },
+      "sources": [
+        51,
+        52
+      ]
+    },
+    {
+      "id": "NGA:streets",
+      "name": "#EndSARS and #EndBadGovernance protest networks",
+      "short": "Street protest networks",
+      "kind": "movement",
+      "base": "Mostly young city people, organised by phone and without a single leadership",
+      "aim": "An end to police abuse, hunger and high prices",
+      "status": "Their last nationwide wave came in August 2024. Amnesty International counted at least 24 dead, most of them shot by police; the police deny it",
+      "since": 2017,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        54,
+        53
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "NGA:jihad",
+      "title": "The federal state against the jihadist groups of the north",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Federal government, the army and allied state governments",
+          "actors": [
+            "NGA:presidency",
+            "NGA:armed-forces",
+            "NGA:nw-governors",
+            "NGA:sw-governors"
+          ]
+        },
+        {
+          "name": "Islamic State provinces (ISWAP and Lakurawa)",
+          "actors": [
+            "NGA:iswap",
+            "NGA:lakurawa"
+          ]
+        },
+        {
+          "name": "Boko Haram (JAS)",
+          "actors": [
+            "NGA:jas"
+          ]
+        },
+        {
+          "name": "Al-Qaeda’s allies (Ansaru, Mahmuda, JNIM)",
+          "actors": [
+            "NGA:ansaru"
+          ]
+        }
+      ],
+      "about": "Since 2009 armed groups that reject the secular state have fought it from Borno, and since 2016 they have also fought each other. The dead are Muslims and Christians alike, most of them villagers. Where ISWAP collects taxes, settles disputes and polices markets, it does the work of a state. In 2025 and 2026 the war gained a second front in the west, around Sokoto, Kebbi and Kainji Lake, where groups from the Sahel join hands with old Boko Haram cells.",
+      "regions": [
+        "Borno",
+        "Yobe",
+        "Adamawa",
+        "Sokoto",
+        "Kebbi",
+        "Kwara",
+        "Niger State"
+      ],
+      "since": 2009,
+      "rung": 5,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Missile strikes in December 2025, a joint raid in May 2026 and trainers; most troops left by July 2026, intelligence support stays",
+          "source": 22
+        },
+        {
+          "who": "Cameroon, in the Lake Chad joint force",
+          "iso3": "CMR",
+          "side": 0,
+          "how": "Fights the same groups on its side of the border",
+          "source": 21
+        },
+        {
+          "who": "Islamic State core leadership",
+          "iso3": null,
+          "side": 1,
+          "how": "A shared command: the Nigerian killed near Lake Chad in May 2026 ran the group’s provinces abroad, according to Nigerian intelligence",
+          "source": 22
+        },
+        {
+          "who": "JNIM and al-Qaeda’s network in the Sahel",
+          "iso3": null,
+          "side": 3,
+          "how": "Fighters and logistics from northern Benin into Kwara and Niger states",
+          "source": 18
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2009,
+          "what": "The police and army crushed a Boko Haram rising in the north-east; its founder died in custody and the group returned as an insurgency",
+          "source": 21
+        },
+        {
+          "year": 2014,
+          "what": "Boko Haram took about 276 girls from a school at Chibok, and the world learnt its name",
+          "source": 21
+        },
+        {
+          "year": 2016,
+          "what": "Boko Haram split in two, and the halves have fought each other for the lake ever since",
+          "source": 20
+        },
+        {
+          "year": 2021,
+          "what": "ISWAP overran Boko Haram’s forest base; its leader killed himself and many of his fighters changed sides",
+          "source": 20
+        }
+      ],
+      "triggers": [
+        "A string of overrun army bases",
+        "A mass kidnapping of pupils",
+        "A state in the Sahel falling to the jihadists",
+        "An air strike that kills a market crowd"
+      ],
+      "restraints": [
+        "The rival groups fight each other",
+        "The army has far more men and aircraft",
+        "Muslim leaders of both north and south reject the groups",
+        "American and regional intelligence"
+      ],
+      "settlement": "Safe exit and work for fighters who surrender, police and courts that stay in the villages, and a lake economy taxed by one authority only",
+      "rupture": "The groups hold towns again, join the western and eastern fronts and cut the north-east from the rest of the country",
+      "share": 0.35,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.12,
+            "campaign": 0.13,
+            "repress": 0.2,
+            "arm": 0.15,
+            "fight": 0.35,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.05,
+            "repress": 0.25,
+            "arm": 0.2,
+            "fight": 0.48,
+            "settle": 0.02
+          },
+          "because": "Every government since 2009 has answered with offensives and air power, beside a quieter programme that takes in men who surrender"
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.15,
+            "split": 0.05,
+            "arm": 0.25,
+            "fight": 0.54,
+            "settle": 0.01
+          },
+          "high": {
+            "campaign": 0.05,
+            "split": 0.05,
+            "arm": 0.2,
+            "fight": 0.69,
+            "settle": 0.01
+          },
+          "because": "ISWAP carried out more than 500 attacks in ten months of 2025 and spends quiet spells taxing, training and buying drones"
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.05,
+            "split": 0.12,
+            "arm": 0.25,
+            "fight": 0.55,
+            "settle": 0.03
+          },
+          "high": {
+            "split": 0.12,
+            "arm": 0.15,
+            "fight": 0.71,
+            "settle": 0.02
+          },
+          "because": "It broke apart in 2012, 2016 and 2021 and came back each time through raids and ransom"
+        },
+        {
+          "side": 3,
+          "low": {
+            "campaign": 0.2,
+            "split": 0.1,
+            "arm": 0.4,
+            "fight": 0.28,
+            "settle": 0.02
+          },
+          "high": {
+            "campaign": 0.05,
+            "split": 0.1,
+            "arm": 0.3,
+            "fight": 0.54,
+            "settle": 0.01
+          },
+          "because": "Ansaru fought in the early 2010s, faded, and came back through small networks in Kaduna, Kogi and Kainji; its Sahelian ally claimed a first attack in October 2025"
+        }
+      ],
+      "sources": [
+        21,
+        20,
+        18,
+        19,
+        24,
+        28,
+        25
+      ]
+    },
+    {
+      "id": "NGA:bandits",
+      "title": "Armed gangs against villages and governments in the North-West",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "State governments, the army and village guards",
+          "actors": [
+            "NGA:nw-governors",
+            "NGA:armed-forces",
+            "NGA:presidency"
+          ]
+        },
+        {
+          "name": "The gangs and their commanders",
+          "actors": [
+            "NGA:bandits"
+          ]
+        }
+      ],
+      "about": "What began around 2011 as raids and reprisals between herders and farmers has become a business of kidnapping, cattle theft, gold and village taxes. The villages that suffer are overwhelmingly Muslim. Governors have alternately paid, pardoned and called in the air force. ACLED counted 4,680 deaths in the North-West in 2025, twice the figure of 2023.",
+      "regions": [
+        "Zamfara",
+        "Katsina",
+        "Sokoto",
+        "Kaduna",
+        "Kebbi",
+        "Niger State"
+      ],
+      "since": 2011,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Jihadist groups that buy and lend services",
+          "iso3": null,
+          "side": 1,
+          "how": "Tactical deals over weapons, bomb-making and kidnappings, between groups that also fight each other",
+          "source": 25
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2016,
+          "what": "Zamfara and its neighbours began paying gang leaders for peace; most of them kept their weapons",
+          "source": 27
+        },
+        {
+          "year": 2020,
+          "what": "More than 300 boys were taken from a boarding school at Kankara, and mass abduction became a business model",
+          "source": 77
+        },
+        {
+          "year": 2026,
+          "what": "A six-month truce at Doma in Katsina ended when the gang came back and killed at least 21 people; it accused residents of killing one of its men",
+          "source": 26
+        }
+      ],
+      "triggers": [
+        "A broken truce",
+        "An army raid followed by reprisals on villages",
+        "A bad harvest or closed markets",
+        "Killings of herders by village guards"
+      ],
+      "restraints": [
+        "No gang commands the others",
+        "Gangs live off the villages and need them to exist",
+        "Local truces hold for a season at a time",
+        "Emirs and clerics who still carry messages"
+      ],
+      "settlement": "Disarmament that is checked, grazing land and courts for herding camps, licensed gold mines, and prosecution of the worst commanders",
+      "rupture": "The gangs merge under a few warlords or hire themselves to the jihadists, and the countryside empties into the towns",
+      "share": 0.22,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.33,
+            "campaign": 0.12,
+            "repress": 0.15,
+            "arm": 0.15,
+            "fight": 0.2,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.12,
+            "repress": 0.25,
+            "arm": 0.22,
+            "fight": 0.39,
+            "settle": 0.02
+          },
+          "because": "The states have swung between paid truces since 2016 and offensives; in 2026 the governors swore off talks"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.3,
+            "split": 0.15,
+            "arm": 0.2,
+            "fight": 0.33,
+            "settle": 0.02
+          },
+          "high": {
+            "bargain": 0.12,
+            "split": 0.13,
+            "arm": 0.2,
+            "fight": 0.54,
+            "settle": 0.01
+          },
+          "because": "Commanders sign local truces in the farming season, keep their guns and go back to raiding when it pays"
+        }
+      ],
+      "sources": [
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "id": "NGA:middle-belt",
+      "title": "Land and belonging in the Middle Belt",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The Plateau government’s guards and the village militias",
+          "actors": [
+            "NGA:mb-militias",
+            "NGA:plateau"
+          ]
+        },
+        {
+          "name": "Raiding bands that no organisation admits to",
+          "actors": [
+            "NGA:mb-bands"
+          ]
+        },
+        {
+          "name": "Farming communities’ associations",
+          "actors": [
+            "NGA:bym"
+          ]
+        },
+        {
+          "name": "The herders’ association",
+          "actors": [
+            "NGA:macban"
+          ]
+        }
+      ],
+      "about": "Who may farm, graze and stand for office in the centre of the country? Local governments still sort people into “indigenes” and “settlers”, some of whose families came generations ago, and most attempts to open cattle corridors have failed. Armed bands that no organisation admits to raid farming villages; herding camps are raided too. Farmers’ groups, often Christian, see an attempt to take their land. Herders’ groups, mostly Muslim, count their own dead and say they go unreported.",
+      "regions": [
+        "Plateau",
+        "Benue",
+        "Southern Kaduna",
+        "Taraba",
+        "Nasarawa",
+        "Niger State"
+      ],
+      "since": 1998,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2001,
+          "what": "About 1,000 people died in ten days in Jos after a quarrel over a federal post given to a man the “indigenes” called a settler",
+          "source": 84
+        },
+        {
+          "year": 2023,
+          "what": "Attacks across Plateau from Christmas 2023 to February 2024 killed at least 1,336 people, by Amnesty International’s count",
+          "source": 29
+        },
+        {
+          "year": 2025,
+          "what": "About 150 people were killed at Yelwata in Benue, many of them already displaced; nine men were charged in 2026",
+          "source": 2
+        },
+        {
+          "year": 2026,
+          "what": "Attacks in Barkin Ladi in early December: the farmers’ association counted 98 dead",
+          "source": 30
+        },
+        {
+          "year": 2026,
+          "what": "The same days, seen from the herders’ side: Miyetti Allah counted 40 cattle breeders dead and 200 houses burnt",
+          "source": 31
+        }
+      ],
+      "triggers": [
+        "Cattle killed or stolen",
+        "Harvest and dry-season grazing meeting on the same field",
+        "A local election over who is native",
+        "A guard force recruited from one side"
+      ],
+      "restraints": [
+        "Traders and chiefs who live off the peace",
+        "Army checkpoints between neighbours",
+        "Peace accords village by village",
+        "Church and mosque leaders who still meet"
+      ],
+      "settlement": "Titles and compensation for land, marked cattle routes or ranches, residence instead of ancestry as the test of rights, and guards recruited from both sides",
+      "rupture": "State police become the army of one community, and the raids turn into the clearing of whole districts",
+      "share": 0.18,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.24,
+            "campaign": 0.13,
+            "repress": 0.1,
+            "arm": 0.38,
+            "fight": 0.1,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.1,
+            "campaign": 0.05,
+            "repress": 0.15,
+            "arm": 0.4,
+            "fight": 0.28,
+            "settle": 0.02
+          },
+          "because": "The state recruits guards after attacks, villages raise their own, and reprisals on herding camps are reported from Plateau to Borgu"
+        },
+        {
+          "side": 1,
+          "low": {
+            "split": 0.1,
+            "arm": 0.42,
+            "fight": 0.48
+          },
+          "high": {
+            "split": 0.08,
+            "arm": 0.27,
+            "fight": 0.65
+          },
+          "because": "They issue no demands; raids come in waves, at Christmas 2023, in June 2025 and in December 2026"
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.22,
+            "campaign": 0.45,
+            "protest": 0.29,
+            "settle": 0.04
+          },
+          "high": {
+            "bargain": 0.08,
+            "campaign": 0.37,
+            "protest": 0.54,
+            "settle": 0.01
+          },
+          "because": "The association counts the dead, votes no confidence in some of the soldiers and asks for the attackers to be pursued"
+        },
+        {
+          "side": 3,
+          "low": {
+            "bargain": 0.32,
+            "campaign": 0.53,
+            "protest": 0.1,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.6,
+            "protest": 0.18,
+            "settle": 0.02
+          },
+          "because": "The association petitions the president, publishes its own dead and asks for a place in the guard and in the relief"
+        }
+      ],
+      "sources": [
+        35,
+        29,
+        30,
+        31,
+        32,
+        83,
+        84
+      ]
+    },
+    {
+      "id": "NGA:abuja",
+      "title": "Who holds Abuja, and at what price",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The presidency and the APC",
+          "actors": [
+            "NGA:presidency",
+            "NGA:apc"
+          ]
+        },
+        {
+          "name": "The opposition parties",
+          "actors": [
+            "NGA:ndc",
+            "NGA:adc",
+            "NGA:pdp"
+          ]
+        },
+        {
+          "name": "Unions and street networks",
+          "actors": [
+            "NGA:nlc",
+            "NGA:streets"
+          ]
+        }
+      ],
+      "about": "The presidency controls the oil money and the police, so losing it is expensive. An unwritten and often disputed custom passes it between north and south. The APC has drawn in most governors and legislators, and the opposition goes to the polls of January 2027 divided between a candidate strongest in the South-East and one strongest in the North-West. Human Rights Watch counted 28 dead in election violence from January to November 2026. Behind the parties stands the cost of living: petrol subsidies are gone, and the IMF puts poverty at 63%.",
+      "regions": [
+        "Abuja",
+        "Lagos",
+        "Rivers",
+        "Kano",
+        "Delta"
+      ],
+      "since": 1999,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1993,
+          "what": "The army annulled a presidential election; a general took power by coup within months",
+          "source": 17
+        },
+        {
+          "year": 2011,
+          "what": "More than 800 people were killed in the north after a disputed presidential result",
+          "source": 4
+        },
+        {
+          "year": 2020,
+          "what": "Nationwide protests against a police unit ended when soldiers fired at the crowd at Lekki in Lagos; the army denies killing anyone",
+          "source": 54
+        },
+        {
+          "year": 2024,
+          "what": "Marches against hunger and prices in August: at least 24 dead, most shot by police according to Amnesty International; the police deny it",
+          "source": 53
+        },
+        {
+          "year": 2025,
+          "what": "Officers were arrested over an alleged plot to overthrow the government; 36 were sent before a court martial in 2026",
+          "source": 86
+        }
+      ],
+      "triggers": [
+        "A result announced that the polling-unit photos do not match",
+        "A court that removes a candidate",
+        "A jump in petrol or food prices",
+        "Protesters shot in Lagos or Kano"
+      ],
+      "restraints": [
+        "Winning needs votes in two thirds of the states",
+        "Courts that kept two opposition parties alive in 2026",
+        "Term limits have been respected since 1999",
+        "The army’s bad memory of ruling"
+      ],
+      "settlement": "A result both sides can check, a respected turn between north and south, and wages that keep up with prices",
+      "rupture": "A disputed count sets cities against each other and gives officers the excuse they have used before",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.48,
+            "repress": 0.15,
+            "settle": 0.07
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.27,
+            "repress": 0.46,
+            "settle": 0.07
+          },
+          "because": "It prefers to absorb opponents; under pressure police fired on crowds in 2020 and 2024, and a whole state government was suspended in 2025"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.25,
+            "campaign": 0.45,
+            "protest": 0.08,
+            "split": 0.22
+          },
+          "high": {
+            "bargain": 0.18,
+            "campaign": 0.29,
+            "protest": 0.33,
+            "split": 0.2
+          },
+          "because": "Losers have gone to court more often than to the street, and coalitions form and break before each election"
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.2,
+            "protest": 0.33,
+            "settle": 0.02
+          },
+          "high": {
+            "bargain": 0.23,
+            "campaign": 0.05,
+            "protest": 0.65,
+            "split": 0.05,
+            "settle": 0.02
+          },
+          "because": "The NLC sets ultimatums and mostly signs a deal; leaderless youth protest came in 2020 and 2024 without warning"
+        }
+      ],
+      "sources": [
+        3,
+        5,
+        6,
+        55,
+        1,
+        7,
+        14,
+        82,
+        80,
+        57
+      ]
+    },
+    {
+      "id": "NGA:biafra",
+      "title": "The South-East and the question of Biafra",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Federal government and the army",
+          "actors": [
+            "NGA:presidency",
+            "NGA:armed-forces"
+          ]
+        },
+        {
+          "name": "IPOB and the exile government",
+          "actors": [
+            "NGA:ipob",
+            "NGA:brgie"
+          ]
+        }
+      ],
+      "about": "The war of 1967 to 1970 ended with the defeat of Biafra, and historians still disagree over the dead by a factor of six. The movements that speak for Biafra today complain of neglect, political alienation and a heavy military presence. The state answered with a ban, arrests and killings. Armed men in the name of Biafra have killed police and enforced sit-at-home days on their own region at gunpoint. Deaths have fallen sharply: ACLED counted 510 in the zone in 2025 and 56 between January and 23 May 2026.",
+      "regions": [
+        "Imo",
+        "Anambra",
+        "Enugu",
+        "Abia",
+        "Ebonyi"
+      ],
+      "since": 1967,
+      "rung": 3,
+      "trend": "easing",
+      "backers": [
+        {
+          "who": "Diaspora supporters of the exile government",
+          "iso3": null,
+          "side": 1,
+          "how": "Broadcasts and weapons: a Finnish court convicted the exile leader in 2025 of supplying armed groups; the prosecutor asked for a harsher sentence in November 2026",
+          "source": 39
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1967,
+          "what": "The Eastern Region declared independence; about two and a half years of war and blockade followed, and between half a million and three million civilians died",
+          "source": 40
+        },
+        {
+          "year": 2017,
+          "what": "The government banned IPOB as a terrorist organisation; one court annulled the ban in 2023 and a higher one upheld it",
+          "source": 37
+        },
+        {
+          "year": 2021,
+          "what": "Fighting at Orlu between the army and IPOB’s armed wing opened a guerrilla conflict",
+          "source": 36
+        }
+      ],
+      "triggers": [
+        "The death in prison of the movement’s founder",
+        "A stolen or annulled election in the zone",
+        "Army killings at a rally",
+        "A state police force used against one faction"
+      ],
+      "restraints": [
+        "Traders with shops in every Nigerian city",
+        "Governors, senators and bishops who oppose secession",
+        "A split among the separatists",
+        "The memory of the blockade"
+      ],
+      "settlement": "A negotiated release, an honest account of the war, a sixth state for the zone and a turn at the presidency",
+      "rupture": "The factions unite around a martyr, the shutdowns return and the army occupies the region",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.2,
+            "repress": 0.4,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.1,
+            "repress": 0.52,
+            "arm": 0.05,
+            "fight": 0.3,
+            "settle": 0.03
+          },
+          "because": "It chose a ban, a treason trial and army operations, and dropped its request for the death penalty in 2026"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.12,
+            "campaign": 0.38,
+            "protest": 0.2,
+            "split": 0.22,
+            "arm": 0.05,
+            "fight": 0.03
+          },
+          "high": {
+            "campaign": 0.12,
+            "protest": 0.33,
+            "split": 0.15,
+            "arm": 0.15,
+            "fight": 0.25
+          },
+          "because": "Broadcasts, shutdowns and quarrels over command in quiet years; attacks on police stations when the army came in 2021"
+        }
+      ],
+      "sources": [
+        36,
+        37,
+        38,
+        39,
+        28
+      ]
+    },
+    {
+      "id": "NGA:delta",
+      "title": "The oil creeks and the money that leaves them",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Federal government and the contractors who guard the pipes",
+          "actors": [
+            "NGA:presidency",
+            "NGA:armed-forces",
+            "NGA:tantita"
+          ]
+        },
+        {
+          "name": "Delta militants still outside the peace",
+          "actors": [
+            "NGA:nda"
+          ]
+        }
+      ],
+      "about": "The Niger Delta produces most of the oil and lives with the spills. In 2024 oil and gas brought in 28% of public revenue and more than nine tenths of goods exports. Armed groups have twice cut national output to get a hearing. Peace since 2009 has been bought with stipends, then with contracts that pay former militants to guard the pipelines. In early 2025 pipelines were blown up again, and the president suspended the elected government of Rivers State for six months.",
+      "regions": [
+        "Delta",
+        "Bayelsa",
+        "Rivers",
+        "Akwa Ibom",
+        "Ondo"
+      ],
+      "since": 1990,
+      "rung": 3,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1995,
+          "what": "The military government hanged nine Ogoni activists who had campaigned against oil pollution",
+          "source": 41
+        },
+        {
+          "year": 2009,
+          "what": "An amnesty with stipends brought thousands of fighters out of the creeks, and oil output recovered",
+          "source": 41
+        },
+        {
+          "year": 2016,
+          "what": "A new group, the Avengers, blew up pipelines and cut output to its lowest in twenty years",
+          "source": 41
+        },
+        {
+          "year": 2025,
+          "what": "After attacks on pipelines the president declared an emergency in Rivers State and replaced its governor and assembly for six months",
+          "source": 82
+        }
+      ],
+      "triggers": [
+        "The end of the stipends or the guarding contract",
+        "A big spill without compensation",
+        "A president from elsewhere who cancels local deals",
+        "A steep fall in oil income"
+      ],
+      "restraints": [
+        "Former commanders are now contractors",
+        "Delta politicians hold large budgets",
+        "Falling violence since 2024",
+        "Oil moving offshore, out of reach of canoes"
+      ],
+      "settlement": "A legal share for producing communities, a cleaned-up delta and contracts open to all, while there is still oil to pay for it",
+      "rupture": "The payments stop, the creeks rearm and the budget loses its oil",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.15,
+            "repress": 0.15,
+            "settle": 0.15
+          },
+          "high": {
+            "bargain": 0.4,
+            "repress": 0.33,
+            "fight": 0.12,
+            "settle": 0.15
+          },
+          "because": "Governments first sent troops, then bought calm with the 2009 amnesty and the 2022 guarding contract; in 2025 one suspended a whole state government"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.3,
+            "protest": 0.1,
+            "split": 0.1,
+            "arm": 0.02,
+            "fight": 0.03
+          },
+          "high": {
+            "bargain": 0.35,
+            "campaign": 0.1,
+            "protest": 0.1,
+            "split": 0.1,
+            "arm": 0.15,
+            "fight": 0.2
+          },
+          "because": "The 2016 attacks were followed within months by a ceasefire; in 2025 militants answered the emergency in Rivers State with at least three attacks; the longer campaign before them ended in the 2009 amnesty"
+        }
+      ],
+      "sources": [
+        41,
+        28,
+        87,
+        82,
+        42
+      ]
+    },
+    {
+      "id": "NGA:sharia",
+      "title": "Sharia and one constitution",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Defenders of the northern sharia codes",
+          "actors": [
+            "NGA:scsn",
+            "NGA:nw-governors"
+          ]
+        },
+        {
+          "name": "Churches asking for a new constitution",
+          "actors": [
+            "NGA:can"
+          ]
+        }
+      ],
+      "about": "From 1999 twelve northern states extended sharia from family matters to criminal law, each with a morality police, some paid by the state and one existing only on paper. Critics say this breaks the constitution’s guarantee of religious freedom; defenders call it a right of believers; the Supreme Court has so far avoided the question. The question sleeps until somebody wakes it: in 2026 it was American lawmakers, and voices on both sides asked them not to.",
+      "regions": [
+        "Kano",
+        "Kaduna",
+        "Zamfara",
+        "Sokoto",
+        "Bauchi",
+        "Niger State"
+      ],
+      "since": 1999,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2000,
+          "what": "Riots over the introduction of sharia in Kaduna killed between 1,000 and 5,000 people",
+          "source": 48
+        }
+      ],
+      "triggers": [
+        "A blasphemy accusation and a mob",
+        "A death sentence upheld on appeal",
+        "Foreign sanctions tied to sharia",
+        "Morality police absorbed into a state police"
+      ],
+      "restraints": [
+        "Civil courts can overturn sharia verdicts, and have",
+        "Leaders of both faiths who sign accords together, most recently in August 2026",
+        "Families, markets and parties that mix the faiths",
+        "Blasphemy verdicts have been sent back for retrial"
+      ],
+      "settlement": "Sharia by consent in personal matters, one criminal law for everyone, and equal rules for minorities north and south",
+      "rupture": "A blasphemy killing sets off reprisals from Kaduna to Lagos",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.45,
+            "repress": 0.1,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.25,
+            "campaign": 0.4,
+            "protest": 0.25,
+            "repress": 0.1
+          },
+          "because": "The council answers with statements and sermons; the violence of 2000 came from crowds on both sides"
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.45,
+            "protest": 0.05,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.25,
+            "campaign": 0.41,
+            "protest": 0.34
+          },
+          "because": "The churches lobby for a new constitution; their protest march in Kaduna in 2000 was followed by riots"
+        }
+      ],
+      "sources": [
+        47,
+        43,
+        44,
+        48,
+        2
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "NER",
+      "about": "Niger left the ECOWAS bloc and the Lake Chad joint force in 2025, and distrusts Nigeria as the bloc’s leading power; jihadists use the border",
+      "rung": 1,
+      "trend": "steady",
+      "source": 59
+    },
+    {
+      "iso3": "BFA",
+      "about": "Burkina Faso held a Nigerian military aircraft and its 11 crew in December 2025; the Sahel alliance and Abuja trade accusations",
+      "rung": 1,
+      "trend": "rising",
+      "source": 59
+    },
+    {
+      "iso3": "ZAF",
+      "about": "Attacks on Nigerians in South Africa: 1,490 people had been brought home by July 2026, and in September Nigeria’s lawmakers suspended official visits",
+      "rung": 1,
+      "trend": "rising",
+      "source": 2
+    },
+    {
+      "iso3": "CMR",
+      "about": "The Bakassi peninsula, handed to Cameroon in 2008 after a World Court ruling, and still listed in Nigeria’s constitution",
+      "rung": 0,
+      "trend": "easing",
+      "source": 61
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.35,
+    "coup": 1.0,
+    "autocracy": 1.1,
+    "growth": 1.0,
+    "because": "Recorded deaths from political violence rose from 8,847 in 2023 to 12,858 in 2025 on several fronts at once, yet the groups fight each other and none can take Abuja. 36 officers were sent before a court martial for a coup plot in 2026, against 27 years of civilian rule. One party now holds most states, but the courts still let its rivals stand. The IMF puts growth near 4% a year."
+  },
+  "economy": {
+    "engines": [
+      "Services, telecoms and films from Lagos",
+      "Crude oil and gas",
+      "The Dangote refinery, which turned an importer of fuel into an exporter",
+      "Farming, for more than a quarter of output",
+      "Money sent home by Nigerians abroad"
+    ],
+    "weakSpots": [
+      "A grid that carries about 4,000 MW for over 240 million people and still collapses",
+      "Oil and gas for nine tenths of goods exports and 28% of public revenue (2024)",
+      "63% of people below the national poverty line",
+      "Farms abandoned to armed groups",
+      "Double-digit inflation"
+    ]
+  },
+  "threads": [
+    {
+      "id": "NGA:state-police",
+      "title": "State police",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "First state police officers took their oath after decades of a single national force",
+      "aside": "Their first arrest was a federal policeman, released once both forces had claimed the vehicle.",
+      "earliest": 2027,
+      "latest": 2031,
+      "chance": 0.85,
+      "needs": [],
+      "stops": [],
+      "today": "The amendment allowing state police was signed on 8 December 2026, after at least 28 of the 36 state assemblies had approved it.",
+      "sources": [
+        2,
+        13
+      ]
+    },
+    {
+      "id": "NGA:governors-guard",
+      "title": "The governor’s own police",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "State police broke up an opposition rally, and the governor denied giving the order",
+      "aside": "The inquiry was entrusted to the state police.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [],
+      "today": "Critics of the 2026 police amendment warn that governors could turn state forces into private militias.",
+      "sources": [
+        13,
+        3
+      ]
+    },
+    {
+      "id": "NGA:census",
+      "title": "A census at last",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Nigeria counted its people at last, and most states rejected the result",
+      "aside": "Every state found that it had been undercounted, which, if true, made Nigeria the largest country on Earth.",
+      "earliest": 2028,
+      "latest": 2040,
+      "chance": 0.65,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The last census was held in 2006. The next was planned for 2016, 2018, 2022 and 2023, and every past count has been contested.",
+      "sources": [
+        62
+      ]
+    },
+    {
+      "id": "NGA:women-seats",
+      "title": "Seats for women",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Women took the first reserved seats in the National Assembly",
+      "aside": "The experiment was given sixteen years to prove itself, a condition never attached to the other seats.",
+      "earliest": 2031,
+      "latest": 2045,
+      "chance": 0.35,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "A proposal of November 2026 would add 74 seats for women, for 16 years. Women now hold about 4% of the seats.",
+      "sources": [
+        63,
+        64
+      ]
+    },
+    {
+      "id": "NGA:eco",
+      "title": "The eco",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Launch of the eco postponed again, to a date to be announced",
+      "aside": "It remains the only currency in the region never to have lost value.",
+      "earliest": 2027,
+      "latest": 2032,
+      "chance": 0.85,
+      "needs": [],
+      "stops": [],
+      "today": "West Africa’s single currency, the eco, has its fifth launch date, July 2027.",
+      "sources": [
+        78
+      ]
+    },
+    {
+      "id": "NGA:coast-road",
+      "title": "The coastal highway",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Coastal highway from Lagos to Calabar opened from end to end",
+      "aside": "The first car made the journey in nine hours, and the first traffic jam in two.",
+      "earliest": 2031,
+      "latest": 2050,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Building of the 700 km road began in March 2024 at an estimated cost of 11 to 12.5 billion dollars. The stated completion date is 2031.",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "id": "NGA:grid-year",
+      "title": "A year without a collapse",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "National grid completed its first full year without a collapse",
+      "aside": "The generator importers sent a wreath.",
+      "earliest": 2031,
+      "latest": 2050,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The grid fell from 2,831 to half a megawatt within an hour on 16 December 2026, the latest of many nationwide blackouts.",
+      "sources": [
+        58
+      ]
+    },
+    {
+      "id": "NGA:quarter-final",
+      "title": "Past the round of 16",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Super Eagles reached a World Cup quarter-final for the first time",
+      "aside": "The bonuses had been paid before kick-off, which historians consider the greater upset.",
+      "earliest": 2030,
+      "latest": 2054,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "cycle": "football World Cup",
+      "today": "The men’s team has never gone past the round of 16 and missed the 2022 and 2026 World Cups. The women’s team has staged sit-ins over unpaid bonuses.",
+      "sources": [
+        67,
+        79
+      ]
+    },
+    {
+      "id": "NGA:oscar",
+      "title": "An Oscar in Pidgin",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "A film in Pidgin won the Oscar for best international feature",
+      "aside": "In Warri the subtitles were found a little formal.",
+      "earliest": 2030,
+      "latest": 2056,
+      "chance": 0.08,
+      "needs": [],
+      "stops": [],
+      "today": "Nigeria has submitted five films and had no nomination. The first was rejected because too much of it was in English.",
+      "sources": [
+        66,
+        70
+      ]
+    },
+    {
+      "id": "NGA:se-president",
+      "title": "A president from the South-East",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "A candidate from the South-East won the presidency for the first time since civilian rule returned",
+      "aside": "Every other zone then worked out that it, too, had been waiting the longest.",
+      "earliest": 2031,
+      "latest": 2062,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "An unwritten custom passes the presidency between north and south. No president since 1999 has come from the South-East, and the Biafran movements speak of political alienation. One of the three main candidates of January 2027 is from Anambra.",
+      "sources": [
+        1,
+        17,
+        37,
+        80
+      ]
+    },
+    {
+      "id": "NGA:bronzes",
+      "title": "The bronzes come home",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "British Museum sent its Benin bronzes to Nigeria",
+      "aside": "London called it a loan. Benin City signed for it and mislaid the return address.",
+      "earliest": 2034,
+      "latest": 2068,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The British Museum holds about 900 pieces and a British law keeps them there. The Netherlands gave back 119 in 2025.",
+      "sources": [
+        69
+      ]
+    },
+    {
+      "id": "NGA:bakassi",
+      "title": "Bakassi leaves the constitution",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Parliament removed Bakassi from the list of Nigerian local governments",
+      "aside": "The territory had left long before; the paperwork followed on foot.",
+      "earliest": 2036,
+      "latest": 2072,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "Nigeria handed the peninsula to Cameroon by August 2008. The constitution still lists it among 774 local governments.",
+      "sources": [
+        61
+      ]
+    },
+    {
+      "id": "NGA:last-route",
+      "title": "The end of open grazing",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Last open grazing route in the Middle Belt closed",
+      "aside": "The cattle, which had never recognised a state boundary, were issued with papers.",
+      "earliest": 2042,
+      "latest": 2072,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Corridors for migrating herds have been tried since 2012 and mostly failed. In 2021 the governors of all 17 southern states resolved to ban open grazing.",
+      "sources": [
+        35,
+        88
+      ]
+    },
+    {
+      "id": "NGA:lake-peace",
+      "title": "Peace on the lake",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "Last armed faction on Lake Chad signed a peace",
+      "aside": "The delegates needed two days to agree on when the war had begun, and one to end it.",
+      "earliest": 2040,
+      "latest": 2072,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "today": "The insurgency began in July 2009. ISWAP and Boko Haram still fight the army, and each other, around a lake that shrank from 25,000 to 2,000 km² between 1960 and 1980 and has only partly recovered.",
+      "sources": [
+        21,
+        23,
+        75
+      ]
+    },
+    {
+      "id": "NGA:constitution",
+      "title": "A constitution by referendum",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Nigerians voted on their constitution for the first time",
+      "aside": "It opens with the same three words as the old one. This time somebody had asked.",
+      "earliest": 2040,
+      "latest": 2072,
+      "chance": 0.25,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The constitution of 1999 came into force as the military handed over power. In 2026 an official of the Christian Association of Nigeria renewed the call for one made by the people.",
+      "sources": [
+        43,
+        17
+      ]
+    },
+    {
+      "id": "NGA:ogoni-clean",
+      "title": "Ogoniland cleaned",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Clean-up of Ogoniland declared complete",
+      "aside": "The United Nations had estimated thirty years. It had not said starting when.",
+      "earliest": 2045,
+      "latest": 2078,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "A UN study of 2011 said that restoring the land could take 30 years. Restored mangroves there were listed as a protected wetland in 2026.",
+      "sources": [
+        42
+      ]
+    },
+    {
+      "id": "NGA:biafra-vote",
+      "title": "The South-East votes",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "South-East voted on independence and chose to stay",
+      "aside": "Both camps claimed victory, and the markets closed for exactly one day.",
+      "earliest": 2045,
+      "latest": 2085,
+      "chance": 0.05,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "IPOB has asked for a referendum since its foundation in 2012. Polls have not shown majority support for leaving.",
+      "sources": [
+        37,
+        36
+      ]
+    },
+    {
+      "id": "NGA:ajaokuta",
+      "title": "The steel mill of Ajaokuta",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Ajaokuta steel mill reopened as a museum",
+      "aside": "It had been ninety-eight per cent complete since the last century. The ticket office brought it to ninety-nine.",
+      "earliest": 2055,
+      "latest": 2090,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [],
+      "today": "Building began in 1979 and stood at 98% in 1994. It has cost 8 to 10 billion dollars; most of the site lies abandoned and the wage bill continues.",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "id": "NGA:sharia-ruling",
+      "title": "The court rules on sharia",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Supreme Court ruled on the northern sharia codes at last",
+      "aside": "The judgment ran to nine hundred pages and was welcomed by both sides, neither of which had finished it.",
+      "earliest": 2052,
+      "latest": 2088,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Twelve northern states have applied sharia to criminal cases since about 2000. The Supreme Court has avoided ruling on whether they may.",
+      "sources": [
+        47
+      ]
+    },
+    {
+      "id": "NGA:war-memorial",
+      "title": "A day for the war dead",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Nigeria held its first national day of mourning for the dead of the civil war",
+      "aside": "It came a hundred years after the first shots. The last survivors had asked for it sooner.",
+      "earliest": 2067,
+      "latest": 2070,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The war of 1967 to 1970 killed between half a million and three million civilians, most by hunger. The day it ended, 15 January, is kept as Armed Forces Remembrance Day, for the soldiers.",
+      "sources": [
+        40,
+        85
+      ]
+    },
+    {
+      "id": "NGA:last-tanker",
+      "title": "The last tanker",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Last cargo of crude oil left the Niger Delta",
+      "aside": "The petroleum ministry outlived the petroleum by eleven years.",
+      "earliest": 2062,
+      "latest": 2096,
+      "chance": 0.55,
+      "needs": [
+        "oilDecline"
+      ],
+      "stops": [],
+      "today": "Oil was found at Oloibiri in 1956 and exported from 1958. Oil and gas still made up more than nine tenths of goods exports in 2024, and since the Dangote refinery opened some of it leaves as fuel.",
+      "sources": [
+        71,
+        87,
+        56
+      ]
+    },
+    {
+      "id": "NGA:cocoa",
+      "title": "Cocoa moves out",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Cocoa growers in the south-west abandoned their last large plantations",
+      "aside": "The cocoa research institute stayed behind, kept its name and changed its crop.",
+      "earliest": 2058,
+      "latest": 2094,
+      "chance": 0.32,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Cocoa is the main farm export. Growers already report erratic rain, longer dry spells, more disease and smaller harvests.",
+      "sources": [
+        74
+      ]
+    },
+    {
+      "id": "NGA:lagos-sea",
+      "title": "Lagos gives ground",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Lagos moved the residents out of its first district lost to the sea",
+      "aside": "The sea wall had been promised to them, and to their parents, at every election.",
+      "earliest": 2060,
+      "latest": 2097,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The UN’s climate panel lists Lagos among the twelve African cities most exposed to rising seas. It has 17 to 21 million people.",
+      "sources": [
+        73
+      ]
+    },
+    {
+      "id": "NGA:malaria-free",
+      "title": "Free of malaria",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Nigeria was certified free of malaria",
+      "aside": "The certificate waited four months for a signature, the last recorded delay caused by the disease.",
+      "earliest": 2066,
+      "latest": 2099,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "before": [
+        "malaria-eradication"
+      ],
+      "today": "Malaria is still a leading cause of death, and drug and insecticide resistance is spreading, although deaths have fallen since 2007.",
+      "sources": [
+        72
+      ]
+    },
+    {
+      "id": "NGA:peak-people",
+      "title": "The population peaks",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Nigeria’s population stopped growing",
+      "aside": "The figure was an estimate, the census having been postponed.",
+      "earliest": 2078,
+      "latest": 2100,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "people",
+          "under": 1,
+          "against": 1,
+          "first": true
+        }
+      ],
+      "today": "Women have 4.2 children on average, and the UN expects 375 million people by 2050. The birth rate is falling slowly.",
+      "sources": [
+        76,
+        62
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2027 Nigerian general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2027_Nigerian_general_election&oldid=1392738854",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "2023 Nigerian presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2023_Nigerian_presidential_election&oldid=1392700109",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "2026 in Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Nigeria&oldid=1392434839",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Nigeria: Prevent Election Violence, Protect Rights",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/12/18/nigeria-prevent-election-violence-protect-rights",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Nigeria: Human Rights in the Context of 2027 General Elections (AFR 44/1745/2026)",
+      "publisher": "Amnesty International",
+      "url": "https://www.amnesty.org/en/wp-content/uploads/2026/12/AFR4417452026ENGLISH.pdf",
+      "date": "2026-12"
+    },
+    {
+      "title": "NDI Warns Nigeria’s 2027 Elections Risk Credibility Crisis Over Violence, Low Trust In INEC",
+      "publisher": "Arise News",
+      "url": "https://www.arise.tv/ndi-warns-nigerias-2027-elections-risk-credibility-crisis-over-violence-low-trust-in-inec/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Tinubu leads with 40.3% vote intention as Atiku, Obi trail in election survey",
+      "publisher": "Nairametrics",
+      "url": "https://nairametrics.com/2026/12/18/tinubu-leads-with-40-3-vote-intention-as-atiku-obi-trail-in-election-survey/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "All Progressives Congress",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=All_Progressives_Congress&oldid=1389910565",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "African Democratic Congress",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=African_Democratic_Congress&oldid=1389027429",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Supreme Court Dismisses Appeal Seeking Deregistration of ADC, Accord, Three Other Parties",
+      "publisher": "Arise News",
+      "url": "https://www.arise.tv/supreme-court-dismisses-appeal-seeking-deregistration-of-adc-accord-three-other-parties/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Supreme Court affirms NDC’s registration by INEC",
+      "publisher": "BusinessDay",
+      "url": "https://businessday.ng/politics/article/supreme-court-affirms-ndcs-registration-by-inec/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Nigeria: How 120 Defections Reshaped National Assembly",
+      "publisher": "allAfrica",
+      "url": "https://allafrica.com/stories/202605110674.html",
+      "date": "2026-05-11"
+    },
+    {
+      "title": "Peoples Democratic Party (Nigeria)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Peoples_Democratic_Party_(Nigeria)&oldid=1388970051",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Nigeria decentralises police in bid to counter armed violence",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/9/nigeria-decentralises-police-in-bid-to-counter-armed-violence",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Nigeria: Military Postpones Ruling in Alleged Coup Plot Trial Against Tinubu",
+      "publisher": "Vanguard, via allAfrica",
+      "url": "https://allafrica.com/stories/202609300425.html",
+      "date": "2026-09-30"
+    },
+    {
+      "title": "Nigerian military says officers will be tried after a probe found they carried out a coup plot",
+      "publisher": "Associated Press, via Yahoo News",
+      "url": "https://www.yahoo.com/news/articles/nigerian-military-says-officers-tried-195459088.html",
+      "date": "2026-01"
+    },
+    {
+      "title": "Nigerian Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nigerian_Armed_Forces&oldid=1392884064",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nigeria&oldid=1392398305",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Thirty-seventh report of the Analytical Support and Sanctions Monitoring Team (S/2026/44)",
+      "publisher": "United Nations Security Council, via ecoi.net",
+      "url": "https://www.ecoi.net/en/file/local/2136535/n2600041.pdf",
+      "date": "2026-02-04"
+    },
+    {
+      "title": "Twenty-third report of the Secretary-General on the threat posed by ISIL (Da’esh) (S/2026/638)",
+      "publisher": "United Nations Security Council, via ecoi.net",
+      "url": "https://www.ecoi.net/en/file/local/2143668/n2618511.pdf",
+      "date": "2026-07-31"
+    },
+    {
+      "title": "Islamic State – West Africa Province",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Islamic_State_%E2%80%93_West_Africa_Province&oldid=1375623216",
+      "date": "2026-09-18"
+    },
+    {
+      "title": "Boko Haram insurgency",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Boko_Haram_insurgency&oldid=1390622564",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "United States intervention in Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=United_States_intervention_in_Nigeria&oldid=1387242892",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "How ISWAP and Boko Haram are reshaping the Lake Chad Basin",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/5/18/how-iswap-and-boko-haram-are-reshaping-the-lake-chad-basin",
+      "date": "2026-05-18"
+    },
+    {
+      "title": "Q&A: Why jihadist violence is escalating in the Benin, Niger, and Nigeria border triangle",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/qa/qa-why-jihadist-violence-escalating-benin-niger-and-nigeria-border-triangle",
+      "date": "2026"
+    },
+    {
+      "title": "Kachallas and Kinship: Understanding Jihadi Expansion and Diffusion in Nigeria (CTC Sentinel)",
+      "publisher": "Combating Terrorism Center at West Point",
+      "url": "https://ctc.westpoint.edu/wp-content/uploads/2025/12/CTC-SENTINEL-012026_Barnett-Musa.pdf",
+      "date": "2026-01"
+    },
+    {
+      "title": "In Nigeria, a deadly bandit attack exposes fragile local peace efforts",
+      "publisher": "Reuters, via The Star",
+      "url": "https://www.thestar.com.my/news/world/2026/02/10/in-nigeria-a-deadly-bandit-attack-exposes-fragile-local-peace-efforts",
+      "date": "2026-02-10"
+    },
+    {
+      "title": "After years of failed negotiations, North-West governors say no more talks with bandits",
+      "publisher": "Pulse Nigeria",
+      "url": "https://www.pulse.ng/story/north-west-governors-end-bandit-negotiations-2026050312072719987",
+      "date": "2026-05-03"
+    },
+    {
+      "title": "Nigeria: How Tantita’s Pipeline Surveillance Operations Entrenched Peace, Stability in Niger Delta",
+      "publisher": "ThisDay, via allAfrica (quotes ACLED counts by region)",
+      "url": "https://allafrica.com/stories/202606190242.html",
+      "date": "2026-06-19"
+    },
+    {
+      "title": "Nigerian authorities must ensure justice for victims of killings",
+      "publisher": "Amnesty International",
+      "url": "https://www.amnesty.org/en/latest/news/2026/12/nigeria-plateau-killings/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Outrage over Plateau Carnage as Youths Report Nearly 100 Deaths",
+      "publisher": "ThisDay",
+      "url": "https://www.thisdaylive.com/2026/12/07/outrage-over-plateau-carnage-as-youths-report-nearly-100-deaths/",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "40 cattle breeders killed in fresh Plateau communal clash, says MACBAN",
+      "publisher": "Peoples Gazette",
+      "url": "https://gazettengr.com/40-cattle-breeders-killed-in-fresh-plateau-communal-clash-says-macban/",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Plateau Security: MACBAN Petitions Tinubu over Alleged Attacks, Exclusion",
+      "publisher": "ThisDay",
+      "url": "https://www.thisdaylive.com/2026/01/07/plateau-security-macban-petitions-tinubu-over-alleged-attacks-exclusion",
+      "date": "2026-01-07"
+    },
+    {
+      "title": "Nigeria: Fresh Killings in Barkin Ladi Spark Outrage As Groups Decry Deteriorating Security, Weak Humanitarian Response",
+      "publisher": "allAfrica",
+      "url": "https://allafrica.com/stories/202605110139.html",
+      "date": "2026-05-11"
+    },
+    {
+      "title": "Miyetti Allah",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Miyetti_Allah&oldid=1383410927",
+      "date": "2026-11-02"
+    },
+    {
+      "title": "Herder–farmer conflicts in Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Herder%E2%80%93farmer_conflicts_in_Nigeria&oldid=1390251753",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Insurgency in Southeastern Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Insurgency_in_Southeastern_Nigeria&oldid=1392906693",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Indigenous People of Biafra",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Indigenous_People_of_Biafra&oldid=1390291457",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Nigeria: ‘Don’t Convert Kanu’s Life Imprisonment to Death Sentence,’ Reps Member Tells Govt",
+      "publisher": "Premium Times, via allAfrica",
+      "url": "https://allafrica.com/stories/202611170227.html",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Simon Ekpa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Simon_Ekpa&oldid=1392365752",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Nigerian Civil War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nigerian_Civil_War&oldid=1392908311",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Conflict in the Niger Delta",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Conflict_in_the_Niger_Delta&oldid=1389889513",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Ogoni people",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ogoni_people&oldid=1392120410",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Nigeria: U.S. Pressure On Sharia Risks Tension in Nigeria - CAN Official",
+      "publisher": "Vanguard, via allAfrica",
+      "url": "https://allafrica.com/stories/202602250022.html",
+      "date": "2026-02-25"
+    },
+    {
+      "title": "Nigeria: You Can’t Stop Sharia Practice in Nigeria, Islamic Council Tells Us Lawmakers",
+      "publisher": "Vanguard, via allAfrica",
+      "url": "https://allafrica.com/stories/202602270382.html",
+      "date": "2026-02-27"
+    },
+    {
+      "title": "Nigerian Supreme Council for Islamic Affairs",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nigerian_Supreme_Council_for_Islamic_Affairs&oldid=1390195706",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Christian Association of Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Christian_Association_of_Nigeria&oldid=1390596838",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Sharia in Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sharia_in_Nigeria&oldid=1391233516",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "2000 Kaduna riots",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2000_Kaduna_riots&oldid=1367943343",
+      "date": "2026-08-06"
+    },
+    {
+      "title": "Amotekun",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Amotekun&oldid=1376227745",
+      "date": "2026-09-22"
+    },
+    {
+      "title": "Nigeria: Sunday Igboho Launches Forest Security Operation in South-West",
+      "publisher": "Premium Times, via allAfrica",
+      "url": "https://allafrica.com/stories/202605260333.html",
+      "date": "2026-05-26"
+    },
+    {
+      "title": "NLC gives FG deadline over N70,000 transport allowance, threatens nationwide strike",
+      "publisher": "Blueprint",
+      "url": "https://blueprint.ng/?p=868049",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Nigeria Labour Congress",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nigeria_Labour_Congress&oldid=1392159609",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Nigeria: Police used excessive force to violently quash #Endbadgovernance protests",
+      "publisher": "Amnesty International",
+      "url": "https://www.amnesty.org/en/latest/news/2024/11/nigeria-police-used-excessive-force-to-violently-quash-endbadgovernance-protests/",
+      "date": "2024-11-28"
+    },
+    {
+      "title": "End SARS",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=End_SARS&oldid=1390658124",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "IMF says Nigeria’s reforms improving economy, but poverty remains severe",
+      "publisher": "Nairametrics",
+      "url": "https://nairametrics.com/2026/06/09/imf-says-nigerias-reforms-improving-economy-but-poverty-remains-severe/",
+      "date": "2026-06-09"
+    },
+    {
+      "title": "Dangote refinery boosts Nigeria’s petroleum product exports",
+      "publisher": "Oil & Gas Journal",
+      "url": "https://www.ogj.com/general-interest/economics-markets/news/55400546/dangote-refinery-boosts-nigerias-petroleum-product-exports",
+      "date": "2026-08-25"
+    },
+    {
+      "title": "Economy of Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Economy_of_Nigeria&oldid=1391296235",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Nationwide Blackout: National Grid Collapses As Power Generation Plunges From 2,830.75MW To 0.50MW Within One Hour",
+      "publisher": "TheNigeriaLawyer",
+      "url": "https://thenigerialawyer.com/nationwide-blackout-national-grid-collapses-as-power-generation-plunges-from-2830-75mw-to-0-50mw-within-one-hour/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Nigeria and the Sahel: A growing security divide",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/8/22/nigeria-and-the-sahel-a-growing-security-divide",
+      "date": "2026-08-22"
+    },
+    {
+      "title": "2025 Beninese coup attempt",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025_Beninese_coup_attempt&oldid=1391301115",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Bakassi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bakassi&oldid=1374974435",
+      "date": "2026-09-15"
+    },
+    {
+      "title": "Census in Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Census_in_Nigeria&oldid=1388439026",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Nigeria: Lawmakers Propose 74 Additional Seats for Women in Nigeria’s National Assembly",
+      "publisher": "Premium Times, via allAfrica",
+      "url": "https://allafrica.com/stories/202611030182.html",
+      "date": "2026-11-03"
+    },
+    {
+      "title": "Women in Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Women_in_Nigeria&oldid=1392187284",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Lagos-Calabar Coastal Highway",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lagos-Calabar_Coastal_Highway&oldid=1373193631",
+      "date": "2026-09-04"
+    },
+    {
+      "title": "List of Nigerian submissions for the Academy Award for Best International Feature Film",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=List_of_Nigerian_submissions_for_the_Academy_Award_for_Best_International_Feature_Film&oldid=1391912050",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Nigeria national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nigeria_national_football_team&oldid=1392830970",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Ajaokuta Steel Mill",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ajaokuta_Steel_Mill&oldid=1383384043",
+      "date": "2026-11-02"
+    },
+    {
+      "title": "Benin Bronzes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Benin_Bronzes&oldid=1392485057",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Nigerian Pidgin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nigerian_Pidgin&oldid=1392828048",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Shell Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shell_Nigeria&oldid=1390567291",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Health in Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Health_in_Nigeria&oldid=1388452967",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Lagos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lagos&oldid=1392224543",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Cocoa production in Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cocoa_production_in_Nigeria&oldid=1373631719",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Lake Chad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lake_Chad&oldid=1391415210",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Demographics of Nigeria",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Demographics_of_Nigeria&oldid=1392788479",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Nigerian bandit conflict",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nigerian_bandit_conflict&oldid=1392663130",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Eco (currency)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Eco_(currency)&oldid=1389314327",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Nigeria women’s national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nigeria_women's_national_football_team&oldid=1392516762",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2027 Nigerian presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2027_Nigerian_presidential_election&oldid=1391301241",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "2026 Kwara State attacks",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Kwara_State_attacks&oldid=1383064008",
+      "date": "2026-10-31"
+    },
+    {
+      "title": "Rivers State",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rivers_State&oldid=1391472813",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "“They Do Not Own This Place”: Government Discrimination Against “Non-Indigenes” in Nigeria",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/report/2006/04/25/they-do-not-own-place/government-discrimination-against-non-indigenes-nigeria",
+      "date": "2006-04-25"
+    },
+    {
+      "title": "2001 Jos riots",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2001_Jos_riots&oldid=1382687646",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Armed Forces Remembrance Day",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Armed_Forces_Remembrance_Day&oldid=1363874554",
+      "date": "2026-07-13"
+    },
+    {
+      "title": "Nigeria: 36 Serving Military Officers to Be Arraigned for Coup Plot Against President Tinubu",
+      "publisher": "Premium Times, via allAfrica",
+      "url": "https://allafrica.com/stories/202604240147.html",
+      "date": "2026-04-24"
+    },
+    {
+      "title": "Nigeria: 2025 Article IV Consultation, staff report (tables 1, 2 and 5)",
+      "publisher": "International Monetary Fund",
+      "url": "https://www.imf.org/en/publications/cr/issues/2025/07/01/nigeria-2025-article-iv-consultation-press-release-staff-report-and-statement-by-the-568220",
+      "date": "2025-07-02"
+    },
+    {
+      "title": "Asaba Declaration",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Asaba_Declaration&oldid=1380876441",
+      "date": "2026-10-18"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Oil revenue: “two thirds of government revenue” (in the summary, the Delta, the weak spots and a thread) was an undated Wikipedia figure. The IMF’s tables give 28% of all public revenue in 2024 and 95% of goods exports.",
+      "Seats: the APC’s 242 and the PDP’s 72 representatives were figures of 2025 shown as 2026. A count of May 2026, already among the sources, gives 283 and 27; the NDC has 19, not 17.",
+      "Middle Belt: Miyetti Allah, a herders’ association, was the only actor on a side said to raid and buy arms, so any raid would have been printed under its name; the Berom association had the same problem. Unclaimed raiding bands and village militias are now actors and sides of their own, and the associations only petition, protest and negotiate.",
+      "Middle Belt: killings of herders were thinly shown; the 41 dead of Borgu and Miyetti Allah’s own count at Barkin Ladi are in. “Indigene” and “settler” now rest on Human Rights Watch, with the Jos riots of 2001 as a precedent.",
+      "Niger Delta: the pipeline attacks of early 2025 and the six-month suspension of the Rivers State government were missing. The complaint that “one network gets it all” had no source and is gone. Rung from 2 to 3, share from 0.04 to 0.05 (jihadist groups 0.36 to 0.35).",
+      "ADC: the ruling of November 2026 against its leaders and its candidate was missing. PDP: only one of its two candidates was recognised. Courts did not “restore” two parties, they refused to remove them.",
+      "Woro and Nuku: the president and other researchers also blame Boko Haram’s western cell; one member of parliament named Lakurawa.",
+      "Ansaru did not stay “quiet for years”: it fought in the early 2010s and came back through Kaduna and Kogi. The doubt over the Mahmuda group’s allegiance is stated.",
+      "Gangs: “gunmen and victims mostly come from the same countryside” had no source and is gone. The gang’s own grievance at Doma added. “Districts still make their own deals” rested on an article older than the governors’ refusal; replaced by an event of June 2026.",
+      "CAN: a warning attributed to the association came from one senior official who asked not to be named.",
+      "Biafra: “soldiers at every junction”, “never quite discussed” and “a presidency that does not come round” were not in the sources; replaced by the grievances they give. The Finnish appeal added.",
+      "Sharia: critics invoke religious freedom, not a ban on a state religion. “Death sentences are almost never carried out” was not supported and is gone. No fighting is attributed to the religious councils or to the opposition parties any more.",
+      "Protests of August 2024: at least 24 dead, not all shot by police. “No large wave since” removed. Added the marches as a precedent, the kidnapping at Chibok, and the 28 dead of this election campaign.",
+      "State police: agencies say all 36 assemblies approved, Wikipedia says 28; the file now says at least 28. The turn between north and south is called unwritten and disputed. The date of the civil war’s end is already a day for soldiers.",
+      "Chances lowered on twenty threads, most of all the Oscar (0.22 to 0.08), the steel museum (0.40 to 0.20), the day of mourning (0.40 to 0.25) and the vote on Biafra (0.08 to 0.05). One aside rewritten."
+    ],
+    "unconfirmed": [
+      "Blocs: one national poll of December 2026, after a model shared out the 31% who gave no candidate. Before that the figures were 30.8%, 20.7% and 16.2%. A poll of fourteen states by another firm put the NDC first.",
+      "House seats are those of May 2026; no later count was found.",
+      "No verdict of the coup court martial and no ruling on the ADC’s appeal was found. Web search ran out during this check, so an event of the last weeks may be missing.",
+      "The election of 16 January 2027 may settle the thread on a South-Eastern president before its earliest year.",
+      "The 30,000 gunmen are the officials’ upper estimate; 143,000 active soldiers is Wikipedia’s listing.",
+      "Deaths by region are ACLED’s, as quoted by a newspaper in an article favourable to the pipeline contractor.",
+      "Nobody has established who sends the raiding bands of the Middle Belt; their description is that of survivors, the press and Amnesty International.",
+      "Weights, arms, rungs, shares, playbooks, tilts and chances are judgements. The settlements and ruptures are possibilities, not reported plans.",
+      "Sources 4, 29 and 53 (Amnesty International) and the IMF’s documents refuse automatic readers and open in a browser."
+    ]
+  }
+}

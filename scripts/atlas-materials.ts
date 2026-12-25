@@ -12,6 +12,7 @@ import {
   materialProducts,
   materialSectors,
   sectors,
+  firstFlag,
   type Dataset,
   type Market,
   type Product,
@@ -38,7 +39,8 @@ function get({ file, url }: { file: string; url: string }) {
   return path
 }
 const history: Dataset['history'] = {},
-  trade: Dataset['trade'] = {}
+  trade: Dataset['trade'] = {},
+  flags: NonNullable<Dataset['flags']> = {}
 function put({ id, year, key, value }: { id: string; year: number; key: string; value: number }) {
   const row: Row = ((history[id] ??= {})[year] ??= {})
   if (row[key] != null || !Number.isFinite(value) || year > productYear || year < 2000 || value < 0)
@@ -137,10 +139,8 @@ for (const year of [2022, 2023, 2024]) {
     edition: year + 2,
     section: 'iron-ore-' + year,
     skip: 1,
-    columns: [
-      ['ironOre', year, 1],
-      ['oreIn', year, 3],
-    ],
+    // The production column groups Russia, Ukraine and Kazakhstan, and the Middle East. Output comes from USGS instead.
+    columns: [['oreIn', year, 3]],
   })
 }
 for (const key of ['steelUse', 'steelPerson']) {
@@ -182,14 +182,20 @@ const csv = execFileSync('unzip', ['-p', zip, '*Normalized*.csv'], { encoding: '
 const nutrient: Record<string, string> = { '3102': 'n', '3103': 'p', '3104': 'k' }
 const quantity: Record<string, string> = { '5510': 'Prod', '5157': 'Use', '5610': 'In', '5910': 'Out', '5159': 'Ha' }
 for (const line of csv.split(/\r?\n/)) {
-  const [area, m49, , item, , element, , , y, unit, v] = line.slice(1).split('","', 11)
+  const [area, m49, , item, , element, , , y, unit, v, flag] = line.slice(1).split('","', 12)
   if (!quantity[element] || !nutrient[item] || !v || +y < 2000 || +y > productYear || +area > 5000 || area === '351')
     continue
   const id = area === '5000' ? 'WLD' : iso.numericToAlpha3(m49.slice(1))
   if (!id) continue
   const rate = quantity[element] === 'Ha'
   if (unit !== (rate ? 'kg/ha' : 't')) throw Error(line)
-  put({ id, year: +y, key: nutrient[item] + quantity[element], value: +v / (rate ? 1 : 1e6) })
+  const key = nutrient[item] + quantity[element]
+  put({ id, year: +y, key, value: +v / (rate ? 1 : 1e6) })
+  if (id === 'WLD' || rate) continue
+  if (!/^[AEIPX]$/.test(flag[0])) throw Error('Unknown flag ' + line)
+  const codes = (flags[id] ??= {})[key] ?? ''
+  if (codes.length > +y - firstFlag) throw Error('Years out of order ' + line)
+  flags[id][key] = codes.padEnd(+y - firstFlag) + flag[0]
 }
 
 // Reuse the exact four-digit bilateral values already published in Economy.
@@ -214,8 +220,9 @@ for (const code of materialProducts) book('WLD', code).exports = [...world[code]
 for (const row of Object.values(trade))
   for (const m of Object.values(row)) for (const list of [m.imports, m.exports]) list.sort((a, b) => b[1] - a[1])
 for (const slug of materialSectors) {
-  for (const key of sectors[slug].metrics) if (!(history.WLD[productYear][key] > 0)) throw Error(key)
+  for (const key of sectors[slug].metrics)
+    if (key !== 'ironOre' && !(history.WLD[productYear][key] > 0)) throw Error(key)
   for (const code of sectors[slug].goods) if (!trade.WLD[code]?.exports.length) throw Error(code)
 }
 console.log(history.WLD[productYear])
-writeFileSync('src/data/atlas/materials.json.gz', gzipSync(JSON.stringify({ history, trade }), { level: 9 }))
+writeFileSync('src/data/atlas/materials.json.gz', gzipSync(JSON.stringify({ history, trade, flags }), { level: 9 }))

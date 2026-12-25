@@ -1,0 +1,44 @@
+---
+import { chanceOf, type Bets, type WorldId } from '../../../model/century/bets.ts'
+import type { Score } from '../../../model/century/replay.ts'
+import { stretched, triedBefore } from '../../../model/century/soon.ts'
+import NextRows from './NextRows.astro'
+
+/** The forecast of the next three years, written down before them: the likeliest countries, the world in one line, and what will decide. */
+type Props = { bets: Bets; names: ReadonlyMap<string, string>; scores: readonly Score[] }
+const { bets, names, scores } = Astro.props
+const lists = ([['start', 'A new conflict inside the country'], ['coup', 'A coup attempt']] as const).map(([question, title]) => ({
+  title: title,
+  rows: Object.keys(bets.countries).map((iso3) => ({ iso3: iso3, chance: chanceOf({ bets: bets, iso3: iso3, by: 'sim', question: question }), bare: chanceOf({ bets: bets, iso3: iso3, by: 'bare', question: question }), rule: chanceOf({ bets: bets, iso3: iso3, by: 'rule', question: question }) })).sort((a, b) => b.chance - a.chance).slice(0, 10),
+}))
+const day = new Date(`${bets.made}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const sign = (value: number): string => `${value < 0 ? '−' : value > 0 ? '+' : ''}${Math.abs(value)}`
+const told = ({ id, words, digits = 0, unit = '', signed = false }: { id: WorldId; words: string; digits?: number; unit?: string; signed?: boolean }): string => {
+  const { low, middle, high } = bets.world.find((entry) => entry.id === id)!
+  // Rounded first, so that nothing is written as minus nought.
+  const [from, mid, to] = [low, middle, high].map((value) => { const kept = Number(value.toFixed(digits)); return signed ? sign(kept) : kept.toFixed(digits) })
+  return `${words.replace('#', `${mid}${unit}`)} (${from} to ${to})`
+}
+const world = [
+  told({ id: 'active 2029', words: '# countries with a conflict in 2029' }), told({ id: 'start', words: '# new conflicts' }), told({ id: 'coup', words: '# coup attempts' }), told({ id: 'fights', words: 'new fights between states: #' }), told({ id: 'famine', words: 'famines that kill 100,000: #' }),
+  told({ id: 'growth', words: 'growth # a year', digits: 1, unit: '%' }), told({ id: 'carbon', words: 'carbon dioxide # on 2025', unit: '%', signed: true }), told({ id: 'warming', words: 'warming #', digits: 2, unit: ' °C' }),
+]
+const [conflicts, coups] = (['start', 'coup'] as const).map((id) => bets.questions.find((question) => question.id === id)!.url)
+---
+
+<section class="replay-next" id="next">
+  <h2>The next test</h2>
+  <p class="small grey">Where the record says fighting or coups may start · chance from {bets.from} to {bets.to}, written on {day}</p>
+  <p class="verdict">Scored in June {bets.to + 1} against the <a class="source" href={conflicts}>UCDP/PRIO Armed Conflict Dataset</a> and <a class="source" href={coups}>Powell and Thyne’s list of coups</a>, whatever they say.</p>
+  <NextRows lists={lists} names={names} />
+  <details>
+    <summary>Beside the simple formula it has to beat</summary>
+    <div class="key small"><span><i class="box engine" />the simulation, {bets.futures.toLocaleString('en-US')} futures</span><span><i class="dot trend" />the same without its country files</span><span><i class="dot best" />the simple formula</span></div>
+    <NextRows lists={lists} names={names} beside />
+  </details>
+  <details>
+    <summary>The world in the same years</summary>
+    <ul class="figures">{world.map((line) => <li>{line}</li>)}</ul>
+    <p class="small grey">In brackets: eight futures in ten. {triedBefore({ past: scores })} {stretched({ stretch: bets.stretch })}</p>
+  </details>
+</section>

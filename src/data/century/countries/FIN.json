@@ -1,0 +1,2327 @@
+{
+  "iso3": "FIN",
+  "name": "Finland",
+  "asOf": "2026-12-23",
+  "summary": "A stable, well-run democracy of 5.7 million people, in NATO since 2023, with its border to Russia closed and a large trained reserve. The right-wing coalition of 2023 has cut benefits, limited strikes and tightened immigration, and is heading for defeat in April 2027 if the polls hold. Unemployment above 10 percent, the worst in the EU in autumn 2026, an ageing population and a debt close to the size of the economy will bind whoever wins. Political violence is rare, but racist attacks have been rising, and in November 2026 the war in Ukraine reached ships in the Gulf of Finland.",
+  "government": {
+    "system": "Parliamentary republic with a directly elected president who leads foreign policy with the government",
+    "since": 2023,
+    "lastElection": 2023,
+    "nextElection": 2027,
+    "everyYears": 4,
+    "rules": "FIN:national-coalition"
+  },
+  "blocs": [
+    {
+      "actor": "FIN:national-coalition",
+      "share": 0.2082,
+      "year": 2023,
+      "source": 1
+    },
+    {
+      "actor": "FIN:finns-party",
+      "share": 0.2006,
+      "year": 2023,
+      "source": 1
+    },
+    {
+      "actor": "FIN:social-democrats",
+      "share": 0.1995,
+      "year": 2023,
+      "source": 1
+    },
+    {
+      "actor": "FIN:centre",
+      "share": 0.1129,
+      "year": 2023,
+      "source": 1
+    },
+    {
+      "actor": "FIN:left-alliance",
+      "share": 0.0706,
+      "year": 2023,
+      "source": 1
+    },
+    {
+      "actor": "FIN:greens",
+      "share": 0.0704,
+      "year": 2023,
+      "source": 1
+    },
+    {
+      "actor": "FIN:swedish-peoples-party",
+      "share": 0.0431,
+      "year": 2023,
+      "source": 1
+    },
+    {
+      "actor": "FIN:christian-democrats",
+      "share": 0.0422,
+      "year": 2023,
+      "source": 1
+    }
+  ],
+  "actors": [
+    {
+      "id": "FIN:government",
+      "name": "Government of Finland",
+      "short": "Government",
+      "kind": "institution",
+      "base": "The whole country; a coalition of the National Coalition, the Finns Party, the Swedish People’s Party and the Christian Democrats",
+      "aim": "To bring the deficit down, make work pay more than benefits, cut immigration and rearm",
+      "status": "Led by Prime Minister Petteri Orpo (National Coalition) since June 2023, with Riikka Purra (Finns Party) as finance minister. It is far behind in the polls four months before the election of April 2027.",
+      "since": 2023,
+      "weight": 9,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        2,
+        0,
+        3,
+        47
+      ]
+    },
+    {
+      "id": "FIN:national-coalition",
+      "name": "National Coalition Party",
+      "short": "National Coalition",
+      "kind": "party",
+      "base": "Conservative and pro-business voters, strongest in the south and the cities",
+      "aim": "Lower public spending and taxes on work, a looser labour market and a firm place in NATO",
+      "status": "Came first in 2023 and holds the prime minister’s office. A Yle poll of November 2026 put it at 15.4 percent, its lowest in more than thirty years.",
+      "since": 1918,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 48,
+        "unit": "seats of 200",
+        "year": 2023,
+        "source": 1
+      },
+      "sources": [
+        6,
+        1,
+        46
+      ]
+    },
+    {
+      "id": "FIN:finns-party",
+      "name": "Finns Party",
+      "short": "Finns Party",
+      "kind": "party",
+      "base": "Voters who want far less immigration and a cheaper state",
+      "aim": "To bring immigration from outside the EU as low as possible and to make citizenship harder to win",
+      "status": "Second in 2023 and in government since. It fell to 7.6 percent in the municipal elections of 2025 and recovered to second place in the polls by December 2026.",
+      "since": 1995,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 46,
+        "unit": "seats of 200",
+        "year": 2023,
+        "source": 1
+      },
+      "sources": [
+        7,
+        5,
+        50,
+        45
+      ]
+    },
+    {
+      "id": "FIN:social-democrats",
+      "name": "Social Democratic Party of Finland",
+      "short": "Social Democrats",
+      "kind": "party",
+      "base": "Wage earners and pensioners; close to the largest union confederation",
+      "aim": "To undo part of the cuts, protect pensions and return to agreements between unions and employers",
+      "status": "The largest opposition party. It won the municipal elections of 2025 and leads every poll before the election of April 2027, with about 22 percent.",
+      "since": 1899,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 43,
+        "unit": "seats of 200",
+        "year": 2023,
+        "source": 1
+      },
+      "sources": [
+        8,
+        5,
+        3,
+        45,
+        14
+      ]
+    },
+    {
+      "id": "FIN:centre",
+      "name": "Centre Party",
+      "short": "Centre Party",
+      "kind": "party",
+      "base": "Farmers, small towns and the countryside",
+      "aim": "To keep services, roads and power over decisions outside the capital region",
+      "status": "In opposition since 2023. At about 14 percent it has gained ground and could choose between a left and a right coalition.",
+      "since": 1906,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 23,
+        "unit": "seats of 200",
+        "year": 2023,
+        "source": 1
+      },
+      "sources": [
+        9,
+        1,
+        3,
+        45
+      ]
+    },
+    {
+      "id": "FIN:left-alliance",
+      "name": "Left Alliance",
+      "short": "Left Alliance",
+      "kind": "party",
+      "base": "Voters to the left of the Social Democrats, many of them young or in public service",
+      "aim": "To reverse the cuts in benefits and to keep surveillance and the closed border within the rules on rights",
+      "status": "At a record 12.6 percent in a Yle poll of November 2026, and the only party that stayed out of the agreement on a debt brake.",
+      "since": 1990,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 11,
+        "unit": "seats of 200",
+        "year": 2023,
+        "source": 1
+      },
+      "sources": [
+        10,
+        46,
+        48
+      ]
+    },
+    {
+      "id": "FIN:greens",
+      "name": "Green League",
+      "short": "Greens",
+      "kind": "party",
+      "base": "Voters of the larger cities who put climate, nature and minorities first",
+      "aim": "A climate plan that meets the law, more protected forest and open asylum rules",
+      "status": "In opposition since 2023, near 8 or 9 percent in the polls. Voted against the new intelligence powers in December 2026.",
+      "since": 1987,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 13,
+        "unit": "seats of 200",
+        "year": 2023,
+        "source": 1
+      },
+      "sources": [
+        11,
+        3,
+        48
+      ]
+    },
+    {
+      "id": "FIN:swedish-peoples-party",
+      "name": "Swedish People’s Party of Finland",
+      "short": "Swedish People’s Party",
+      "kind": "party",
+      "base": "Voters in Swedish-speaking towns on the coast, and some liberals who speak Finnish",
+      "aim": "To keep both national languages alive in schools and offices, and a liberal line on immigration",
+      "status": "The uneasy partner in the government: its MPs abstained in a confidence vote in June 2026 over the rules for grants, which a minister of the Finns Party had rewritten.",
+      "since": 1906,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 9,
+        "unit": "seats of 200",
+        "year": 2023,
+        "source": 1
+      },
+      "sources": [
+        12,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "FIN:christian-democrats",
+      "name": "Christian Democrats",
+      "short": "Christian Democrats",
+      "kind": "party",
+      "base": "Socially conservative voters and followers of Christian democracy",
+      "aim": "To put the family, close communities and care for the weak at the centre of politics, by the tenets of Christian democracy",
+      "status": "The smallest of the four parties in government. In March 2026 the Supreme Court fined one of its MPs for hate speech against gay people, after two lower courts had acquitted her.",
+      "since": 1958,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 5,
+        "unit": "seats of 200",
+        "year": 2023,
+        "source": 1
+      },
+      "sources": [
+        82,
+        1,
+        2,
+        81
+      ]
+    },
+    {
+      "id": "FIN:defence-forces",
+      "name": "Finnish Defence Forces",
+      "short": "Defence Forces",
+      "kind": "army",
+      "base": "The whole country, through military service for men and a large trained reserve",
+      "aim": "To deter an attack from the east, now inside NATO",
+      "status": "Trains about 27,000 conscripts a year. The first two of 64 F-35 fighters were delivered in September 2026, and Finland has left the treaty that bans landmines.",
+      "since": 1918,
+      "weight": 4,
+      "arms": 5,
+      "size": {
+        "value": 27000,
+        "unit": "conscripts trained a year",
+        "year": 2026,
+        "source": 13
+      },
+      "sources": [
+        13,
+        30,
+        61,
+        90,
+        72
+      ]
+    },
+    {
+      "id": "FIN:security-service",
+      "name": "Finnish Security and Intelligence Service and the police",
+      "short": "Supo and police",
+      "kind": "institution",
+      "base": "The public in the whole country",
+      "aim": "To stop spies, sabotage, terrorist attacks and organised crime before they strike",
+      "status": "Parliament changed the constitution in December 2026 so that homes and messages can be watched without suspicion of a specific crime. The service rates the terrorist threat at three on a scale of five.",
+      "since": null,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        68,
+        48,
+        53
+      ]
+    },
+    {
+      "id": "FIN:sak",
+      "name": "Central Organisation of Finnish Trade Unions (SAK)",
+      "short": "SAK",
+      "kind": "union or business",
+      "base": "17 member unions with about 750,000 members, mostly in industry, transport and services",
+      "aim": "To win back the right to political and sympathy strikes, sick pay and protection against dismissal",
+      "status": "Has campaigned against the government since 2023, at times with political strikes. The limits on strikes and most cuts in benefits became law all the same.",
+      "since": 1969,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 750000,
+        "unit": "members in its unions, about",
+        "year": 2026,
+        "source": 92
+      },
+      "sources": [
+        71,
+        14,
+        92
+      ]
+    },
+    {
+      "id": "FIN:industries",
+      "name": "Confederation of Finnish Industries (EK)",
+      "short": "EK",
+      "kind": "union or business",
+      "base": "About 15,000 member companies",
+      "aim": "Pay settled by sector or company, cheaper hiring and firing, and land and power for new investment",
+      "status": "Employers welcomed the labour reforms of the Orpo government as something they had asked for over many years.",
+      "since": 1907,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 15000,
+        "unit": "member companies, about",
+        "year": 2025,
+        "source": 15
+      },
+      "sources": [
+        15,
+        4
+      ]
+    },
+    {
+      "id": "FIN:sami-parliament",
+      "name": "Sámi Parliament of Finland",
+      "short": "Sámi Parliament",
+      "kind": "institution",
+      "base": "Voters on the electoral roll of the Sámi, about 5,900 in 2019; seated in Inari",
+      "aim": "A binding say over mines, forestry and language in the Sámi homeland",
+      "status": "A reformed law in force since August 2025 strengthened its self-determination and the duty to seek its consent. It votes again in 2027.",
+      "since": 1973,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 21,
+        "unit": "elected members",
+        "year": 2023,
+        "source": 23
+      },
+      "sources": [
+        23,
+        72,
+        73
+      ]
+    },
+    {
+      "id": "FIN:aland-government",
+      "name": "Government of Åland",
+      "short": "Åland",
+      "kind": "regional government",
+      "base": "The 30,000 inhabitants of the autonomous, Swedish-speaking islands",
+      "aim": "To keep self-rule, the Swedish language and the islands free of soldiers",
+      "status": "Says that every treaty on the status of the islands is still in force. The party that wants independence lost its last seat in the islands’ parliament in 2023.",
+      "since": 1921,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        26,
+        74,
+        27,
+        79
+      ]
+    },
+    {
+      "id": "FIN:nordic-resistance",
+      "name": "Nordic Resistance Movement and militants close to it",
+      "short": "Nordic Resistance",
+      "kind": "armed group",
+      "base": "Neo-Nazi militants and online circles that share their ideas; no party in parliament",
+      "aim": "An end to democracy and to immigration, and a Nordic state on racial lines",
+      "status": "Banned for good by the Supreme Court in 2020. Two of the men behind stabbings in Oulu in June 2024 had links to it. The security service sees no direct threat of terrorism from the organised far right, but warns that lone attackers can radicalise in its circles.",
+      "since": 2006,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 400,
+        "unit": "members at most, before the ban",
+        "year": 2019,
+        "source": 17
+      },
+      "sources": [
+        17,
+        16,
+        68
+      ]
+    },
+    {
+      "id": "FIN:nature-conservation",
+      "name": "Finnish Association for Nature Conservation",
+      "short": "Nature Conservation",
+      "kind": "community organisation",
+      "base": "About 29,000 members in 150 local associations",
+      "aim": "Older forests left standing, and clear limits on the land, power and water of data centres",
+      "status": "Accused Google of clearing forest unlawfully before the authorities stopped the work in October 2026, helped organise marches in six cities, and with Greenpeace had the climate plan struck down in court that December.",
+      "since": 1938,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 29000,
+        "unit": "members, about",
+        "year": 2026,
+        "source": 93
+      },
+      "sources": [
+        64,
+        63,
+        83,
+        75,
+        93
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "FIN:far-right-violence",
+      "title": "Neo-Nazi militants, lone attackers and the state",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The banned Nordic Resistance Movement and militants close to it",
+          "actors": [
+            "FIN:nordic-resistance"
+          ]
+        },
+        {
+          "name": "The police, the security service and the communities they protect",
+          "actors": [
+            "FIN:security-service",
+            "FIN:government"
+          ]
+        }
+      ],
+      "about": "Attackers with a racist motive have stabbed people of foreign background in Oulu and at a school in Espoo. In December 2026 police in Oulu detained a man suspected of five attempted murders since May 2025; he has not been tried. Reports of hate crimes reached a record of 1,941 in 2025. Few of the attackers belong to an organisation, which makes them hard to find. The security service sees lone attackers and small groups, radical Islamist or far-right, as the likeliest terrorist threat.",
+      "regions": [
+        "Oulu",
+        "Uusimaa",
+        "Pirkanmaa"
+      ],
+      "since": 2016,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Nordic Resistance Movement in Sweden",
+          "iso3": "SWE",
+          "side": 0,
+          "how": "Finland’s banned branch belonged to this pan-Nordic movement, which is still active in Sweden",
+          "source": 17
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1932,
+          "what": "Some 400 armed men, soon backed by the Lapua Movement, rose at Mäntsälä. The president spoke on the radio, the men went home and the movement was banned.",
+          "source": 21
+        },
+        {
+          "year": 2017,
+          "what": "A supporter of the Islamic State stabbed two people to death and wounded eight in Turku, the first crime in Finland that the law classed as terrorism.",
+          "source": 80
+        },
+        {
+          "year": 2020,
+          "what": "The Supreme Court upheld the ban on the Nordic Resistance Movement, because violence was part of how it worked.",
+          "source": 17
+        },
+        {
+          "year": 2024,
+          "what": "A series of racist stabbings in Oulu; two of the attackers had links to the banned movement.",
+          "source": 16
+        },
+        {
+          "year": 2025,
+          "what": "An 18-year-old tried to stab two students of foreign background at a vocational school in Espoo.",
+          "source": 16
+        }
+      ],
+      "triggers": [
+        "An attack that kills several people",
+        "An attack by an immigrant that extremists use to call for revenge",
+        "A long slump with a quarter of the young out of work"
+      ],
+      "restraints": [
+        "A police force that most people trust",
+        "Courts that ban violent organisations",
+        "No party in parliament defends the violence"
+      ],
+      "settlement": "The attackers are caught early, the online circles lose their audience, and reports of hate crimes fall for several years in a row.",
+      "rupture": "A cell plans together what lone men have done apart, kills many, and is answered in kind.",
+      "share": 0.38,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "fight": 0.15,
+            "arm": 0.1,
+            "split": 0.15
+          },
+          "high": {
+            "fight": 0.4,
+            "campaign": 0.35,
+            "arm": 0.15,
+            "split": 0.1
+          },
+          "because": "Before the ban the movement put up posters, marched and beat opponents; since then the knife attacks have come from individuals and very small groups."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.75,
+            "campaign": 0.25
+          },
+          "high": {
+            "repress": 0.85,
+            "campaign": 0.15
+          },
+          "because": "The state took the movement to court until it was banned, keeps a watch list and brings suspects to trial."
+        }
+      ],
+      "sources": [
+        16,
+        17,
+        53,
+        54,
+        68,
+        80
+      ]
+    },
+    {
+      "id": "FIN:cuts-and-strikes",
+      "title": "Cuts, strikes and who pays for the debt",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The union confederation SAK and the parties of the left",
+          "actors": [
+            "FIN:sak",
+            "FIN:social-democrats",
+            "FIN:left-alliance"
+          ]
+        },
+        {
+          "name": "The government, its two largest parties and the employers",
+          "actors": [
+            "FIN:government",
+            "FIN:national-coalition",
+            "FIN:finns-party",
+            "FIN:industries"
+          ]
+        }
+      ],
+      "about": "The government has limited political and sympathy strikes, made dismissal easier and cut benefits. Its critics point to the health institute’s estimate that these choices took about 80 euros a month from each adult in the poorest tenth. The government answers that debt will pass the size of the economy without savings. In February 2026 every party in parliament except the Left Alliance agreed that the next government must find 8 to 11 billion euros; how is left to the election. Unemployment above 10 percent serves both arguments.",
+      "regions": [
+        "Uusimaa",
+        "Pirkanmaa",
+        "Ports and mill towns"
+      ],
+      "since": 2023,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1918,
+          "what": "A civil war between Reds and Whites lasted less than four months and cost about 38,000 lives. About 12,500 of the dead were Red prisoners who died of hunger and disease in camps.",
+          "source": 20
+        },
+        {
+          "year": 1956,
+          "what": "About 500,000 people took part in a general strike of almost three weeks and won a rise in pay of 6 to 10 percent.",
+          "source": 22
+        },
+        {
+          "year": 2023,
+          "what": "The unions began a common campaign against the government’s labour and benefit reforms.",
+          "source": 71
+        },
+        {
+          "year": 2026,
+          "what": "All parties but the Left Alliance signed a “debt brake” of 8 to 11 billion euros for the next term of parliament.",
+          "source": 88
+        }
+      ],
+      "triggers": [
+        "A cut in pensions already being paid",
+        "A new government that keeps the limits on strikes",
+        "A slump that forces a second round of savings"
+      ],
+      "restraints": [
+        "An election every four years that can change the policy",
+        "A long habit of settling pay at a table",
+        "Unions and employers with seats in the same pension and labour bodies"
+      ],
+      "settlement": "Unions and employers sign a pact on pay, strikes and jobs, and all large parties agree on how fast the debt must fall.",
+      "rupture": "A general strike stops the ports and the power stations, and the government uses emergency law to end it.",
+      "share": 0.24,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.45,
+            "protest": 0.1
+          },
+          "high": {
+            "protest": 0.55,
+            "campaign": 0.25,
+            "bargain": 0.2
+          },
+          "because": "The unions prefer a deal, campaign when they are refused one and launched political strikes against this government."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.45,
+            "settle": 0.1
+          },
+          "high": {
+            "campaign": 0.4,
+            "bargain": 0.35,
+            "repress": 0.15,
+            "settle": 0.1
+          },
+          "because": "The government passed its laws over the protests and answered with fines for illegal strikes, not with police."
+        }
+      ],
+      "sources": [
+        71,
+        4,
+        57,
+        56,
+        67,
+        59,
+        78,
+        58,
+        88,
+        89
+      ]
+    },
+    {
+      "id": "FIN:who-belongs",
+      "title": "Who may stay, and what it takes to become a citizen",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The Finns Party and those who vote its rules through",
+          "actors": [
+            "FIN:finns-party",
+            "FIN:national-coalition"
+          ]
+        },
+        {
+          "name": "The parties that oppose those rules or want them milder",
+          "actors": [
+            "FIN:left-alliance",
+            "FIN:greens",
+            "FIN:social-democrats",
+            "FIN:swedish-peoples-party"
+          ]
+        }
+      ],
+      "about": "The Finns Party wants ten years of residence before some benefits, no refugee quota and harder rules for a passport. A citizenship test starts in March 2027. The Greens and the left have tried to bring its ministers down in votes of no confidence; the Swedish People’s Party sits in the same cabinet and has broken ranks with it. Meanwhile births fall short of deaths, and only immigration makes the population grow.",
+      "regions": [
+        "Uusimaa",
+        "Southwest Finland",
+        "Pirkanmaa"
+      ],
+      "since": 2015,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2023,
+          "what": "A minister of the Finns Party resigned within weeks over his links to the far right, and racist comments found in old online writings set off a second crisis in the new cabinet.",
+          "source": 2
+        },
+        {
+          "year": 2026,
+          "what": "The cabinet split 10 to 7 over a minister who had rewritten the rules for grants alone; the Swedish People’s Party abstained in the confidence vote.",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "An attack by an extremist of any camp",
+        "A coalition that depends on the Finns Party alone",
+        "A sudden rise in arrivals across the eastern border"
+      ],
+      "restraints": [
+        "Coalitions of four parties, which wear the edges off every plan",
+        "A shortage of workers in care and building",
+        "The constitution and European law"
+      ],
+      "settlement": "One set of rules for residence and citizenship that survives two changes of government.",
+      "rupture": "Parties that defend minorities and parties that want them out no longer sit in the same committees, and the streets take over the argument.",
+      "share": 0.14,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.3,
+            "split": 0.1
+          },
+          "high": {
+            "campaign": 0.75,
+            "bargain": 0.15,
+            "split": 0.1
+          },
+          "because": "The party split in 2017 and has since won its points in coalition talks and programmes, not in the street."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.45
+          },
+          "high": {
+            "campaign": 0.45,
+            "protest": 0.35,
+            "bargain": 0.2
+          },
+          "because": "They use votes of no confidence and, inside the cabinet, abstention. Going to the street would be a step beyond what they have done so far."
+        }
+      ],
+      "sources": [
+        50,
+        51,
+        2,
+        52,
+        77
+      ]
+    },
+    {
+      "id": "FIN:closed-border",
+      "title": "The closed eastern border and the new powers to watch",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The government, the security service and the parties that voted for the laws",
+          "actors": [
+            "FIN:government",
+            "FIN:security-service",
+            "FIN:defence-forces",
+            "FIN:social-democrats"
+          ]
+        },
+        {
+          "name": "The Left Alliance and the Greens, who voted against",
+          "actors": [
+            "FIN:left-alliance",
+            "FIN:greens"
+          ]
+        }
+      ],
+      "about": "All crossings to Russia have been closed since December 2023, a law lets guards turn asylum seekers back if Russia sends them, and the constitution now allows homes to be watched without suspicion of a specific crime. Supporters see the least a neighbour of Russia can do. Critics say that the border law breaks the constitution and treaties; the Left Alliance and the Greens voted against the wider surveillance. In November 2026 drones hit a Russian warship and a Russian cargo ship in the Gulf of Finland, and the second drifted burning into Finnish waters.",
+      "regions": [
+        "North Karelia",
+        "South Karelia",
+        "Kainuu",
+        "Lapland",
+        "Gulf of Finland"
+      ],
+      "since": 2023,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1944,
+          "what": "Two wars with the Soviet Union ended with 11 percent of the territory lost, the city of Vyborg with it, but with Helsinki never occupied.",
+          "source": 19
+        },
+        {
+          "year": 2023,
+          "what": "Finland closed its crossings after saying that Russia was steering asylum seekers to them.",
+          "source": 18
+        },
+        {
+          "year": 2026,
+          "what": "A Helsinki court jailed two men of the ship Fitburg for damaging cables on the seabed; the judgment is not final.",
+          "source": 60
+        },
+        {
+          "year": 2026,
+          "what": "Parliament loosened restrictions, decades old, on bringing nuclear weapons into the country or moving them across it.",
+          "source": 81
+        },
+        {
+          "year": 2026,
+          "what": "A Russian cargo ship under American sanctions was hit by a drone and drifted into Finnish waters. Finland judged it too risky to board, and Russia towed it away.",
+          "source": 86
+        }
+      ],
+      "triggers": [
+        "A cut cable or a stray drone that kills, with a proven sender",
+        "Large groups sent over the border again",
+        "Proof that the new powers were used against journalists or politicians"
+      ],
+      "restraints": [
+        "Courts and an oversight committee of parliament",
+        "A border law that lapses unless parliament renews it",
+        "Support for NATO of 85 percent, across the parties"
+      ],
+      "settlement": "Crossings open one by one under a new agreement with Russia, and the emergency laws are allowed to expire.",
+      "rupture": "People die at a closed gate or a scandal shows that opponents were watched, and one half of the country stops believing the services.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.4,
+            "repress": 0.25,
+            "arm": 0.2,
+            "bargain": 0.15
+          },
+          "high": {
+            "repress": 0.4,
+            "arm": 0.35,
+            "campaign": 0.2,
+            "bargain": 0.05
+          },
+          "because": "Each new incident since 2023 has brought a longer closure, a fence or a wider law, usually with the largest opposition party on board."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.8,
+            "bargain": 0.2
+          },
+          "high": {
+            "campaign": 0.6,
+            "protest": 0.3,
+            "bargain": 0.1
+          },
+          "because": "They have fought the laws in committee and in the vote, and lost by large margins."
+        }
+      ],
+      "sources": [
+        18,
+        49,
+        48,
+        70,
+        69,
+        61,
+        62,
+        85,
+        86,
+        87,
+        81
+      ]
+    },
+    {
+      "id": "FIN:data-centres",
+      "title": "Data centres, forests and the climate law",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Nature groups, the Greens and the signatories of the initiative",
+          "actors": [
+            "FIN:nature-conservation",
+            "FIN:greens"
+          ]
+        },
+        {
+          "name": "The government, the employers and the investors",
+          "actors": [
+            "FIN:government",
+            "FIN:industries",
+            "FIN:national-coalition"
+          ]
+        }
+      ],
+      "about": "Low-carbon power and a cold climate have drawn giant data centres. Google announced 13 billion euros in September 2026; in October the authorities stopped work at its sites in Muhos and Kajaani, where more than 500 hectares of forest had been cleared before the environmental assessments were complete. Google apologised and says it believed that it was within the law; the police are investigating. Beside it runs an older quarrel: heavy logging has shrunk the forests’ uptake of carbon, and in December 2026 the highest administrative court struck down the government’s climate plan.",
+      "regions": [
+        "Kainuu",
+        "North Ostrobothnia",
+        "Kymenlaakso",
+        "Uusimaa"
+      ],
+      "since": 2026,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Google",
+          "iso3": "USA",
+          "side": 1,
+          "how": "Announced 13 billion euros more for data centres and power in Finland in September 2026",
+          "source": 65
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "A citizens’ initiative to rein in data centres collected its 50,000 signatures in three days.",
+          "source": 63
+        },
+        {
+          "year": 2026,
+          "what": "The Finnish Supervisory Agency ordered Google’s subsidiary to halt work at Muhos and Kajaani, and the police in Oulu opened an investigation.",
+          "source": 84
+        },
+        {
+          "year": 2026,
+          "what": "People marched in six cities to have projects frozen, about 1,300 of them in Helsinki.",
+          "source": 64
+        },
+        {
+          "year": 2026,
+          "what": "The Supreme Administrative Court found that the climate plan did not meet the Climate Act and sent it back. Greenpeace and the Association for Nature Conservation had appealed.",
+          "source": 75
+        }
+      ],
+      "triggers": [
+        "A winter of very high power prices",
+        "A blackout blamed on a data centre",
+        "A finding that officials let the clearing at Muhos go ahead"
+      ],
+      "restraints": [
+        "A right to put 50,000 signatures before parliament",
+        "Courts that rule on permits and plans",
+        "Towns that want the tax and the jobs"
+      ],
+      "settlement": "A law sets a fee, a duty to use the waste heat and a queue for the grid, and the climate plan passes the court.",
+      "rupture": "Sites are blockaded and machines wrecked, and companies leave with half-built halls behind them.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "protest": 0.25,
+            "bargain": 0.15
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.35,
+            "bargain": 0.05
+          },
+          "because": "They have used signatures, court cases and permitted marches."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.45,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.5,
+            "campaign": 0.3,
+            "settle": 0.15,
+            "repress": 0.05
+          },
+          "because": "The government courts investors and Google halted work when ordered to, but parliament must take up the initiative and the court has sent the climate plan back."
+        }
+      ],
+      "sources": [
+        63,
+        64,
+        65,
+        83,
+        84,
+        75,
+        72
+      ]
+    },
+    {
+      "id": "FIN:sami-homeland",
+      "title": "The Sámi homeland: reindeer, mines and the right to say no",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The Sámi Parliament",
+          "actors": [
+            "FIN:sami-parliament"
+          ]
+        },
+        {
+          "name": "The state and the companies that want to dig and build",
+          "actors": [
+            "FIN:government",
+            "FIN:industries"
+          ]
+        }
+      ],
+      "about": "Sámi families herd reindeer on land where the state grants the permits for mines and logging. A UN committee found in 2024 that Finland had breached Sámi rights to land and culture. A new law on the Sámi Parliament took effect in 2025 and a truth commission reported that December; what will follow from its proposals is open.",
+      "regions": [
+        "Inari",
+        "Utsjoki",
+        "Enontekiö",
+        "Sodankylä"
+      ],
+      "since": 1973,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "UN Committee on Economic, Social and Cultural Rights",
+          "iso3": null,
+          "side": 0,
+          "how": "Ruled in October 2024 that Finland had violated Sámi rights to land and culture",
+          "source": 24
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1973,
+          "what": "A decree created an elected body of the Sámi, the forerunner of today’s Sámi Parliament.",
+          "source": 23
+        },
+        {
+          "year": 2025,
+          "what": "The law on the Sámi Parliament was reformed after a long wait. It strengthened self-determination and free, prior and informed consent.",
+          "source": 72
+        }
+      ],
+      "triggers": [
+        "A permit for a large mine in the homeland",
+        "The proposals of the truth commission left in a drawer",
+        "A dispute over who may vote for the Sámi Parliament"
+      ],
+      "restraints": [
+        "Courts and UN committees that hear complaints",
+        "An elected body through which to speak",
+        "A record of protest without violence"
+      ],
+      "settlement": "Finland ratifies the convention on the rights of indigenous peoples and gives the Sámi Parliament a real say over permits.",
+      "rupture": "A mine opens against the will of the Sámi Parliament, and herders block the road with the backing of Sámi from three countries.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.45
+          },
+          "high": {
+            "campaign": 0.55,
+            "protest": 0.3,
+            "bargain": 0.15
+          },
+          "because": "It works through hearings, courts and the UN, and has never used force."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.3,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.55,
+            "campaign": 0.3,
+            "settle": 0.15
+          },
+          "because": "Governments of every colour have postponed the land question and, under pressure from outside, given ground a little at a time."
+        }
+      ],
+      "sources": [
+        23,
+        24,
+        72,
+        73
+      ]
+    },
+    {
+      "id": "FIN:aland",
+      "title": "Åland: islands without soldiers in a sea full of them",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The government of Åland",
+          "actors": [
+            "FIN:aland-government"
+          ]
+        },
+        {
+          "name": "The government in Helsinki and the Defence Forces",
+          "actors": [
+            "FIN:government",
+            "FIN:defence-forces"
+          ]
+        }
+      ],
+      "about": "Treaties of 1856, 1921, 1940 and 1947 keep Åland free of troops and forts, and its people are exempt from military service. Finland must defend the islands if they are attacked, but may not fortify them or keep forces there. Under the treaty of 1940 a Russian consulate in Mariehamn watches that the rule is kept. Åland wants to keep its status, and the bill that took Finland into NATO said that it stays in force.",
+      "regions": [
+        "Åland"
+      ],
+      "since": 1921,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1921,
+          "what": "The League of Nations left the islands to Finland, with self-rule and the Swedish language guaranteed, and ten states signed a convention to neutralise them.",
+          "source": 27
+        },
+        {
+          "year": 1940,
+          "what": "Finland had sent troops during the Winter War; the peace with Moscow made it withdraw them and accept a Soviet office to check.",
+          "source": 27
+        }
+      ],
+      "triggers": [
+        "A Russian move against a Baltic island",
+        "A decision in Helsinki to station troops or radar on Åland",
+        "A squeeze on the money the islands receive"
+      ],
+      "restraints": [
+        "Treaties that several countries have signed",
+        "A century of self-rule that works",
+        "Islands that earn their living from ferries to both sides"
+      ],
+      "settlement": "Finland and Åland agree in writing what may be prepared for the defence of the islands, and what may not.",
+      "rupture": "Troops land without the consent of the islands’ parliament, and Åland asks other states to judge.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.4
+          },
+          "high": {
+            "campaign": 0.6,
+            "bargain": 0.3,
+            "protest": 0.1
+          },
+          "because": "The islands defend their status with treaties, legal opinions and patience."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.8,
+            "campaign": 0.2
+          },
+          "high": {
+            "bargain": 0.5,
+            "arm": 0.35,
+            "campaign": 0.15
+          },
+          "because": "Helsinki has kept to the treaties in peace and sent troops in war."
+        }
+      ],
+      "sources": [
+        26,
+        27,
+        74
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "RUS",
+      "about": "A border of 1,340 kilometres, closed since December 2023, NATO membership since 2023, damaged cables and, in November 2026, drone strikes on Russian ships in the Gulf of Finland. Finland’s security service calls Russia the main intelligence threat. The German newspaper Bild reported that Russia wants Finland out of NATO as part of a peace over Ukraine. The two presidents spoke by telephone in October 2026 for the first time in more than four years.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 19
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.6,
+    "coup": 0.5,
+    "autocracy": 0.75,
+    "growth": 0.92,
+    "because": "Courts, elections and the civil service work, no large party rejects them, and the last armed rising failed in 1932. The army is a conscript army under civilian control. The far right’s violence and wider powers of surveillance keep the risks from being lower still. Growth has returned with exports, ships, defence orders and data centres, but unemployment above 10 percent, an ageing workforce, a lost Russian market and rising debt hold it back."
+  },
+  "economy": {
+    "engines": [
+      "Machinery, ships and electronics for export",
+      "Forest industry",
+      "Low-carbon electricity, about 40 percent of it nuclear",
+      "Data centres, with Google adding 13 billion euros",
+      "Defence orders"
+    ],
+    "weakSpots": [
+      "Unemployment above 10 percent, and more than a quarter of the young without work",
+      "Debt near 90 percent of GDP and rising",
+      "An ageing population with 1.25 children per woman",
+      "Trade with Russia almost gone since 2022",
+      "Income inequality at its highest in thirty years"
+    ]
+  },
+  "threads": [
+    {
+      "id": "FIN:left-leads",
+      "title": "The Social Democrats take the prime minister’s office",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Social Democrats led the government again",
+      "aside": "The new cabinet promised to end the cuts, and then asked to see the accounts.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.72,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "They lead every poll before the election of April 2027 with about 22 percent, while the four parties in government have 38 percent together.",
+      "sources": [
+        3,
+        0,
+        45
+      ],
+      "power": {
+        "to": [
+          "FIN:social-democrats"
+        ]
+      }
+    },
+    {
+      "id": "FIN:first-canister",
+      "title": "The first spent fuel goes into the rock",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The first canister of spent nuclear fuel was lowered into the bedrock at Olkiluoto",
+      "aside": "Its guarantee ran for a hundred thousand years, and nobody had yet worked out where to send the complaints.",
+      "earliest": 2027,
+      "latest": 2030,
+      "chance": 0.85,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Onkalo repository received the first operating licence of its kind in the world on 22 October 2026. Trials with empty canisters began in 2024.",
+      "sources": [
+        76,
+        28
+      ]
+    },
+    {
+      "id": "FIN:debt-over-hundred",
+      "title": "Public debt grows larger than the economy",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Public debt passed the size of a whole year’s economy",
+      "aside": "Every party had warned of it for years, and each had a different party in mind.",
+      "earliest": 2029,
+      "latest": 2036,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "boom"
+      ],
+      "today": "Debt stands near 90 percent of GDP. The Bank of Finland expects it to pass 100 percent by the start of the 2030s unless new measures are taken.",
+      "sources": [
+        89,
+        67,
+        44
+      ]
+    },
+    {
+      "id": "FIN:data-centre-fee",
+      "title": "Data centres pay a fee of their own",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Data centres began to pay a fee for the power, water and land they used",
+      "aside": "The first invoice was read, checked and disputed by a machine in the building it was for.",
+      "earliest": 2028,
+      "latest": 2035,
+      "chance": 0.35,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "A citizens’ initiative for such a fee reached 50,000 signatures in three days in September 2026 and must be taken up by parliament.",
+      "sources": [
+        63,
+        64
+      ]
+    },
+    {
+      "id": "FIN:happiness-lost",
+      "title": "Finland loses first place in happiness",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Finland lost first place in the World Happiness Report",
+      "aside": "The embassies, which had spent years explaining the result to foreign journalists, reported a marked rise in well-being.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.87,
+      "needs": [],
+      "stops": [],
+      "today": "Finland has been ranked first nine years in a row, most recently in March 2026.",
+      "sources": [
+        31
+      ]
+    },
+    {
+      "id": "FIN:border-reopens",
+      "title": "A crossing to Russia opens again",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The first road crossing on the Russian border opened again",
+      "aside": "The first task was to find out who still had the key to the café.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.55,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "All crossings have been closed since December 2023, and a fence of about 200 kilometres now stands along part of the line.",
+      "sources": [
+        18,
+        70,
+        49
+      ]
+    },
+    {
+      "id": "FIN:neutral-2035-missed",
+      "title": "The climate target of 2035 is missed",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Finland missed the date its own law had set for carbon neutrality",
+      "aside": "The plan had left most of the work to the forests, and nobody had told the sawmills.",
+      "earliest": 2035,
+      "latest": 2037,
+      "chance": 0.72,
+      "needs": [],
+      "stops": [],
+      "today": "Finland has committed itself to carbon neutrality by 2035. Logging has shrunk the carbon uptake of the forests, and in December 2026 a court found that the government’s climate plan did not meet the Climate Act.",
+      "sources": [
+        42,
+        75,
+        72
+      ]
+    },
+    {
+      "id": "FIN:alko-monopoly-ends",
+      "title": "Wine reaches the supermarket",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The state gave up its monopoly on the sale of wine",
+      "aside": "The shops had been designed so that nobody would linger, and in the end nobody did.",
+      "earliest": 2029,
+      "latest": 2046,
+      "chance": 0.42,
+      "needs": [],
+      "stops": [],
+      "today": "Alko alone may sell wine and spirits to take home. Since June 2024 supermarkets may sell drinks of up to 8 percent.",
+      "sources": [
+        32
+      ]
+    },
+    {
+      "id": "FIN:women-conscripted",
+      "title": "Military service for all",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Military service became compulsory for women as well as men",
+      "aside": "The barracks were ready within the year; the argument about them had taken thirty.",
+      "earliest": 2032,
+      "latest": 2052,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [],
+      "today": "Service is compulsory for men and open to women who volunteer. In a survey of autumn 2026, 73 percent backed the present system and 30 percent wanted service for all.",
+      "sources": [
+        61,
+        13
+      ]
+    },
+    {
+      "id": "FIN:pyhajoki-reactor",
+      "title": "A reactor at Pyhäjoki after all",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "A nuclear reactor at Pyhäjoki delivered its first power",
+      "aside": "The site had been promised to a Russian design first and an American one later, and had spent the time between as a very well-guarded beach.",
+      "earliest": 2038,
+      "latest": 2054,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The contract with Russia’s Rosatom was cancelled in May 2022. In April 2026 a Finnish property company agreed to buy the site, with Westinghouse to design and build a plant.",
+      "sources": [
+        29
+      ]
+    },
+    {
+      "id": "FIN:standard-gauge",
+      "title": "European tracks reach Oulu",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first train from Sweden ran through to Oulu on European tracks",
+      "aside": "Nine centimetres had kept the two networks apart since the days of the tsar.",
+      "earliest": 2036,
+      "latest": 2058,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "Finnish rails are 1,524 millimetres apart, Europe’s 1,435. Trains from Oulu returned to the Swedish border town of Haparanda in August 2026 after forty years. The transport minister said in May 2025 that work on European tracks north of Oulu could begin in the early 2030s at the earliest.",
+      "sources": [
+        33,
+        91
+      ]
+    },
+    {
+      "id": "FIN:football-world-cup",
+      "title": "The men’s first football World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "The men’s football team played in its first World Cup",
+      "aside": "It had entered its first qualifiers in 1937 and lost all three matches, so nobody could accuse it of rushing.",
+      "earliest": 2030,
+      "latest": 2062,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "The team has reached one major tournament, Euro 2020, and never a World Cup.",
+      "sources": [
+        36
+      ]
+    },
+    {
+      "id": "FIN:sibelius-eighth",
+      "title": "Sibelius’s lost Eighth Symphony",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "An orchestra in Helsinki played an Eighth Symphony by Sibelius that a machine had finished",
+      "aside": "The composer had put his own version in the fire, which several critics now called the stronger interpretation.",
+      "earliest": 2040,
+      "latest": 2062,
+      "chance": 0.42,
+      "needs": [
+        "strongAI"
+      ],
+      "stops": [],
+      "today": "Sibelius probably burned the score in 1945. Under three minutes of sketches thought to belong to it were recorded in Helsinki in 2011.",
+      "sources": [
+        37
+      ]
+    },
+    {
+      "id": "FIN:church-under-third",
+      "title": "The Church becomes a minority",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Members of the Lutheran Church fell below a third of the population",
+      "aside": "Most of those who had left still came back for the candles at Christmas, and sat at the rear.",
+      "earliest": 2046,
+      "latest": 2068,
+      "chance": 0.62,
+      "needs": [],
+      "stops": [],
+      "today": "In 2025 the Church counted 61.2 percent of the population as members, 17 points fewer than in 2010. In 1950 it was 95.7 percent.",
+      "sources": [
+        35
+      ]
+    },
+    {
+      "id": "FIN:prime-minister-second-generation",
+      "title": "A child of immigrants becomes prime minister",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A child of two immigrant parents became prime minister",
+      "aside": "Foreign reporters asked where the prime minister was really from, and were told Vantaa.",
+      "earliest": 2045,
+      "latest": 2070,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "People born in Finland to two parents born abroad passed 100,000 for the first time in 2025. Many say that they are still asked where they come from.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "FIN:seals-thousand",
+      "title": "A thousand seals in Lake Saimaa",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The Saimaa ringed seal passed one thousand animals",
+      "aside": "Volunteers had built its snowdrifts by hand for a generation, and in the later years they brought the snow as well.",
+      "earliest": 2046,
+      "latest": 2068,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [
+        "warming3"
+      ],
+      "today": "About 545 seals lived in the lake in 2026, 15 more than a year before. Most pups are born in drifts and nests made by people, because winters bring too little snow.",
+      "sources": [
+        66,
+        38
+      ]
+    },
+    {
+      "id": "FIN:indigenous-convention",
+      "title": "A treaty on indigenous rights, at last",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Finland ratified the convention on the rights of indigenous peoples",
+      "aside": "It had been under careful consideration for longer than most of the ministers had been alive.",
+      "earliest": 2034,
+      "latest": 2064,
+      "chance": 0.34,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Finland has recognised the Sámi as a people since 1995 but has not ratified ILO Convention 169. A truth commission published its final report in December 2025.",
+      "sources": [
+        24,
+        73
+      ]
+    },
+    {
+      "id": "FIN:tallinn-tunnel",
+      "title": "Under the sea to Tallinn",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first train ran under the sea from Helsinki to Tallinn",
+      "aside": "The mayors who had revived the idea were remembered on a plaque, and the consultants in a separate and longer one.",
+      "earliest": 2066,
+      "latest": 2096,
+      "chance": 0.1,
+      "needs": [
+        "rich",
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "once": "Tallinn–Helsinki tunnel",
+      "today": "The two cities lie 80 kilometres apart, two hours by ferry. In August 2026 their mayors agreed to take the project into their own hands; no money for building has been found.",
+      "sources": [
+        34
+      ]
+    },
+    {
+      "id": "FIN:palsa-gone",
+      "title": "The last frozen mounds thaw",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last of Lapland’s palsas, mounds of peat around a core of ice, thawed",
+      "aside": "They went without a sound, and the birds that had nested on them did not leave a forwarding address.",
+      "earliest": 2066,
+      "latest": 2094,
+      "chance": 0.55,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Palsas survive only where the average year stays below freezing. Many in northern Europe have shrunk for decades, and warming threatens the rest.",
+      "sources": [
+        39
+      ]
+    },
+    {
+      "id": "FIN:lahti-no-snow",
+      "title": "No snow for the Lahti Ski Games",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The Lahti Ski Games were cancelled for lack of snow",
+      "aside": "It had happened once before, in 1930, when it was still thought worth a mention.",
+      "earliest": 2067,
+      "latest": 2096,
+      "chance": 0.42,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The games have been cancelled for lack of snow only once, in 1930. Finland’s early winters are nearly 5 degrees warmer than in the middle of the nineteenth century.",
+      "sources": [
+        40,
+        42
+      ]
+    },
+    {
+      "id": "FIN:vyborg-train",
+      "title": "The train to Vyborg",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "A passenger train ran from Helsinki to Vyborg again",
+      "aside": "Several of the passengers had brought photographs of a house, and two of them found it.",
+      "earliest": 2065,
+      "latest": 2094,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "The Allegro between Helsinki and St Petersburg stopped in March 2022. Vyborg was a Finnish city until Finland had to cede it to the Soviet Union in the Second World War.",
+      "sources": [
+        19
+      ]
+    },
+    {
+      "id": "FIN:inari-sami-thousand",
+      "title": "Inari Sámi finds a thousand speakers",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Inari Sámi counted a thousand speakers",
+      "aside": "The language had been declared dying in several languages that had since lost more speakers than it had.",
+      "earliest": 2066,
+      "latest": 2096,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [],
+      "today": "Between 400 and 450 people speak Inari Sámi, all in Finland. Nursery groups in the language have run since 1997.",
+      "sources": [
+        25
+      ]
+    },
+    {
+      "id": "FIN:under-five-million",
+      "title": "Fewer than five million",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "The population of Finland fell below five million",
+      "aside": "The country had last been so quiet in the early nineties, though it had then had more playgrounds.",
+      "earliest": 2068,
+      "latest": 2098,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "people",
+          "under": 5000000,
+          "first": true
+        }
+      ],
+      "today": "5.66 million people lived in Finland in November 2026. Women have 1.25 children on average, and only immigration keeps the number from falling.",
+      "sources": [
+        77,
+        43
+      ]
+    },
+    {
+      "id": "FIN:gulf-open-water",
+      "title": "A winter without ice on the Gulf of Finland",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The Gulf of Finland stayed free of ice for a whole winter",
+      "aside": "The icebreakers were kept in repair, in the way some families keep a piano.",
+      "earliest": 2072,
+      "latest": 2100,
+      "chance": 0.33,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The Gulf of Finland usually begins to freeze in late January. In February 2011 it was covered from shore to shore.",
+      "sources": [
+        41
+      ]
+    },
+    {
+      "id": "FIN:onkalo-sealed",
+      "title": "The door to Onkalo is closed",
+      "kind": "science",
+      "tone": "good",
+      "headline": "The tunnel to the nuclear waste at Olkiluoto was filled in and sealed",
+      "aside": "A committee had spent decades on the wording of a warning sign, and then recommended that there be none.",
+      "earliest": 2094,
+      "latest": 2100,
+      "chance": 0.15,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The repository is planned to take canisters for about a hundred years, after which its access tunnel is to be filled and closed.",
+      "sources": [
+        28,
+        76
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2027 Finnish parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2027_Finnish_parliamentary_election",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2023 Finnish parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2023_Finnish_parliamentary_election",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Orpo cabinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Orpo_cabinet",
+      "date": "2026-11-07"
+    },
+    {
+      "title": "Opinion polling for the 2027 Finnish parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Finnish_parliamentary_election",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Petteri Orpo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Petteri_Orpo",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "2025 Finnish municipal elections",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Finnish_municipal_elections",
+      "date": "2026-05-16"
+    },
+    {
+      "title": "National Coalition Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Coalition_Party",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Finns Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Finns_Party",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Social Democratic Party of Finland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Social_Democratic_Party_of_Finland",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Centre Party (Finland)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Centre_Party_(Finland)",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Left Alliance (Finland)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Left_Alliance_(Finland)",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Green League",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Green_League",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Swedish People’s Party of Finland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Swedish_People's_Party_of_Finland",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Finnish Defence Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Finnish_Defence_Forces",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Central Organisation of Finnish Trade Unions",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Central_Organisation_of_Finnish_Trade_Unions",
+      "date": "2026-07-16"
+    },
+    {
+      "title": "Confederation of Finnish Industries",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Confederation_of_Finnish_Industries",
+      "date": "2025-12-30"
+    },
+    {
+      "title": "Far-right politics in Finland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Far-right_politics_in_Finland",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Nordic Resistance Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nordic_Resistance_Movement",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Finland–Russia border",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Finland%E2%80%93Russia_border",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Finland–Russia relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Finland%E2%80%93Russia_relations",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Finnish Civil War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Finnish_Civil_War",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Mäntsälä rebellion",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/M%C3%A4nts%C3%A4l%C3%A4_rebellion",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Finnish general strike of 1956",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Finnish_general_strike_of_1956",
+      "date": "2025-02-17"
+    },
+    {
+      "title": "Sámi Parliament of Finland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/S%C3%A1mi_Parliament_of_Finland",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Sámi people",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/S%C3%A1mi_people",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Inari Sámi language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Inari_S%C3%A1mi_language",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Åland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/%C3%85land",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Demilitarisation of Åland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Demilitarisation_of_%C3%85land",
+      "date": "2026-08-09"
+    },
+    {
+      "title": "Onkalo spent nuclear fuel repository",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Onkalo_spent_nuclear_fuel_repository",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Nuclear power in Finland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nuclear_power_in_Finland",
+      "date": "2026-08-27"
+    },
+    {
+      "title": "2025 in Finland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_in_Finland",
+      "date": "2026-02-28"
+    },
+    {
+      "title": "World Happiness Report",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/World_Happiness_Report",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Alko",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alko",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Rail transport in Finland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Finland",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "Helsinki–Tallinn Tunnel",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Helsinki%E2%80%93Tallinn_Tunnel",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Evangelical Lutheran Church of Finland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Evangelical_Lutheran_Church_of_Finland",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Finland national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Finland_national_football_team",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Symphony No. 8 (Sibelius)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._8_(Sibelius)",
+      "date": "2026-08-14"
+    },
+    {
+      "title": "Saimaa ringed seal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saimaa_ringed_seal",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Palsa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palsa",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Lahti Ski Games",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lahti_Ski_Games",
+      "date": "2026-06-09"
+    },
+    {
+      "title": "Baltic Sea",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Baltic_Sea",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Climate change in Finland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Climate_change_in_Finland",
+      "date": "2026-08-25"
+    },
+    {
+      "title": "Demographics of Finland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Finland",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Economy of Finland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Economy_of_Finland",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Yle poll: SDP support dips as Finns Party, Centre gain ground",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20260320",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Yle poll: Support for PM Orpo’s NCP drops to historic low",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20255194",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "HS: 61 percent of Finns say Prime Minister Petteri Orpo is doing a poor job",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20263649",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Parliament paves way for expanded intelligence powers",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20262474",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Finland extends 'pushback’ law to repel instrumentalised migration",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20257718",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Finns Party unveils immigration plan: 10-year wait for benefits, zero refugee quota, revoking citizenship",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20260238",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Finland to roll out citizenship test from March 2027",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20250687",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Health minister threatens cuts to immigrant-focused and LGBTQ+ organisations",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20261681",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Oulu police detain man on suspicion of serial stabbing attacks on foreigners",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20262748",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Finland sees new record in hate crime reports for third consecutive year",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20255261",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "“Where are you really from?” Multiculturalism and belonging in a changing Finland",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20233372",
+      "date": "2026-06-27"
+    },
+    {
+      "title": "Report: Finland’s income inequality hits 30-year high, more children in poverty",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20262459",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Orpo government policies took 80 euros per month from Finland’s poorest, THL study finds",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20256304",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "Finns oppose pension cuts, poll finds",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20256001",
+      "date": "2026-11-10"
+    },
+    {
+      "title": "Finland’s unemployment rate remains worst in EU",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20254265",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Helsinki court jails two Fitburg crew members over subsea cable damage",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20255306",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "Russia worries weigh on Finns, survey finds",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20260650",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Danish intelligence warns of rising Baltic tensions with Russia",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20263003",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Citizens’ initiative demanding restrictions on data centers reaches 50,000 signatures",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20246995",
+      "date": "2026-09-18"
+    },
+    {
+      "title": "Protesters rally against data centres in Finland",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20255931",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Google announces €13bn additional investment in Finland",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20245301",
+      "date": "2026-09-09"
+    },
+    {
+      "title": "Finland’s endangered Saimaa ringed seal population ticks up to nearly 550",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20254269",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Finland’s economy on an upswing",
+      "publisher": "Bank of Finland Bulletin",
+      "url": "https://www.bofbulletin.fi/en/article/summary/2026/simply-short-finlands-economy-on-an-upswing/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Terrorist threat assessment",
+      "publisher": "Finnish Security and Intelligence Service",
+      "url": "https://supo.fi/en/terrorist-threat-assessment",
+      "date": null
+    },
+    {
+      "title": "Overview of state espionage and influencing",
+      "publisher": "Finnish Security and Intelligence Service",
+      "url": "https://supo.fi/en/overview-of-state-espionage-and-influencing",
+      "date": null
+    },
+    {
+      "title": "The eastern border barrier fence",
+      "publisher": "Finnish Border Guard",
+      "url": "https://raja.fi/en/the-eastern-border-barrier-fence",
+      "date": null
+    },
+    {
+      "title": "Serious grounds",
+      "publisher": "Central Organisation of Finnish Trade Unions (SAK)",
+      "url": "https://www.sak.fi/en/serious-grounds",
+      "date": null
+    },
+    {
+      "title": "Human rights in Finland",
+      "publisher": "Amnesty International",
+      "url": "https://www.amnesty.org/en/location/europe-and-central-asia/western-central-and-south-eastern-europe/finland/report-finland/",
+      "date": null
+    },
+    {
+      "title": "Truth and Reconciliation Commission Concerning the Sámi People",
+      "publisher": "Truth and Reconciliation Commission Concerning the Sámi People",
+      "url": "https://sdtsk.fi/en/home/",
+      "date": "2025-12-04"
+    },
+    {
+      "title": "Frågor och svar om Ålands demilitarisering",
+      "publisher": "Government of Åland",
+      "url": "https://www.regeringen.ax/fragor-svar-om-alands-demilitarisering",
+      "date": null
+    },
+    {
+      "title": "KHO kumosi valtioneuvoston päätöksen ilmastosuunnitelmasta ja palautti asian uudelleen käsiteltäväksi",
+      "publisher": "Supreme Administrative Court of Finland",
+      "url": "https://www.kho.fi/ajankohtaista/tiedote-ja-uutisarkisto/kho-kumosi-valtioneuvoston-paatoksen-ilmastosuunnitelmasta-ja-palautti-asian-uudelleen-kasiteltavaksi/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "A Finnish achievement, but global news",
+      "publisher": "Posiva",
+      "url": "https://www.posiva.fi/en/index/news/pressreleasesstockexchangereleases/2026/afinnishachievementbutglobalnews.html",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Finland’s preliminary population figure was 5,664,457 at the end of November 2026",
+      "publisher": "Statistics Finland",
+      "url": "https://stat.fi/en/publication/cmf2jt4364mwm08ukcl6ezlyn",
+      "date": null
+    },
+    {
+      "title": "Number of employed persons higher and number of unemployed persons nearly unchanged in November 2026 compared to one year ago",
+      "publisher": "Statistics Finland",
+      "url": "https://stat.fi/en/publication/cmfp9h1qaadpx08urnvyp1yg8",
+      "date": null
+    },
+    {
+      "title": "Future of Åland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Future_of_%C3%85land",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "2017 Turku attack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2017_Turku_attack",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "2026 in Finland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Finland",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Christian Democrats (Finland)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Christian_Democrats_(Finland)",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Google Finland head apologises for forest clearances at data centre sites",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20251367",
+      "date": "2026-10-14"
+    },
+    {
+      "title": "Police open preliminary probe into Google’s data centre site activities in Muhos",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20254086",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Ukraine strikes Russian warship near Finland",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20256496",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Russia retrieves burning cargo ship from Gulf of Finland after drone strike",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20258435",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Russia demands Finland leave Nato in Ukraine peace talks, Bild reports",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20256829",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Left Alliance rejects plan to cut €8-11bn during next government’s term",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20212238",
+      "date": "2026-02-25"
+    },
+    {
+      "title": "Economy to grow faster in coming years, but debt ratio could top 100%, Bank of Finland says",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20263187",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Finland takes delivery of its first F-35 fighter jets",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20247549",
+      "date": "2026-09-22"
+    },
+    {
+      "title": "After 40 years, trains return across Finnish-Swedish border",
+      "publisher": "Yle News",
+      "url": "https://yle.fi/a/74-20240421",
+      "date": "2026-08-11"
+    },
+    {
+      "title": "This is SAK",
+      "publisher": "Central Organisation of Finnish Trade Unions (SAK)",
+      "url": "https://www.sak.fi/en/about-sak/",
+      "date": null
+    },
+    {
+      "title": "The Finnish Association for Nature Conservation",
+      "publisher": "Finnish Association for Nature Conservation",
+      "url": "https://www.sll.fi/en/",
+      "date": null
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Åland: no party in its parliament wants independence any more; Future of Åland lost its last seat in 2023",
+      "Data centres: added the order that stopped Google’s work at Muhos and Kajaani, its apology and the police investigation, all of October 2026, which the file had missed",
+      "Data centres: rung lowered from 2 to 1, since the largest march drew about 1,300 people; the initiative goes to parliament and had not reached it within the month",
+      "Climate plan: the ruling of 17 December 2026 is now cited from the court itself, with the groups that appealed",
+      "Closed border and Russia: added the ships hit in the Gulf of Finland in November 2026, the looser rules on nuclear weapons and the reported demand that Finland leave NATO",
+      "SAK: about 750,000 members by its own count, not more than a million",
+      "Cuts and strikes: rung lowered from 2 to 1, because no source shows mass strikes in 2025 or 2026; added the debt agreement of February 2026",
+      "Far-right violence: added the Turku attack of 2017 and the security service’s view that lone attackers may be Islamist or far-right",
+      "Nordic Resistance: Finnish branch dated to 2006, not 2016; size added; the security service’s view reworded to what it says",
+      "Christian Democrats added: a party of the government was missing from the actors and the vote shares",
+      "Åland: Russia removed as a backer of the islands’ government; it is a party to the treaty, not an ally",
+      "Civil war of 1918: the 38,000 deaths include prisoners who died in camps, and did not all fall within the four months of fighting",
+      "Territory lost to the Soviet Union: 11 percent over both wars, not a tenth in 1940",
+      "Finns Party: wants immigration from outside the EU as low as possible, not close to zero",
+      "Sámi Parliament: the law of 2025 strengthened self-determination and consent, not only the right to be heard",
+      "Removed two claims without a source: rallies after political scandals, and others asking what Åland’s status costs",
+      "Sources added for the F-35 deliveries, the landmine treaty and the debt forecast; founding years and sizes filled in",
+      "Nine thread chances lowered, shares of the divides rebalanced, civil war and autocracy tilts raised slightly to match the Nordic neighbours"
+    ],
+    "unconfirmed": [
+      "Web search was not available to the checker, so late 2026 was read from Yle’s own pages and Wikipedia only; events may still be missing",
+      "The link check did not finish clean: opened all at once, a changing set of pages times out. Opened one at a time, 91 of the 94 addresses answered; supo.fi (two pages) and raja.fi (one) refuse robots, and had been read in full earlier the same day",
+      "The union campaign and the strike limits rest on SAK’s own undated page",
+      "No source names who wants Åland’s demilitarised status changed; the rung of 1 is judged",
+      "The Oulu suspect of December 2026 has not been tried, and no source ties him to the Nordic Resistance Movement",
+      "The Fitburg judgment is not final, and the police investigation at Muhos is open",
+      "The drone attack on the cargo ship is believed to be Ukrainian; Ukraine had not claimed it when Yle reported it",
+      "Russia’s demand that Finland leave NATO is known only from the newspaper Bild",
+      "All shares, tilts, playbooks and thread chances are judged"
+    ]
+  }
+}

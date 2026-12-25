@@ -1,0 +1,2322 @@
+{
+  "iso3": "PRT",
+  "name": "Portugal",
+  "asOf": "2026-12-23",
+  "summary": "For half a century two parties took turns to govern Portugal. Now there are three of about the same size: none has a majority, and any two can outvote the third. Parliament threw out the government’s labour law and rewrote parts of its budget, and the prime minister says he will not apply all of it. A hundred thousand people marched for homes they can afford, one resident in seven is a foreigner, and in bad summers the interior burns. Meanwhile the debt falls, the tourists come, and the airport chosen in 2008 is promised for 2034.",
+  "government": {
+    "system": "Semi-presidential republic with proportional elections and two self-governing archipelagos",
+    "since": 2025,
+    "lastElection": 2025,
+    "nextElection": 2029,
+    "everyYears": 4,
+    "rules": "PRT:ad"
+  },
+  "blocs": [
+    {
+      "actor": "PRT:ad",
+      "share": 0.3178,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "PRT:ps",
+      "share": 0.2283,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "PRT:chega",
+      "share": 0.2276,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "PRT:il",
+      "share": 0.0536,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "PRT:livre",
+      "share": 0.0407,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "PRT:pcp",
+      "share": 0.0291,
+      "year": 2025,
+      "source": 1
+    }
+  ],
+  "actors": [
+    {
+      "id": "PRT:government",
+      "name": "Government of Portugal",
+      "short": "Portuguese government",
+      "kind": "institution",
+      "base": "Everyone in the country; it rests on the PSD and CDS, which hold 91 of the 230 seats in parliament",
+      "aim": "Lower income tax, a looser labour law, faster building and evictions, tighter immigration rules and a balanced budget",
+      "status": "A minority cabinet under Luís Montenegro (PSD), sworn in on 5 June 2025. Parliament rejected its labour law in June 2026 and rewrote parts of its 2027 budget in November; the prime minister says he will not apply some of those votes.",
+      "since": 2025,
+      "weight": 9,
+      "arms": 2,
+      "size": {
+        "value": 91,
+        "unit": "of 230 seats in parliament",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        2,
+        6,
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "id": "PRT:ad",
+      "name": "Democratic Alliance (PSD and CDS–PP)",
+      "short": "AD",
+      "kind": "party",
+      "base": "Centre-right voters, stronger in the north and centre and among the better-off",
+      "aim": "Growth through lower taxes and lighter rules, without a coalition with Chega",
+      "status": "Won the 2025 election, and in the autumn more town halls than any other party. The polls of December 2026 give it between 21 and 25 percent, down from 32 at the election.",
+      "since": null,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 136,
+        "unit": "mayors (PSD)",
+        "year": 2025,
+        "source": 19
+      },
+      "sources": [
+        1,
+        19,
+        7,
+        5,
+        0
+      ]
+    },
+    {
+      "id": "PRT:chega",
+      "name": "Chega",
+      "short": "Chega",
+      "kind": "party",
+      "base": "Voters in the Algarve, the Alentejo and Setúbal, poorer households and emigrants who vote from abroad",
+      "aim": "Fewer immigrants, life sentences, a new constitution with a stronger president, retirement at 65",
+      "status": "Leads the opposition under André Ventura, who lost the presidential runoff of February 2026 with 33 percent. The polls of December put it second, at about 26 percent, a little behind the Socialists. It is widely classed as far right.",
+      "since": 2019,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 59,
+        "unit": "seats in parliament",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        5,
+        1,
+        7,
+        12,
+        0
+      ]
+    },
+    {
+      "id": "PRT:ps",
+      "name": "Socialist Party",
+      "short": "PS",
+      "kind": "party",
+      "base": "Older voters and people who rely on public services and pensions",
+      "aim": "A stronger health service, cheaper housing and an end to the government’s labour plans",
+      "status": "Led by José Luís Carneiro. Third in seats since 2025 and first in the polls of December 2026, at about 28 percent. It let the 2027 budget pass by abstaining, after changing it with votes from Chega.",
+      "since": null,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 58,
+        "unit": "seats in parliament",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "PRT:il",
+      "name": "Liberal Initiative",
+      "short": "IL",
+      "kind": "party",
+      "base": "Young and urban voters who want lower taxes and less state",
+      "aim": "Tax cuts, privatisation and a smaller administration",
+      "status": "Nine seats and about 7 to 8 percent in the polls. Its presidential candidate won 16 percent in January 2026. It votes on its leadership in January 2027.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 9,
+        "unit": "seats in parliament",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        12,
+        7
+      ]
+    },
+    {
+      "id": "PRT:livre",
+      "name": "LIVRE",
+      "short": "LIVRE",
+      "kind": "party",
+      "base": "Left-wing and green voters in the cities",
+      "aim": "Rent limits, climate policy and closer European ties",
+      "status": "The only party of the left to gain votes in 2025. It condemned the police clearances of the housing camps.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 6,
+        "unit": "seats in parliament",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "id": "PRT:pcp",
+      "name": "Portuguese Communist Party (CDU alliance)",
+      "short": "PCP",
+      "kind": "party",
+      "base": "Industrial workers, the southern plains and part of the union movement",
+      "aim": "Higher wages, public ownership, and defence of what the 1976 constitution gives workers",
+      "status": "Three seats, its worst result since the alliance was formed in 1987, and twelve town halls. It lost Setúbal and Évora in 2025.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 12,
+        "unit": "mayors",
+        "year": 2025,
+        "source": 19
+      },
+      "sources": [
+        1,
+        19,
+        20,
+        4
+      ]
+    },
+    {
+      "id": "PRT:be",
+      "name": "Left Bloc",
+      "short": "Left Bloc",
+      "kind": "party",
+      "base": "Left-wing voters in the cities and people in the social movements",
+      "aim": "Capped rents, public services and higher wages",
+      "status": "One seat after its worst election, in 2025. It changed leader that November, and sixty members left in July 2026.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 1,
+        "unit": "seat in parliament",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "PRT:president",
+      "name": "Presidency of the Republic",
+      "short": "President",
+      "kind": "institution",
+      "base": "All voters, who choose the president directly every five years",
+      "aim": "To keep institutions working; it can veto laws, send them to the Constitutional Court and dissolve parliament",
+      "status": "António José Seguro, backed by the Socialists, took office on 9 March 2026 after winning the runoff with 67 percent. On 22 December he said that he had made up his mind on the 2027 budget and would announce it by the next day.",
+      "since": null,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 3502613,
+        "unit": "votes in the runoff",
+        "year": 2026,
+        "source": 12
+      },
+      "sources": [
+        12,
+        9,
+        0,
+        18
+      ]
+    },
+    {
+      "id": "PRT:court",
+      "name": "Constitutional Court",
+      "short": "Constitutional Court",
+      "kind": "institution",
+      "base": "The constitution of 1976, on behalf of every citizen",
+      "aim": "To strike down laws that break the constitution",
+      "status": "Blocked parts of the nationality bill in November 2025 and, in May 2026, the loss of citizenship as a criminal penalty. In August it let the new law on expulsions through. Judges elected by parliament need two thirds of it.",
+      "since": null,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "PRT:psp",
+      "name": "Public Security Police",
+      "short": "PSP",
+      "kind": "institution",
+      "base": "Cities and towns; the National Republican Guard, a gendarmerie of 23,000, covers the countryside",
+      "aim": "Public order, and better pay for its officers",
+      "status": "Cleared the housing camps of Lisbon and Porto by force. Two officers were sentenced in December 2026 for torture and rape at a Lisbon station; fifteen had been detained in May.",
+      "since": null,
+      "weight": 5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        3,
+        2,
+        18,
+        13
+      ]
+    },
+    {
+      "id": "PRT:pj",
+      "name": "Judiciary Police",
+      "short": "Judiciary Police",
+      "kind": "institution",
+      "base": "The whole country; it investigates serious crime under the direction of prosecutors",
+      "aim": "To solve cases of organised crime, corruption, terrorism and trafficking",
+      "status": "Its asset recovery office seized or froze more than 100 million euros in 2026, most of it linked to drugs.",
+      "since": null,
+      "weight": 4,
+      "arms": 1,
+      "size": {
+        "value": 100,
+        "unit": "million euros seized or frozen, at least",
+        "year": 2026,
+        "source": 60
+      },
+      "sources": [
+        59,
+        60,
+        17
+      ]
+    },
+    {
+      "id": "PRT:army",
+      "name": "Portuguese Armed Forces",
+      "short": "Armed Forces",
+      "kind": "army",
+      "base": "The state; the president is supreme commander",
+      "aim": "Defence of the Atlantic coast and islands, missions of NATO and the European Union",
+      "status": "A small volunteer force; conscription was suspended in 1999. Officers ended the dictatorship in 1974, and the last military body with political powers was abolished in 1982.",
+      "since": null,
+      "weight": 3,
+      "arms": 3,
+      "size": {
+        "value": 23589,
+        "unit": "personnel",
+        "year": 2025,
+        "source": 18
+      },
+      "sources": [
+        18,
+        20
+      ]
+    },
+    {
+      "id": "PRT:cgtp",
+      "name": "General Confederation of the Portuguese Workers",
+      "short": "CGTP",
+      "kind": "union or business",
+      "base": "Public employees, transport and industrial workers",
+      "aim": "To stop longer hours, easier dismissal and outsourcing",
+      "status": "Called the general strikes of 11 December 2025 and 3 June 2026 and the rally against the budget in November. The labour bill it fought was voted down.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "PRT:ugt",
+      "name": "General Union of Workers",
+      "short": "UGT",
+      "kind": "union or business",
+      "base": "Employees who prefer talks between unions, employers and the state",
+      "aim": "Better contracts by negotiation, with strikes as a last resort",
+      "status": "Joined the 2025 strike and stayed out of the one in 2026 to go on negotiating. Twelve of the amendments to the failed bill were its own.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        4
+      ]
+    },
+    {
+      "id": "PRT:cip",
+      "name": "Confederation of Portuguese Business",
+      "short": "CIP",
+      "kind": "union or business",
+      "base": "Companies and their associations, industry first",
+      "aim": "Labour law adapted to what companies need, and lower public spending",
+      "status": "Sits at the table with the unions and the government. The talks on the labour law between employers, unions and government ended without agreement in 2026.",
+      "since": 1974,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        64,
+        2
+      ]
+    },
+    {
+      "id": "PRT:housing",
+      "name": "Casa para Viver and the housing camps",
+      "short": "Casa para Viver",
+      "kind": "movement",
+      "base": "Tenants, students, unions and neighbourhood groups in some thirty towns",
+      "aim": "Capped rents, use of empty homes, a ban on funds buying flats and repeal of the new rental law",
+      "status": "About 100,000 people marched on 14 November 2026, the largest housing protest on record in the country, and protests followed in 18 cities on 12 December. The camps in Lisbon and Porto were cleared several times; a court upheld the right to pitch tents in Rossio.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 100,
+        "unit": "associations, approximately",
+        "year": 2026,
+        "source": 11
+      },
+      "sources": [
+        3,
+        11
+      ]
+    },
+    {
+      "id": "PRT:vidajusta",
+      "name": "Vida Justa and SOS Racismo",
+      "short": "Vida Justa",
+      "kind": "community organisation",
+      "base": "Residents of the poorer suburbs of Lisbon, many with family in Cape Verde and other former colonies",
+      "aim": "An end to police violence and to discrimination, better housing and transport",
+      "status": "Organised the march of thousands after police shot Odair Moniz in October 2024. In June 2026 the officer received a suspended sentence of three and a half years and was allowed back into the force.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        13,
+        2
+      ]
+    },
+    {
+      "id": "PRT:reconquista",
+      "name": "Reconquista",
+      "short": "Reconquista",
+      "kind": "movement",
+      "base": "Young nationalists, recruited mostly online",
+      "aim": "The mass departure of immigrants from outside Europe",
+      "status": "Began collecting the 7,500 signatures needed to become a party in November 2026. A poll it paid for gave it 5.2 percent. Named in the state’s annual security report for 2023.",
+      "since": 2023,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        14,
+        2
+      ]
+    },
+    {
+      "id": "PRT:g1143",
+      "name": "Grupo 1143 and other neo-Nazi cells",
+      "short": "Grupo 1143",
+      "kind": "armed group",
+      "base": "Claims to act for white Portuguese; its known members number in the dozens",
+      "aim": "A country without immigrants, sought through intimidation and violence",
+      "status": "Police arrested 37 suspects in January 2026 and seized weapons. Members of another cell, Movimento Armilar Lusitano, are charged with planning attacks on the prime minister and former presidents.",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": {
+        "value": 37,
+        "unit": "suspects arrested",
+        "year": 2026,
+        "source": 2
+      },
+      "sources": [
+        2,
+        14
+      ]
+    },
+    {
+      "id": "PRT:cocaine",
+      "name": "Cocaine import networks",
+      "short": "Cocaine networks",
+      "kind": "criminal group",
+      "base": "Portuguese and foreign traffickers, from Spain, Brazil and the Balkans among others, who use the ports, the coast and the waters of the Azores",
+      "aim": "To move cocaine into Europe and its profits out",
+      "status": "Nine tonnes were seized aboard a semi-submersible off the Azores in January 2026. Police link two armed robbers who took hostages in Lisbon in December to Brazil’s Primeiro Comando da Capital.",
+      "since": null,
+      "weight": 2,
+      "arms": 1,
+      "size": {
+        "value": 9,
+        "unit": "tonnes seized aboard one vessel",
+        "year": 2026,
+        "source": 2
+      },
+      "sources": [
+        2,
+        17
+      ]
+    },
+    {
+      "id": "PRT:azores",
+      "name": "Regional Government of the Azores",
+      "short": "Azores government",
+      "kind": "regional government",
+      "base": "Residents of the nine islands of the Azores",
+      "aim": "More of its own powers, a say over the sea and money for distance",
+      "status": "Autonomous since 1976. The PSD has led it since 2020, at first with support from Chega and now in a minority coalition with two small parties. It is selling at least 75 percent of Azores Airlines; floods on São Miguel left nearly 100 people homeless in December 2026.",
+      "since": 1976,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        21,
+        5,
+        43,
+        2,
+        53
+      ]
+    },
+    {
+      "id": "PRT:madeira",
+      "name": "Regional Government of Madeira",
+      "short": "Madeira government",
+      "kind": "regional government",
+      "base": "Residents of Madeira and Porto Santo",
+      "aim": "More of its own powers and more money for its distance from the mainland",
+      "status": "Autonomous since 1976. The PSD won 23 of the 47 seats of the regional parliament in March 2025 and governs with the CDS. The regionalist party JPP came second.",
+      "since": 1976,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 23,
+        "unit": "of 47 seats in the regional parliament (PSD)",
+        "year": 2025,
+        "source": 52
+      },
+      "sources": [
+        52,
+        18
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "PRT:three-thirds",
+      "title": "Three equal blocs, and who may govern",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The governing right: PSD, CDS and their cabinet",
+          "actors": [
+            "PRT:ad",
+            "PRT:government"
+          ]
+        },
+        {
+          "name": "Chega",
+          "actors": [
+            "PRT:chega"
+          ]
+        },
+        {
+          "name": "The Socialists and the left",
+          "actors": [
+            "PRT:ps",
+            "PRT:livre",
+            "PRT:pcp",
+            "PRT:be"
+          ]
+        }
+      ],
+      "about": "PSD and PS shared power for half a century. Since 2025 there are three parties of about the same size, and none will govern with another. PS and Chega joined votes in November 2026 to take value-added tax off basic foods for three months and to end a tax cut for landlords; the prime minister answers that parliament cannot order him to do it. For the first time the parties of the right hold the two thirds needed to change the constitution without the Socialists. That work is due to begin in January 2027, and the prime minister has said that the Socialists will be his first partners in it.",
+      "regions": [
+        "Lisbon",
+        "Porto",
+        "Algarve",
+        "Alentejo"
+      ],
+      "since": 2024,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Patriots.eu",
+          "iso3": null,
+          "side": 1,
+          "how": "The European party to which Chega belongs",
+          "source": 5
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1975,
+          "what": "Street violence after the revolution brought the country near to civil war, until a coup in November failed and a constitution was agreed",
+          "source": 18
+        },
+        {
+          "year": 2025,
+          "what": "The government fell over the prime minister’s family company; the election made Chega the second party in parliament",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "Parliament voted down the government’s labour law and then rewrote parts of its budget",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "A veto of the 2027 budget, or a ruling that the cabinet must apply it",
+        "A fourth election in a few years with the same result",
+        "A revision of the constitution passed by the right alone",
+        "A new leader of the PSD who opens the door to Chega",
+        "A new scandal around the prime minister’s business"
+      ],
+      "restraints": [
+        "A president elected with two thirds of the vote",
+        "A Constitutional Court that both sides obey",
+        "Falling debt and low unemployment",
+        "Voters who gave Chega 33 percent when it stood alone against one opponent"
+      ],
+      "settlement": "Two of the three blocs sign a lasting agreement on budgets, and the constitution is changed by a majority that includes the Socialists.",
+      "rupture": "A cabinet ignores a court ruling on what parliament voted, the president dissolves, and the losers refuse the next result.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.38,
+            "split": 0.07,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.35,
+            "campaign": 0.42,
+            "repress": 0.1,
+            "split": 0.13
+          },
+          "because": "It passes immigration law with Chega and budgets with the Socialists, and in November 2026 announced that it would not apply measures parliament had voted."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.72,
+            "bargain": 0.2,
+            "protest": 0.05,
+            "split": 0.03
+          },
+          "high": {
+            "campaign": 0.62,
+            "protest": 0.2,
+            "bargain": 0.1,
+            "split": 0.08
+          },
+          "because": "It negotiates law by law, votes against at the end and seeks votes of no confidence, as in September 2026; its leader accepted defeat in the presidential runoff."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.42,
+            "settle": 0.03,
+            "split": 0.05
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.28,
+            "bargain": 0.17,
+            "split": 0.05
+          },
+          "because": "The Socialists abstained to let the budgets of 2026 and 2027 pass; the parties to their left vote against and join the marches."
+        }
+      ],
+      "sources": [
+        0,
+        1,
+        6,
+        8,
+        7,
+        5,
+        48,
+        51,
+        61,
+        62,
+        63
+      ]
+    },
+    {
+      "id": "PRT:who-stays",
+      "title": "Who may stay and who may become Portuguese",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The parties that tightened the rules: Chega, PSD and CDS",
+          "actors": [
+            "PRT:chega",
+            "PRT:ad",
+            "PRT:government"
+          ]
+        },
+        {
+          "name": "The left and anti-racist groups",
+          "actors": [
+            "PRT:ps",
+            "PRT:livre",
+            "PRT:vidajusta"
+          ]
+        },
+        {
+          "name": "Nationalist groups outside parliament",
+          "actors": [
+            "PRT:reconquista",
+            "PRT:g1143"
+          ]
+        }
+      ],
+      "about": "The share of foreign residents rose from 3.5 percent to 14 percent in under ten years. PSD and Chega raised the years needed for citizenship from five to ten, or seven for people from the European Union and Portuguese-speaking countries, and tightened the law on expulsion; the Constitutional Court removed parts of it. The government now plans both integration and paid returns. Outside parliament, small groups demand the departure of people of foreign origin, and some have collected weapons.",
+      "regions": [
+        "Lisbon metropolitan area",
+        "Algarve",
+        "Alentejo",
+        "Porto"
+      ],
+      "since": 2019,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "The Constitutional Court rejected parts of the first nationality bill",
+          "source": 2
+        },
+        {
+          "year": 2026,
+          "what": "Police arrested 37 people linked to a neo-Nazi network accused of racist crimes",
+          "source": 2
+        },
+        {
+          "year": 2026,
+          "what": "Prosecutors charged members of a neo-Nazi cell with planning attacks on political leaders",
+          "source": 2
+        },
+        {
+          "year": 2026,
+          "what": "Voters chose the Socialists’ candidate over Chega’s for president by two to one",
+          "source": 12
+        }
+      ],
+      "triggers": [
+        "A killing with a migrant as victim or suspect",
+        "A recession that empties the building sites",
+        "A party to the right of Chega in parliament",
+        "Large raids and expulsions after an election"
+      ],
+      "restraints": [
+        "An economy that needs foreign workers for building, tourism and farming",
+        "The Constitutional Court",
+        "Police who found and arrested the armed cells",
+        "Many newcomers who speak Portuguese"
+      ],
+      "settlement": "Permits are issued on time, the ten-year rule stands without new hurdles, and the children of immigrants vote and stand for office as a matter of course.",
+      "rupture": "An armed cell carries out an attack, reprisals follow in the suburbs of Lisbon, and a government brought in by the shock starts mass expulsions.",
+      "share": 0.28,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.62,
+            "bargain": 0.28,
+            "repress": 0.08,
+            "settle": 0.02
+          },
+          "high": {
+            "campaign": 0.5,
+            "repress": 0.27,
+            "bargain": 0.15,
+            "protest": 0.08
+          },
+          "because": "Chega runs on the subject and PSD passes the laws with its votes; both rewrote them when the court objected."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "protest": 0.2,
+            "bargain": 0.22,
+            "settle": 0.03
+          },
+          "high": {
+            "protest": 0.42,
+            "campaign": 0.42,
+            "bargain": 0.16
+          },
+          "because": "The Socialists sent the bill to the Constitutional Court; associations answer with marches."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.62,
+            "protest": 0.3,
+            "arm": 0.05,
+            "fight": 0.03
+          },
+          "high": {
+            "campaign": 0.4,
+            "protest": 0.33,
+            "arm": 0.14,
+            "fight": 0.13
+          },
+          "because": "Reconquista films its rallies and is founding a party; the cells raided in 2026 had weapons, and are accused of assaults and of planning worse."
+        }
+      ],
+      "sources": [
+        15,
+        2,
+        14,
+        18,
+        44,
+        12,
+        0
+      ]
+    },
+    {
+      "id": "PRT:suburbs",
+      "title": "Police and the poorer suburbs of Lisbon",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Neighbourhood and anti-racist groups",
+          "actors": [
+            "PRT:vidajusta"
+          ]
+        },
+        {
+          "name": "The police and the governments that back them",
+          "actors": [
+            "PRT:psp",
+            "PRT:government"
+          ]
+        }
+      ],
+      "about": "In October 2024 a police officer shot dead Odair Moniz, a cook born in Cape Verde, after a chase in Amadora. Buses were burned and unrest spread over six municipalities for five days. The court found that the officer had defended himself by excessive means, saw no evidence that Moniz had carried a knife, and gave a suspended sentence. In 2026 officers of a Lisbon station were convicted of torturing homeless people and migrants. Residents’ groups speak of impunity; Chega marched in support of the police.",
+      "regions": [
+        "Amadora",
+        "Loures",
+        "Sintra",
+        "Setúbal",
+        "Lisbon"
+      ],
+      "since": null,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2024,
+          "what": "Five days of unrest after the killing of Odair Moniz: 7 injured, 21 arrested, buses and cars burned",
+          "source": 13
+        },
+        {
+          "year": 2026,
+          "what": "Two officers were sentenced to prison for torture and rape at a Lisbon station",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "Another death in a police chase",
+        "An acquittal or a light sentence on appeal",
+        "Evictions from self-built or council estates",
+        "A raid that goes wrong on camera"
+      ],
+      "restraints": [
+        "Courts that do convict officers",
+        "Associations that changed the route of their march to avoid a clash",
+        "Victims’ families who are heard and compensated in court"
+      ],
+      "settlement": "Independent investigation of every shooting, officers who stay long enough to be known by name, and estates with buses, schools and repaired homes.",
+      "rupture": "A second killing, a week of fires around Lisbon that reaches Porto and the Algarve, and night-time curfews in named neighbourhoods.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "protest": 0.25,
+            "bargain": 0.15
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.27,
+            "fight": 0.08,
+            "bargain": 0.05
+          },
+          "because": "Vida Justa brought thousands to a march in 2024 and changed its route when Chega marched on the same day."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.42,
+            "campaign": 0.33,
+            "repress": 0.2,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.55,
+            "campaign": 0.2,
+            "bargain": 0.22,
+            "settle": 0.03
+          },
+          "because": "The police answered 2024 with riot units and reinforced “sensitive zones”; ministries order inquiries, and courts have since convicted officers."
+        }
+      ],
+      "sources": [
+        13,
+        2
+      ]
+    },
+    {
+      "id": "PRT:homes",
+      "title": "Homes: tenants’ groups against the government",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Tenants’ groups, the camps and the unions beside them",
+          "actors": [
+            "PRT:housing",
+            "PRT:cgtp",
+            "PRT:livre",
+            "PRT:pcp",
+            "PRT:be"
+          ]
+        },
+        {
+          "name": "The government and the police",
+          "actors": [
+            "PRT:government",
+            "PRT:ad",
+            "PRT:psp"
+          ]
+        }
+      ],
+      "about": "House prices have nearly tripled since 2015 and rose faster against incomes than anywhere else in the European Union. A new law speeds up evictions, and the tax rules call a rent of up to 2,300 euros moderate. Tents went up in the main squares of Porto and Lisbon in the autumn of 2026 and police took them down with batons, the last time in the night of 12 December. In a November poll most people said the measures would not work, and half said the police had used too much force.",
+      "regions": [
+        "Lisbon",
+        "Porto",
+        "Algarve",
+        "Setúbal"
+      ],
+      "since": 2015,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "Police cleared the camps in Porto and Lisbon; by early November 144 protesters and 14 officers had been hurt and 93 people arrested",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "About 100,000 people marched across the country on 14 November",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "Protests in 18 cities on 12 December; police cleared a new camp outside Lisbon’s town hall in the night",
+          "source": 3
+        }
+      ],
+      "triggers": [
+        "The first mass evictions under the new rental law",
+        "A death during a clearance",
+        "Prices that keep rising as the tents come down",
+        "A winter with families in the street"
+      ],
+      "restraints": [
+        "Tax cuts for building and 145,000 promised homes",
+        "A court ruling that protects the camps",
+        "Organisers who took the tents down themselves in late November",
+        "Three people in four live in a home that their household owns"
+      ],
+      "settlement": "Rents stop rising faster than wages, promised homes are handed over, and evictions go back to being rare.",
+      "rupture": "Evictions run into the thousands, squares stay occupied for months, and police and tenants fight over single buildings.",
+      "share": 0.15,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "protest": 0.55,
+            "campaign": 0.35,
+            "bargain": 0.1
+          },
+          "high": {
+            "protest": 0.7,
+            "campaign": 0.17,
+            "fight": 0.06,
+            "bargain": 0.07
+          },
+          "because": "The movement marched in March, camped from October and voted in open assemblies each night whether to stay; the government first received it on 24 November."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.42,
+            "campaign": 0.38,
+            "repress": 0.15,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.42,
+            "bargain": 0.3,
+            "campaign": 0.23,
+            "settle": 0.05
+          },
+          "because": "The cabinet lowered taxes on building and received one delegation, and its police cleared the squares again and again."
+        }
+      ],
+      "sources": [
+        3,
+        11,
+        10,
+        50,
+        65
+      ]
+    },
+    {
+      "id": "PRT:work",
+      "title": "The labour law: unions against government and employers",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The two union confederations",
+          "actors": [
+            "PRT:cgtp",
+            "PRT:ugt"
+          ]
+        },
+        {
+          "name": "The government, the employers and the parties that want a looser law",
+          "actors": [
+            "PRT:government",
+            "PRT:ad",
+            "PRT:il",
+            "PRT:cip"
+          ]
+        }
+      ],
+      "about": "The government says the labour code is among the most rigid in the OECD and holds back wages. The unions say its reform meant longer hours and jobs for life on short contracts. Two general strikes in six months stopped trains, schools and hospitals. The bill fell in June 2026 because Chega, which had asked for retirement at 65 in return, voted against it too. The prime minister promises another attempt.",
+      "regions": [
+        "Lisbon",
+        "Porto",
+        "Setúbal",
+        "Braga"
+      ],
+      "since": 2025,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2013,
+          "what": "The last joint general strike before 2025, during the years of the bailout",
+          "source": 4
+        },
+        {
+          "year": 2025,
+          "what": "Both confederations struck together on 11 December",
+          "source": 4
+        },
+        {
+          "year": 2026,
+          "what": "The CGTP struck alone on 3 June; parliament rejected the bill 130 to 100 sixteen days later",
+          "source": 4
+        }
+      ],
+      "triggers": [
+        "A new bill with the same clauses",
+        "A deal on the bill between PSD and Chega",
+        "A cut in future pensions",
+        "A slump that ends full employment"
+      ],
+      "restraints": [
+        "Unemployment below 6 percent",
+        "UGT, which prefers to negotiate",
+        "A parliament where the bill has no majority"
+      ],
+      "settlement": "A shorter reform signed by at least one confederation, with firing rules left alone and hours agreed by sector.",
+      "rupture": "A reform passed against both confederations, and strikes that stop ports, trains and hospitals for weeks.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.48,
+            "campaign": 0.27,
+            "protest": 0.23,
+            "settle": 0.02
+          },
+          "high": {
+            "protest": 0.62,
+            "campaign": 0.18,
+            "bargain": 0.2
+          },
+          "because": "They struck together in 2025; in 2026 one confederation struck and the other bargained, and both claimed the victory."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.4,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.42,
+            "campaign": 0.45,
+            "repress": 0.08,
+            "settle": 0.05
+          },
+          "because": "The government took over fifty amendments into account, dropped some clauses, lost the vote and said it would return."
+        }
+      ],
+      "sources": [
+        4,
+        2,
+        0,
+        31,
+        64
+      ]
+    },
+    {
+      "id": "PRT:cocaine",
+      "title": "Cocaine networks and the state",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Import networks and their local partners",
+          "actors": [
+            "PRT:cocaine"
+          ]
+        },
+        {
+          "name": "The police and the government",
+          "actors": [
+            "PRT:pj",
+            "PRT:psp",
+            "PRT:government"
+          ]
+        }
+      ],
+      "about": "Portugal is one of the main doors by which South American cocaine enters Europe, and laboratories that refine it have been found in the north. The Global Organized Crime Index scores the trade 6.5 out of 10, up half a point since 2023, though the country ranks only 103rd of 193 for organised crime overall. Two Brazilian prison gangs have settled in. In 2026 a tourist was hit by a stray bullet in a dealers’ fight in central Lisbon, and robbers whom police link to a Brazilian gang took hostages in a bank.",
+      "regions": [
+        "Lisbon",
+        "Porto",
+        "Setúbal",
+        "Algarve",
+        "Azores"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Primeiro Comando da Capital",
+          "iso3": "BRA",
+          "side": 0,
+          "how": "Brazilian gang that uses Portugal as a base for trafficking and money laundering",
+          "source": 17
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "Nine tonnes of cocaine were seized from a semi-submersible off the Azores",
+          "source": 2
+        },
+        {
+          "year": 2026,
+          "what": "Two armed men took hostages in a Lisbon bank",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "A killing of a police officer, prosecutor or port worker",
+        "Corruption uncovered in a port or a police force",
+        "Tighter controls in northern ports that push the trade south"
+      ],
+      "restraints": [
+        "A police force that specialises in organised crime and works with foreign services",
+        "Drug use has not been a crime since 2001, which leaves police free for the traders",
+        "Close work with Spain, Europol and Brazil"
+      ],
+      "settlement": "Containers are scanned as a rule, port staff are protected, and the routes move elsewhere.",
+      "rupture": "Gangs pay for a port, shootings become weekly in two or three cities, and judges need bodyguards.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.7,
+            "split": 0.12,
+            "arm": 0.1,
+            "fight": 0.08
+          },
+          "high": {
+            "bargain": 0.45,
+            "split": 0.15,
+            "arm": 0.2,
+            "fight": 0.2
+          },
+          "because": "The trade prefers bribes and silence; shots in the street have been few and mostly between dealers."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.6,
+            "campaign": 0.2,
+            "bargain": 0.2
+          },
+          "high": {
+            "repress": 0.75,
+            "campaign": 0.15,
+            "bargain": 0.1
+          },
+          "because": "Police answer with large seizures at sea, arrests carried out with foreign services and, in 2026, more than 100 million euros in frozen assets."
+        }
+      ],
+      "sources": [
+        17,
+        2,
+        59,
+        60
+      ]
+    },
+    {
+      "id": "PRT:islands",
+      "title": "The islands and Lisbon",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The two island governments",
+          "actors": [
+            "PRT:azores",
+            "PRT:madeira"
+          ]
+        },
+        {
+          "name": "The government in Lisbon",
+          "actors": [
+            "PRT:government"
+          ]
+        }
+      ],
+      "about": "The Azores and Madeira have governed themselves since 1976. They quarrel with Lisbon over money, flights, the sea around them and what the American base at Lajes brings in. A Madeiran party has a seat in parliament and says the 2027 budget has no answers for the islands. The Azores Liberation Front, violent in 1975, survives as a group that issues statements.",
+      "regions": [
+        "Azores",
+        "Madeira"
+      ],
+      "since": 1975,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1975,
+          "what": "Separatists of the Azores Liberation Front destroyed Communist offices in Ponta Delgada and Angra",
+          "source": 22
+        },
+        {
+          "year": 1976,
+          "what": "The new constitution gave both archipelagos their own parliament and government",
+          "source": 21
+        }
+      ],
+      "triggers": [
+        "Sale of the regional airline and loss of flights",
+        "Seabed mining licences given out by Lisbon",
+        "A cut in transfers during a debt crisis",
+        "The Americans leaving Lajes, or arriving in greater numbers"
+      ],
+      "restraints": [
+        "Own parliaments and governments",
+        "Large transfers from Lisbon and Brussels",
+        "The same parties on the islands and the mainland"
+      ],
+      "settlement": "A new finance law and shared management of the sea, with the islands’ consent required for mining.",
+      "rupture": "A regional parliament calls a vote on independence after Lisbon takes back money or powers.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.7,
+            "campaign": 0.29,
+            "protest": 0.01
+          },
+          "high": {
+            "campaign": 0.5,
+            "bargain": 0.38,
+            "protest": 0.12
+          },
+          "because": "The islands have dealt with Lisbon through statutes and finance laws since 1976; the violence of 1975 stopped once autonomy came."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.72,
+            "settle": 0.12,
+            "campaign": 0.16
+          },
+          "high": {
+            "bargain": 0.6,
+            "campaign": 0.25,
+            "settle": 0.1,
+            "repress": 0.05
+          },
+          "because": "Lisbon answered the separatists of 1975 with self-government, and has revised the statutes several times since."
+        }
+      ],
+      "sources": [
+        21,
+        22,
+        25,
+        43,
+        6,
+        1,
+        52,
+        53
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "ESP",
+      "about": "Three old files, none of them urgent: Olivenza, which Portugal claims by law; the waters around the Savage Islands, which Spain has called mere rocks; and the sharing of rivers in dry years. The two are close allies in everything else, and Spain is Portugal’s largest customer.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 23
+    },
+    {
+      "iso3": "RUS",
+      "about": "Russian submarines and other vessels pass along the Portuguese coast and are tracked by the armed forces. Lisbon worries about the undersea cables that cross its waters.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 49
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.6,
+    "coup": 0.55,
+    "autocracy": 1.05,
+    "growth": 1,
+    "because": "No region wants to leave, no party has an armed wing, and the last military body with political powers went in 1982. Protest is large and mostly peaceful, and voters rejected Chega’s candidate for president by two to one. Against that, V-Dem put the country on its watch list in 2026, the cabinet disputes what parliament can order, and the right has the seats to rewrite the constitution alone. Growth of about 2 percent and falling debt are balanced by rapid ageing and the end of European recovery money."
+  },
+  "economy": {
+    "engines": [
+      "Tourism: nearly 30 million foreign visitors and 11.8 percent of the economy in 2025",
+      "Cars, car parts and machinery for export, to Spain first and Germany second",
+      "Water, wind and sun, which supply about two thirds of the electricity used",
+      "Building, housing and services staffed largely by newcomers",
+      "New data centres and European funds"
+    ],
+    "weakSpots": [
+      "Homes priced beyond local wages",
+      "Almost one in four residents is 65 or older, and pensions are expected to shrink against wages",
+      "The European recovery money ends with 2026",
+      "Output per person about a fifth below the European average",
+      "Fires, storms and drought: one storm in January 2026 did 6 billion euros of damage"
+    ]
+  },
+  "threads": [
+    {
+      "id": "PRT:airport",
+      "title": "A new airport for Lisbon",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first flight landed at Lisbon’s new airport on the old firing range, and Portela closed",
+      "aside": "The site had been chosen a generation before. The board showed one delay that morning, and by local standards it was not worth mentioning.",
+      "earliest": 2034,
+      "latest": 2047,
+      "chance": 0.62,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The firing range at Alcochete was chosen in 2008, shelved in the crisis and chosen again in 2024. The government says it will open in 2034 and cost up to 9 billion euros.",
+      "sources": [
+        28
+      ]
+    },
+    {
+      "id": "PRT:fast-line",
+      "title": "Lisbon to Porto in an hour and a quarter",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "A train ran from Lisbon to Porto in seventy-five minutes",
+      "aside": "The two cities had never been so close, and each reported that the other had benefited more.",
+      "earliest": 2033,
+      "latest": 2046,
+      "chance": 0.7,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Work on the first stretch, from Porto to Oiã, began in October 2026. The government approved the second on 21 December and expects the whole line in 2033 or 2034.",
+      "sources": [
+        27,
+        2
+      ]
+    },
+    {
+      "id": "PRT:chega-premier",
+      "title": "Chega leads a government",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Chega supplied the prime minister for the first time",
+      "aside": "The party had promised to clear out the system. It began by asking for the organisation chart.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.27,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "Chega holds 59 seats and polls at about 26 percent, a little behind the Socialists. The PSD has refused it a coalition so far.",
+      "sources": [
+        7,
+        5,
+        0
+      ],
+      "power": {
+        "to": [
+          "PRT:chega"
+        ]
+      }
+    },
+    {
+      "id": "PRT:socialist-path",
+      "title": "The path to a socialist society",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Parliament struck “a path towards a socialist society” from the preamble of the constitution",
+      "aside": "A search of the records found no government since 1976 that had been seen walking on it.",
+      "earliest": 2027,
+      "latest": 2046,
+      "chance": 0.33,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "The constitution of 1976 still opens with that promise, and Chega has proposed to delete it. The parties of the right hold the two thirds of seats needed, and work on a revision is due to begin in January 2027. The prime minister wants the Socialists in it.",
+      "sources": [
+        20,
+        1,
+        62,
+        63,
+        66
+      ]
+    },
+    {
+      "id": "PRT:promised-homes",
+      "title": "A hundred and forty-five thousand homes",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The last of the 145,000 homes promised to the marchers was handed over",
+      "aside": "The key went to a man who had camped in the square as a student. He asked, out of habit, how long he could stay.",
+      "earliest": 2031,
+      "latest": 2045,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "today": "House prices rose almost 20 percent in the year to early 2026. After the marches of that autumn the government promised to build 145,000 homes.",
+      "sources": [
+        11,
+        3
+      ]
+    },
+    {
+      "id": "PRT:tap-sold",
+      "title": "All of TAP goes to Lufthansa",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Lufthansa bought the last state-owned shares of TAP",
+      "aside": "The airline had been nationalised twice and sold three times. Regular passengers had noticed the change of sandwich.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The government agreed in October 2026 to sell almost half of the airline to the German group, which has offered to buy the rest if the Socialists agree. TAP was nationalised in 1975, sold in 2015 and taken back in 2020.",
+      "sources": [
+        29,
+        30,
+        2
+      ]
+    },
+    {
+      "id": "PRT:barroso-lithium",
+      "title": "Lithium from Barroso",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The first lithium left the open mine at Barroso, in the hills of the north",
+      "aside": "The batteries were described as green. So, until then, was the hill.",
+      "earliest": 2029,
+      "latest": 2043,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The European Commission made the mine a strategic project in 2025. Villagers have opposed it for years, in an area the United Nations lists for its farming heritage. The company, Savannah, still has its final licence and its decision to invest ahead of it, and aims to start in late 2028.",
+      "sources": [
+        34,
+        54
+      ]
+    },
+    {
+      "id": "PRT:hospitals-let",
+      "title": "The public hospitals are let out",
+      "kind": "health",
+      "tone": "neutral",
+      "headline": "More than half of the public hospitals had passed to private operators",
+      "aside": "The new managers studied the waiting list and found that it, at least, had survived the transfer intact.",
+      "earliest": 2029,
+      "latest": 2047,
+      "chance": 0.14,
+      "needs": [],
+      "stops": [
+        "livingWell"
+      ],
+      "today": "A doctors’ union says the 2027 budget cuts health investment by a third, to 678 million euros, mostly because European recovery money ends, and leaves more room for private care. Four patients are alleged to have died for lack of care at Portimão in November 2026.",
+      "sources": [
+        26,
+        2
+      ]
+    },
+    {
+      "id": "PRT:sea-claim",
+      "title": "The sea becomes Portuguese",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The United Nations commission accepted Portugal’s claim to the seabed around its islands",
+      "aside": "The country was now nearly all water, as its poets had maintained for five hundred years.",
+      "earliest": 2030,
+      "latest": 2052,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Portugal asked for a wider continental shelf in 2009 and amended its file in 2017. Spain and Morocco have both written to the commission about it.",
+      "sources": [
+        35,
+        24
+      ]
+    },
+    {
+      "id": "PRT:lights-stay-on",
+      "title": "The night Portugal stayed lit",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The Iberian grid failed again, and Portugal kept its lights on by itself",
+      "aside": "Elvas could read by its own lamps, and could see that Badajoz could not.",
+      "earliest": 2030,
+      "latest": 2056,
+      "chance": 0.16,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "On 28 April 2025 a failure of the Iberian grid left mainland Portugal without power for about ten hours. Renewables met 68 percent of its electricity use that year.",
+      "sources": [
+        36,
+        42
+      ]
+    },
+    {
+      "id": "PRT:great-fire",
+      "title": "A summer without end in the interior",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Fires joined across the centre of the country, and dozens of villages were emptied for good",
+      "aside": "The forest plan had marked correctly where the fire would pass.",
+      "earliest": 2032,
+      "latest": 2064,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [],
+      "today": "Between 2014 and 2024 Portugal had on average the most fires and the largest burned area in the European Union. The fires of 2025 burned 278,000 hectares and killed at least four people. The national climate study expects more days of extreme fire danger.",
+      "sources": [
+        18,
+        33,
+        55
+      ]
+    },
+    {
+      "id": "PRT:regions",
+      "title": "The regions, second attempt",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Voters approved regional governments for the mainland",
+      "aside": "The first act of the North was to choose a seat for its assembly. It is recorded as the only act of the first term.",
+      "earliest": 2032,
+      "latest": 2062,
+      "chance": 0.25,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup",
+        "war"
+      ],
+      "today": "The mainland has no regional governments. Voters rejected them in 1998, with 63.5 percent against, and a new attempt needs another referendum.",
+      "sources": [
+        38
+      ]
+    },
+    {
+      "id": "PRT:lajes-left",
+      "title": "The Americans leave Lajes",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The United States handed back its last buildings at Lajes, in the Azores",
+      "aside": "Terceira was left with one of the longest runways in the Atlantic and a daily flight to Lisbon, weather permitting.",
+      "earliest": 2036,
+      "latest": 2068,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "American forces have used the base since 1943. They cut their numbers sharply after 2012, and used it to refuel aircraft for the war with Iran in 2026.",
+      "sources": [
+        25
+      ]
+    },
+    {
+      "id": "PRT:world-champions",
+      "title": "World champions",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Portugal won the men’s World Cup for the first time",
+      "aside": "Parliament declared a public holiday. It was the only vote of that legislature to be unanimous.",
+      "earliest": 2030,
+      "latest": 2062,
+      "chance": 0.36,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "prize": "winner of the football tournament",
+      "today": "Portugal has won a European Championship and two Nations Leagues, never the World Cup. Spain knocked it out in the round of 16 in 2026. It is a host in 2030.",
+      "sources": [
+        39,
+        40,
+        18
+      ]
+    },
+    {
+      "id": "PRT:half-pension",
+      "title": "A pension of half a wage",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The average new pension fell below half of the last wage",
+      "aside": "The forecast had been published early enough for everyone concerned to read it before retiring.",
+      "earliest": 2042,
+      "latest": 2066,
+      "chance": 0.42,
+      "needs": [
+        "ageing"
+      ],
+      "stops": [],
+      "today": "The European Commission expects a new pension to fall from 69 percent of the last wage in 2022 to 38.5 percent in 2050. The Bank of Portugal sees a gentler slope, from 71 percent of the average wage in 2025 to 60 in 2038, and will report on the system by the end of 2027.",
+      "sources": [
+        31
+      ]
+    },
+    {
+      "id": "PRT:river-treaty",
+      "title": "New rules for the shared rivers",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Portugal and Spain signed a new treaty on the water of the Tagus, the Douro and the Guadiana",
+      "aside": "It divided the rivers to the nearest litre. The dry years were referred to a committee.",
+      "earliest": 2034,
+      "latest": 2063,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The Albufeira Convention of 1998 shares out the rivers that cross the border. The national climate study expects less water in most Portuguese basins.",
+      "sources": [
+        23,
+        33
+      ]
+    },
+    {
+      "id": "PRT:serra-cheese",
+      "title": "The thistle changes the cheese",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The rules for Serra da Estrela cheese were rewritten because the thistle had changed",
+      "aside": "A committee tasted for four years before agreeing that something was different.",
+      "earliest": 2040,
+      "latest": 2070,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The cheese is curdled with thistle flower. Researchers in Porto report that heat alters the flower’s enzymes and makes the cheese softer and more bitter, though they call the result early.",
+      "sources": [
+        46
+      ]
+    },
+    {
+      "id": "PRT:president-from-amadora",
+      "title": "A president from the suburbs",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Voters chose a president whose parents had arrived in Portugal as immigrants",
+      "aside": "Asked during the campaign where she was really from, the winner had answered Amadora.",
+      "earliest": 2051,
+      "latest": 2087,
+      "chance": 0.33,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "Almost a quarter of the births of 2024 were to women born abroad. Foreign residents were 14 percent of the population in 2025.",
+      "sources": [
+        18
+      ]
+    },
+    {
+      "id": "PRT:last-bullfight",
+      "title": "The last bullfight",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The last Portuguese bullfight was held, before a half-empty ring",
+      "aside": "Parliament had once ordered public television to show them. That was when many viewers discovered the other channels.",
+      "earliest": 2048,
+      "latest": 2088,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "Public television stopped showing bullfights in 2021. In November 2026 parliament voted to make it show them again; LIVRE and the animal-rights party PAN protested.",
+      "sources": [
+        6,
+        56
+      ]
+    },
+    {
+      "id": "PRT:mirandese-silent",
+      "title": "The second language",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "The last villages where families spoke Mirandese at home had gone over to Portuguese",
+      "aside": "It had spelling rules, a law of its own and lessons in the school. The children had moved to Porto.",
+      "earliest": 2058,
+      "latest": 2090,
+      "chance": 0.42,
+      "needs": [],
+      "stops": [],
+      "today": "Mirandese has been recognised by law since 1999. A 2020 survey counted some 3,500 speakers, 1,500 of them regular, and a steep fall among the young.",
+      "sources": [
+        37
+      ]
+    },
+    {
+      "id": "PRT:missing-border",
+      "title": "The gap in the border",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Portugal and Spain drew the missing stretch of their border at Olivenza",
+      "aside": "Some twelve thousand people learned that they lived where they had always supposed.",
+      "earliest": 2058,
+      "latest": 2098,
+      "chance": 0.08,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The treaties of 1864 and 1926 left the line open at Olivenza, which Spain has held since 1801 and Portugal still claims by law.",
+      "sources": [
+        47,
+        23
+      ]
+    },
+    {
+      "id": "PRT:cork-harvest",
+      "title": "The cork oaks of the south",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The cork oaks of the Alentejo died back, and the great harvest was not repeated",
+      "aside": "The wine trade had foretold the end of the cork for a century, and had always blamed the screw cap.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.27,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Portugal supplies about half of the world’s cork. Drought and parasites already weaken cork oaks in parts of the country, and the national climate study expects less water and more extreme heat.",
+      "sources": [
+        45,
+        33,
+        57
+      ]
+    },
+    {
+      "id": "PRT:town-moves",
+      "title": "A town moves inland",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The first town on the west coast was moved inland, street by street",
+      "aside": "The state paid for the houses. The street names were moved at no cost.",
+      "earliest": 2064,
+      "latest": 2100,
+      "chance": 0.24,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [
+        "poor"
+      ],
+      "today": "The national climate study warns of erosion and flooding as the sea rises, and finds several municipalities where many homes and people are exposed. At Costa da Caparica, near Lisbon, the beaches have been eroding for years.",
+      "sources": [
+        33,
+        58
+      ]
+    },
+    {
+      "id": "PRT:alqueva-low",
+      "title": "The great lake empties",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Alqueva fell below its lowest outlet, and the site of the old village of Luz came out of the water",
+      "aside": "The dam had been discussed for four decades and had taken eight years to fill. It emptied in eleven.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.14,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The reservoir on the Guadiana covers 250 square kilometres and waters the south. The village of Luz was rebuilt elsewhere before the valley was flooded in 2002.",
+      "sources": [
+        41,
+        33
+      ]
+    },
+    {
+      "id": "PRT:carnation-centenary",
+      "title": "A hundred years of carnations",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Lisbon ran out of red carnations on the hundredth anniversary of the revolution",
+      "aside": "Every party laid a wreath, including two that had proposed moving the holiday to a Monday.",
+      "earliest": 2074,
+      "latest": 2074,
+      "chance": 0.85,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup",
+        "war"
+      ],
+      "today": "On 25 April 1974 officers overthrew the dictatorship. The day is a public holiday, and the constitution that followed turned fifty in 2026.",
+      "sources": [
+        18,
+        20,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Next Portuguese legislative election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Next_Portuguese_legislative_election",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2025 Portuguese legislative election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Portuguese_legislative_election",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "2026 in Portugal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Portugal",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "2026 Portuguese housing protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Portuguese_housing_protests",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "2026 Portuguese general strike",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Portuguese_general_strike",
+      "date": "2026-09-10"
+    },
+    {
+      "title": "Chega",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chega",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Proposta de Orçamento do Estado para 2027 aprovada em votação final global",
+      "publisher": "RTP",
+      "url": "https://www.rtp.pt/noticias/politica/proposta-de-orcamento-do-estado-para-2027-aprovada-em-votacao-final-global_e1781227",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Barómetro DN/Aximage. PS e Chega estão ombro a ombro na frente, mas só AD sobe",
+      "publisher": "Diário de Notícias",
+      "url": "https://www.dn.pt/pol%C3%ADtica/barmetro-dnaximage-ps-e-chega-esto-ombro-a-ombro-na-frente-mas-s-ad-sobe",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Montenegro insiste na recusa do IVA zero, garante que executa todo o Orçamento e admite duodécimos",
+      "publisher": "ECO",
+      "url": "https://eco.sapo.pt/2026/12/10/montenegro-insiste-na-recusa-do-iva-zero-garante-que-executa-todo-o-orcamento-e-admite-duodecimos",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Presidente diz já ter a decisão completamente tomada sobre OE2027. Vai anunciá-la até quarta-feira",
+      "publisher": "Diário de Notícias",
+      "url": "https://www.dn.pt/pol%C3%ADtica/presidente-diz-j-ter-a-deciso-completamente-tomada-sobre-oe2027-vai-anunci-la-at-quarta-feira",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Sondagem da Católica. Maioria diz que medidas do Governo não resolvem crise da habitação",
+      "publisher": "RTP",
+      "url": "https://www.rtp.pt/noticias/economia/sondagem-da-catolica-maioria-diz-que-medidas-do-governo-nao-resolvem-crise-da-habitacao_n1781143",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Tens of thousands march in latest Portugal housing protests",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/14/tens-of-thousands-march-in-latest-portugal-housing-protests",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "2026 Portuguese presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Portuguese_presidential_election",
+      "date": "2026-10-24"
+    },
+    {
+      "title": "Killing of Odair Moniz",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Killing_of_Odair_Moniz",
+      "date": "2026-10-31"
+    },
+    {
+      "title": "Reconquista (Portuguese nationalist group)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Reconquista_(Portuguese_nationalist_group)",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Portuguese nationality law",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Portuguese_nationality_law",
+      "date": "2026-11-22"
+    },
+    {
+      "title": "Economic forecast for Portugal",
+      "publisher": "European Commission",
+      "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages/portugal/economic-forecast-portugal_en",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Portugal: country profile, Global Organized Crime Index 2025",
+      "publisher": "Global Initiative Against Transnational Organized Crime",
+      "url": "https://ocindex.net/country/portugal",
+      "date": "2025"
+    },
+    {
+      "title": "Portugal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Portugal",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2025 Portuguese local elections",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Portuguese_local_elections",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Constitution of Portugal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Constitution_of_Portugal",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Political status of the Azores",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Political_status_of_the_Azores",
+      "date": "2026-08-16"
+    },
+    {
+      "title": "Azores Liberation Front",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Azores_Liberation_Front",
+      "date": "2026-07-02"
+    },
+    {
+      "title": "Portugal–Spain relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Portugal%E2%80%93Spain_relations",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Savage Islands",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Savage_Islands",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Lajes Field",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lajes_Field",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Sindicato vê Orçamento de subfinanciamento do SNS, mais espaço à privatização e sem medidas face à falta de médicos",
+      "publisher": "RTP",
+      "url": "https://www.rtp.pt/noticias/especiais/sindicato-ve-orcamento-de-subfinanciamento-do-sns-mais-espaco-a-privatizacao-e-sem-medidas-face-a-falta-de-medicos_e1781244",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Governo aprova relatório final do segundo troço da alta velocidade. “Obra pode avançar”",
+      "publisher": "ECO",
+      "url": "https://eco.sapo.pt/2026/12/21/governo-aprova-relatorio-final-do-segundo-troco-da-alta-velocidade-obra-pode-avancar",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Lisbon Luís de Camões Airport",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lisbon_Lu%C3%ADs_de_Cam%C3%B5es_Airport",
+      "date": "2026-07-07"
+    },
+    {
+      "title": "Há uma saída para a Lufthansa comprar 100% da TAP: a venda de 50,1% em duas fases",
+      "publisher": "ECO",
+      "url": "https://eco.sapo.pt/2026/12/17/ha-uma-saida-para-a-lufthansa-comprar-100-da-tap-a-venda-de-501-em-duas-fases",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "TAP Air Portugal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/TAP_Air_Portugal",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Banco de Portugal vai estudar sustentabilidade da Segurança Social até ao final de 2027",
+      "publisher": "ECO",
+      "url": "https://eco.sapo.pt/2026/12/21/banco-de-portugal-vai-estudar-sustentabilidade-da-seguranca-social-ate-ao-final-de-2027",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Banco de Portugal coloca rácio da dívida abaixo dos 80% do PIB já em 2027",
+      "publisher": "ECO",
+      "url": "https://eco.sapo.pt/2026/12/21/banco-de-portugal-coloca-racio-da-divida-abaixo-dos-80-do-pib-ja-em-2027",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Roteiro Nacional para a Adaptação 2100: conclusão do projeto",
+      "publisher": "Agência Portuguesa do Ambiente",
+      "url": "https://rna2100.apambiente.pt/noticia/roteiro-nacional-para-adaptacao-2100-conclusao-do-projeto",
+      "date": null
+    },
+    {
+      "title": "Barroso Lithium Project, Portugal",
+      "publisher": "Savannah Resources",
+      "url": "https://www.savannahresources.com/project/barroso-lithium-project-portugal/",
+      "date": null
+    },
+    {
+      "title": "Outer limits of the continental shelf beyond 200 nautical miles: submission by Portugal",
+      "publisher": "United Nations, Division for Ocean Affairs and the Law of the Sea",
+      "url": "https://www.un.org/Depts/los/clcs_new/submissions_files/submission_prt_44_2009.htm",
+      "date": null
+    },
+    {
+      "title": "2025 Iberian Peninsula blackout",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Iberian_Peninsula_blackout",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Mirandese language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mirandese_language",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "1998 Portuguese regionalisation referendum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1998_Portuguese_regionalisation_referendum",
+      "date": "2026-06-28"
+    },
+    {
+      "title": "2026 FIFA World Cup final",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2030 FIFA World Cup",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2030_FIFA_World_Cup",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Alqueva Dam",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alqueva_Dam",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Energy in Portugal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Energy_in_Portugal",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Four bidders compete for Azores Airlines",
+      "publisher": "The Portugal News",
+      "url": "https://www.theportugalnews.com/news/2026-12-22/four-bidders-compete-for-azores-airlines/1134851",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Portugal unveils new immigration plan",
+      "publisher": "The Portugal News",
+      "url": "https://www.theportugalnews.com/news/2026-12-18/portugal-unveils-new-immigration-plan/1133381",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Cork (material)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cork_(material)",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Estudo revela que alterações climáticas estão a mudar sabor do Queijo da Serra",
+      "publisher": "ECO",
+      "url": "https://eco.sapo.pt/2026/12/22/estudo-revela-que-alteracoes-climaticas-estao-a-mudar-sabor-do-queijo-da-serra",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Olivenza",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Olivenza",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Politics of Portugal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Politics_of_Portugal",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Montenegro sobrevoou costa durante duas horas para testemunhar “jogo do gato e do rato”",
+      "publisher": "ECO",
+      "url": "https://eco.sapo.pt/2026/12/22/montenegro-sobrevoou-costa-durante-duas-horas-para-testemunhar-jogo-do-gato-e-do-rato",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Acampada de Lisboa acusa Governo de “intransigência” e “prepotência”",
+      "publisher": "RTP",
+      "url": "https://www.rtp.pt/noticias/especiais/acampada-de-lisboa-acusa-governo-de-intransigencia-e-prepotencia_e1781317",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Maior crispação da oposição complica aprovação do OE2027. Sucessor de Marcelo vai ter papel central",
+      "publisher": "ECO",
+      "url": "https://eco.sapo.pt/2026/01/04/maior-crispacao-da-oposicao-complica-aprovacao-do-oe2027-sucessor-de-marcelo-vai-ter-papel-central/",
+      "date": "2026-01-04"
+    },
+    {
+      "title": "Next Madeiran regional election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Next_Madeiran_regional_election",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Next Azorean regional election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Next_Azorean_regional_election",
+      "date": "2026-11-07"
+    },
+    {
+      "title": "Covas do Barroso",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Covas_do_Barroso",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "2025 Portugal wildfires",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Portugal_wildfires",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Portuguese-style bullfighting",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Portuguese-style_bullfighting",
+      "date": "2026-08-19"
+    },
+    {
+      "title": "Quercus suber",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Quercus_suber",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Costa da Caparica",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Costa_da_Caparica",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Polícia Judiciária",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pol%C3%ADcia_Judici%C3%A1ria",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "Gabinete da PJ apreendeu e arrestou este ano bens no valor de mais de 100 milhões de euros",
+      "publisher": "ECO",
+      "url": "https://eco.sapo.pt/2026/12/22/gabinete-da-pj-apreendeu-e-arrestou-este-ano-bens-no-valor-de-mais-de-100-milhoes-de-euros/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "PSD e Chega acordam entrega de projetos de revisão constitucional até 30 de dezembro",
+      "publisher": "ECO",
+      "url": "https://eco.sapo.pt/2026/06/02/psd-e-chega-acordam-entrega-de-projetos-de-revisao-constitucional-ate-30-de-dezembro/",
+      "date": "2026-06-02"
+    },
+    {
+      "title": "O caminho imprevisível para a revisão constitucional",
+      "publisher": "Observador",
+      "url": "https://observador.pt/especiais/o-caminho-imprevisivel-para-a-revisao-constitucional/",
+      "date": "2026-10-04"
+    },
+    {
+      "title": "Chega faz aditamento ao projeto de revisão constitucional para garantir reforma aos 65 anos",
+      "publisher": "Diário de Notícias",
+      "url": "https://www.dn.pt/pol%C3%ADtica/chega-faz-aditamento-ao-projeto-de-reviso-constitucional-para-garantir-reforma-aos-65-anos",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Confederação Empresarial de Portugal",
+      "publisher": "Wikipedia",
+      "url": "https://pt.wikipedia.org/wiki/Confedera%C3%A7%C3%A3o_Empresarial_de_Portugal",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "List of countries by home ownership rate",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_home_ownership_rate",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Revisão constitucional de André Ventura pode só ficar concluída em 2027: Chega quer mudar 51 artigos e reduzir número de deputados",
+      "publisher": "Diário de Notícias",
+      "url": "https://www.dn.pt/pol%C3%ADtica/andr-ventura-aponta-reviso-constitucional-para-concluir-em-2027",
+      "date": "2026-05-07"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Summary: it said that each of the three big parties can stop the other two. None has a majority, and any two can outvote the third.",
+      "Polls: AD was given 21.3 percent, the lowest poll of the month; the range is 21 to 25. Chega was called level with the Socialists; it is about two points behind in the averages.",
+      "Budget: PS and Chega ended a tax cut for landlords and cut value-added tax on basic foods for three months. The file spoke of raising tax on higher rents.",
+      "Constitution: the revision was missing. Work is due to begin in January 2027 by agreement between PSD and Chega, and the prime minister has said that the Socialists will be his first partners. Added three articles and a trigger.",
+      "Citizenship: ten years is the general rule, and seven for people from the European Union and Portuguese-speaking countries.",
+      "Odair Moniz: added what the court found (defence by excessive means, no evidence of a knife) and that the officer may return to the force. Two restraints said the same thing, and one had no source; replaced.",
+      "Housing: added the protests of 12 December in 18 cities and the camp cleared that night. The title named owners, who had no actor on that side. Gave a source for home ownership.",
+      "Added four actors: the government of Madeira, the Left Bloc, the employers’ confederation CIP and the Judiciary Police, each on its side of a divide.",
+      "Azores: the PSD governs in a minority coalition; the airline sale covers at least 75 percent. The statutes were revised several times, not twice.",
+      "Spain: the objection over the Savage Islands is put in the past, as the source does. Spain is the first customer for exports and Germany the second, not most of them.",
+      "Lithium: the opposition of the villagers was missing; added, with the farming heritage of the area.",
+      "Hospitals: most of the fall in investment comes from the end of European recovery money, as the same union says. Pensions: added the gentler forecast of the Bank of Portugal.",
+      "Added the fires of 2025, the end of televised bullfights in 2021, the state of the cork oaks and the erosion at Costa da Caparica. Olivenza has nearly twelve thousand inhabitants, not eleven.",
+      "Lowered eleven chances, most of all private hospitals (0.25 to 0.14), a grid failure that spares Portugal (0.25 to 0.16) and a great fire (0.4 to 0.33). Chega leading a government goes from 0.32 to 0.27.",
+      "Rewrote the aside on the 145,000 homes."
+    ],
+    "unconfirmed": [
+      "The president had not announced his decision on the 2027 budget when the front pages were last read, before dawn on 23 December. The status needs a line once he does.",
+      "No article of December says whether projects for the constitutional revision were filed; the start in January 2027 is what Chega announced on 29 November.",
+      "Web search stopped working during this check, so 2026 was followed through Wikipedia, RTP, ECO, Observador and Diário de Notícias. News from the islands and from the suburbs may be missing.",
+      "The steps and dates of the Barroso mine come from the company’s own page.",
+      "Rung 3 for immigration and for cocaine and rung 2 for the suburbs are judgements: no source gives a level of violence for 2026. The shares, the playbooks and the chances are judgements too.",
+      "All 67 pages answered when opened one at a time, some only at the second or third try. The --links check opens many together and reported time-outs, on different pages at each run, and never a missing page."
+    ]
+  }
+}

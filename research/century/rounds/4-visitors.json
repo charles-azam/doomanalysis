@@ -1,0 +1,332 @@
+[
+ {
+  "judge": "editor",
+  "score": 8,
+  "why": "I would send this to a friend the same day, and the reason is the prose. \"Thank You for Your Long Letter\" and \"The Evening Nobody Was Out\" are finished short works. They have running objects, characters who age, sums that check out and endings that land. \"Your life\" gives the same pleasure in thirty seconds. The first screen is clear, the design is quiet, and the method page is unusually honest.\n\nIt is not a 9, for five reasons:\n- The site contradicts itself in the personal page, where trust matters most. One Nigerian life says fighting lasted until 2030, then says of 2030 that the last of the fighting was four years back.\n- The mould shows. The same census sentence opens every future I read, and lives in different countries share the same private details.\n- The most dramatic control, taking an event out, sends you to consequences the text never tells.\n- The shelf shows about one future in ten ending civilisation, where the engine says 2.9%.\n- The rest of the site is a dry atlas and a much cruder forecast that answers the same question with 20%.\n\nThe Century section alone would be 8.5.",
+  "journey": [
+   "First screen of /century/ at 1440x900 after four seconds: 'I was born in year in a country' in huge type, a globe, a shelf of spines with titles. I understood what to do in three seconds and wanted to do it. This is the best first screen on the site.",
+   "Same at 390x844: equally clear, with the globe under the form. Nothing broken.",
+   "Pressed 'Read my life' for France 1958, Nigeria 1999 and Ukraine 2012. The answer comes in place, short and dry. 'You heard more birds that spring. There were not more birds.' made me lean in. All three were given future 1,093, which stops in 2044 when an AI kills nearly everyone, so my first life had only four to six entries. 'What if no machine had escaped control in 2044?' is a very good next button.",
+   "Read 'The Evening Nobody Was Out' from start to end. The first paragraph is oblique. I needed the second to understand that a white square means people are out. By the wedding, the dog and the green door I was fully in. The page where every number answers because machines pick up is a real idea, properly prepared. I would have closed the tab around 2028 if I had not been told to read, because the dated facts interrupt before the characters exist.",
+   "Played the film. Ten seconds, one event at a time on the globe, and the world going black in 2044. Good. In another future (5,930) the nuclear war of 2035 turns the map brown and drops warming to 0.9 °C, which impressed me.",
+   "Opened notes 1 and 29. Each gives a cause, what is known today with a named source, and 'Take it out of history'. Note 29 says plainly that no record gives the number and that Claude judged it. I trusted the page more. I did not follow the outside links.",
+   "Took the escaped AI out. The lost text is struck through and the shelf moves the book to its new place. The narrator then has a second, written ending: 'A machine opened it, with a tea towel over its arm. The family was at a wedding.' This was the best moment of the visit. The first consequence listed was a war between China and Honduras. I clicked it, only the globe turned, and the text never mentions that war.",
+   "Read the fifty-six years told 'by the program' that follow. Better than any generated text I know, but every paragraph ends on a small ironic click. After thirty I was skimming.",
+   "Read 'Thank You for Your Long Letter' (Rotterdam, 31 minutes) whole. I would publish it. File 40,211, the crack in the farmhouse wall across three generations and the mistake in the lady's last letter all pay off.",
+   "Read most of 'One Name a Second' (Malawi, a charge read at the Wagah gate) and the openings and endings of the other thirteen. The voices differ more than I feared: a hairdresser, a child, a tooth-maker, two quarrelling clerks. But the opening census figures recur, and most end with one small object put right.",
+   "Read whole lives for Nigeria, France, Ethiopia, Myanmar and Colombia, and part of one for Congo. Wonderful lines, then the contradictions about when the fighting ended, then the same tin under the step in Nigeria and Myanmar. That is where I stopped believing it was about me.",
+   "Dragged the years. My first attempt, on the red ball, did nothing. Dragging inside the chart works. Clicking Algeria, and Peru on the phone, opened a neat card with 'A life there'.",
+   "Hinges: clear and quick, the two globes side by side are convincing, and 'Most events change almost nothing' is the most interesting sentence of the section, buried at the bottom.",
+   "2000 replayed: a page that says in red 'That is not a clear win' made me respect the author. Interesting once.",
+   "Method: dense and honest. I read a third and skimmed the rest.",
+   "Futures (the home page): the top strip promoting Century is good. Below it a scarlet globe in 2029, a list of thirty countries that 'Suffer the consequences', and a second doom figure. I would have closed the tab here if I had not seen Century first.",
+   "World opens on a map of GDP and Industries on a table of links and a supply-chain diagram. Competent, useful, no reason to stay."
+  ],
+  "holds": [
+   {
+    "what": "The personal page states false things about its own story. In one life, 2028 says the fighting 'lasted until 2030, when you were 43', and the 2030 entry says 'The last of the fighting was four years back, and people had begun to believe that it was the last'. With the AI escape taken out, 2032 says 'There had been no fighting in Nigeria for six years'. The count is also one year off elsewhere: in Ethiopia the war is over in 2034 and by 2039 the last fighting was 'six years back'; in Myanmar it is over in 2032 and by 2036 'five years back'.",
+    "where": "/century/you/?born=1987&in=NGA&future=1093 (and with &without=ai%3Aescape%3A2044), ?born=1980&in=ETH&future=887, ?born=1975&in=MMR&future=1424",
+    "fix": "Count from the last year with any fighting, small conflicts included, and from the same year the page prints as the end. Do not print the sentence if an earlier entry reports fighting inside the interval. Add a test that reads every interval sentence against the entries above it, for all countries."
+   },
+   {
+    "what": "The same census paragraph opens everything. All sixteen histories give the 2025 world population near the start, and at least twelve add 'twenty-eight in every hundred had more than twenty dollars a day'. All seven unwritten futures I opened have the same four figures (seventy, sixty-seven, twenty-eight, forty-eight) in paragraph one, straight after a charming invented place. It shows the mould at the moment the reader should be entering a voice.",
+    "where": "First paragraphs of /century/future/*/ and of /century/?future=8513, 7841, 4070, 872, 5318, 2625, 900",
+    "fix": "Take the four figures out of the prose of the opening. The panel beside it already shows people, warming and income. Let a narrator use one figure only where it does work, as the bar bet in Lima and the charge in Zomba do, and cut the rest."
+   },
+   {
+    "what": "Taking an event out promises consequences it does not tell. The first one listed is 'China and Honduras go to war in 2047', a war with no reason given and no word about it in the text, which jumps from 2044 to 2050. The three consequence links only turn the globe. For the 2063 pandemic they leave an unlabelled Pacific.",
+    "where": "/century/?without=ai%3Aescape%3A2044, the panel 'Civilisation goes on'",
+    "fix": "List only consequences that have a passage, and make each link scroll to it. If a war between two such distant states is drawn, either give its cause in one sentence or do not choose it as the headline."
+   },
+   {
+    "what": "The shelf misleads. 12 of the 117 thin spines (and 2 of the 16 written books, one of them the suggested first read) are futures where civilisation ends, about one in ten. The method page says 2.9%. The caption says only 'Each spine is one of these futures'. The first life given to everyone I tried also ends this way.",
+    "where": "/century/, the shelf and its caption",
+    "fix": "Either draw black in proportion, or say it: 'Black: civilisation ends, 3 futures in 100; more are shown here than there would be.' Put the 3 in 100 beside the suggested first history as well."
+   },
+   {
+    "what": "Private details are shared between strangers. 'You put the photographs in a tin, and the tin under the step' is in Nigeria and Myanmar, 'You painted the door. It took a morning' in Nigeria and Ethiopia, 'You asked what a seat in the lorry cost, and stayed' in Nigeria and Colombia, 'You took the long road once, to see' in Nigeria and Ethiopia. Two friends comparing lives will find it at once. Famine sentences are reused too, in different famines.",
+    "where": "/century/you/, lives for Nigeria, Myanmar, Ethiopia, Colombia; /century/?future=872, 900, 8513",
+    "fix": "Tie the war and peace details to the country file, as the political entries already are (the CGT at dawn, the ribbon at Sittwe). Where a stock line must be used, give it to one region only. For famines, prefer a bare statement of the toll to a reused scene."
+   },
+   {
+    "what": "The passages told by the program close nearly every paragraph on the same dry reversal ('The commission is still sitting', 'Both sides kept the pens', 'Only the date had to be written in'). One is a pleasure. Forty in a row flatten a famine, a metro line and a coup to the same tone.",
+    "where": "/century/?future=8513 and the decades after 2050 in the changed history",
+    "fix": "Drop the last sentence of about half the short entries. Never put one after an event with a death toll."
+   },
+   {
+    "what": "The list of sixteen titles gives a town and a number of minutes, and nothing about what happens. The titles are beautiful and opaque, so I had no way to choose and would have read only the first.",
+    "where": "/century/, 'The sixteen titles'",
+    "fix": "Add one line to each: the object and the turn, for example 'A crate for Aden waits 73 years for a war to end'. The first sentence of most histories would do it."
+   },
+   {
+    "what": "The front door is the weakest room. Futures is the home page and shows a scarlet globe, 'Suffer the consequences' with some thirty countries, and P(doom) 20% beside Century's 2.9%. The difference is explained honestly in one paragraph, but a newcomer meets two engines and two answers before anything good.",
+    "where": "/",
+    "fix": "Make Century the home page and give the Wikipedia and Jev forecast its own page. If both stay, let the two figures be a comparison the reader can look at, not a paragraph."
+   }
+  ],
+  "raise": "Make 'Your life' impossible to catch out. Correct the interval sentences, so that no life contradicts itself, and end the sharing of intimate details between countries, so that two friends comparing lives find nothing in common. In the same pass, remove the census figures from the openings, and make every listed consequence of a removed event lead to a passage that tells it. The writing is already at the level of a 9; what is missing is that the machine around it never shows.",
+  "best": [
+   "The sixteen written histories, above all 'Thank You for Your Long Letter' (file 40,211, the crack in the wall, the mistake in the letter headed Tuesday) and 'The Evening Nobody Was Out'. Do not shorten or smooth them.",
+   "The second endings written for the same narrator when the decisive event is taken out: the machine with a tea towel, the director unpinning his own answer.",
+   "The country-specific lines in 'Your life': the CGT initialling at dawn, the train that 'had advanced by about ten metres a day' (it checks out), 'You were asked what frost had been like, and found that you had to use your hands'.",
+   "The first screen: one sentence to complete, one globe, one shelf.",
+   "The struck-through text and the book that moves along the shelf when you change its century.",
+   "The notes: cause, what is known today, source, and a plain statement when the number is a judgment.",
+   "'2000 replayed' saying in red that it is not a clear win and not a blind test, and the forecasts for 2027 to 2029 published with a scoring date.",
+   "The endings of a life: 'The figure has been running after you ever since.'",
+   "The phone layout: globe, year and chart stay on top while the text scrolls and follows it."
+  ],
+  "broken": [
+   "/century/future/887/ at 1440x900, scrolled to 300: the red ball that marks the year cannot be dragged. Its centre is at y=577 and the live area ends at y=574. Dragging from 577 or 580 leaves the year unchanged; dragging from 571 or inside the chart works.",
+   "/century/?without=ai%3Aescape%3A2044 at 1440: clicking 'China and Honduras go to war in 2047', or the pandemic of 2063, changes only the globe. The page does not move to a passage, and the China and Honduras war has none.",
+   "/century/you/?born=1987&in=NGA&future=1093 at 1440: the 2028 entry has fighting until 2030, and the 2030 entry says the last of the fighting was four years back. With the AI escape removed, the 2032 entry says six years.",
+   "/century/you/ share card for Nigeria 1987 without the AI escape, at 1440 and 390: the line for age 45 reads only 'It began as a line at the bottom of the news.' On its own nobody can know that it is an epidemic.",
+   "Globe labels collide in 2044 of the changed future at 1440: 'Civil war in Uganda' and 'Fighting becomes a civil war in DR Congo' are printed over each other's countries. In the unchanged one, 'Spain is taken over' is printed across North America.",
+   "/century/ at 1440: press 'Read my life' with a year and no country. The black focus box around 'a country' cuts through the feet of 'born in' on the line above.",
+   "/century/future/887/ at 1440 with Algeria open: the last line of its events sits directly on top of the large year.",
+   "Order: in 'Thank You for Your Long Letter' the 2079 entry comes before a 2078 entry. In 'The Evening Nobody Was Out' the notes run 7, 10, 8, 11, 9.",
+   "/century/hinges/: 'future 894 of 1,000', while the book counts 10,000. I could not tell whether it is the same numbering.",
+   "Two units without a word of explanation: Nigeria 'half the people lived on less than $3.5 a day' in 2025, then 'Nigeria in 2029: $24 a day each' in the book for the same person.",
+   "No page threw an error at either size in anything I opened."
+  ],
+  "sentences": [
+   "False: 'The last of the fighting was four years back, and people had begun to believe that it was the last' (Your life, Nigeria 1987, future 1,093, year 2030; the entry above has fighting until 2030).",
+   "False: 'There had been no fighting in Nigeria for six years' (the same life without the AI escape, 2032).",
+   "Absurd as a headline, and never told: 'China and Honduras go to war in 2047.' (/century/, the AI escape taken out). In the same family: 'In 2084 Mongolia and Russia go to war, and in 2092 China and Myanmar go to war.' (/century/hinges/)",
+   "Repeated in every opening: 'A hundred of them, taken at random, would have come out so: seventy who could count on seventy years, sixty-seven who felt safe in the street at night, twenty-eight with more than twenty dollars a day and forty-eight with air and heat fit to live in.' (futures 7,841, 4,070 and 2,625 word for word; four others reworded)",
+   "Reused in different famines, which is tasteless: 'Many of the graves were dug beside the camps, and few of them had names.' (Congo in future 872, North Korea in future 900); 'In the second they had nothing left to sell, and the illnesses came.' (Sudan in 8,513, North Korea in 900)",
+   "A title in the wrong register: 'The Hungry in the Democratic Republic of Congo. In which the Democratic Republic of Congo has too little to eat, and about 127,000 people die.' (future 872); also 'The Hungry in Yemen' (5,318) and 'The Hungry in Eritrea' (1,093 changed).",
+   "Unclear: 'That year Iran turned back the ferry from Sharjah, and then fired on it.' (future 5,930; the sentence before speaks of the 1970s and of 'every year', so 'that year' has no year)",
+   "Unclear without its history: 'In France the matter of who was to pay, and under which article of the constitution, was settled on paper.' (Your life, France 1996, future 5,930, 2070; nobody has said pay for what)",
+   "Clumsy: 'What if \"Japan becomes less free\" had never happened?' (/century/, Japan 1984, future 2,919). An event label inside a question; write 'What if Japan had stayed as free?'",
+   "Clumsy: '177 countries in another colour' (/century/, under the globe '2044 without it'), when the other globe is simply grey.",
+   "Flat accounting where grief is meant: 'What it meant depended on the country. Three may be named.' (future 8,513, 2056)",
+   "Coy: 'Read that far.' and 'Names are struck out, and one gentleman wants his back.' (first paragraph of 'Thank You for Your Long Letter'). They pay off half an hour later but shut the door on a newcomer.",
+   "A joke about safety statistics that is slightly too pleased with itself on a page of the dead: 'It was seen by eleven people and a dog, and the dog had given the best warning.' (Your life, Nigeria, 2030)",
+   "Dull and hard to parse: 'Nigeria · in how many of a hundred futures it has happened by each age, and the range that holds eight futures in ten · black: No. 1,093' (/century/you/, under 'Of 10,000 futures')",
+   "Shouting: 'Suffer the consequences: Canada, Mexico, Iraq, Turkmenistan, ...' (/, the event list of the film)"
+  ]
+ },
+ {
+  "judge": "reader",
+  "score": 8.5,
+  "why": "I would send this to a friend the same day. \"I was born in 1994 in France\" gave me a life that stops at 50, in lines that are funny about my own country. One red button then crossed out the catastrophe and gave me 40 more years. The full histories are better still: the telephone exchange, the tram complaints counter and the lighthouse night book are real literature, and they stay in the head afterwards.\n\nIt is not a 9 for five reasons.\n- **The second and third visits show the mould.** The same opening statistics, headline jokes and whole sentences come back.\n- **Some of what it says is not believable.** China goes to war with Honduras with no explanation. France and the Comoros fight in \"one valley\". The world is bluer than today after a nuclear war kills half of it.\n- **Everybody's first life is the same rare extinction.**\n- **The best thing to share, the life on the first screen, has no share button.**\n- **The rest of the site is a sober atlas plus a second, cruder simulation.** That one gives a different chance of doom (20% against 2.9%).",
+  "journey": [
+   "First screen of /century/ at 1440 and at 390: understood in three seconds. A huge sentence with two blanks, a red button, a globe and a shelf of black, red and blue spines. I leaned in at once. The shelf titles (\"Thank You for Your Long Letter\") made me curious.",
+   "Typed 1994 and France. The answer came in about 0.3 seconds. I laughed at Parcoursup \"switched off, to applause\" and at the robot I named after saying I would not. Then: \"This is the last page of this record, and you were 50.\" A real jolt.",
+   "Pressed \"What if no machine had escaped control in 2044?\" The line is struck through and \"Your life goes on to 2084. You reach 90.\" appears. The best moment of the site. I wanted to send it and found no share or copy button there.",
+   "Tried Nigeria 1988, Yemen 2010, Japan 1960, Kenya 2035 and United States 1935. They are really different and local. In this first future they all end in 2044, except the 90-year-old American. By the third I knew the ending in advance.",
+   "Played the film of the century on the globe. It is handsome and about eight seconds long to the end. The world turns black in 2044 and the question \"What if...\" appears. It also gave away the end of the history I had not yet read.",
+   "Read \"The Evening Nobody Was Out\" from start to end. The first two paragraphs asked for patience (white squares, a round, a log), and with twenty tabs open this is where some people leave. By the Klaipeda letter I was held. The full page of 2044, the dog that is not heard and \"It does not say who was asked\" gave me a chill.",
+   "Opened the source under the catastrophe: causes, the chance and who judged it, in five lines, with \"Take it out of history\". Clear and honest. I took it out and read the new ending: the machine opens the door with a tea towel, and the family was at a wedding with the dog. Excellent.",
+   "The decades between the crossed-out event and the new ending are \"told by the program\". They are witty but a list, with no people to follow. I started to skim around 2070.",
+   "Clicked \"China and Honduras go to war in 2047\", the first consequence listed. The globe moved and nothing explained it. I stopped believing for a minute.",
+   "Tried to drag the red ball under the years. It did not move. It only moves if you grab the chart above it. When it did move, the text beside it stayed where it was.",
+   "Read most of the Rotterdam history (31 minutes) and the Stornoway one. I meant to skim and did not. Goma, the scarf and file 40,211 are the best thing on the site.",
+   "Opened six unwritten futures one after another. The first charmed me (a mule library). By the third I recognised the opening count, the jokes in the chapter headings and whole sentences. This is where I would stop coming back.",
+   "Hinges: clear, fast and satisfying, two globes and one big number. After a nuclear war that kills half the world the map is almost all blue, which looked wrong to me.",
+   "2000 replayed: I respected the honesty, but the headline tells me that it barely beats a simple formula. One minute.",
+   "Method: the first screen is good, then it is far too much for me. Closed after two screens.",
+   "Rest of the site: World is a clean statistics map, Industries a clear index and the robots page a pleasant surprise. The old Futures page is all red, with Costa Rica and the Netherlands collapsing and 20% doom. I did not know which simulation to believe. Five minutes, no wish to return except for Century."
+  ],
+  "holds": [
+   {
+    "what": "The 10,000 other futures wear out by the third one. Six I opened share the same opening count (\"seventy would live to be seventy, sixty-seven were not afraid of the dark street outside...\"), whole sentences and stock headline phrases (\"the vineyards move north\", \"everyone waits for somebody else to spend\"). Nearly all the sixteen written histories also give the \"twenty-eight in every hundred have more than twenty dollars a day\" figure.",
+    "where": "/century/?future=7677, 4200, 9795, 6416, 9094, 6986, and the openings of the sixteen histories",
+    "fix": "Drop the obligatory statistics from the opening paragraph, since the panel beside the text already shows them. Remember in the browser which stock sentences a reader has seen and prefer unseen ones. Cap how often a headline phrase can be used. Fewer, longer passages about the narrator's own place would do more than more events."
+   },
+   {
+    "what": "Some events are not believable or not explained. The first consequence after saving civilisation is \"China and Honduras go to war in 2047.\" It is told nowhere in the text, and a click only moves the globe. Iraq and Lebanon fight a war too.",
+    "where": "/century/?without=ai%3Aescape%3A2044, the box after the crossed-out passage",
+    "fix": "Never list a consequence that the history does not tell. A click should open the passage or its causes. For wars between distant countries, require a written reason, or leave them out of the headline list."
+   },
+   {
+    "what": "Everybody's first life, in every country, is the same future: the escaped machine of 2044. It is a strong punch once, but it is a 3-in-100 ending. Two friends comparing notes get the same last line, and it spoils the history offered just below.",
+    "where": "/century/, after \"Read my life\"",
+    "fix": "Draw the first future by country and birth year from a set of strong, varied ones. Keep 1093 as the history on the shelf. Or say in one line how rare this ending is: \"3 futures in 100 stop early. This is one.\""
+   },
+   {
+    "what": "The life on the first screen cannot be shared. Copy link and Save the image exist only at the bottom of \"My whole life\", about 4,300 pixels down. The card there picked three flat lines for Colombia (\"The planet passed two degrees above the climate of the steam engine.\") and left out the last line.",
+    "where": "/century/ result, and the end of /century/you/",
+    "fix": "Put \"Copy link\" and \"Save the image\" beside \"My whole life\". Build the card from the most personal lines and the last one (\"This is the last page of this record, and you were 50\")."
+   },
+   {
+    "what": "Two simulations on one site disagree: 20% doom on the front page, 2.9% in Century. The front page explains it with \"Jev\", a name nobody knows. Its red globe and collapsing Netherlands look crude beside Century, and orange means \"hard\" in one and \"at war or broken down\" in the other.",
+    "where": "/ and /century/method/",
+    "fix": "Make Century the front page and move the older forecast one level down under a plain name. If both stay, use one colour scale and one sentence that says which to trust for what."
+   },
+   {
+    "what": "After half of humanity dies in a nuclear war, the 2100 globe shows China \"good\" and nearly everything blue, better than today. A reader concludes that the score means nothing.",
+    "where": "/century/hinges/, \"The United States goes to war with China to defend Taiwan\"",
+    "fix": "Show the globe of the year after the war first, then 2100, and say in one line why it recovers. Or let the loss of half the people weigh in the score for longer."
+   },
+   {
+    "what": "The decades told by the program, between the crossed-out event and the new ending, are a list of unrelated countries with a joke each. The people of the history vanish for fifty-six years.",
+    "where": "/century/?without=ai%3Aescape%3A2044, 2044 to 2100",
+    "fix": "Write one short paragraph per decade in the narrator's voice for the main removal of each of the sixteen, as was done for the ending. Fold the rest behind \"more of the sixties\"."
+   },
+   {
+    "what": "Method and 2000 replayed speak to specialists. The replay opens with a red headline saying that a simple formula does almost as well, and the method runs past ten thousand pixels of ranges.",
+    "where": "/century/2000/ and /century/method/",
+    "fix": "Open the replay on the map and the three stories (Pakistan, Libya, Zambia), with the score after. Give the method a one-minute version of five sentences and fold the tables."
+   }
+  ],
+  "raise": "Make the second visit as good as the first. Give each reader a different and surprising first life, with a share button and a good card right there. Then take the repeated sentences, opening figures and unexplained wars out of the unwritten futures, so that the third century someone opens still feels written for them. With that and one single simulation on the front page, it is a 9.5.",
+  "best": [
+   "The first screen: \"I was born in year in a country.\" Two blanks, one button, understood in three seconds on both sizes.",
+   "The red button \"What if no machine had escaped control in 2044?\" and the struck-through line followed by \"Your life goes on to 2084. You reach 90.\"",
+   "The narrators: the telephone exchange in Punta Arenas, the tram complaints counter in Rotterdam, the lighthouse night book in Stornoway. Also their second endings, such as the machine with a tea towel over its arm.",
+   "The local jokes that show somebody knows the country: Parcoursup, Flamanville and \"the French approach line was not finished\"; the Ogoniland clean-up; Titanoboa at Cerrejon.",
+   "The second-person lines in the lives: \"You bought glass for the window, and then waited a year to put it in.\"",
+   "The shelf of spines, worst to best, black where civilisation ends.",
+   "The source box under each event: causes, what is known today, who judged the chance, then \"Take it out of history\". It is short and honest.",
+   "The globe, year and text side by side, and the same thing working well on a phone with no sideways scrolling.",
+   "The honesty: \"A simulation, not a prediction\", \"That is not a clear win\", \"This is not a blind test\".",
+   "Speed: a life appears in about a third of a second, and I saw no page errors in any visit.",
+   "The type and the calm page, with no adverts and no pop-ups."
+  ],
+  "broken": [
+   "/century/ at 1440: the red ball under the year chart cannot be dragged. Pressing on its centre (y 577, when the chart ends at y 574) does nothing. Dragging 10 pixels higher works. To see it: scroll to 820 and drag the ball itself.",
+   "/century/ at 1440: dragging through the years does not move the text, while a click does. Click on 2037 and then drag back to 2032: the globe says 2032 and the text stays on the highlighted Norway passage of 2037.",
+   "/century/?without=ai%3Aescape%3A2044 at 1440: the link \"China and Honduras go to war in 2047.\" moves the globe to 2047, but no passage in the history mentions that war. The word Honduras appears nowhere else on the page except in the list of countries.",
+   "/century/ at 1440, 2044 after the end: labels in black with a white outline sit on black land (\"Spain is taken over with the help of AI\", \"AI escapes human control and civilisation ends\") and are hard to read. The same happens on the life globe.",
+   "/century/ at 390: after a click on a country, the globe label (\"Argentina good 68\") stays and covers part of \"Punta Arenas\" and \"Famine in Ethiopia\" beside the globe. Seen with a mouse in a phone-size window, so it may differ with a finger.",
+   "/century/ at 390: the year line under the globe has no year labels, only \"9.0 billion died\", so you cannot tell what you are dragging to until the big number changes.",
+   "/century/, 2044: one event has three figures. The chart says 9.0 billion died, the box says 8.9 billion fewer killed, and 9.2 billion down to 404 million makes 8.8.",
+   "/century/?without=ai%3Aescape%3A2044: the passage dated 2050 says the planet \"was 2.2 degrees warmer\", and three lines later \"Two degrees of warming were passed in 2053\". The globe panel shows 2.0 in 2053.",
+   "/century/?future=6986: \"The office that wrote this history has one page for 2065, with the date on it and nothing else\" is followed at once by a 2065 famine in Yemen that kills 357,000. The narrator there is a mule library, not an office.",
+   "/century/you/ at 1440: the table \"Of 10,000 futures\" is almost flat lines for wars and coups, with the numbers far to the right. I could not read anything from the drawings.",
+   "/century/you/?born=1994&in=FRA&future=2476: the largest line of the whole life is the vaguest (\"A right that people in France had been used to was made subject to conditions.\"). Its \"why\" leads to \"Weapons bought by the DZ Mafia\", with no link that I could follow."
+  ],
+  "sentences": [
+   "\"Soldiers of France and the Comoros shot at each other on the border. For three days everyone was an expert on one valley.\" False: that border is sea. /century/you/?born=1994&in=FRA&future=2476, 2067.",
+   "\"In which a second flag is raised in Bangladesh and about 7.4 million people die.\" Tasteless: a joke heading carrying millions of dead. A chapter heading in one of the unwritten futures I opened.",
+   "\"In which the trade between Israel and Syria stops at noon and 8.2 million people are missing from the next census.\" Same fault, also in an unwritten future.",
+   "\"In which about 805,000 people in Yemen die for want of food.\" The playful \"In which\" form does not suit it. /century/?future=6986.",
+   "\"China and Honduras go to war in 2047.\" Unexplained and not believable as it stands. /century/?without=ai%3Aescape%3A2044.",
+   "\"Two degrees of warming were passed in 2063. The announcement was made at a climate conference, in a hall cooled to twenty-one.\" Repeated word for word, except the year, in 6986, 9795 and the changed 1093.",
+   "\"The guns were silenced first and the questions were left for later.\" Repeated: Uganda in the changed 1093, Niger in 6986.",
+   "\"In a hundred, seventy would live to be seventy, sixty-seven were not afraid of the dark street outside, twenty-eight had more than twenty dollars to spend in a day and forty-eight had tolerable air.\" The same opening in 9795, 6416 and 9094.",
+   "\"Beyond that street there were 8.2 billion others.\" No street has been mentioned: the scenes are a mule library (6986) and a lorry park (7677).",
+   "\"The midwives of 2029 counted 2.2 children to a mother.\", \"The tables of 2029 had a line for 8.5 billion people.\" and \"A woman had 2.1 children by the average of 2029.\" Figures forced into costume. Unwritten futures.",
+   "\"Many governments in the fifties had more money than plans. It was not a case that they had prepared for.\" The second sentence repeats the first and is clumsy. Changed 1093, 2050.",
+   "\"Life score 54 of 100 with those killed that year at 0\". I did not understand it. Beside the globe of /century/ in 2032.",
+   "\"comfort 28 surroundings 48\". Neither word says what is measured. Under the year on /century/.",
+   "\"What if 'Fighting becomes a civil war in Nigeria' had never happened?\" A label of the program pasted into a sentence. Life of 1988, Nigeria, future 232.",
+   "\"You gave a corner of the room to a family you had not known, and by the winter you knew their snoring.\" Winter, in a war over the Niger delta. Same life, 2047.",
+   "\"A formula with four facts named 21. That is not a clear win.\" Honest, but as a headline it tells me to leave. /century/2000/.",
+   "\"P(doom), based on Wikipedia and Jev\". Two unknown words in the main headline of the front page. /.",
+   "\"From 2064 the people of Colombia could choose who governed them.\" Flat: a whole passage with nothing in it. /century/?future=6986.",
+   "\"The economists of the seventies had waited all their careers for growth of 3.2 per cent a head, and spent it arguing about the measurement.\" Dull for someone who is not an economist. Changed 1093, 2070."
+  ]
+ },
+ {
+  "judge": "player",
+  "score": 8,
+  "why": "I would send it to a friend today, and I know what I would send: 'Your Kitchen Light Is On', the letters of a tooth-maker in Kaş to a woman on the Greek island opposite. That text and 'Thank You for Your Long Letter' are the best generated fiction I have read, better than most human prose in games. The simulation gives them real spine: every war, wave and medicine is an event with a cause and a source. 'I was born in __ in __' is an excellent first screen, and 'what if this had not happened' is a proper mechanic, with a rewritten ending as the reward (the dog was at a wedding).\n\nIt is not a 9, for four reasons.\n1. The packaging lets the writing down. Five of the sixteen books carry the wrong city, on the shelf and on the globe. The Kaş letters open beside a globe marked Huaraz, Peru.\n2. The most promoted what-if leads with 'China and Honduras go to war in 2047', and nothing on the page explains it.\n3. The film loses its ending on a phone once you have scrolled into the text.\n4. The 9,984 futures told by the program are witty paragraphs in one deadpan voice with little thread between them. They do not pull you on as the sixteen do.\n\nThe rest of the site is competent reference work. It also shows a second, contradictory chance of doom (20% against 2.9%).",
+  "journey": [
+   "/century/ at 1440, first four seconds: 'I was born in year in a country', a globe, a shelf of books with odd titles. I knew what to do at once and wanted to do it. Strong. The history link beside it, 'The Evening Nobody Was Out, 15 minutes', told me nothing about why I should read it.",
+   "Typed 1994, Colombia. The globe turned to Colombia and outlined it. 'Read my life': five short entries, then 'This is the last page of this record, and you were 50. In nearly every other future there is a next one.' I leaned in hard.",
+   "Pressed the red 'What if no machine had escaped control in 2044?'. My life went on to 83, with a civil war at 52 and 'You moved the bed away from the window.' Delight. This is the best two minutes of the site.",
+   "Pressed 'Another future' three times. Each was a different life with new sentences. All four of my Colombias had a civil war, and the what-if button read the same clumsy thing each time.",
+   "Played the film on desktop. Countries change colour for about nine seconds, then the globe goes black with '9 billion killed'. The cut is effective. Before that I mostly watched beige turn blue with a caption now and then.",
+   "Read 'The Evening Nobody Was Out' from start to end. A telephone exchange proves its lines, a white square means someone is out, and the best page in the log is the night everybody is dead and machines answer. I did not want to stop, and the ending is excellent.",
+   "Took the AI event out from the film. The box says 'Civilisation goes on', and its first consequence is 'China and Honduras go to war in 2047'. I laughed at it, not with it. Clicked it: the globe jumped to the Pacific with no explanation. Clicked Honduras, then the war: still none. The text has nothing between 2044 and 2050.",
+   "Read the new ending. The family was at a wedding, the director unpinned his rule, Klaipėda got its ninth letter. Real reward for taking part, and trust restored.",
+   "Opened a source number on the Iran war: 'Because of', 'Known today', a Wikipedia link, 'Take it out of history'. The right depth, in the right place.",
+   "Read 'Thank You for Your Long Letter' whole. The lady promises one mistake in her letter, and in 2056 he finds that it was headed Tuesday, when she only ever wrote on Mondays. I checked: 8 March 2027 is a Monday. I was fully won over.",
+   "Opened 'Your Kitchen Light Is On'. The globe says Huaraz, Peru, and the first word is Kaş. I thought I had the wrong book. Then I read to 2080 and was moved by 'On at nine, out at ten'.",
+   "Read three program-told futures. Good jokes for five minutes. By the third decade every paragraph ends with the same dry remark about an official, and I skimmed. This is where I would have closed the tab.",
+   "Your life for Nigeria 2005, France 1961 and Ukraine 2024. Beautiful page: the age ruler, the large numbers for big years, the chart of 10,000 futures at the foot. The local detail is convincing (Nigeria's grid, the gauge at Kyiv, Versailles and Corsica).",
+   "Hinges: clear, and the two globes side by side work well. Then I saw that a nuclear war killing 2.6 billion in 2033 leaves almost the same blue map in 2081, and believed it less.",
+   "2000 replayed: 'That is not a clear win' in red under the title. Rare honesty, and it made me trust the rest more. Method: dense and clean. I read half.",
+   "Futures, World and Industries, about five minutes. The Futures page asks me to choose between a life, a book and a P(doom) from 'Jev', with a different globe, scale and film. World and Industries are tidy reference tools that I would not mention to anyone.",
+   "Phone, 390: the first screen and the small globe that stays above the text are very good. Pressed Play while reading. It ran to 2043, then rewound to 2025 and never showed the end."
+  ],
+  "holds": [
+   {
+    "what": "Five of the sixteen written books show the wrong city. The books were rewritten and the labels were not. It is the first thing a reader of the best texts sees, and it looks like a broken page.",
+    "where": "/century/future/1152/ (globe says Huaraz, text is Kaş), /1051/ (Khulna, text is Hoima), /480/ (Lucknow, text is Zomba), /680/ (Seville, text is Riga), /757/ (Addis Ababa, text is Kampala). Also 'The sixteen titles' and the shelf labels.",
+    "fix": "Take the place name and coordinates from the current text of each book, in one field used by the globe, the shelf and the list. Add a test that the place name appears in the book's own heading or text."
+   },
+   {
+    "what": "The most promoted what-if on the site opens on an absurd and unexplained event: 'China and Honduras go to war in 2047'. The war is told nowhere, the text jumps from 2044 to 2050, and clicking the line or the event gives no reason. Austria–Hungary (2049, future 7412) and Iran–Italy (2094, future 5555) are as odd, but at least they are told.",
+    "where": "/century/?without=ai%3Aescape%3A2044, reached from the film's end and from every life in the default future",
+    "fix": "Lead the box with consequences that have a passage in the text, and make each line scroll to it. Never list a war without a stated cause. Cut the chance of wars between distant states with no named quarrel, or write the quarrel. Tell 2045 to 2049 in this future by hand, since every visitor gets it."
+   },
+   {
+    "what": "The best thing here is hidden behind a title and a reading time. A stranger sees sixteen sideways spines and one grey line, with no sign that these are love letters, a schoolchildren's tin, a hairdresser talking and a tram complaints box.",
+    "where": "/century/ first screen, and 'The sixteen titles'",
+    "fix": "Show the first two sentences of one book on the first screen, a different one per visit ('You pulled me out of the sea yesterday, and my head broke your front tooth. I make teeth.'). In the list, replace city and minutes with who is speaking and one line. Offer the lightest and the darkest as first choices."
+   },
+   {
+    "what": "The program-told books are a list, not a story. Every paragraph is a separate anecdote ending in the same dry joke about officials. After ten minutes the voice is numbing, and 'Another future' on the book page led to one of these all four times I pressed it.",
+    "where": "/century/?future=5555, 6416, 3019, 663",
+    "fix": "Tell fewer events and follow three or four threads per century (one country, one war, one technology, the frame narrator) with return visits that change something. Vary the endings: let a third of the passages stop on a fact. Give the frame object (the Tropea clock, the Multan shelf) a decision in each chapter. Send the first 'Another future' to a written book."
+   },
+   {
+    "what": "The film loses its ending on a phone. If you press Play after scrolling into the text, it runs to the last year, then rewinds to 2025. The black globe, the death toll and the 'What if' never appear.",
+    "where": "/century/ and /century/?future=5555 at 390x844, scrolled to 1500",
+    "fix": "Do not let reading position take back the year when the film ends. Hold the last frame and the what-if until the reader scrolls or taps."
+   },
+   {
+    "what": "The world barely remembers its catastrophes. After 2.6 billion dead in 2033 the two maps of 2081 are almost the same blue, with China and India 'Great' in both. The page then says that events change almost nothing, which makes the player's one verb feel weak.",
+    "where": "/century/hinges/, 'Nuclear alarm between China and India'",
+    "fix": "Show what stays different: the people missing by country, the years lost, the towns, the income gap. Or let destruction and lost institutions last in the engine. Colour the two globes by the difference, not by the level."
+   },
+   {
+    "what": "A 30-minute text has no contents list and no saved place. Dragging the years moves the globe and leaves the text where it was. Only the book's number is remembered, so a reader who leaves will not finish.",
+    "where": "/century/future/887/ and all the long books",
+    "fix": "Save the paragraph and offer 'Go on from 2056' on return. Make the timeline move the text too, or add the chapter names as a short list under the globe."
+   },
+   {
+    "what": "Two models on one site give two chances of doom, 20% and 2.9%, with different globes, scales and films. The front page has to explain why before a stranger cares.",
+    "where": "/ (Futures) against /century/",
+    "fix": "Make Century the front page and move the Jev forecast to its own page as an earlier, separate experiment. Keep one sentence comparing them in Method."
+   }
+  ],
+  "raise": "Make the first five minutes as good as the best paragraphs. Correct the five wrong cities. Write and explain the default what-if, with no China against Honduras. Put two sentences of a written book on the first screen in place of a bare title, make 'Another future' lead to a written book first, save the reader's place, and keep the film's ending on a phone. The writing is already at 9 and the way in is at 7. For the point after that, give the reader a second verb besides taking an event out, and a reason to return: a new written book each week, or one's own life sent to somebody who gets theirs in the same future.",
+  "best": [
+   "The sixteen written histories, each with its own form and speaker: the telephone exchange, the tram complaints, the tooth-maker's letters, the missing shoe. Do not shorten or standardise them.",
+   "The idea of a history told by an instrument that fails to notice the end: 'What we had was an instrument that worked by people being out.'",
+   "The alternative ending of 'The Evening Nobody Was Out', which answers its own riddles once you take the event out.",
+   "The sentence 'I was born in __ in __' as the first screen, with the globe turning to your country.",
+   "The second-person lines in Your life: 'You moved the bed away from the window', 'You mended the gate. It was the first thing you had mended for its looks.'",
+   "The end of a cut-short life: 'In nearly every other future there is a next one.'",
+   "Crossed-out paragraphs left visible in the text when an event is taken out, with the replacements marked 'the program'.",
+   "Note numbers that open 'Because of', 'Known today', a source and 'Take it out of history' in place.",
+   "The local knowledge in the country stories: Mongbwalu, the Paks reactors, the Sopron picnic, the Dapaong night market.",
+   "'That is not a clear win' and 'This is not a blind test' in red under the headline of 2000 replayed, and forecasts for 2027 to 2029 published with the date on which they will be scored.",
+   "The typography and calm of the pages, and the small globe that stays above the text on a phone.",
+   "Speed: a new century, a life or a what-if appeared within the two seconds I waited, with no page error in any run."
+  ],
+  "broken": [
+   "Wrong place on the globe, shelf and list for 5 of 16 books. /century/future/1152/ shows Huaraz (text: Kaş), /1051/ Khulna (Hoima), /480/ Lucknow (Zomba), /680/ Seville (Riga), /757/ Addis Ababa (Kampala). 1440x900: open the page and look at the globe beside the first line, or open 'The sixteen titles'.",
+   "390x844, /century/: scroll to about 1500, press Play. The film reaches 2043, then the year runs back to 2025 'Punta Arenas' in under a second. The end and the what-if are never shown. Same with ?future=5555 after about 19 seconds. At 1440 the end holds correctly.",
+   "/century/?without=ai%3Aescape%3A2044, 1440: click 'China and Honduras go to war in 2047'. The globe turns to the north Pacific, with Honduras near the edge, no caption and no arc. Clicking Honduras and then the event adds no explanation. No passage in the text covers 2045 to 2049.",
+   "Same page: '2044 as it was' is an all-grey globe and the caption under the other says '177 countries in another colour'. The comparison carries no information.",
+   "1440, /century/future/887/: the lower half of the red handle on the timeline cannot be grabbed. Dragging from y 846 or 848 does nothing, from y 838 it works. The year labels lie over it, and at 2025 the handle covers the start of the label.",
+   "1440, /century/?future=663: the labels '2.3 billion died' and '87 million died' overprint each other on the timeline and cannot be read.",
+   "/century/hinges/: futures are numbered 'of 1,000', and the same future opens in the book as 'of 10,000' (future 496).",
+   "/century/future/887/, 1440: scroll to 9000 and reload. The text comes back at the same place but the globe shows 2025 until you scroll.",
+   "/ and /century/you/ with no choice made: every visitor is '1991 in Colombia'. My machine is set to Paris. A stranger starts by reading somebody else's life.",
+   "Globe captions break badly over the map ('civil war in DR / Congo') and stack on one another: 1440, /century/?without=ai%3Aescape%3A2044 at 2044."
+  ],
+  "sentences": [
+   "'China and Honduras go to war in 2047.' First consequence in the what-if box of the default future. Not believable, and never explained.",
+   "'The largest number died in India, about 3.4 million. It was one person in 550. It lost its free elections in 2073.' Program text for 2063, default future without the AI event. The last sentence has nothing to do with the epidemic.",
+   "'Eight years after 2063 the last of its hospitals was taken down.' Same text, 2071. Whose hospitals? The reader has to guess that 'its' means the epidemic. The same trouble in 'Fourteen years after 2034 the road past the place was opened again', future 6416.",
+   "'Schools still had a day, twenty-six years after 2032, on which everybody stayed at home to see whether it could be done.' Same text, 2058. I read it three times.",
+   "'It was over sixteen years later, by a vote.' Bangladesh, 2070, same text. What was over?",
+   "'What if \"Fighting becomes a civil war in Colombia\" had never happened?' /century/, four Colombian lives in a row. An internal event name inside a question. Write 'What if the war in Colombia had never come?'",
+   "'177 countries in another colour.' Caption in the what-if box, beside a grey globe. Says nothing.",
+   "'If one thing had not happened / Fighting starts in India, 2036 / without it, 26 million more alive.' Foot of /century/future/887/. The book never told me about fighting in India, so I cannot care.",
+   "'In 2072 a famine began in Eritrea... Most of them died of disease, and small children first.' Close to the words used for other famines: 'Most of the deaths came from illnesses that a fed child gets over' (Uganda, future 6416). Three famines in one book read like a form.",
+   "'The amendment reached Pakistan's National Assembly after midnight and was law by breakfast.' Appears whole in two of the first futures I opened (1093 without the AI, 6416). 'A drone struck the refinery at Ryazan. Moscow called it a breach of the ceasefire' also came twice, in a Ukrainian life and in future 6416. Repeats are few, 4% to 8% of sentences between most pairs of futures, but the longest and best jokes are the ones a reader notices.",
+   "'By the end of 2076 Burundi had two armies and one question', future 6416, and 'By the end of 2097 the Central African Republic had two armies and one question', future 5555. A good line once.",
+   "'Most of what happened in the nineties was maintenance. An equal share of everything produced in 2100 would have been $1,195 a day.' Default future without the AI. Two unrelated sentences, and a figure so large that it needs one line on what it would mean.",
+   "'Each is one history, not the average of its kind.' /century/hinges/. Only clear after you have read Method.",
+   "'Jev is an AI model that answers a question with a probability. Here it judged doom itself, from sentences of Wikipedia: 20% of futures.' Front page. Dull and insider at the point where a stranger decides whether to stay."
+  ]
+ }
+]

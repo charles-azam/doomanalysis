@@ -1,0 +1,2167 @@
+{
+ "iso3": "VEN",
+ "name": "Venezuela",
+ "asOf": "2026-12-23",
+ "summary": "Venezuela ends 2026 with its former president in a New York jail, his deputy in the palace and Washington holding the oil account. The ruling party of 27 years still has the assembly, the governors and the police; the opposition has the polls, its leader back in Caracas and no election date. Prisoners are coming home, though UN investigators warn that the machinery that jailed them is intact. Two earthquakes in June killed at least 6,500 people, and many thousands are still missing. In October a drone strike that Caracas has not acknowledged hit the Colombian guerrillas it had sheltered for twenty years, and analysts doubt that the army could win the war this might begin.",
+ "government": {
+  "system": "Presidential republic under the constitution of 1999, run since January 2026 by an unelected interim president under United States supervision; no election has been called, Washington’s road map points to 2027 and the interior minister has mentioned 2028",
+  "since": 1999,
+  "lastElection": 2024,
+  "nextElection": 2027,
+  "everyYears": 6,
+  "rules": "VEN:psuv"
+ },
+ "blocs": [
+  {
+   "actor": "VEN:vente",
+   "share": 0.535,
+   "year": 2026,
+   "source": 2
+  },
+  {
+   "actor": "VEN:psuv",
+   "share": 0.177,
+   "year": 2026,
+   "source": 2
+  }
+ ],
+ "actors": [
+  {
+   "id": "VEN:presidency",
+   "name": "Interim presidency at Miraflores",
+   "short": "Interim presidency",
+   "kind": "institution",
+   "base": "The part of chavismo that chose to work with Washington, and the managers and business people who deal with it; the supreme court ordered it into being and the National Assembly, led by the president’s brother, swore it in",
+   "aim": "Stay in office through an economic recovery, sign oil and mining contracts, and settle the timing and the terms of any election",
+   "status": "Delcy Rodríguez has been acting president since 5 January 2026, two days after US forces captured Nicolás Maduro. She promises elections but gives no date and says she does not know whether she would stand; 17.7% would vote for her in a poll of late November.",
+   "since": 2026,
+   "weight": 8,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    0,
+    8,
+    2,
+    70
+   ]
+  },
+  {
+   "id": "VEN:psuv",
+   "name": "United Socialist Party of Venezuela",
+   "short": "PSUV",
+   "kind": "party",
+   "base": "Public employees, communal councils and voters loyal to Hugo Chávez, with a machine in every municipality",
+   "aim": "Keep the assembly, the governors and the courts, and survive a counted election",
+   "status": "Holds 256 of 285 Assembly seats with its allies and 23 of 24 states, from a vote in 2025 that most of the opposition boycotted. Its secretary-general is the interior minister; its red is giving way to blue and yellow.",
+   "since": 2007,
+   "weight": 7,
+   "arms": 0,
+   "size": {
+    "value": 256,
+    "unit": "seats in the National Assembly, with its allies",
+    "year": 2025,
+    "source": 3
+   },
+   "sources": [
+    3,
+    4,
+    1,
+    73
+   ]
+  },
+  {
+   "id": "VEN:interior",
+   "name": "Interior ministry, police and intelligence services",
+   "short": "Interior ministry",
+   "kind": "institution",
+   "base": "The old guard of chavismo inside the police, the intelligence agencies and the party apparatus",
+   "aim": "Keep control of the street and guarantees against prosecution at home and abroad",
+   "status": "Minister Diosdado Cabello is accused of drug trafficking by the United States, which offers 25 million dollars for his capture and still sends officials to meet him. Foro Penal counted 319 political prisoners on 20 December 2026, after the pardons, and 11,400 people under court restrictions.",
+   "since": null,
+   "weight": 7,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    1,
+    68,
+    6,
+    5
+   ]
+  },
+  {
+   "id": "VEN:fanb",
+   "name": "National Bolivarian Armed Forces",
+   "short": "Armed forces (FANB)",
+   "kind": "army",
+   "base": "Officers of the army, navy, air force and National Guard, some of whom profit from mining and smuggling, according to InSight Crime",
+   "aim": "Keep its budget, its businesses and its immunity while learning to work with the force that bombed it",
+   "status": "Lost dozens of soldiers on 3 January 2026. Most of its command and its minister of eleven years were replaced; Gustavo González López, a former intelligence chief, runs the ministry. Analysts say US officers now train and advise its units.",
+   "since": 1810,
+   "weight": 7,
+   "arms": 4,
+   "size": {
+    "value": 109000,
+    "unit": "active personnel",
+    "year": 2020,
+    "source": 7
+   },
+   "sources": [
+    8,
+    1,
+    9,
+    7
+   ]
+  },
+  {
+   "id": "VEN:colectivos",
+   "name": "Colectivos of the 23 de Enero and other districts",
+   "short": "Colectivos",
+   "kind": "armed group",
+   "base": "Armed groups loyal to chavismo that run parts of the poor districts of Caracas and other cities and call themselves defenders of the revolution",
+   "aim": "Keep their territory, their food and property businesses and a protector in government",
+   "status": "They manned roadblocks in January 2026, and the leader of one of the oldest said Maduro had been betrayed. Estimated at 5,000 to 7,000 people in 2019; InSight Crime places them closest to the interior minister.",
+   "since": null,
+   "weight": 4,
+   "arms": 2,
+   "size": {
+    "value": 7000,
+    "unit": "members, upper estimate",
+    "year": 2019,
+    "source": 10
+   },
+   "sources": [
+    11,
+    10
+   ]
+  },
+  {
+   "id": "VEN:vente",
+   "name": "Vente Venezuela and the ConVzla campaign",
+   "short": "Vente Venezuela",
+   "kind": "party",
+   "base": "Voters who want chavismo out, with volunteer networks in every state and among emigrants",
+   "aim": "A presidential election in 2027, an energy sector run by private companies under independent regulators, and the end of chavista control of the courts",
+   "status": "Led by María Corina Machado, Nobel laureate, who came back on 25 October 2026 after ten months away. She leads every poll, with 53.5% in late November, but is still barred from office, her party is not registered and it has no seat at the talks.",
+   "since": 2012,
+   "weight": 8,
+   "arms": 0,
+   "size": {
+    "value": 150000,
+    "unit": "members, by its own count",
+    "year": 2026,
+    "source": 12
+   },
+   "sources": [
+    2,
+    12,
+    17,
+    14,
+    71
+   ]
+  },
+  {
+   "id": "VEN:platform",
+   "name": "Democratic Unitary Platform and the 2015 Assembly’s delegation",
+   "short": "Unitary Platform",
+   "kind": "party",
+   "base": "The older opposition parties, among them Justice First, Popular Will and Democratic Action",
+   "aim": "A new supreme court, a new electoral council and the return of parties taken over by court order",
+   "status": "Has negotiated with the government since August 2026 through a delegation led by Dinorah Figuera. The fifth round, on 16 December, ended with the new judges and the electoral council still pending.",
+   "since": 2021,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    15,
+    16,
+    17,
+    69
+   ]
+  },
+  {
+   "id": "VEN:unt",
+   "name": "Un Nuevo Tiempo and Union and Change",
+   "short": "UNT–UNICA",
+   "kind": "party",
+   "base": "Moderate opposition voters, strongest in Zulia, who prefer a seat in parliament to a boycott",
+   "aim": "Change through elections and talks, and a presidency with fewer powers",
+   "status": "Took part in the vote of 2025 with Henrique Capriles and won 11 Assembly seats, while María Corina Machado called that vote a farce.",
+   "since": 1999,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 11,
+    "unit": "seats in the National Assembly",
+    "year": 2025,
+    "source": 3
+   },
+   "sources": [
+    18,
+    3
+   ]
+  },
+  {
+   "id": "VEN:united-states",
+   "name": "United States government in Venezuela",
+   "short": "United States",
+   "kind": "foreign force",
+   "base": "The White House, the State Department, the Treasury and Southern Command",
+   "aim": "Oil and minerals, no hostile power in the country, the ELN broken and, last in its sequence, an election",
+   "status": "Captured the president in January 2026, holds the account into which oil is paid, is reported to vet senior appointments and is negotiating a longer military presence. Its road map is new judges, a new electoral council, then a vote.",
+   "since": 2026,
+   "weight": 9,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    8,
+    19,
+    20,
+    1,
+    16
+   ]
+  },
+  {
+   "id": "VEN:eln",
+   "name": "National Liberation Army (ELN), Venezuelan fronts",
+   "short": "ELN",
+   "kind": "armed group",
+   "base": "A Colombian guerrilla that has recruited thousands of Venezuelans and governs villages, mines and crossings from Apure to Bolívar",
+   "aim": "Keep its rear base, its cocaine routes and its share of the gold and coltan",
+   "status": "Sheltered for two decades, then bombed in Apure on 30 October 2026, with 19 to 45 dead according to the source and no statement from Caracas. Indigenous leaders say it is pushing deeper into Amazonas.",
+   "since": 1964,
+   "weight": 4,
+   "arms": 3,
+   "size": {
+    "value": 6300,
+    "unit": "members in both countries, unarmed support included, upper estimate",
+    "year": 2026,
+    "source": 21
+   },
+   "sources": [
+    1,
+    22,
+    21
+   ]
+  },
+  {
+   "id": "VEN:marquetalia",
+   "name": "Second Marquetalia and other FARC dissidents",
+   "short": "FARC dissidents",
+   "kind": "armed group",
+   "base": "Fighters who left or never accepted the Colombian accord of 2016, settled in Amazonas, Bolívar and Apure",
+   "aim": "Hold river routes and mines, and take ground if the ELN weakens",
+   "status": "Local reporters described clashes with the ELN in Amazonas in 2026. In 2021 another dissident front fought the Venezuelan army for weeks in Apure, until the ELN took it on.",
+   "since": 2019,
+   "weight": 2,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    1,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "VEN:sindicatos",
+   "name": "Tren de Aragua and the mining syndicates of Bolívar",
+   "short": "Mining syndicates",
+   "kind": "criminal group",
+   "base": "Gangs born in the prisons and the mines, which tax diggers, shops and transport around the gold pits",
+   "aim": "Go on collecting from the mines, with or without a uniformed partner",
+   "status": "The leader of Tren de Aragua was killed in a strike by US and Venezuelan forces in June 2026 and the Las Claritas syndicate was driven out. Residents say soldiers now do the collecting.",
+   "since": 2014,
+   "weight": 3,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    1,
+    24,
+    14
+   ]
+  },
+  {
+   "id": "VEN:pemon",
+   "name": "Pemón captaincies and Indigenous councils of the south",
+   "short": "Pemón captaincies",
+   "kind": "community organisation",
+   "base": "Elected captains of Pemón villages in the Gran Sabana and Canaima, with other Indigenous organisations of Bolívar and Amazonas",
+   "aim": "Land titles, a say over mining, and armed outsiders gone",
+   "status": "Some villages have organised against mining gangs since 2015, and others clashed with the army in 2019. An Indigenous leader in Amazonas says the army now oversees pits the guerrillas have left.",
+   "since": null,
+   "weight": 2,
+   "arms": 0.5,
+   "size": null,
+   "sources": [
+    25,
+    1
+   ]
+  },
+  {
+   "id": "VEN:unions",
+   "name": "Venezuelan Teachers’ Federation and public-sector unions",
+   "short": "Teachers and unions",
+   "kind": "union or business",
+   "base": "Teachers, nurses, pensioners and the iron and steel workers of Guayana",
+   "aim": "A minimum wage in dollars that buys food, collective contracts and the release of detained unionists",
+   "status": "The minimum wage has been 130 bolívars since March 2022, about 14 US cents; the state adds bonuses, 240 dollars a month for workers and 70 for pensioners. On 24 November 2026 people on a wage march to Miraflores were hurt and robbed by police officers, and five striking iron workers said they had been seized and beaten.",
+   "since": null,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "VEN:pdvsa",
+   "name": "Petróleos de Venezuela (PDVSA)",
+   "short": "PDVSA",
+   "kind": "institution",
+   "base": "The state, its only owner, and the workers of its fields, refineries and terminals",
+   "aim": "Pump more with other people’s money, and keep a hand on fields the law now lets private companies run",
+   "status": "Owes 116.3 billion dollars, more than the central government. A law of January 2026 opened its fields to private operators and more than 90 oil and gas contracts followed; output rose from 924,000 barrels a day in January to 1.25 million in November.",
+   "since": 1976,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 1250000,
+    "unit": "barrels a day pumped in Venezuela, November",
+    "year": 2026,
+    "source": 63
+   },
+   "sources": [
+    47,
+    39,
+    63,
+    72
+   ]
+  },
+  {
+   "id": "VEN:fedecamaras",
+   "name": "Fedecámaras",
+   "short": "Fedecámaras",
+   "kind": "union or business",
+   "base": "The main federation of private employers",
+   "aim": "Legal certainty, credit, the return of seized companies and no new shock",
+   "status": "Its former president headed the government of two days that followed the ousting of Hugo Chávez in April 2002; in December 2026 its leaders were guests in parliament when the government presented its plan.",
+   "since": 1944,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    30,
+    13
+   ]
+  },
+  {
+   "id": "VEN:bishops",
+   "name": "Catholic bishops of Venezuela",
+   "short": "Catholic bishops",
+   "kind": "religious body",
+   "base": "The Catholic hierarchy, its parishes, schools and relief network",
+   "aim": "Free elections, the release of prisoners, relief for the poor and an end to sanctions",
+   "status": "Government supporters called the bishop of Guanare a traitor during a mass on 5 December 2026, before the opposition’s leader and the governor, and the two camps scuffled. The church helped to organise relief after the earthquakes.",
+   "since": null,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    31,
+    32,
+    28
+   ]
+  },
+  {
+   "id": "VEN:rights",
+   "name": "Foro Penal, Provea and prisoners’ families",
+   "short": "Rights groups",
+   "kind": "community organisation",
+   "base": "Lawyers, volunteers and relatives of people detained for political reasons since 2002",
+   "aim": "Every prisoner out, the abusers tried and the intelligence services reformed",
+   "status": "Foro Penal, whose figures the Organization of American States certifies, counted 319 political prisoners on 20 December 2026. The Hague unsealed two warrants against counter-intelligence officials that week, five months after Venezuela gave notice that it was leaving the court.",
+   "since": 2002,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    33,
+    68,
+    34,
+    14,
+    5
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "VEN:who-governs",
+   "title": "The interim government against the opposition it kept waiting",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Interim presidency, PSUV and interior ministry",
+     "actors": [
+      "VEN:presidency",
+      "VEN:psuv",
+      "VEN:interior"
+     ]
+    },
+    {
+     "name": "Vente Venezuela and the Unitary Platform",
+     "actors": [
+      "VEN:vente",
+      "VEN:platform"
+     ]
+    }
+   ],
+   "about": "The opposition published tally sheets showing it won the presidency in 2024; the electoral council declared the ruling party the winner. The president was removed by a foreign raid in January 2026, not by that vote, and his deputy took over; the newspaper TalCual holds that the time the constitution allows an interim ran out in July. Many political prisoners have been released and parties hold rallies again, but no election has a date, the new judges may not be named before January, and the opposition’s most popular party has no seat at the talks.",
+   "regions": [
+    "Caracas",
+    "Miranda",
+    "Zulia",
+    "Carabobo",
+    "Lara",
+    "Portuguesa"
+   ],
+   "since": 1999,
+   "rung": 2,
+   "trend": "easing",
+   "backers": [
+    {
+     "who": "United States",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Recognised the interim government in March 2026 and unlocks its oil income, while asking it for an election",
+     "source": 8
+    },
+    {
+     "who": "Government of Colombia",
+     "iso3": "COL",
+     "side": 1,
+     "how": "Helped the opposition leader to return across the border in October 2026, according to a security analyst",
+     "source": 9
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2024,
+     "what": "Protests after the disputed presidential vote: 25 people killed by mid-August and 1,659 of those detained counted as political prisoners by Foro Penal",
+     "source": 35
+    },
+    {
+     "year": 2002,
+     "what": "The president was ousted for 47 hours by officers and business leaders after 19 people were killed around a march, then restored by loyal troops and crowds",
+     "source": 36
+    },
+    {
+     "year": 2026,
+     "what": "An amnesty law passed in February covered more than 8,600 people, according to the government; rights groups said many were left out",
+     "source": 37
+    }
+   ],
+   "triggers": [
+    "A new electoral council seen as rigged",
+    "Another year without an election date",
+    "The arrest or killing of an opposition leader",
+    "A close or disputed count"
+   ],
+   "restraints": [
+    "Washington can cut the government’s income",
+    "Eight million emigrants and a tired population",
+    "Both sides expect to gain from the oil recovery",
+    "Memory of prison and exile"
+   ],
+   "settlement": "New judges and a new electoral council accepted by both sides, a dated election with observers and emigrants voting, and legal guarantees for those who leave power.",
+   "rupture": "The vote is postponed again or falsified, the crowds return to the motorways and the police fire on them, with the barracks undecided.",
+   "share": 0.27,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.45,
+      "campaign": 0.3,
+      "repress": 0.2,
+      "settle": 0.05
+     },
+     "high": {
+      "repress": 0.58,
+      "bargain": 0.27,
+      "campaign": 0.08,
+      "arm": 0.07
+     },
+     "because": "It detained more than 1,600 people after the vote of 2024, and freed or pardoned many of them under US pressure in 2026."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.3,
+      "protest": 0.12,
+      "split": 0.08
+     },
+     "high": {
+      "protest": 0.52,
+      "campaign": 0.23,
+      "bargain": 0.13,
+      "split": 0.12
+     },
+     "because": "It organised a primary, tally sheets and marches rather than arms, though its best-known leader backed sanctions and foreign force against the last president; it split over the boycott of 2025."
+    }
+   ],
+   "sources": [
+    35,
+    2,
+    16,
+    5,
+    6,
+    13,
+    69,
+    67,
+    70,
+    71,
+    3
+   ]
+  },
+  {
+   "id": "VEN:inside-chavismo",
+   "title": "Inside chavismo: Miraflores, the interior ministry and the barracks",
+   "kind": "military",
+   "sides": [
+    {
+     "name": "The interim presidency",
+     "actors": [
+      "VEN:presidency"
+     ]
+    },
+    {
+     "name": "The interior ministry and the colectivos",
+     "actors": [
+      "VEN:interior",
+      "VEN:colectivos"
+     ]
+    },
+    {
+     "name": "The officer corps",
+     "actors": [
+      "VEN:fanb"
+     ]
+    }
+   ],
+   "about": "Three powers share what the captured president left behind. The presidency holds the oil contracts and Washington’s favour. The interior ministry holds the police, the files and the ear of the colectivos. The armed forces hold the weapons and part of the gold. Seventeen ministers and most of the military command were replaced within months; the interior minister, with a US reward on his head, stayed. An election, or an extradition, would settle who was paying for whom.",
+   "regions": [
+    "Caracas (Fuerte Tiuna, 23 de Enero)",
+    "Maracay",
+    "Monagas"
+   ],
+   "since": 2026,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "United States",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Trains and advises units under the command the presidency appointed, according to a security analyst",
+     "source": 9
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1992,
+     "what": "Lieutenant colonels led by the future president Chávez tried to seize power in February; officially 32 people died",
+     "source": 38
+    },
+    {
+     "year": 2002,
+     "what": "Generals removed the president in April and other units brought him back two days later",
+     "source": 36
+    },
+    {
+     "year": 2026,
+     "what": "Colectivos took over avenues in Caracas after the raid and their best-known leader spoke of a betrayal",
+     "source": 11
+    }
+   ],
+   "triggers": [
+    "The extradition of a senior figure to the United States",
+    "An order to disarm the colectivos",
+    "Prosecution of officers for torture or gold",
+    "An election the ruling party is losing"
+   ],
+   "restraints": [
+    "Shared fear of prosecution",
+    "The humiliation of January 2026 is recent",
+    "US aircraft within reach",
+    "Everyone is still being paid"
+   ],
+   "settlement": "Pensions and limited immunity for the old command, an army returned to barracks under a civilian minister, and the colectivos disarmed district by district.",
+   "rupture": "A garrison refuses an order, the colectivos close the centre of Caracas and two chains of command claim to be the state.",
+   "share": 0.2,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.2,
+      "repress": 0.15,
+      "settle": 0.05
+     },
+     "high": {
+      "repress": 0.5,
+      "bargain": 0.35,
+      "arm": 0.15
+     },
+     "because": "It replaced ministers and generals quietly and kept its most powerful rival in the cabinet."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.25,
+      "arm": 0.15,
+      "split": 0.1
+     },
+     "high": {
+      "arm": 0.35,
+      "repress": 0.3,
+      "fight": 0.2,
+      "bargain": 0.15
+     },
+     "because": "Colectivos were the government’s enforcers in the protests of the 2010s, some drilled for an invasion at the end of 2025, and they took over avenues of Caracas after the raid."
+    },
+    {
+     "side": 2,
+     "low": {
+      "bargain": 0.75,
+      "split": 0.15,
+      "campaign": 0.1
+     },
+     "high": {
+      "bargain": 0.35,
+      "split": 0.35,
+      "repress": 0.2,
+      "fight": 0.1
+     },
+     "because": "The command recognised the new president within a day. The failed risings of 1992 and 2017 came from the middle ranks; in 2002 it was the generals who turned, and other units that turned them back."
+    }
+   ],
+   "sources": [
+    1,
+    11,
+    9,
+    6,
+    8,
+    36,
+    38
+   ]
+  },
+  {
+   "id": "VEN:guerrillas",
+   "title": "The state and the Colombian guerrillas it used to shelter",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Armed forces, with US intelligence and drones",
+     "actors": [
+      "VEN:fanb",
+      "VEN:presidency",
+      "VEN:united-states"
+     ]
+    },
+    {
+     "name": "The ELN",
+     "actors": [
+      "VEN:eln"
+     ]
+    },
+    {
+     "name": "FARC dissidents",
+     "actors": [
+      "VEN:marquetalia"
+     ]
+    }
+   ],
+   "about": "For two decades the ELN had a refuge in Venezuela and in return watched the border and shared the profits. On 30 October 2026 drones hit a camp in Apure; the press reported US help, a rights group reported a second attack in Bolívar, and Caracas has confirmed neither. InSight Crime judges the ELN better trained than the troops facing it; it lives among the villages it recruits from and still has friends in uniform. It is pushing into Amazonas and has moved into Bolívar, where the FARC dissidents hope to take its place.",
+   "regions": [
+    "Apure",
+    "Táchira",
+    "Zulia",
+    "Amazonas",
+    "Bolívar"
+   ],
+   "local": true,
+   "since": 1999,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "United States",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Intelligence and drones, according to the New York Times, and pressure to break with the ELN",
+     "source": 1
+    },
+    {
+     "who": "Government of Colombia",
+     "iso3": "COL",
+     "side": 0,
+     "how": "Its own offensive on the other bank and an alliance with Washington against the same groups",
+     "source": 22
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2021,
+     "what": "The army fought the FARC’s Tenth Front in Apure for weeks; 14 to 16 soldiers died and eight were captured",
+     "source": 23
+    },
+    {
+     "year": 2026,
+     "what": "A drone strike on an ELN camp in Apure killed between 19 and 45 people, according to the source",
+     "source": 1
+    },
+    {
+     "year": 2022,
+     "what": "Caracas hosted the reopening of peace talks between Colombia and the ELN",
+     "source": 21
+    }
+   ],
+   "triggers": [
+    "A second strike with civilian dead",
+    "Kidnapped soldiers",
+    "Loss of the Apure crossings",
+    "A Colombian offensive that pushes fighters east"
+   ],
+   "restraints": [
+    "Old deals between fronts and local officers",
+    "An army with little training for this war",
+    "Fear of attacks on pipelines",
+    "The ELN’s own wish to keep its rear quiet"
+   ],
+   "settlement": "A place for the Venezuelan fronts in a Colombian peace, with weapons handed in on both banks and the recruits sent home with papers.",
+   "rupture": "The ELN blows up pipelines and bridges in Apure and Táchira, takes a garrison and turns the plains into a second Arauca.",
+   "share": 0.25,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.5,
+      "repress": 0.2,
+      "arm": 0.15,
+      "fight": 0.15
+     },
+     "high": {
+      "fight": 0.55,
+      "arm": 0.2,
+      "repress": 0.15,
+      "bargain": 0.1
+     },
+     "because": "It tolerated the group for twenty years, apart from destroying a few camps, then let it be bombed in 2026 when Washington pressed."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.45,
+      "arm": 0.3,
+      "fight": 0.15,
+      "campaign": 0.1
+     },
+     "high": {
+      "fight": 0.6,
+      "arm": 0.25,
+      "bargain": 0.12,
+      "split": 0.03
+     },
+     "because": "It has avoided fighting its host, kept its alliances with local officers and, since the strike, pushed deeper into Amazonas."
+    },
+    {
+     "side": 2,
+     "low": {
+      "arm": 0.35,
+      "bargain": 0.3,
+      "fight": 0.25,
+      "split": 0.1
+     },
+     "high": {
+      "fight": 0.55,
+      "arm": 0.25,
+      "split": 0.2
+     },
+     "because": "One front held off the army in 2021 until the ELN beat it, and others now clash with the ELN over the mines of the south."
+    }
+   ],
+   "sources": [
+    1,
+    22,
+    9,
+    23,
+    21
+   ]
+  },
+  {
+   "id": "VEN:gold",
+   "title": "Who holds the gold south of the Orinoco",
+   "kind": "criminal",
+   "sides": [
+    {
+     "name": "Armed forces and the mining authorities",
+     "actors": [
+      "VEN:fanb",
+      "VEN:presidency"
+     ]
+    },
+    {
+     "name": "Mining syndicates and armed groups in the pits",
+     "actors": [
+      "VEN:sindicatos",
+      "VEN:eln"
+     ]
+    },
+    {
+     "name": "Pemón captaincies and Indigenous councils",
+     "actors": [
+      "VEN:pemon"
+     ]
+    }
+   ],
+   "about": "A decree of 2016 opened an eighth of the country to mining. Syndicates, guerrillas and officers have taxed the pits ever since, and the villages around them get the mercury. In June 2026 soldiers drove a syndicate out of Las Claritas and, residents say, kept its business. Foreign mining companies are now invited in, while Venezuelan scientific academies and rights groups have said since 2016 that the Indigenous communities were never properly consulted.",
+   "regions": [
+    "Bolívar (Las Claritas, Tumeremo, Gran Sabana)",
+    "Amazonas (Yapacana)",
+    "Delta Amacuro"
+   ],
+   "since": 2016,
+   "rung": 3,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "United States",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Its interior secretary brought some twenty mining company representatives to Caracas in March 2026, and its forces took part in the strike in June",
+     "source": 1
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2016,
+     "what": "Twenty-eight miners disappeared when a gang raided a mine near Tumeremo; the authorities found the bodies of 17",
+     "source": 25
+    },
+    {
+     "year": 2019,
+     "what": "Soldiers fired on Pemón villagers at Kumarakapay who had blocked military vehicles; two were killed and fifteen wounded that day",
+     "source": 25
+    },
+    {
+     "year": 2026,
+     "what": "A strike by US and Venezuelan forces killed the leader of Tren de Aragua in Bolívar and soldiers occupied Las Claritas",
+     "source": 1
+    }
+   ],
+   "triggers": [
+    "A concession over an inhabited valley",
+    "A record gold price",
+    "Guerrillas driven east from Apure",
+    "A massacre at a pit"
+   ],
+   "restraints": [
+    "The groups prefer collecting to fighting",
+    "Companies want quiet roads",
+    "Rivers and forest make occupation costly"
+   ],
+   "settlement": "Titled Indigenous land, a small number of audited concessions, and mines policed by a force that is paid on time.",
+   "rupture": "The ELN and the dissidents fight for the pits while soldiers sell passage to both, and villages empty towards Brazil.",
+   "share": 0.14,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.5,
+      "repress": 0.35,
+      "fight": 0.15
+     },
+     "high": {
+      "repress": 0.4,
+      "fight": 0.4,
+      "bargain": 0.2
+     },
+     "because": "It has worked with the groups in the pits and raided them in turn and, residents say, stayed to collect after the raid on Las Claritas."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.45,
+      "arm": 0.3,
+      "fight": 0.25
+     },
+     "high": {
+      "fight": 0.6,
+      "arm": 0.3,
+      "bargain": 0.1
+     },
+     "because": "They have run the pits with the complicity of officials, and rivalries over mines ended in the massacres of 2016 and 2018 at Tumeremo."
+    },
+    {
+     "side": 2,
+     "low": {
+      "campaign": 0.45,
+      "bargain": 0.3,
+      "protest": 0.25
+     },
+     "high": {
+      "protest": 0.65,
+      "campaign": 0.2,
+      "arm": 0.1,
+      "bargain": 0.05
+     },
+     "because": "Pemón communities blocked the road to Brazil in 2018 and, after the shooting of 2019, captured dozens of soldiers and burned an army post."
+    }
+   ],
+   "sources": [
+    1,
+    26,
+    25,
+    39
+   ]
+  },
+  {
+   "id": "VEN:wages",
+   "title": "Growth on paper: wages, pensions and the ministry of finance",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "Interim presidency and employers",
+     "actors": [
+      "VEN:presidency",
+      "VEN:fedecamaras"
+     ]
+    },
+    {
+     "name": "Teachers, pensioners and public-sector unions",
+     "actors": [
+      "VEN:unions"
+     ]
+    }
+   ],
+   "about": "The economy is growing again and the minimum wage is still 130 bolívars, about 14 US cents. For workers the state brings it to 240 dollars a month with bonuses that count for neither pension nor severance. A family’s food cost 767 dollars in November 2026. The government says pay must follow growth and promises to multiply incomes by four in 2027; economists answer that prices have multiplied since 2022 without any help from wages.",
+   "regions": [
+    "Caracas",
+    "Bolívar (Ciudad Guayana)",
+    "Portuguesa",
+    "Zulia",
+    "Lara"
+   ],
+   "since": 2014,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1989,
+     "what": "Riots over fares and prices, known as the Caracazo, were put down by the army; estimates run from 277 to several thousand dead",
+     "source": 40
+    },
+    {
+     "year": 2026,
+     "what": "People on a wage march towards Miraflores were hurt and robbed by police officers on 24 November; five strikers at Ferrominera were taken away by force and reappeared days later",
+     "source": 28
+    }
+   ],
+   "triggers": [
+    "A petrol price rise",
+    "A creditors’ programme with cuts",
+    "A new burst of inflation",
+    "A contract award that looks like theft"
+   ],
+   "restraints": [
+    "Remittances from abroad",
+    "Second and third jobs",
+    "Fear of arrest",
+    "The promise of 2027"
+   ],
+   "settlement": "A minimum wage indexed to the food basket, paid from oil income under public accounts, and unions free to elect their leaders.",
+   "rupture": "Petrol goes up on a Monday, buses stop, shops are emptied and the National Guard is sent into the hills of Caracas again.",
+   "share": 0.09,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.25,
+      "repress": 0.25
+     },
+     "high": {
+      "repress": 0.5,
+      "bargain": 0.4,
+      "campaign": 0.1
+     },
+     "because": "It pays bonuses instead of wages and promises rises for the following year; the rights group Provea counted at least nine people prosecuted for protesting in 2026."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.35,
+      "protest": 0.45,
+      "bargain": 0.2
+     },
+     "high": {
+      "protest": 0.75,
+      "campaign": 0.13,
+      "bargain": 0.12
+     },
+     "because": "Public employees march for wages and the rice growers of Portuguesa demonstrated for more than three months, without taking up arms."
+    }
+   ],
+   "sources": [
+    27,
+    29,
+    28,
+    19,
+    41
+   ]
+  },
+  {
+   "id": "VEN:caracas-states",
+   "title": "Caracas against the states that pay for it",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "Central government and its governors",
+     "actors": [
+      "VEN:presidency",
+      "VEN:psuv"
+     ]
+    },
+    {
+     "name": "Regional parties of Zulia, Táchira and the Andes",
+     "actors": [
+      "VEN:unt",
+      "VEN:platform"
+     ]
+    }
+   ],
+   "about": "Zulia has the oil lake and the largest population, in a country where the power goes off for up to twelve hours; Táchira does its shopping in Colombian pesos after years of closed bridges. The states elect governors, but money, police and electricity are decided in the capital. No party of weight asks for independence. The complaint is that Caracas decides without asking.",
+   "regions": [
+    "Zulia",
+    "Táchira",
+    "Mérida",
+    "Bolívar"
+   ],
+   "since": 1989,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2025,
+     "what": "The ruling party took 23 of 24 governorships in an election most of the opposition boycotted",
+     "source": 3
+    },
+    {
+     "year": 2015,
+     "what": "Caracas shut the crossings with Colombia and the border states lost their main trade",
+     "source": 42
+    }
+   ],
+   "triggers": [
+    "Oil contracts signed without the producing states",
+    "Another border closure",
+    "Blackouts that spare Caracas"
+   ],
+   "restraints": [
+    "No party asks for secession",
+    "States depend on transfers",
+    "National parties compete everywhere"
+   ],
+   "settlement": "A fixed share of oil royalties and local taxes for the states, with elected governors in charge of police and grids.",
+   "rupture": "Governors elected by the opposition refuse to hand over receipts and Caracas appoints its own delegates in their place.",
+   "share": 0.05,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.55,
+      "campaign": 0.25,
+      "repress": 0.2
+     },
+     "high": {
+      "repress": 0.5,
+      "bargain": 0.4,
+      "campaign": 0.1
+     },
+     "because": "It closed the border with Colombia in 2015 at the border states’ expense, and in 2025 held the vote that gave it all the governors but one."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.55,
+      "bargain": 0.35,
+      "protest": 0.1
+     },
+     "high": {
+      "protest": 0.5,
+      "campaign": 0.3,
+      "bargain": 0.2
+     },
+     "because": "Un Nuevo Tiempo governed Zulia for years by winning elections, and stood again in 2025 when most of the opposition stayed away."
+    }
+   ],
+   "sources": [
+    43,
+    42,
+    3,
+    18,
+    19
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "GUY",
+   "about": "The Essequibo, two-thirds of Guyana, which Venezuela claims and ordered onto its maps in 2023. The case was argued at the world court in May 2026 and awaits judgment; the same month armed men on the Venezuelan bank of the Cuyuní wounded a Guyanese soldier.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 66
+  },
+  {
+   "iso3": "COL",
+   "about": "A border of 2,200 kilometres that the ELN crosses at will. After two decades of closures and accusations, both governments fight the same group with the same ally, and Táchira trades in Colombian pesos.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 22
+  },
+  {
+   "iso3": "USA",
+   "about": "The United States bombed Caracas and seized the president on 3 January 2026, then recognised his deputy, reopened its embassy and took control of oil income. The quarrel to come is over who may cancel what was signed under an interim.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 8
+  }
+ ],
+ "tilt": {
+  "civilWar": 1.2,
+  "coup": 1.15,
+  "autocracy": 0.75,
+  "growth": 1.25,
+  "because": "The ELN has been reported in at least twelve states, the army is judged weak against it and armed civilian groups hold districts of the capital, so the risk of war is above that of similar countries, though the UCDP lists no armed conflict since the risings of 1992 and Washington’s presence and a population that wants a vote hold it back. Officers tried to take power in 1992 and 2002 and a purge is under way. Outside pressure, freed prisoners and a popular opposition make an opening likelier than in most autocracies. The economy was at 36% of its size of 2012 in 2025, with the largest oil reserves on record, which leaves room to rebound in spite of the debt and the grid."
+ },
+ "economy": {
+  "engines": [
+   "Oil, about 1.25 million barrels a day in November 2026, against 924,000 in January",
+   "Money sent home by nearly eight million people abroad",
+   "More than 90 oil and gas contracts signed in 2026",
+   "Gold from the south, much of it unrecorded",
+   "Reconstruction after the June earthquakes"
+  ],
+  "weakSpots": [
+   "Public debt of 237.5 billion dollars, 242% of GDP",
+   "Power cuts of up to twelve hours, with most electricity from one river",
+   "Triple-digit inflation and a minimum wage of about 14 US cents, topped up with bonuses",
+   "Oil income held in accounts Washington supervises",
+   "A shortage of teachers and professors: several public universities have lost half their staff"
+  ]
+ },
+ "threads": [
+  {
+   "id": "VEN:counted-vote",
+   "title": "A presidential vote both sides accept",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Venezuelans elected a president, and the loser telephoned the winner",
+   "aside": "Party witnesses went on photographing every tally sheet for several elections more, out of habit.",
+   "earliest": 2027,
+   "latest": 2032,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "today": "No date is set. Washington’s road map runs from new judges to a new electoral council, then a declared vacancy and a vote within six months. The opposition’s leader says 2027 was proposed; the interior minister has spoken of 2028.",
+   "sources": [
+    2,
+    16,
+    69
+   ]
+  },
+  {
+   "id": "VEN:essequibo-ruling",
+   "title": "The world court rules on the Essequibo",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The world court upheld the border of 1899, and Caracas declined to change its maps",
+   "aside": "The judgment settled the frontier; the school atlases took another generation.",
+   "earliest": 2027,
+   "latest": 2031,
+   "chance": 0.65,
+   "needs": [],
+   "stops": [],
+   "today": "Hearings on the merits closed in The Hague on 11 May 2026. In 2023 Caracas ordered a map including the territory hung in every school.",
+   "sources": [
+    44,
+    45,
+    0
+   ]
+  },
+  {
+   "id": "VEN:last-ice",
+   "title": "The ice of Pico Humboldt",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "The last ice on Pico Humboldt was declared gone",
+   "aside": "Venezuela had already lost its last glacier once, when the remains were reclassified as an ice field; this time there was nothing left to reclassify.",
+   "earliest": 2027,
+   "latest": 2035,
+   "chance": 0.88,
+   "needs": [],
+   "stops": [],
+   "today": "The country’s last glacier was downgraded to an ice field in May 2024, and its ecosystem is listed as critically endangered.",
+   "sources": [
+    46
+   ]
+  },
+  {
+   "id": "VEN:debt-deal",
+   "title": "The debt is cut",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "Caracas and its creditors agreed to cut a debt twice the size of the economy",
+   "aside": "The creditors took a loss; their lawyers, paid by the hour since 2017, did not.",
+   "earliest": 2027,
+   "latest": 2035,
+   "chance": 0.6,
+   "needs": [],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "today": "Public debt stood at 237.5 billion dollars at the end of 2025, 242% of GDP, and the foreign part is in default. An audit is under way and the IMF is back.",
+   "sources": [
+    19,
+    47
+   ]
+  },
+  {
+   "id": "VEN:gold-battle",
+   "title": "Two Colombian armies, one Venezuelan river",
+   "kind": "conflict",
+   "tone": "bad",
+   "headline": "The ELN and the FARC dissidents fought a season-long battle for the mines of Bolívar",
+   "aside": "The pits changed hands twice; the villages beside them were not consulted either time.",
+   "earliest": 2027,
+   "latest": 2036,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "settlement"
+   ],
+   "before": [
+    "COL:eln-disarms"
+   ],
+   "today": "Both groups moved towards the mines of Bolívar in 2026, and reporters describe clashes between them in Amazonas.",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "id": "VEN:dark-week",
+   "title": "Guri fails again",
+   "kind": "energy",
+   "tone": "bad",
+   "headline": "A failure at Guri left most of Venezuela in the dark for days",
+   "aside": "The first communiqué blamed sabotage, the second a bush fire under the line, and the third was delayed by the power cut.",
+   "earliest": 2027,
+   "latest": 2038,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [
+    "cheapPower"
+   ],
+   "today": "The dams of the Caroní, Guri above all, have supplied some 72% of the country’s electricity. A fault on the lines from Guri in March 2019 blacked out most of the country for a week; cuts of up to twelve hours continue.",
+   "sources": [
+    48,
+    49,
+    39,
+    19
+   ]
+  },
+  {
+   "id": "VEN:oil-account",
+   "title": "The oil money comes home",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "Washington closed the account into which Venezuela’s oil had been paid",
+   "aside": "The final statement was exact to the cent, which the treasury in Caracas considered excessive.",
+   "earliest": 2028,
+   "latest": 2040,
+   "chance": 0.7,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Oil income passes through accounts supervised by the US Treasury, which had released 11.4 billion dollars to Caracas by December 2026.",
+   "sources": [
+    19,
+    20
+   ]
+  },
+  {
+   "id": "VEN:vinotinto",
+   "title": "The Vinotinto at the World Cup",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Venezuela played in the football World Cup for the first time",
+   "aside": "It drew one match and lost two, and the following day was declared a holiday regardless.",
+   "earliest": 2030,
+   "latest": 2046,
+   "chance": 0.7,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "football World Cup",
+   "today": "The only South American side never to have qualified lost its last two matches on the way to 2026. The baseball team won the world title that March.",
+   "sources": [
+    50,
+    51
+   ]
+  },
+  {
+   "id": "VEN:helicoide",
+   "title": "El Helicoide opens its doors",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "El Helicoide opened as a museum of the prison it had been",
+   "aside": "Former prisoners led the first tours and asked visitors to keep their voices down.",
+   "earliest": 2029,
+   "latest": 2046,
+   "chance": 0.33,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "Designed as a shopping mall in the 1950s, it became the best-known political prison in Caracas. In January 2026 the government announced a sports and cultural centre for the security forces.",
+   "sources": [
+    52
+   ]
+  },
+  {
+   "id": "VEN:party-name",
+   "title": "The party changes its name",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The party of Chávez dropped the word socialist from its name",
+   "aside": "The red shirts had gone years before; the statutes took longer, for want of a quorum willing to reread them.",
+   "earliest": 2029,
+   "latest": 2048,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [],
+   "today": "Portraits of Chávez and Maduro have been leaving government offices in 2026, and the red of the PSUV is giving way to light blue and yellow.",
+   "sources": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "VEN:millionth-return",
+   "title": "The millionth return",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The millionth emigrant came home to Venezuela for good",
+   "aside": "The arrivals hall at Maiquetía, long the quieter of the two, had to borrow trolleys from departures.",
+   "earliest": 2029,
+   "latest": 2046,
+   "chance": 0.36,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Some 7.9 million Venezuelans live abroad. The UN migration agency said late in 2026 that more were entering than leaving, a claim local groups could not verify.",
+   "sources": [
+    53,
+    54
+   ]
+  },
+  {
+   "id": "VEN:colectivos-disarm",
+   "title": "The rifles of the 23 de Enero",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The last colectivos of the 23 de Enero handed in their rifles",
+   "aside": "The district kept its murals, its radio station and its opinions.",
+   "earliest": 2030,
+   "latest": 2050,
+   "chance": 0.22,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "quits": [
+    "VEN:colectivos"
+   ],
+   "today": "Pro-government armed groups still control districts of Caracas, a few streets from the presidential palace.",
+   "sources": [
+    11,
+    10
+   ]
+  },
+  {
+   "id": "VEN:la-guaira",
+   "title": "La Guaira is rebuilt",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The last family displaced by the La Guaira earthquakes moved into a home",
+   "aside": "The rebuilding programme had outlived the government that named it, and most of its brochures.",
+   "earliest": 2033,
+   "latest": 2052,
+   "chance": 0.55,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The double earthquake of 24 June 2026 killed at least 6,509 people by the official count. By TalCual’s reckoning the 2027 budget holds about 1.6% of what the World Bank says rebuilding will cost.",
+   "sources": [
+    32,
+    55
+   ]
+  },
+  {
+   "id": "VEN:tocoma",
+   "title": "Tocoma is finished",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The Tocoma dam delivered its first power",
+   "aside": "Due in 2012, it had tripled its budget before it could light its own control room.",
+   "earliest": 2031,
+   "latest": 2052,
+   "chance": 0.42,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The dam below Guri, begun in 2006 and designed for 2,320 megawatts, has stood unfinished for years.",
+   "sources": [
+    56
+   ]
+  },
+  {
+   "id": "VEN:votes-abroad",
+   "title": "The emigrants decide",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Votes cast abroad decided a Venezuelan presidential election",
+   "aside": "The result was announced in Caracas and celebrated chiefly in Santiago, Madrid and Doral.",
+   "earliest": 2033,
+   "latest": 2058,
+   "chance": 0.25,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "Only 6,528 of more than 7.7 million Venezuelans abroad managed to register or update their details for the vote of 2024, according to the group Mi Voto Cuenta.",
+   "sources": [
+    57,
+    2
+   ]
+  },
+  {
+   "id": "VEN:train-to-the-sea",
+   "title": "The train to Puerto Cabello",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The train from Caracas reached the sea at Puerto Cabello",
+   "aside": "Its first passengers were handed the timetable printed for the original opening.",
+   "earliest": 2042,
+   "latest": 2070,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The line to Puerto Cabello was due before 2011, then in 2012, then before 2015. Passengers got 41 kilometres, from Caracas to Cúa.",
+   "sources": [
+    58
+   ]
+  },
+  {
+   "id": "VEN:andes-quake",
+   "title": "The next great earthquake",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "A great earthquake struck Mérida and the towns of the Andes",
+   "aside": "The building code written after La Guaira was found to have been applied in about half the city.",
+   "earliest": 2045,
+   "latest": 2100,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [],
+   "today": "Northern Venezuela broke in 1641, 1766, 1812, 1900, 1967 and 2026. Substandard construction was blamed for much of the damage in La Guaira.",
+   "sources": [
+    32,
+    20
+   ]
+  },
+  {
+   "id": "VEN:zulia-statute",
+   "title": "Zulia gets its statute",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Zulia won a statute of its own and kept a share of the oil money",
+   "aside": "That Christmas the gaitas of Maracaibo were all about the statute, and one of them managed to rhyme the article on royalties.",
+   "earliest": 2044,
+   "latest": 2080,
+   "chance": 0.15,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The most populous state sits on one of the largest oil basins of the hemisphere, and the contracts to pump it are signed in Caracas.",
+   "sources": [
+    43,
+    19
+   ]
+  },
+  {
+   "id": "VEN:lake-maracaibo",
+   "title": "Bathing in Lake Maracaibo",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Bathers returned to Lake Maracaibo",
+   "aside": "The disused pipes on its bed, some 24,000 kilometres of them, were removed by the metre and invoiced by the kilometre.",
+   "earliest": 2052,
+   "latest": 2088,
+   "chance": 0.22,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Leaking pipes, sewage and algae cover the lake where the country’s oil age began; drinking from it stopped decades ago.",
+   "sources": [
+    59
+   ]
+  },
+  {
+   "id": "VEN:canaima",
+   "title": "Canaima under its captaincies",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The Pemón captaincies took over the running of Canaima park",
+   "aside": "The signs at Angel Falls were changed to the name the place had always had.",
+   "earliest": 2046,
+   "latest": 2086,
+   "chance": 0.27,
+   "needs": [
+    "democracy",
+    "peace"
+   ],
+   "stops": [],
+   "today": "Pemón communities live in the park, and mining pits are creeping into it.",
+   "sources": [
+    60,
+    39,
+    25
+   ]
+  },
+  {
+   "id": "VEN:empty-classrooms",
+   "title": "More schools than classes",
+   "kind": "society",
+   "tone": "bad",
+   "headline": "Venezuela closed its thousandth school for want of pupils",
+   "aside": "An earlier government had claimed to repair 1,700 of them under a single plan, which at the time had seemed the hard part.",
+   "earliest": 2058,
+   "latest": 2094,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [],
+   "levels": [
+    {
+     "of": "children",
+     "under": 1,
+     "against": 10
+    }
+   ],
+   "today": "The government says a plan of April 2026 restored 1,700 schools. Some 7.9 million Venezuelans live abroad, and several universities report that half their teachers have resigned.",
+   "sources": [
+    0,
+    53,
+    61
+   ]
+  },
+  {
+   "id": "VEN:los-roques",
+   "title": "The reef at Los Roques",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Los Roques lost the last living stretch of its great reef",
+   "aside": "The visitors’ guide was reissued with the photographs of an earlier edition.",
+   "earliest": 2055,
+   "latest": 2096,
+   "chance": 0.35,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "The archipelago’s reefs, protected since 1972, shelter fishing towns and the coast; climate scientists warn that losing such reefs raises the risk for both.",
+   "sources": [
+    62,
+    39
+   ]
+  },
+  {
+   "id": "VEN:last-tanker",
+   "title": "The last tanker from the Orinoco Belt",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "The last tanker of Orinoco crude left the terminal at José",
+   "aside": "The largest oil reserves in the world remained the largest in the world.",
+   "earliest": 2066,
+   "latest": 2100,
+   "chance": 0.32,
+   "needs": [
+    "oilDecline"
+   ],
+   "stops": [],
+   "today": "Venezuela claims more than 300 billion barrels and pumps about 1.25 million a day, under 1% of world output.",
+   "sources": [
+    47,
+    63
+   ]
+  },
+  {
+   "id": "VEN:sistema-centenary",
+   "title": "El Sistema turns one hundred",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "El Sistema played its centenary concert with an orchestra from every state",
+   "aside": "It had begun with eleven students in an underground car park, whose acoustics were still defended by some.",
+   "earliest": 2075,
+   "latest": 2075,
+   "chance": 0.6,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The network of youth orchestras was founded in 1975 and has been copied in the United States, England and Canada, among others.",
+   "sources": [
+    64
+   ]
+  },
+  {
+   "id": "VEN:bolivar-300",
+   "title": "Bolívar at three hundred",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "Six countries marked the three hundredth birthday of Simón Bolívar with one ceremony",
+   "aside": "The joint declaration on unity was issued in six versions.",
+   "earliest": 2083,
+   "latest": 2083,
+   "chance": 0.5,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "Bolívar was born in Caracas on 24 July 1783. His birthday is a public holiday, the republic is officially Bolivarian and the wages are paid in bolívars.",
+   "sources": [
+    65,
+    14,
+    20
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Delcy Rodríguez",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Delcy_Rodr%C3%ADguez&oldid=1392113558",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "GameChangers 2026: New Management, Same Criminal Order in Venezuela",
+   "publisher": "InSight Crime",
+   "url": "https://insightcrime.org/news/gamechangers-2026-venezuela-new-management-hybrid-state/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Next Venezuelan presidential election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Next_Venezuelan_presidential_election&oldid=1391410067",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "2025 Venezuelan parliamentary election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2025_Venezuelan_parliamentary_election&oldid=1390536984",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "United Socialist Party of Venezuela",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=United_Socialist_Party_of_Venezuela&oldid=1392675660",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Venezuela: Reform Needed for Rights Progress",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2026/09/18/venezuela-reform-needed-for-rights-progress-0",
+   "date": "2026-09-18"
+  },
+  {
+   "title": "Chavismo Announced a Sweeping Christmas Pardon. Why?",
+   "publisher": "Caracas Chronicles",
+   "url": "https://www.caracaschronicles.com/2026/12/15/chavismo-announced-a-sweeping-christmas-pardon-why/",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "National Bolivarian Armed Forces of Venezuela",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=National_Bolivarian_Armed_Forces_of_Venezuela&oldid=1388630591",
+   "date": "2026-11-29"
+  },
+  {
+   "title": "2026 United States intervention in Venezuela",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_intervention_in_Venezuela&oldid=1392479878",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "What US–Venezuela Military Cooperation Actually Looks Like",
+   "publisher": "Caracas Chronicles",
+   "url": "https://www.caracaschronicles.com/2026/11/11/how-us-venezuela-military-cooperation-looks-like/",
+   "date": "2026-11-11"
+  },
+  {
+   "title": "Colectivo (Venezuela)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Colectivo_(Venezuela)&oldid=1389261537",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "The Colectivos’ Role in the Struggle for Power in Post-Maduro Venezuela",
+   "publisher": "InSight Crime",
+   "url": "https://insightcrime.org/news/the-colectivos-role-in-the-struggle-for-power-in-post-maduro-venezuela/",
+   "date": "2026-01-09"
+  },
+  {
+   "title": "Vente Venezuela",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Vente_Venezuela&oldid=1390173535",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Delcy Rodríguez y María Corina Machado inician campaña electoral para unos comicios sin fecha en Venezuela",
+   "publisher": "EFE / Emol",
+   "url": "https://www.emol.com/noticias/Internacional/2026/12/07/1219353/machado-delcy-campana-electoral-venezuela.html",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "2026 in Venezuela",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Venezuela&oldid=1391836876",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Unitary Platform",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Unitary_Platform&oldid=1392283861",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Venezuela’s Elite Bargain Will Face Pitfalls",
+   "publisher": "Caracas Chronicles",
+   "url": "https://www.caracaschronicles.com/2026/11/18/venezuelas-elite-bargain-will-face-pitfalls/",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Machado’s Pending Challenges Before Elections Come",
+   "publisher": "Caracas Chronicles",
+   "url": "https://www.caracaschronicles.com/2026/11/02/machados-pending-challenges-before-elections-come/",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Un Nuevo Tiempo",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Un_Nuevo_Tiempo&oldid=1389408032",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "How Venezuela’s Economy Went From ‘Yankee Go Home’ to ‘Yankee Please Come’",
+   "publisher": "Caracas Chronicles",
+   "url": "https://www.caracaschronicles.com/2026/12/22/how-venezuelas-economy-went-from-yankee-go-home-to-yankee-please-come/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Venezuela",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Venezuela&oldid=1391876259",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "National Liberation Army (Colombia)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=National_Liberation_Army_(Colombia)&oldid=1384895619",
+   "date": "2026-11-10"
+  },
+  {
+   "title": "Venezuela’s Airstrike on the ELN Tests 2 Decades of Chavista Tolerance",
+   "publisher": "InSight Crime",
+   "url": "https://insightcrime.org/news/venezuelas-airstrike-the-eln-tests-decades-chavista-tolerance/",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "Apure clashes (2021–2022)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2021_Apure_clashes&oldid=1380238665",
+   "date": "2026-10-14"
+  },
+  {
+   "title": "Tren de Aragua",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Tren_de_Aragua&oldid=1390348150",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Pemon conflict",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Pemon_conflict&oldid=1390396456",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Orinoco Mining Arc",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Orinoco_Mining_Arc&oldid=1386755488",
+   "date": "2026-11-20"
+  },
+  {
+   "title": "Pensionados reciben este #21Dic apenas Bs 260 por pensión y aguinaldo",
+   "publisher": "TalCual",
+   "url": "https://talcualdigital.com/noticias/pensionados-reciben-este-21dic-apenas-bs-260-por-pension-y-aguinaldo/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "La violencia política sigue latente en Venezuela: piden a EEUU no guardar silencio",
+   "publisher": "TalCual",
+   "url": "https://talcualdigital.com/a-fondo/la-violencia-politica-en-el-pais-sigue-latente-se-exige-a-eeuu-no-guardar-silencio/",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "¿Salario mínimo e inflación van de la mano, como afirmó Delcy Rodríguez?",
+   "publisher": "TalCual",
+   "url": "https://talcualdigital.com/a-fondo/salario-minimo-e-inflacion-van-de-la-mano-como-afirmo-delcy-rodriguez/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Fedecámaras",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Fedec%C3%A1maras&oldid=1379413501",
+   "date": "2026-10-09"
+  },
+  {
+   "title": "Owaldo Araque: de la labor pastoral al choque con el poder político",
+   "publisher": "TalCual",
+   "url": "https://talcualdigital.com/a-fondo/owaldo-araque-de-la-labor-pastoral-al-choque-con-el-poder-politico/",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "2026 Venezuela earthquakes",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_Venezuela_earthquakes&oldid=1392784261",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Foro Penal",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Foro_Penal&oldid=1383320663",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "ICC Unseals Venezuela Arrest Warrants",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2026/12/18/icc-unseals-venezuela-arrest-warrants",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "2024 Venezuelan presidential election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2024_Venezuelan_presidential_election&oldid=1390921677",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "2002 Venezuelan coup attempt",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2002_Venezuelan_coup_attempt&oldid=1391085764",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Venezuela: Exclusions, Procedures Mar Amnesty Law",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2026/05/13/venezuela-exclusions-procedures-mar-amnesty-law",
+   "date": "2026-05-13"
+  },
+  {
+   "title": "February 1992 Venezuelan coup attempt",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=February_1992_Venezuelan_coup_attempt&oldid=1391669512",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "What COP31 Should Mean for Venezuelan Oil, Forests and Reefs",
+   "publisher": "Caracas Chronicles",
+   "url": "https://www.caracaschronicles.com/2026/11/12/what-cop31-should-mean-for-venezuelan-oil-forests-and-reefs/",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "Caracazo",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Caracazo&oldid=1375721185",
+   "date": "2026-09-19"
+  },
+  {
+   "title": "El líder venezolano se compromete a celebrar elecciones mientras Machado ejerce presión",
+   "publisher": "La República (Colombia)",
+   "url": "https://www.larepublica.co/globoeconomia/el-lider-venezolano-se-compromete-a-celebrar-elecciones-mientras-machado-ejerce-presion-4514176",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "A Gocho Critique of Miraflores’ Foreign Policy",
+   "publisher": "Caracas Chronicles",
+   "url": "https://www.caracaschronicles.com/2026/11/19/a-gocho-critique-of-miraflores-foreign-policy/",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "Zulia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Zulia&oldid=1388548078",
+   "date": "2026-11-28"
+  },
+  {
+   "title": "Arbitral Award of 3 October 1899 (Guyana v. Venezuela)",
+   "publisher": "International Court of Justice",
+   "url": "https://www.icj-cij.org/case/171",
+   "date": null
+  },
+  {
+   "title": "Guyana–Venezuela territorial dispute",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Guyana%E2%80%93Venezuela_territorial_dispute&oldid=1392303510",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Pico Humboldt",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Humboldt_Glacier_(Venezuela)&oldid=1381150561",
+   "date": "2026-10-20"
+  },
+  {
+   "title": "Venezuela Reborn: Funny Figures for Happy Hour Conversations",
+   "publisher": "Caracas Chronicles",
+   "url": "https://www.caracaschronicles.com/2026/12/01/venezuela-reborn-interesting-figures-for-post-meal-conversations/",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "2019 Venezuelan blackouts",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2019_Venezuelan_blackouts&oldid=1383427372",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Guri Dam",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Guri_Dam&oldid=1362046996",
+   "date": "2026-07-01"
+  },
+  {
+   "title": "Venezuela national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Venezuela_national_football_team&oldid=1386594516",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "2026 World Baseball Classic",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_World_Baseball_Classic&oldid=1392594162",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "El Helicoide",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=El_Helicoide&oldid=1365026208",
+   "date": "2026-07-19"
+  },
+  {
+   "title": "Venezuelan diaspora",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Venezuelan_diaspora&oldid=1392152351",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "¿Cómo la diáspora pendular marcaría el futuro de Venezuela?",
+   "publisher": "TalCual",
+   "url": "https://talcualdigital.com/noticias/como-la-diaspora-pendular-marcaria-el-futuro-de-venezuela/",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "$312 millones van a reconstrucción postsismos en presupuesto de 2027",
+   "publisher": "TalCual",
+   "url": "https://talcualdigital.com/a-fondo/312-millones-van-a-reconstruccion-post-sismo-en-presupuesto-de-2027/",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Tocoma Dam",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Tocoma_Dam&oldid=1362101824",
+   "date": "2026-07-01"
+  },
+  {
+   "title": "The Red Tape Blocking Venezuelans From Voting Abroad",
+   "publisher": "Caracas Chronicles",
+   "url": "https://www.caracaschronicles.com/2026/12/11/the-red-tape-blocking-venezuelans-from-voting-abroad/",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Rail transport in Venezuela",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Rail_transport_in_Venezuela&oldid=1388476334",
+   "date": "2026-11-28"
+  },
+  {
+   "title": "Lake Maracaibo",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Lake_Maracaibo&oldid=1382932276",
+   "date": "2026-10-31"
+  },
+  {
+   "title": "Canaima National Park",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Canaima_National_Park&oldid=1391420045",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Inside the Struggle of Attending Public College in Venezuela",
+   "publisher": "Caracas Chronicles",
+   "url": "https://www.caracaschronicles.com/2026/12/04/inside-the-struggle-of-attending-public-college-in-venezuela/",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Los Roques Archipelago",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Los_Roques_Archipelago&oldid=1392319538",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Reuters: Deterioro de infraestructura petrolera compromete meta de producción de barriles en 2027",
+   "publisher": "TalCual",
+   "url": "https://talcualdigital.com/noticias/reuters-deterioro-de-infraestructura-petrolera-compromete-meta-de-produccion-de-barriles-en-2027/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "El Sistema",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=El_Sistema&oldid=1391127235",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Simón Bolívar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1392902538",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "2023 Guyana–Venezuela crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=2023_Guyana%E2%80%93Venezuela_crisis&oldid=1387310871",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "Renovación del TSJ: Comité de Postulaciones ya tiene nómina de elegibles",
+   "publisher": "El Diario",
+   "url": "https://eldiario.com/2026/12/20/renovacion-tsj-comite-de-postulaciones-nomina-de-elegibles/",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Foro Penal abre registro para venezolanos con cautelares",
+   "publisher": "El Diario",
+   "url": "https://eldiario.com/2026/12/21/registro-foro-penal-venezolanos/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "La OEA y su apoyo a elecciones en Venezuela",
+   "publisher": "El Diario",
+   "url": "https://eldiario.com/2026/12/21/oea-elecciones-en-venezuela/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Delcy Rodríguez dice que nunca ha querido participar en elecciones",
+   "publisher": "TalCual",
+   "url": "https://talcualdigital.com/noticias/delcy-rodriguez-dice-que-nunca-ha-querido-participar-en-elecciones/",
+   "date": "2026-11-16"
+  },
+  {
+   "title": "María Corina Machado",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=Mar%C3%ADa_Corina_Machado&oldid=1391585320",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "PDVSA",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/w/index.php?title=PDVSA&oldid=1390444842",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Cabello atribuye indultos al Gobierno y desestima labor de las ONG en las excarcelaciones",
+   "publisher": "TalCual",
+   "url": "https://talcualdigital.com/noticias/cabello-atribuye-indultos-al-gobierno-y-desestima-labor-de-las-ong-en-las-excarcelaciones/",
+   "date": "2026-12-22"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "State against guerrillas: rung lowered from 4 to 3. It rested on one drone strike that Caracas has never confirmed; UCDP lists no armed conflict since 1992. The summary no longer says that the army has begun to fight the ELN, and the claim that the ELN denied the dead were its own is removed, for want of a source",
+   "Minimum wage: 130 bolívars is about 14 US cents, not “under 30”, which was the pension and the bonus of December together. The official bonuses (240 dollars a month for workers, 70 for pensioners) are now mentioned",
+   "Rights groups are no longer listed on the opposition’s side of the main divide: they are independent of the parties",
+   "The United States is no longer a member of the presidency’s side inside chavismo, only its backer",
+   "Vente Venezuela: added that its leader is still barred from office, that the party is not registered, and that she backed sanctions and foreign force against the last president",
+   "Interim presidency: its aim no longer says that it will be a candidate (the acting president says she does not know); added that TalCual considers the constitutional term of an interim to have run out in July",
+   "Political prisoners: 319 on 20 December (Foro Penal) instead of 344 in September; added the 11,400 people under court restrictions and the notice of withdrawal from the International Criminal Court",
+   "Talks: added the fifth round of 16 December and the new judges, now unlikely before January",
+   "Risings: the file said that all came from the middle ranks; in 2002 it was generals",
+   "Tumeremo, 2016: 28 miners disappeared and 17 bodies were found; the file said 28 killed",
+   "ELN: 6,300 is an upper estimate of members, unarmed support included, not of fighters",
+   "Power cuts of twelve hours concern the country, not Zulia in particular; the Caroní dams supply some 72% of electricity; the 2019 blackout began on the lines from Guri",
+   "Debt: the foreign part is in default, not “most of it”",
+   "Guanare: both camps scuffled at the mass of 5 December; the file showed one side only",
+   "Un Nuevo Tiempo: its programme asks for fewer presidential powers; “more power for the states” had no source",
+   "Colectivos: founding year 2001 removed, no source gives it",
+   "Missing actor added: PDVSA, with its debt and output",
+   "Guyana: trend from easing to steady, since a soldier was wounded in May and judgment is pending",
+   "Chances lowered for ten threads (accepted vote, Essequibo ruling, debt, battle for the mines, World Cup, colectivos, train, Zulia, Los Roques, last tanker) and risk of civil war from 1.3 to 1.2; shares of the divides adjusted",
+   "Asides rewritten for Zulia and the schools"
+  ],
+  "unconfirmed": [
+   "Blocs: the shares are voting intentions (AtlasIntel, 25–29 November 2026), because most of the opposition boycotted the vote of 2025. The engine takes the largest bloc for the ruler, so it starts with Vente Venezuela, while the PSUV’s interim presidency governs: this needs an exception in the engine",
+   "The year 2027 for the next election is Washington’s proposal as reported by the opposition’s leader; no date is set",
+   "Strike of 30 October: the toll (19 to 45) and who flew the drones differ between sources",
+   "Soldiers collecting at Las Claritas: a resident and a community leader quoted by InSight Crime, and press reports",
+   "Old or partisan figures: armed forces (2020), colectivos (2019), Vente Venezuela’s members (its own count)",
+   "The shared web search budget ran out after one query. News up to 22 December was read on the sites of El Diario, TalCual, Caracas Chronicles and InSight Crime, most of them critical of the government; no state source was read",
+   "Links: the checker’s --links run never came back clean, because connections were reset when it opened 74 pages at once; opened two at a time with the same agent, all 74 addresses answered 200"
+  ]
+ }
+}

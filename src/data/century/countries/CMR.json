@@ -1,0 +1,2289 @@
+{
+ "iso3": "CMR",
+ "name": "Cameroon",
+ "asOf": "2026-12-23",
+ "summary": "Cameroon has had two presidents since 1960, and the second, who is 93, was sworn in for an eighth term in November 2025 after a vote his main opponent says he won. The vice-president who would succeed him has not been named, and neither has the government he promised a year ago. Under that wait lie two wars: one with separatists in the two English-speaking regions, now in its tenth year, and one with jihadists around Lake Chad, which grew worse in 2026. The last deputies’ term ran out on 20 December 2026, and the vote for new ones is set for February 2027, with the best-known opponent struck off the list in the capital. The country is young, grows cocoa, makes most of its power from rivers and still spends evenings in the dark; people argue above all about who will decide what comes next, and whether every citizen counts the same everywhere.",
+ "government": {
+  "system": "Unitary presidential republic. The president, elected in one round for seven years with no limit on terms since 2008, appoints the government, the generals and since 2026 a vice-president; the Assembly’s extended term ended on 20 December 2026 and a new one is to be elected on 7 February 2027",
+  "since": 1982,
+  "lastElection": 2025,
+  "nextElection": 2032,
+  "everyYears": 7,
+  "rules": "CMR:cpdm"
+ },
+ "blocs": [
+  {
+   "actor": "CMR:cpdm",
+   "share": 0.5366,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "CMR:fsnc",
+   "share": 0.3519,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "CMR:pcrn",
+   "share": 0.0342,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "CMR:undp",
+   "share": 0.0245,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "CMR:sdf",
+   "share": 0.0121,
+   "year": 2025,
+   "source": 0
+  }
+ ],
+ "actors": [
+  {
+   "id": "CMR:presidency",
+   "name": "Presidency of the Republic",
+   "short": "Presidency",
+   "kind": "institution",
+   "base": "The whole country by its own account; it rests on the ruling party, the army command and officials it appoints in every region",
+   "aim": "Keep control of appointments, of the army and of the moment and manner of the succession",
+   "status": "Held since 1982 by Paul Biya, 93, sworn in for an eighth term in November 2025. The government he promised on 31 December 2025 has not been named, and the vice-presidency restored in April 2026 is still empty.",
+   "since": 1960,
+   "weight": 10,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    1,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "CMR:cpdm",
+   "name": "Cameroon People’s Democratic Movement (CPDM, in French RDPC)",
+   "short": "CPDM",
+   "kind": "party",
+   "base": "Voters, chiefs and civil servants in all ten regions; it is the direct heir of the single party of 1966",
+   "aim": "Keep its majority in parliament and in the councils, and a say in the choice of the next president",
+   "status": "Won 152 of the 180 seats in 2020; that Assembly’s term, extended twice, ended on 20 December 2026. It has a list in every constituency for the vote of 7 February 2027, and in 112 of the 360 councils no rival list was filed, according to the local press.",
+   "since": 1985,
+   "weight": 9,
+   "arms": 0,
+   "size": {
+    "value": 152,
+    "unit": "of 180 seats in the National Assembly",
+    "year": 2020,
+    "source": 2
+   },
+   "sources": [
+    2,
+    56,
+    57,
+    4
+   ]
+  },
+  {
+   "id": "CMR:army",
+   "name": "Cameroon Armed Forces",
+   "short": "Army",
+   "kind": "army",
+   "base": "The state; regular units, air force and navy under the defence ministry",
+   "aim": "Hold the borders and the regions at war, and stay whole through the succession",
+   "status": "Fights on two fronts, in the west and in the Far North. The commanders of four of its five joint military regions were replaced by decree in August 2026.",
+   "since": 1960,
+   "weight": 7,
+   "arms": 5,
+   "size": {
+    "value": 38000,
+    "unit": "active soldiers, without the gendarmerie",
+    "year": 2026,
+    "source": 20
+   },
+   "sources": [
+    20,
+    14,
+    6
+   ]
+  },
+  {
+   "id": "CMR:bir",
+   "name": "Rapid Intervention Brigade (BIR)",
+   "short": "BIR",
+   "kind": "army",
+   "base": "The presidency, to which it reports directly instead of to the defence ministry",
+   "aim": "Fight the separatists and the jihadists with better pay, training and equipment than the regular units",
+   "status": "Leads the raids on separatist camps and serves in the Far North. Amnesty International has accused it of torturing detainees. A new commander was named in August 2026.",
+   "since": 1999,
+   "weight": 5,
+   "arms": 4,
+   "size": {
+    "value": 7000,
+    "unit": "soldiers",
+    "year": 2018,
+    "source": 21
+   },
+   "sources": [
+    21,
+    14,
+    6
+   ]
+  },
+  {
+   "id": "CMR:presidential-guard",
+   "name": "Presidential Guard",
+   "short": "Presidential Guard",
+   "kind": "army",
+   "base": "The president, to whom it answers directly; it is stationed around him and the main public buildings in Yaoundé",
+   "aim": "Protect the president, the palace and the seat of government",
+   "status": "Its head was promoted to brigadier general in August 2026 and kept his command. It took the place of the Republican Guard, part of which rebelled in 1984.",
+   "since": null,
+   "weight": 4,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    14,
+    48,
+    69
+   ]
+  },
+  {
+   "id": "CMR:council",
+   "name": "Constitutional Council",
+   "short": "Constitutional Council",
+   "kind": "institution",
+   "base": "The Constitution; its members rule on elections without appeal",
+   "aim": "Certify results and settle disputes over who may stand",
+   "status": "Has worked since 2018, with a new president since October 2026. It upheld the ban on the main opponent in 2025 and proclaimed that year’s result. In December 2026 it struck out the list he led in Yaoundé and restored several others that the electoral commission had refused.",
+   "since": 2018,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    3,
+    48,
+    0,
+    2
+   ]
+  },
+  {
+   "id": "CMR:fsnc",
+   "name": "Front for the National Salvation of Cameroon (FSNC)",
+   "short": "FSNC",
+   "kind": "party",
+   "base": "Voters who backed its candidate in 2025, with Garoua and the northern towns as its home ground",
+   "aim": "Have its candidate recognised as the winner of 2025, and end more than four decades of rule by one man",
+   "status": "Came second in 2025 with 35.19% of the official count and claims to have won. Its leader went into exile in The Gambia in November 2025, and the authorities suspended the party in October 2026.",
+   "since": 2007,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 1622334,
+    "unit": "votes for its candidate, official count",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    0,
+    1,
+    48,
+    55
+   ]
+  },
+  {
+   "id": "CMR:mrc",
+   "name": "Cameroon Renaissance Movement (MRC)",
+   "short": "MRC",
+   "kind": "party",
+   "base": "Opponents of the government across the country, with its best-known candidates standing in Yaoundé and Douala",
+   "aim": "Win a fair vote and end the war in the west by returning the country to a federal state",
+   "status": "Returns to elections after boycotting those of 2020. Its founder left the presidency in September 2026; a successor was elected in October, in a vote that a rival contests, and the ministry refuses to recognise the party convention of December 2025. It lost its lists in Yaoundé and in part of Douala on 18 December 2026.",
+   "since": 2012,
+   "weight": 6,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    52,
+    48,
+    3,
+    2
+   ]
+  },
+  {
+   "id": "CMR:sdf",
+   "name": "Social Democratic Front (SDF)",
+   "short": "SDF",
+   "kind": "party",
+   "base": "Voters of the English-speaking regions first, and opponents elsewhere",
+   "aim": "Defend the English-speaking regions inside Cameroon and win seats back through elections",
+   "status": "The main opposition in the 1990s, it fell to 5 seats in 2020 and to 1.21% at the presidential election of 2025. It refuses any further delay to the vote. In December 2026 a court struck out its council lists in Bamenda I, Nkambe and Bali.",
+   "since": 1990,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 5,
+    "unit": "of 180 seats in the National Assembly",
+    "year": 2020,
+    "source": 2
+   },
+   "sources": [
+    32,
+    0,
+    2,
+    48,
+    68
+   ]
+  },
+  {
+   "id": "CMR:manidem",
+   "name": "African Movement for New Independence and Democracy (MANIDEM)",
+   "short": "MANIDEM",
+   "kind": "party",
+   "base": "Left-wing nationalists who claim the legacy of the UPC, the movement that fought for independence in the 1950s",
+   "aim": "African independence, democracy and social justice, through elections",
+   "status": "Has no seat. It put forward the barred opponent in 2025, then backed the runner-up. Its founder, arrested in Douala in October 2025, died in custody in Yaoundé on 1 December; a new president took over in 2026.",
+   "since": 1995,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    66,
+    60,
+    28
+   ]
+  },
+  {
+   "id": "CMR:undp",
+   "name": "National Union for Democracy and Progress (UNDP)",
+   "short": "UNDP",
+   "kind": "party",
+   "base": "Voters and notables of the northern regions",
+   "aim": "Keep a place in government for the north, inside or beside the majority",
+   "status": "Came second in 2020, with 7 seats. Its leader stood against the president in 2025 while remaining his minister, and took 2.45%.",
+   "since": 1990,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 7,
+    "unit": "of 180 seats in the National Assembly",
+    "year": 2020,
+    "source": 2
+   },
+   "sources": [
+    33,
+    0,
+    2
+   ]
+  },
+  {
+   "id": "CMR:pcrn",
+   "name": "Cameroonian Party for National Reconciliation (PCRN)",
+   "short": "PCRN",
+   "kind": "party",
+   "base": "Voters who want a younger generation in power, by its own account in the whole country; it was founded in the Far North",
+   "aim": "Replace the governing generation through elections",
+   "status": "Third in 2025 with 3.42%. Its leader publicly asked the president to appoint the missing vice-president.",
+   "since": 2003,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 5,
+    "unit": "of 180 seats in the National Assembly",
+    "year": 2020,
+    "source": 2
+   },
+   "sources": [
+    34,
+    0,
+    13
+   ]
+  },
+  {
+   "id": "CMR:adf",
+   "name": "Ambazonia Governing Council and its Ambazonia Defence Forces (ADF)",
+   "short": "ADF",
+   "kind": "armed group",
+   "base": "Says it speaks for the North-West and South-West, the former British Southern Cameroons",
+   "aim": "Independence of the two regions as Ambazonia, by a war that costs the state more than the land earns",
+   "status": "Fights with ambushes and home-made bombs. Its founder has been on trial in Oslo since November 2026 for complicity in war crimes, which he denies; two other leaders were charged in the United States in 2025.",
+   "since": 2017,
+   "weight": 4,
+   "arms": 2,
+   "size": {
+    "value": 500,
+    "unit": "fighters, upper independent estimate",
+    "year": 2019,
+    "source": 11
+   },
+   "sources": [
+    11,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "CMR:ig",
+   "name": "Interim Government of Ambazonia, in rival factions, and the militias of its Self-Defence Council",
+   "short": "Interim Government",
+   "kind": "armed group",
+   "base": "Says it is the government in exile of the two English-speaking regions; its rival cabinets sit in prison in Yaoundé and abroad",
+   "aim": "Independence of the two regions; its imprisoned founders set out conditions for a ceasefire in 2020",
+   "status": "Split since 2019 into cabinets that do not recognise one another. The Supreme Court annulled the life sentences of ten of its founders in March 2026 and ordered a new trial.",
+   "since": 2017,
+   "weight": 3,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    12,
+    6,
+    51
+   ]
+  },
+  {
+   "id": "CMR:bui",
+   "name": "Bui Unity Warriors and Bambalang Marine Forces",
+   "short": "Bui and Bambalang units",
+   "kind": "armed group",
+   "base": "The villages of Bui and around Bambalang in the North-West, where armed groups levy taxes and hold roadblocks",
+   "aim": "Drive the army out of the North-West’s countryside and live off what they control",
+   "status": "Local units that answer to no single command. The man who led both was killed by the army in July 2026; fighting in Bui went on all year.",
+   "since": null,
+   "weight": 2,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    6,
+    51,
+    9
+   ]
+  },
+  {
+   "id": "CMR:iswap",
+   "name": "Islamic State West Africa Province (ISWAP)",
+   "short": "ISWAP",
+   "kind": "armed group",
+   "base": "Claims to rule in the name of Islam around Lake Chad, in the borderlands of four countries",
+   "aim": "An Islamic state around Lake Chad, out of reach of four governments",
+   "status": "Uses Cameroon’s side of the lake as a refuge when the Nigerian army advances. An analyst thinks it likely carried out the raid that killed 15 villagers at Madegoua in September 2026; nobody has claimed it.",
+   "since": 2015,
+   "weight": 2,
+   "arms": 3,
+   "size": {
+    "value": 12000,
+    "unit": "fighters in all countries, upper estimate",
+    "year": 2025,
+    "source": 18
+   },
+   "sources": [
+    18,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "CMR:jas",
+   "name": "Boko Haram (JAS)",
+   "short": "Boko Haram",
+   "kind": "armed group",
+   "base": "Claims to fight for a purified Islam; its raiders operate from both sides of the Nigerian border",
+   "aim": "Weaken the state in the borderlands and finance itself by ransom",
+   "status": "Raids and kidnaps in Mayo-Tsanaga and near the lake. June 2026 was the most violent month in Mayo-Tsanaga for a year.",
+   "since": 2002,
+   "weight": 2,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    17,
+    15,
+    53
+   ]
+  },
+  {
+   "id": "CMR:vigilance",
+   "name": "Vigilance committees of the Far North",
+   "short": "Vigilance committees",
+   "kind": "community organisation",
+   "base": "Villages along the Nigerian border and near Lake Chad, whose residents keep watch at night",
+   "aim": "Protect villages where soldiers arrive late or not at all",
+   "status": "Residents who had fled to Waza said in September 2026 that they stood guard from six in the evening to five in the morning. One committee had handed a hidden stock of ammunition to the authorities, a possible motive for the raid on Madegoua according to police sources.",
+   "since": null,
+   "weight": 2,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    16,
+    53
+   ]
+  },
+  {
+   "id": "CMR:bishops",
+   "name": "National Episcopal Conference of Cameroon",
+   "short": "Catholic bishops",
+   "kind": "religious body",
+   "base": "The Catholic Church, to which about three Cameroonians in ten belong",
+   "aim": "Peace in the English-speaking regions, honest elections and the Church’s schools",
+   "status": "Observed the election of 2025 and listed irregularities. The Church has served as a mediator in the war in the west, and the pope’s visit to Bamenda in April 2026 brought a truce of three days.",
+   "since": null,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    0,
+    35,
+    36
+   ]
+  },
+  {
+   "id": "CMR:gecam",
+   "name": "GECAM, the main employers’ group of Cameroon",
+   "short": "GECAM",
+   "kind": "union or business",
+   "base": "Large and mid-sized companies, above all in Douala",
+   "aim": "Steady power, lighter controls and bills paid on time by the state",
+   "status": "Says that 65% of firms depend on generators, and that the new Nachtigal dam has not ended the shortage.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    24
+   ]
+  },
+  {
+   "id": "CMR:hauliers",
+   "name": "Alliance of Unions for the Development of Road Transport (ASDETRO)",
+   "short": "Road hauliers",
+   "kind": "union or business",
+   "base": "Truck owners and drivers on the roads from Douala to the north, Chad and the Central African Republic",
+   "aim": "Fewer checkpoints, better freight prices and repaired roads",
+   "status": "Gave notice of a general strike without end and suspended it in March 2026 after talks. A joint notice with other groups of road transport employers followed on 5 November, and the minister called union leaders to talks in December.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    25
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "CMR:anglophone",
+   "title": "The state against the Ambazonian separatists",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "Presidency, army and Rapid Intervention Brigade",
+     "actors": [
+      "CMR:presidency",
+      "CMR:army",
+      "CMR:bir"
+     ]
+    },
+    {
+     "name": "Ambazonian separatist movements and their militias",
+     "actors": [
+      "CMR:adf",
+      "CMR:ig",
+      "CMR:bui"
+     ]
+    }
+   ],
+   "about": "The former British Southern Cameroons joined Cameroon as a federated state in 1961 and lost that status in 1972. Protests by lawyers and teachers in 2016 against French-speaking judges and teachers were broken up by force, and separatists declared independence in 2017. The war has settled into ambushes, home-made bombs, raids and kidnapping. Neither side can win it. The separatists enforce lockdowns and a school boycott, and fight one another; both camps have killed civilians. Yaoundé speaks of terrorism. It offers disarmament centres and, since September 2026, a “community dialogue” through local leaders, and has kept its distance from talks backed by Switzerland and Canada.",
+   "regions": [
+    "North-West",
+    "South-West",
+    "Bamenda",
+    "Buea",
+    "Kumba",
+    "Bui"
+   ],
+   "since": 2017,
+   "rung": 4,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "Diaspora groups in Europe and North America",
+     "iso3": null,
+     "side": 1,
+     "how": "Send money and weapons to some of the factions",
+     "source": 7
+    },
+    {
+     "who": "Indigenous People of Biafra, a separatist movement in Nigeria",
+     "iso3": null,
+     "side": 1,
+     "how": "Allied since 2021 with the Ambazonia Governing Council for training and passage of weapons over the border; other factions rejected the pact",
+     "source": 11
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1972,
+     "what": "A referendum replaced the federation of 1961 with a unitary state and ended the autonomy of the English-speaking regions",
+     "source": 7
+    },
+    {
+     "year": 2019,
+     "what": "Talks mediated by Switzerland failed, and a national dialogue in Yaoundé was rejected by the separatists",
+     "source": 51
+    },
+    {
+     "year": 2020,
+     "what": "Twenty-one civilians were killed at Ngarbuh; a court-martial convicted three soldiers for their part in it six years later",
+     "source": 30
+    },
+    {
+     "year": 2023,
+     "what": "Canada announced that the government and four separatist organisations had agreed to enter a peace process",
+     "source": 12
+    },
+    {
+     "year": 2026,
+     "what": "Gunmen killed at least 15 people in the settlement of Gidado, in Ndu",
+     "source": 30
+    }
+   ],
+   "triggers": [
+    "A killing of many civilians in one village",
+    "A verdict in the Oslo trial or in the retrial in Yaoundé",
+    "A power vacuum in Yaoundé",
+    "Bombings in Douala or the Littoral region",
+    "Attacks on candidates around the vote of February 2027"
+   ],
+   "restraints": [
+    "Separatist factions that fight one another",
+    "No foreign government arms the rebellion",
+    "Weariness of the population after ten years of closed schools",
+    "Churches and chiefs who can speak to both sides",
+    "Security cooperation between Yaoundé and Abuja"
+   ],
+   "settlement": "A ceasefire with outside guarantors, an amnesty and the release of prisoners, then real self-rule for the two regions, by federation or by a special status with money and powers of its own.",
+   "rupture": "The army is recalled to Yaoundé during a succession crisis, the militias take towns and hold them, and the two regions leave the state in fact before any vote.",
+   "share": 0.31,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.4,
+      "fight": 0.35,
+      "bargain": 0.2,
+      "settle": 0.05
+     },
+     "high": {
+      "fight": 0.6,
+      "repress": 0.3,
+      "bargain": 0.08,
+      "settle": 0.02
+     },
+     "because": "It has fought since 2017, turned down former African presidents as mediators, let Swiss and Canadian efforts lapse, and in 2026 presented surrendered fighters while its raids went on."
+    },
+    {
+     "side": 1,
+     "low": {
+      "fight": 0.5,
+      "split": 0.25,
+      "campaign": 0.13,
+      "bargain": 0.12
+     },
+     "high": {
+      "fight": 0.68,
+      "arm": 0.15,
+      "split": 0.12,
+      "bargain": 0.05
+     },
+     "because": "They have kept up ambushes and lockdowns every year, split into rival cabinets in 2019 and declared a truce of three days in April 2026 for the pope’s visit."
+    }
+   ],
+   "sources": [
+    51,
+    6,
+    7,
+    9,
+    10,
+    30
+   ]
+  },
+  {
+   "id": "CMR:succession",
+   "title": "Who holds the palace after the president",
+   "kind": "military",
+   "sides": [
+    {
+     "name": "Presidency and the units that answer to it directly",
+     "actors": [
+      "CMR:presidency",
+      "CMR:presidential-guard",
+      "CMR:bir"
+     ]
+    },
+    {
+     "name": "Regular army command and ruling-party notables",
+     "actors": [
+      "CMR:army",
+      "CMR:cpdm"
+     ]
+    }
+   ],
+   "about": "Two men have led the country since independence. The vice-president restored in April 2026 would finish the president’s term but could not stand at the next election; nobody has been appointed. If the office fell vacant first, the Senate president would act until an election within 20 to 120 days. In June 2026 a man brought the state broadcaster a decree naming a vice-president, which the government called irregular. Analysts describe rival networks around the presidency. None has declared itself and their weight cannot be checked, so the two sides here are institutions, not camps. The generals were reshuffled in August while the president was abroad.",
+   "regions": [
+    "Yaoundé"
+   ],
+   "since": null,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1984,
+     "what": "Members of the palace guard, most of them from the north, rose against the president after an order to transfer them; the fighting lasted several days",
+     "source": 27
+    },
+    {
+     "year": 2008,
+     "what": "Parliament’s removal of the limit on presidential terms was preceded by five days of riots in the big cities",
+     "source": 26
+    },
+    {
+     "year": 2026,
+     "what": "The constitution was amended to restore a vice-president, whom the president appoints and can dismiss",
+     "source": 61
+    }
+   ],
+   "triggers": [
+    "The presidency falling vacant with no vice-president named",
+    "An appointment that one network refuses",
+    "Two decrees that contradict each other",
+    "Arrests of generals or of a secretary-general",
+    "Pay arriving late in the barracks"
+   ],
+   "restraints": [
+    "A written procedure, even if it has never been tested",
+    "Commanders chosen one by one for loyalty",
+    "A ruling party whose members all owe their posts to the same signature",
+    "Memory of 1984",
+    "Armed threats on two borders that keep the army busy"
+   ],
+   "settlement": "A vice-president accepted by the party, the generals and the Senate, a dated election, and guarantees for those who leave.",
+   "rupture": "The palace units and the regular army take orders from different men in the capital, and each reads its own decree on the radio.",
+   "share": 0.2,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.45,
+      "repress": 0.35,
+      "campaign": 0.2
+     },
+     "high": {
+      "repress": 0.45,
+      "bargain": 0.3,
+      "arm": 0.15,
+      "fight": 0.1
+     },
+     "because": "It rules by postponing, by appointing and by reshuffling: the new government and the vice-president have been announced or awaited for a year, while the generals were changed by decree."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.3,
+      "split": 0.1
+     },
+     "high": {
+      "bargain": 0.38,
+      "split": 0.32,
+      "arm": 0.18,
+      "fight": 0.12
+     },
+     "because": "The party’s notables owe their posts to the president and have waited for his choice, and the army stood by him in 1984; the attempt that year came from the palace guard itself."
+    }
+   ],
+   "sources": [
+    14,
+    13,
+    48,
+    27,
+    61
+   ]
+  },
+  {
+   "id": "CMR:ballot",
+   "title": "The ruling party against an opposition kept off the ballot",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Presidency, ruling party and Constitutional Council",
+     "actors": [
+      "CMR:presidency",
+      "CMR:cpdm",
+      "CMR:council"
+     ]
+    },
+    {
+     "name": "Opposition parties",
+     "actors": [
+      "CMR:fsnc",
+      "CMR:mrc",
+      "CMR:pcrn",
+      "CMR:sdf",
+      "CMR:manidem"
+     ]
+    }
+   ],
+   "about": "The state barred its best-known opponent from the election of 2025, then declared the president re-elected with 53.66%. The runner-up said he had won. Protests followed in several cities; UN sources counted 48 dead, the opposition 55, and up to 2,000 people were detained. The leader of the small party that had put the barred opponent forward died in custody. In October 2026 a military court convicted 66 detainees, and lawyers were still following about a hundred cases in November. The runner-up’s party is suspended, and the opponent barred in 2025 has been struck off again in Yaoundé, though courts have restored other lists. The government says the law was applied and calls the protests a plot. Parliament and the councils are to be elected on 7 February 2027, after two postponements.",
+   "regions": [
+    "Douala",
+    "Yaoundé",
+    "Garoua",
+    "Bafoussam",
+    "Maroua"
+   ],
+   "since": 1990,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1990,
+     "what": "The launch of the Social Democratic Front in Bamenda, before other parties were legal, ended with six people killed by the security forces",
+     "source": 32
+    },
+    {
+     "year": 2008,
+     "what": "A transport strike and the end of term limits brought five days of riots and more than 1,600 arrests",
+     "source": 26
+    },
+    {
+     "year": 2019,
+     "what": "The main opponent and many of his supporters were arrested after marches against the result of 2018, and freed eight months later",
+     "source": 70
+    },
+    {
+     "year": 2025,
+     "what": "Protests over the presidential result were met with live fire, with several dozen dead by the government’s own account",
+     "source": 5
+    },
+    {
+     "year": 2025,
+     "what": "The leader of MANIDEM, arrested in the week of the results, died in custody in Yaoundé on 1 December",
+     "source": 60
+    }
+   ],
+   "triggers": [
+    "Results of the vote of February 2027",
+    "A third postponement",
+    "The death or trial of a detained opponent",
+    "The return of the exiled runner-up",
+    "A cut in fuel subsidies"
+   ],
+   "restraints": [
+    "Opposition parties that disagree on boycott, alliance and leader",
+    "Parties with seats and councils to lose",
+    "Fear of a repeat of October 2025",
+    "Bishops and lawyers who document and mediate",
+    "A young population busy earning a living"
+   ],
+   "settlement": "An electoral commission chosen with the opposition, a second round for presidential elections, the release of those held since 2025 and an end to trials of civilians by soldiers.",
+   "rupture": "A disputed result with no president able to rule in person: crowds hold Douala and Garoua, and some units refuse to shoot.",
+   "share": 0.18,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.45,
+      "campaign": 0.35,
+      "bargain": 0.2
+     },
+     "high": {
+      "repress": 0.75,
+      "bargain": 0.15,
+      "campaign": 0.05,
+      "arm": 0.05
+     },
+     "because": "It has struck out opponents’ lists, suspended a party and tried protesters before a military court. It also lowered fuel duties and raised salaries to end the riots of 2008, and freed its main opponent after eight months in 2019."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.6,
+      "protest": 0.2,
+      "split": 0.12,
+      "bargain": 0.08
+     },
+     "high": {
+      "protest": 0.6,
+      "campaign": 0.2,
+      "split": 0.12,
+      "bargain": 0.05,
+      "arm": 0.03
+     },
+     "because": "It has petitioned, boycotted in 2020, marched and called for days at home in November 2025; its parties have never agreed on one candidate, and none has an armed wing."
+    }
+   ],
+   "sources": [
+    0,
+    5,
+    1,
+    3,
+    54,
+    58,
+    2,
+    67
+   ]
+  },
+  {
+   "id": "CMR:lake-chad",
+   "title": "The Far North between the state and the jihadists",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "Army, Rapid Intervention Brigade and vigilance committees",
+     "actors": [
+      "CMR:army",
+      "CMR:bir",
+      "CMR:vigilance"
+     ]
+    },
+    {
+     "name": "Boko Haram and Islamic State West Africa Province",
+     "actors": [
+      "CMR:jas",
+      "CMR:iswap"
+     ]
+    }
+   ],
+   "about": "Fighters from both branches of the Nigerian insurgency have raided the country’s northernmost region for more than ten years. They kill villagers, loot and kidnap: the UN counted 365 abductions and 113 civilian deaths in the region between July and September 2026. When the Nigerian army advances they cross into Cameroon to regroup, and raids on the Cameroonian side rose again after reports in September of a truce between Boko Haram and Nigeria, which the group denied. American military envoys came in May and June to prepare closer cooperation. Ransoms have become a source of income. The war in the west draws on the same army.",
+   "regions": [
+    "Far North",
+    "Mayo-Tsanaga",
+    "Mayo-Sava",
+    "Logone-et-Chari",
+    "Lake Chad"
+   ],
+   "local": true,
+   "since": 2014,
+   "rung": 4,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "United States",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Trained and equipped the Rapid Intervention Brigade for years, and agreed to send it armoured vehicles as part of a deal under which Cameroon takes in people deported from the United States",
+     "source": 21
+    },
+    {
+     "who": "Israel",
+     "iso3": "ISR",
+     "side": 0,
+     "how": "Retired Israeli officers raised the Rapid Intervention Brigade and led it for years; Israel has trained and equipped it",
+     "source": 21
+    },
+    {
+     "who": "Multinational Joint Task Force of the Lake Chad states",
+     "iso3": null,
+     "side": 0,
+     "how": "Joint operations with Nigeria and Chad against the armed groups",
+     "source": 16
+    },
+    {
+     "who": "Islamic State",
+     "iso3": null,
+     "side": 1,
+     "how": "ISWAP is its province in West Africa",
+     "source": 18
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2014,
+     "what": "Cameroon sent its first contingent of troops to the Nigerian border, after the insurgents had spilled over it",
+     "source": 29
+    },
+    {
+     "year": 2025,
+     "what": "Suspected Boko Haram fighters attacked army positions across Mayo-Tsanaga in July",
+     "source": 17
+    },
+    {
+     "year": 2026,
+     "what": "Raiders killed 15 villagers at Madegoua near Makary and emptied ten villages around it",
+     "source": 16
+    }
+   ],
+   "triggers": [
+    "A Nigerian offensive or a truce in Borno that pushes fighters east",
+    "Troops withdrawn to the west or to the capital",
+    "A flood or a failed harvest",
+    "A fight over water between herding and fishing villages, as in 2021",
+    "Ransoms that pay for more weapons",
+    "The end of a donor’s food aid"
+   ],
+   "restraints": [
+    "Rivalry between the two jihadist groups",
+    "Vigilance committees that know the ground",
+    "Joint operations with Nigeria and Chad",
+    "Little sign of local support for the insurgents, who live off the villages they raid"
+   ],
+   "settlement": "Police posts, wells, schools and roads in the border districts, a way out for fighters who surrender, and an arrangement around the lake with Nigeria, Chad and Niger.",
+   "rupture": "Garrisons leave for a crisis elsewhere, the groups hold a district around the lake for good, and committees armed by the state start fighting one another over land and water.",
+   "share": 0.16,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "fight": 0.55,
+      "arm": 0.2,
+      "repress": 0.15,
+      "bargain": 0.1
+     },
+     "high": {
+      "fight": 0.68,
+      "arm": 0.2,
+      "repress": 0.1,
+      "bargain": 0.02
+     },
+     "because": "It has fought every year since 2014, works beside village watch groups, and has set up elite bases at Hile Alifa and Bargaram near the lake."
+    },
+    {
+     "side": 1,
+     "low": {
+      "fight": 0.68,
+      "arm": 0.2,
+      "split": 0.12
+     },
+     "high": {
+      "fight": 0.8,
+      "arm": 0.12,
+      "split": 0.08
+     },
+     "because": "They raid every year, retreat across the border under pressure and return, and their two branches are violent rivals."
+    }
+   ],
+   "sources": [
+    15,
+    17,
+    16,
+    19,
+    53,
+    21,
+    62
+   ]
+  },
+  {
+   "id": "CMR:northern-pact",
+   "title": "The north’s parties and their old pact with the palace",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "Presidency and ruling party",
+     "actors": [
+      "CMR:presidency",
+      "CMR:cpdm"
+     ]
+    },
+    {
+     "name": "Parties rooted in the northern regions",
+     "actors": [
+      "CMR:fsnc",
+      "CMR:undp"
+     ]
+    }
+   ],
+   "about": "The first president came from the north, his successor from the south, and since the 1990s the parties of the north have moved between opposition and ministries. In 2025 two of the oldest allies stood against the president. One of them took a third of the official vote and drew crowds in Garoua that kept an armed vigil at his door; he is now in exile. The Far North alone held 3.1 million of the 17.5 million people counted in 2005. The post that would take over in a vacancy, the head of the Senate, is held by a traditional ruler from the North.",
+   "regions": [
+    "Garoua",
+    "Maroua",
+    "Ngaoundéré",
+    "North",
+    "Far North",
+    "Adamawa"
+   ],
+   "since": 1984,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1984,
+     "what": "Palace guards from the north rose when the president ordered their transfer; trials and a state of emergency of six months followed",
+     "source": 27
+    },
+    {
+     "year": 1992,
+     "what": "The UNDP won 68 of 180 seats, then lost two of its leaders to government posts",
+     "source": 33
+    },
+    {
+     "year": 2025,
+     "what": "A teacher died in Garoua, reportedly shot by a police officer during protests, and shops closed there for three days in November",
+     "source": 0
+    }
+   ],
+   "triggers": [
+    "A successor from the south named without consultation",
+    "The arrest of the exiled leader on his return",
+    "Seats taken from northern parties in February 2027",
+    "A drought year in the cotton belt"
+   ],
+   "restraints": [
+    "Northern ministers, chiefs and businessmen tied to the state",
+    "Rivalry between the two parties and between chiefs",
+    "A region already tired of war with the jihadists",
+    "Votes too scattered to win alone"
+   ],
+   "settlement": "A shared ticket, a guaranteed share of senior posts and public investment, and the exile’s return under an amnesty.",
+   "rupture": "Garoua and Maroua refuse the authority of the next president while part of the northern soldiers goes home.",
+   "share": 0.07,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.2,
+      "repress": 0.2
+     },
+     "high": {
+      "repress": 0.55,
+      "bargain": 0.4,
+      "arm": 0.05
+     },
+     "because": "It has offered ministries to northern leaders since the 1990s, kept one of them in government after he stood against the president, and suspended the party of the other."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.35,
+      "split": 0.15
+     },
+     "high": {
+      "protest": 0.45,
+      "campaign": 0.25,
+      "bargain": 0.18,
+      "split": 0.12
+     },
+     "because": "Both parties served in government for years between two breaks; in 2025 one went to the street and into exile, the other kept its ministry."
+    }
+   ],
+   "sources": [
+    0,
+    33,
+    27,
+    48,
+    31
+   ]
+  },
+  {
+   "id": "CMR:natives",
+   "title": "“Natives” and “non-natives”: who may stand for the big cities",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "Ruling party and Constitutional Council, which apply the rule on native communities",
+     "actors": [
+      "CMR:cpdm",
+      "CMR:council"
+     ]
+    },
+    {
+     "name": "Cameroon Renaissance Movement, which contests that reading",
+     "actors": [
+      "CMR:mrc"
+     ]
+    }
+   ],
+   "about": "The constitution tells the state to protect minorities and indigenous peoples. The electoral code asks every list to reflect the “sociological components” of its constituency, without defining them, and city mayors must be natives of the place. On 18 December 2026 the Constitutional Council struck out the MRC’s list in Yaoundé because 13 of its 14 names were, in its words, not from native groups. The rule is meant to give small communities a voice; critics of the ruling say the Council read into the code something it does not say. No group is a majority in the country, and Yaoundé and Douala have each passed three million people from everywhere.",
+   "regions": [
+    "Yaoundé",
+    "Douala",
+    "Centre",
+    "Littoral"
+   ],
+   "since": null,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2020,
+     "what": "A US State Department report described repeated threats between some Bamileke and some Beti since the disputed vote of 2018, inflamed by messages from government and political figures",
+     "source": 63
+    },
+    {
+     "year": 2023,
+     "what": "After a quarrel with a trader, a crowd in Sangmélima wrecked homes and shops of Bamoun residents and injured dozens",
+     "source": 65
+    },
+    {
+     "year": 2026,
+     "what": "The Constitutional Council invalidated a list in the capital for giving priority to non-native candidates",
+     "source": 3
+    }
+   ],
+   "triggers": [
+    "Lists struck out on the same ground elsewhere",
+    "Hate messages between supporters of rival candidates",
+    "A land dispute at the edge of Yaoundé or Douala",
+    "A succession presented as one region’s turn"
+   ],
+   "restraints": [
+    "More than 250 groups, none much larger than a quarter of the people",
+    "Mixed families, markets and parishes in every city",
+    "Parties that need votes from several regions",
+    "A state that has always shared out posts by region"
+   ],
+   "settlement": "A law that either defines the rule and applies it to all parties alike, or drops it for one citizenship and separate seats for small communities.",
+   "rupture": "Militants of rival parties attack shops and homes by surname during a succession or an election night.",
+   "share": 0.05,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.45,
+      "repress": 0.3,
+      "bargain": 0.25
+     },
+     "high": {
+      "repress": 0.6,
+      "campaign": 0.25,
+      "bargain": 0.15
+     },
+     "because": "The ruling party and the ministry went to court to have the list cancelled, and the Council agreed."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.65,
+      "protest": 0.15,
+      "bargain": 0.2
+     },
+     "high": {
+      "protest": 0.5,
+      "campaign": 0.4,
+      "split": 0.1
+     },
+     "because": "The party argues before the courts first: it filed petitions of its own for the 2027 vote, and it marched when its leader was barred in 2025."
+    }
+   ],
+   "sources": [
+    3,
+    52,
+    31,
+    58,
+    63,
+    65
+   ]
+  },
+  {
+   "id": "CMR:darkness",
+   "title": "Prices, power cuts and checkpoints: hauliers and employers against the state",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "Presidency and its ministries",
+     "actors": [
+      "CMR:presidency"
+     ]
+    },
+    {
+     "name": "Road transport unions and employers",
+     "actors": [
+      "CMR:hauliers",
+      "CMR:gecam"
+     ]
+    }
+   ],
+   "about": "Fuel prices rose twice in recent years, the grid fails, and trucks between Douala and the north pay at one checkpoint after another. In late November 2026 two power plants stood still because the national electricity company had not paid them; they restarted on 3 December. Teachers and hauliers have both won talks by striking or threatening to, and employers publish what the shortage costs them. A drivers’ strike began the riots of 2008.",
+   "regions": [
+    "Douala",
+    "National Road 1",
+    "Yaoundé"
+   ],
+   "since": 2008,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2008,
+     "what": "A strike by transport workers over fuel prices turned into riots in Douala, Yaoundé, Bamenda and other cities",
+     "source": 26
+    },
+    {
+     "year": 2022,
+     "what": "Teachers under the slogan “we have put up with too much” struck across the country in February; the presidency released money for unpaid bonuses and they suspended the strike in March",
+     "source": 64
+    },
+    {
+     "year": 2025,
+     "what": "Truck drivers blocked the road to the north in December after a clash between a gendarme and a driver",
+     "source": 25
+    }
+   ],
+   "triggers": [
+    "A new rise in fuel prices",
+    "A power cut of several days in Douala",
+    "The killing of a driver at a checkpoint"
+   ],
+   "restraints": [
+    "Ministers who negotiate as soon as a strike is announced",
+    "Fuel prices held down by the budget",
+    "Unions divided between owners and drivers"
+   ],
+   "settlement": "A paid-up power company, a fixed number of road checks and fuel prices that move by a known rule.",
+   "rupture": "A strike empties the markets of the cities for a week and the opposition’s supporters join the drivers.",
+   "share": 0.03,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.7,
+      "campaign": 0.15,
+      "repress": 0.15
+     },
+     "high": {
+      "bargain": 0.5,
+      "repress": 0.5
+     },
+     "because": "It called hauliers to talks in March, August and December 2026, promised fewer checks on the road to Chad and paid teachers in 2022; in 2008 it used the army first and lowered duties after."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.55,
+      "campaign": 0.3,
+      "protest": 0.15
+     },
+     "high": {
+      "protest": 0.6,
+      "bargain": 0.35,
+      "split": 0.05
+     },
+     "because": "They file a strike notice, meet the minister and suspend it; when talks fail, trucks stop on the road to the north."
+    }
+   ],
+   "sources": [
+    25,
+    24,
+    26,
+    64
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "NGA",
+   "about": "The International Court of Justice settled the quarrel over the Bakassi peninsula in Cameroon’s favour, and Nigeria withdrew. The land border of nearly 2,000 km is still poorly held: separatists and jihadists cross it both ways. The two governments signed a defence agreement in June 2026.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 49
+  },
+  {
+   "iso3": "TCD",
+   "about": "Chad’s trade and oil go out through Cameroon, and both armies fight around the lake. Armed groups, herds and refugees cross the border: more than 30,000 people fled into Chad after clashes over water in December 2021.",
+   "rung": 0,
+   "trend": "steady",
+   "source": 50
+  },
+  {
+   "iso3": "GNQ",
+   "about": "Strict border controls and migration checks hamper trade in the south. The two states agreed in February 2026 to share the gas of the Yoyo-Yolanda field, which lies across their sea border.",
+   "rung": 0,
+   "trend": "easing",
+   "source": 30
+  },
+  {
+   "iso3": "CAF",
+   "about": "The road from Douala is the Central African Republic’s way to the sea, and Cameroon shelters refugees from its wars. Armed groups make the border unsafe; the governments cooperate.",
+   "rung": 0,
+   "trend": "steady",
+   "source": 49
+  }
+ ],
+ "tilt": {
+  "civilWar": 1.15,
+  "coup": 1.3,
+  "autocracy": 1.3,
+  "growth": 0.95,
+  "because": "Two armed conflicts, a president of 93 and no named successor make a contested handover likelier than in similar countries; palace units that answer to one man and a coup attempt in 1984 raise the risk of soldiers deciding it. Against that, no coup has ever succeeded, the separatists are divided and have no state behind them, the jihadists raid more than they hold, and the regular army has stayed whole for four decades. No election has ever changed the president. Growth has been slow for a country with this much water, land and port traffic."
+ },
+ "economy": {
+  "engines": [
+   "Cocoa: beans alone earned 26.3% of export income in 2025, ahead of crude oil",
+   "Trade through Douala and Kribi, also for Chad and the Central African Republic",
+   "Hydropower on the Sanaga, with the 420-megawatt Nachtigal dam complete since March 2025",
+   "City services, the main source of growth since the 1990s",
+   "Timber, cotton and food farming"
+  ],
+  "weakSpots": [
+   "Oil and gas in decline, with output down 9.4% in 2025 and the gas export ship gone",
+   "Power cuts, and a national electricity company so far behind on its bills that two power plants stopped in November 2026",
+   "A high risk of debt distress although public debt is near 43% of GDP",
+   "About four people in ten below the national poverty line, with little progress in twenty years",
+   "Fuel imported since the only refinery burnt in 2019",
+   "War in two regions with large plantations, and raids, floods and cholera in the Far North"
+  ]
+ },
+ "threads": [
+  {
+   "id": "CMR:estates",
+   "title": "The plantations in the war",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "The Cameroon Development Corporation abandons its last estates in the South-West",
+   "aside": "The company had fed two regions for generations. The rubber trees went on growing in straight lines.",
+   "earliest": 2028,
+   "latest": 2044,
+   "chance": 0.2,
+   "needs": [
+    "war"
+   ],
+   "stops": [
+    "settlement"
+   ],
+   "today": "The state plantation company is the country’s second employer, with nearly 20,000 workers. At least 39 people were killed around its estates in the first five months of 2026, and analysts warn that it may stop work in the worst areas.",
+   "sources": [
+    47
+   ]
+  },
+  {
+   "id": "CMR:creditors",
+   "title": "The creditors are asked to wait",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "Cameroon asks its foreign creditors for more time",
+   "aside": "The request was sent by courier, prepaid at the courier’s insistence.",
+   "earliest": 2028,
+   "latest": 2050,
+   "chance": 0.35,
+   "needs": [
+    "debt"
+   ],
+   "stops": [
+    "boom"
+   ],
+   "today": "The country is rated at high risk of debt distress. Its foreign debt service for 2027 is put at 1,404.6 billion CFA francs, with China’s Eximbank by far the largest state lender.",
+   "sources": [
+    22,
+    59
+   ]
+  },
+  {
+   "id": "CMR:gorilla-gone",
+   "title": "The rarest gorilla",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "The Cross River gorilla is declared extinct in the wild",
+   "aside": "The sanctuary at Kagwene kept its name and, for some years, its guards.",
+   "earliest": 2066,
+   "latest": 2100,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [],
+   "today": "Fewer than 250 mature Cross River gorillas were left in 2014, in the hills on the border with Nigeria, part of them inside the region at war.",
+   "sources": [
+    41
+   ]
+  },
+  {
+   "id": "CMR:empty-chair",
+   "title": "Somebody becomes vice-president",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Cameroon names its first vice-president in more than half a century",
+   "aside": "The office had been ready for some time. Its driver, it was said, knew the city very well.",
+   "earliest": 2027,
+   "latest": 2034,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "coup"
+   ],
+   "today": "Parliament restored the vice-presidency in April 2026. The president appoints its holder, no deadline was set, and the post was still empty in November.",
+   "sources": [
+    30,
+    13,
+    14,
+    61
+   ]
+  },
+  {
+   "id": "CMR:census",
+   "title": "The census of 2026 is published",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "Cameroon finally learns how many people live in it",
+   "aside": "The 14,502 field agents were pleased to have the total number of people who had not paid them.",
+   "earliest": 2027,
+   "latest": 2036,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The last published census dates from 2005. A new count ran from April to September 2026, was extended twice and reached about 75% by unofficial figures; its 14,502 agents were still unpaid in October.",
+   "sources": [
+    31
+   ]
+  },
+  {
+   "id": "CMR:last-log",
+   "title": "The end of raw-log exports",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "The last shipload of raw logs leaves the port of Douala",
+   "aside": "The ban had been announced so often that several ministers had retired on its success.",
+   "earliest": 2028,
+   "latest": 2040,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [],
+   "today": "The Central African states plan a ban on all raw-log exports from 1 January 2028. Cameroon already bars 91 species, and logs brought in about 39 billion CFA francs in 2025.",
+   "sources": [
+    23
+   ]
+  },
+  {
+   "id": "CMR:bamenda-truce",
+   "title": "A ceasefire in the west",
+   "kind": "conflict",
+   "tone": "good",
+   "headline": "Government and separatists sign a ceasefire in Bamenda",
+   "aside": "The talks about who would attend had taken longer than the talks. Archivists kept the seating plan.",
+   "earliest": 2028,
+   "latest": 2046,
+   "chance": 0.4,
+   "needs": [
+    "settlement"
+   ],
+   "stops": [],
+   "today": "The war has gone on since 2017. Swiss and Canadian efforts lapsed, and the only truce of 2026 lasted three days, for the pope’s visit.",
+   "sources": [
+    7,
+    6,
+    12
+   ]
+  },
+  {
+   "id": "CMR:full-year",
+   "title": "A whole school year",
+   "kind": "society",
+   "tone": "good",
+   "headline": "Every school in the North-West and South-West completes a full year",
+   "aside": "Some of the new first-year pupils sat beside parents who had been sent home from the same classroom.",
+   "earliest": 2029,
+   "latest": 2046,
+   "chance": 0.5,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "About 45% of schools in the two English-speaking regions were not functioning in early 2026. Separatists enforced a week of lockdown at the start of the school year in September.",
+   "sources": [
+    10,
+    6
+   ]
+  },
+  {
+   "id": "CMR:limbe-scrap",
+   "title": "The burnt refinery of Limbe",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "The burnt refinery at Limbe is sold for scrap",
+   "aside": "It had stopped refining in 2019, and stopped being about to reopen a good deal later.",
+   "earliest": 2030,
+   "latest": 2048,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [],
+   "today": "The country’s only refinery has stood idle since a fire in May 2019. The government sought investors in June 2026 and had chosen none; fuel is imported.",
+   "sources": [
+    23
+   ]
+  },
+  {
+   "id": "CMR:lionesses-semi",
+   "title": "The Lionesses at the World Cup",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "The Indomitable Lionesses reach the semi-final of the World Cup",
+   "aside": "The day after was declared a public holiday, a formality, since nobody had planned to come in.",
+   "earliest": 2031,
+   "latest": 2059,
+   "chance": 0.1,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "women’s football World Cup",
+   "today": "Cameroon won the Women’s Africa Cup of Nations for the first time in August 2026 and is drawn with Jamaica, France and Iceland at the World Cup of 2027.",
+   "sources": [
+    30,
+    46
+   ]
+  },
+  {
+   "id": "CMR:grand-eweng",
+   "title": "The great dam on the Sanaga",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "The Grand Eweng dam turns its first turbine",
+   "aside": "The first brochure, which had promised the electricity a good deal sooner, was framed and hung in the control room.",
+   "earliest": 2036,
+   "latest": 2060,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Grand Eweng, planned at 1,000 megawatts at first and 1,800 later, was to start construction in 2022 and produce by 2028. In 2026 it was still a plan.",
+   "sources": [
+    37
+   ]
+  },
+  {
+   "id": "CMR:ballot-handover",
+   "title": "Power changes hands by a vote",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "An opposition candidate is sworn in as president",
+   "aside": "The protocol office found no precedent in its files and borrowed one from Ghana.",
+   "earliest": 2027,
+   "latest": 2100,
+   "chance": 0.33,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "The country has had two presidents since 1960, and none has lost an election. The official result of 2025 gave the runner-up 35.19%.",
+   "sources": [
+    0,
+    50
+   ],
+   "power": {}
+  },
+  {
+   "id": "CMR:generators",
+   "title": "The generators fall silent",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "The last factory generator in Douala’s industrial zone is switched off",
+   "aside": "Several residents reported the silence to the electricity company, out of habit.",
+   "earliest": 2038,
+   "latest": 2062,
+   "chance": 0.35,
+   "needs": [
+    "cheapPower"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Employers say 65% of firms rely on generators, at several times the price of grid power. An emergency solar programme of about 500 megawatts is looking for partners.",
+   "sources": [
+    24
+   ]
+  },
+  {
+   "id": "CMR:end-of-cfa",
+   "title": "The CFA franc is retired",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "Central Africa retires the CFA franc",
+   "aside": "Its name had been changed at independence so that nothing else would need to be.",
+   "earliest": 2036,
+   "latest": 2070,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [],
+   "today": "Six countries share the CFA franc, fixed at 655.957 to the euro and issued by a central bank in Yaoundé. France said in 2023 that it was open to a reform.",
+   "sources": [
+    43
+   ]
+  },
+  {
+   "id": "CMR:last-barrel",
+   "title": "The oil runs out",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "Cameroon pumps its last barrel of oil",
+   "aside": "The state oil company marked the day with a study of its own future, its eleventh.",
+   "earliest": 2045,
+   "latest": 2078,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [],
+   "today": "Output fell by 9.4% in 2025 to 19.4 million barrels. Cocoa beans earned more than crude oil that year, and the gas ship moored off Kribi has left.",
+   "sources": [
+    23
+   ]
+  },
+  {
+   "id": "CMR:sociological",
+   "title": "The end of the “sociological component”",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Parliament removes the “sociological component” from the electoral law",
+   "aside": "Nobody had ever defined it. This was thought to be the secret of its long service.",
+   "earliest": 2040,
+   "latest": 2075,
+   "chance": 0.25,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "The code asks lists to reflect the “sociological components” of a district. In December 2026 the Constitutional Council used the clause to strike out an opposition list in Yaoundé.",
+   "sources": [
+    3,
+    52
+   ]
+  },
+  {
+   "id": "CMR:last-watch",
+   "title": "The night watch ends",
+   "kind": "conflict",
+   "tone": "good",
+   "headline": "The last vigilance committee of the Far North stops its night watch",
+   "aside": "The committee went on meeting at dusk for some years, to discuss sleep.",
+   "earliest": 2042,
+   "latest": 2078,
+   "chance": 0.3,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war",
+    "neighbourWar"
+   ],
+   "today": "Villagers near Lake Chad stand guard from dusk to dawn against raiders. The UN counted 365 abductions in the region between July and September 2026.",
+   "sources": [
+    16,
+    15
+   ]
+  },
+  {
+   "id": "CMR:federation-again",
+   "title": "The federation returns",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Cameroon votes to become a federation again",
+   "aside": "The constitution of 1961 was found to be in good condition, having been so little used.",
+   "earliest": 2050,
+   "latest": 2095,
+   "chance": 0.15,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "The federation of 1961 was abolished by referendum in 1972. The best-known opposition leader called in April 2026 for a federal state to end the war in the west.",
+   "sources": [
+    7,
+    52
+   ]
+  },
+  {
+   "id": "CMR:two-region-vote",
+   "title": "A vote on leaving",
+   "kind": "conflict",
+   "tone": "neutral",
+   "headline": "The two English-speaking regions vote on whether to stay in Cameroon",
+   "aside": "It was the second such question put to them. The first, in 1961, had not offered independence as an answer.",
+   "earliest": 2060,
+   "latest": 2100,
+   "chance": 0.05,
+   "needs": [
+    "peace",
+    "democracy"
+   ],
+   "stops": [],
+   "today": "In 1961 the Southern Cameroons voted in a UN plebiscite to join Cameroon. Separatists have demanded independence with arms since 2017, and the state rejects any vote on it.",
+   "sources": [
+    7,
+    51
+   ]
+  },
+  {
+   "id": "CMR:chad-railway",
+   "title": "The railway to Chad",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The first train from Douala rolls into N’Djamena",
+   "aside": "The line had stopped at Ngaoundéré in the 1970s, where the passengers were told of a short delay.",
+   "earliest": 2055,
+   "latest": 2095,
+   "chance": 0.2,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "Plans for a line from Cameroon into Chad go back to the 1930s. The track from the coast ends at Ngaoundéré, and a new line of 528 km to the Chadian capital exists on paper.",
+   "sources": [
+    44,
+    49
+   ]
+  },
+  {
+   "id": "CMR:nyos-home",
+   "title": "The return to Lake Nyos",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "The people of Lake Nyos are officially allowed to go home",
+   "aside": "Most of them had been back for decades and received the news in their own kitchens.",
+   "earliest": 2050,
+   "latest": 2085,
+   "chance": 0.3,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "A cloud of carbon dioxide from the lake killed 1,746 people in 1986. Pipes have drawn off the gas since 2001, and families are resettling the area despite the risk.",
+   "sources": [
+    39
+   ]
+  },
+  {
+   "id": "CMR:lava-road",
+   "title": "Mount Cameroon reaches the sea",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "Lava from Mount Cameroon reaches the Atlantic",
+   "aside": "The country gained several hectares, its only change of borders ever settled without lawyers.",
+   "earliest": 2045,
+   "latest": 2100,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [],
+   "today": "The volcano erupted nine times between 1909 and 2012. A flow reached the coast in 1922, and another stopped 200 metres short of the sea in 1999.",
+   "sources": [
+    40
+   ]
+  },
+  {
+   "id": "CMR:bamum-signs",
+   "title": "The script of King Njoya",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "Foumban puts up street signs in the Bamum script",
+   "aside": "The script had once taken fourteen years to invent. The committee on lettering needed nineteen.",
+   "earliest": 2058,
+   "latest": 2096,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "King Njoya’s court created a script for Bamum between 1896 and 1910. It fell out of use around 1931, and a project in Foumban has worked to revive it since about 2007.",
+   "sources": [
+    38
+   ]
+  },
+  {
+   "id": "CMR:pidgin-house",
+   "title": "Pidgin in parliament",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "The National Assembly holds its first sitting in Pidgin",
+   "aside": "For the first time on record, the interpreters had nothing to do and the deputies had been understood.",
+   "earliest": 2065,
+   "latest": 2100,
+   "chance": 0.12,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "Pidgin is the common language of most people in the west, and Camfranglais mixes both official languages in the cities. Neither has official status.",
+   "sources": [
+    42
+   ]
+  },
+  {
+   "id": "CMR:lagdo-low",
+   "title": "The Lagdo reservoir fails the rice fields",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "The Lagdo reservoir runs too low to water the rice of the Bénoué",
+   "aside": "The canals, rebuilt twice, were in excellent repair.",
+   "earliest": 2062,
+   "latest": 2100,
+   "chance": 0.3,
+   "needs": [
+    "warming3"
+   ],
+   "stops": [],
+   "today": "Water from the Lagdo dam returned to 212 hectares of rice at Gounougou in July 2026 through a rebuilt canal. Temperatures in the north often pass 38 °C.",
+   "sources": [
+    45
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2025 Cameroonian presidential election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025_Cameroonian_presidential_election",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Cameroon sets date for twice-delayed legislative and local elections",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/11/10/cameroon-sets-date-for-twice-delayed-legislative-and-local-elections",
+   "date": "2026-11-10"
+  },
+  {
+   "title": "Cameroon votes 7 February 2027 for parliament and councils",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-legislative-municipal-elections-2027-guide-2026/",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Législatives 2027 : le MRC éliminé dans le Mfoundi et le Wouri Est",
+   "publisher": "Cameroun24",
+   "url": "https://cameroun24.net/article/77428-legislatives-2027-le-mrc-elimine-dans-le-mfoundi-et-le-wouri-est-kamto-et-nintcheu-hors-course.html",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "67 parties for parliament, 76 for councils: ELECAM sets stage for February 7, 2027 twin elections",
+   "publisher": "Cameroon Tribune",
+   "url": "https://cameroon-tribune.cm/article.html/83383/fr.html/details_2",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Cameroon: Killings, Mass Arrests Follow Disputed Elections",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2025/11/11/cameroon-killings-mass-arrests-follow-disputed-elections",
+   "date": "2025-11-11"
+  },
+  {
+   "title": "Timeline of the Anglophone Crisis (2026)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Timeline_of_the_Anglophone_Crisis_(2026)",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Cameroon’s ex-rebels caught between hiding and broken promises",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/11/23/cameroons-ex-rebels-caught-between-hiding-and-broken-promises",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "Cameroon separatist leader pleads not guilty at war crimes trial in Norway",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/11/24/cameroon-separatist-leader-pleads-not-guilty-in-war-crimes-trial",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "Cameroon: populations at risk",
+   "publisher": "Global Centre for the Responsibility to Protect",
+   "url": "https://www.globalr2p.org/countries/cameroon/",
+   "date": null
+  },
+  {
+   "title": "Cameroon: The situation and treatment of Anglophones by society and the authorities (2024–May 2026)",
+   "publisher": "Immigration and Refugee Board of Canada",
+   "url": "https://irb-cisr.gc.ca/en/country-information/rir/Pages/index.aspx?doc=459139",
+   "date": "2026-06-04"
+  },
+  {
+   "title": "Ambazonia Defence Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ambazonia_Defence_Forces",
+   "date": "2026-09-18"
+  },
+  {
+   "title": "Interim Government of Ambazonia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interim_Government_of_Ambazonia",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Cameroonians await government reshuffle after Biya’s return",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/10/17/cameroonians-await-government-reshuffle-after-biyas-return",
+   "date": "2026-10-17"
+  },
+  {
+   "title": "Who is really running Cameroon amid President Biya’s prolonged absence?",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/11/12/cameroon-who-is-really-calling-the-shots",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "Kidnappings climb in Cameroon’s Far North",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-kidnappings-climb-far-north/",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Hundreds flee homes in Far North Cameroon after armed group raid kills 15",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/9/22/hundreds-flee-homes-in-far-north-cameroon-after-armed-group-raid-kills-15",
+   "date": "2026-09-22"
+  },
+  {
+   "title": "Africa Overview: July 2026",
+   "publisher": "ACLED",
+   "url": "https://acleddata.com/update/africa-overview-july-2026",
+   "date": "2026-07-06"
+  },
+  {
+   "title": "Islamic State – West Africa Province",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Islamic_State_%E2%80%93_West_Africa_Province",
+   "date": "2026-09-18"
+  },
+  {
+   "title": "Cameroon",
+   "publisher": "UN Office for the Coordination of Humanitarian Affairs",
+   "url": "https://www.unocha.org/cameroon",
+   "date": null
+  },
+  {
+   "title": "Cameroon Armed Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cameroon_Armed_Forces",
+   "date": "2026-08-29"
+  },
+  {
+   "title": "Rapid Intervention Brigade",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rapid_Intervention_Brigade",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "Cameroon: overview",
+   "publisher": "World Bank",
+   "url": "https://www.worldbank.org/en/country/cameroon/overview",
+   "date": null
+  },
+  {
+   "title": "Cameroon natural resources explained",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-natural-resources-explained-2026/",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "Cameroon seeks partners for an emergency solar programme",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-solar-emergency-programme-global-south-utilities-power-cuts/",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Cameroon’s transport minister calls unions to strike talks",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-transport-minister-unions-strike-talks/",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "2008 Cameroonian anti-government protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2008_Cameroonian_anti-government_protests",
+   "date": "2026-08-11"
+  },
+  {
+   "title": "1984 Cameroonian coup attempt",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1984_Cameroonian_coup_attempt",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Cameroon War",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cameroon_War",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Cameroon–Nigeria relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cameroon%E2%80%93Nigeria_relations",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "2026 in Cameroon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_in_Cameroon",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Cameroon people, ethnic groups, languages and faith",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-population-ethnic-groups-explained-2026/",
+   "date": "2026-10-23"
+  },
+  {
+   "title": "Social Democratic Front (Cameroon)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Social_Democratic_Front_(Cameroon)",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "National Union for Democracy and Progress (Cameroon)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/National_Union_for_Democracy_and_Progress_(Cameroon)",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Cameroonian Party for National Reconciliation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cameroonian_Party_for_National_Reconciliation",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Pope Leo calls on Cameroon to reject violence as 120,000 join Mass",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/4/17/pope-leo-calls-on-cameroonians-to-reject-violence-as-120000-join-mass",
+   "date": "2026-04-17"
+  },
+  {
+   "title": "Visits by Pope Leo XIV to Algeria, Cameroon, Angola, and Equatorial Guinea",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Visits_by_Pope_Leo_XIV_to_Algeria,_Cameroon,_Angola,_and_Equatorial_Guinea",
+   "date": "2026-10-03"
+  },
+  {
+   "title": "Grand Eweng Hydroelectric Power Station",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Grand_Eweng_Hydroelectric_Power_Station",
+   "date": "2026-07-01"
+  },
+  {
+   "title": "Bamum script",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bamum_script",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Lake Nyos",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lake_Nyos",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Mount Cameroon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mount_Cameroon",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "Cross River gorilla",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cross_River_gorilla",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "Languages of Cameroon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Languages_of_Cameroon",
+   "date": "2026-09-07"
+  },
+  {
+   "title": "Central African CFA franc",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Central_African_CFA_franc",
+   "date": "2026-08-31"
+  },
+  {
+   "title": "Rail transport in Chad",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Chad",
+   "date": "2026-10-10"
+  },
+  {
+   "title": "Water Returns to Cameroon’s Bénoué Valley, Bringing New Hope for Farmers",
+   "publisher": "World Bank",
+   "url": "https://www.worldbank.org/en/news/feature/2026/10/26/water-returns-cameroon-benoue-valley-bringing-new-hope-for-farmers",
+   "date": "2026-10-26"
+  },
+  {
+   "title": "Cameroon women’s national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cameroon_women%27s_national_football_team",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Is Cameroon’s latest wave of violence bankrupting state-agribusiness?",
+   "publisher": "ACLED",
+   "url": "https://acleddata.com/expert-comment/cameroons-latest-wave-violence-bankrupting-state-agribusiness",
+   "date": "2026-05-28"
+  },
+  {
+   "title": "Cameroon politics: key players in 2026",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-politics-key-players-2026/",
+   "date": "2026-11-08"
+  },
+  {
+   "title": "Cameroon in Central Africa explained",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-in-central-africa-explained-2026/",
+   "date": null
+  },
+  {
+   "title": "Cameroon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cameroon",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Anglophone Crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anglophone_Crisis",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Cameroon’s Constitutional Council opens hearings on candidate lists",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-constitutional-council-first-hearing-candidate-lists/",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Cameroon security and crime explained",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-security-crime-explained-2026/",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Tchiroma says 19 detainees freed from Kondengui",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-tchiroma-says-19-detainees-freed-kondengui/",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Issa Tchiroma",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Issa_Tchiroma",
+   "date": "2026-08-11"
+  },
+  {
+   "title": "Yaoundé court must decide which council lists stay on the ballot",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-yaounde-court-council-list-disputes/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Cameroon People’s Democratic Movement",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cameroon_People%27s_Democratic_Movement",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Cameroon Doubles Down on Excluding Opposition Candidate from Elections",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2025/08/06/cameroon-doubles-down-on-excluding-opposition-candidate-from-elections",
+   "date": "2025-08-06"
+  },
+  {
+   "title": "Cameroon’s China trade gap hits US$3.2 billion",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/cameroon-china-trade-gap-3-2-billion-2026/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Anicet Ekane",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anicet_Ekane",
+   "date": "2026-07-20"
+  },
+  {
+   "title": "Vice President of Cameroon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vice_President_of_Cameroon",
+   "date": "2026-09-08"
+  },
+  {
+   "title": "Boko Haram insurgency",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Boko_Haram_insurgency",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "2020 Country Reports on Human Rights Practices: Cameroon",
+   "publisher": "US Department of State",
+   "url": "https://www.state.gov/reports/2020-country-reports-on-human-rights-practices/cameroon/",
+   "date": null
+  },
+  {
+   "title": "2022 Country Reports on Human Rights Practices: Cameroon",
+   "publisher": "US Department of State",
+   "url": "https://www.state.gov/reports/2022-country-reports-on-human-rights-practices/cameroon/",
+   "date": null
+  },
+  {
+   "title": "2023 Country Reports on Human Rights Practices: Cameroon",
+   "publisher": "US Department of State",
+   "url": "https://www.state.gov/reports/2023-country-reports-on-human-rights-practices/cameroon/",
+   "date": null
+  },
+  {
+   "title": "African Movement for New Independence and Democracy",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/African_Movement_for_New_Independence_and_Democracy",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Contentieux législatives, municipales : Elections Cameroon s’ajuste",
+   "publisher": "Cameroon Tribune",
+   "url": "https://www.cameroon-tribune.cm/article.html/83804/fr.html/contentieux-legislatives-municipales-elections-cameroon-sajuste",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "North West: parties now know councils for competition",
+   "publisher": "Cameroon Tribune",
+   "url": "https://www.cameroon-tribune.cm/article.html/83805/fr.html/north-west-parties-now-know-councils-for-competition",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Presidential Guard (Cameroon)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Presidential_Guard_(Cameroon)",
+   "date": "2025-11-13"
+  },
+  {
+   "title": "Maurice Kamto",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Maurice_Kamto",
+   "date": "2026-10-29"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "MRC: the ministry refused to recognise the party convention of December 2025; the file said it had not recognised the president elected in October 2026. That vote is contested by a rival, not by the ministry.",
+   "Protest trials: a military court convicted 66 detainees on 8 October 2026; the file said it was still trying them.",
+   "Added what was missing from the crisis of 2025: the leader of MANIDEM, the party that had put the barred opponent forward, died in custody on 1 December 2025. MANIDEM is now an actor.",
+   "National Assembly: its extended term ended on 20 December 2026, so no party holds seats today; the text on the CPDM and the UNDP says so.",
+   "Constitutional Council and courts: added the lists they restored, beside those they struck out, and the SDF council lists struck out in the North-West.",
+   "Rapid Intervention Brigade: it does not guard the palace. That is the Presidential Guard, now an actor in the succession divide.",
+   "Vice-presidency: the source cited did not say the holder may not stand at the next election; one that does was added.",
+   "Natives and non-natives: a precedent from the war of 1955 to 1964 did not bear on city lists. Replaced by the threats reported in 2020 and the violence in Sangmélima in 2023. Both readings of the rule are given, and “quotas” is gone from the name of a side, since the code sets none.",
+   "English-speaking regions: added the killings at Ngarbuh (2020) and Gidado (2026) and the community dialogue opened in September 2026; the peace process Canada announced is described as its source does.",
+   "Lake Chad: added the truce reported and denied in September 2026 and Israel’s role in the elite brigade; American support now cites a source that describes it, with the armoured vehicles promised in a deportation deal.",
+   "Power: the two plants stopped for unpaid bills restarted on 3 December 2026. Added the teachers’ strike of 2022.",
+   "Garoua: the teacher’s death is given as reported, not as established.",
+   "The hauliers’ alliance and the employers’ group are named as the sources name them.",
+   "Bakassi: removed two dates the cited page does not give.",
+   "Chances of 24 threads lowered, and the tilt towards a coup from 1.4 to 1.3, since none has ever succeeded.",
+   "Two asides rewritten: one hinted at wrongdoing nobody has proved, the other gave a wrong date."
+  ],
+  "unconfirmed": [
+   "The search tool ran out during this check. Events of 19 to 23 December 2026 rest on pages opened one by one, and a vice-president or a government named in those days could have been missed.",
+   "About fourteen sources are Rio Times pages that relay Cameroonian and UN reports with the help of software. The 365 abductions, the 112 councils with a single list, the census figures and the strike notices were not seen in the originals.",
+   "The two sides of the succession divide are institutions grouped by the author. No open split between them is documented.",
+   "The shares of the vote of 2025 are the official ones, which the runner-up disputes.",
+   "Fighters: the figure for the ADF dates from 2019, that for the Rapid Intervention Brigade from 2018, and that for ISWAP covers four countries. No source gives a size for the Interim Government’s militias, the Bui and Bambalang units, Boko Haram in Cameroon, the Presidential Guard or the vigilance committees.",
+   "A truce between Boko Haram and Nigeria is reported by some and denied by the group.",
+   "Nobody has claimed the attack on Gidado, as far as the pages read say.",
+   "Crisis Group and Minority Rights Group refuse automated reading; their pages were not used.",
+   "Every address opened in this check, but the connection was slow: when many are tried at once, the automatic test reports some as not answering."
+  ]
+ }
+}

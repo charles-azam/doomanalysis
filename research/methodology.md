@@ -34,7 +34,7 @@ Agents helped locate documents, extract observations, write importers and tests,
 | Area | Source and calculation | Page or component |
 |---|---|---|
 | Navigation and search | [Site sections](../src/model/site-navigation.ts), [atlas sections](../src/model/atlas-sections.ts), [selection transfer](../src/model/atlas-navigation.ts), [search entries](../src/data/atlas/directory.ts), [ranking](../src/model/atlas-directory.ts) | [AtlasFinder](../src/components/AtlasFinder.tsx), [Base](../src/layouts/Base.astro) |
-| Statistics | [Indicator metadata](../src/data/atlas/metrics.ts), [units](../src/model/atlas-units.ts), [years and formatting](../src/model/atlas-present.ts), [colour scale](../src/model/map-scale.ts) | [World](../src/pages/world.astro), [PresentAtlas](../src/components/PresentAtlas.tsx), [AtlasMap](../src/components/AtlasMap.tsx) |
+| Statistics | [Indicator metadata](../src/data/atlas/metrics.ts), [units](../src/model/atlas-units.ts), [years and formatting](../src/model/atlas-present.ts), [history since 1960](../src/model/atlas-history.ts), [colour scale](../src/model/map-scale.ts) | [World](../src/pages/world.astro), [PresentAtlas](../src/components/PresentAtlas.tsx), [AtlasMap](../src/components/AtlasMap.tsx) |
 | Trade and economic profiles | [Products](../src/model/trade-products.ts), [national accounts](../src/model/economy.ts), [dependencies](../src/model/reliance.ts) | [EconomyAtlas](../src/components/EconomyAtlas.tsx), [CountryEconomy](../src/components/CountryEconomy.tsx) |
 | Planet | [Earth](../src/model/earth/), [resources](../src/model/resources/) | [Planet pages](../src/pages/planet/) |
 | Societies | [Population and communities](../src/model/society/), [relations and institutions](../src/model/relations/) | [Societies pages](../src/pages/societies/) |
@@ -46,9 +46,9 @@ Agents helped locate documents, extract observations, write importers and tests,
 
 The country selector covers 221 economies and territories in this release. Few indicators have observations for all of them. A country can be selectable even if the map has no polygon for it. World opens globally. A selected place belongs to the section it controls. Preserve a country, comparison, year or product across navigation only when the destination understands it.
 
-**Statistics.** The default map year is the most recent with at least 80% of the peak reporting coverage since 2015. The profile can use separate latest dates for each series. Keep the year visible. To derive a headcount, check that the denominator refers to the same population, territory, period and age group. A percentage of employed people cannot be multiplied by the entire population. Keep the original rate available. See the [unit tests](../tests/atlas-units.test.ts).
+**Statistics.** Series run from 1960, or the first year the World Bank publishes, to 2025. The default map year is the most recent with at least 80% of the peak reporting coverage since 2015. The profile can use separate latest dates for each series. Keep the year visible, and beside it how many places report that year: a rank of 110 countries in 1960 and one of 198 in 2025 compare different sets. Keep a source’s impossible readings in the download and out of the charts, by a rule that names the measure and never the country. A zero can stand for a missing figure: Venezuela’s exports read 0% of GDP from 1991 to 2011. Current-dollar amounts move with exchange rates. See the [history tests](../tests/atlas-history.test.ts). To derive a headcount, check that the denominator refers to the same population, territory, period and age group. A percentage of employed people cannot be multiplied by the entire population. Keep the original rate available. See the [unit tests](../tests/atlas-units.test.ts).
 
-**Colour.** The World map uses a fixed scale for a given measure across years. Large positive amounts can use square roots so smaller producers remain visible. Bounded scores and shares can use linear scales. Signed measures need both signs and a meaningful zero. Label actual ticks and units, leave absent values grey and test two very different magnitudes. Other maps have domain-specific scales. A transformed colour scale should not transform the displayed amount or the sort order.
+**Colour.** The World map uses a fixed scale for a given measure, set by the range of its whole record since 1960. Large positive amounts can use square roots so smaller producers remain visible. Bounded scores and shares can use linear scales. Signed measures need both signs and a meaningful zero. Label actual ticks and units, leave absent values grey and test two very different magnitudes. Other maps have domain-specific scales. A transformed colour scale should not transform the displayed amount or the sort order.
 
 **Trade.** World statistics answer how a country changed. Economy answers who traded with whom. All goods uses IMF partner data for 2025 in this release. A product selection switches to the CEPII BACI HS22 2024 records. BACI reconciles reporters and uses its own valuation. Pair a seller with a buyer once. For a four-digit heading sum its six-digit children. Preserve unknown quantities even when value is available. The [trade page](../src/pages/economy.astro) documents the different rules for absent observations and product balances.
 
@@ -88,11 +88,20 @@ Separate three representations.
 
 The [production tests](../tests/production.test.ts) currently require at least four routes per page and five main steps per route. They check connectivity, arrow direction, citations, destinations, comparison coverage and the prompt. Those counts are regression checks. Choose routes for their explanatory value. A clean test run cannot identify a major process that the research omitted.
 
-### Two pages with their own conventions
+### Three pages with their own conventions
 
 **Defence.** [The importer](../scripts/industry-defense.py) reads the SIPRI 1949–2025 expenditure workbook, edition 1.2. Run `uv run scripts/industry-defense.py path/to/workbook.xlsx` to use a retained copy. Omitting the path downloads the edition named in the file. The result is [a compact snapshot](../src/data/atlas/defense.json). The workbook provides spending, GDP share, spending per resident and series for real change. The importer converts millions to dollars, proportions to percentages and computes 100 × (2025 / 2015 − 1) using constant 2024 dollars. A growth flag can come from either endpoint. At release, 151 places had data and 146 had both endpoints. Keep the published world total separate from the sum of visible rows.
 
 The figures for the world GDP share and per-person amount, the ten contractors, the suppliers and recipients and their partners are maintained separately in [defense.ts](../src/model/defense.ts). Refresh them against the linked SIPRI reports, including the footnotes, reporting years and flags. The two directions of the 2021–25 transfers table each have their own worldwide denominator. A partner’s percentage is conditional on the country in its row. Expenditure includes operating costs. Revenues include foreign sales. Transfers measure volume. Adding these measures would count different things and sometimes the same purchase twice. See [the page notes](../src/pages/industries/defense.astro), [tests](../tests/defense.test.ts) and [SIPRI terms](https://www.sipri.org/about/terms-and-conditions).
+
+**Housing.** [The importer](../scripts/industry-housing.py) runs as `uv run scripts/industry-housing.py path/to/empty/cache`. It downloads each source once and writes [the snapshot](../src/data/atlas/housing.json) and [the yearly series](../src/data/atlas/housing-history.json). Counts for Germany, Austria and Poland come from releases and are written in the script. Change the period constants, the reference years copied from the OECD notes and [the model](../src/model/housing.ts) together.
+
+- Eurostat’s cost overburden includes energy, repairs and taxes. The OECD rent burden covers rent alone and tenants alone. Keep them apart.
+- OECD and BIS house price levels are indices. Compare changes since 2015, never levels. The rent index follows all tenants, so it trails the rents asked for new leases.
+- The OECD table of completed dwellings mixes completions, starts and permits. Use the statistics offices, and name what each one counts beside its figure. Leave out a country that publishes only permits or starts.
+- UN-Habitat marks some slum shares as the country’s own definition. They appear with † when the country is selected and stay off the map and the ranking.
+- ILO modelled values after 2024 are projections in the edition used. Construction (ISIC F) covers roads and offices as well as homes.
+- The US cost survey rests on 41 answers. Its shares describe the builders who replied.
 
 **Robotics.** Keep the shipment window and definition beside the market chart. A pictured model is an example of a manufacturer’s range. Label the ability index as invented. Do not fit one trend to success rates on unrelated tasks. Separate design gains from intervention rates, uptime, factory capacity, fleet retirement and the tasks people still perform. Check the [Markdown](https://doomanalysis.com/technologies/robotics/notes.md) and [JSON](https://doomanalysis.com/technologies/robotics/data.json) exports against the same source records as the page. A research exercise under `research/forecasting/` can intentionally use an older assumption.
 
@@ -107,7 +116,7 @@ Two numbers often get confused. The overall simulation summarizes 100,000 future
 From a clean checkout use a Node version with TypeScript stripping. Node 24 was used for the December release. Install the lockfile with `npm ci`. Use `npm run dev` to preview changes. The standard checks in [AGENTS.md](../AGENTS.md) apply before merging. For a focused pass while editing, run the relevant subset first.
 
 ```sh
-node --experimental-strip-types --test tests/production.test.ts tests/defense.test.ts tests/site-navigation.test.ts
+node --experimental-strip-types --test tests/production.test.ts tests/defense.test.ts tests/housing.test.ts tests/site-navigation.test.ts
 node --experimental-strip-types --test tests/atlas-*.test.ts tests/economy.test.ts tests/energy.test.ts
 ```
 

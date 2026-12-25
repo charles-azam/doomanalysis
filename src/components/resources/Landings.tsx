@@ -282,9 +282,9 @@ function Rows({ book, ocean, mapGround }: PageProps & { book: LandingBook }) {
         </p>
         <p>
           Kilde: <a href={book.sources.methods}>Fiskeridirektoratet</a> · <a href={marineSources.license}>NLOD</a> ·{' '}
-          <a href={raw}>{year} source CSV in ZIP</a> · <a href={landingFile}>Aggregated records</a>. English species
-          names and area codes from <a href={fleetSource}>FAO</a>. The register can include research and sold
-          recreational catch. Fish for meal or oil may contain bycatch.
+          <a href={raw}>{year} source CSV in ZIP</a> · <a href={landingFile}>Aggregated records</a>. Species names
+          and area codes from <a href={fleetSource}>FAO</a>. The register can include research and sold recreational
+          catch. Fish for meal or oil may contain bycatch.
         </p>
       </details>
     </>

@@ -1,0 +1,80 @@
+---
+import famines from '../../../data/century/famines.json'
+import history from '../../../data/century/history.json'
+import judgement from '../../../data/century/judgement.json'
+import pairs from '../../../data/century/pairs.json'
+import rates from '../../../data/century/rates.json'
+import parameters from '../../../data/century/world/parameters.json'
+import type { Origin } from '../../../data/century/method.ts'
+import { inWords } from '../../../model/century/measure.ts'
+import type { Kind, Middle } from '../../../model/century/middle-file.ts'
+import type { Panel } from '../../../model/century/panels-file.ts'
+
+/** Who gives each chance: three lists, by where the chance comes from, each with how often the event comes in a century. A kind that the futures were not counted for has no row. */
+type Props = { middle: Middle; pacts: { value: number; url: string }; hazards: number; epidemics: number; technologies: number; threads: number; dates: number }
+const { middle, pacts, hazards, epidemics, technologies, threads, dates } = Astro.props
+const fitted = rates['2025'].rates, states = pairs.sets['2025']
+const readings = `${inWords(judgement.readings.length)} readings`
+/** The panels that were asked. */
+const panels = (question: Panel['silent'][number]): string => `${inWords((judgement.panels as unknown as Panel[]).filter((entry) => !entry.silent.includes(question)).length)} panels`
+const turnover = parameters.find((entry) => entry.id === 'election-throws-out-government')!
+const whole = (value: number): string => value.toLocaleString('en-US')
+/** A number of times in a century, or for a rare event the futures of a hundred that see it. */
+const often = (kind: Kind): { value: string; unit: string } => {
+  const times = middle.often[kind] ?? 0
+  return times >= 2 ? { value: whole(times >= 100 ? Number(times.toPrecision(2)) : Math.round(times)), unit: 'times' } : { value: `${Math.round(100 * (middle.ever[kind]?.by2100 ?? 0))}%`, unit: 'of futures' }
+}
+const early = (kind: Kind): number => Math.round(100 * (middle.ever[kind]?.by2050 ?? 0))
+const columns: { from: Origin; title: string; rows: { kind: Kind; name: string; basis: string; url?: string }[] }[] = [
+  { from: 'judged', title: 'Judged by Claude and by forecasters', rows: [
+    { kind: 'escape', name: 'AI escapes human control', basis: `${readings}, and ${inWords(judgement.panels.length)} panels` },
+    { kind: 'takeover', name: 'A democracy is taken over with AI', basis: `${readings} by Claude` },
+    { kind: 'made', name: 'An epidemic made by people', basis: `${readings}, and ${panels('made')}` },
+    { kind: 'nuclear', name: 'A nuclear weapon is used', basis: `${readings}, and ${panels('nuclear')} · ${early('nuclear')}% by 2050` },
+    { kind: 'taiwan', name: 'A war over Taiwan', basis: `${readings} by Claude · ${early('taiwan')}% by 2050` },
+    { kind: 'technologies', name: 'A new technology arrives', basis: `${technologies} followed, each with three dates` },
+    { kind: 'stories', name: 'A country’s story comes true', basis: `${whole(threads)} written, each with a chance` },
+    { kind: 'moves', name: 'A group strikes, talks or arms', basis: 'its habits in calm and tense years' },
+  ] },
+  { from: 'counted', title: 'Counted in the record', rows: [
+    { kind: 'starts', name: 'A conflict starts inside a country', basis: `${fitted.onset.yes} starts in ${whole(fitted.onset.rows)} country-years of peace` },
+    { kind: 'grows', name: 'It grows into a war', basis: `${fitted.rise.yes} times in ${whole(fitted.rise.rows)} country-years of conflict` },
+    { kind: 'ends', name: 'It ends', basis: `${fitted.fade.yes + fitted.stop.yes} times in ${whole(fitted.fade.rows + fitted.stop.rows)} country-years of fighting` },
+    { kind: 'coups', name: 'A coup is tried', basis: `${fitted.coup.yes} times in ${whole(fitted.coup.rows)} country-years` },
+    { kind: 'regimes', name: 'Democracy falls or rises', basis: 'every yearly change of V-Dem’s index' },
+    { kind: 'states', name: 'Two states start to fight', basis: `${states.started} starts in ${states.years} years, ${history.began.filter(([year]) => Number(year) >= 2000).length} since 2000` },
+    { kind: 'slumps', name: 'A country’s economy slumps', basis: 'every yearly change of income' },
+    { kind: 'famines', name: 'A famine kills 100,000 or more', basis: `${famines.began.length} begun from ${Math.min(...famines.began.map(([, first]) => Number(first)))} to ${famines.last}`, url: famines.source.url },
+  ] },
+  { from: 'published', title: 'From published work', rows: [
+    { kind: 'hazards', name: 'A great disaster', basis: `${hazards} dangers, each with a published chance, and the other earthquakes, floods and storms as on record` },
+    { kind: 'pandemics', name: 'A natural epidemic on the scale of COVID-19 or worse', basis: `${epidemics} sizes, from the epidemics since 1600`, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10041107/' },
+    { kind: 'allies', name: 'An ally joins a war', basis: `${pacts.value}% of defence pacts were honoured in the wars of 1816–2003`, url: pacts.url },
+    { kind: 'dates', name: 'A date already set comes', basis: `${dates} treaties, plans and events in the sky` },
+    { kind: 'votes', name: 'A vote changes who governs', basis: `${Math.round(100 * turnover.value)}% of the latest elections on record`, url: 'https://doi.org/10.1093/restud/rdae108' },
+  ] },
+]
+---
+
+<div class="chances">
+  {columns.map((column) => (
+    <details open class={column.from === 'judged' ? undefined : 'folds-small'}>
+      <summary><h3><i class={`o ${column.from}`} />{column.title}</h3></summary>
+      <ul>
+        {column.rows.filter((row) => middle.often[row.kind] !== undefined).map((row) => {
+          const rate = often(row.kind)
+          return (
+            <li>
+              <span>{row.name}</span><b class="figures">{rate.value}<small> {rate.unit}</small></b>
+              <small class="grey">{row.url ? <a class="source" href={row.url}>{row.basis}</a> : row.basis}</small>
+            </li>
+          )
+        })}
+      </ul>
+    </details>
+  ))}
+</div>
+<script is:inline>
+  // Under each other on a small screen, only the first list stands open.
+  if (window.matchMedia('(max-width: 1000px)').matches) document.querySelectorAll('.chances .folds-small').forEach((list) => { list.open = false })
+</script>

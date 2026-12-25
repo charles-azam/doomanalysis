@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useRanking } from './useRanking.tsx'
 import { AtlasMap } from './AtlasMap.tsx'
+import { TaiwanNote } from './TaiwanNote.tsx'
 import type { Country } from './EconomyNavigation.tsx'
 import { amount } from '../model/atlas-present.ts'
 import { mapScale } from '../model/map-scale.ts'
@@ -18,7 +19,7 @@ import {
   type Supply,
   type SeaRoute,
 } from '../model/reliance.ts'
-import { baci, industryFor, release, productYear, classification } from '../model/trade-products.ts'
+import { baci, industryFor, release, productYear, classification, taiwanEntry } from '../model/trade-products.ts'
 import { productName, productMatches, long } from '../model/product-labels.ts'
 import { unSource, coverage, formatEnergy as fmt } from '../model/energy.ts'
 import { sources, sectorName } from '../model/sector.ts'
@@ -134,7 +135,13 @@ function EnergyAndFood({ items, id, food = false }: { items: Summary[]; id: stri
                   <summary className="supply-line">
                     <span>
                       {r.title}
-                      {!food && <small> · {r.unit}</small>}
+                      {!food && (
+                        <small>
+                          {' '}
+                          · {r.unit}
+                          {r.imputed?.includes(balanceYear) ? ' · Output imputed' : ''}
+                        </small>
+                      )}
                     </span>
                     {[r.production, r.imports, r.exports, r.supply].map((n, i) => (
                       <span key={i}>{fmt(n)}</span>
@@ -194,7 +201,10 @@ function EnergyAndFood({ items, id, food = false }: { items: Summary[]; id: stri
                             <span key={y}>
                               <b>{y}</b>
                               {[row?.production, row?.imports, row?.exports, row?.supply].map((v, j) => (
-                                <span key={j}>{fmt(v)}</span>
+                                <span key={j}>
+                                  {fmt(v)}
+                                  {j === 0 && r.imputed?.includes(y) ? ' I' : ''}
+                                </span>
                               ))}
                               <span>
                                 {pct(r.values[i])}
@@ -235,8 +245,12 @@ function EnergyAndFood({ items, id, food = false }: { items: Summary[]; id: stri
             </p>
             <p>
               Electricity and fertilizer supply here equals output plus imports less exports, before losses or stock
-              changes. Fertilizer figures measure nutrients in all blends. Electricity is also generated from the fuels
-              above. Rows overlap.
+              changes. Fertilizer figures measure nutrients in all blends. I marks output that FAO imputed because no
+              country reported it. For Chinese potash in 2024 that is 1.1 Mt, while{' '}
+              <a href="/planet/minerals/?country=CHN&mineral=potash&measure=mine&period=2024#mineral-map">
+                USGS estimates 6.3 Mt
+              </a>{' '}
+              mined. Electricity is also generated from the fuels above. Rows overlap.
             </p>
             <p>
               EJ = exajoules · TWh = terawatt-hours · Mt = million tonnes. Volumes in different units cannot be ranked
@@ -401,6 +415,7 @@ function TradeExposure({ country, countries, extra, account, data }: Props & { a
             </a>{' '}
             of {money(total)} ({pct((100 * exposed) / total)})
           </p>
+          <TaiwanNote ids={[id, peer]} />
           <div className="duo dep-map">
             <AtlasMap
               marks={marks}
@@ -561,7 +576,8 @@ function TradeExposure({ country, countries, extra, account, data }: Props & { a
               <a href={baci}>CEPII · BACI HS22, 202601 release</a> · Gaulier & Zignago (2010),{' '}
               <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab 2.0</a>. US
               dollars, current free-on-board values. A missing flow counts as zero when the country traded the product
-              that year.{' '}
+              that year. Taiwan is BACI code 490, “Other Asia, nes”, where <a href={taiwanEntry}>UN Comtrade</a> reports
+              its trade.{' '}
               <a href={'/atlas/economy/' + id + '.json'} download>
                 2024 data ↧
               </a>{' '}

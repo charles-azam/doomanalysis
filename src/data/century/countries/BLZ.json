@@ -1,0 +1,2032 @@
+{
+  "iso3": "BLZ",
+  "name": "Belize",
+  "asOf": "2026-12-23",
+  "summary": "An English-speaking parliamentary democracy of about 415,000 people in Central America, where Mestizo, Kriol, Maya, Garifuna and Mennonite communities share one small state. Guatemala claims half of it; the world court hears the case from 22 February 2027, while patrol boats of the two countries confront each other at the mouth of the Sarstoon. At home the PUP holds 26 of 31 seats, unions, business and churches forced the Cabinet to drop a telephone merger in August 2026, and an audit of defence contracts is due by the end of March. The year ends with rising prices, power bought dear from Mexico and revenge killings among the gangs of Belize City.",
+  "government": {
+    "system": "Parliamentary democracy under a constitutional monarch, King Charles III, represented by a governor-general; a House of 31 elected members and an appointed Senate of 13",
+    "since": 1981,
+    "lastElection": 2025,
+    "nextElection": 2030,
+    "everyYears": 5,
+    "rules": "BLZ:pup"
+  },
+  "blocs": [
+    {
+      "actor": "BLZ:pup",
+      "share": 0.679,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "BLZ:udp",
+      "share": 0.298,
+      "year": 2025,
+      "source": 19
+    }
+  ],
+  "actors": [
+    {
+      "id": "BLZ:cabinet",
+      "name": "Prime Minister and Cabinet of Belize",
+      "short": "Cabinet",
+      "kind": "institution",
+      "base": "Drawn from the majority in the House of Representatives; runs the ministries, the budget, the police and the defence force",
+      "aim": "Take the border claim to a final judgment, bring down the cost of power and food, and keep public debt falling while borrowing cheaply",
+      "status": "In its second term since March 2025 under Prime Minister John Briceño. Its police minister was sent on leave in June 2026 over defence contracts that went to his relatives; he denies any part in them. A former defence minister stepped down too. A preliminary audit reached the prime minister in December and the final one is due by the end of March 2027.",
+      "since": 1981,
+      "weight": 9,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        0,
+        16,
+        17,
+        71,
+        37
+      ]
+    },
+    {
+      "id": "BLZ:pup",
+      "name": "People’s United Party",
+      "short": "PUP",
+      "kind": "party",
+      "base": "Founded in 1950 against colonial rule; strong in every district, and largest since 2020 in towns and countryside alike",
+      "aim": "Win the municipal elections of March 2027 and a third general election in a row",
+      "status": "Holds 26 of the 31 seats in the House, eight of the nine municipal councils and 61 of their 67 seats.",
+      "since": 1950,
+      "weight": 9,
+      "arms": 0,
+      "size": {
+        "value": 26,
+        "unit": "seats of 31 in the House",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        20,
+        0,
+        23
+      ]
+    },
+    {
+      "id": "BLZ:udp",
+      "name": "United Democratic Party",
+      "short": "UDP",
+      "kind": "party",
+      "base": "The other half of the two-party system, conservative; it holds three seats in Belize City, one in Corozal and one in Cayo",
+      "aim": "Reunite, win back town halls in March 2027 and return to government",
+      "status": "Five seats. It went into the 2025 election as two rival factions with 41 candidates for 27 divisions. Tracy Panton now leads both the party and the opposition; a former UDP prime minister, Dean Barrow, says it is still too divided to win, and she disagrees.",
+      "since": 1973,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 5,
+        "unit": "seats of 31 in the House",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        0,
+        19,
+        18,
+        72
+      ]
+    },
+    {
+      "id": "BLZ:bdf",
+      "name": "Belize Defence Force and Belize Coast Guard",
+      "short": "Defence Force",
+      "kind": "army",
+      "base": "Volunteers from all districts, under the elected government; posts along the western border and at the mouth of the Sarstoon, and checkpoints with the police in Belize City",
+      "aim": "Hold the southern river and the western forest without firing the first shot",
+      "status": "About 2,000 soldiers and a small coast guard. On 7 November 2026 two Guatemalan military boats steered into one of its patrols near Sarstoon Island; it did not respond with force, and reinforcements followed. Guatemala’s army says the patrol was in its waters.",
+      "since": 1978,
+      "weight": 4,
+      "arms": 3,
+      "size": {
+        "value": 2000,
+        "unit": "soldiers (approximate)",
+        "year": 2020,
+        "source": 15
+      },
+      "sources": [
+        15,
+        68,
+        3,
+        12
+      ]
+    },
+    {
+      "id": "BLZ:police",
+      "name": "Belize Police Department",
+      "short": "Police",
+      "kind": "institution",
+      "base": "The national police, with most of its work in Belize City and its anti-gang units",
+      "aim": "Dismantle the gangs of Belize City with raids, intelligence, cameras and, when asked, emergency powers",
+      "status": "Seized rifles and a grenade in a gang store in December 2026, hours before two more revenge killings. Its present and former commissioners have argued in public over whether states of emergency work.",
+      "since": null,
+      "weight": 5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        60,
+        8,
+        10,
+        9
+      ]
+    },
+    {
+      "id": "BLZ:gangs",
+      "name": "Street gangs of Belize City, modelled on the Bloods and the Crips",
+      "short": "Belize City gangs",
+      "kind": "criminal group",
+      "base": "More than forty groups, mostly on the Southside of Belize City; they claim streets rather than a people",
+      "aim": "Hold corners for the sale of cannabis and crack, avenge their dead and move goods for larger traffickers",
+      "status": "Between 900 and 1,400 members by one index’s estimate, split into ever smaller groups. Police link three killings of December 2026 to a feud between two of them, and a grenade set off in a residential street to an attempt to distract officers.",
+      "since": null,
+      "weight": 3,
+      "arms": 2,
+      "size": {
+        "value": 1400,
+        "unit": "members (upper estimate)",
+        "year": 2025,
+        "source": 9
+      },
+      "sources": [
+        9,
+        60,
+        8
+      ]
+    },
+    {
+      "id": "BLZ:cartels",
+      "name": "Mexican trafficking organisations, the Sinaloa Cartel among them",
+      "short": "Mexican cartels",
+      "kind": "criminal group",
+      "base": "Traffickers from the north who use hidden airstrips and sea routes, with local gangs as subordinates",
+      "aim": "Move cocaine through Belize to Mexico and the United States",
+      "status": "Present for more than a decade according to the Organized Crime Index, which also reports drug flights and officials paid to look away.",
+      "since": null,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        9
+      ]
+    },
+    {
+      "id": "BLZ:ntucb",
+      "name": "National Trade Union Congress of Belize and its member unions",
+      "short": "Trade unions",
+      "kind": "union or business",
+      "base": "Teachers, public officers, dockers and telephone workers; holds a seat in the Senate",
+      "aim": "Wages that follow prices, a say on public boards and an end to unchecked contracts",
+      "status": "With the chamber of commerce, the evangelical churches and the NGO network it stopped the merger of the two telephone companies in August 2026. Its senator demonstrates against the cost of living.",
+      "since": null,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        24,
+        25,
+        13,
+        63
+      ]
+    },
+    {
+      "id": "BLZ:chamber",
+      "name": "Belize Chamber of Commerce and Industry",
+      "short": "Chamber of Commerce",
+      "kind": "union or business",
+      "base": "Larger private firms, with a seat in the Senate",
+      "aim": "Competition, lower costs and predictable rules",
+      "status": "Opposed the telephone merger beside the unions in 2026; it had already struck beside them in 2005.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        24,
+        29
+      ]
+    },
+    {
+      "id": "BLZ:busowners",
+      "name": "Belize Bus Association",
+      "short": "Bus owners",
+      "kind": "union or business",
+      "base": "Independent bus operators on the highways and village routes that most workers use",
+      "aim": "Fares or subsidies that cover the price of diesel, and a place beside the new National Bus Company",
+      "status": "Stopped work and blocked the Philip Goldson Highway in April 2026, and obtained a fuel subsidy.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        26
+      ]
+    },
+    {
+      "id": "BLZ:maya",
+      "name": "Maya Leaders Alliance and Toledo Alcaldes Association",
+      "short": "Maya Leaders Alliance",
+      "kind": "community organisation",
+      "base": "Speaks for the Q’eqchi’ and Mopan villages of Toledo that hold their land in common",
+      "aim": "Have the customary title recognised by the courts written into law, and be asked before anyone builds or drills",
+      "status": "Won before the Caribbean Court of Justice in 2015, and again in May 2026, when the Court of Appeal upheld more than 6.3 million Belize dollars for the village of Jalacte.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        31,
+        33,
+        32
+      ]
+    },
+    {
+      "id": "BLZ:volunteers",
+      "name": "Belize Territorial Volunteers",
+      "short": "Territorial Volunteers",
+      "kind": "movement",
+      "base": "Citizens who sail each year to Sarstoon Island to show that Belizeans may go there",
+      "aim": "A firmer stand on the Sarstoon and free passage for Belizeans",
+      "status": "Their trip of September 2026 met about eighteen Guatemalan military and civilian vessels, and Belize sent a protest note.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "BLZ:churches",
+      "name": "Council of Churches and National Evangelical Association",
+      "short": "The churches",
+      "kind": "religious body",
+      "base": "Catholic, Anglican and evangelical congregations; the churches share a seat in the Senate",
+      "aim": "Keep a Christian reading of the family in law, and a voice on public morals and accounts",
+      "status": "The evangelical association joined the campaign against the telephone merger in 2026. The churches had opposed the ruling of 2016 that ended the ban on same-sex relations; the Catholic Church withdrew its appeal in 2018.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        24,
+        66,
+        38
+      ]
+    },
+    {
+      "id": "BLZ:caneros",
+      "name": "Belize Sugar Cane Farmers Association",
+      "short": "Cane farmers",
+      "kind": "union or business",
+      "base": "Cane farmers of Corozal and Orange Walk",
+      "aim": "A larger share of the sugar price and the Fairtrade premiums they say were withheld",
+      "status": "An estimated three quarters of the members at a meeting in March 2026 refused government aid offered in exchange for dropping their lawsuit against the mill.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        34,
+        36
+      ]
+    },
+    {
+      "id": "BLZ:mill",
+      "name": "American Sugar Refining – Belize Sugar Industries",
+      "short": "The sugar mill",
+      "kind": "union or business",
+      "base": "Foreign-owned company that runs the only large mill of the north, at Tower Hill",
+      "aim": "Raise yields and keep the mill supplied, without a costly judgment over past premiums",
+      "status": "Opened a cane nursery with a Florida partner in December 2026, to spread varieties that resist fungus and mealy bugs.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        35,
+        34
+      ]
+    },
+    {
+      "id": "BLZ:garifuna",
+      "name": "National Garifuna Council",
+      "short": "Garifuna Council",
+      "kind": "community organisation",
+      "base": "Speaks for the Garifuna towns and villages of the south coast, Dangriga first",
+      "aim": "Keep the language, the land and the holiday of 19 November alive",
+      "status": "Protested in November 2026 over a Treasury memo on office decorations that it read as aimed at Settlement Day; the government said it concerned Halloween.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        54
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "BLZ:gangs",
+      "title": "The state and the gangs of Belize City",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "The government, the police and the Defence Force",
+          "actors": [
+            "BLZ:cabinet",
+            "BLZ:police",
+            "BLZ:bdf"
+          ]
+        },
+        {
+          "name": "The street gangs and the traffickers who use them",
+          "actors": [
+            "BLZ:gangs",
+            "BLZ:cartels"
+          ]
+        }
+      ],
+      "about": "More than forty gangs, most of them on the Southside of Belize City, share the trade in cannabis and crack. The minister blames the killings on feuds between gangs; others answer that many have nothing to do with gangs. The government has used states of emergency that widen the powers of arrest. In September 2026 the Court of Appeal struck down those of 2020 as unconstitutional; another was in force that November and had been lifted by mid-December. The labour senator says the cause is poverty; the minister promises better intelligence, prosecutors at work from the first day and a second-chance programme for the young.",
+      "regions": [
+        "Belize City",
+        "Ladyville and Hattieville",
+        "Dangriga",
+        "Corozal"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Military cooperation and a coalition of eighteen countries against the cartels; the head of its Southern Command visited in November 2026",
+          "source": 62
+        },
+        {
+          "who": "Mexican cartels",
+          "iso3": "MEX",
+          "side": 1,
+          "how": "Use local gang members as subordinates to move and store drugs",
+          "source": 9
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "States of emergency on the Southside in March and July, after seven killings in four days; the Court of Appeal later struck them down and awarded damages to eighteen detainees",
+          "source": 11
+        },
+        {
+          "year": 2024,
+          "what": "Eighty-nine murders in the year, two more than in 2023",
+          "source": 74
+        },
+        {
+          "year": 2026,
+          "what": "A column in Amandala counted 107 murders by 15 December",
+          "source": 73
+        },
+        {
+          "year": 2026,
+          "what": "Three killings in less than two days, linked by the police to a feud between two gangs, and a grenade set off near a police raid",
+          "source": 60
+        }
+      ],
+      "triggers": [
+        "The killing of a gang leader during a truce",
+        "Military rifles and grenades bought over the Mexican and Guatemalan borders",
+        "A court ruling that ends preventive detention with nothing in its place",
+        "A cartel at war with another for the same airstrip"
+      ],
+      "restraints": [
+        "Small numbers: at most 1,400 members, with no common command",
+        "Courts that rule against the government and are obeyed",
+        "Work programmes for young people at risk",
+        "Gangs that want corners, not the government"
+      ],
+      "settlement": "A truce kept by the gangs themselves, paid work on the Southside, and trials that end in verdicts instead of emergencies that end in lawsuits.",
+      "rupture": "Cartel money arms two alliances of gangs, soldiers patrol the Southside for years, and the emergency becomes the ordinary law.",
+      "share": 0.42,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.25,
+            "campaign": 0.3,
+            "repress": 0.45
+          },
+          "high": {
+            "bargain": 0.1,
+            "campaign": 0.15,
+            "repress": 0.65,
+            "fight": 0.1
+          },
+          "because": "It answers each wave of killings with an emergency and mass detention, then returns to youth programmes; soldiers support the police and do not lead."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.2,
+            "split": 0.45,
+            "arm": 0.25,
+            "fight": 0.1
+          },
+          "high": {
+            "split": 0.35,
+            "arm": 0.35,
+            "fight": 0.3
+          },
+          "because": "Gangs split after each leader’s death and avenge one another; they buy heavier weapons, and fight each other more than the state."
+        }
+      ],
+      "sources": [
+        9,
+        8,
+        60,
+        10,
+        11,
+        13,
+        12,
+        73
+      ]
+    },
+    {
+      "id": "BLZ:prices",
+      "title": "The government and the street over prices, fuel and public companies",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The Cabinet and the governing party",
+          "actors": [
+            "BLZ:cabinet",
+            "BLZ:pup"
+          ]
+        },
+        {
+          "name": "The unions, the bus owners, the chamber and the churches",
+          "actors": [
+            "BLZ:ntucb",
+            "BLZ:busowners",
+            "BLZ:chamber",
+            "BLZ:churches"
+          ]
+        }
+      ],
+      "about": "Prices rose 5% in the year to October 2026, bus and taxi fares by 15%. Bus owners blocked a highway in April; in August the unions, the chamber of commerce, the evangelical churches and the NGOs forced the Cabinet to drop the merger of the two telephone companies, one of them co-founded by the prime minister’s brother. The unions now want seats on public boards and an audit of ministries. The government plans to cut about 50 million Belize dollars of its own spending to pay for relief.",
+      "regions": [
+        "Belize City",
+        "Belmopan",
+        "Orange Walk",
+        "Cayo"
+      ],
+      "since": 2005,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1950,
+          "what": "A devaluation brought ten thousand people into the streets of Belize City, tear gas and a state of emergency, and gave birth to the PUP",
+          "source": 20
+        },
+        {
+          "year": 2005,
+          "what": "A budget of tax increases led to a national strike, rubber bullets in Belmopan and a night of looting in Belize City",
+          "source": 29
+        },
+        {
+          "year": 2020,
+          "what": "Police used tear gas and rubber bullets on dockers who protested against 36 dismissals at the Port of Belize; several were injured",
+          "source": 64
+        },
+        {
+          "year": 2026,
+          "what": "Four days before a planned protest, the Cabinet gave up the telephone merger",
+          "source": 24
+        }
+      ],
+      "triggers": [
+        "A new rise in electricity rates to pay the debt owed to Mexico",
+        "A drought that empties the hydroelectric reservoir for a second year",
+        "An audit of the ministries that names people and is not published",
+        "A devaluation of a currency fixed at two for one dollar"
+      ],
+      "restraints": [
+        "A government that has withdrawn unpopular measures when pushed",
+        "Unions, business and churches with seats in the Senate",
+        "Unemployment at a record low in 2026",
+        "Relief for poorer households, to be paid for by cuts in ministries"
+      ],
+      "settlement": "Unions and employers sit on the boards of the public companies, contracts are published, and fares and power rates follow a rule rather than a crisis.",
+      "rupture": "The dollar peg breaks, teachers and public officers walk out together, and a protest in Belmopan ends as it did in 2005.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.4,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.2,
+            "repress": 0.15,
+            "settle": 0.2
+          },
+          "because": "It subsidised diesel, dropped the merger and cut its budget for relief when pressed; police cleared the blocked highway in April 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.35,
+            "protest": 0.2
+          },
+          "high": {
+            "bargain": 0.25,
+            "campaign": 0.15,
+            "protest": 0.55,
+            "settle": 0.05
+          },
+          "because": "They strike, block roads and march together, as in 2005 and 2026, and go home when an agreement is signed."
+        }
+      ],
+      "sources": [
+        28,
+        26,
+        24,
+        25,
+        27,
+        13,
+        41,
+        37
+      ]
+    },
+    {
+      "id": "BLZ:hague",
+      "title": "How to stand up to Guatemala: the court or the river",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The government and the Defence Force, for the court and restraint",
+          "actors": [
+            "BLZ:cabinet",
+            "BLZ:bdf"
+          ]
+        },
+        {
+          "name": "The Territorial Volunteers and those who want a firmer stand",
+          "actors": [
+            "BLZ:volunteers"
+          ]
+        }
+      ],
+      "about": "Guatemala claims about half of Belize. In 2019 some 55% of Belizean voters agreed to let the International Court of Justice decide; the rest did not. Hearings run from 22 to 26 February 2027 and the foreign minister expects a judgment in late 2027 or 2028. Meanwhile armed Guatemalan boats confront Belizean patrols on the Sarstoon, in waters each side calls its own. The government protests and waits; the volunteers sail, and calls to stop shopping across the border grow louder.",
+      "regions": [
+        "Toledo",
+        "Sarstoon Island",
+        "Cayo",
+        "the southern cayes"
+      ],
+      "since": 1981,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "CARICOM, the Commonwealth and the United Nations",
+          "iso3": null,
+          "side": 0,
+          "how": "Diplomatic support for a settlement through the court",
+          "source": 2
+        },
+        {
+          "who": "Organization of American States",
+          "iso3": null,
+          "side": 0,
+          "how": "Keeps a mission that verifies incidents on the western border and supports the route through the court, without taking either country’s side",
+          "source": 70
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1981,
+          "what": "A draft settlement with Guatemala, the Heads of Agreement, brought violent demonstrations, four deaths and a state of emergency; it was never ratified",
+          "source": 1
+        },
+        {
+          "year": 2019,
+          "what": "Voters agreed by 55.4% to send the claim to The Hague, weeks after Guatemalan gunboats blocked a patrol on the Sarstoon",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "Two Guatemalan military boats bumped a Belizean patrol near Sarstoon Island, by Belize’s account; the crew held its fire",
+          "source": 68
+        }
+      ],
+      "triggers": [
+        "A judgment that gives away a caye, a channel or a strip of sea",
+        "A death on the Sarstoon",
+        "A Guatemalan government that refuses the ruling",
+        "A boat of volunteers seized with its passengers"
+      ],
+      "restraints": [
+        "Both states asked for the judgment and promised to respect it",
+        "Soldiers trained not to be provoked",
+        "Observers of the Organization of American States on the land border",
+        "Trade and families across the western border"
+      ],
+      "settlement": "The court confirms the line of 1859, both flags fly on their own bank, and a joint fishing patrol replaces the shouting.",
+      "rupture": "The ruling costs Belize water or cayes, the government accepts it, and the crowds of 1981 come back to the streets.",
+      "share": 0.16,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.4
+          },
+          "high": {
+            "bargain": 0.55,
+            "campaign": 0.3,
+            "repress": 0.1,
+            "settle": 0.05
+          },
+          "because": "It answers each incident with a protest note, a briefing for allies and praise for the crew’s calm; in 1981 the government of the day declared an emergency."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.6,
+            "protest": 0.4
+          },
+          "high": {
+            "campaign": 0.35,
+            "protest": 0.6,
+            "split": 0.05
+          },
+          "because": "They sail to the island every year although Guatemalan boats block the way, and the ministry sends the protest note."
+        }
+      ],
+      "sources": [
+        1,
+        2,
+        69,
+        3,
+        4,
+        68,
+        6,
+        30
+      ]
+    },
+    {
+      "id": "BLZ:power",
+      "title": "One party in the towns and the House: who checks the government",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The Cabinet and the PUP",
+          "actors": [
+            "BLZ:cabinet",
+            "BLZ:pup"
+          ]
+        },
+        {
+          "name": "The opposition UDP",
+          "actors": [
+            "BLZ:udp"
+          ]
+        }
+      ],
+      "about": "The PUP holds 26 of 31 seats and almost every town, while the UDP fought its last election against itself. Checks have come from elsewhere: a leak of payments to a minister’s relatives, the Auditor General, the courts, the unions. The post of Ombudsman stood empty for much of 2026, and Belize fell from 47th to 66th in the press freedom index. Constituencies of very unequal size are before the courts. The UDP had 23 names struck from the roll of a minister’s constituency and contests a hundred more; the PUP calls those objections baseless and says both parties have used the same loopholes.",
+      "regions": [
+        "Belize City",
+        "Belmopan",
+        "Cayo North"
+      ],
+      "since": 1973,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2005,
+          "what": "The opposition called for civil disobedience to force early elections; the government stayed and lost the next vote",
+          "source": 29
+        },
+        {
+          "year": 2025,
+          "what": "Turnout fell to 65%, the lowest since independence; two government candidates won without an opponent",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "The police minister was sent on leave after leaked records of payments split below the threshold for review",
+          "source": 16
+        }
+      ],
+      "triggers": [
+        "An audit that Parliament receives and does not debate",
+        "A disputed roll in a close municipal race",
+        "A general election held on the old constituencies after a court has condemned them"
+      ],
+      "restraints": [
+        "Power has changed hands at the ballot box several times since 1984",
+        "Courts up to the Caribbean Court of Justice that rule against the government",
+        "A free press that broke the payments story",
+        "Senate seats for unions, business and churches"
+      ],
+      "settlement": "New boundaries drawn by an independent commission, campaign money declared, and an audit published on the day it is finished.",
+      "rupture": "The opposition breaks for good, one party governs without rivals, and its quarrels are settled in its own conventions.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.65
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.5,
+            "split": 0.1
+          },
+          "because": "It ordered the audit itself and sent the minister on leave, but contests rulings on constituencies and leaves posts of oversight empty."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.6,
+            "split": 0.3,
+            "protest": 0.1
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.3,
+            "split": 0.2
+          },
+          "because": "It holds press conferences and goes to court over the electoral roll; its factions ran against each other in 2025."
+        }
+      ],
+      "sources": [
+        0,
+        17,
+        16,
+        18,
+        22,
+        67,
+        61,
+        21,
+        75,
+        78
+      ]
+    },
+    {
+      "id": "BLZ:mayaland",
+      "title": "Common land in Toledo: the villages and the state",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The Cabinet",
+          "actors": [
+            "BLZ:cabinet"
+          ]
+        },
+        {
+          "name": "The Maya Leaders Alliance and the village alcaldes",
+          "actors": [
+            "BLZ:maya"
+          ]
+        }
+      ],
+      "about": "The Caribbean Court of Justice recognised in 2015 that Maya villages of Toledo own land by custom. More than ten years later the law that should put it into practice is still a draft. The government is preparing to appeal against 6.3 million Belize dollars awarded to Jalacte for a road and a checkpoint built on its land. Speakers for mixed villages such as Big Falls, where most families hold leases or private titles, ask to be left out.",
+      "regions": [
+        "Toledo",
+        "Jalacte",
+        "Big Falls",
+        "Sarstoon-Temash National Park"
+      ],
+      "since": 2007,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2007,
+          "what": "The Supreme Court ruled for Maya villages and ordered the state to protect their land",
+          "source": 33
+        },
+        {
+          "year": 2015,
+          "what": "The Caribbean Court of Justice confirmed the right; within months a dozen Maya leaders were arrested after detaining a man who built on an ancient site at their village, and the charges were later dropped",
+          "source": 33
+        },
+        {
+          "year": 2026,
+          "what": "The Court of Appeal upheld the damages for Jalacte, and the government said it would appeal",
+          "source": 31
+        }
+      ],
+      "triggers": [
+        "A road, a well or a concession on village land without consent",
+        "A final judgment on Jalacte that the Treasury does not pay",
+        "A law passed over the villages’ objection"
+      ],
+      "restraints": [
+        "Both sides have used the courts for twenty years",
+        "Public consultations opened in 2026, although the Maya organisations stayed away from the first"
+      ],
+      "settlement": "A register of village lands, with titles held in common, a clear rule for consent, and an exit for mixed villages that prefer private titles.",
+      "rupture": "Bulldozers arrive before the law does, a village closes its road, and police are sent to open it.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.5
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.35,
+            "repress": 0.2,
+            "settle": 0.05
+          },
+          "because": "It consults, drafts and appeals; in 2015 police arrested village leaders."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.6,
+            "protest": 0.05
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.5,
+            "protest": 0.3
+          },
+          "because": "It has won almost every case it brought and takes each breach back to court."
+        }
+      ],
+      "sources": [
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "id": "BLZ:sugar",
+      "title": "Cane farmers and the mill: who keeps the sugar money",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The sugar mill and the government’s settlement",
+          "actors": [
+            "BLZ:mill",
+            "BLZ:cabinet"
+          ]
+        },
+        {
+          "name": "The cane farmers’ association",
+          "actors": [
+            "BLZ:caneros"
+          ]
+        }
+      ],
+      "about": "The north lives on cane, and on one large foreign-owned mill. The cane farmers’ association is suing the mill and its British buyer for about 11 million Belize dollars of Fairtrade premiums. The government offered aid if the case was dropped; the directors leaned towards yes, the members voted no. Fungus, mealy bugs and the price of fuel and fertiliser shrink what there is to share.",
+      "regions": [
+        "Orange Walk",
+        "Corozal"
+      ],
+      "since": null,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "An estimated three quarters of the farmers at a general meeting refused to trade their lawsuit for government aid",
+          "source": 34
+        }
+      ],
+      "triggers": [
+        "A crop so small that the mill opens late or closes early",
+        "A court ruling that either side cannot afford",
+        "The mill dealing only with associations that do not sue"
+      ],
+      "restraints": [
+        "Neither side can sell without the other",
+        "A new nursery of resistant cane and public money for replanting",
+        "A sugar board where both sit"
+      ],
+      "settlement": "A price formula that both can read, premiums paid each season, and fields replanted with cane that resists the fungus.",
+      "rupture": "Trucks block the mill gate at the start of the crop, and the owner looks at the accounts of its other mills.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.7,
+            "campaign": 0.3
+          },
+          "high": {
+            "bargain": 0.55,
+            "campaign": 0.35,
+            "settle": 0.1
+          },
+          "because": "The mill invests and litigates at the same time, and the government offers aid to end the suit."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.45,
+            "split": 0.1
+          },
+          "high": {
+            "bargain": 0.25,
+            "campaign": 0.35,
+            "protest": 0.3,
+            "split": 0.1
+          },
+          "because": "Members overrule their directors, vote in public and prefer the court; there are other associations beside theirs."
+        }
+      ],
+      "sources": [
+        34,
+        35,
+        36
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "GTM",
+      "about": "Claims about half of Belize; the International Court of Justice hears the case in February 2027. In November 2026 two of its military boats confronted a Belizean patrol near Sarstoon Island, in waters both armies call their own. Belize also reported a Guatemalan military flight over its territory in September, which Guatemala denied",
+      "rung": 1,
+      "trend": "rising",
+      "source": 3
+    },
+    {
+      "iso3": "HND",
+      "about": "Claims the Sapodilla Cayes and fishing rights around them in a separate case before the International Court of Justice, to be heard from 5 March 2027",
+      "rung": 1,
+      "trend": "steady",
+      "source": 69
+    },
+    {
+      "iso3": "CHN",
+      "about": "Belize recognises Taiwan and is borrowing from it. Beijing put sanctions on Belize’s foreign minister in October 2026",
+      "rung": 1,
+      "trend": "rising",
+      "source": 39
+    },
+    {
+      "iso3": "MEX",
+      "about": "No quarrel over land. Belize owes its electricity company 20 million US dollars and suffers when it cuts supply; cartels use the shared border",
+      "rung": 0,
+      "trend": "steady",
+      "source": 41
+    },
+    {
+      "iso3": "USA",
+      "about": "Main partner in trade, tourism and security, and a source of pressure: it wants Belize to end its programme of Cuban doctors, with tariffs as the possible price of refusing",
+      "rung": 0,
+      "trend": "rising",
+      "source": 65
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.6,
+    "coup": 0.55,
+    "autocracy": 0.75,
+    "growth": 0.95,
+    "because": "Belize has had no civil war and no coup since independence in 1981, governments lose elections and leave, and courts rule against ministers who obey; its army has about 2,000 soldiers. Its violence is criminal and has no political aim, but there is much of it. One party holds five sixths of the House, a post of oversight stood empty and the country slipped in the press freedom index, so the advantage on autocracy is smaller. Growth, 2.6% in 2025 and about 2.4% in 2026, is held back by dear power, storms and debt still near 70% of output."
+  },
+  "economy": {
+    "engines": [
+      "Tourism on the reef and the cayes, about 43% of export earnings",
+      "Sugar, bananas and citrus",
+      "Farms and poultry of the Mennonite communities",
+      "Remittances and trade with the United States",
+      "Low-interest loans from the World Bank and a commercial loan from Taiwan"
+    ],
+    "weakSpots": [
+      "Electricity bought from Mexico or burned as diesel when the dams run low",
+      "A currency fixed to the US dollar, too few of those dollars, and fuel bought abroad",
+      "Storms and floods that cost nearly 4% of output a year",
+      "Public debt of 69.9% of output",
+      "Nearly half of adults outside the labour market, and fewer in it than a year ago, women above all"
+    ]
+  },
+  "threads": [
+    {
+      "id": "BLZ:hague-ruling",
+      "title": "The Hague rules on the claim",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The judges in The Hague left Belize’s land border where Belize had always drawn it",
+      "aside": "Both governments announced a victory on the same evening, which was held to be the best thing the judgment had achieved.",
+      "earliest": 2027,
+      "latest": 2033,
+      "chance": 0.7,
+      "needs": [],
+      "stops": [],
+      "once": "border of Belize and Guatemala",
+      "today": "Belize and Guatemala argue their cases before the International Court of Justice from 22 to 26 February 2027. Belize’s foreign minister expects a judgment in late 2027 or 2028.",
+      "sources": [
+        2,
+        69,
+        1
+      ]
+    },
+    {
+      "id": "BLZ:sapodilla",
+      "title": "The Sapodilla Cayes stay Belizean",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The world court confirmed Belize’s title to the Sapodilla Cayes",
+      "aside": "Three states had claimed the cayes; the pelicans had been in continuous occupation throughout.",
+      "earliest": 2028,
+      "latest": 2035,
+      "chance": 0.66,
+      "needs": [],
+      "stops": [],
+      "today": "A second case, between Belize and Honduras, concerns the Sapodilla Cayes; hearings open on 5 March 2027. In March 2026 the court let Guatemala intervene in it without becoming a party.",
+      "sources": [
+        7,
+        69
+      ]
+    },
+    {
+      "id": "BLZ:red-return",
+      "title": "The UDP comes back",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The United Democratic Party returned to government",
+      "aside": "It had nominated one candidate per constituency, which commentators described as a new strategy.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.58,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The party has five of 31 seats. In 2025 its two factions nominated 41 candidates for 27 divisions.",
+      "sources": [
+        0,
+        18
+      ],
+      "power": {
+        "to": [
+          "BLZ:udp"
+        ]
+      }
+    },
+    {
+      "id": "BLZ:boundaries",
+      "title": "Constituencies of equal size",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Belize voted for the first time in constituencies of nearly equal size",
+      "aside": "The commission had been obliged to redraw the map for decades, and had drawn mainly on its patience.",
+      "earliest": 2028,
+      "latest": 2042,
+      "chance": 0.58,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Freedom House lowered Belize’s score in 2026 because constituencies differ widely in size. In March 2026 the Caribbean Court of Justice sent a citizen’s challenge back for a full hearing, and the prime minister said the redrawing could be done before the end of the year.",
+      "sources": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "BLZ:cruise-pier",
+      "title": "Cruise ships dock at Port Loyola",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The first cruise ship tied up at Port Loyola instead of anchoring offshore",
+      "aside": "The environmental impact study had been submitted so often that it was itself considered a protected habitat.",
+      "earliest": 2029,
+      "latest": 2038,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "slump"
+      ],
+      "today": "In April 2026 the environmental appraisal committee gave conditional clearance to a cargo and cruise port of 900 million dollars at Port Loyola in Belize City; earlier versions had come from other developers. The government is now looking for investors.",
+      "sources": [
+        44
+      ]
+    },
+    {
+      "id": "BLZ:maya-title",
+      "title": "A law for village land",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The National Assembly wrote Maya communal title into law",
+      "aside": "The villages had proved their title in court in eight years; putting it into a law had taken a good deal longer.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.42,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The Caribbean Court of Justice recognised Maya customary land in 2015. A draft law was still being discussed in June 2026, while the state prepared to appeal against damages owed to Jalacte.",
+      "sources": [
+        32,
+        31
+      ]
+    },
+    {
+      "id": "BLZ:republic",
+      "title": "A president in the shade of the mahogany",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Belize swore in its first president and thanked the King",
+      "aside": "The coins had already been changed, so that the revolution cost only the stationery.",
+      "earliest": 2029,
+      "latest": 2050,
+      "chance": 0.42,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The People’s Constitutional Commission handed in its report in May 2025. The monarch has gone from the banknotes and, since 2026, from new coins; a poll in 2023 found 48% for the Crown and 43% for a republic.",
+      "sources": [
+        45,
+        46
+      ]
+    },
+    {
+      "id": "BLZ:beijing",
+      "title": "Belize changes Chinas",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Belize closed its embassy in Taipei and recognised Beijing",
+      "aside": "It had done the same in the other direction in 1989, and some of the furniture was reused.",
+      "earliest": 2028,
+      "latest": 2050,
+      "chance": 0.42,
+      "needs": [],
+      "stops": [],
+      "today": "Belize is one of twelve states that recognise Taiwan, whose export bank offers it a commercial loan of 100 million US dollars. A former foreign minister calls for a change; Washington has revoked his visa and accuses him of spreading Beijing’s propaganda.",
+      "sources": [
+        39,
+        40,
+        77
+      ]
+    },
+    {
+      "id": "BLZ:truce-year",
+      "title": "A year without a gang killing",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Belize City counted twelve months without a gang killing",
+      "aside": "Six ministries published the strategy that had achieved it, and no two of them had the same one.",
+      "earliest": 2032,
+      "latest": 2058,
+      "chance": 0.12,
+      "needs": [],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "today": "More than forty gangs share Belize City, and 2026 ended with revenge killings and a grenade. A second-chance programme for young people is promised for January 2027.",
+      "sources": [
+        9,
+        60,
+        12
+      ]
+    },
+    {
+      "id": "BLZ:island-airport",
+      "title": "Jets on Ambergris Caye",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "The first jet from abroad landed on northern Ambergris Caye",
+      "aside": "The feasibility study had weighed a great deal, and had been flown in by Cessna.",
+      "earliest": 2031,
+      "latest": 2048,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "slump",
+        "warming3"
+      ],
+      "today": "The government is studying an international airport of 100 million dollars on the north of the island; the main local airline says it was told to expect an opening in 2030. The town council, the tourism association and the airlines came out against it in November 2026.",
+      "sources": [
+        43,
+        76
+      ]
+    },
+    {
+      "id": "BLZ:own-current",
+      "title": "A year without Mexican power",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Belize went a full year without buying electricity from Mexico",
+      "aside": "The Mexican utility sent its regrets, together with an old invoice.",
+      "earliest": 2034,
+      "latest": 2056,
+      "chance": 0.35,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [],
+      "today": "Belize Electricity owed Mexico’s utility 20 million US dollars in November 2026, after a drought cut hydropower to about half of normal. Rented diesel generators fill the gap until solar parks open; the plan is to halve imports of power by 2030.",
+      "sources": [
+        41,
+        42
+      ]
+    },
+    {
+      "id": "BLZ:blue-loan",
+      "title": "The loan that protected the sea",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Belize made the last payment on its blue bond",
+      "aside": "The creditors were repaid in money and the fish in square kilometres, and only the creditors had asked for a receipt.",
+      "earliest": 2038,
+      "latest": 2050,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "debt"
+      ],
+      "today": "The Blue Bond eased Belize’s debt in exchange for more protected sea and money for conservation. Public debt fell from 103% of output in 2020 to 68.2% in 2024, then rose to 69.9% when the state bought three hydroelectric plants.",
+      "sources": [
+        59,
+        5,
+        37
+      ]
+    },
+    {
+      "id": "BLZ:danger-list",
+      "title": "The reef back on the danger list",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "UNESCO put the Belize Barrier Reef back on its list of sites in danger",
+      "aside": "The ban on drilling near the reef was still in force; the heat had not needed a licence.",
+      "earliest": 2034,
+      "latest": 2060,
+      "chance": 0.45,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The reef was on the danger list from 2009 to 2018. Scientists say that more than 40% of it has been damaged since 1998, and bleaching follows each hot spell.",
+      "sources": [
+        47,
+        14
+      ]
+    },
+    {
+      "id": "BLZ:hattie-again",
+      "title": "Another Hattie",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "A great hurricane drove the sea through Belize City",
+      "aside": "The evacuation order went out two days ahead, and it was the reason the lists of the dead were short.",
+      "earliest": 2030,
+      "latest": 2075,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "Hurricane Hattie destroyed about three quarters of the houses and shops of Belize City in 1961, with a storm tide of up to 14 feet. The city still lies at sea level.",
+      "sources": [
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "id": "BLZ:dangriga-school",
+      "title": "A school that teaches in Garifuna",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Dangriga opened a secondary school that teaches in Garifuna",
+      "aside": "The Treasury approved the decorations for the opening in writing, and in good time.",
+      "earliest": 2035,
+      "latest": 2065,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "UNESCO classes the language as vulnerable; about 14,000 people speak it in Belize. In November 2026 a Treasury memo on office decorations offended the Garifuna Council just before Settlement Day.",
+      "sources": [
+        53,
+        54
+      ]
+    },
+    {
+      "id": "BLZ:gold-cup-win",
+      "title": "A win at the Gold Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Belize won a match at the Gold Cup for the first time",
+      "aside": "The government declared a public holiday, and then looked up whether it could.",
+      "earliest": 2031,
+      "latest": 2070,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Gold Cup",
+      "today": "Belize has played in the Gold Cup once, in 2013, and lost its three matches, with one goal scored and eleven conceded. It has never reached a World Cup.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "BLZ:malaria-back",
+      "title": "Malaria returns to Toledo",
+      "kind": "health",
+      "tone": "bad",
+      "headline": "Malaria spread again among the villages of southern Toledo",
+      "aside": "The spraying teams had been reduced in the years when there was nothing left to spray.",
+      "earliest": 2036,
+      "latest": 2072,
+      "chance": 0.2,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [
+        "rich"
+      ],
+      "before": [
+        "malaria-eradication"
+      ],
+      "today": "The World Health Organization has certified Belize free of malaria. In February 2026 two imported cases were found in Crique Sarco, in travellers back from Guatemala.",
+      "sources": [
+        58
+      ]
+    },
+    {
+      "id": "BLZ:last-cane",
+      "title": "Tower Hill crushes its last cane",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The Tower Hill mill crushed its last load of sugar cane",
+      "aside": "The lawsuit over the premiums outlived the sugar by several hearings.",
+      "earliest": 2045,
+      "latest": 2082,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [
+        "boom"
+      ],
+      "today": "Fungus struck 30,000 acres of cane and mealy bugs followed. The crop of 2025 gave 884,000 tons; below about 500,000, the head of the sugar board warns, the mill would not be worth running. A nursery of resistant plants opened in December 2026.",
+      "sources": [
+        35,
+        36
+      ]
+    },
+    {
+      "id": "BLZ:heat-corals",
+      "title": "Corals bred for heat",
+      "kind": "science",
+      "tone": "good",
+      "headline": "Corals bred to stand the heat spawned on their own at Laughing Bird Caye",
+      "aside": "The first generation had been named by schoolchildren, which complicated the scientific paper.",
+      "earliest": 2042,
+      "latest": 2078,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "warming3"
+      ],
+      "today": "Coral is already being restored on the reef around Laughing Bird Caye. About 90% of the reef has still to be studied.",
+      "sources": [
+        45,
+        47
+      ]
+    },
+    {
+      "id": "BLZ:three-parks",
+      "title": "One forest, three countries",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Belize, Guatemala and Mexico put the Maya Forest under a single ranger service",
+      "aside": "The jaguars had been operating a single service since before the borders were drawn.",
+      "earliest": 2045,
+      "latest": 2088,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The three countries announced a common reserve for the Maya Forest in August 2025. In Belize 3,500 acres were added in November 2026 to the corridor that lets jaguars pass between north and south.",
+      "sources": [
+        57,
+        56
+      ]
+    },
+    {
+      "id": "BLZ:three-languages",
+      "title": "Spanish and Kriol made official",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The National Assembly made Spanish and Kriol official beside English",
+      "aside": "The debate was held in all three languages, and the minutes were kept in English.",
+      "earliest": 2048,
+      "latest": 2090,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "English is the only official language. About 75.5% of people speak it, 54% Spanish and 49% Kriol, and just over half of Belizeans are Mestizo.",
+      "sources": [
+        14
+      ]
+    },
+    {
+      "id": "BLZ:placencia-cut",
+      "title": "The sea cuts the peninsula",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The sea broke through the Placencia peninsula and left its southern end an island",
+      "aside": "The loan for the sewers had been repaid the year before.",
+      "earliest": 2060,
+      "latest": 2098,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The peninsula is a sandbar some 29 kilometres long; Hurricane Iris damaged nearly 95% of the buildings of Placencia in 2001. The Cabinet has just backed a loan of 16 million US dollars for its sewers.",
+      "sources": [
+        51,
+        52
+      ]
+    },
+    {
+      "id": "BLZ:lowest-streets",
+      "title": "Belize City gives back its lowest streets",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Belize City stopped rebuilding its lowest streets and moved the families inland",
+      "aside": "The capital had been moved for the same reason a century earlier, and the city had declined to follow.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Belize City, with about 64,000 people, lies at sea level and is especially exposed to its rise. The government left for higher ground at Belmopan in 1970, after Hurricane Hattie.",
+      "sources": [
+        50,
+        49
+      ]
+    },
+    {
+      "id": "BLZ:belmopan-first",
+      "title": "Belmopan becomes the largest city",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Belmopan passed Belize City to become the largest city in the country",
+      "aside": "It had been the capital for about a century before it was accused of being a city.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [],
+      "today": "Belmopan had 20,754 inhabitants in 2022 and Belize City about 64,000. The district around Belmopan grew by 32% between the censuses of 2010 and 2022, Belize District by 19%.",
+      "sources": [
+        49,
+        50,
+        14
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2025 Belizean general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Belizean_general_election",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Belizean–Guatemalan territorial dispute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Belizean%E2%80%93Guatemalan_territorial_dispute",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Belize seeks continued OAS involvement after ICJ ruling",
+      "publisher": "Greater Belize Media",
+      "url": "https://www.greaterbelize.com/belize-seeks-continued-oas-involvement-after-icj-ruling/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Belize raises Guatemalan military flight and Sarstoon tensions with OAS chief",
+      "publisher": "Love FM",
+      "url": "https://lovefm.com/belize-raises-guatemalan-military-flight-and-sarstoon-tensions-with-oas-chief/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Guatemalan army hostile in the Sarstoon again",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/guatemalan-army-hostile-in-the-sarstoon-again/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Belize Coast Guard celebrates 21st anniversary",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/belize-coast-guard-celebrates-21st-anniversary/",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "OAS Sec. Gen. acknowledges Sarstoon problem, urges restraint as ICJ date approaches",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/oas-sec-gen-acknowledges-sarstoon-problem-urges-restraint-as-icj-date-approaches/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "ICJ: Guatemala can intervene as non-party in Belize-Honduras Sapodillas case",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/icj-guatemala-can-intervene-as-non-party-in-belize-honduras-sapodillas-case/",
+      "date": "2026-03-19"
+    },
+    {
+      "title": "Grenade detonates in Belama Phase 2 as gang diversion during police raid",
+      "publisher": "7 News Belize",
+      "url": "https://www.7newsbelize.com/sstory.php?nid=81042",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Belize: Global Organized Crime Index",
+      "publisher": "Global Initiative Against Transnational Organized Crime",
+      "url": "https://ocindex.net/country/belize",
+      "date": "2025"
+    },
+    {
+      "title": "Chebat defends State of Emergency amid feud between police chiefs",
+      "publisher": "Love FM",
+      "url": "https://lovefm.com/chebat-defends-state-of-emergency-amid-feud-between-police-chiefs/",
+      "date": "2026-12"
+    },
+    {
+      "title": "2020 SOEs struck down by Appeals Court",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/2020-soes-struck-down-by-appeals-court/",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "New crime-fighting measures planned for 2027",
+      "publisher": "Greater Belize Media",
+      "url": "https://www.greaterbelize.com/new-crime-fighting-measures-planned-for-2027/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Senator Dennison’s one-man demonstration",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/senator-dennisons-one-man-demonstration/",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Belize",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Belize",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Belize Defence Force",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Belize_Defence_Force",
+      "date": "2026-11-10"
+    },
+    {
+      "title": "Minister Mira placed on administrative leave",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/minister-mira-placed-on-administrative-leave/",
+      "date": "2026-06-22"
+    },
+    {
+      "title": "Auditor General’s report on Ministry of Defence procurement presented to Prime Minister’s Office",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/auditor-generals-report-on-ministry-of-defence-procurement-presented-to-prime-ministers-office/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Opposition UDP stirring up!",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/opposition-udp-stirring-up/",
+      "date": "2026-04-23"
+    },
+    {
+      "title": "United Democratic Party (Belize)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/United_Democratic_Party_(Belize)",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "People’s United Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/People%27s_United_Party",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Belize: Freedom in the World 2026",
+      "publisher": "Freedom House",
+      "url": "https://freedomhouse.org/country/belize/freedom-world/2026",
+      "date": "2026"
+    },
+    {
+      "title": "Enriquez claims historic victory at CCJ",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/enriquez-claims-historic-victory-at-ccj/",
+      "date": "2026-03-25"
+    },
+    {
+      "title": "January 11 deadline set for voter registration ahead of 2027 municipal elections",
+      "publisher": "Love FM",
+      "url": "https://lovefm.com/january-11-deadline-set-for-voter-registration-ahead-of-2027-municipal-elections/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Organized people power stops BTL-Smart deal!",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/organized-people-power-stops-btl-smart-deal/",
+      "date": "2026-08-13"
+    },
+    {
+      "title": "New Deal!! Unions demand Good Governance!",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/new-deal-unions-demand-good-governance/",
+      "date": "2026-08-20"
+    },
+    {
+      "title": "P.M. Briceño addresses bus/fuel crisis and global challenges",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/p-m-briceno-addresses-bus-fuel-crisis-and-global-challenges/",
+      "date": "2026-04-29"
+    },
+    {
+      "title": "GoB plans for $30 million relief programme",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/gob-plans-for-30-million-relief-programme/",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Inflation rate up 5.0% in October – SIB",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/inflation-rate-up-5-0-in-october-sib/",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "2005 Belize unrest",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2005_Belize_unrest",
+      "date": "2026-08-30"
+    },
+    {
+      "title": "History of Belize",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/History_of_Belize",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "GoB to take Jalacte $6.3 million award case to CCJ",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/gob-to-take-jalacte-6-3-million-award-case-to-ccj/",
+      "date": "2026-06-15"
+    },
+    {
+      "title": "GoB launches educational campaign on CCJ Maya land rights ruling",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/gob-launches-educational-campaign-on-ccj-maya-land-rights-ruling/",
+      "date": "2026-06-22"
+    },
+    {
+      "title": "Cristina Coc",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cristina_Coc",
+      "date": "2026-06-26"
+    },
+    {
+      "title": "Cañeros choose “dignity”",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/caneros-choose-dignity/",
+      "date": "2026-03-22"
+    },
+    {
+      "title": "Will sugar be sweet again?!",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/will-sugar-be-sweet-again/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "New pressures keep northern sugar industry in crisis",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/new-pressures-keep-northern-sugar-industry-in-crisis/",
+      "date": "2026-05-15"
+    },
+    {
+      "title": "The World Bank in Belize: overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/country/belize/overview",
+      "date": "2026"
+    },
+    {
+      "title": "Churches Senator backs US$100 million Taiwan loan, defends need for government financing",
+      "publisher": "Love FM",
+      "url": "https://lovefm.com/churches-senator-backs-us100-million-taiwan-loan-defends-need-for-government-financing/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Godfrey Smith says it’s time for Belize to reassess its Taiwan policy",
+      "publisher": "Love FM",
+      "url": "https://lovefm.com/godfrey-smith-says-its-time-for-belize-to-reassess-its-taiwan-policy/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "US accuses Godfrey Smith of spreading Chinese Communist Party propaganda in Belize",
+      "publisher": "Love FM",
+      "url": "https://lovefm.com/us-accuses-godfrey-smith-of-spreading-chinese-communist-party-propaganda-in-belize/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "BEL proposes 1.5-cent rate increase",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/bel-proposes-1-5-cent-rate-increase/",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Solar projects could help ease the energy crisis in 2027",
+      "publisher": "Greater Belize Media",
+      "url": "https://www.greaterbelize.com/solar-projects-could-help-ease-the-energy-crisis-in-2027/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "PM Briceño persists with San Pedro International Airport proposal",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/pm-briceno-persists-with-san-pedro-international-airport-proposal/",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "NEAC greenlights Port of Belize cruise port",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/neac-greenlights-port-of-belize-cruise-port/",
+      "date": "2026-04-09"
+    },
+    {
+      "title": "Monarchy of Belize",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Monarchy_of_Belize",
+      "date": null
+    },
+    {
+      "title": "New coins celebrate Belizean identity",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/new-coins-celebrate-belizean-identity/",
+      "date": "2026-07-02"
+    },
+    {
+      "title": "Belize Barrier Reef",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Belize_Barrier_Reef",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Hurricane Hattie",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hurricane_Hattie",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Belmopan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Belmopan",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Belize City",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Belize_City",
+      "date": null
+    },
+    {
+      "title": "Placencia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Placencia",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Cabinet Brief",
+      "publisher": "Government of Belize Press Office",
+      "url": "https://www.pressoffice.gov.bz/cabinet-brief-129/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Garifuna language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Garifuna_language",
+      "date": null
+    },
+    {
+      "title": "Treasury decorations memo raises NGC’s ire",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/treasury-decorations-memo-raises-ngcs-ire/",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Belize national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Belize_national_football_team",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "3,500 acres added to Maya Forest Corridor",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/3500-acres-added-to-maya-forest-corridor/",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "2025 in Belize",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_in_Belize",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Imported malaria cases detected in Toledo",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/imported-malaria-cases-detected-in-toledo/",
+      "date": "2026-02-18"
+    },
+    {
+      "title": "Conservation in Belize",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Conservation_in_Belize",
+      "date": null
+    },
+    {
+      "title": "Police intensify operations after three murders and grenade attack",
+      "publisher": "Love FM",
+      "url": "https://lovefm.com/police-intensify-operations-after-three-murders-and-grenade-attack/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Former Ombudsman files constitutional claim against Attorney General",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/former-ombudsman-files-constitutional-claim-against-attorney-general/",
+      "date": "2026-09-23"
+    },
+    {
+      "title": "U.S. SOUTHCOM Commander makes first official visit to Belize",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/u-s-southcom-commander-makes-first-official-visit-to-belize/",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Dean Flowers to step down as PSU president in August 2027",
+      "publisher": "Love FM",
+      "url": "https://lovefm.com/dean-flowers-to-step-down-as-psu-president-in-august-2027/",
+      "date": "2026-12"
+    },
+    {
+      "title": "List of cases of police brutality in Belize",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_cases_of_police_brutality_in_Belize",
+      "date": null
+    },
+    {
+      "title": "Fonseca returns, favors audit, and Cuban doctors",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/fonseca-returns-favors-audit-and-cuban-doctors/",
+      "date": "2026-07-02"
+    },
+    {
+      "title": "LGBTQ rights in Belize",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/LGBTQ_rights_in_Belize",
+      "date": "2026-06-21"
+    },
+    {
+      "title": "Minister Chebat questions restrictions on voter transfers following Cayo North ruling",
+      "publisher": "Love FM",
+      "url": "https://lovefm.com/minister-chebat-questions-restrictions-on-voter-transfers-following-cayo-north-ruling/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Government of Belize protests GAF aggression on the Sarstoon River",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/government-of-belize-protests-gaf-aggression-on-the-sarstoon-river/",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "ICJ sets 2027 hearing dates for Belize disputes with Guatemala, Honduras",
+      "publisher": "Caribbean National Weekly",
+      "url": "https://www.caribbeannationalweekly.com/posts/icj-sets-2027-hearing-dates-for-belize-disputes-with-guatemala-honduras",
+      "date": "2026-09-21"
+    },
+    {
+      "title": "Belize raises border concerns with visiting OAS Secretary-General",
+      "publisher": "Caribbean National Weekly",
+      "url": "https://www.caribbeannationalweekly.com/posts/belize-raises-border-concerns-with-visiting-oas-secretary-general",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Mira Millions audit still awaiting final report, PM Briceño says",
+      "publisher": "Greater Belize Media",
+      "url": "https://www.greaterbelize.com/mira-millions-audit-still-awaiting-final-report-pm-briceno-says/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Panton rejects Dean Barrow’s election loss prediction",
+      "publisher": "Greater Belize Media",
+      "url": "https://www.greaterbelize.com/panton-rejects-dean-barrows-election-loss-prediction/",
+      "date": "2026-11-04"
+    },
+    {
+      "title": "Season of despair!",
+      "publisher": "Amandala (column)",
+      "url": "https://amandala.com.bz/news/season-of-despair/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Fatal accidents more than murders",
+      "publisher": "Amandala",
+      "url": "https://amandala.com.bz/news/fatal-accidents-more-than-murders/",
+      "date": "2025-01-09"
+    },
+    {
+      "title": "PM Briceño says media can report without restrictions",
+      "publisher": "Greater Belize Media",
+      "url": "https://www.greaterbelize.com/pm-briceno-says-media-can-report-without-restrictions/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Tropic Air CEO still opposes proposed new San Pedro airport",
+      "publisher": "7 News Belize",
+      "url": "https://www.7newsbelize.com/sstory.php?nid=80930",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "US$100M Taiwan loan debate gets tense",
+      "publisher": "Greater Belize Media",
+      "url": "https://www.greaterbelize.com/us100m-taiwan-loan-debate-gets-tense/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "PUP rejects UDP’s “frivolous” voter objections in Cayo",
+      "publisher": "Greater Belize Media",
+      "url": "https://www.greaterbelize.com/pup-rejects-udps-frivolous-voter-objections-in-cayo/",
+      "date": "2026-11-17"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Sarstoon incident of November 2026: now dated 7 November and described as the government did (boats bumped the patrol), attributed to Belize, with Guatemala’s version added",
+      "Court dates added: 22–26 February 2027 for Guatemala’s claim, from 5 March 2027 for the Sapodilla Cayes",
+      "Taiwan’s 100 million dollar loan is commercial, not cheap; the source for it was added",
+      "Mexican cartels: the claim that they use the Corozal Free Zone was removed, because the index says it of smugglers and another gang",
+      "Sugar mill: removed a presentation to the Cabinet that the cited brief does not mention; removed drought as a cause of small crops",
+      "United States: removed pressure over Chinese influence and deportees, which the cited page does not support; kept Cuban doctors and tariffs",
+      "Police minister’s case: the payments were defence contracts, he denies any part in them, and the audit is now due by the end of March 2027",
+      "UDP: Tracy Panton is party leader, no longer described as disputed; its seats replace an unsupported line on old strongholds",
+      "Gangs: the court struck down the 2020 emergencies as unconstitutional; murder counts for 2024 and 2026 added; the claim that most killings are revenge is now attributed and disputed",
+      "Demonstrations of 1981: the four deaths were missing; the quarrel at home now dates from 1981, not 1859",
+      "Maya land: the government is preparing an appeal, the charges of 2015 were dropped, and the Maya organisations stayed away from the consultation of June 2026",
+      "Checks on government: added the fall in the press freedom index and the governing party’s answer on the disputed voters",
+      "Organization of American States: shown as a mission that takes neither side",
+      "Relief is planned, not yet paid for; labour force and public debt figures worded as the World Bank gives them; population 415,000",
+      "Shares: the Guatemala quarrel up to 0.16, prices 0.20, party politics 0.10; tilt slightly less favourable",
+      "Chances lowered for a year without gang killings (0.20 to 0.12), the reef’s danger listing (0.60 to 0.45) and thirteen other threads; raised for equal constituencies",
+      "Dates of the Hague ruling and its chance aligned with Guatemala’s file; four asides rewritten; the title that said Honduras “loses” the cayes changed"
+    ],
+    "unconfirmed": [
+      "The web search budget was used up after one search: 2026 was checked on pages opened directly, so an event no cited newspaper page mentions may be missing",
+      "107 murders by 15 December 2026 comes from a newspaper column; no police total was found",
+      "900 to 1,400 gang members is one index’s estimate",
+      "The start and end dates of the emergency of autumn 2026 were not found",
+      "The army’s 2,000 soldiers is a figure of 2020",
+      "The commandant of the coast guard dates the Sarstoon incident to 11 November and says the boat was rammed repeatedly; the file follows the government’s release",
+      "Whether the constituencies were redrawn by the end of 2026, as the prime minister expected in March",
+      "The cited page does not say whether the 900 million dollars of the cruise port are Belizean or American",
+      "Guatemala’s file has its own thread on the same ruling: the two are drawn separately and could fire in different years"
+    ]
+  }
+}

@@ -98,10 +98,17 @@ function OutputTable({ id, rows, file }: { id: string; rows?: Output[] | null; f
                   <a href={r.path}>{r.label} →</a>
                   <a href={r.source} title={r.value + ' ' + r.unit}>
                     {fmt(r.value, r.unit)}
+                    {r.imputed && <small> imputed</small>}
                   </a>
                   <a
                     href={r.source}
-                    title={r.prior != null ? '2019 · ' + fmt(r.prior, r.unit) : 'No comparable baseline'}
+                    title={
+                      r.prior != null
+                        ? '2019 · ' + fmt(r.prior, r.unit)
+                        : r.imputed
+                          ? 'No reported change · FAO imputed this output'
+                          : 'No comparable baseline'
+                    }
                   >
                     {(r.change ?? 0) > 0 ? '+' : ''}
                     {fmt(r.change, '%')}
@@ -110,7 +117,7 @@ function OutputTable({ id, rows, file }: { id: string; rows?: Output[] | null; f
                     <em style={{ width: (100 * (r.share ?? 0)) / peak + '%' }} />
                   </i>
                   <a href={r.source}>{fmt(r.share, '%')}</a>
-                  <a href={r.path} title={'Among ' + r.reporters + ' reporting economies'}>
+                  <a href={r.path} title={'Among ' + r.reporters + ' economies in the source'}>
                     #{r.rank}
                   </a>
                 </div>
@@ -129,9 +136,20 @@ function OutputTable({ id, rows, file }: { id: string; rows?: Output[] | null; f
       <details className="notes">
         <summary>Coverage & units</summary>
         <p>
-          Each row links to the industry and its source. Rank compares reporting economies, with equal output tied.
-          Shares use the published world total or the industry’s sum of reporting areas. Only positive observations
-          appear. Port traffic counts containers handled, including transshipments. Crop quantities measure harvests.
+          Each row links to the industry and its source. Rank compares the economies in each source, with equal output
+          tied. Shares use the published world total or the industry’s sum of reporting areas. Only positive
+          observations appear. Port traffic counts containers handled, including transshipments. Crop quantities measure
+          harvests.
+        </p>
+        <p>
+          Iron ore, bauxite and potash come from USGS, including its estimates. Bauxite counts dry weight where
+          reported. Indonesia reports wet weight only. The US withholds its bauxite output. Potash ranks the 12
+          countries in the{' '}
+          <a href="/planet/minerals/?mineral=potash&measure=mine&period=2024#mineral-map">USGS table</a>.
+        </p>
+        <p>
+          Imputed = filled in by FAO because no country reported it. These rows show no change since 2019, and neither
+          do fertilizer rows whose 2019 output is imputed.
         </p>
         <p>
           EJ = exajoules · TWh = terawatt-hours · Mt = million tonnes · kt = thousand tonnes · M TEU = million

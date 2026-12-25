@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import type { SearchContext } from '../model/atlas-directory.ts'
+import type { SearchBook, SearchContext } from '../model/atlas-directory.ts'
+import type { SearchPage } from '../model/century/divides.ts'
 import '../styles/atlas-finder.css'
 
 type SearchLibrary = typeof import('../model/atlas-directory.ts')
 const library = () => import('../model/atlas-directory.ts')
+const countryPages = () => fetch('/atlas/divides.json').then((reply): Promise<SearchPage[]> => reply.json())
+const written = () => fetch('/century/books.json').then((reply): Promise<SearchBook[]> => reply.json())
 function Lens() {
   return (
     <svg
@@ -28,12 +31,14 @@ function Finder({ context, close }: { context: SearchContext; close: () => void 
   const [query, search] = useState('')
   const [active, mark] = useState(0)
   const [loaded, load] = useState<SearchLibrary | null>()
+  const [pages, setPages] = useState<SearchPage[]>()
+  const [books, setBooks] = useState<SearchBook[]>()
   const awaiting = useRef(false)
   const [url] = useState(() => new URL(location.href))
   const { section, countries } = context
   const requested = section === 'industry' ? url.searchParams.get('country') : null
   const id = requested && countries.some((c) => c.id === requested) ? requested : context.id
-  const find = useMemo(() => loaded?.makeFinder({ id, section, countries }), [loaded, section, countries, id])
+  const find = useMemo(() => loaded?.makeFinder({ id, section, countries, pages, books }), [loaded, section, countries, id, pages, books])
   const result = useMemo(() => find?.({ input: query, url }), [find, query, url])
   const items = result?.items ?? []
   useEffect(() => {
@@ -41,6 +46,9 @@ function Finder({ context, close }: { context: SearchContext; close: () => void 
     node.showModal()
     input.current?.focus({ preventScroll: true })
     library().then(load, () => load(null))
+    // Without the lists of country pages and of books the topics still answer.
+    countryPages().then(setPages, () => setPages([]))
+    written().then(setBooks, () => setBooks([]))
     return () => {
       node.close()
     }

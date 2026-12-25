@@ -1,0 +1,2190 @@
+{
+  "iso3": "UKR",
+  "name": "Ukraine",
+  "asOf": "2026-12-23",
+  "summary": "Ukraine enters the fifth winter of Russia’s full-scale invasion with a fifth of its land occupied, its main ports nearly closed and its power plants under fire, yet with a front that has hardly moved since the spring. Behind it people quarrel over what a truce may cost, over a president whom martial law keeps from facing an election, over recruiters in the street and over investigators who reach into his circle. All negotiations for EU membership are open, and none of the chapters is closed.",
+  "government": {
+    "system": "Semi-presidential republic with a single-chamber parliament, under martial law since 2022",
+    "since": 1996,
+    "lastElection": 2019,
+    "nextElection": null,
+    "everyYears": 5,
+    "rules": "UKR:servant"
+  },
+  "blocs": [
+    {
+      "actor": "UKR:servant",
+      "share": 0.509,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "UKR:solidarity",
+      "share": 0.058,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "UKR:batkivshchyna",
+      "share": 0.053,
+      "year": 2026,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "UKR:presidency",
+      "name": "Presidency of Ukraine and the Office of the President",
+      "short": "The presidency",
+      "kind": "institution",
+      "base": "The whole electorate; the last vote was in 2019 and martial law bars another",
+      "aim": "Stop the war on the present front line without signing land away, and keep hold of the state until then",
+      "status": "Held by Volodymyr Zelenskyy since 2019, with Kyrylo Budanov as head of the Office since January 2026; on 15 December 2026 he offered to step down if Russia ended the war",
+      "since": 1991,
+      "weight": 9,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "UKR:servant",
+      "name": "Servant of the People",
+      "short": "Servant of the People",
+      "kind": "party",
+      "base": "The centrist voters who carried it to a majority in 2019",
+      "aim": "Keep the majority together, pass the budget and the laws the EU and lenders ask for",
+      "status": "Largest group in parliament and base of the cabinet formed under Serhii Koretskyi in July 2026; its parliamentary leader denies putting pressure on journalists",
+      "since": 2018,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 229,
+        "unit": "seats of 450",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        56,
+        60
+      ]
+    },
+    {
+      "id": "UKR:solidarity",
+      "name": "European Solidarity",
+      "short": "European Solidarity",
+      "kind": "party",
+      "base": "Pro-European and national-minded voters, above all in the west and in Kyiv",
+      "aim": "Win back the presidency it lost in 2019 and widen the cabinet into a government of national unity",
+      "status": "Largest opposition party; its leader, Petro Poroshenko, polls between 5 and 9 percent and opposes a vote before the war ends",
+      "since": 2000,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 26,
+        "unit": "seats of 450",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "id": "UKR:batkivshchyna",
+      "name": "Batkivshchyna",
+      "short": "Batkivshchyna",
+      "kind": "party",
+      "base": "Older and rural voters",
+      "aim": "Survive as a parliamentary party at the first election after the war",
+      "status": "In opposition; support is down to 2 or 3 percent after the anti-corruption bureau opened a case against its leader in January 2026",
+      "since": 1999,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 24,
+        "unit": "seats of 450",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "UKR:forces",
+      "name": "Armed Forces of Ukraine",
+      "short": "Armed forces",
+      "kind": "army",
+      "base": "Volunteers, contract soldiers and mobilised men of 25 to 60",
+      "aim": "Hold the front, strike deep into Russia and lose fewer soldiers",
+      "status": "Commanded by Mykhailo Drapatyi since July 2026, when protests helped remove his predecessor; about 50 commanders were replaced in December after a survey of the troops",
+      "since": 1991,
+      "weight": 9,
+      "arms": 5,
+      "size": {
+        "value": 900000,
+        "unit": "active personnel",
+        "year": 2025,
+        "source": 35
+      },
+      "sources": [
+        35,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "UKR:sbu",
+      "name": "Security Service of Ukraine",
+      "short": "Security Service (SBU)",
+      "kind": "institution",
+      "base": "The state’s internal security agency, answerable to the president",
+      "aim": "Catch Russian agents and strike inside Russia",
+      "status": "Accused by the anti-corruption agencies of pressing their staff; it says it is after Russian influence. Its head resigned in January 2026, and after the shooting in September the president said that deputy heads of both services would go",
+      "since": 1991,
+      "weight": 6,
+      "arms": 3,
+      "size": {
+        "value": 29000,
+        "unit": "employees",
+        "year": 2017,
+        "source": 36
+      },
+      "sources": [
+        36,
+        10,
+        14,
+        59
+      ]
+    },
+    {
+      "id": "UKR:hur",
+      "name": "Main Directorate of Intelligence of the Ministry of Defence",
+      "short": "Military intelligence (HUR)",
+      "kind": "army",
+      "base": "The defence ministry, with foreign and volunteer units under its command",
+      "aim": "Raid and spy behind Russian lines and guard its independence from the Security Service",
+      "status": "Led by Oleh Ivashchenko since January 2026; three of its men were wounded by Security Service officers in Kyiv on 2 September 2026",
+      "since": 1992,
+      "weight": 4,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        37,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "UKR:nabu",
+      "name": "National Anti-Corruption Bureau and Specialised Anti-Corruption Prosecutor’s Office",
+      "short": "NABU and SAPO",
+      "kind": "institution",
+      "base": "Investigators set up after 2014 at the request of lenders and the EU, backed by reform groups",
+      "aim": "Bring ministers, prosecutors and presidential aides to court",
+      "status": "In a year and a half it has charged two former ministers and a former head of the President’s Office, and searched the prosecutor general’s office in September 2026",
+      "since": 2015,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        12,
+        11,
+        10,
+        13
+      ]
+    },
+    {
+      "id": "UKR:cardboard",
+      "name": "Cardboard protest movement",
+      "short": "Cardboard protests",
+      "kind": "movement",
+      "base": "Students, veterans and city dwellers who come with slogans on cardboard",
+      "aim": "Keep the anti-corruption agencies independent and have wartime dismissals explained",
+      "status": "Saved the agencies in July 2025; from 15 July to 19 August 2026 it rallied in some twenty cities, helped remove the commander-in-chief and turned down a call for wartime elections",
+      "since": 2025,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 3000,
+        "unit": "people in Kyiv on 24 July, upper estimate",
+        "year": 2026,
+        "source": 6
+      },
+      "sources": [
+        6,
+        10
+      ]
+    },
+    {
+      "id": "UKR:national-corps",
+      "name": "National Corps",
+      "short": "National Corps",
+      "kind": "party",
+      "base": "Far-right nationalists, and veterans of the original Azov battalion",
+      "aim": "Refuse any deal that gives up land, and turn military fame into votes after the war",
+      "status": "No seat in parliament, and it suspended its political work after the invasion of 2022; its leader, Andriy Biletskyi, commands a sector of the eastern front and polls 2 to 6 percent for president",
+      "since": 2016,
+      "weight": 3,
+      "arms": 1,
+      "size": {
+        "value": 2.15,
+        "unit": "percent of the vote, on a joint nationalist list",
+        "year": 2019,
+        "source": 27
+      },
+      "sources": [
+        27,
+        28,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "UKR:recruiters",
+      "name": "Territorial recruitment centres",
+      "short": "Recruitment centres",
+      "kind": "army",
+      "base": "The military offices that keep the registers and call men up",
+      "aim": "Fill the ranks",
+      "status": "Subject of a record number of complaints in 2026; under a new order staff may not take a man’s belongings or refuse him a phone call",
+      "since": 2022,
+      "weight": 4,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "UKR:ombudsman",
+      "name": "Parliament’s Commissioner for Human Rights",
+      "short": "The ombudsman",
+      "kind": "institution",
+      "base": "Citizens and relatives who complain of unlawful detention or beatings",
+      "aim": "Bring recruitment back under the law",
+      "status": "Received more complaints in 2026 than the 6,300 of 2025; says recruitment offices have turned into places of detention",
+      "since": 1998,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        16
+      ]
+    },
+    {
+      "id": "UKR:warning-chats",
+      "name": "Online groups that warn of recruiters",
+      "short": "Warning chats",
+      "kind": "community organisation",
+      "base": "Men who avoid the call-up, and their families",
+      "aim": "Tell men where recruitment patrols are",
+      "status": "Several groups count tens of thousands of members",
+      "since": 2022,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        17
+      ]
+    },
+    {
+      "id": "UKR:uoc",
+      "name": "Ukrainian Orthodox Church",
+      "short": "Ukrainian Orthodox Church",
+      "kind": "religious body",
+      "base": "Parishes of the church historically under Moscow, in every region; the state and others still call it the Moscow Patriarchate, a name it rejects",
+      "aim": "Keep its parishes, its name and its monasteries; it says it broke with Moscow in 2022",
+      "status": "Threatened with a ban under a law of 2024; the case has been in court since August 2025, and its head lost his citizenship in July 2025",
+      "since": 1990,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 9792,
+        "unit": "religious communities",
+        "year": 2026,
+        "source": 20
+      },
+      "sources": [
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "id": "UKR:ocu",
+      "name": "Orthodox Church of Ukraine",
+      "short": "Orthodox Church of Ukraine",
+      "kind": "religious body",
+      "base": "Orthodox believers who want no tie with Moscow; the most followed church in the country",
+      "aim": "Unite Orthodox parishes in one church independent of Moscow",
+      "status": "Recognised by Constantinople in 2019; 1,378 parishes have joined it from the other church since February 2022",
+      "since": 2018,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 8000,
+        "unit": "parishes, at least",
+        "year": 2023,
+        "source": 23
+      },
+      "sources": [
+        23,
+        20,
+        22
+      ]
+    },
+    {
+      "id": "UKR:ethnopolitics",
+      "name": "State Service for Ethnopolitics and Freedom of Conscience",
+      "short": "State service for religion",
+      "kind": "institution",
+      "base": "The cabinet; it registers churches and oversees minorities",
+      "aim": "Have the courts dissolve church bodies that stay tied to the Russian Church",
+      "status": "Found in July 2025 that the Kyiv metropolis is affiliated with Moscow, and sued",
+      "since": 2019,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        21,
+        20
+      ]
+    },
+    {
+      "id": "UKR:occupation",
+      "name": "Russian-installed administrations in occupied Ukraine",
+      "short": "Occupation authorities",
+      "kind": "foreign force",
+      "base": "Appointed by Moscow in Crimea and in parts of Donetsk, Luhansk, Zaporizhzhia and Kherson regions",
+      "aim": "Absorb the occupied lands into Russia: passports, schools, elections",
+      "status": "Held a Russian parliamentary election in the lands taken in 2022 for the first time, in September 2026",
+      "since": 2014,
+      "weight": 6,
+      "arms": 2,
+      "size": {
+        "value": 118404,
+        "unit": "square kilometres held on 1 September",
+        "year": 2026,
+        "source": 29
+      },
+      "sources": [
+        29,
+        49,
+        59
+      ]
+    },
+    {
+      "id": "UKR:russian-army",
+      "name": "Russian Armed Forces in Ukraine",
+      "short": "Russian army",
+      "kind": "foreign force",
+      "base": "The Russian state",
+      "aim": "Take the rest of Donetsk region and force Kyiv to accept Moscow’s terms",
+      "status": "Holds about a fifth of the country; stalled on the ground since the spring of 2026 while its strikes on cities, ports and power plants grow; in December 2026 it was bombing the bridges that hold Zaporizhzhia together",
+      "since": 2014,
+      "weight": 9,
+      "arms": 5,
+      "size": null,
+      "sources": [
+        4,
+        29,
+        5,
+        25,
+        63
+      ]
+    },
+    {
+      "id": "UKR:mejlis",
+      "name": "Mejlis of the Crimean Tatar People",
+      "short": "The Mejlis",
+      "kind": "community organisation",
+      "base": "Elected body that speaks for Crimean Tatars, in exile since the annexation",
+      "aim": "Return to Crimea and self-government there within Ukraine",
+      "status": "Banned by Russia since 2016; works from Kyiv under Refat Chubarov",
+      "since": 1991,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        34,
+        33
+      ]
+    },
+    {
+      "id": "UKR:metinvest",
+      "name": "Metinvest and the other steel groups",
+      "short": "Steel groups",
+      "kind": "union or business",
+      "base": "Owners and workers of the furnaces of Zaporizhzhia, Kryvyi Rih and Kamianske",
+      "aim": "Relight the furnaces and reopen the ports",
+      "status": "Three of the largest plants stopped in September 2026 after missile strikes",
+      "since": 2006,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        25,
+        58
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "UKR:occupied-lands",
+      "title": "The occupied lands: Kyiv against Russia and the administrations it installed",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Government and armed forces of Ukraine",
+          "actors": [
+            "UKR:presidency",
+            "UKR:forces",
+            "UKR:mejlis"
+          ]
+        },
+        {
+          "name": "Russian army and the administrations it installed",
+          "actors": [
+            "UKR:russian-army",
+            "UKR:occupation"
+          ]
+        }
+      ],
+      "about": "Russia took Crimea in 2014, armed and directed separatist authorities in the Donbas, and invaded the whole country in 2022. It holds about 20 percent of Ukraine and claims more. Since the spring of 2026 the front has hardly moved, while strikes on cities, ports and power plants grew, and defence takes two thirds of Ukraine’s budget for 2027. Kyiv offers to stop where the armies stand; Moscow asks for the rest of Donetsk region first.",
+      "regions": [
+        "Donetsk and Luhansk regions",
+        "Zaporizhzhia and Kherson regions",
+        "Crimea"
+      ],
+      "since": 2014,
+      "rung": 5,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Russian Federation",
+          "iso3": "RUS",
+          "side": 1,
+          "how": "Commands the army, appoints the administrations and claims the land as its own",
+          "source": 29
+        },
+        {
+          "who": "North Korea",
+          "iso3": "PRK",
+          "side": 1,
+          "how": "Has sent soldiers, missiles and thousands of workers for drone factories",
+          "source": 4
+        },
+        {
+          "who": "Belarus",
+          "iso3": "BLR",
+          "side": 1,
+          "how": "Let Russia invade and launch missiles from its territory",
+          "source": 4
+        },
+        {
+          "who": "European Union",
+          "iso3": null,
+          "side": 0,
+          "how": "Lends 90 billion euros over 2026 and 2027",
+          "source": 4
+        },
+        {
+          "who": "France",
+          "iso3": "FRA",
+          "side": 0,
+          "how": "Provided two thirds of the military intelligence as of January 2026, according to its president",
+          "source": 4
+        },
+        {
+          "who": "Germany",
+          "iso3": "DEU",
+          "side": 0,
+          "how": "Supplies air defence missiles and, from January 2027, the coordinates of targets inside Russia",
+          "source": 5
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2014,
+          "what": "Russia annexed Crimea and backed armed separatists in the Donbas; about 14,000 people died there before 2022.",
+          "source": 30
+        },
+        {
+          "year": 2022,
+          "what": "Russia invaded from the north, east and south, reached the edge of Kyiv and was driven back from the north within weeks.",
+          "source": 29
+        },
+        {
+          "year": 2026,
+          "what": "Talks in Abu Dhabi and Geneva ended without agreement on land; Moscow turned down a ceasefire of 60 days in October.",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "A new round in Abu Dhabi in November, with the United States as go-between, brought no breakthrough and no date for the next.",
+          "source": 62
+        }
+      ],
+      "triggers": [
+        "A winter without heat or light in a large city",
+        "A Russian offensive on Zaporizhzhia or the last towns of Donetsk region",
+        "A truce line without anyone to watch it",
+        "An accident at the Zaporizhzhia nuclear plant"
+      ],
+      "restraints": [
+        "Heavy losses on both sides and a front that hardly moves",
+        "European money and air defence",
+        "Prisoner exchanges that keep a channel open"
+      ],
+      "settlement": "A ceasefire on the present line, watched from outside, with guarantees for Ukraine and the question of sovereignty left to later talks.",
+      "rupture": "The truce breaks and the two armies fight for the cities of the Dnipro.",
+      "share": 0.4,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "arm": 0.3,
+            "fight": 0.2,
+            "campaign": 0.1,
+            "settle": 0.05
+          },
+          "high": {
+            "fight": 0.5,
+            "arm": 0.3,
+            "bargain": 0.15,
+            "settle": 0.05
+          },
+          "because": "Kyiv accepted a 30-day truce in March 2025 and proposed a longer one in October 2026, and it fought and struck deeper whenever these were refused."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.35,
+            "arm": 0.25,
+            "fight": 0.25,
+            "bargain": 0.13,
+            "settle": 0.02
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.2,
+            "repress": 0.15,
+            "bargain": 0.05
+          },
+          "because": "Moscow signed the Minsk accords, tightened its hold on the occupied lands, then invaded; since 2025 it has granted holiday pauses and refused a ceasefire."
+        }
+      ],
+      "sources": [
+        4,
+        29,
+        3,
+        30,
+        26,
+        62
+      ]
+    },
+    {
+      "id": "UKR:peace-terms",
+      "title": "What may be signed: a frozen front or not one more town",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The presidency and its majority, who offer to freeze the front",
+          "actors": [
+            "UKR:presidency",
+            "UKR:servant"
+          ]
+        },
+        {
+          "name": "Nationalists and opposition parties who marched against “capitulation” in 2019",
+          "actors": [
+            "UKR:national-corps",
+            "UKR:solidarity"
+          ]
+        }
+      ],
+      "about": "Any truce will leave millions of people behind a line. In April 2026, 57 percent of Ukrainians rejected giving up the rest of Donetsk region for Western guarantees and 36 percent could accept it. The presidency says it will not cede land but would stop where the armies stand. It also says that both Washington and Moscow have pressed it to leave the rest of the Donbas. In 2019 nationalists, veterans and several opposition parties already marched against a softer formula.",
+      "regions": [
+        "Kyiv",
+        "Front-line regions",
+        "Western regions"
+      ],
+      "since": 2015,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2014,
+          "what": "The Minsk agreement promised local self-rule in the Donbas; it stopped neither the shooting nor the quarrel over it.",
+          "source": 30
+        },
+        {
+          "year": 2019,
+          "what": "Thousands marched in Kyiv under the words “No to capitulation” against a formula that would have given the occupied east a special status.",
+          "source": 61
+        },
+        {
+          "year": 2025,
+          "what": "The 20-point plan that Kyiv published in December was to be ratified by parliament or by referendum; Moscow dismissed it.",
+          "source": 3
+        }
+      ],
+      "triggers": [
+        "A withdrawal from Kramatorsk or Sloviansk on paper rather than in battle",
+        "A referendum lost by a few points",
+        "Veterans without work or pensions after demobilisation",
+        "A truce that Russia breaks"
+      ],
+      "restraints": [
+        "Units grown out of the volunteer movements now fight inside the regular army",
+        "A referendum or a vote in parliament would share the blame",
+        "Fear that a quarrel at home would open the front"
+      ],
+      "settlement": "A truce that names no new border, approved by referendum, with pensions, homes and a public role for veterans.",
+      "rupture": "Armed veterans refuse the terms and march on parliament.",
+      "share": 0.19,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.35,
+            "settle": 0.1,
+            "repress": 0.1
+          },
+          "high": {
+            "bargain": 0.35,
+            "campaign": 0.25,
+            "repress": 0.25,
+            "settle": 0.1,
+            "split": 0.05
+          },
+          "because": "It published its own peace plan with a vote of parliament or a referendum at the end, and in December 2026 the president offered to step down in exchange for peace."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.65,
+            "protest": 0.2,
+            "bargain": 0.1,
+            "split": 0.05
+          },
+          "high": {
+            "protest": 0.52,
+            "campaign": 0.25,
+            "bargain": 0.12,
+            "arm": 0.08,
+            "fight": 0.03
+          },
+          "because": "In 2019 these parties took the quarrel over autonomy to the street. The militia tied to National Corps had stormed a town council the year before; since 2022 its men have served under army command."
+        }
+      ],
+      "sources": [
+        7,
+        3,
+        27,
+        61
+      ]
+    },
+    {
+      "id": "UKR:wartime-power",
+      "title": "A president without an election and those who would replace him",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The presidency and its party",
+          "actors": [
+            "UKR:presidency",
+            "UKR:servant"
+          ]
+        },
+        {
+          "name": "Opposition parties and the street",
+          "actors": [
+            "UKR:solidarity",
+            "UKR:batkivshchyna",
+            "UKR:cardboard"
+          ]
+        }
+      ],
+      "about": "The president’s term would have ended in 2024, but the constitution keeps him in office until a successor is sworn in and martial law forbids a vote. Almost all parties accept this. The quarrel is over what he does with it: in July 2026 he dismissed a popular defence minister and thousands protested, and in December the head of the central bank left over a lack of trust. A poll taken around 1 August had him losing a second round to his former army chief, to the minister he had just dismissed and to the head of his own office. That army chief gave up his post as ambassador in London in December and plans to come home.",
+      "regions": [
+        "Kyiv",
+        "Lviv, Kharkiv, Dnipro and Odesa"
+      ],
+      "since": 2024,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2004,
+          "what": "Weeks of protest against a falsified run-off ended when the Supreme Court annulled it and ordered a new vote.",
+          "source": 32
+        },
+        {
+          "year": 2014,
+          "what": "Police fired on protesters in Kyiv, almost 100 people were killed in three days, and the president fled the country.",
+          "source": 31
+        },
+        {
+          "year": 2026,
+          "what": "Rallies in some twenty cities over a sacked defence minister ended with a new commander-in-chief and no return of the minister.",
+          "source": 6
+        }
+      ],
+      "triggers": [
+        "Another popular general or minister dismissed",
+        "Martial law prolonged after the guns fall silent",
+        "A rival candidate charged on the eve of a campaign",
+        "A first post-war count that one side disputes"
+      ],
+      "restraints": [
+        "Parties and protest leaders alike rejected wartime elections",
+        "A shared fear of giving Moscow an opening",
+        "The presidency has usually given way when crowds grew"
+      ],
+      "settlement": "An election within months of a lasting truce, run on rules that all parties in parliament accept, with votes for soldiers and refugees.",
+      "rupture": "The vote is put off after the war is over and a crowd refuses to leave the government quarter.",
+      "share": 0.12,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.35,
+            "repress": 0.15,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.35,
+            "repress": 0.3,
+            "campaign": 0.2,
+            "settle": 0.1,
+            "split": 0.05
+          },
+          "because": "It restored the anti-corruption agencies in 2025 and changed the army command in 2026 once the squares filled, but did not take the minister back."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.3,
+            "protest": 0.15
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.25,
+            "bargain": 0.1,
+            "split": 0.05
+          },
+          "because": "Crowds came out in 2004, 2013, 2025 and 2026, and went home when a court or parliament gave them part of what they asked for."
+        }
+      ],
+      "sources": [
+        1,
+        6,
+        2,
+        13,
+        57
+      ]
+    },
+    {
+      "id": "UKR:call-up",
+      "title": "The call-up: recruitment patrols and those who evade or resist them",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Recruitment centres and the army command",
+          "actors": [
+            "UKR:recruiters",
+            "UKR:forces"
+          ]
+        },
+        {
+          "name": "Ombudsman, relatives and the groups that warn of patrols",
+          "actors": [
+            "UKR:ombudsman",
+            "UKR:warning-chats"
+          ]
+        }
+      ],
+      "about": "Men of 25 to 60 can be called up, and no law says when they may go home. In January 2026 the defence minister of the day spoke of two million men wanted for breaking the rules of registration and 200,000 soldiers absent without leave. Recruiters are accused of beatings and unlawful detention, and are themselves attacked. Money and connections help some men to avoid service.",
+      "regions": [
+        "Zakarpattia, Odesa and Dnipropetrovsk regions",
+        "Kyiv region"
+      ],
+      "since": 2022,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2024,
+          "what": "The age of mobilisation was lowered from 27 to 25, and parliament struck from the new law a promise to release men after 36 months.",
+          "source": 17
+        },
+        {
+          "year": 2026,
+          "what": "By April, police had counted at least 620 attacks on recruitment officers since the invasion began.",
+          "source": 16
+        },
+        {
+          "year": 2026,
+          "what": "In November a crowd clashed with the National Guard near Kyiv over rumours that men were being tortured in a building; the authorities denied them.",
+          "source": 17
+        }
+      ],
+      "triggers": [
+        "A death in a recruitment centre caught on camera",
+        "The age of mobilisation lowered to 18",
+        "Exemptions sold to the rich",
+        "False videos spread from Russia"
+      ],
+      "restraints": [
+        "The new command has set rules and meets the ombudsman",
+        "A proposal to let soldiers go by points: one for each month in combat, twelve to go home",
+        "Most families have someone in the army"
+      ],
+      "settlement": "Fixed terms of service, release by points, and courts that punish both bribery and beatings.",
+      "rupture": "Crowds burn recruitment offices in several towns, and soldiers are sent to guard them.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "repress": 0.45,
+            "campaign": 0.2
+          },
+          "high": {
+            "repress": 0.65,
+            "bargain": 0.2,
+            "campaign": 0.1,
+            "settle": 0.05
+          },
+          "because": "It fines and detains evaders and has gone on taking men from the street, while amnesties for deserters and an order on conduct made room for returns."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.45,
+            "protest": 0.15
+          },
+          "high": {
+            "protest": 0.5,
+            "campaign": 0.25,
+            "fight": 0.15,
+            "bargain": 0.1
+          },
+          "because": "The ombudsman works through reports and prosecutors; resistance in the street is local and sudden, and it has turned violent."
+        }
+      ],
+      "sources": [
+        17,
+        16,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "UKR:graft",
+      "title": "Who may investigate the president’s men",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Anti-corruption agencies and the protesters who defend them",
+          "actors": [
+            "UKR:nabu",
+            "UKR:cardboard"
+          ]
+        },
+        {
+          "name": "Security Service and officials close to the presidency",
+          "actors": [
+            "UKR:sbu",
+            "UKR:presidency"
+          ]
+        }
+      ],
+      "about": "In November 2025 investigators described kickbacks of 10 to 15 percent on contracts of the state nuclear company, and the case reached ministers and the head of the President’s Office. In 2026 it reached the prosecutor general. The agencies say that the Security Service harasses them; it says that it hunts Russian influence. Asked in April 2026 which is the greater threat to the country’s development, 54 percent named corruption and 39 percent Russian aggression.",
+      "regions": [
+        "Kyiv"
+      ],
+      "since": 2025,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "European Commission",
+          "iso3": null,
+          "side": 0,
+          "how": "Makes money and accession depend on independent investigators; it found 15 percent of the work due in November 2026 done",
+          "source": 9
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "Parliament put the agencies under the prosecutor general in July; protests forced it to undo the law within days.",
+          "source": 12
+        },
+        {
+          "year": 2025,
+          "what": "Two ministers were dismissed and the head of the President’s Office stepped down in November over the nuclear company case.",
+          "source": 13
+        },
+        {
+          "year": 2026,
+          "what": "The prosecutor general resigned after a search of his office in September, accused the agencies’ heads of crimes and left the country. He denied any part in the scheme and had not been charged when he resigned.",
+          "source": 11
+        }
+      ],
+      "triggers": [
+        "Charges against someone still in the president’s circle",
+        "The arrest of a detective on treason charges",
+        "A new law on who appoints prosecutors",
+        "A corruption trial that collapses"
+      ],
+      "restraints": [
+        "European loans and accession talks depend on the agencies",
+        "The memory of July 2025",
+        "A separate anti-corruption court"
+      ],
+      "settlement": "A prosecutor general chosen by an open contest, clear limits on what the Security Service may investigate, and trials that end in verdicts.",
+      "rupture": "The Security Service raids the bureau during a truce and parliament dissolves it by law.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.7,
+            "bargain": 0.25,
+            "protest": 0.05
+          },
+          "high": {
+            "protest": 0.5,
+            "campaign": 0.4,
+            "bargain": 0.1
+          },
+          "because": "The bureau publishes its cases in episodes, tapes included, and the street answered for it in July 2025."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.3,
+            "campaign": 0.35,
+            "bargain": 0.35
+          },
+          "high": {
+            "repress": 0.45,
+            "bargain": 0.3,
+            "campaign": 0.15,
+            "settle": 0.1
+          },
+          "because": "It detained two of the bureau’s detectives and backed the law of July 2025, then retreated when protesters and lenders objected."
+        }
+      ],
+      "sources": [
+        12,
+        11,
+        10,
+        8
+      ]
+    },
+    {
+      "id": "UKR:two-services",
+      "title": "The Security Service against military intelligence",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "Security Service of Ukraine",
+          "actors": [
+            "UKR:sbu"
+          ]
+        },
+        {
+          "name": "Military intelligence and the volunteer units under it",
+          "actors": [
+            "UKR:hur"
+          ]
+        }
+      ],
+      "about": "Both services grew powerful in the war, each with its own armed units and its own line to the president. In August 2026 the Security Service detained the deputy commander of a Russian volunteer unit that serves under military intelligence and accused him of working for Moscow. He denied it and spoke of a forced confession. A search of his flat on 2 September ended in gunfire.",
+      "regions": [
+        "Kyiv"
+      ],
+      "since": 2026,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "The head of the Security Service resigned in January, days after military intelligence had changed hands as well.",
+          "source": 59
+        },
+        {
+          "year": 2026,
+          "what": "Officers of the two services exchanged fire in a residential street in Kyiv on 2 September; three intelligence men were wounded.",
+          "source": 15
+        }
+      ],
+      "triggers": [
+        "Another arrest of the other side’s men",
+        "Demobilisation that leaves too many special units",
+        "An election in which men of the two services back rival candidates",
+        "Rival claims to seized money or weapons"
+      ],
+      "restraints": [
+        "Both answer to the president, who announced dismissals in both",
+        "One officer of each service has been named a suspect, so neither can claim to be the only victim",
+        "A common enemy"
+      ],
+      "settlement": "One law that divides tasks, a joint command for operations at home, and oversight by parliament.",
+      "rupture": "Units of the two services take opposite sides in a disputed succession.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "repress": 0.3,
+            "campaign": 0.25
+          },
+          "high": {
+            "repress": 0.55,
+            "bargain": 0.2,
+            "campaign": 0.15,
+            "fight": 0.1
+          },
+          "because": "It answered the scandal with a filmed confession and spoke of an armed attack, then called the clash unacceptable."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.35,
+            "arm": 0.1
+          },
+          "high": {
+            "campaign": 0.4,
+            "bargain": 0.25,
+            "arm": 0.2,
+            "fight": 0.15
+          },
+          "because": "By one published account its men were in the flat before the search began and called for others; afterwards it warned of a disinformation campaign against it."
+        }
+      ],
+      "sources": [
+        14,
+        15,
+        37
+      ]
+    },
+    {
+      "id": "UKR:two-churches",
+      "title": "Two Orthodox churches and the law on ties with Moscow",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Ukrainian Orthodox Church, historically under Moscow",
+          "actors": [
+            "UKR:uoc"
+          ]
+        },
+        {
+          "name": "State Service for Ethnopolitics and Orthodox Church of Ukraine",
+          "actors": [
+            "UKR:ethnopolitics",
+            "UKR:ocu"
+          ]
+        }
+      ],
+      "about": "A law of August 2024 allows courts to dissolve church bodies tied to the Russian Church. The older church says it cut those ties in 2022; the state says that it did not, points to clergy tried for helping Russia, and has sued. UN experts and Human Rights Watch see a danger for freedom of religion. Meanwhile parishes change sides, sometimes against the will of part of the congregation.",
+      "regions": [
+        "Kyiv: the Pechersk Lavra",
+        "Volyn, Rivne and Zhytomyr regions and the city of Lviv, where councils voted bans of their own"
+      ],
+      "since": 2018,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Russian Orthodox Church",
+          "iso3": "RUS",
+          "side": 0,
+          "how": "Does not accept the break of 2022, and went on naming its clergy to Moscow bodies without asking them",
+          "source": 20
+        },
+        {
+          "who": "Ecumenical Patriarchate of Constantinople",
+          "iso3": null,
+          "side": 1,
+          "how": "Has disputed Moscow’s claim to Kyiv since 2018 and recognised the new church in 2019",
+          "source": 23
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "A council in Kyiv founded the Orthodox Church of Ukraine, and parishes began to change over.",
+          "source": 23
+        },
+        {
+          "year": 2024,
+          "what": "Parliament adopted the law that lets courts dissolve religious bodies tied to the Russian Church.",
+          "source": 20
+        },
+        {
+          "year": 2025,
+          "what": "The state sued to dissolve the Kyiv metropolis after its head, Metropolitan Onufrii, had been stripped of citizenship.",
+          "source": 21
+        }
+      ],
+      "triggers": [
+        "A judgment that dissolves the Kyiv metropolis",
+        "The Pechersk Lavra cleared by police",
+        "A parish vote that splits a village",
+        "Conscription of priests"
+      ],
+      "restraints": [
+        "The case moves slowly and leaves each parish its own choice",
+        "Soldiers of both churches serve side by side",
+        "Scrutiny by UN experts and by some politicians in Washington"
+      ],
+      "settlement": "The older church receives independence from Constantinople rather than from Moscow, and both share the great monasteries.",
+      "rupture": "Parishes barricade themselves against eviction and the state answers with riot police.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.4,
+            "split": 0.05
+          },
+          "high": {
+            "campaign": 0.45,
+            "protest": 0.35,
+            "split": 0.15,
+            "bargain": 0.05
+          },
+          "because": "It fights in court and abroad, dropped Moscow from its charter in 2022, and has gone on losing parishes."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.45,
+            "repress": 0.2
+          },
+          "high": {
+            "repress": 0.55,
+            "campaign": 0.3,
+            "bargain": 0.15
+          },
+          "because": "The state sets deadlines, sues and withdraws citizenship, while the newer church wins parishes one vote at a time."
+        }
+      ],
+      "sources": [
+        20,
+        21,
+        22,
+        24,
+        23
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "RUS",
+      "about": "Full-scale war since February 2022. Russia holds about a fifth of Ukraine and wants the rest of Donetsk region; Kyiv offers to stop on the present line. Moscow has agreed to pauses for the holidays",
+      "rung": 5,
+      "trend": "steady",
+      "source": 3
+    },
+    {
+      "iso3": "BLR",
+      "about": "Let Russia invade and fire missiles from its soil in 2022 and hosts Russian nuclear weapons; its border has since served for exchanges of prisoners",
+      "rung": 2,
+      "trend": "steady",
+      "source": 4
+    },
+    {
+      "iso3": "POL",
+      "about": "An ally at odds over the past: in June 2026 the Polish president took back an order from Zelenskyy, who had named a unit after the insurgent army that killed Polish civilians in Volhynia",
+      "rung": 1,
+      "trend": "rising",
+      "source": 38
+    },
+    {
+      "iso3": "HUN",
+      "about": "Schools and rights of the Hungarian minority in Zakarpattia; Budapest let the EU talks go on in October 2026 once Kyiv’s parliament had moved a law on minority schooling",
+      "rung": 1,
+      "trend": "easing",
+      "source": 39
+    },
+    {
+      "iso3": "SVK",
+      "about": "Oil, power and EU talks: Bratislava cut fuel and emergency electricity in February 2026 over attacks on the Druzhba pipeline, and held up the last EU chapters in December",
+      "rung": 1,
+      "trend": "steady",
+      "source": 59
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.9,
+    "coup": 0.9,
+    "autocracy": 0.75,
+    "growth": 1.05,
+    "because": "No armed faction disputes the state from within: the separatists of 2014 lived on Russian arms, and nationalist units now serve in the army. Against that stand veterans in great number, weapons everywhere, two security services that have shot at each other and a truce that many will hate. There has been no military coup since independence, though a former commander-in-chief now leads the polls for a run-off. Crowds undid power grabs in 2004, 2014 and 2025, and EU talks add a price. Rebuilding and accession should lift growth; emigration and few births hold it back."
+  },
+  "economy": {
+    "engines": [
+      "Grain and oilseeds from the black earth",
+      "Drones, missiles and other arms",
+      "Nuclear power, over half of the electricity",
+      "Software and digital services",
+      "European loans and the rebuilding to come"
+    ],
+    "weakSpots": [
+      "Ports around Odesa nearly closed since July 2026",
+      "Largest steelworks stopped since September 2026",
+      "Own revenue covers about a third of public spending",
+      "Too few workers: war, emigration, few births",
+      "Power grid and railways under constant attack"
+    ]
+  },
+  "threads": [
+    {
+      "id": "UKR:first-ballot",
+      "title": "The first vote since the war",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Ukrainians chose a president for the first time since the war began",
+      "aside": "The ballot paper was as long as a towel, and for once nobody complained about the queue.",
+      "earliest": 2027,
+      "latest": 2034,
+      "chance": 0.8,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The last presidential election was in 2019. Martial law forbids another and has been prolonged 21 times, now until 29 January 2027.",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "id": "UKR:open-border",
+      "title": "The border opens to men",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Men of military age were free to leave the country again",
+      "aside": "The border guards had prepared for a stampede; most of the men were back by Sunday evening.",
+      "earliest": 2027,
+      "latest": 2035,
+      "chance": 0.8,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Most men of mobilisation age have been barred from leaving since February 2022.",
+      "sources": [
+        4,
+        17
+      ]
+    },
+    {
+      "id": "UKR:odesa-timetable",
+      "title": "Ships from Odesa",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Grain ships left Odesa by timetable again",
+      "aside": "The harbour master reported that nothing had happened, and the port had the report framed.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.8,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Attacks have kept most ships out of the three ports around Odesa since 22 July 2026. In December the agriculture minister said that farm exports by the Black Sea had fallen to practically nothing.",
+      "sources": [
+        25,
+        64
+      ]
+    },
+    {
+      "id": "UKR:tents-at-parliament",
+      "title": "Veterans before parliament",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "Veterans blocked parliament for a week over the terms of the truce",
+      "aside": "They left on the eighth day and folded their tents in straight rows.",
+      "earliest": 2027,
+      "latest": 2038,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "In April 2026, 57 percent of Ukrainians called it unacceptable to hand over the rest of Donetsk region for guarantees; 36 percent could accept it.",
+      "sources": [
+        7,
+        27
+      ]
+    },
+    {
+      "id": "UKR:second-census",
+      "title": "The second census",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Ukraine held its second census, a generation after the first",
+      "aside": "The director of the count appeared in the previous one as an infant.",
+      "earliest": 2030,
+      "latest": 2046,
+      "chance": 0.75,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The only census since independence dates from 2001; the population under Kyiv’s control is put at about 28 million, and nobody is sure.",
+      "sources": [
+        48
+      ]
+    },
+    {
+      "id": "UKR:last-furnace",
+      "title": "The furnaces of Zaporizhzhia",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The last blast furnace in Zaporizhzhia was put out for good",
+      "aside": "The city kept the chimney as a monument and, for some years, the dust as well.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "Missiles stopped the Zaporizhstal works in September 2026. It employs about 8,000 people, and it is unclear when, or whether, it will restart.",
+      "sources": [
+        25
+      ]
+    },
+    {
+      "id": "UKR:european-track",
+      "title": "Eighty-five millimetres",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "A train from Warsaw reached Kyiv on European track",
+      "aside": "The two gauges had been 85 millimetres apart for more than a century and a half.",
+      "earliest": 2032,
+      "latest": 2050,
+      "chance": 0.45,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Ukrainian rails are 1,520 millimetres apart and European ones 1,435. A programme of 2.1 billion euros is to lay both from the Polish border to Kyiv.",
+      "sources": [
+        46
+      ]
+    },
+    {
+      "id": "UKR:leashed-bureau",
+      "title": "The bureau on a leash",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "Parliament put the anti-corruption bureau under the prosecutor general",
+      "aside": "The vote was over before lunch; the deputies spent the afternoon looking for a back door.",
+      "earliest": 2028,
+      "latest": 2050,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "democracy"
+      ],
+      "today": "Parliament passed such a law in July 2025 and undid it within days, when crowds with cardboard slogans filled the squares.",
+      "sources": [
+        12,
+        10
+      ]
+    },
+    {
+      "id": "UKR:eu-member",
+      "title": "The thirty-three chapters",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Ukraine joined the European Union",
+      "aside": "It took thirty-three chapters, six clusters and one election in Hungary.",
+      "earliest": 2032,
+      "latest": 2055,
+      "chance": 0.45,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "The last two of the six groups of chapters were opened on 18 December 2026, after Hungary’s new government had lifted the old veto; none of the 33 chapters is closed.",
+      "sources": [
+        9,
+        40,
+        41,
+        39
+      ]
+    },
+    {
+      "id": "UKR:pantheon",
+      "title": "Who lies in the Pantheon",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The national Pantheon opened in Kyiv",
+      "aside": "The architects had finished long before the committee on who deserved a place inside.",
+      "earliest": 2034,
+      "latest": 2056,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "In July 2026 parliament voted to found a pantheon and the cabinet chose the grounds of the Pechersk Lavra. Nationalists of the Second World War are among the names discussed, which has strained relations with Poland.",
+      "sources": [
+        47,
+        65
+      ]
+    },
+    {
+      "id": "UKR:troieshchyna",
+      "title": "The metro to Troieshchyna",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The Kyiv metro reached Troieshchyna",
+      "aside": "The line was first drawn in 1980. A woman whose parents had chosen their flat for the station rode it with her grandchildren, standing.",
+      "earliest": 2036,
+      "latest": 2066,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The fourth line has been in the plans since 1980 and under construction, on and off, since 1993. One bridge is built.",
+      "sources": [
+        45
+      ]
+    },
+    {
+      "id": "UKR:enerhodar",
+      "title": "The end of the Zaporizhzhia plant",
+      "kind": "energy",
+      "tone": "bad",
+      "headline": "The reactors at Enerhodar were written off without starting again",
+      "aside": "The plan to dismantle them ran to sixty years and was the first paper all parties at the site had signed.",
+      "earliest": 2034,
+      "latest": 2062,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "Europe’s largest nuclear plant, held by Russia, stands idle without the reservoir that cooled it. On 9 December 2026 it lost outside power for the 29th time.",
+      "sources": [
+        43,
+        42
+      ]
+    },
+    {
+      "id": "UKR:great-meadow",
+      "title": "The Great Meadow comes back",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The bed of the Kakhovka reservoir became a national park, and the dam was never rebuilt",
+      "aside": "The willows had moved in without a permit and by then held a majority.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The reservoir drained when its dam was destroyed in June 2023. Young forests have come up again on its bed; the government still plans to rebuild the dam, and ecologists object.",
+      "sources": [
+        44
+      ]
+    },
+    {
+      "id": "UKR:own-rocket",
+      "title": "A rocket of one’s own",
+      "kind": "science",
+      "tone": "good",
+      "headline": "A Ukrainian rocket put a satellite into orbit from Ukrainian soil",
+      "aside": "Military intelligence had run the first tests, which is why nobody had been invited to watch.",
+      "earliest": 2038,
+      "latest": 2068,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "In April 2026 military intelligence disclosed two test launches, one of which had climbed to 204 kilometres.",
+      "sources": [
+        37
+      ]
+    },
+    {
+      "id": "UKR:semi-final",
+      "title": "Beyond the quarter-final",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Ukraine played the semi-final of a football World Cup",
+      "aside": "The commentators retired their stories about 2006, and some of the commentators retired with them.",
+      "earliest": 2034,
+      "latest": 2078,
+      "chance": 0.15,
+      "needs": [],
+      "stops": [],
+      "cycle": "football World Cup",
+      "today": "The best result is a quarter-final, at the World Cup of 2006 and again at the European Championship; a defeat by Sweden in March 2026 cost the team its place at that year’s World Cup.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "UKR:one-synod",
+      "title": "One synod",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The two Orthodox churches of Ukraine agreed on a single synod",
+      "aside": "They settled the doctrine in an afternoon and the keys to the bell towers in eleven years.",
+      "earliest": 2040,
+      "latest": 2076,
+      "chance": 0.15,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The state has been suing since August 2025 to dissolve the governing body of the church it calls tied to Moscow; 1,378 of its parishes had joined the other church by January 2026.",
+      "sources": [
+        20,
+        21
+      ]
+    },
+    {
+      "id": "UKR:last-rumeika",
+      "title": "The Greek of Mariupol",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "The last fluent speaker of Rumeika was recorded",
+      "aside": "The recordings run to four hundred hours, and the last of them is a recipe.",
+      "earliest": 2046,
+      "latest": 2082,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "Ukraine placed Rumeika and Urum, the languages of the Greeks of the Mariupol area, under protection in June 2026, while Mariupol itself is occupied. The census of 2001 counted some 6,000 native speakers of these two and of Greek together.",
+      "sources": [
+        53,
+        54,
+        29
+      ]
+    },
+    {
+      "id": "UKR:thousandth-village",
+      "title": "Villages without voters",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "Parliament struck the thousandth empty village off the register",
+      "aside": "In one of them the post van still called on Tuesdays, since nobody had told the post.",
+      "earliest": 2050,
+      "latest": 2086,
+      "chance": 0.45,
+      "needs": [
+        "ageing"
+      ],
+      "stops": [],
+      "today": "In the first half of 2026 Ukraine registered 73,292 births and 259,853 deaths.",
+      "sources": [
+        48
+      ]
+    },
+    {
+      "id": "UKR:parliamentary-republic",
+      "title": "The end of the strong presidency",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Ukraine became a parliamentary republic",
+      "aside": "The constitution had swung between the two systems so often that jurists kept both versions in one drawer.",
+      "earliest": 2046,
+      "latest": 2088,
+      "chance": 0.25,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The powers of the president were cut in 2004, restored by the Constitutional Court in 2010 and cut again in 2014.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "UKR:bakhchysarai",
+      "title": "The Mejlis goes home",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The Mejlis of the Crimean Tatars sat in Crimea again",
+      "aside": "The minutes opened with a list of those who had been absent for a reason.",
+      "earliest": 2042,
+      "latest": 2095,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Russia banned the Mejlis in 2016. In March 2026 Kyiv counted nearly 300 people from Crimea in Russian prisons on political charges, 159 of them Crimean Tatars.",
+      "sources": [
+        34,
+        33
+      ]
+    },
+    {
+      "id": "UKR:border-treaty",
+      "title": "Where one country ends",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "Kyiv and Moscow signed a treaty on their border",
+      "aside": "The map came as an annex of 1,400 sheets, and each side had checked every one of them for the other’s commas.",
+      "earliest": 2048,
+      "latest": 2098,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Russia holds about 118,000 square kilometres of Ukraine and asks for recognition of its annexations; Kyiv refuses to sign land away.",
+      "sources": [
+        29,
+        3
+      ]
+    },
+    {
+      "id": "UKR:kherson-dust",
+      "title": "The sands leave Oleshky",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Dust storms closed the roads of the Kherson steppe for a month",
+      "aside": "The road crews learned to plough sand the way their grandparents had ploughed snow.",
+      "earliest": 2056,
+      "latest": 2096,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The south lost its great irrigation reservoir in 2023, borders on a semi-desert held in place by planted pines, and is expected to get less river water in summer.",
+      "sources": [
+        51,
+        52,
+        44
+      ]
+    },
+    {
+      "id": "UKR:open-files",
+      "title": "The files on the children",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The files on the children taken to Russia were opened to their families",
+      "aside": "The reading room opened at eight. The queue had formed the evening before.",
+      "earliest": 2050,
+      "latest": 2098,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The International Criminal Court issued a warrant for Russia’s president in March 2023 over the deportation of children; some were given new names and offered for adoption.",
+      "sources": [
+        4
+      ]
+    },
+    {
+      "id": "UKR:sarcophagus",
+      "title": "Under the arch",
+      "kind": "science",
+      "tone": "good",
+      "headline": "The old sarcophagus at Chernobyl was taken apart under its arch",
+      "aside": "A shelter put up in haste had outlived the state that built it by several generations.",
+      "earliest": 2060,
+      "latest": 2099,
+      "chance": 0.35,
+      "needs": [
+        "peace",
+        "robots"
+      ],
+      "stops": [],
+      "today": "The steel arch was built to last a hundred years and to let the ruin below be dismantled. A drone pierced it in February 2025; Kyiv says it was Russian, Moscow denies it. In December of that year the UN’s nuclear agency found that the arch no longer confined.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "UKR:chernihiv-wine",
+      "title": "Wine from the north",
+      "kind": "climate",
+      "tone": "neutral",
+      "headline": "A red wine from Chernihiv won a gold medal",
+      "aside": "The jury in Bordeaux asked for the map twice.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Warming threatens the farms of the southern steppe, while some crops in the north may gain from a longer growing season.",
+      "sources": [
+        52,
+        49
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Verkhovna Rada",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Verkhovna_Rada",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Next Ukrainian presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Next_Ukrainian_presidential_election",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Opinion polling for the next Ukrainian presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Ukrainian_presidential_election",
+      "date": "2026-11-21"
+    },
+    {
+      "title": "Peace negotiations in the Russo-Ukrainian war (2022–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Peace_negotiations_in_the_Russo-Ukrainian_war_(2022%E2%80%93present)",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Russo-Ukrainian war (2022–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_(2022%E2%80%93present)",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Timeline of the Russo-Ukrainian war (1 September 2026 – present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_the_Russo-Ukrainian_war_(1_September_2026_%E2%80%93_present)",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Protests against the dismissal of Mykhailo Fedorov",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Protests_against_the_dismissal_of_Mykhailo_Fedorov",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Views of Ukrainians on war and peace: survey of 20–27 April 2026 (in Ukrainian)",
+      "publisher": "Kyiv International Institute of Sociology",
+      "url": "https://www.kiis.com.ua/?lang=ukr&cat=reports&id=1608&page=1",
+      "date": "2026-04-30"
+    },
+    {
+      "title": "Optimism, unpopular decisions and perceived threats: survey of 20–27 April 2026 (in Ukrainian)",
+      "publisher": "Kyiv International Institute of Sociology",
+      "url": "https://www.kiis.com.ua/?lang=ukr&cat=reports&id=1611&page=1",
+      "date": "2026-05-06"
+    },
+    {
+      "title": "Ukraine unlocks all six EU membership clusters as focus shifts to rule of law reforms",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/ukraine-unlocks-all-six-eu-membership-clusters-as-focus-shifts-to-rule-of-law-reforms/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Zelensky says he holds no power over agencies pressuring Ukraine’s anti-corruption institutions",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/zelensky-says-he-holds-no-power-over-agencies-pressuring-ukraines-anti-corruption-institutions/",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Ruslan Kravchenko",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ruslan_Kravchenko",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Operation Midas",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Operation_Midas",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Ukraine’s central bank chief rebuffed Zelensky’s efforts to oust him",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/exclusive-ukraines-central-bank-chief-rebuffed-zelenskys-efforts-to-oust-him/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Fallout from HUR, SBU shootout: accusations against the Russian Volunteer Corps deputy commander",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/sbu-accuses-russian-volunteer-corps-deputy-commander-of-fsb-ties-as-he-alleges-threats-in-secret-detention/",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "2026 Kyiv SBU–HUR shootout",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Kyiv_SBU%E2%80%93HUR_shootout",
+      "date": null
+    },
+    {
+      "title": "Ukraine’s Ombudsman reports record number of complaints against enlistment officers in 2026",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/ukraines-ombudsman-reports-record-number-of-complaints-against-enlistment-officers-in-2026/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Ukrainian conscription crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ukrainian_conscription_crisis",
+      "date": "2026-11-07"
+    },
+    {
+      "title": "Ukrainian desertion crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ukrainian_desertion_crisis",
+      "date": "2026-11-06"
+    },
+    {
+      "title": "Military Ombudsman’s Office proposes points-based system for gradual discharge of service members",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/military-ombudsmans-office-proposes-points-based-system-for-gradual-discharge-of-service-members/",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Ukrainian Orthodox Church (Moscow Patriarchate)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ukrainian_Orthodox_Church_(Moscow_Patriarchate)",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "State agency files lawsuit on banning Moscow-backed church in Ukraine",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/state-agency-files-lawsuit-on-banning-moscow-backed-church-in-ukraine/",
+      "date": "2025-09-03"
+    },
+    {
+      "title": "Fact-check: Washington visit revives fakes about persecution of Christians in Ukraine",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/fact-check-washington-visit-revives-fakes-about-persecution-of-christians-in-ukraine/",
+      "date": "2025-12-19"
+    },
+    {
+      "title": "Orthodox Church of Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Orthodox_Church_of_Ukraine",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Religion and the Russian invasion of Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Religion_and_the_Russian_invasion_of_Ukraine",
+      "date": null
+    },
+    {
+      "title": "Ukraine’s economy under growing strain amid Russia’s war",
+      "publisher": "Centre for Eastern Studies (OSW)",
+      "url": "https://www.osw.waw.pl/en/publikacje/osw-commentary/2026-10-23/ukraines-economy-under-growing-strain-amid-russias-war",
+      "date": "2026-10-23"
+    },
+    {
+      "title": "Ukraine’s 2027 budget explained: defense spending, social programs, and foreign aid gaps",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/ukraines-2027-budget-explained-defense-spending-social-programs-and-foreign-aid-gaps/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "National Corps",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Corps",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Ukraine appoints new commander of Third Army Corps as Biletskyi takes charge of Center forces",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/ukraine-appoints-new-commander-of-third-army-corps-as-biletskyi-takes-charge-of-center-forces/",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Russian occupation of Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Russian_occupation_of_Ukraine",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "War in Donbas",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/War_in_Donbas",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Euromaidan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Euromaidan",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Orange Revolution",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Orange_Revolution",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Russia continues persecution of Crimean Tatars, 82 years after Soviet deportation",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/in-crimea-you-cant-even-mention-it-out-loud-82-years-after-soviet-deportation-russia-continues-persecution-of-crimean-tatars/",
+      "date": "2026-05-19"
+    },
+    {
+      "title": "Mejlis of the Crimean Tatar People",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mejlis_of_the_Crimean_Tatar_People",
+      "date": null
+    },
+    {
+      "title": "Armed Forces of Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Armed_Forces_of_Ukraine",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Security Service of Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Security_Service_of_Ukraine",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Main Directorate of Intelligence (Ukraine)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Main_Directorate_of_Intelligence_(Ukraine)",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Poland–Ukraine relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Poland%E2%80%93Ukraine_relations",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "The opening of Clusters 2 and 3 for Ukraine and Moldova can finally proceed",
+      "publisher": "New Union Post",
+      "url": "https://newunionpost.eu/2026/10/07/ukraine-moldova-opening-clusters-2-3-eu/",
+      "date": "2026-10-07"
+    },
+    {
+      "title": "Ukraine, Moldova EU bids held up as Slovakia seeks to link accession to Serbia, Montenegro disputes",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/ukraine-moldova-eu-bids-held-up-as-slovakia-seeks-to-link-accession-to-serbia-montenegro-disputes/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "2026 Hungarian parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Hungarian_parliamentary_election",
+      "date": null
+    },
+    {
+      "title": "Zaporizhzhia Nuclear Power Plant loses external power again four days after repairs completed",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/zaporizhzhia-nuclear-power-plant-loses-external-power-again-four-days-after-repairs-completed/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Zaporizhzhia Nuclear Power Plant",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Zaporizhzhia_Nuclear_Power_Plant",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Great Meadow, Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Great_Meadow,_Ukraine",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Kyiv Metro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kyiv_Metro",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Rail transport in Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Ukraine",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Pantheon of Ukrainian heroes to be built at one of Orthodox Christianity’s most sacred spots",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/pantheon-of-ukrainian-heroes-to-be-built-at-one-of-orthodox-christianitys-most-sacred-spots/",
+      "date": "2026-07-04"
+    },
+    {
+      "title": "Demographics of Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Ukraine",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ukraine",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Chernobyl New Safe Confinement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chernobyl_New_Safe_Confinement",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Oleshky Sands",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oleshky_Sands",
+      "date": "2026-10-24"
+    },
+    {
+      "title": "Geography of Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Geography_of_Ukraine",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Language policy in Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Language_policy_in_Ukraine",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Languages of Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Ukraine",
+      "date": "2026-07-27"
+    },
+    {
+      "title": "Ukraine national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ukraine_national_football_team",
+      "date": null
+    },
+    {
+      "title": "Politics of Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Politics_of_Ukraine",
+      "date": "2026-10-03"
+    },
+    {
+      "title": "Zaluzhnyi to return to Ukraine amid mounting pressure, adviser says",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/zaluzhnyi-plans-to-return-to-ukraine-amid-growing-pressure-adviser-says/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Metinvest",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Metinvest",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "2026 in Ukraine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Ukraine",
+      "date": null
+    },
+    {
+      "title": "Leading Ukrainian media outlet accuses top Zelensky ally, security service of pressure",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/leading-ukrainian-media-outlet-accuses-top-zelensky-ally-security-service-of-pressure/",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "No to capitulation!",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/No_to_capitulation!",
+      "date": "2026-06-25"
+    },
+    {
+      "title": "Germany’s Merz sees chance for peace in Ukraine in spring",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/germanys-merz-sees-chance-for-peace-in-ukraine-in-spring/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Russia aims to split Zaporizhzhia into 2 parts, Zelensky says",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/russia-aims-to-split-zaporizhzhia-into-2-parts-zelensky-says/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Ukraine’s economy could shrink by 3% next year as Russia blocks Black Sea food exports, minister says",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/ukraines-economy-could-shrink-by-3-next-year-as-russia-blocks-black-sea-food-exports-minister-says/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Ukrainian parliament approves creating pantheon to commemorate national heroes",
+      "publisher": "The Kyiv Independent",
+      "url": "https://kyivindependent.com/ukrainian-parliament-approves-creating-pantheon-to-commemorate-national-heroes/",
+      "date": "2026-07-01"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Peace terms: one side was National Corps alone, a party that suspended its political work in 2022, which the file did not say. The side is now the parties that marched against “capitulation” in 2019, European Solidarity included, with a gentler playbook; pressure from Washington and Moscow added",
+      "Occupied lands: added the round of talks in Abu Dhabi in November 2026, and the bombing of the Zaporizhzhia bridges in December",
+      "Call-up: the points proposal was misread (twelve points are the threshold for leaving, one is earned per month in combat); the two million men are those wanted for breaking registration rules; the lower age and the dropped 36 months were two separate acts",
+      "Ukrainian Orthodox Church: no longer named “Moscow Patriarchate”, a label it rejects; the file now says who uses it",
+      "Two churches: Lviv’s ban was voted by the city council, not the region; “friends in Washington” reworded",
+      "Graft: added that the former prosecutor general denies the accusation and had not been charged when he resigned",
+      "Security Service: removed an aim and a presidential demand that no source supports; the president announced dismissals in both services, not one",
+      "Two services: the account of who was in the flat first is now given as one account",
+      "Warning chats: removed the link to the crowd of November 2026, which the source does not make",
+      "Presidency: added that the former army chief who leads the run-off polls is leaving London to come home",
+      "Hungary: the cited page did not mention the minority law; source replaced and text cut to what it says",
+      "Pantheon: parliament founded it and the cabinet chose the site; the quarrel with Poland is over nationalists of the Second World War",
+      "Odesa: added the December statement that farm exports by the Black Sea are down to practically nothing",
+      "Chernobyl arch: the drone is now attributed, with Moscow’s denial; Great Meadow: young forests are back, not yet over much of the bed",
+      "Dust storms: the aside made light of Oleshky, a town under occupation that went hungry in 2026; rewritten",
+      "Chances lowered: first vote, open border and Odesa 0.85 to 0.8, EU entry 0.5 to 0.45, veterans at parliament 0.3 to 0.2, dust storms 0.4 to 0.3, one synod and the semi-final 0.2 to 0.15"
+    ],
+    "unconfirmed": [
+      "Where the lawsuit against the Ukrainian Orthodox Church stands: the latest report found is from December 2025",
+      "Protests in “some twenty cities”: counted from the places the page names, not a stated figure",
+      "Slovakia: the source cited covers the cuts of February 2026; the delay of December is in the Kyiv Independent article of 15 December, also listed",
+      "Shares of the divides, tilts and chances are judgements",
+      "News of 2026 was looked for in Wikipedia and the Kyiv Independent, with a single web search, so something reported only elsewhere may be missing",
+      "The link check never came back clean: Wikipedia and Kyiv Independent pages time out when all are asked at once, a different set each run. Each link that failed the first check answered when asked alone"
+    ]
+  }
+}

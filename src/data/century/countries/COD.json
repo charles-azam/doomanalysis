@@ -1,0 +1,2409 @@
+{
+  "iso3": "COD",
+  "name": "DR Congo",
+  "asOf": "2026-12-23",
+  "summary": "The largest country of sub-Saharan Africa supplies about 73% of the world’s mined cobalt, and four in five of its people live on less than three dollars a day. Its east is at war: rebels backed by Rwanda, according to UN experts, hold Goma and Bukavu, and since October 2026 a former president leads them and wants Kinshasa. The army that faces them leans on militias and foreign contractors. In the capital the quarrel is about whether the president may stay after 2028. An epidemic of a rare Ebola has killed 6,800 people and lasts where the fighting does. The economy still grows by about 5% a year, led by the copper belt in the south.",
+  "government": {
+    "system": "Semi-presidential republic under the constitution of 2006: a president elected for five years, renewable once, a prime minister and two chambers. A law of November 2026 allows a referendum on a new constitution.",
+    "since": 2006,
+    "lastElection": 2023,
+    "nextElection": 2028,
+    "everyYears": 5,
+    "rules": "COD:sacred-union"
+  },
+  "blocs": [
+    {
+      "actor": "COD:sacred-union",
+      "share": 0.937,
+      "year": 2023,
+      "source": 0
+    },
+    {
+      "actor": "COD:ensemble",
+      "share": 0.038,
+      "year": 2023,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "COD:presidency",
+      "name": "Presidency of the Republic",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "Head of state elected by a national vote; answers for the whole country, has lost the main cities of the Kivus",
+      "aim": "Win back the east, keep foreign investors in the mines and open the way to a new constitution",
+      "status": "Held by Félix Tshisekedi since January 2019; his second and last term under the present constitution ends in 2028. He signed the referendum law in November 2026 and has called a national dialogue that excludes armed groups and any sharing of power.",
+      "since": 1960,
+      "weight": 9,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        9,
+        11,
+        7,
+        4
+      ]
+    },
+    {
+      "id": "COD:udps",
+      "name": "Union for Democracy and Social Progress",
+      "short": "UDPS",
+      "kind": "party",
+      "base": "The presidential party; first in the assemblies of the three Kasaï provinces and of Kinshasa in 2023",
+      "aim": "Keep the presidency after 2028, by a successor or by a new constitution",
+      "status": "Largest single party in the National Assembly and core of the Sacred Union",
+      "since": null,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 69,
+        "unit": "of 500 seats in the National Assembly",
+        "year": 2023,
+        "source": 0
+      },
+      "sources": [
+        0,
+        24
+      ]
+    },
+    {
+      "id": "COD:sacred-union",
+      "name": "Sacred Union of the Nation",
+      "short": "Sacred Union",
+      "kind": "party",
+      "base": "A coalition of dozens of lists and regional leaders around the president, among them former rebels and former opponents of his",
+      "aim": "Stay close to government posts and to the president who hands them out",
+      "status": "Holds about nine seats in ten in both chambers and passed the referendum law; held together by offices more than by a programme",
+      "since": 2020,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 454,
+        "unit": "of 500 seats, UDPS included",
+        "year": 2024,
+        "source": 28
+      },
+      "sources": [
+        28,
+        0,
+        24
+      ]
+    },
+    {
+      "id": "COD:fardc",
+      "name": "Armed Forces of the Democratic Republic of the Congo",
+      "short": "FARDC",
+      "kind": "army",
+      "base": "The national army, assembled after 2003 from former government troops, rebels and militias",
+      "aim": "Hold Uvira, Walikale and Butembo and retake the lost cities",
+      "status": "Losing ground in the Ruzizi plain in December 2026 despite drones, foreign contractors and allied militias; underpaid, and accused by UN experts of violations and of working with the FDLR",
+      "since": 1960,
+      "weight": 6,
+      "arms": 4,
+      "size": {
+        "value": 123300,
+        "unit": "active personnel",
+        "year": 2026,
+        "source": 22
+      },
+      "sources": [
+        22,
+        1,
+        4,
+        24
+      ]
+    },
+    {
+      "id": "COD:wazalendo",
+      "name": "Wazalendo (Volunteers for the Defence of the Homeland)",
+      "short": "Wazalendo",
+      "kind": "armed group",
+      "base": "Scores of local militias of North and South Kivu that say they defend their villages against Rwanda and the M23",
+      "aim": "Drive out the M23, keep their weapons, their checkpoints and a place on the state payroll",
+      "status": "Fights beside the army and receives arms and pay from it, 325 dollars a head in South Kivu; split into rival coordinations and accused of looting and illegal taxes",
+      "since": 2022,
+      "weight": 4,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "COD:frn",
+      "name": "Front for the Refoundation of the Nation",
+      "short": "FRN",
+      "kind": "armed group",
+      "base": "Claims to speak for all Congolese opposed to the government in Kinshasa; rules Goma, Bukavu and much of North and South Kivu",
+      "aim": "Overthrow the government or, failing that, a federal state in which it keeps the east",
+      "status": "Founded in Goma on 12 October 2026 under the country’s previous president; replaced the Congo River Alliance and says it takes over its commitments in the Doha talks. Advancing on Uvira in December 2026.",
+      "since": 2026,
+      "weight": 8,
+      "arms": 4,
+      "size": {
+        "value": 30000,
+        "unit": "fighters (estimate for its predecessor, the AFC/M23)",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        5,
+        1,
+        4,
+        2,
+        57
+      ]
+    },
+    {
+      "id": "COD:m23",
+      "name": "23 March Movement",
+      "short": "M23",
+      "kind": "armed group",
+      "base": "Says it protects Congolese Tutsi and other speakers of Kinyarwanda in the Kivus; its founders were officers of an earlier rebellion",
+      "aim": "Control of the Kivus and guarantees for its officers and for refugees who wish to return",
+      "status": "Main fighting force of the FRN since October 2026. UN experts found most of its leaders unwilling to fight beyond the Kivus, unlike their political allies.",
+      "since": 2012,
+      "weight": 6,
+      "arms": 4,
+      "size": null,
+      "sources": [
+        1,
+        5,
+        3
+      ]
+    },
+    {
+      "id": "COD:twirwaneho",
+      "name": "MRDP–Twirwaneho",
+      "short": "Twirwaneho",
+      "kind": "armed group",
+      "base": "Says it defends the Banyamulenge villages of the high plateaux around Minembwe, South Kivu",
+      "aim": "Break the encirclement of Minembwe and keep the army and its allies off the plateau",
+      "status": "Member of the FRN, holds the Minembwe area under frequent air strikes; UN experts say it also stops civilians from leaving",
+      "since": null,
+      "weight": 2,
+      "arms": 2,
+      "size": {
+        "value": 3000,
+        "unit": "fighters (upper UN estimate)",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        1,
+        5,
+        4
+      ]
+    },
+    {
+      "id": "COD:rdf",
+      "name": "Rwanda Defence Force",
+      "short": "Rwandan army",
+      "kind": "foreign force",
+      "base": "The army of Rwanda; its government calls the deployment “defensive measures” and denies backing rebels",
+      "aim": "Destroy the FDLR and keep a friendly power on Rwanda’s western border",
+      "status": "UN experts counted 14,000 to 18,000 of its soldiers in the Kivus in December 2025 and say it directs M23 operations; the United States sanctioned the army in March 2026 and the defence ministry in October",
+      "since": 1996,
+      "weight": 6,
+      "arms": 4,
+      "size": {
+        "value": 14000,
+        "unit": "soldiers in Congo (lower UN estimate)",
+        "year": 2025,
+        "source": 1
+      },
+      "sources": [
+        1,
+        29,
+        2,
+        30
+      ]
+    },
+    {
+      "id": "COD:pprd",
+      "name": "People’s Party for Reconstruction and Democracy",
+      "short": "PPRD",
+      "kind": "party",
+      "base": "The party of the previous presidency (2001–2019) and of officials who made careers under it",
+      "aim": "To be allowed to work again, and a way back to power",
+      "status": "Boycotted the 2023 elections; suspended in April 2025 after its founder appeared in rebel-held Goma, and banned with twelve other parties on 15 October 2026. The founder leads the FRN; the party itself is not named among its members.",
+      "since": 2002,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        59,
+        5,
+        0
+      ]
+    },
+    {
+      "id": "COD:c64",
+      "name": "Article 64 Coalition (C64)",
+      "short": "C64",
+      "kind": "movement",
+      "base": "Five opposition leaders and their parties; named after the article that tells citizens to resist an illegal seizure of power",
+      "aim": "No new constitution, no third term, elections on time in 2028, and a dialogue open to all",
+      "status": "Rejects both a longer mandate for the president and the FRN’s resort to arms; its march in Lubumbashi in September 2026 was banned and dispersed, and the party of one of its five leaders was banned in October",
+      "since": 2026,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        10,
+        7,
+        8,
+        2,
+        5
+      ]
+    },
+    {
+      "id": "COD:ensemble",
+      "name": "Together for the Republic (Ensemble pour la République)",
+      "short": "Ensemble",
+      "kind": "party",
+      "base": "Party of a former governor of Katanga, strongest in that region",
+      "aim": "The presidency in 2028, and more of the mining money for the provinces that dig it",
+      "status": "Second in the 2023 presidential vote with 18.3%; now in the C64",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 18,
+        "unit": "of 500 seats in the National Assembly",
+        "year": 2023,
+        "source": 0
+      },
+      "sources": [
+        0,
+        10,
+        8,
+        24
+      ]
+    },
+    {
+      "id": "COD:ecide",
+      "name": "Engagement for Citizenship and Development",
+      "short": "ECiDé",
+      "kind": "party",
+      "base": "Opposition party with a following in Kinshasa and the west",
+      "aim": "A dialogue led by the African Union and the churches, and the constitution left alone",
+      "status": "In the C64; took 4.9% in the presidential vote of 2023; most independent observers believed its candidate had won in 2018",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 875336,
+        "unit": "votes for its presidential candidate",
+        "year": 2023,
+        "source": 0
+      },
+      "sources": [
+        31,
+        0,
+        10
+      ]
+    },
+    {
+      "id": "COD:churches",
+      "name": "Catholic bishops’ conference (CENCO) and Church of Christ in Congo (ECC)",
+      "short": "CENCO and ECC",
+      "kind": "religious body",
+      "base": "The Catholic and Protestant churches, which run many of the country’s schools and observe its elections",
+      "aim": "An inclusive national dialogue and an election on time",
+      "status": "The bishops put the government’s spokesman and an opposition leader on one panel in September 2026; the government prefers a dialogue it convenes itself",
+      "since": null,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        12,
+        24,
+        31,
+        0
+      ]
+    },
+    {
+      "id": "COD:citizens",
+      "name": "Citizens’ movements LUCHA and Filimbi",
+      "short": "LUCHA and Filimbi",
+      "kind": "movement",
+      "base": "Unarmed youth groups outside the parties; LUCHA began among students in Goma and spread to towns and villages across the country",
+      "aim": "Leaders who answer to citizens: elections on time, water, security and no guns in politics",
+      "status": "Small, stubborn and often arrested; in December 2026 Filimbi’s coordinator said the country was worth more than any of its leaders",
+      "since": 2012,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        24,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "COD:adf",
+      "name": "Allied Democratic Forces (Islamic State Central Africa Province)",
+      "short": "ADF",
+      "kind": "armed group",
+      "base": "Founded by Ugandan Islamists; many of its fighters are abducted and forced. Speaks for the Islamic State, not for Congolese Muslims",
+      "aim": "Survive in the forest, tax it and serve the Islamic State’s propaganda",
+      "status": "Killed more than 1,000 civilians in 2025; pushed west into Mambasa and Tshopo, and back at the edge of Beni since May 2026",
+      "local": true,
+      "since": 1995,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        1,
+        15
+      ]
+    },
+    {
+      "id": "COD:updf",
+      "name": "Uganda People’s Defence Force",
+      "short": "Ugandan army",
+      "kind": "foreign force",
+      "base": "The army of Uganda, invited in 2021 against the ADF",
+      "aim": "Push the ADF away from the border and keep a say over Ituri and its trade",
+      "status": "Had 8,500 to 10,000 soldiers in Congo in 2026, more than twice the 4,000 agreed; announced in November 2026 that it was leaving Lubero",
+      "since": 2021,
+      "weight": 4,
+      "arms": 3,
+      "size": {
+        "value": 8500,
+        "unit": "soldiers in Congo (lower UN estimate)",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        1,
+        6,
+        15,
+        58
+      ]
+    },
+    {
+      "id": "COD:crp",
+      "name": "Convention for the Popular Revolution",
+      "short": "CRP",
+      "kind": "armed group",
+      "base": "Led by a former militia leader convicted by the International Criminal Court; claims to speak for all of Ituri, recruits mostly among Hema and displaced people",
+      "aim": "Autonomy for Ituri and the fall of the government",
+      "status": "Came within 25 km of Bunia in November 2026, then withdrew, citing a promise made at talks hosted by Uganda",
+      "since": 2025,
+      "weight": 3,
+      "arms": 2,
+      "size": {
+        "value": 1000,
+        "unit": "fighters",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        14,
+        1
+      ]
+    },
+    {
+      "id": "COD:codeco",
+      "name": "Cooperative for the Development of the Congo",
+      "short": "CODECO",
+      "kind": "armed group",
+      "base": "A cluster of militias that say they defend Lendu farmers in Djugu territory, Ituri",
+      "aim": "Land, control of the gold sites and a paid place in the army’s reserve",
+      "status": "Signed several peace commitments and stages fewer mass attacks, but remains armed and lives from the mines; blamed for 69 deaths on 9 May 2026 and for at least eleven near Largu on 18 December",
+      "since": 2017,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        1,
+        13,
+        6,
+        62
+      ]
+    },
+    {
+      "id": "COD:fdlr",
+      "name": "Democratic Forces for the Liberation of Rwanda",
+      "short": "FDLR",
+      "kind": "armed group",
+      "base": "Led by Rwandan Hutu exiles, some linked to the genocide of 1994; most of its soldiers are now Congolese",
+      "aim": "Return to Rwanda with political guarantees",
+      "status": "Fights beside the army despite Kinshasa’s promise to neutralise it; signed a protocol with the government on 28 July 2026 that Rwanda calls a delaying tactic",
+      "since": null,
+      "weight": 2,
+      "arms": 2,
+      "size": {
+        "value": 4000,
+        "unit": "fighters (UN estimate: 3,500 to 4,500)",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "COD:monusco",
+      "name": "United Nations mission in Congo (MONUSCO)",
+      "short": "MONUSCO",
+      "kind": "foreign force",
+      "base": "Sent by the UN Security Council, in one form or another since 1999",
+      "aim": "Protect civilians in Ituri and North Kivu and watch a ceasefire if there is one",
+      "status": "Renewed to 20 December 2027 with up to 11,500 soldiers and a small new base in South Kivu, which it had left in 2024 at the government’s request",
+      "since": 1999,
+      "weight": 3,
+      "arms": 3,
+      "size": {
+        "value": 11500,
+        "unit": "soldiers authorised",
+        "year": 2026,
+        "source": 32
+      },
+      "sources": [
+        32,
+        33,
+        2
+      ]
+    },
+    {
+      "id": "COD:bakata",
+      "name": "Mai-Mai Bakata Katanga",
+      "short": "Bakata Katanga",
+      "kind": "armed group",
+      "base": "Says it fights for an independent Katanga; hides in the parks of Upemba and Kundelungu",
+      "aim": "Restore the state that seceded between 1960 and 1963",
+      "status": "Small and scattered, still able to enter towns; the authorities discussed operations against it in Lubumbashi at the end of November 2026",
+      "since": 2011,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        18,
+        20
+      ]
+    },
+    {
+      "id": "COD:gecamines",
+      "name": "Gécamines",
+      "short": "Gécamines",
+      "kind": "union or business",
+      "base": "State mining company; junior partner of Glencore, CMOC and Sicomines in the copper belt",
+      "aim": "Larger stakes, higher royalties and metal of its own to sell",
+      "status": "Took in 325 million dollars in 2025 and lost 391 million, which it blames on a new state levy on its dividends",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 325,
+        "unit": "million dollars of revenue",
+        "year": 2025,
+        "source": 34
+      },
+      "sources": [
+        34,
+        35
+      ]
+    },
+    {
+      "id": "COD:mobondo",
+      "name": "Mobondo militias",
+      "short": "Mobondo",
+      "kind": "armed group",
+      "base": "Say they defend Yaka and other settlers on the Batéké plateau, at the gates of Kinshasa",
+      "aim": "Land without tribute to Teke chiefs, and village chiefs of their own",
+      "status": "The government counts more than 500 surrenders in early 2026; displaced farmers say the militias still hold villages and fields",
+      "since": 2022,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        27,
+        26,
+        25
+      ]
+    },
+    {
+      "id": "COD:teke-chiefs",
+      "name": "Customary chiefs of the Teke lands",
+      "short": "Teke customary chiefs",
+      "kind": "community organisation",
+      "base": "Hereditary authorities who allot land and collect tribute on the Batéké plateau; some Teke villages armed themselves in 2022",
+      "aim": "Recognition of their title to the land and the return of displaced villagers",
+      "status": "Raised the customary tax in 2022, which began the conflict; several have been driven out or replaced by force",
+      "since": null,
+      "weight": 1,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        25,
+        27,
+        26
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "COD:kinshasa-frn",
+      "title": "Kinshasa against the FRN: who governs Congo, and up to which lake",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The government, its army and the militias beside it",
+          "actors": [
+            "COD:presidency",
+            "COD:sacred-union",
+            "COD:fardc",
+            "COD:wazalendo",
+            "COD:fdlr"
+          ]
+        },
+        {
+          "name": "The FRN, its armed wings and the Rwandan army",
+          "actors": [
+            "COD:frn",
+            "COD:m23",
+            "COD:twirwaneho",
+            "COD:rdf"
+          ]
+        }
+      ],
+      "about": "A quarrel about land, citizenship and officers’ careers in the Kivus has become a contest for the state. The M23 took Goma and Bukavu in early 2025; since October 2026 it fights under a former president who wants Kinshasa. The government says the enemy is Rwanda; Rwanda says the problem is the FDLR; the front pays its way with coltan. Two peace processes, Washington between the states and Doha between the parties, have produced more signatures than withdrawals.",
+      "regions": [
+        "North Kivu",
+        "South Kivu",
+        "Ruzizi plain and Uvira",
+        "Walikale",
+        "high plateaux of Minembwe",
+        "Goma",
+        "Bukavu"
+      ],
+      "since": 2012,
+      "rung": 5,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Government of Rwanda",
+          "iso3": "RWA",
+          "side": 1,
+          "how": "Soldiers, drones, jamming and command according to UN experts; Rwanda denies supporting armed groups",
+          "source": 1
+        },
+        {
+          "who": "Government of Burundi",
+          "iso3": "BDI",
+          "side": 0,
+          "how": "Troops beside the Congolese army in South Kivu, pulled back from some areas after the fall of Uvira in December 2025",
+          "source": 1
+        },
+        {
+          "who": "Private military contractors, among them Vectus Global",
+          "iso3": null,
+          "side": 0,
+          "how": "Help with drone and artillery strikes, intelligence and training for the army, according to UN experts; the government denies hiring mercenaries and speaks of instructors",
+          "source": 55
+        },
+        {
+          "who": "Government of the United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Sanctions in 2026 on the Rwandan army and defence ministry; also the broker of the accords between Kinshasa and Kigali",
+          "source": 2
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1997,
+          "what": "A rebellion backed by Rwanda and Uganda ousted Mobutu, and its leader took the presidency",
+          "source": 24
+        },
+        {
+          "year": 1998,
+          "what": "The Second Congo War began; nine African states joined in before it ended in 2003",
+          "source": 24
+        },
+        {
+          "year": 2012,
+          "what": "The M23 was formed by mutinous officers and took Goma for the first time in November",
+          "source": 3
+        },
+        {
+          "year": 2025,
+          "what": "The M23 and Rwandan troops took Goma in January, Bukavu in February and Uvira on 10 December",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "The FRN was formed in October; Luvungi fell on 30 November and Sange was reported taken on 20 December, which the army denied",
+          "source": 57
+        }
+      ],
+      "triggers": [
+        "A second fall of Uvira, and an advance towards Kalemie and the copper belt",
+        "A drone strike that kills a leader on either side",
+        "A referendum that extends the presidential mandate",
+        "Units of the army changing sides",
+        "Fighting in Minembwe"
+      ],
+      "restraints": [
+        "Pressure from Washington, the UN Security Council and the Great Lakes contact group, which got Uvira evacuated in January 2026",
+        "M23 commanders who do not want to fight beyond the Kivus",
+        "Uganda’s refusal to let the M23 pass towards Butembo and Beni",
+        "The Ebola epidemic, and a humanitarian truce that Kinshasa accepted in principle in December 2026"
+      ],
+      "settlement": "A ceasefire with observers, Rwandan withdrawal against real action on the FDLR, a federal or special status for the Kivus and a slow merger of the two administrations and armies.",
+      "rupture": "The front passes Uvira and Kalemie, garrisons in the south change sides, and a country without a common army splits along the line where the advance stops.",
+      "share": 0.48,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.1,
+            "repress": 0.1,
+            "arm": 0.2,
+            "fight": 0.2,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.15,
+            "repress": 0.12,
+            "arm": 0.25,
+            "fight": 0.45,
+            "split": 0.03
+          },
+          "because": "It signed the Doha declaration, the framework of November 2025 and the Washington accords while arming the Wazalendo and hiring contractors; after the FRN was founded it banned thirteen parties and kept fighting."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.12,
+            "arm": 0.2,
+            "fight": 0.23,
+            "split": 0.06,
+            "settle": 0.04
+          },
+          "high": {
+            "bargain": 0.13,
+            "arm": 0.2,
+            "fight": 0.6,
+            "split": 0.05,
+            "settle": 0.02
+          },
+          "because": "It negotiates and advances at once: it signed in Doha and took Uvira within a month, left it under pressure and is back in the plain. Its territory grew by more than a third in the year after March 2025."
+        }
+      ],
+      "sources": [
+        1,
+        4,
+        5,
+        2,
+        3,
+        6,
+        57,
+        55
+      ]
+    },
+    {
+      "id": "COD:constitution",
+      "title": "A new constitution and a third term, or a vote in 2028",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The presidency and the parties of the Sacred Union",
+          "actors": [
+            "COD:presidency",
+            "COD:udps",
+            "COD:sacred-union"
+          ]
+        },
+        {
+          "name": "The C64 and other opposition parties",
+          "actors": [
+            "COD:c64",
+            "COD:ensemble",
+            "COD:ecide",
+            "COD:pprd"
+          ]
+        },
+        {
+          "name": "The churches and the citizens’ movements, outside both camps",
+          "actors": [
+            "COD:churches",
+            "COD:citizens"
+          ]
+        }
+      ],
+      "about": "The constitution of 2006 allows two terms of five years. A law signed in November 2026 opens a road around it: a constituent assembly, then a referendum. The president says he seeks no third term but would accept one, and that there may be no election in 2028 while the east is occupied. The opposition calls it a constitutional coup. The churches want everyone at one table; the government wants a dialogue with no sharing of power and no rebels.",
+      "regions": [
+        "Kinshasa",
+        "Lubumbashi",
+        "the large cities"
+      ],
+      "since": 2024,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2016,
+          "what": "The president of the day stayed on when his last term ended; about 40 people died in the protests before a deal on his departure",
+          "source": 63
+        },
+        {
+          "year": 2018,
+          "what": "Most independent observers, including the Catholic Church, believed that the opposition’s candidate had won an election awarded to another",
+          "source": 0
+        },
+        {
+          "year": 2023,
+          "what": "The president was re-elected with 73% in a vote where church observers reported serious irregularities",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "Protesters marched in Kinshasa against constitutional reform on 12 June",
+          "source": 7
+        },
+        {
+          "year": 2026,
+          "what": "Police broke up the opposition’s banned march in Lubumbashi on 15 September",
+          "source": 8
+        }
+      ],
+      "triggers": [
+        "A date for the referendum",
+        "A postponement of the 2028 elections",
+        "The arrest or exclusion of an opposition leader",
+        "New findings in the Belgian inquiry into the president’s relatives",
+        "Police firing on a church march"
+      ],
+      "restraints": [
+        "The churches, whose observers and parishes no government can replace",
+        "An opposition divided between five leaders",
+        "The memory of 2016, when the same quarrel ended in a deal and an election two years late",
+        "A Sacred Union whose barons also hope to succeed"
+      ],
+      "settlement": "An agreement brokered by the churches: the term limit stays, the vote is held within a fixed delay, and banned parties return.",
+      "rupture": "A referendum is held without the east and without the opposition, Kinshasa’s streets are cleared by force, and part of the opposition stops condemning the rebellion.",
+      "share": 0.15,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.4,
+            "repress": 0.2,
+            "split": 0.05
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.2,
+            "repress": 0.52,
+            "split": 0.08
+          },
+          "because": "It broke up a banned march in Lubumbashi in September 2026, banned thirteen parties in October, then in December named a coordinator for a national dialogue and took TV5Monde off the air for 78 days."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.4,
+            "protest": 0.22,
+            "split": 0.08
+          },
+          "high": {
+            "bargain": 0.17,
+            "campaign": 0.15,
+            "protest": 0.55,
+            "split": 0.13
+          },
+          "because": "The C64 called marches in 2026 and refused in October to follow the FRN into war. In 2023 its leaders ran separately and lost separately."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.62,
+            "campaign": 0.28,
+            "protest": 0.1
+          },
+          "high": {
+            "bargain": 0.5,
+            "campaign": 0.2,
+            "protest": 0.3
+          },
+          "because": "The bishops have mediated between power and opposition for years and criticise fraud openly; in September 2026 they sat a minister and an opponent on one panel. LUCHA marches, and is arrested for it."
+        }
+      ],
+      "sources": [
+        7,
+        9,
+        10,
+        11,
+        12,
+        2,
+        8,
+        5,
+        21,
+        24,
+        63
+      ]
+    },
+    {
+      "id": "COD:ituri",
+      "title": "Ituri: land, gold and three armed camps",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The CRP",
+          "actors": [
+            "COD:crp"
+          ]
+        },
+        {
+          "name": "The CODECO militias",
+          "actors": [
+            "COD:codeco"
+          ]
+        },
+        {
+          "name": "The state and its army",
+          "actors": [
+            "COD:presidency",
+            "COD:fardc"
+          ]
+        }
+      ],
+      "about": "Farmers and herders in Djugu fought over land long before the gold rush; militias that claim to defend one or the other now live from the mines. A peace accord in Aru in 2025 calmed the older groups, but not the new CRP, which wants autonomy for the province and nearly reached Bunia in November 2026. Gold leaves through Uganda, whose army is present in force and accused of helping one side.",
+      "regions": [
+        "Djugu",
+        "Bunia",
+        "Irumu",
+        "Mahagi",
+        "shore of Lake Albert"
+      ],
+      "national": true,
+      "since": 1999,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Elements of the Ugandan army",
+          "iso3": "UGA",
+          "side": 0,
+          "how": "Deliveries of arms and care for the wounded in Kampala, according to UN experts; Uganda also hosts the talks",
+          "source": 1
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1999,
+          "what": "Uganda carved out Ituri as a province and armed rival camps; the war that followed killed tens of thousands by 2006",
+          "source": 13
+        },
+        {
+          "year": 2017,
+          "what": "The death of a priest and a brawl reopened the conflict in Djugu, and CODECO took up arms",
+          "source": 13
+        },
+        {
+          "year": 2026,
+          "what": "The CRP seized Iga-Barrière, 25 km from Bunia, and withdrew the next day",
+          "source": 14
+        }
+      ],
+      "triggers": [
+        "Failure of the talks in Uganda",
+        "A massacre in a displaced people’s camp",
+        "Loss of a large gold site",
+        "The army moving its battalions to the Kivus"
+      ],
+      "restraints": [
+        "The Aru accord between the older militias",
+        "Uganda’s interest in open roads and steady gold",
+        "Lack of support for the CRP outside its home area",
+        "UN bases in the province, which helped the army push back an attack at Largu in December 2026"
+      ],
+      "settlement": "An autonomy statute for the province, land courts that both communities accept, and pay for fighters who hand in their weapons.",
+      "rupture": "The CRP takes Bunia and joins the FRN, CODECO rearms against it, and the province becomes a second front.",
+      "share": 0.12,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.1,
+            "arm": 0.3,
+            "fight": 0.2,
+            "split": 0.05
+          },
+          "high": {
+            "bargain": 0.15,
+            "arm": 0.25,
+            "fight": 0.52,
+            "split": 0.08
+          },
+          "because": "It grew from about 300 to 1,000 fighters in six months, attacked the army along the lake, and pulled back when Uganda’s president was the guarantor."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.35,
+            "arm": 0.25,
+            "fight": 0.2,
+            "split": 0.15,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.15,
+            "arm": 0.25,
+            "fight": 0.45,
+            "split": 0.15
+          },
+          "because": "It signs peace deals and keeps its weapons; its factions quarrel over mining income and raid villages when they lose a leader or a site."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.4,
+            "repress": 0.15,
+            "fight": 0.35,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.25,
+            "repress": 0.2,
+            "fight": 0.55
+          },
+          "because": "It has run the province under military rule and offensives, signed with the older groups in 2025 and met the CRP in Uganda in October 2026."
+        }
+      ],
+      "sources": [
+        1,
+        14,
+        13,
+        6,
+        62
+      ]
+    },
+    {
+      "id": "COD:adf",
+      "title": "The ADF against the villages of Beni and Mambasa",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The ADF",
+          "actors": [
+            "COD:adf"
+          ]
+        },
+        {
+          "name": "The Congolese and Ugandan armies, local militias and the UN",
+          "actors": [
+            "COD:fardc",
+            "COD:updf",
+            "COD:wazalendo",
+            "COD:monusco"
+          ]
+        }
+      ],
+      "about": "A Ugandan rebellion that lost Uganda settled in the Congolese forest and joined the Islamic State. It wins no territory and seeks no talks: it kills, abducts and taxes. Joint operations with Uganda since 2021 have scattered it further west instead of ending it, and in 2026 it returned to the edge of Beni in the middle of an Ebola epidemic.",
+      "regions": [
+        "Beni",
+        "Lubero",
+        "Mambasa",
+        "Irumu",
+        "eastern Tshopo"
+      ],
+      "local": true,
+      "since": 2014,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Islamic State",
+          "iso3": null,
+          "side": 0,
+          "how": "Propaganda, guidance and recognition; its money has declined",
+          "source": 1
+        },
+        {
+          "who": "Government of Uganda",
+          "iso3": "UGA",
+          "side": 1,
+          "how": "Troops in Operation Shujaa since November 2021",
+          "source": 15
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2014,
+          "what": "The group began to attack civilians on a large scale around Beni",
+          "source": 15
+        },
+        {
+          "year": 2025,
+          "what": "It killed 41 people in a church in Komanda on the night of 26 July",
+          "source": 1
+        },
+        {
+          "year": 2025,
+          "what": "It killed 71 people at a funeral wake in Ntoyo, Lubero, on 8 September",
+          "source": 56
+        },
+        {
+          "year": 2026,
+          "what": "It attacked Cantine, near Beni, on 5 November; the WHO counted 66 dead",
+          "source": 15
+        }
+      ],
+      "triggers": [
+        "A strike on its main camp, which it answers with massacres",
+        "Departure of the Ugandan army from Lubero",
+        "Army units leaving for the front against the FRN"
+      ],
+      "restraints": [
+        "Shrinking outside money",
+        "Abducted recruits who flee when they can",
+        "Joint patrols of two armies and the UN",
+        "Local peace initiatives that have already persuaded dozens of fighters to lay down their arms",
+        "Village warning networks, where the telephone works"
+      ],
+      "settlement": "No bargain is in sight; the end would come camp by camp, with a way out for abducted people and roads, courts and police in the forest.",
+      "rupture": "The Ugandan army leaves, Congolese troops are drawn south, and the group holds towns and a road for the first time.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "arm": 0.4,
+            "campaign": 0.15,
+            "fight": 0.45
+          },
+          "high": {
+            "arm": 0.2,
+            "campaign": 0.05,
+            "split": 0.03,
+            "fight": 0.72
+          },
+          "because": "It alternates quiet months of taxing and regrouping with waves of killings that follow each offensive against its camps."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.15,
+            "arm": 0.2,
+            "fight": 0.65
+          },
+          "high": {
+            "repress": 0.2,
+            "arm": 0.15,
+            "fight": 0.65
+          },
+          "because": "Operation Shujaa has destroyed camps since 2021 without ending the massacres. No talks have been offered, though the International Crisis Group advised in December 2026 to try where possible."
+        }
+      ],
+      "sources": [
+        1,
+        15,
+        6,
+        58,
+        56
+      ]
+    },
+    {
+      "id": "COD:katanga",
+      "title": "Katanga: who keeps the copper money",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The central government and its mining company",
+          "actors": [
+            "COD:presidency",
+            "COD:udps",
+            "COD:gecamines"
+          ]
+        },
+        {
+          "name": "Katangese opposition parties and civic groups",
+          "actors": [
+            "COD:ensemble"
+          ]
+        },
+        {
+          "name": "Armed separatists",
+          "actors": [
+            "COD:bakata"
+          ]
+        }
+      ],
+      "about": "The four provinces cut out of Katanga in 2015 earn most of the country’s export income and say they see little of it. Local leaders accuse the presidential camp of giving posts and mines to people from Kasaï; speeches against Kasaïan residents, who were driven out twice in the last century, are back. The old secession of 1960 remains a flag for a small militia and a reference for many who carry no gun.",
+      "regions": [
+        "Lubumbashi",
+        "Kolwezi and Lualaba",
+        "Haut-Lomami",
+        "Tanganyika",
+        "Mitwaba"
+      ],
+      "since": 1960,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1960,
+          "what": "Katanga seceded on 11 July with the backing of its mining company and Belgian officers; it was reunited by force in January 1963",
+          "source": 16
+        },
+        {
+          "year": 1992,
+          "what": "People regarded as Kasaïan were driven out of the province for the second time, until 1995",
+          "source": 17
+        },
+        {
+          "year": 2013,
+          "what": "Some 200 Bakata Katanga fighters entered Lubumbashi with the flag of the old secession; at least 35 people died",
+          "source": 18
+        }
+      ],
+      "triggers": [
+        "The front reaching Kalemie and Tanganyika",
+        "Exclusion of a Katangese candidate from a presidential election",
+        "Attacks on Kasaïan residents",
+        "A fall in the price of copper or cobalt",
+        "New findings in the Belgian inquiry opened by Katangese associations"
+      ],
+      "restraints": [
+        "Mining companies that need one border and one tax office",
+        "Katangese politicians with a real chance in Kinshasa",
+        "Rivalry between the north and the south of the old province",
+        "A heavy security presence in Lubumbashi"
+      ],
+      "settlement": "Provinces keep a fixed share of mining revenue at source, posts are divided openly, and Kasaïan residents are protected by the same deal.",
+      "rupture": "The east falls as far as Tanganyika, Kinshasa’s authority thins out, and local leaders choose between the FRN and a flag of their own.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.3,
+            "repress": 0.3
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.1,
+            "repress": 0.55,
+            "fight": 0.15
+          },
+          "because": "Before the president’s visit of August 2026 it sent an envoy ahead and envelopes to local leaders; in September its police dispersed a banned opposition march in Lubumbashi."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.5,
+            "protest": 0.15
+          },
+          "high": {
+            "bargain": 0.15,
+            "campaign": 0.25,
+            "protest": 0.45,
+            "split": 0.15
+          },
+          "because": "It works through elections, marches and lawsuits, such as the complaint about mining money lodged in Brussels in 2025."
+        },
+        {
+          "side": 2,
+          "low": {
+            "arm": 0.5,
+            "campaign": 0.15,
+            "fight": 0.25,
+            "settle": 0.1
+          },
+          "high": {
+            "arm": 0.35,
+            "fight": 0.55,
+            "split": 0.1
+          },
+          "because": "It surrendered in part in 2016, then entered Lubumbashi or Mitwaba again in 2019, 2020 and 2022, each time briefly."
+        }
+      ],
+      "sources": [
+        19,
+        17,
+        18,
+        20,
+        21,
+        8
+      ]
+    },
+    {
+      "id": "COD:army",
+      "title": "The presidency and the officers of a losing army",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The presidency and its Republican Guard",
+          "actors": [
+            "COD:presidency"
+          ]
+        },
+        {
+          "name": "The officer corps",
+          "actors": [
+            "COD:fardc"
+          ]
+        }
+      ],
+      "about": "The army was built by merging enemies and is paid late. It has lost two provincial capitals and depends on militias and foreigners at the front. The man who commanded it for eighteen years now leads the rebellion. In October 2026 the defence minister stopped officers from travelling abroad; UN experts describe attempts to buy commanders. The presidency relies on its own guard.",
+      "regions": [
+        "Kinshasa",
+        "Kisangani",
+        "Uvira",
+        "Lubumbashi"
+      ],
+      "since": 1960,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1965,
+          "what": "The army’s chief of staff, Mobutu, seized power and kept it for 32 years",
+          "source": 22
+        },
+        {
+          "year": 2024,
+          "what": "About fifty men led by an exile attacked the presidential palace on 19 May and were stopped within hours",
+          "source": 23
+        },
+        {
+          "year": 2026,
+          "what": "Officers were forbidden to travel abroad days after a former commander-in-chief took the head of the FRN",
+          "source": 5
+        }
+      ],
+      "triggers": [
+        "The loss of Uvira or Kisangani",
+        "Months of unpaid wages",
+        "An order to fire on crowds in Kinshasa",
+        "A purge of generals named under the previous president"
+      ],
+      "restraints": [
+        "A Republican Guard, put at 10,000 to 15,000 men in 2007, that answers to the head of state and not to the army",
+        "Rival networks of generals who watch each other",
+        "Foreign contractors, who train and guide the army and belong to none of its networks",
+        "The memory of what followed 1965 and 1997"
+      ],
+      "settlement": "Regular pay through banks, promotion by rule and one chain of command that includes the guard and the reservists.",
+      "rupture": "Garrisons negotiate separately with the FRN, and officers in Kinshasa remove the president in the name of saving the front.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.1,
+            "repress": 0.35,
+            "arm": 0.1
+          },
+          "high": {
+            "bargain": 0.25,
+            "repress": 0.6,
+            "arm": 0.15
+          },
+          "because": "It keeps a guard outside the army’s command and answered the birth of the FRN by suspending officers’ travel abroad."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.72,
+            "campaign": 0.05,
+            "protest": 0.08,
+            "split": 0.15
+          },
+          "high": {
+            "bargain": 0.42,
+            "protest": 0.13,
+            "split": 0.33,
+            "fight": 0.12
+          },
+          "because": "Its history is one of mutinies and changes of side more than of palace coups: only one chief of staff has taken power, in 1965."
+        }
+      ],
+      "sources": [
+        5,
+        1,
+        24,
+        22,
+        23
+      ]
+    },
+    {
+      "id": "COD:bateke",
+      "title": "Land and tribute on the Batéké plateau, at Kinshasa’s door",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The Mobondo militias",
+          "actors": [
+            "COD:mobondo"
+          ]
+        },
+        {
+          "name": "Teke customary chiefs and the army",
+          "actors": [
+            "COD:teke-chiefs",
+            "COD:fardc"
+          ]
+        }
+      ],
+      "about": "Settlers from Kwango and Kwilu farm land whose title belongs to Teke chiefs. When the chiefs raised the customary tax in 2022, a militia arose to refuse it, then to replace the chiefs. The fighting has reached the rural edge of the capital and driven hundreds of thousands from their homes. The government announces surrenders; farmers say their fields are still occupied.",
+      "regions": [
+        "Kwamouth (Mai-Ndombe)",
+        "Kwango",
+        "Kwilu",
+        "Maluku (Kinshasa)"
+      ],
+      "since": 2022,
+      "rung": 3,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2022,
+          "what": "A rise of the customary tax set off attacks in Kwamouth that spread to four provinces",
+          "source": 25
+        },
+        {
+          "year": 2025,
+          "what": "Mobondo fighters killed at least 22 civilians in Nkana, 75 km from Kinshasa, on 23 November",
+          "source": 26
+        },
+        {
+          "year": 2026,
+          "what": "The founder of the movement asked his men to disarm, and 600 former fighters were flown to a state training camp in Haut-Lomami to learn a trade",
+          "source": 27
+        }
+      ],
+      "triggers": [
+        "The naming of a village chief",
+        "Displaced farmers coming home to occupied fields",
+        "A new tax or a large land concession",
+        "Troops leaving for the east"
+      ],
+      "restraints": [
+        "Surrenders under the state’s Service national",
+        "Closeness to the capital, which gets attention",
+        "Traders on both sides who need the road"
+      ],
+      "settlement": "A land register, a tax fixed in writing and shared village councils, with occupied farms given back.",
+      "rupture": "Kinshasa’s food roads are cut and armed politics enters the capital’s outer districts.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "arm": 0.2,
+            "fight": 0.25,
+            "settle": 0.2
+          },
+          "high": {
+            "bargain": 0.15,
+            "arm": 0.2,
+            "fight": 0.6,
+            "split": 0.05
+          },
+          "because": "Hundreds surrendered in early 2026, yet a farm near the capital was attacked in May and displaced families cannot go home."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.1,
+            "repress": 0.25,
+            "fight": 0.15
+          },
+          "high": {
+            "bargain": 0.2,
+            "repress": 0.35,
+            "arm": 0.1,
+            "fight": 0.35
+          },
+          "because": "In 2022 chiefs used force to collect the tax and some Teke villages armed themselves; the army alternates offers of surrender and sweeps."
+        }
+      ],
+      "sources": [
+        25,
+        27,
+        26
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "RWA",
+      "about": "Rwandan troops fight inside Congo beside the M23, according to UN experts; Kigali speaks of defence against the FDLR, whom Kinshasa has promised and failed to disarm. The Washington accords of 2025 have not moved the front, and Congo took Rwanda to the world court in June 2026.",
+      "rung": 4,
+      "trend": "rising",
+      "source": 1
+    },
+    {
+      "iso3": "UGA",
+      "about": "An ally against the ADF since 2021 and a suspect in Ituri, where UN experts say elements of its army helped the CRP. Kinshasa summoned the ambassador in November 2026 after the army chief praised the rebels online; Uganda then announced it would leave Lubero.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 6
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.4,
+    "coup": 1.15,
+    "autocracy": 1.15,
+    "growth": 1.05,
+    "because": "The war is under way, its rebels have a foreign army behind them and now aim at the capital, so escalation is likelier than in countries with a similar past. The army is losing and its former commander leads the other side, but only one chief of staff has ever seized power, in 1960 and again in 1965. A law opens the way past the limit on terms, against churches and an opposition that still organise. Copper and new railways lift growth; war, bad roads and power cuts hold most of it back."
+  },
+  "economy": {
+    "engines": [
+      "Copper, 3.4 million tonnes exported in 2025",
+      "Cobalt, about 73% of world mine output, sold under quota",
+      "Gold and coltan of the east, much of it smuggled",
+      "Farming, which employs more than 60% of the workforce",
+      "Trade and building in Kinshasa and Lubumbashi"
+    ],
+    "weakSpots": [
+      "War in the provinces of the east",
+      "More than four fifths of people live on less than 3 dollars a day",
+      "Only about 22% have electricity",
+      "Copper leaves by long roads until the railway is rebuilt",
+      "Income that depends on two metals and their price"
+    ]
+  },
+  "threads": [
+    {
+      "id": "COD:new-constitution",
+      "title": "A referendum resets the presidential terms",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "Congo voted yes to a new constitution, and the count of presidential terms went back to zero",
+      "aside": "The new text limited the president to two terms, as had the old one.",
+      "earliest": 2027,
+      "latest": 2031,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "settlement",
+        "coup"
+      ],
+      "today": "A law signed in November 2026 allows a constituent assembly and a referendum. No date has been set. The present constitution allows two terms.",
+      "sources": [
+        9,
+        7
+      ]
+    },
+    {
+      "id": "COD:matching-counts",
+      "title": "An election everyone counts the same way",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The bishops and the electoral commission announced the same winner on the same night",
+      "aside": "The commission asked for a recount, out of surprise.",
+      "earliest": 2028,
+      "latest": 2042,
+      "chance": 0.22,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "Church observers believed the official results of 2018 were wrong and reported serious irregularities in 2023. The next vote is due in December 2028.",
+      "sources": [
+        0,
+        24
+      ]
+    },
+    {
+      "id": "COD:ebola-vaccine",
+      "title": "A vaccine for the other Ebola",
+      "kind": "health",
+      "tone": "good",
+      "headline": "The vaccine tested in Bunia against Bundibugyo Ebola won its licence",
+      "aside": "The trial was called Tumaini, Swahili for hope. The statisticians had asked that this not be counted as a result.",
+      "earliest": 2027,
+      "latest": 2032,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [],
+      "today": "No vaccine or drug is approved against the Bundibugyo virus, which had killed 6,800 people in Congo by mid-December 2026. A trial of several candidates began in Bunia in October.",
+      "sources": [
+        36
+      ]
+    },
+    {
+      "id": "COD:banana-port",
+      "title": "A deep-water port at last",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first ocean-going container ship tied up at Banana",
+      "aside": "Customs cleared it in nine days and held a ceremony to mark the speed.",
+      "earliest": 2027,
+      "latest": 2031,
+      "chance": 0.7,
+      "needs": [],
+      "stops": [],
+      "today": "DP World is building the country’s first deep-water port at the mouth of the river, a 1.2 billion dollar project announced for early 2027. The old wharf is 75 metres long.",
+      "sources": [
+        37
+      ]
+    },
+    {
+      "id": "COD:copper-train",
+      "title": "The copper line to the Atlantic is rebuilt",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "A copper train ran from Sakania to the Atlantic on new track",
+      "aside": "It arrived a day late, which on the old line would have counted as a week early.",
+      "earliest": 2030,
+      "latest": 2040,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "today": "Mota-Engil signed a 30-year concession in August 2026 for the 1,000 km between Dilolo and Sakania, at 1.26 billion dollars. The financing is not yet secured.",
+      "sources": [
+        35,
+        38
+      ]
+    },
+    {
+      "id": "COD:hague",
+      "title": "The world court rules on Rwanda",
+      "kind": "conflict",
+      "tone": "neutral",
+      "headline": "The world court gave its judgment in Congo’s case against Rwanda",
+      "aside": "Both capitals announced that they had won, and quoted different pages.",
+      "earliest": 2029,
+      "latest": 2037,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "settlement"
+      ],
+      "today": "Kinshasa filed the case on 26 June 2026, accusing Rwanda of military involvement and support for armed groups. Rwanda denies supporting them.",
+      "sources": [
+        6,
+        1
+      ]
+    },
+    {
+      "id": "COD:blue-helmets",
+      "title": "The UN goes home",
+      "kind": "conflict",
+      "tone": "neutral",
+      "headline": "The last blue helmets left Congo",
+      "aside": "The first resolution, in 1999, had asked for ninety officers and expected them back shortly.",
+      "earliest": 2028,
+      "latest": 2042,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [],
+      "quits": [
+        "COD:monusco"
+      ],
+      "today": "The Security Council extended the mission in December 2026 for another year, with up to 11,500 soldiers. It left South Kivu in 2024 and has been asked back.",
+      "sources": [
+        32,
+        33
+      ]
+    },
+    {
+      "id": "COD:sleeping-sickness",
+      "title": "A year without sleeping sickness",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Congo went a full year without one case of sleeping sickness",
+      "aside": "The tsetse fly was not consulted, and remained in office.",
+      "earliest": 2030,
+      "latest": 2045,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Congo has about three quarters of the cases of the main form; worldwide there have been fewer than 1,000 a year since 2018. In June 2026 it was the first country to approve a single-dose cure.",
+      "sources": [
+        39
+      ]
+    },
+    {
+      "id": "COD:kinshasa-falls",
+      "title": "The rebellion reaches the capital",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "Rebel columns entered Kinshasa",
+      "aside": "It was the second time that a war begun in the Kivus had ended in the capital. The hospitals had kept the plans from the first.",
+      "earliest": 2027,
+      "latest": 2048,
+      "chance": 0.08,
+      "needs": [
+        "war"
+      ],
+      "stops": [
+        "settlement",
+        "peace"
+      ],
+      "today": "The FRN, founded in Goma in October 2026, says it wants to rule from Kinshasa. A rebellion backed by Rwanda and Uganda did so in 1997. UN experts found most M23 leaders against fighting beyond the Kivus.",
+      "sources": [
+        5,
+        1,
+        24
+      ]
+    },
+    {
+      "id": "COD:two-capitals",
+      "title": "Brazzaville and Kinshasa are joined",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "A bridge joined Kinshasa and Brazzaville",
+      "aside": "The two capitals had been able to wave at each other all along. The feasibility studies had confirmed it.",
+      "earliest": 2034,
+      "latest": 2056,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [
+        "war",
+        "neighbourWar"
+      ],
+      "once": "Kinshasa–Brazzaville bridge",
+      "today": "First financed in 1991 and shelved in 1993. Bids were due by October 2026, and the official opening date is 2028. The two cities face each other across the Congo River.",
+      "sources": [
+        40
+      ]
+    },
+    {
+      "id": "COD:inga-three",
+      "title": "Inga 3 finally turns",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Inga 3 sent its first power down the line",
+      "aside": "Engineers calculated that its preparatory studies, stacked, would have made a respectable small dam.",
+      "earliest": 2040,
+      "latest": 2062,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "The World Bank’s first phase, 250 million dollars, pays for studies, local services and institutions until 2030, not for the dam. The bank rates the risk as high.",
+      "sources": [
+        41,
+        42
+      ]
+    },
+    {
+      "id": "COD:cobalt-dethroned",
+      "title": "Batteries learn to do without cobalt",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Kolwezi’s last big cobalt buyer switched to batteries that needed none",
+      "aside": "The strategic cobalt reserve kept its guards for another ten years. It was the thieves who stopped coming.",
+      "earliest": 2036,
+      "latest": 2060,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "Congo mined about 73% of the world’s cobalt in 2025 and caps exports at 96,600 tonnes a year to hold up the price. Copper earns far more.",
+      "sources": [
+        34,
+        43
+      ]
+    },
+    {
+      "id": "COD:federation",
+      "title": "The country becomes a federation",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Congo became a federation, and Goma and Lubumbashi raised its flag",
+      "aside": "Agreement on the word “federal” took eleven weeks. Agreement on the number of ministers took eleven months.",
+      "earliest": 2035,
+      "latest": 2064,
+      "chance": 0.2,
+      "needs": [
+        "settlement"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The FRN’s predecessor spoke of a federal republic, and Ituri’s CRP asks for autonomy. The 2006 constitution promised decentralisation, which successive governments have put off.",
+      "sources": [
+        1,
+        14,
+        24
+      ]
+    },
+    {
+      "id": "COD:half-lit",
+      "title": "Half the country has electric light",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Electric light reached every second Congolese home",
+      "aside": "The utility marked the day with a power cut, the first in its history to begin at the time announced.",
+      "earliest": 2040,
+      "latest": 2060,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Between 22 and 23% of people had electricity in 2024, in a country with some of the greatest hydropower potential on Earth.",
+      "sources": [
+        44,
+        42
+      ]
+    },
+    {
+      "id": "COD:kivu-gas",
+      "title": "The lake lights Goma",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Gas drawn from the bottom of Lake Kivu lit the streets of Goma",
+      "aside": "The gas had never recognised the border, which made it the region’s most consistent diplomat.",
+      "earliest": 2040,
+      "latest": 2065,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Lake Kivu holds some 65 cubic kilometres of methane. Rwanda makes power from it with a 26 MW plant; the Congolese shore has been under M23 control since early 2025.",
+      "sources": [
+        45
+      ]
+    },
+    {
+      "id": "COD:empty-camp",
+      "title": "The forest war ends without a signature",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "Patrols found the last ADF camp in the forest empty",
+      "aside": "Nobody had signed anything. The army, which had announced the end several times, waited a year before saying so.",
+      "earliest": 2034,
+      "latest": 2062,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "once": "end of the ADF",
+      "quits": [
+        "COD:adf",
+        "UGA:adf"
+      ],
+      "today": "The group, formed in Uganda and active in Congo since 1995, killed more than 1,000 civilians in 2025. Its headquarters camp lies between Ituri and Haut-Uele.",
+      "sources": [
+        15,
+        1,
+        58
+      ]
+    },
+    {
+      "id": "COD:greater-kinshasa",
+      "title": "Kinshasa doubles",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Kinshasa counted its thirty-five millionth inhabitant",
+      "aside": "The certificate was delivered a day late. The inhabitant and the mayor had been in the same traffic jam.",
+      "earliest": 2046,
+      "latest": 2064,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [],
+      "today": "The city has about 18.5 million people in 2026. A 2017 projection put it at 35 million by 2050 and 83 million by 2100.",
+      "sources": [
+        30,
+        46
+      ]
+    },
+    {
+      "id": "COD:lingala-debate",
+      "title": "Parliament changes language",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Parliament debated the budget in Lingala, and the interpreters worked into French",
+      "aside": "The minutes grew shorter, and the public gallery laughed at the right moments.",
+      "earliest": 2066,
+      "latest": 2092,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [],
+      "today": "French is the only official language; Lingala, Swahili, Tshiluba and Kituba are national languages. About half the population speaks French.",
+      "sources": [
+        47
+      ]
+    },
+    {
+      "id": "COD:semi-final",
+      "title": "The Leopards in the last four",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Congo reached the semi-finals of the World Cup",
+      "aside": "The government declared the next day a holiday. By then nobody was at work to be told.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.12,
+      "needs": [],
+      "stops": [],
+      "cycle": "football World Cup",
+      "today": "In 2026 the Leopards played their first World Cup since 1974 and lost 2–1 to England in the round of 32, their best result. Qualifying had already earned the country a public holiday.",
+      "sources": [
+        48
+      ]
+    },
+    {
+      "id": "COD:peat-fire",
+      "title": "The great bog dries",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The peat of the Cuvette Centrale burned for a second dry season",
+      "aside": "Few people lived there and few had heard of it. Its smoke counted in every country’s carbon budget.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.25,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "The swamp forest shared with Congo-Brazzaville stores about 30 billion tonnes of carbon. Only 8% of it lies in protected areas, and it is already drier than other tropical peatlands.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "COD:lake-chad",
+      "title": "The canal to Lake Chad",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "Water from the Congo basin reached Lake Chad by canal",
+      "aside": "The lake had by then been saved at forty-one conferences.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.03,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "once": "Congo–Lake Chad canal",
+      "today": "Transaqua, a navigable canal of some 2,400 km, was declared the “only feasible” rescue of the lake in 2018. Only the feasibility study has found money.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "COD:virunga",
+      "title": "Virunga leaves the danger list",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "UNESCO took Virunga off its list of sites in danger",
+      "aside": "The gorillas were not informed. The hotels were.",
+      "earliest": 2066,
+      "latest": 2095,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The park has been on the list since 1994. It is home to mountain gorillas. In 2026 the ADF occupied parts of its north and killed two of its guards.",
+      "sources": [
+        51
+      ]
+    },
+    {
+      "id": "COD:empty-desks",
+      "title": "Too few pupils, for the first time",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Congo closed a school for lack of children",
+      "aside": "The headteacher had begun her career with a morning shift, an afternoon shift and a list of those left over.",
+      "earliest": 2075,
+      "latest": 2100,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "children",
+          "under": 1,
+          "against": 10
+        }
+      ],
+      "today": "The UN projects 2.2 children per woman in 2100. The same projections take the population from about 116 million in 2026 to 431 million.",
+      "sources": [
+        52,
+        46
+      ]
+    },
+    {
+      "id": "COD:katanga-vote",
+      "title": "Katanga votes on leaving",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The four provinces of the old Katanga voted on independence",
+      "aside": "Both campaigns promised to keep the copper.",
+      "earliest": 2066,
+      "latest": 2095,
+      "chance": 0.05,
+      "needs": [],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "Katanga seceded in 1960 and was brought back in 1963. A small militia still fights under its flag, and local leaders say too little mining money stays.",
+      "sources": [
+        16,
+        18,
+        19
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2023 Democratic Republic of the Congo general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2023_Democratic_Republic_of_the_Congo_general_election&oldid=1377039087",
+      "date": "2026-09-27"
+    },
+    {
+      "title": "Final report of the Group of Experts on the Democratic Republic of the Congo (S/2026/466)",
+      "publisher": "United Nations Security Council",
+      "url": "https://www.ecoi.net/en/file/local/2142213/n2611394.pdf",
+      "date": "2026-06-11"
+    },
+    {
+      "title": "Democratic Republic of the Congo, December 2026 Monthly Forecast",
+      "publisher": "Security Council Report",
+      "url": "https://www.securitycouncilreport.org/monthly-forecast/2026-12/democratic-republic-of-the-congo-36.php",
+      "date": "2026-12"
+    },
+    {
+      "title": "M23 campaign (2022–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=M23_campaign_(2022%E2%80%93present)&oldid=1390456821",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Kabila-led rebels reportedly seize key DR Congo town near Uvira",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/22/kabila-led-rebels-reportedly-seize-key-dr-congo-town-near-uvira",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Front for the Refoundation of the Nation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Front_for_the_Refoundation_of_the_Nation&oldid=1392795652",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 in the Democratic Republic of the Congo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_the_Democratic_Republic_of_the_Congo&oldid=1392633872",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "DRC’s constitutional battle: The fight over the 2028 vote",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/8/25/drcs-constitutional-battle-the-fight-over-the-2028-vote",
+      "date": "2026-08-25"
+    },
+    {
+      "title": "Lubumbashi : la police empêche la marche de la C64 et interpelle des militants",
+      "publisher": "mediacongo.net",
+      "url": "https://www.mediacongo.net/article-actualite-167450_lubumbashi_la_police_empeche_la_marche_de_la_c64_et_interpelle_des_militants.html",
+      "date": "2026-09"
+    },
+    {
+      "title": "DRC’s Felix Tshisekedi signs contested referendum law amid fears over third-term bid",
+      "publisher": "Business Day (Reuters)",
+      "url": "https://www.businessday.co.za/world/africa/2026-11-11-drcs-felix-tshisekedi-signs-contested-referendum-law-amid-fears-over-third-term-bid/",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "RDC : L’opposition rejette tout changement constitutionnel et réclame un dialogue avec Tshisekedi et Kabila",
+      "publisher": "KOACI",
+      "url": "https://www.koaci.com/index.php/article/2026/10/28/congo-rdc/politique/rdc-lopposition-rejette-tout-changement-constitutionnel-et-reclame-un-dialogue-avec-tshisekedi-et-kabila_202060.html",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "Félix Tshisekedi précise les contours, les lignes rouges et la feuille de route du dialogue national",
+      "publisher": "La Prospérité, on allAfrica",
+      "url": "https://fr.allafrica.com/stories/202612160202.html",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "La CENCO réunit pouvoir et opposition pour poser les bases d’un dialogue national inclusif",
+      "publisher": "Radio Okapi, on allAfrica",
+      "url": "https://fr.allafrica.com/stories/202609170656.html",
+      "date": "2026-09-17"
+    },
+    {
+      "title": "Ituri conflict",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ituri_conflict&oldid=1392777469",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Rebel group retreats in DR Congo after heavy clashes with government forces",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/24/rebel-group-retreats-in-dr-congo-after-heavy-clashes-with-government-forces",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "DR Congo: Islamist Armed Group’s Wave of Killings",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/12/02/dr-congo-islamist-armed-groups-wave-of-killings",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "State of Katanga",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=State_of_Katanga&oldid=1389902083",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Des discours anti-kasaïens font craindre des affrontements violents au Katanga",
+      "publisher": "The Conversation, on allAfrica",
+      "url": "https://fr.allafrica.com/stories/202503040270.html",
+      "date": "2025-03-04"
+    },
+    {
+      "title": "Mai-Mai Kata Katanga",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mai-Mai_Kata_Katanga&oldid=1360678621",
+      "date": "2026-06-22"
+    },
+    {
+      "title": "Voyage au bout des ennuis pour Félix Tshisekedi au Katanga",
+      "publisher": "La Libre Belgique",
+      "url": "https://www.lalibre.be/international/afrique/2026/08/06/voyage-au-bout-des-ennuis-pour-felix-tshisekedi-au-katanga-O2L756P6LRCILGEZAVPEF4PUK4/",
+      "date": "2026-08-06"
+    },
+    {
+      "title": "Haut-Katanga : la situation sécuritaire reste « globalement calme » malgré les activités des Bakata Katanga",
+      "publisher": "Radio Okapi, on allAfrica",
+      "url": "https://fr.allafrica.com/stories/202612010522.html",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Why have Belgian police raided property linked to DRC President Tshisekedi?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/17/why-have-belgian-police-raided-property-linked-to-drc-president-tshisekedi",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Armed Forces of the Democratic Republic of the Congo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Armed_Forces_of_the_Democratic_Republic_of_the_Congo&oldid=1392136609",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "2024 Democratic Republic of the Congo coup attempt",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2024_Democratic_Republic_of_the_Congo_coup_attempt&oldid=1381619037",
+      "date": "2026-10-23"
+    },
+    {
+      "title": "BTI 2026 Country Report: Congo, DR",
+      "publisher": "Bertelsmann Stiftung",
+      "url": "https://bti-project.org/content/en/downloads/reports/country_report_2026_COD.pdf",
+      "date": "2026"
+    },
+    {
+      "title": "Western DR Congo clashes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Western_DR_Congo_clashes&oldid=1382729435",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "DR Congo: Militia Massacres Civilians Near Kinshasa",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2025/12/16/dr-congo-militia-massacres-civilians-near-kinshasa",
+      "date": "2025-12-16"
+    },
+    {
+      "title": "« Les Mobondo ne sont jamais partis » : dans l’ouest, ce groupe qui sévit toujours malgré le discours officiel",
+      "publisher": "RFI, on allAfrica",
+      "url": "https://fr.allafrica.com/stories/202606090742.html",
+      "date": "2026-06-09"
+    },
+    {
+      "title": "Sacred Union of the Nation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sacred_Union_of_the_Nation&oldid=1389035420",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "2025 DRC–Rwanda peace agreement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025_DRC%E2%80%93Rwanda_peace_agreement&oldid=1385900104",
+      "date": "2026-11-15"
+    },
+    {
+      "title": "Kinshasa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kinshasa&oldid=1392225634",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "L’ECiDé appelle à un dialogue national inclusif et met en garde contre toute tentative de révision de la Constitution",
+      "publisher": "allAfrica",
+      "url": "https://fr.allafrica.com/stories/202612080547.html",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "UN extends peacekeeping mission in DR Congo for a year",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/19/un-extends-peacekeeping-mission-in-dr-congo-for-a-year",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "MONUSCO",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=MONUSCO&oldid=1390759681",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Who Runs DR Congo’s Economy, the Key Players in 2026",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/dr-congo-economy-key-players-2026/",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Lobito-Korridor gewinnt mit weiterer Bahnkonzession an Dynamik",
+      "publisher": "Germany Trade & Invest",
+      "url": "https://www.gtai.de/de/trade/kongo-demokratische-republik/branchen/lobito-korridor-2024164",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "2026 Ebola epidemic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Ebola_epidemic&oldid=1392893949",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Banana, Democratic Republic of the Congo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Banana,_Democratic_Republic_of_the_Congo&oldid=1377562291",
+      "date": "2026-09-30"
+    },
+    {
+      "title": "Congo Approves a US$1.26 Billion Railway for the Lobito Corridor",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/congo-lobito-corridor-railway-mota-engil-2026/",
+      "date": "2026-08-04"
+    },
+    {
+      "title": "African trypanosomiasis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=African_trypanosomiasis&oldid=1391694637",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Brazzaville–Kinshasa Bridge",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Brazzaville%E2%80%93Kinshasa_Bridge&oldid=1392880157",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Inga 3 Development Program (P506438): Implementation Status and Results Report",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099042426095512823/pdf/P506438-a55077ea-4678-4239-8e1d-9e109694613c.pdf",
+      "date": "2026-04-24"
+    },
+    {
+      "title": "Grand Inga Dam",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Grand_Inga_Dam&oldid=1376992530",
+      "date": "2026-09-27"
+    },
+    {
+      "title": "Country Profile: Democratic Republic of the Congo",
+      "publisher": "International Institute for Sustainable Development",
+      "url": "https://www.iisd.org/system/files/2026-06/country-profile-democratic-republic-congo_0.pdf",
+      "date": "2026-06"
+    },
+    {
+      "title": "Share of the population with access to electricity, Democratic Republic of Congo",
+      "publisher": "Our World in Data (World Bank)",
+      "url": "https://ourworldindata.org/grapher/share-of-the-population-with-access-to-electricity?country=~COD",
+      "date": null
+    },
+    {
+      "title": "Lake Kivu",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lake_Kivu&oldid=1391436126",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Population with UN projections, Democratic Republic of Congo",
+      "publisher": "Our World in Data (UN World Population Prospects)",
+      "url": "https://ourworldindata.org/grapher/population-with-un-projections?country=~COD",
+      "date": null
+    },
+    {
+      "title": "Languages of the Democratic Republic of the Congo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Languages_of_the_Democratic_Republic_of_the_Congo&oldid=1386397855",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "DR Congo national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=DR_Congo_national_football_team&oldid=1392831147",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Cuvette Centrale",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cuvette_Centrale&oldid=1380409094",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Lake Chad replenishment project",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lake_Chad_replenishment_project&oldid=1389894480",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Virunga National Park",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Virunga_National_Park&oldid=1391419065",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Fertility rate with projections, Democratic Republic of Congo",
+      "publisher": "Our World in Data (UN World Population Prospects)",
+      "url": "https://ourworldindata.org/grapher/fertility-rate-with-projections?country=~COD",
+      "date": null
+    },
+    {
+      "title": "Mount Nyiragongo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mount_Nyiragongo&oldid=1385827853",
+      "date": "2026-11-15"
+    },
+    {
+      "title": "Democratic Republic of Congo: overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/ext/en/country/drc",
+      "date": "2026-10"
+    },
+    {
+      "title": "Who are the foreign military contractors operating in eastern DRC?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/10/who-are-the-foreign-military-contractors-operating-in-eastern-drc",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Ntoyo massacre",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ntoyo_massacre&oldid=1392777533",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Sud-Kivu : ce que l’on sait de la situation à Sange",
+      "publisher": "Actualite.cd",
+      "url": "https://actualite.cd/2026/12/20/sud-kivu-ce-que-lon-sait-de-la-situation-sange",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "5 ans après le déploiement de l’UPDF en RDC, International Crisis Group dresse un bilan mitigé de son action face aux ADF",
+      "publisher": "Radio Okapi, on allAfrica",
+      "url": "https://fr.allafrica.com/stories/202612220540.html",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "People’s Party for Reconstruction and Democracy",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=People%27s_Party_for_Reconstruction_and_Democracy&oldid=1388981116",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Lutte pour le changement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lutte_pour_le_changement&oldid=1382713306",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Fears of another rebel takeover in DRC grow as fighting nears Uvira",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/6/fears-of-another-rebel-takeover-in-drc-grow-as-fighting-nears-uvira",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Les FARDC et la MONUSCO déjouent une attaque de la CODECO à Largu",
+      "publisher": "Radio Okapi, on allAfrica",
+      "url": "https://fr.allafrica.com/stories/202612220379.html",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "December 2016 Congolese protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=December_2016_Congolese_protests&oldid=1365649350",
+      "date": "2026-07-23"
+    },
+    {
+      "title": "Global Instances of Coups, version of 29 August 2026",
+      "publisher": "Jonathan Powell and Clayton Thyne",
+      "url": "https://jonathanmpowell.com/coups/",
+      "date": "2026-08-29"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "ADF: the massacre of 71 people at a funeral was on 8 September 2025 in Ntoyo, not in November in “Nturo” (the UN report contradicts itself; its annex and Wikipedia give September)",
+      "PPRD: moved out of the FRN’s side, since no source names the party as a member; placed with the opposition, with its suspension of April 2025",
+      "Churches: one panel with a minister and an opponent in September 2026, not government and opposition brought to the table",
+      "Sacred Union: 454 of 500 seats as of December 2024, not the provisional 447 of 2023",
+      "FRN: “says it takes over” the commitments of the Doha talks, not “took over its seat”",
+      "United States: sanctions on the Rwandan army and defence ministry only, which is what the cited source says",
+      "Wazalendo: “scores” of militias; “well over a hundred” had no source",
+      "Ugandan army: more than twice the 4,000 soldiers agreed",
+      "Republican Guard: the figure of 10,000 to 15,000 dates from 2007 and now says so",
+      "Katanga playbook: only the envoy and envelopes of August 2026 and the dispersed march of September are documented; “searches opponents” removed",
+      "Mobondo: former fighters were flown to a state training camp, not a work camp",
+      "Sleeping sickness: fewer than 1,000 cases a year is the world figure, not Congo’s",
+      "Rebels and Kinshasa: “most M23 leaders”, as the UN experts write, not “most M23 officers”",
+      "Ebola: “Tumaini” is a Swahili word, not an acronym; the vaccine was tested in Bunia, not first tried there",
+      "CODECO: fewer mass attacks rather than fewer attacks; added the killings near Largu of December 2026",
+      "Added the citizens’ movements LUCHA and Filimbi as an actor",
+      "Added precedents: 1997 and 1998 for the war, December 2016 for the term limit",
+      "Added from December 2026: the truce accepted in principle, the dates of Luvungi and Sange, the suspension of TV5Monde, the Crisis Group report on Uganda and the ADF",
+      "Lowered the chances of 18 threads, the most for matching election counts, a federation, the bridge to Brazzaville and Inga 3",
+      "Rewrote two flat or mistaken asides (Ebola vaccine, cobalt reserve)"
+    ],
+    "unconfirmed": [
+      "Source 17 (The Conversation on allAfrica) refuses robots and asks for a subscription after its opening; the opening supports what is cited",
+      "The fall of Sange is disputed: residents report it, the province denies it and the army says nobody holds the town",
+      "30,000 fighters is the UN estimate for the AFC/M23 before the FRN was founded",
+      "The shares of seats in `blocs` come from the provisional results of 2023",
+      "Whether the Mobondo conflict is easing: the government says so, displaced farmers do not",
+      "The present strength of the Bakata Katanga: no recent figure found",
+      "The shared web search allowance was used up during this check: late December 2026 was read on Al Jazeera, Actualite.cd and Radio Okapi instead"
+    ]
+  }
+}

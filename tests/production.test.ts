@@ -54,6 +54,15 @@ test('Every industry and the metals comparison offer multiple detailed productio
     }
   }
 })
+test('The coke route starts from a coking coal mine and the power route from a thermal one', () => {
+  const mine = (id: string, step: string) =>
+    productionGraph({ route: routes.coal.find((r) => r.id === id)! })
+      .find((n) => n.step[0] === step)!
+      .step[5].split(' ')
+  assert.ok(mine('ovens', 'Coking coal').includes('cokem') && !mine('ovens', 'Coking coal').includes('coalm'))
+  assert.ok(mine('steam', 'Coal mine').includes('coalm') && !mine('steam', 'Coal mine').includes('cokem'))
+  assert.match(evidence.cokem[1], /Shoal-Creek/)
+})
 test('Each stage has a mechanism, limit, cited evidence and valid destinations', () => {
   const used = new Set<string>()
   for (const list of Object.values(routes))
@@ -148,6 +157,44 @@ test('Each comparison has one named input and constraint per route including the
     assert.equal(new Set(lines.map(([name]) => name)).size, lines.length)
     for (const row of lines) assert.ok(row.length === 3 && row.every((s) => s.trim()))
   }
+})
+test('A step that cites a coal mine cites one that digs the right grade', () => {
+  // COAL TYPE on each mine's own page, read on 23 December 2026.
+  const grades: Record<string, string> = {
+    'North-Antelope-Rochelle-Mine': 'thermal',
+    'Shoal-Creek-Mine': 'coking',
+  }
+  const cited = new Set<string>()
+  for (const route of new Set(Object.values(routes).flat()))
+    for (const {
+      step: [name, , output, , , refs],
+    } of productionGraph({ route }))
+      for (const key of refs.split(' ')) {
+        const url = new URL(evidence[key][1])
+        if (url.hostname !== 'www.peabodyenergy.com') continue
+        const mine = url.pathname.split('/').at(-1)!
+        const wanted = /coking|coke|metallurgical/i.test(name + ' ' + output) ? 'coking' : 'thermal'
+        assert.equal(grades[mine], wanted, route.id + ' / ' + name + ' / ' + mine)
+        cited.add(mine)
+      }
+  assert.deepEqual([...cited].sort(), Object.keys(grades).sort())
+})
+test('Copper contents at Lünen are those of the plant description', () => {
+  // Pages 6 and 9 give 75–85% for black copper. Page 6 gives about 99% for anodes, but only inside
+  // the flowsheet, which a text search of the PDF misses. The 2024 statement repeats it on page 68.
+  // Its page 44, with 99.5%, describes Hamburg and stays off this route.
+  const nodes = productionGraph({ route: routes.copper.find((r) => r.id === 'secondary')! })
+  const figures = nodes.flatMap(({ step: [name, , , how] }) =>
+    citedText({ text: how })
+      .filter((span) => span.source)
+      .map((span) => [name, span.text, span.source]),
+  )
+  assert.ok(nodes.every(({ step }) => !step[5].split(' ').includes('curef')))
+  assert.deepEqual(figures, [
+    ['Lance furnace', '75–85% copper', 'cuf'],
+    ['Converter', '95% copper', 'cuf'],
+    ['Anode casting', 'about 99% copper', 'cuf'],
+  ])
 })
 test('The question can be copied with references and no location or user query', () => {
   const ask = productionPrompt({

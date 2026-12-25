@@ -1,0 +1,22 @@
+---
+import Base from './Base.astro'
+import 'computer-modern/cmu-serif.css'
+import '../styles/atlas.css'
+import '../styles/atlas-desk.css'
+import '../components/divides/divides.css'
+import { DividesMenu } from '../components/divides/DividesMenu.tsx'
+import { dossiers } from '../data/century/files.ts'
+import observations from '../data/atlas/observations.json'
+type Props = { title: string; description: string; id: string }
+const { title, description, id } = Astro.props
+const countries = observations.rows.map(({ id, name }) => ({ id, name }))
+const studied = dossiers.map(({ iso3, name }) => ({ id: iso3, name }))
+---
+<Base active="world" title={title} description={description}>
+  <article class="today">
+    <div class="present atlas-desk divides">
+      <DividesMenu id={id} countries={countries} studied={studied} client:load/>
+      <slot/>
+    </div>
+  </article>
+</Base>

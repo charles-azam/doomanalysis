@@ -495,7 +495,7 @@ export const entries: RecordEntry[] = [
     to: 'usa',
     kind: 'Mediation',
     note: 'French and US diplomacy helped secure a partial ceasefire that took effect on 27 April.',
-    source: un(218489, 'S/1996/575', 1),
+    source: un(218489, 'S/1996/575', 5),
   },
   {
     year: 2000,
@@ -516,6 +516,7 @@ export const entries: RecordEntry[] = [
     directed: true,
     note: 'The UN verified Syrian military withdrawal, leaving one border location unresolved. It could not verify the departure of every intelligence operative.',
     source: un(549991, 'S/2005/331', 5),
+    also: un(549991, 'S/2005/331', 6),
   },
   {
     year: 2005,

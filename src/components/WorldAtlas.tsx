@@ -28,11 +28,11 @@ function marksOf({ category, points }: { category: AtlasCategory; points: Record
 function Row({ row, top, color }: { row: AtlasRow; top: number; color: string }) {
   return (
     <li className="atlas-row">
-      <span className="truncate">
+      <span className="atlas-name">
         {row.name}
         {row.country !== null && <span className="muted"> · {row.country}</span>}
       </span>
-      <span className="atlas-bar">{row.share !== null && <span style={{ width: `${Math.max(0.5, (row.share / top) * 100)}%`, background: color }} />}</span>
+      <span className={row.share === null ? undefined : 'atlas-bar'}>{row.share !== null && <span style={{ width: `${Math.max(0.5, (row.share / top) * 100)}%`, background: color }} />}</span>
       <b className="tabular">{row.share === null ? '' : percent(row.share)}</b>
       <span className="atlas-figure tabular muted">{row.value === null ? '' : figure(row.value)}</span>
     </li>
@@ -79,7 +79,7 @@ export function WorldAtlas({ domains, points }: { domains: AtlasDomain[]; points
       <aside className="sticky top-[6.5rem] z-10 self-start bg-white pb-2 md:top-16 lg:pb-0">
         <div className="card grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-x-3 p-3 lg:flex lg:flex-col lg:items-stretch lg:gap-1 lg:p-5">
           <div className="w-full lg:order-2 lg:mx-auto lg:max-w-[460px]">
-            <Globe marks={marks} arcs={[]} color={domain.color} focus={marks[0]?.point ?? null} spin={false} scale={top} dots={5} picked={picked?.id ?? null} onPick={setPicked} />
+            <Globe marks={marks} arcs={[]} color={domain.color} focus={marks[0]?.point ?? null} spin={false} serif scale={top} dots={5} picked={picked?.id ?? null} onPick={setPicked} />
           </div>
           <div className="min-w-0 lg:contents">
             <h2 className="card-title lg:order-1">
@@ -120,7 +120,7 @@ export function WorldAtlas({ domains, points }: { domains: AtlasDomain[]; points
                     id={entry.key}
                     data-key={entry.key}
                     className="card flex min-w-0 scroll-mt-28 flex-col gap-1 p-5"
-                    style={isActive ? { boxShadow: `inset 3px 0 0 ${section.color}` } : undefined}
+                    style={isActive ? { boxShadow: `inset 0 3px 0 ${section.color}` } : undefined}
                     onClick={() => setActiveKey(entry.key)}
                   >
                     <h3 className="card-title">
@@ -132,8 +132,8 @@ export function WorldAtlas({ domains, points }: { domains: AtlasDomain[]; points
                       {entry.unit === '' ? '' : ` · Figures in ${entry.unit}`}
                     </p>
                     <ol className="mt-3 flex flex-col gap-1.5">
-                      {rows.slice(0, shown).map((row) => (
-                        <Row key={`${row.name}-${row.country ?? ''}`} row={row} top={largest} color={section.color} />
+                      {rows.slice(0, shown).map((row, k) => (
+                        <Row key={k} row={row} top={largest} color={section.color} />
                       ))}
                     </ol>
                     {rows.length > shown && (
@@ -141,8 +141,8 @@ export function WorldAtlas({ domains, points }: { domains: AtlasDomain[]; points
                         <summary className="cursor-pointer text-xs muted">All {rows.length} {entry.companies ? 'holders' : 'countries'}</summary>
                         {opened.has(entry.key) && (
                           <ol className="mt-1.5 flex flex-col gap-1.5">
-                            {rows.slice(shown).map((row) => (
-                              <Row key={`${row.name}-${row.country ?? ''}`} row={row} top={largest} color={section.color} />
+                            {rows.slice(shown).map((row, k) => (
+                              <Row key={k} row={row} top={largest} color={section.color} />
                             ))}
                           </ol>
                         )}
@@ -153,8 +153,8 @@ export function WorldAtlas({ domains, points }: { domains: AtlasDomain[]; points
                       <details className="mt-1.5">
                         <summary className="cursor-pointer text-xs muted">The sentences</summary>
                         <ul className="mt-1.5 flex flex-col gap-1.5 text-xs">
-                          {entry.quotes.map((quote) => (
-                            <li key={quote.text} className="ink-2">
+                          {entry.quotes.map((quote, k) => (
+                            <li key={k} className="ink-2">
                               “{quote.text}” <a className="underline muted" href={quote.url}>Wikipedia</a>
                             </li>
                           ))}

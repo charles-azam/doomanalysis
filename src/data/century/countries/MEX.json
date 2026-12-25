@@ -1,0 +1,2414 @@
+{
+ "iso3": "MEX",
+ "name": "Mexico",
+ "asOf": "2026-12-23",
+ "summary": "A federation of 131 million people governed since 2018 by one dominant party, Morena, which holds the presidency, both chambers and most states. Murders have fallen by half since 2024 by the government’s count, yet armed criminal groups still tax, bribe and kill in much of the country, and more than 130,000 people are missing. The economy depends on trade with a neighbour that has refused to extend their treaty and threatens to strike the cartels itself. The June 2027 elections will test whether power can still change hands.",
+ "government": {
+  "system": "Federal presidential republic: a president elected for a single six-year term, a two-chamber Congress and, since 2025, elected judges",
+  "since": 1917,
+  "lastElection": 2024,
+  "nextElection": 2027,
+  "everyYears": 3,
+  "rules": "MEX:morena"
+ },
+ "blocs": [
+  {
+   "actor": "MEX:morena",
+   "share": 0.424,
+   "year": 2024,
+   "source": 0
+  },
+  {
+   "actor": "MEX:greens",
+   "share": 0.087,
+   "year": 2024,
+   "source": 0
+  },
+  {
+   "actor": "MEX:labour",
+   "share": 0.057,
+   "year": 2024,
+   "source": 0
+  },
+  {
+   "actor": "MEX:pan",
+   "share": 0.176,
+   "year": 2024,
+   "source": 0
+  },
+  {
+   "actor": "MEX:pri",
+   "share": 0.116,
+   "year": 2024,
+   "source": 0
+  },
+  {
+   "actor": "MEX:mc",
+   "share": 0.113,
+   "year": 2024,
+   "source": 0
+  }
+ ],
+ "actors": [
+  {
+   "id": "MEX:presidency",
+   "name": "Presidency and federal government",
+   "short": "Federal government",
+   "kind": "institution",
+   "base": "Elected by direct vote for a single six-year term; governs the whole federation",
+   "aim": "Continue the “Fourth Transformation”: social transfers, state energy firms and railways, and an intelligence-led fight against organised crime",
+   "status": "Held by Claudia Sheinbaum of Morena since October 2024. Polls put her approval near 80% in early 2025 and at 68% in November 2026.",
+   "since": 1824,
+   "weight": 9,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    58,
+    0,
+    75
+   ]
+  },
+  {
+   "id": "MEX:morena",
+   "name": "National Regeneration Movement (Morena)",
+   "short": "Morena",
+   "kind": "party",
+   "base": "Claims to speak for the poor and working majority; strongest in the southern states, weakest in Aguascalientes, Jalisco and Nuevo León",
+   "aim": "Keep the two-thirds majority in 2027 and the presidency in 2030",
+   "status": "Holds the presidency, both chambers and 23 of 32 governorships. Two polls of November 2026 gave it 40% and 44% for the Chamber, less than earlier in the year.",
+   "since": 2011,
+   "weight": 9,
+   "arms": 0,
+   "size": {
+    "value": 11629541,
+    "unit": "members registered with the INE",
+    "year": 2026,
+    "source": 16
+   },
+   "sources": [
+    16,
+    0,
+    7,
+    74
+   ]
+  },
+  {
+   "id": "MEX:greens",
+   "name": "Ecologist Green Party of Mexico (PVEM)",
+   "short": "Green Party (PVEM)",
+   "kind": "party",
+   "base": "A small national party with strongholds in a few states, allied to Morena",
+   "aim": "Keep its party-list seats, its public funding and its price as an ally",
+   "status": "Its votes make Morena’s two-thirds majority. Much of its caucus voted against the electoral reform in March 2026.",
+   "since": 1986,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 77,
+    "unit": "seats in the Chamber of Deputies won",
+    "year": 2024,
+    "source": 0
+   },
+   "sources": [
+    0,
+    3,
+    71
+   ]
+  },
+  {
+   "id": "MEX:labour",
+   "name": "Labour Party (PT)",
+   "short": "Labour Party (PT)",
+   "kind": "party",
+   "base": "A small left-wing party allied to Morena",
+   "aim": "Keep its party-list seats and push the alliance to the left",
+   "status": "Most of its deputies helped defeat the electoral reform of March 2026, and it later blocked holding a presidential recall vote alongside the 2027 elections.",
+   "since": 1990,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 51,
+    "unit": "seats in the Chamber of Deputies won",
+    "year": 2024,
+    "source": 0
+   },
+   "sources": [
+    0,
+    3,
+    4,
+    72
+   ]
+  },
+  {
+   "id": "MEX:pan",
+   "name": "National Action Party (PAN)",
+   "short": "PAN",
+   "kind": "party",
+   "base": "Conservative voters, business owners and practising Catholics, above all in the north and the Bajío",
+   "aim": "Stop Morena’s two-thirds majority and win back the presidency it held from 2000 to 2012",
+   "status": "Largest opposition party in the 2024 vote, with four governorships. It broke with the PRI in October 2025, then registered a joint ticket with it in December 2026 for 163 of the 300 districts. Two November polls put it at 15%.",
+   "since": 1939,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 72,
+    "unit": "seats in the Chamber of Deputies won",
+    "year": 2024,
+    "source": 0
+   },
+   "sources": [
+    17,
+    0,
+    7,
+    74,
+    61,
+    73
+   ]
+  },
+  {
+   "id": "MEX:pri",
+   "name": "Institutional Revolutionary Party (PRI)",
+   "short": "PRI",
+   "kind": "party",
+   "base": "What remains of the machine that governed from 1929 to 2000; local networks in several states",
+   "aim": "Survive as a national party and trade its votes for influence",
+   "status": "Two governorships and 35 deputies elected in 2024. Two polls of November 2026 gave it 10% and 15%; it will share candidates with the PAN in 163 districts.",
+   "since": 1929,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 35,
+    "unit": "seats in the Chamber of Deputies won",
+    "year": 2024,
+    "source": 0
+   },
+   "sources": [
+    18,
+    0,
+    7,
+    74,
+    73
+   ]
+  },
+  {
+   "id": "MEX:mc",
+   "name": "Citizens’ Movement (MC)",
+   "short": "Citizens’ Movement (MC)",
+   "kind": "party",
+   "base": "Urban and younger voters, with strongholds in Jalisco and Nuevo León",
+   "aim": "Become the alternative to Morena without an alliance with the PAN or the PRI",
+   "status": "Two governorships. Two polls of November 2026 gave it 6% and 13%, and it stays out of the PAN–PRI ticket.",
+   "since": 1999,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 27,
+    "unit": "seats in the Chamber of Deputies won",
+    "year": 2024,
+    "source": 0
+   },
+   "sources": [
+    19,
+    0,
+    7,
+    74,
+    61,
+    73
+   ]
+  },
+  {
+   "id": "MEX:somos",
+   "name": "Somos México",
+   "short": "Somos México",
+   "kind": "party",
+   "base": "Heir of the “pink tide” marches for the electoral institute; led by former electoral officials and former members of other parties",
+   "aim": "Defend the electoral authority and the separation of powers",
+   "status": "Registered by the INE on 25 June 2026. It must run alone in 2027, and polls give it about 1%, where 3% is needed to survive.",
+   "since": 2026,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    5,
+    7,
+    74,
+    61
+   ]
+  },
+  {
+   "id": "MEX:army",
+   "name": "Armed forces and National Guard",
+   "short": "Armed forces",
+   "kind": "army",
+   "base": "Conscripts and career soldiers from across the country, under the defence and navy ministries",
+   "aim": "Keep their budget, their autonomy and the public works entrusted to them",
+   "status": "Deployed in policing since 2006; the National Guard has been under military command by constitutional rule since 2024. The constitution ends the deployment in 2028, and the president announced a law for 2027 on who goes home. Two admirals are accused in a fuel-smuggling case.",
+   "since": null,
+   "weight": 8,
+   "arms": 5,
+   "size": {
+    "value": 387000,
+    "unit": "active personnel",
+    "year": 2023,
+    "source": 15
+   },
+   "sources": [
+    15,
+    13,
+    8,
+    38,
+    77
+   ]
+  },
+  {
+   "id": "MEX:ine",
+   "name": "National Electoral Institute (INE)",
+   "short": "INE",
+   "kind": "institution",
+   "base": "Runs federal elections, with roots in the independent authority created in 1990",
+   "aim": "Organise the 2027 elections, the largest in the country’s history, and keep its autonomy",
+   "status": "Its president resigned on 26 October 2026 amid an audit of contracts; the allegations have not been proven. Congress went into recess in December without starting the choice of a successor, and the dispute is before the electoral tribunal.",
+   "since": 1990,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    6,
+    3,
+    59
+   ]
+  },
+  {
+   "id": "MEX:court",
+   "name": "Supreme Court and elected judiciary",
+   "short": "Elected judiciary",
+   "kind": "institution",
+   "base": "Judges chosen by popular vote since 2025",
+   "aim": "Establish the authority of the new courts",
+   "status": "Elected in June 2025 with a turnout of about 13%. The new Supreme Court matches the names on voting guides handed out mainly by networks linked to the ruling party, a rights group found. The second round was moved from 2027 to 2028.",
+   "since": 2025,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    36,
+    37,
+    13
+   ]
+  },
+  {
+   "id": "MEX:cjng",
+   "name": "Jalisco New Generation Cartel (CJNG)",
+   "short": "Jalisco cartel (CJNG)",
+   "kind": "criminal group",
+   "base": "Based in Jalisco, with a presence in about two-thirds of the country",
+   "aim": "Control drug routes, extortion and fuel theft, and the local authorities who could prevent them",
+   "status": "The army killed its leader on 22 February 2026, and his stepson is reported to have taken over. Several commanders have been arrested since. It has not split into open war, and it still fights rivals in Michoacán and Baja California.",
+   "since": 2010,
+   "weight": 6,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    1,
+    27,
+    28,
+    60
+   ]
+  },
+  {
+   "id": "MEX:mayos",
+   "name": "Sinaloa cartel, Los Mayos faction",
+   "short": "Los Mayos",
+   "kind": "criminal group",
+   "base": "Followers of the Zambada family in Sinaloa, Durango, Sonora and Baja California",
+   "aim": "Take over the cartel’s territory and border crossings from the rival faction",
+   "status": "Has gained ground in Culiacán in the war that followed the arrest of its founder in July 2024; he was sentenced to life in the United States in July 2026. The head of an allied group was captured in November.",
+   "since": 2024,
+   "weight": 4,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    1,
+    27,
+    60,
+    63
+   ]
+  },
+  {
+   "id": "MEX:chapitos",
+   "name": "Sinaloa cartel, Los Chapitos faction",
+   "short": "Los Chapitos",
+   "kind": "criminal group",
+   "base": "Followers of the sons of Joaquín Guzmán in Sinaloa and along the northern border",
+   "aim": "Hold their share of the synthetic drug trade and survive the war with Los Mayos",
+   "status": "Lost ground in Culiacán and a local commander in July 2026. US prosecutors say it helped elect the governor of Sinaloa, whom they indicted in April 2026; he denies the charges and is on leave.",
+   "since": 2024,
+   "weight": 3,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    1,
+    11,
+    28,
+    70
+   ]
+  },
+  {
+   "id": "MEX:chihuahua",
+   "name": "State government of Chihuahua",
+   "short": "Chihuahua government",
+   "kind": "regional government",
+   "base": "Opposition-run government of the largest border state",
+   "aim": "Run its own security policy, including direct work with US agencies",
+   "status": "Two Americans reported to be CIA officers died in April 2026 returning from a drug-lab raid with state police. The federal government says it was not told, and so does the governor. Her former attorney general is held on a treason charge, which he denies.",
+   "since": null,
+   "weight": 3,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    9,
+    10,
+    67
+   ]
+  },
+  {
+   "id": "MEX:sombrero",
+   "name": "Hat movement of Uruapan (Movimiento del Sombrero)",
+   "short": "Hat movement (Uruapan)",
+   "kind": "movement",
+   "base": "Independent local politicians and supporters in Michoacán’s avocado country",
+   "aim": "Protect towns and growers from extortion, outside the national parties",
+   "status": "Its founder, the mayor of Uruapan, was shot dead on 1 November 2025; state prosecutors call it revenge by the Jalisco cartel. The state congress appointed his widow to finish the term, and the movement is choosing candidates for 2027.",
+   "since": 2024,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    30,
+    31,
+    29,
+    65,
+    81,
+    82
+   ]
+  },
+  {
+   "id": "MEX:ezln",
+   "name": "Zapatista Army of National Liberation (EZLN)",
+   "short": "EZLN",
+   "kind": "armed group",
+   "base": "Mostly Maya communities of Chiapas organised in autonomous governments",
+   "aim": "Self-government without the state, and land held in common",
+   "status": "The ceasefire of 1994 has mostly held. In December 2026 some 1,500 delegates went to Mexico City to meet families of the disappeared, after the movement reported growing harassment at home.",
+   "since": 1983,
+   "weight": 3,
+   "arms": 1,
+   "size": {
+    "value": 12,
+    "unit": "caracoles (regional centres of self-government)",
+    "year": 2026,
+    "source": 22
+   },
+   "sources": [
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "MEX:cnte",
+   "name": "National Coordinator of Education Workers (CNTE)",
+   "short": "CNTE teachers",
+   "kind": "union or business",
+   "base": "Dissident teachers, strongest in Oaxaca, Chiapas, Guerrero and Michoacán",
+   "aim": "Repeal the 2007 law that moved state employees to individual pension accounts",
+   "status": "Camped 19 days in the capital’s main square around the opening of the 2026 World Cup, then withdrew without a substantial agreement. In December the president promised its Oaxaca section a meeting in the new year.",
+   "since": 1979,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    24,
+    23,
+    84
+   ]
+  },
+  {
+   "id": "MEX:search",
+   "name": "Collectives searching for the disappeared",
+   "short": "Search collectives",
+   "kind": "community organisation",
+   "base": "Families, mostly mothers, who look for the missing themselves in many states",
+   "aim": "Find and identify the disappeared and hold those responsible to account",
+   "status": "The government counted 130,178 people missing since 2006 in March 2026; of 43,128 cases without any sign of life, only 3,869 had a criminal investigation. In April a UN committee called enforced disappearance systematic, without finding a federal policy; the government rejected the report.",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    26,
+    21,
+    62
+   ]
+  },
+  {
+   "id": "MEX:feminists",
+   "name": "Feminist collectives",
+   "short": "Feminist collectives",
+   "kind": "movement",
+   "base": "Networks of local groups that march in Mexico City and other cities against violence towards women",
+   "aim": "An end to the killing of women and to the impunity around it",
+   "status": "They called a national women’s strike in March 2020 and marched again in November 2026. The statistics institute counted 3,338 women murdered in 2025, about nine a day.",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    66,
+    83
+   ]
+  },
+  {
+   "id": "MEX:church",
+   "name": "Catholic bishops of Mexico",
+   "short": "Catholic bishops",
+   "kind": "religious body",
+   "base": "The Catholic Church, the faith of 77.8% of the population in the 2020 census",
+   "aim": "Pastoral work, mediation and influence on social law",
+   "status": "Without formal political power since the 1917 Constitution. A bishop mediated between the government and the EZLN in 1994; in November 2026 the bishops asked the INE for rules that give no one more of the Chamber than the voters did.",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    14,
+    34,
+    86
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "MEX:cartels-state",
+   "title": "Armed criminal organisations against the state",
+   "kind": "criminal",
+   "sides": [
+    {
+     "name": "Federal government and armed forces",
+     "actors": [
+      "MEX:presidency",
+      "MEX:army"
+     ]
+    },
+    {
+     "name": "Jalisco New Generation Cartel",
+     "actors": [
+      "MEX:cjng"
+     ]
+    },
+    {
+     "name": "Sinaloa cartel factions",
+     "actors": [
+      "MEX:mayos",
+      "MEX:chapitos"
+     ]
+    }
+   ],
+   "about": "Who holds real power over roads, ports, farms and town halls. Criminal groups extort, buy or kill local officials; the state answers with soldiers. The dispute runs inside the state too: the United States indicted the governor of Sinaloa in 2026, and federal authorities arrested 85 officials suspected of collusion by mid-June and 13 more, four mayors among them, in December. Murders have halved since 2024 by the government’s count, but remain well above their level of 2006.",
+   "regions": [
+    "Sinaloa",
+    "Michoacán",
+    "Jalisco",
+    "Guanajuato",
+    "Baja California",
+    "Morelos",
+    "Guerrero"
+   ],
+   "since": 2006,
+   "rung": 4,
+   "trend": "easing",
+   "backers": [
+    {
+     "who": "United States government",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Intelligence for operations, including the one that killed the Jalisco cartel’s leader, and the designation of cartels as terrorist organisations",
+     "source": 1
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2006,
+     "what": "The president sent the army against the cartels and promised that the deployment would be temporary",
+     "source": 12
+    },
+    {
+     "year": 2019,
+     "what": "Gunmen took over Culiacán and the government released a captured cartel leader the same night",
+     "source": 35
+    },
+    {
+     "year": 2024,
+     "what": "Thirty-seven candidates for office had been killed by May, before the general election",
+     "source": 0
+    },
+    {
+     "year": 2026,
+     "what": "The army killed the head of the Jalisco cartel; its members answered with 252 roadblocks in twenty states and killed 25 members of the National Guard",
+     "source": 69
+    }
+   ],
+   "triggers": [
+    "The capture or death of another leader",
+    "Threats against candidates, and killings, before the June 2027 elections",
+    "A US strike on Mexican soil",
+    "Proof of protection at the top of a party or a ministry"
+   ],
+   "restraints": [
+    "Criminal groups seek profit and protection, not the presidency",
+    "Homicides fell by half between September 2024 and November 2026, by the government’s count",
+    "A large army that has stayed loyal"
+   ],
+   "settlement": "Prosecutors and local police able to protect a mayor, a grower or a witness, so that soldiers are no longer the first resort.",
+   "rupture": "Several states where armed groups name the authorities, collect taxes and fight the army openly with drones and mines.",
+   "share": 0.56,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.15,
+      "campaign": 0.15,
+      "repress": 0.25,
+      "fight": 0.45
+     },
+     "high": {
+      "bargain": 0.05,
+      "repress": 0.25,
+      "arm": 0.1,
+      "fight": 0.6
+     },
+     "because": "It sought fewer clashes after 2018, then returned to raids: clashes with armed groups rose 26% in 2025."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.35,
+      "arm": 0.25,
+      "fight": 0.3,
+      "split": 0.1
+     },
+     "high": {
+      "fight": 0.45,
+      "arm": 0.25,
+      "split": 0.2,
+      "bargain": 0.1
+     },
+     "because": "It lowers its profile where it dominates and answers blows to its leaders with roadblocks, arson, drones and mines."
+    },
+    {
+     "side": 2,
+     "low": {
+      "bargain": 0.35,
+      "arm": 0.2,
+      "fight": 0.3,
+      "split": 0.15
+     },
+     "high": {
+      "fight": 0.45,
+      "arm": 0.2,
+      "split": 0.25,
+      "bargain": 0.1
+     },
+     "because": "It bought protection for decades, took over Culiacán in 2019 to free a leader, and broke in two after the arrest of July 2024."
+    }
+   ],
+   "sources": [
+    1,
+    2,
+    11,
+    12,
+    27,
+    60,
+    69
+   ]
+  },
+  {
+   "id": "MEX:sinaloa-war",
+   "title": "The war of succession between cartels",
+   "kind": "criminal",
+   "sides": [
+    {
+     "name": "Los Mayos",
+     "actors": [
+      "MEX:mayos"
+     ]
+    },
+    {
+     "name": "Los Chapitos and the Jalisco cartel",
+     "actors": [
+      "MEX:chapitos",
+      "MEX:cjng"
+     ]
+    }
+   ],
+   "about": "The arrest of the Sinaloa cartel’s founder in the United States in July 2024 set its two halves against each other. The fighting spread from Culiacán to Durango, Sonora and both Baja Californias. The Jalisco cartel is reported to side with Los Chapitos, in local deals rather than a merger; more than 4,000 people are dead or missing.",
+   "regions": [
+    "Sinaloa",
+    "Durango",
+    "Sonora",
+    "Baja California",
+    "Baja California Sur",
+    "Nayarit"
+   ],
+   "since": 2024,
+   "rung": 4,
+   "trend": "easing",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2024,
+     "what": "Violent events in Sinaloa rose from 116 in the third quarter to 330 in the fourth",
+     "source": 1
+    },
+    {
+     "year": 2010,
+     "what": "The Jalisco cartel was born from the break-up of a branch of the Sinaloa cartel",
+     "source": 28
+    }
+   ],
+   "triggers": [
+    "The fall of the last Chapitos leaders",
+    "A struggle for command inside the Jalisco cartel",
+    "New smuggling routes or a new drug"
+   ],
+   "restraints": [
+    "More than 13,000 federal personnel in Sinaloa",
+    "Los Mayos’ advantage in Culiacán",
+    "The cost of open war to business on both sides"
+   ],
+   "settlement": "No treaty is possible between illegal groups; the war ends when one side wins, both are dismantled or their markets shrink.",
+   "rupture": "The Jalisco cartel breaks up as Sinaloa’s did, and a dozen heirs fight over ports, border crossings and extortion.",
+   "share": 0.2,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "fight": 0.45,
+      "arm": 0.2,
+      "bargain": 0.25,
+      "split": 0.1
+     },
+     "high": {
+      "fight": 0.6,
+      "arm": 0.2,
+      "bargain": 0.05,
+      "split": 0.15
+     },
+     "because": "It has pressed its advantage since September 2024 and moved the front south to Mazatlán and Escuinapa."
+    },
+    {
+     "side": 1,
+     "low": {
+      "fight": 0.35,
+      "arm": 0.2,
+      "bargain": 0.3,
+      "split": 0.15
+     },
+     "high": {
+      "fight": 0.5,
+      "arm": 0.2,
+      "bargain": 0.05,
+      "split": 0.25
+     },
+     "because": "Los Chapitos looked for outside allies when they lost ground; Jalisco has not split since its leader’s death."
+    }
+   ],
+   "sources": [
+    1,
+    28,
+    27,
+    63
+   ]
+  },
+  {
+   "id": "MEX:one-party",
+   "title": "A dominant party and the checks on its power",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Morena, its allies and the presidency",
+     "actors": [
+      "MEX:morena",
+      "MEX:presidency",
+      "MEX:greens",
+      "MEX:labour"
+     ]
+    },
+    {
+     "name": "Opposition parties",
+     "actors": [
+      "MEX:pan",
+      "MEX:pri",
+      "MEX:mc",
+      "MEX:somos"
+     ]
+    }
+   ],
+   "about": "With 57% of the list vote, Morena and its allies took 73% of the Chamber in 2024 and have since rewritten the constitution, including the election of judges. The opposition sees a return to one-party rule; Morena says that voters, not judges and party lists, should decide. The institute that will referee the elections of June 2027 has had no permanent president since October 2026, and the delay in naming the next is before the electoral tribunal.",
+   "regions": [
+    "Mexico City",
+    "Jalisco",
+    "Nuevo León",
+    "Chihuahua",
+    "Whole country"
+   ],
+   "since": 2018,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1968,
+     "what": "The government cracked down on weeks of student protest before the Olympic Games, ending in the Tlatelolco massacre",
+     "source": 14
+    },
+    {
+     "year": 2000,
+     "what": "The PRI lost the presidency after 71 years without interruption",
+     "source": 18
+    },
+    {
+     "year": 2025,
+     "what": "A march called in the name of Generation Z and backed by opposition parties ended with 120 injured, 100 of them police",
+     "source": 29
+    }
+   ],
+   "triggers": [
+    "An election annulled for “foreign interference”, a ground added in 2026",
+    "A new attempt to abolish party-list seats after the 2027 vote",
+    "A narrow result in a border state",
+    "A captured or paralysed electoral institute"
+   ],
+   "restraints": [
+    "Morena’s own allies voted down its electoral reform in March 2026",
+    "Competitive elections and peaceful handovers since 2000",
+    "A ban on presidential re-election",
+    "An opposition that governs eight states"
+   ],
+   "settlement": "An electoral reform voted by government and opposition together, with a referee both accept.",
+   "rupture": "A contested annulment or a manipulated count in 2027 or 2030, months of occupation of the capital, and governors who refuse to recognise the result.",
+   "share": 0.08,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.3,
+      "protest": 0.1,
+      "repress": 0.05,
+      "split": 0.05
+     },
+     "high": {
+      "campaign": 0.4,
+      "repress": 0.2,
+      "protest": 0.2,
+      "bargain": 0.1,
+      "split": 0.1
+     },
+     "because": "It fills squares, changes the constitution when it has the votes and gives way when its allies refuse; it does not ban its rivals."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.65,
+      "bargain": 0.2,
+      "protest": 0.1,
+      "split": 0.05
+     },
+     "high": {
+      "protest": 0.45,
+      "campaign": 0.35,
+      "bargain": 0.1,
+      "split": 0.1
+     },
+     "because": "It brought hundreds of thousands into the streets for the INE in 2022, went to the electoral tribunal over seats and the INE in 2026, and otherwise competes in elections, often divided."
+    }
+   ],
+   "sources": [
+    0,
+    3,
+    4,
+    6,
+    5,
+    29,
+    59,
+    76,
+    73,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "MEX:chiapas-land",
+   "title": "Zapatista self-government and land in Chiapas",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "EZLN and its autonomous communities",
+     "actors": [
+      "MEX:ezln"
+     ]
+    },
+    {
+     "name": "Federal government and armed forces",
+     "actors": [
+      "MEX:presidency",
+      "MEX:army"
+     ]
+    }
+   ],
+   "about": "The accords signed at San Andrés in 1996 promised Indigenous autonomy; the Zapatistas consider them broken and govern themselves on land taken in 1994. In late 2026 they denounced threats, fines and cattle driven onto that land, and accused the National Guard and local police of backing a motorway across it. The government says it respects their rights. Criminal violence in the state makes everything worse.",
+   "regions": [
+    "Chiapas",
+    "Selva Lacandona",
+    "Los Altos"
+   ],
+   "since": 1994,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1994,
+     "what": "The Zapatista uprising lasted less than two weeks before a ceasefire",
+     "source": 34
+    },
+    {
+     "year": 1996,
+     "what": "Government and EZLN signed the San Andrés accords on autonomy",
+     "source": 34
+    },
+    {
+     "year": 1997,
+     "what": "An anti-Zapatista militia with ties to the government killed 45 people in the village of Acteal",
+     "source": 34
+    },
+    {
+     "year": 2023,
+     "what": "The EZLN dissolved its autonomous municipalities, citing growing violence, and rebuilt them as thousands of local governments",
+     "source": 20
+    }
+   ],
+   "triggers": [
+    "The San Cristóbal–Palenque motorway reaching autonomous land",
+    "The killing or eviction of Zapatista families",
+    "An Indigenous rights law passed without the communities’ consent"
+   ],
+   "restraints": [
+    "A ceasefire that has mostly held for more than thirty years",
+    "National and foreign attention",
+    "The EZLN’s own choice of civil protest",
+    "Church and human-rights mediators"
+   ],
+   "settlement": "A law on autonomy that recognises the communities’ land and governments, drafted with them.",
+   "rupture": "An armed eviction that ends the ceasefire and draws in criminal gunmen and local armed groups.",
+   "share": 0.06,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.5,
+      "protest": 0.35,
+      "bargain": 0.1,
+      "arm": 0.05
+     },
+     "high": {
+      "protest": 0.6,
+      "campaign": 0.2,
+      "arm": 0.15,
+      "fight": 0.05
+     },
+     "because": "It has answered every crisis since 1994 with marches, meetings and communiqués, and warned in 2026 that it would answer provocation with mobilisation."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.45,
+      "campaign": 0.35,
+      "repress": 0.2
+     },
+     "high": {
+      "repress": 0.55,
+      "bargain": 0.35,
+      "fight": 0.1
+     },
+     "because": "Governments have talked, promised laws and sent troops, as in February 1995, but have not resumed the war."
+    }
+   ],
+   "sources": [
+    34,
+    20,
+    22,
+    54,
+    85
+   ]
+  },
+  {
+   "id": "MEX:teachers",
+   "title": "Dissident teachers against the pension law",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "CNTE teachers’ union",
+     "actors": [
+      "MEX:cnte"
+     ]
+    },
+    {
+     "name": "Federal government",
+     "actors": [
+      "MEX:presidency"
+     ]
+    }
+   ],
+   "about": "The 2007 law put state employees on individual pension accounts. The CNTE wants the old collective system back, and weeks of talks in 2026 brought no repeal. Strikes, blocked roads and camps on the capital’s main square return whenever talks stall.",
+   "regions": [
+    "Oaxaca",
+    "Chiapas",
+    "Guerrero",
+    "Michoacán",
+    "Mexico City"
+   ],
+   "since": 2007,
+   "rung": 2,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2006,
+     "what": "A teachers’ strike in Oaxaca became a conflict of more than seven months, in which the city was occupied and at least seventeen people died",
+     "source": 25
+    },
+    {
+     "year": 2013,
+     "what": "The union blocked avenues and the way to the capital’s airport against an education reform",
+     "source": 24
+    },
+    {
+     "year": 2026,
+     "what": "Nineteen days of camp in the Zócalo as the World Cup opened",
+     "source": 23
+    }
+   ],
+   "triggers": [
+    "A pension reform that raises the retirement age",
+    "Police clearing a camp by force",
+    "A budget cut in the poorest states"
+   ],
+   "restraints": [
+    "Annual pay talks",
+    "A government that wants the teachers’ vote",
+    "The need to finish the school year"
+   ],
+   "settlement": "A guaranteed minimum pension for teachers hired after 2007, phased in over several budgets.",
+   "rupture": "A deadly eviction that turns a strike into the occupation of a state capital, as in Oaxaca in 2006.",
+   "share": 0.03,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "protest": 0.6,
+      "bargain": 0.3,
+      "campaign": 0.1
+     },
+     "high": {
+      "protest": 0.8,
+      "bargain": 0.15,
+      "campaign": 0.05
+     },
+     "because": "It occupied Oaxaca in 2006, blocked the way to the capital’s airport in 2013 and camped through the opening of the World Cup in 2026, then went home to reorganise."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.75,
+      "campaign": 0.2,
+      "repress": 0.05
+     },
+     "high": {
+      "bargain": 0.65,
+      "repress": 0.25,
+      "settle": 0.1
+     },
+     "because": "It negotiated for weeks in 2026 without conceding repeal; in Oaxaca in 2006 a police attack on the strikers turned the dispute into a revolt."
+    }
+   ],
+   "sources": [
+    23,
+    24,
+    25,
+    84
+   ]
+  },
+  {
+   "id": "MEX:washington",
+   "title": "Who may call in the Americans",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "Federal government and Morena",
+     "actors": [
+      "MEX:presidency",
+      "MEX:morena"
+     ]
+    },
+    {
+     "name": "Opposition-run Chihuahua and the PAN",
+     "actors": [
+      "MEX:chihuahua",
+      "MEX:pan"
+     ]
+    }
+   ],
+   "about": "Washington calls the cartels terrorists, threatens to strike them in Mexico and has indicted a governor of the ruling party. The federal government answers that no foreign agent may operate in the field without its leave. In Chihuahua, Americans reported to be CIA officers joined a police raid without that leave. The ruling party calls it a breach of sovereignty; the PAN calls the campaign against its governor political persecution, and she says the agents’ presence was hidden from her too.",
+   "regions": [
+    "Chihuahua",
+    "Baja California",
+    "Tamaulipas",
+    "Sinaloa",
+    "Mexico City"
+   ],
+   "since": 2025,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "United States government",
+     "iso3": "USA",
+     "side": 1,
+     "how": "Officers reported to be from the CIA joined a state operation against a drug laboratory",
+     "source": 67
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1848,
+     "what": "The United States annexed more than half of Mexico’s territory",
+     "source": 8
+    },
+    {
+     "year": 2020,
+     "what": "Mexico curbed US agents on its soil by law after Washington arrested a former defence minister, whom it then returned",
+     "source": 8
+    },
+    {
+     "year": 2026,
+     "what": "Two Americans reported to be CIA officers died after a raid with Chihuahua’s police; the state’s former attorney general was charged with treason",
+     "source": 67
+    }
+   ],
+   "triggers": [
+    "A US strike without consent",
+    "A new indictment of a ruling-party figure during a campaign",
+    "The annulment of a border-state election for foreign interference"
+   ],
+   "restraints": [
+    "Most Mexicans polled oppose the use of US forces, though the share in favour rose from 19% to 40% during 2026",
+    "Trade that neither side can afford to lose, and US pipelines that cover three-quarters of Mexico’s gas demand",
+    "Only fringe politicians of the opposition welcome US military action",
+    "Courts and Congress to settle powers between state and federation"
+   ],
+   "settlement": "A public treaty on security that says which agents may work where, and who must be told.",
+   "rupture": "A strike that splits the country between those who wanted it and those who call them traitors, with a border state under federal intervention.",
+   "share": 0.04,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.35,
+      "repress": 0.05
+     },
+     "high": {
+      "campaign": 0.45,
+      "bargain": 0.25,
+      "repress": 0.2,
+      "protest": 0.1
+     },
+     "because": "It has handed 92 prisoners to Washington while refusing its troops, and answered the Chihuahua affair with summonses and a treason charge."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.6,
+      "bargain": 0.4
+     },
+     "high": {
+      "campaign": 0.5,
+      "bargain": 0.25,
+      "protest": 0.25
+     },
+     "because": "The state worked with US agents without federal leave and then prosecuted its own former attorney general; the PAN fights its battles in rallies, elections and Congress."
+    }
+   ],
+   "sources": [
+    9,
+    10,
+    11,
+    8,
+    4,
+    44,
+    67,
+    75,
+    79
+   ]
+  },
+  {
+   "id": "MEX:victims",
+   "title": "Families of the dead and missing, and the state asked to protect them",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Search collectives, feminist collectives and the Hat movement",
+     "actors": [
+      "MEX:search",
+      "MEX:feminists",
+      "MEX:sombrero"
+     ]
+    },
+    {
+     "name": "Federal government and armed forces",
+     "actors": [
+      "MEX:presidency",
+      "MEX:army"
+     ]
+    }
+   ],
+   "about": "More than 130,000 people are missing and about nine women are murdered a day. Families dig for the missing themselves and say that the state neither searches nor punishes, and sometimes takes part. The government rejects the finding that its agents do so systematically, and answers that murders are falling and that a third of the missing show signs of life in its records.",
+   "regions": [
+    "Jalisco",
+    "Sinaloa",
+    "Michoacán",
+    "Guerrero",
+    "Mexico City"
+   ],
+   "since": 2006,
+   "rung": 2,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2014,
+     "what": "The abduction of 43 student teachers in Guerrero brought mass demonstrations across the country",
+     "source": 27
+    },
+    {
+     "year": 2020,
+     "what": "Women held a national strike against violence towards them",
+     "source": 66
+    },
+    {
+     "year": 2025,
+     "what": "Families searching a ranch in Jalisco found a crematorium and two hundred pairs of shoes",
+     "source": 62
+    },
+    {
+     "year": 2025,
+     "what": "The murder of the mayor of Uruapan brought days of protest in Michoacán and marches in many states",
+     "source": 68
+    }
+   ],
+   "triggers": [
+    "The discovery of a large clandestine grave near a barracks or a police post",
+    "The killing of a well-known searcher or mayor",
+    "A cut in the official count of the missing that families do not accept"
+   ],
+   "restraints": [
+    "A government that still receives the families and changes the law",
+    "Movements that are local, unarmed and wary of parties",
+    "International bodies that keep the files open"
+   ],
+   "settlement": "A national search and forensic service that families trust, with prosecutions that reach officials.",
+   "rupture": "Proof that officials hid a mass killing, and months of marches that no party can lead or stop.",
+   "share": 0.03,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.45,
+      "protest": 0.35,
+      "bargain": 0.2
+     },
+     "high": {
+      "protest": 0.7,
+      "campaign": 0.2,
+      "bargain": 0.1
+     },
+     "because": "They search, march and lobby Congress; after the murders of 2014 and 2025 they filled squares, and a small minority attacked public buildings."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.55,
+      "campaign": 0.4,
+      "repress": 0.05
+     },
+     "high": {
+      "bargain": 0.45,
+      "campaign": 0.35,
+      "repress": 0.15,
+      "settle": 0.05
+     },
+     "because": "It receives families, changes laws and disputes the figures of international bodies; police used tear gas when marchers broke the palace fences in 2025."
+    }
+   ],
+   "sources": [
+    26,
+    27,
+    29,
+    62,
+    66,
+    83,
+    68
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "USA",
+   "fighter": "MEX:cjng",
+   "about": "Tariffs, drugs, migration and the threat of strikes against cartels on Mexican soil; intelligence cooperation continues at the same time",
+   "rung": 1,
+   "trend": "rising",
+   "source": 8
+  },
+  {
+   "iso3": "ECU",
+   "about": "Relations broken since Ecuadorian police raided the Mexican embassy in Quito in April 2024 to seize a former vice-president; Mexico took the case to the International Court of Justice",
+   "rung": 1,
+   "trend": "steady",
+   "source": 55
+  },
+  {
+   "iso3": "ESP",
+   "about": "The demand, made by letter in 2019, that the Spanish crown apologise for the conquest. The king spoke of “much abuse” in 2026 and was received in Mexico City, without a formal apology",
+   "rung": 0,
+   "trend": "easing",
+   "source": 57
+  },
+  {
+   "iso3": "GTM",
+   "about": "A long, poorly guarded border crossed by thousands of migrants; the two states cooperate against trafficking and organised crime",
+   "rung": 0,
+   "trend": "steady",
+   "source": 56
+  },
+  {
+   "iso3": "PER",
+   "about": "Peru broke relations in November 2025 after Mexico sheltered a former prime minister in its Lima embassy; they were restored in August 2026 and the two presidents have since met",
+   "rung": 0,
+   "trend": "easing",
+   "source": 64
+  }
+ ],
+ "tilt": {
+  "civilWar": 1.1,
+  "coup": 0.5,
+  "autocracy": 1.25,
+  "growth": 0.85,
+  "because": "Armed groups are stronger than in most countries at this income, but they seek markets rather than the government, which keeps the risk of civil war close to average. No president has been overthrown since 1920, though rival generals tried. A two-thirds majority, elected judges and a shaken electoral authority raise the risk of autocracy; allies who vote no and regular elections limit it. Growth was 0.5% in 2025, with an uncertain trade treaty and debt near 62% of GDP."
+ },
+ "economy": {
+  "engines": [
+   "Manufacturing exports to the United States, from cars to electronics",
+   "Remittances from Mexicans in the United States",
+   "Tourism on both coasts",
+   "Avocados, vegetables and other farm exports"
+  ],
+  "weakSpots": [
+   "A US market that takes most exports and a treaty under yearly review",
+   "Three-quarters of natural gas demand met by imports from the United States",
+   "Pemex’s debts, carried by the treasury",
+   "Extortion and weak courts",
+   "Public debt of about 62% of GDP and still rising"
+  ]
+ },
+ "threads": [
+  {
+   "id": "MEX:trade-treaty",
+   "title": "The trade treaty gets its sixteen years",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "Mexico, the United States and Canada extended their trade treaty for sixteen years",
+   "aside": "The annual review had been designed to concentrate minds, and had by then concentrated several of them into early retirement.",
+   "earliest": 2027,
+   "latest": 2036,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "In July 2026 Mexico and Canada agreed to extend the USMCA for sixteen years and the United States declined, then put a 10% tariff on Mexico. The treaty stays in force under yearly review, and a deal on tariffs was said to be close in December.",
+   "sources": [
+    33,
+    60,
+    78
+   ]
+  },
+  {
+   "id": "MEX:last-glacier",
+   "title": "The last glacier melts",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Scientists declared the last glacier on the Pico de Orizaba dead",
+   "aside": "The mountain remained white on the postcards, which were reprinted for decades.",
+   "earliest": 2027,
+   "latest": 2038,
+   "chance": 0.85,
+   "needs": [],
+   "stops": [],
+   "today": "A glaciologist at the national university said in 2025 that the last glaciers could vanish within about five years and that saving them was no longer viable.",
+   "sources": [
+    39
+   ]
+  },
+  {
+   "id": "MEX:jalisco-split",
+   "title": "The Jalisco cartel breaks apart",
+   "kind": "conflict",
+   "tone": "bad",
+   "headline": "The Jalisco cartel split into rival armies and fighting reached a dozen states",
+   "aside": "Each arrest had been counted as a victory, and nobody had been asked to add them up.",
+   "earliest": 2027,
+   "latest": 2038,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "settlement"
+   ],
+   "today": "The army killed the cartel’s leader in February 2026 and several commanders were arrested later in the year. By August there had been no war of succession like the one in Sinaloa.",
+   "sources": [
+    1,
+    60
+   ]
+  },
+  {
+   "id": "MEX:us-strike",
+   "title": "An American strike without consent",
+   "kind": "conflict",
+   "tone": "bad",
+   "headline": "American forces struck a cartel camp on Mexican soil without Mexico’s consent",
+   "aside": "The two governments never agreed on the number of dead, and in time stopped discussing it.",
+   "earliest": 2027,
+   "latest": 2037,
+   "chance": 0.13,
+   "needs": [],
+   "stops": [],
+   "today": "Washington threatened land strikes in early 2026, and none is known by late December. CNN reported a CIA role in killings inside Mexico; both the agency and the Mexican government denied it. In a November poll 58% opposed the use of US forces and 40% backed it.",
+   "sources": [
+    8,
+    67,
+    75
+   ]
+  },
+  {
+   "id": "MEX:dry-taps",
+   "title": "Mexico City runs short of water",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Mexico City rationed water in most of its boroughs for months",
+   "aside": "The city had spent centuries draining its lake and now applied for a loan to find another.",
+   "earliest": 2028,
+   "latest": 2040,
+   "chance": 0.28,
+   "needs": [],
+   "stops": [
+    "rich"
+   ],
+   "today": "The capital’s region of about 20 million people is built over the aquifer it pumps. Some districts sink by more than a centimetre a month, breaking water mains as they go.",
+   "sources": [
+    40
+   ]
+  },
+  {
+   "id": "MEX:morena-out",
+   "title": "Morena loses the presidency",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Morena lost the presidency for the first time",
+   "aside": "The outgoing party demanded a recount vote by vote, a slogan its founders had once shouted from the other side of the fence.",
+   "earliest": 2027,
+   "latest": 2100,
+   "chance": 0.6,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "autocracy"
+   ],
+   "today": "Morena won 2024 with about 61% of the presidential vote. Two polls in November 2026 put it at least 25 points ahead of any other party for the Chamber; the PAN and the PRI have agreed to share candidates in 163 districts.",
+   "sources": [
+    0,
+    7,
+    74,
+    73
+   ],
+   "power": {
+    "from": [
+     "MEX:morena"
+    ]
+   }
+  },
+  {
+   "id": "MEX:pri-gone",
+   "title": "The PRI is struck off the register",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The PRI fell below three per cent and lost its registration",
+   "aside": "It had governed for seventy-one years without a break and disappeared in one long night of counting.",
+   "earliest": 2030,
+   "latest": 2042,
+   "chance": 0.2,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "The party that ruled from 1929 to 2000 won 11.6% of the list vote and 35 of 500 deputies in 2024. That year the PRD, its former ally on the ballot, fell below 3% and lost its registration.",
+   "sources": [
+    18,
+    0,
+    61
+   ]
+  },
+  {
+   "id": "MEX:vaquita-gone",
+   "title": "The last vaquita",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "The vaquita was declared extinct in the upper Gulf of California",
+   "aside": "The listening buoys were left in the water for another three years, in case.",
+   "earliest": 2028,
+   "latest": 2046,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [],
+   "today": "Monitoring in 2025 identified seven to ten of the world’s smallest porpoises, and new calves. The navy sinks concrete blocks with hooks to keep gillnets out of their last refuge.",
+   "sources": [
+    43
+   ]
+  },
+  {
+   "id": "MEX:quarter-final",
+   "title": "A World Cup quarter-final away from home",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Mexico reached the quarter-finals of a World Cup it was not hosting",
+   "aside": "For decades the country had longed for a fifth match; when it came, in 2026, it turned out to have been longing for a sixth.",
+   "earliest": 2030,
+   "latest": 2054,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "football World Cup",
+   "today": "Mexico has reached the quarter-finals only as host, in 1970 and 1986. In 2026, at home again, it won four matches and then lost 3–2 to England in the round of 16.",
+   "sources": [
+    41,
+    42
+   ]
+  },
+  {
+   "id": "MEX:named-dead",
+   "title": "The disappeared are given names",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The forensic service returned the names of fifty thousand of the disappeared to their families",
+   "aside": "The mothers’ collectives had begun the list by hand, and the state finished it with their notebooks.",
+   "earliest": 2030,
+   "latest": 2058,
+   "chance": 0.2,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "In March 2026 the government counted 130,178 people missing since 2006. More than a third of the files lack the basic data needed to search.",
+   "sources": [
+    26,
+    62
+   ]
+  },
+  {
+   "id": "MEX:judges-appointed",
+   "title": "Judges are no longer elected",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Mexico stopped electing its judges by popular vote",
+   "aside": "Turnout to choose the judges had been thirteen per cent; turnout in Congress to stop choosing them was perfect.",
+   "earliest": 2032,
+   "latest": 2060,
+   "chance": 0.35,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "About 13% voted in the first judicial election in June 2025, and over a fifth of the ballots were blank or spoiled. The second was postponed from 2027 to 2028.",
+   "sources": [
+    36,
+    37
+   ]
+  },
+  {
+   "id": "MEX:san-andres",
+   "title": "An autonomy law the Zapatistas accept",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Congress passed an Indigenous autonomy law that the Zapatistas accepted",
+   "aside": "The accords had been signed in 1996; the ministry described the interval as consultation.",
+   "earliest": 2030,
+   "latest": 2062,
+   "chance": 0.18,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "autocracy"
+   ],
+   "today": "A 2024 reform recognised Indigenous peoples as subjects of public law. The general law it required by March 2025 went to consultation only in mid-2026.",
+   "sources": [
+    54,
+    34
+   ]
+  },
+  {
+   "id": "MEX:isthmus-railway",
+   "title": "The Isthmus railway earns its keep",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The railway across the Isthmus of Tehuantepec carried a million containers in a year",
+   "aside": "Cortés had raised the idea with his emperor in the sixteenth century, and the file had been moving ever since.",
+   "earliest": 2036,
+   "latest": 2064,
+   "chance": 0.1,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "slump"
+   ],
+   "today": "The corridor between the two oceans moved 1.1 million tonnes in 2024 and 2025 together, for 13 clients. A derailment killed 14 people in December 2025.",
+   "sources": [
+    46,
+    47
+   ]
+  },
+  {
+   "id": "MEX:last-tanker",
+   "title": "Pemex stops exporting oil",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "Pemex loaded its last cargo of crude for export",
+   "aside": "The anniversary of the 1938 nationalisation stayed in the calendar, and the company’s debt stayed somewhat longer.",
+   "earliest": 2036,
+   "latest": 2066,
+   "chance": 0.6,
+   "needs": [
+    "oilDecline"
+   ],
+   "stops": [],
+   "today": "The state company lives on treasury support, with 14 billion dollars set aside for its debts in 2026, and hopes to lift output to 1.8 million barrels a day.",
+   "sources": [
+    45,
+    32
+   ]
+  },
+  {
+   "id": "MEX:safer-than-us",
+   "title": "Fewer murders than the United States",
+   "kind": "society",
+   "tone": "good",
+   "headline": "Mexico recorded a lower murder rate than the United States",
+   "aside": "Both governments claimed the credit, their first shared policy in years.",
+   "earliest": 2038,
+   "latest": 2072,
+   "chance": 0.2,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "autocracy"
+   ],
+   "today": "The government counted 42.2 murders a day in November 2026, half the figure of September 2024. Analysts warn that disappearances hide part of the killing.",
+   "sources": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "MEX:barracks",
+   "title": "Soldiers leave the streets",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "The armed forces handed policing back to civilians",
+   "aside": "The deployment had been announced as temporary in 2006, a description the ministry said remained accurate.",
+   "earliest": 2034,
+   "latest": 2064,
+   "chance": 0.25,
+   "needs": [
+    "peace",
+    "democracy"
+   ],
+   "stops": [
+    "war",
+    "coup"
+   ],
+   "today": "Soldiers were sent against the cartels in December 2006. The constitution lets them stay until 2028, and in December 2026 the president announced a law on their return, with exceptions. The National Guard that would replace them is itself under military command.",
+   "sources": [
+    12,
+    13,
+    77
+   ]
+  },
+  {
+   "id": "MEX:more-old",
+   "title": "More pensioners than children",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "Mexicans over 65 outnumbered children under 15",
+   "aside": "The ministry turned the surplus primary schools into day centres and kept the small chairs for a year before anyone complained.",
+   "earliest": 2038,
+   "latest": 2062,
+   "chance": 0.85,
+   "needs": [],
+   "stops": [],
+   "levels": [
+    {
+     "of": "elders",
+     "over": 1,
+     "first": true
+    }
+   ],
+   "today": "The fertility rate fell from 1.9 children per woman in 2019 to 1.2 in 2024. The median age rose from 29 to 32 in five years, and one person in ten is 65 or older.",
+   "sources": [
+    51,
+    80
+   ]
+  },
+  {
+   "id": "MEX:headdress",
+   "title": "Moctezuma’s headdress comes home",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "The feather headdress attributed to Moctezuma returned from Vienna",
+   "aside": "Experts had ruled it too fragile to travel; it arrived in better condition than the delegation.",
+   "earliest": 2040,
+   "latest": 2085,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The headdress is kept in Vienna’s world museum. Austrian and Mexican studies found that the vibration of a journey could harm it, and Mexico asked for it again in 2020.",
+   "sources": [
+    48
+   ]
+  },
+  {
+   "id": "MEX:oath",
+   "title": "An oath in an Indigenous language",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "A president took the oath of office in an Indigenous language",
+   "aside": "The teleprompter had been tested only in Spanish, so the line everyone remembers was improvised.",
+   "earliest": 2048,
+   "latest": 2086,
+   "chance": 0.35,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [],
+   "today": "The state recognises 68 Indigenous languages beside Spanish. About 6% of the population speaks one, and most are endangered.",
+   "sources": [
+    49,
+    14
+   ]
+  },
+  {
+   "id": "MEX:re-election",
+   "title": "The end of “no re-election”",
+   "kind": "politics",
+   "tone": "bad",
+   "headline": "Mexico allowed its president to stand for a second term",
+   "aside": "“No re-election” stayed at the foot of official letters until the stationery ran out.",
+   "earliest": 2036,
+   "latest": 2088,
+   "chance": 0.3,
+   "needs": [
+    "autocracy"
+   ],
+   "stops": [
+    "democracy"
+   ],
+   "today": "The revolution of 1910 began against a president who would not leave. In 2025 the ban was tightened: from 2030 no office-holder may be re-elected at once.",
+   "sources": [
+    14,
+    58
+   ]
+  },
+  {
+   "id": "MEX:popocatepetl",
+   "title": "Popocatépetl’s great eruption",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "Popocatépetl erupted on a scale not seen in twelve centuries",
+   "aside": "The evacuation routes had been signposted for so long that most drivers knew them by heart.",
+   "earliest": 2030,
+   "latest": 2100,
+   "chance": 0.05,
+   "needs": [],
+   "stops": [],
+   "today": "The volcano between Mexico City and Puebla has been active since 1994. It has had three great eruptions in about 3,000 years, the last in the ninth century.",
+   "sources": [
+    50
+   ]
+  },
+  {
+   "id": "MEX:country-of-arrival",
+   "title": "A country people move to",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "One resident of Mexico in ten was born abroad",
+   "aside": "The consulates in Texas, once the busiest anywhere, began to close for lunch.",
+   "earliest": 2068,
+   "latest": 2100,
+   "chance": 0.12,
+   "needs": [
+    "rich"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Almost 1.2 million residents of Mexico in 2025 were born abroad, fewer than one in a hundred, and 57% of them in the United States.",
+   "sources": [
+    80
+   ]
+  },
+  {
+   "id": "MEX:maize-uphill",
+   "title": "Highland maize fails",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Farmers across the central highlands gave up native maize",
+   "aside": "The seed bank held all fifty-nine native races in good order and had fewer and fewer addresses to send them to.",
+   "earliest": 2066,
+   "latest": 2100,
+   "chance": 0.2,
+   "needs": [
+    "warming3"
+   ],
+   "stops": [],
+   "today": "Maize was first domesticated here and 59 native races are recorded. Most small farmers grow it without irrigation, which leaves them exposed as heat rises and rain shifts.",
+   "sources": [
+    52
+   ]
+  },
+  {
+   "id": "MEX:axolotl-canals",
+   "title": "Axolotls return to Xochimilco",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Axolotls were counted by the thousand again in the canals of Xochimilco",
+   "aside": "The animal never grows up, and had outlasted eleven plans for its protection that did.",
+   "earliest": 2066,
+   "latest": 2098,
+   "chance": 0.22,
+   "needs": [
+    "livingWell"
+   ],
+   "stops": [],
+   "today": "Surveys found 6,000 axolotls per square kilometre in 1998 and 100 in 2008; a four-month search in 2013 found none. A 2025 study showed that animals bred in captivity can live and put on weight once released, if the egrets allow it.",
+   "sources": [
+    53
+   ]
+  },
+  {
+   "id": "MEX:sinking-stops",
+   "title": "Mexico City stops sinking",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "Mexico City went a whole year without sinking",
+   "aside": "The Angel of Independence had needed fourteen extra steps as the ground fell away; the order for a fifteenth was cancelled.",
+   "earliest": 2070,
+   "latest": 2100,
+   "chance": 0.08,
+   "needs": [
+    "rich"
+   ],
+   "stops": [
+    "poor"
+   ],
+   "today": "Radar satellites showed parts of the city sinking by more than half an inch a month in the winter of 2025–2026, mainly because of pumped groundwater.",
+   "sources": [
+    40
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2024 Mexican general election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2024_Mexican_general_election",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Pressure and Adaptation: Mexico’s Changing Criminal Landscape under Sheinbaum",
+   "publisher": "Combating Terrorism Center at West Point",
+   "url": "https://ctc.westpoint.edu/pressure-and-adaptation-mexicos-changing-criminal-landscape-under-sheinbaum/",
+   "date": "2026-09-08"
+  },
+  {
+   "title": "Homicidios dolosos disminuyen 51% en México; noviembre, el más bajo en 12 años",
+   "publisher": "Publimetro México",
+   "url": "https://www.publimetro.com.mx/nacional/2026/12/09/homicidios-mexico-reduccion-noviembre-2026/",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Sheinbaum to Retry Mexico Election Overhaul",
+   "publisher": "The Rio Times",
+   "url": "https://www.riotimesonline.com/sheinbaum-new-electoral-reform-after-2027-elections/",
+   "date": "2026-11-09"
+  },
+  {
+   "title": "Elecciones 2027: la batalla que marcará el rumbo hacia 2030",
+   "publisher": "Expansión Política",
+   "url": "https://politica.expansion.mx/mexico/2026/09/10/elecciones-2027-se-perfila-la-sucesion-presidencial",
+   "date": "2026-09-10"
+  },
+  {
+   "title": "Con origen en la “marea rosa”, nace Somos México",
+   "publisher": "Expansión Política",
+   "url": "https://politica.expansion.mx/mexico/2026/06/26/nace-nuevo-partido-opositor-a-morena",
+   "date": "2026-06-26"
+  },
+  {
+   "title": "La sucesión de Guadalupe Taddei pone a prueba al INE",
+   "publisher": "Expansión Política",
+   "url": "https://politica.expansion.mx/mexico/2026/10/27/sucesion-de-taddei-pone-prueba-al-ine",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "La 4T pierde terreno. ¿Quién puede hacerle contrapeso?",
+   "publisher": "El Imparcial",
+   "url": "https://www.elimparcial.com/columnas/2026/12/10/la-4t-pierde-terreno-quien-puede-hacerle-contrapeso/",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "How could the Mexican government respond to US military actions?",
+   "publisher": "Brookings Institution",
+   "url": "https://www.brookings.edu/articles/how-could-the-mexican-government-respond-to-us-military-actions/",
+   "date": "2026-01-21"
+  },
+  {
+   "title": "Sheinbaum weighs sanctions on Chihuahua state after CIA agents died in Mexico drug lab raid",
+   "publisher": "Associated Press via PBS News",
+   "url": "https://www.pbs.org/newshour/world/sheinbaum-weighs-sanctions-on-chihuahua-state-after-cia-agents-died-in-mexico-drug-lab-raid",
+   "date": "2026-04-22"
+  },
+  {
+   "title": "Mexico’s Claudia Sheinbaum denies reports of CIA operations against cartels",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/5/13/mexicos-claudia-sheinbaum-denies-reports-of-cia-operations-against-cartels",
+   "date": "2026-05-13"
+  },
+  {
+   "title": "US indicts Sinaloa governor, 9 others over Mexican drug cartel links",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/4/30/us-charges-sinaloa-state-governor-9-others-over-mexican-drug-cartel-links",
+   "date": "2026-04-30"
+  },
+  {
+   "title": "A military-style war on Latin American cartels is doomed from the start",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/news/2026/12/18/a-military-style-war-on-latin-american-cartels-is-doomed-from-the-start",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Claudia Sheinbaum’s first year: 5 key points on democracy and human rights",
+   "publisher": "WOLA",
+   "url": "https://www.wola.org/analysis/claudia-sheinbaums-first-year-5-key-points-on-democracy-and-human-rights/",
+   "date": "2025-10-01"
+  },
+  {
+   "title": "Mexico",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mexico",
+   "date": "2026-12"
+  },
+  {
+   "title": "Mexican Armed Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mexican_Armed_Forces",
+   "date": "2026-12"
+  },
+  {
+   "title": "Morena (political party)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Morena_(political_party)",
+   "date": "2026-12"
+  },
+  {
+   "title": "National Action Party (Mexico)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/National_Action_Party_(Mexico)",
+   "date": "2026-12"
+  },
+  {
+   "title": "Institutional Revolutionary Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Institutional_Revolutionary_Party",
+   "date": "2026-12"
+  },
+  {
+   "title": "Citizens’ Movement (Mexico)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Citizens%27_Movement_(Mexico)",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Zapatista Army of National Liberation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zapatista_Army_of_National_Liberation",
+   "date": "2026-12"
+  },
+  {
+   "title": "A tres décadas de su primera salida de Chiapas, el EZLN regresa a la Ciudad de México",
+   "publisher": "Excélsior",
+   "url": "https://www.excelsior.com.mx/politica/tres-decadas-primera-salida-chiapas-ezln-regresa-ciudad-mexico",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "#AbrazosNoRepresión: crece la solidaridad con comunidades zapatistas ante denuncias de hostigamiento",
+   "publisher": "Grupo Animal",
+   "url": "https://grupoanimal.mx/sociedad/abrazos-no-represion-solidaridad-comunidades-zapatistas-hostigamiento",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "Fin del plantón de la CNTE en CDMX: Sección 22 de Oaxaca se retira del Centro Histórico",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/nacional/2026/06/19/fin-del-planton-de-la-cnte-en-cdmx-seccion-22-de-oaxaca-se-retira-del-centro-historico/",
+   "date": "2026-06-19"
+  },
+  {
+   "title": "Coordinadora Nacional de Trabajadores de la Educación",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Coordinadora_Nacional_de_Trabajadores_de_la_Educaci%C3%B3n",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "2006 Oaxaca protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2006_Oaxaca_protests",
+   "date": "2026"
+  },
+  {
+   "title": "México confirma oficialmente que hay 130,000 personas desaparecidas en el país",
+   "publisher": "La Opinión",
+   "url": "https://laopinion.com/2026/03/27/mexico-confirma-oficialmente-que-hay-130000-personas-desaparecidas-en-el-pais",
+   "date": "2026-03-27"
+  },
+  {
+   "title": "Mexico’s Long War: Drugs, Crime, and the Cartels",
+   "publisher": "Council on Foreign Relations",
+   "url": "https://www.cfr.org/backgrounder/mexicos-long-war-drugs-crime-and-cartels",
+   "date": "2026-02-23"
+  },
+  {
+   "title": "Jalisco New Generation Cartel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jalisco_New_Generation_Cartel",
+   "date": "2026-12"
+  },
+  {
+   "title": "Marcha inspirada por la Generación Z suma a miles de críticos al gobierno mexicano. Hay 120 heridos",
+   "publisher": "Associated Press via ABC7",
+   "url": "https://abc7.com/post/marcha-inspirada-por-la-generacion-z-suma-miles-de-criticos-al-gobierno-mexicano-hay-120-heridos/18167466/",
+   "date": "2025-11-15"
+  },
+  {
+   "title": "Gobernar entre balas en México: alcalde hace frente al narco en Michoacán",
+   "publisher": "Noticias Telemundo",
+   "url": "https://www.telemundo.com/noticias/amp/rcna216724",
+   "date": "2025-07-03"
+  },
+  {
+   "title": "Autoridades desarticulan célula criminal ligada al crimen de Carlos Manzo",
+   "publisher": "Expansión Política",
+   "url": "https://politica.expansion.mx/mexico/2026/01/08/autoridades-desarticulan-celula-criminal-ligada-al-crimen-de-carlos-manzo",
+   "date": "2026-01-08"
+  },
+  {
+   "title": "Mexico: Staff Concluding Statement of the 2026 Article IV Mission",
+   "publisher": "International Monetary Fund",
+   "url": "https://www.imf.org/en/news/articles/2026/10/02/cs-mexico-staff-concluding-statement-of-the-2026-article-iv-mission",
+   "date": "2026-10-02"
+  },
+  {
+   "title": "USMCA review reviewed: Lessons from the first use of USMCA’s review mechanism",
+   "publisher": "Brookings Institution",
+   "url": "https://www.brookings.edu/articles/usmca-review-reviewed-lessons-from-the-first-use-of-usmcas-review-mechanism/",
+   "date": "2026-07-20"
+  },
+  {
+   "title": "Chiapas conflict",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chiapas_conflict",
+   "date": "2026"
+  },
+  {
+   "title": "Battle of Culiacán",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Culiac%C3%A1n",
+   "date": "2026"
+  },
+  {
+   "title": "2025 Mexican judicial elections",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025_Mexican_judicial_elections",
+   "date": "2026"
+  },
+  {
+   "title": "Congreso valida reforma constitucional al Poder Judicial; elección será en 2028",
+   "publisher": "Excélsior",
+   "url": "https://www.excelsior.com.mx/nacional/congreso-valida-reforma-constitucional-poder-judicial-eleccion-sera-2028",
+   "date": "2026-06-01"
+  },
+  {
+   "title": "Huachicol fiscal: un buque, dos almirantes y un exgobernador, bajo la lupa",
+   "publisher": "Expansión Política",
+   "url": "https://politica.expansion.mx/mexico/2026/09/07/las-claves-de-las-redes-de-huachicol-fiscal",
+   "date": "2026-09-07"
+  },
+  {
+   "title": "Apenas sobreviven los glaciares nacionales",
+   "publisher": "Gaceta UNAM",
+   "url": "https://www.gaceta.unam.mx/apenas-sobreviven-los-glaciares-nacionales/",
+   "date": "2025-04-03"
+  },
+  {
+   "title": "US-Indian Space Mission Maps Extreme Subsidence in Mexico City",
+   "publisher": "NASA Jet Propulsion Laboratory",
+   "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+   "date": "2026-04-29"
+  },
+  {
+   "title": "Mexico ends World Cup run against England in Round of 16",
+   "publisher": "Concacaf",
+   "url": "https://www.concacaf.com/news/mexico-ends-world-cup-run-against-england-in-round-of-16",
+   "date": "2026-07-05"
+  },
+  {
+   "title": "Mexico national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mexico_national_football_team",
+   "date": "2026-12"
+  },
+  {
+   "title": "Vaquita",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vaquita",
+   "date": "2026-12"
+  },
+  {
+   "title": "Sheinbaum prohíbe la fracturación hidráulica de petróleo y gas en cuenca clave de México",
+   "publisher": "La República",
+   "url": "https://www.larepublica.co/globoeconomia/sheinbaum-prohibe-la-fracturacion-hidraulica-de-petroleo-y-gas-en-cuenca-clave-de-mexico-4452762",
+   "date": "2026-08-06"
+  },
+  {
+   "title": "Pemex",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pemex",
+   "date": "2026-12"
+  },
+  {
+   "title": "El Tren Interoceánico apenas consiguió 13 clientes en sus primeros dos años",
+   "publisher": "El Imparcial",
+   "url": "https://www.elimparcial.com/mexico/2026/07/20/el-tren-interoceanico-apenas-consiguio-13-clientes-en-sus-primeros-dos-anos-y-transporto-11-millones-de-toneladas-frente-a-las-60-millones-movilizadas-por-ferromex-solo-en-2025-pese-a-la-inversion-de-mas-de-12-mil-millones-de-pesos-en-la-linea-z/",
+   "date": "2026-07-20"
+  },
+  {
+   "title": "Interoceanic Corridor of the Isthmus of Tehuantepec",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interoceanic_Corridor_of_the_Isthmus_of_Tehuantepec",
+   "date": "2026-12"
+  },
+  {
+   "title": "Moctezuma’s headdress",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Moctezuma%27s_headdress",
+   "date": "2026"
+  },
+  {
+   "title": "Languages of Mexico",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Languages_of_Mexico",
+   "date": "2026"
+  },
+  {
+   "title": "Popocatépetl",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Popocat%C3%A9petl",
+   "date": "2026"
+  },
+  {
+   "title": "Cae fecundidad en México casi como en Japón",
+   "publisher": "Expansión Política",
+   "url": "https://politica.expansion.mx/mexico/2026/09/23/mexico-se-acerca-japon-fecundidad-desploma-numero-hijos",
+   "date": "2026-09-23"
+  },
+  {
+   "title": "Climate change in Mexico",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Climate_change_in_Mexico",
+   "date": "2026"
+  },
+  {
+   "title": "Axolotl",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Axolotl",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "De la reforma constitucional a la ley reglamentaria: el camino pendiente de los derechos de los pueblos indígenas y afromexicanos",
+   "publisher": "TaxToday México",
+   "url": "https://www.taxtodaymexico.com/de-la-reforma-constitucional-a-la-ley-reglamentaria-el-camino-pendiente-de-los-derechos-de-los-pueblos-indigenas-y-afromexicanos/",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "2024 raid on the Mexican embassy in Ecuador",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2024_raid_on_the_Mexican_embassy_in_Ecuador",
+   "date": "2026-08-21"
+  },
+  {
+   "title": "Guatemala–Mexico relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guatemala%E2%80%93Mexico_relations",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "México cierra en falso el choque con España por el pasado colonial",
+   "publisher": "Ara",
+   "url": "https://es.ara.cat/internacional/america/mexico-cierra-falso-choque-espana-pasado-colonial_1_5876634.html",
+   "date": "2026-10-12"
+  },
+  {
+   "title": "Claudia Sheinbaum",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Claudia_Sheinbaum",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Diputados dejan al TEPJF la decisión del relevo en INE",
+   "publisher": "La Razón",
+   "url": "https://www.razon.com.mx/mexico/2026/12/14/diputados-dejan-al-tepjf-la-decision-del-relevo-en-ine/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "2026 in Mexico",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_in_Mexico",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "2027 Mexican legislative election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2027_Mexican_legislative_election",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Missing persons in Mexico",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Missing_persons_in_Mexico",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Infighting in the Sinaloa Cartel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Infighting_in_the_Sinaloa_Cartel",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "Mexico–Peru relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mexico–Peru_relations",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "Grecia Quiroz",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Grecia_Quiroz",
+   "date": "2026-09-30"
+  },
+  {
+   "title": "Feminism in Mexico",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Feminism_in_Mexico",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "2026 Chihuahua CIA scandal",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_Chihuahua_CIA_scandal",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "2025 Mexican protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025_Mexican_protests",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "2026 Mexico cartel unrest",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_Mexico_cartel_unrest",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Rubén Rocha Moya",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rubén_Rocha_Moya",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "Ecologist Green Party of Mexico",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ecologist_Green_Party_of_Mexico",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Labor Party (Mexico)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Labor_Party_(Mexico)",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "PRI y PAN van juntos en diputaciones federales: forman alianza ‘México merece más’ para elecciones 2027",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/nacional/2026/12/19/pri-y-pan-van-juntos-en-diputaciones-federales-forman-alianza-mexico-merece-mas-en-elecciones-2027/",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Encuesta EF: Intención de voto del PAN, PRI y MC avanza tras crisis en el INE",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/nacional/2026/12/16/encuesta-ef-partidos-de-oposicion-avanzan-tras-crisis-en-el-ine/",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Encuesta EF: Claudia Sheinbaum obtiene aprobación de 68% en noviembre",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/nacional/2026/12/01/encuesta-ef-obtiene-sheinbaum-aprobacion-de-68-en-noviembre/",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "TEPJF avala criterios del INE para reparto de pluris: ‘Sobrerrepresentación se medirá por partido’",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/nacional/2026/12/16/tepjf-avala-criterios-del-ine-para-reparto-de-pluris-sobrerrepresentacion-se-medira-por-partido/",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Alistan retorno de militares a cuarteles; plantean regreso gradual",
+   "publisher": "Excélsior",
+   "url": "https://www.excelsior.com.mx/nacional/alistan-retorno-militares-cuarteles-plantean-regreso-gradual",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "México y EU están cerca de un acuerdo comercial, declara Jamieson Greer",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/economia/2026/12/16/mexico-y-eu-estan-cerca-de-un-acuerdo-comercial-declara-jamieson-greer/",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "De los más buscados del FBI a los grandes capos: así responde México a las exigencias de seguridad de Trump",
+   "publisher": "Expansión Política",
+   "url": "https://politica.expansion.mx/mexico/2026/12/22/mexico-trump-captura-mas-buscados-fbi",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "México ya no es el país joven de antes: la edad media sube y las familias tienen menos hijos, revela Inegi",
+   "publisher": "Expansión Política",
+   "url": "https://politica.expansion.mx/mexico/2026/09/22/poblacion-mexico-envejece-familias-tienen-menos-hijos-inegi",
+   "date": "2026-09-22"
+  },
+  {
+   "title": "Asesinato de Carlos Manzo, un año después: 34 detenidos y una venganza del CJNG detrás del caso",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/estados/2026/10/31/aesinato-de-carlos-manzo-un-ano-despues-34-detenidos-y-una-venganza-del-cjng-detras-del-caso/",
+   "date": "2026-10-31"
+  },
+  {
+   "title": "Elecciones 2027: ¿Grecia Quiroz competirá por Michoacán?",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/estados/2026/11/18/elecciones-2027-grecia-quiroz-competira-por-michoacan-en-esta-fecha-dara-a-conocer-su-decision/",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Marcha 25N en CDMX: mujeres exigen justicia por feminicidios y desapariciones",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/cdmx/2026/11/25/marcha-25n-en-cdmx-en-fotos-mujeres-exigen-justicia-por-feminicidios-y-desapariciones/",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "‘Compañeros, no se peleen’: Sheinbaum para enfrentamiento entre policías y maestros de la CNTE en Oaxaca",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/nacional/2026/12/04/companeros-no-se-peleen-sheinbaum-para-enfrentamiento-entre-policias-y-maestros-de-la-cnte-en-oaxaca/",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Segob garantiza libre paso al EZLN: ¿Por qué se retrasó la caravana a la CDMX?",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/nacional/2026/11/29/segob-garantiza-libre-paso-al-ezln-por-que-se-retraso-la-caravana-a-la-cdmx/",
+   "date": "2026-11-29"
+  },
+  {
+   "title": "Iglesia pide al INE evitar sobrerrepresentación en el Congreso",
+   "publisher": "El Financiero",
+   "url": "https://www.elfinanciero.com.mx/nacional/2026/11/29/iglesia-pide-al-ine-evitar-sobrerrepresentacion-en-el-congreso-no-conoce-la-constitucion-norona/",
+   "date": "2026-11-29"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Opposition: the PAN and the PRI registered a joint ticket for 163 districts on 19 December 2026; the file had them competing apart",
+   "Morena’s strongholds: the south, not the capital, where its 2024 list vote was below the national average",
+   "Chihuahua: CIA membership is reported, not official; added the treason charge against the former state attorney general and the governor’s denial; removed the sanctions “considered”",
+   "INE: the succession is blocked and before the electoral tribunal",
+   "President’s popularity, party polls and views on US force: two polls with figures replace one poll and a vague sentence",
+   "1968: the massacre ended weeks of protest before the Olympic Games; “armoured cars” and “the year ended” were not in the source",
+   "Opposition playbook: the 2024 seat lawsuit had no source; replaced by the 2026 cases",
+   "Chiapas: removed “cartel wars over the Guatemalan border”, which no cited page says; added the Acteal massacre of 1997 and the government’s answer",
+   "Sinaloa governor on leave, Los Mayos’ founder sentenced, February 2026 retaliation in figures, thirteen officials arrested in December",
+   "Added feminist collectives and a divide between victims’ movements and the state; adjusted the shares",
+   "Added Peru among the rivals: relations broken in 2025, restored in August 2026",
+   "Soldiers: added the 2028 limit and the law announced in December 2026",
+   "Founding years of the Green and Labour parties; EZLN base described as its source does; Guatemala border reworded",
+   "Trade treaty: added the 10% US tariff of July 2026 and the talks of December",
+   "More pensioners than children: moved forward from 2044–2068 to 2038–2062",
+   "Lowered twelve chances: glacier, Jalisco split, PRI, quarter-final, named dead, autonomy law, Isthmus railway, murders below the US, headdress, country of arrival, maize, sinking"
+  ],
+  "unconfirmed": [
+   "The IMF page (source 32) refuses curl (403); it was read through a fetch tool, not in a browser",
+   "The fall of murders by half is the government’s own count, and rights groups dispute what it leaves out",
+   "The Jalisco cartel’s tie with Los Chapitos rests on press and analysts’ reports",
+   "Ecuador: no page read says whether relations have moved since August 2026",
+   "Some links time out when all are opened at once; each answered when opened alone",
+   "Web search was mostly unavailable during this check; 2026 was followed through the cited press and Wikipedia",
+   "Weights, shares, playbooks, tilts and chances are judgements"
+  ]
+ }
+}

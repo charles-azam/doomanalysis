@@ -1,0 +1,2190 @@
+{
+  "iso3": "PRY",
+  "name": "Paraguay",
+  "asOf": "2026-12-23",
+  "summary": "In November 2026 a bank used by three million people collapsed, and within four days Congress had removed the president, a former shareholder. His party, the Colorados, has governed since 1948 with one pause of five years and still holds most town halls; some 22 opposition parties have promised a single ticket for 2028. The state lives on soy, beef and half of the Itaipú dam, whose price must be agreed with Brazil every few years. Brazilian gangs and local clans fight over the northern border, a few owners hold most of the land, and a small guerrilla has not told three families where their men are. At the end of the year the Paraguay River was rising towards its highest level on record.",
+  "government": {
+    "system": "Unitary presidential republic with a Senate of 45 and a Chamber of 80 deputies, under the constitution of 1992; the president is elected in a single round for five years and can never stand again",
+    "since": 1992,
+    "lastElection": 2023,
+    "nextElection": 2028,
+    "everyYears": 5,
+    "rules": "PRY:anr"
+  },
+  "blocs": [
+    {
+      "actor": "PRY:anr",
+      "share": 0.4573,
+      "year": 2023,
+      "source": 0
+    },
+    {
+      "actor": "PRY:plra",
+      "share": 0.2435,
+      "year": 2023,
+      "source": 0
+    },
+    {
+      "actor": "PRY:cruzada-nacional",
+      "share": 0.115,
+      "year": 2023,
+      "source": 0
+    },
+    {
+      "actor": "PRY:yo-creo",
+      "share": 0.0195,
+      "year": 2023,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "PRY:presidency",
+      "name": "Presidency of the Republic",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "The national executive in the López palace; it commands the army and the police and names half the board of Itaipú",
+      "aim": "Pay back the savers of Ueno Bank, keep Itaipú’s money flowing and reach August 2028",
+      "status": "Held since 6 November 2026 by Pedro Alliana of the Colorado Party, the former vice president. Congress removed Santiago Peña after the collapse of Ueno Bank; he is in pretrial detention and denies the accusations. A president serves one term of five years and can never stand again.",
+      "since": null,
+      "weight": 8,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "PRY:anr",
+      "name": "National Republican Association – Colorado Party",
+      "short": "Colorado Party",
+      "kind": "party",
+      "base": "Conservative voters in every district, public employees and rural families whose affiliation goes back generations",
+      "aim": "Hold the presidency, Congress and the state payroll in 2028",
+      "status": "In power since 1948 except from 2008 to 2013. It won 187 of 263 town halls in October 2026, a record, but lost Asunción, then expelled the president it had elected. It still leads both chambers.",
+      "since": 1887,
+      "weight": 9,
+      "arms": 0,
+      "size": {
+        "value": 2600000,
+        "unit": "registered members, a number its critics dispute",
+        "year": 2022,
+        "source": 29
+      },
+      "sources": [
+        29,
+        5,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "PRY:honor-colorado",
+      "name": "Honor Colorado",
+      "short": "Honor Colorado",
+      "kind": "party",
+      "base": "The ruling faction of the Colorado Party: most of its governors, deputies and senators, and the business circle of its founder",
+      "aim": "Choose the party’s candidate for 2028 and keep the party board",
+      "status": "Led by former president Horacio Cartes, who chairs the party; the US Treasury lifted its sanctions on him in October 2025. In October 2026 it announced that it would field no candidates in 2028; after the fall of Peña it took back control of the party.",
+      "since": null,
+      "weight": 8,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        8,
+        6
+      ]
+    },
+    {
+      "id": "PRY:colorado-dissidents",
+      "name": "Dissident Colorados (Colorado Añetete and the independent Senate bloc)",
+      "short": "Dissident Colorados",
+      "kind": "party",
+      "base": "Colorado members opposed to Honor Colorado, around a former president and ten senators",
+      "aim": "Win the primary of December 2027 with one agreed candidate",
+      "status": "Ten senators formed a bloc of their own on 1 December 2026. Former president Mario Abdo Benítez leads Añetete. Three dissidents want the presidential nomination and have promised to settle on one.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 10,
+        "unit": "senators of 45",
+        "year": 2026,
+        "source": 9
+      },
+      "sources": [
+        9,
+        8
+      ]
+    },
+    {
+      "id": "PRY:plra",
+      "name": "Authentic Radical Liberal Party",
+      "short": "Liberals (PLRA)",
+      "kind": "party",
+      "base": "The historic rival of the Colorados: old Liberal families, farm districts and the towns around Asunción",
+      "aim": "End Colorado rule in April 2028 with a single opposition ticket",
+      "status": "The largest opposition party. It won 34 town halls alone in October 2026, backed the new mayor of Asunción, and on 15 December 2026 signed a pact of some 22 parties for one presidential ticket. How to choose the candidate is still open.",
+      "since": 1977,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 34,
+        "unit": "town halls of 263, won alone",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        5,
+        7,
+        0,
+        59
+      ]
+    },
+    {
+      "id": "PRY:yo-creo",
+      "name": "Yo Creo",
+      "short": "Yo Creo",
+      "kind": "party",
+      "base": "Voters of Ciudad del Este and younger city voters tired of both historic parties",
+      "aim": "Take its way of running Ciudad del Este to the whole country",
+      "status": "It kept Ciudad del Este with 72.8% in October 2026. Its founder, Miguel Prieto, was removed as mayor and is on trial over pandemic purchases, a case he calls political; he wants to stand in 2028. The party joined the opposition pact.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 72.83,
+        "unit": "percent of the vote for mayor of Ciudad del Este",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        4,
+        5,
+        66,
+        7
+      ]
+    },
+    {
+      "id": "PRY:cruzada-nacional",
+      "name": "National Crusade Party",
+      "short": "National Crusade",
+      "kind": "party",
+      "base": "Voters angry at all politicians, many in the east of the country",
+      "aim": "Throw out the parties that share out the state",
+      "status": "Its candidate came third in 2023 with 23.6% and cried fraud; supporters blocked roads and 70 people were arrested, while observers found no reason to doubt the count. It signed the opposition pact of December 2026.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 692429,
+        "unit": "votes for president",
+        "year": 2023,
+        "source": 0
+      },
+      "sources": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "PRY:armed-forces",
+      "name": "Armed Forces and the Joint Task Force",
+      "short": "Armed Forces",
+      "kind": "army",
+      "base": "Army, navy and air force, with a joint force of soldiers, police and anti-drug agents based in Concepción",
+      "aim": "Break the EPP, patrol the dry border and keep a role inside the country",
+      "status": "The Joint Task Force, created in 2013 for three northern departments, has covered seven since 2024. In December 2026 the army put 1,000 troops on the streets of Asunción to clear trees after a storm. Military service is compulsory for men.",
+      "since": null,
+      "weight": 5,
+      "arms": 4,
+      "size": {
+        "value": 15650,
+        "unit": "active personnel",
+        "year": 2016,
+        "source": 67
+      },
+      "sources": [
+        10,
+        67,
+        68,
+        12
+      ]
+    },
+    {
+      "id": "PRY:epp",
+      "name": "Paraguayan People’s Army (EPP)",
+      "short": "EPP",
+      "kind": "armed group",
+      "base": "A few families from the forests between Concepción, San Pedro and Canindeyú; it claims to speak for landless farmers",
+      "aim": "A revolution in the name of the dictator Francia and of Marxism",
+      "status": "Hunted and reduced, with its founders in prison. It still holds, or has not said what became of, three kidnapped men. Officials say that it took part, with local traffickers, in the attack that killed two policemen and a civilian in Naranjito in July 2026, because a rifle matched one of its earlier attacks; a criminologist and some intelligence officers doubt it.",
+      "since": 2008,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        12,
+        11,
+        13,
+        14,
+        73
+      ]
+    },
+    {
+      "id": "PRY:pcc",
+      "name": "First Capital Command (PCC)",
+      "short": "PCC",
+      "kind": "criminal group",
+      "base": "A prison gang from São Paulo with cells in Pedro Juan Caballero, Ciudad del Este, Canindeyú and Paraguayan prisons",
+      "aim": "Control the cocaine and arms route from Bolivia through Paraguay to the port of Santos",
+      "status": "The strongest foreign gang in the country since 2016. Two men described as members were arrested in Ciudad del Este in December 2026; police believe others in Alto Paraná were hosting them.",
+      "since": 1993,
+      "weight": 5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        17,
+        16,
+        11
+      ]
+    },
+    {
+      "id": "PRY:comando-vermelho",
+      "name": "Comando Vermelho",
+      "short": "Comando Vermelho",
+      "kind": "criminal group",
+      "base": "A gang from Rio de Janeiro with armed cells in Amambay and Canindeyú",
+      "aim": "Buy marijuana and weapons at the source and push back its rival, the PCC",
+      "status": "Police blamed it for a double murder in Pedro Juan Caballero in October 2026 and arrested three armed Brazilians.",
+      "since": null,
+      "weight": 3,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        15,
+        11
+      ]
+    },
+    {
+      "id": "PRY:canindeyu-networks",
+      "name": "Marijuana networks of Canindeyú (the “Macho” group, the Alderete clan and others)",
+      "short": "Canindeyú networks",
+      "kind": "criminal group",
+      "base": "Local trafficking groups and their gunmen between Curuguaty, Ypejhú and Saltos del Guairá",
+      "aim": "Keep the marijuana harvest, the airstrips and the river crossings to Brazil",
+      "status": "In December 2025 agents stopped a convoy of 19 vehicles with almost 89 tonnes of marijuana. The leader known as Macho, whom the press calls the most wanted man in the country, is still free after two years of army patrols.",
+      "since": null,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": "PRY:fnc",
+      "name": "National Peasant Federation (FNC)",
+      "short": "Peasant Federation",
+      "kind": "movement",
+      "base": "Small farmers and landless families, above all in San Pedro, Caaguazú, Concepción and Canindeyú",
+      "aim": "Agrarian reform and state support for family farms",
+      "status": "Its March march through Asunción has been a tradition since 1994, but it called off the one of 2026 to debate what it calls a national struggle.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        23
+      ]
+    },
+    {
+      "id": "PRY:land-unity",
+      "name": "Indigenous, Peasant and Popular Unity Space",
+      "short": "Indigenous-Peasant Unity",
+      "kind": "movement",
+      "base": "Indigenous organisations, landless committees and urban groups that march together",
+      "aim": "Repeal the law that punishes land occupation with prison, stop evictions, and win land for communities without any",
+      "status": "It rallied for three days in April 2026 and again in September, against a bill that it says would let the land institute sell reform plots to anyone.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "PRY:arp",
+      "name": "Rural Association of Paraguay (ARP)",
+      "short": "Rural Association",
+      "kind": "union or business",
+      "base": "Cattle ranchers and large landowners of both regions",
+      "aim": "Secure titles, keep the law against land occupation and open markets for beef",
+      "status": "It says occupations have shrunk to a few places in San Pedro, Canindeyú and Caaguazú since the law of 2021, and that the state is the largest landholder. After the bank collapse it asked for investigations without privileges.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "PRY:teachers",
+      "name": "Education unions (Intersindical del Sector Educativo)",
+      "short": "Teachers’ unions",
+      "kind": "union or business",
+      "base": "Teachers of public schools, high schools and universities",
+      "aim": "An 8% rise, more posts, and the return of the pension money lost in Ueno Bank",
+      "status": "They called strikes in September 2026 over the budget and an open-ended national strike on 7 November, after the bank collapse froze pension funds.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 40000,
+        "unit": "educators in the unions that called the November strike",
+        "year": 2026,
+        "source": 2
+      },
+      "sources": [
+        35,
+        2
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "PRY:dry-border",
+      "title": "The state against the traffickers of the dry border",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "The presidency and the Joint Task Force",
+          "actors": [
+            "PRY:presidency",
+            "PRY:armed-forces"
+          ]
+        },
+        {
+          "name": "The PCC, Comando Vermelho and the networks of Canindeyú",
+          "actors": [
+            "PRY:pcc",
+            "PRY:comando-vermelho",
+            "PRY:canindeyu-networks"
+          ]
+        }
+      ],
+      "about": "In Canindeyú and Amambay the border with Brazil is a street, a field or a ford, and marijuana, cocaine and rifles cross it. Troops were sent there in 2024; two months later gunmen shot at their helicopter. In July 2026 gunmen, at least ten by the count of their weapons, stormed a police post in Naranjito and killed two policemen and a civilian; the government blames the EPP together with local traffickers. US prosecutors say that a trafficker captured in 2026 had paid officials in Paraguay for protection.",
+      "regions": [
+        "Canindeyú",
+        "Amambay",
+        "Concepción",
+        "Alto Paraná"
+      ],
+      "since": 2016,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Training and equipment worth more than 32 million dollars under an agreement on the status of its forces",
+          "source": 39
+        },
+        {
+          "who": "Brazilian police",
+          "iso3": "BRA",
+          "side": 0,
+          "how": "Information on fugitives, which led to arrests in Ciudad del Este in December 2026",
+          "source": 16
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2016,
+          "what": "More than a hundred gunmen ambushed the armoured car of a rival trafficker in Pedro Juan Caballero",
+          "source": 17
+        },
+        {
+          "year": 2018,
+          "what": "A commando linked to the PCC took the town of Ypejhú by night and destroyed a clan’s fortified house and some thirty vehicles",
+          "source": 10
+        },
+        {
+          "year": 2022,
+          "what": "A Paraguayan prosecutor who worked on organised crime was shot dead on a beach in Colombia",
+          "source": 17
+        },
+        {
+          "year": 2024,
+          "what": "Traffickers shot at an army helicopter over Brítez Cué and wounded two officers",
+          "source": 10
+        }
+      ],
+      "triggers": [
+        "The capture or death of a network’s leader",
+        "Another attack on a police post",
+        "The naming of protected officials in a trial abroad",
+        "The murder of a judge, a prosecutor or a journalist"
+      ],
+      "restraints": [
+        "Traffickers who prefer to pay officials rather than fight them",
+        "Joint work with the Brazilian police",
+        "Gangs that want routes, not the government"
+      ],
+      "settlement": "Paid and rotated police in the border towns, a prosecution service that follows the money into politics, and legal crops that pay in Canindeyú.",
+      "rupture": "Several border towns fall to gunmen in one night, the police leave their posts, and mayors answer to whoever holds the road.",
+      "share": 0.36,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.45,
+            "campaign": 0.25,
+            "bargain": 0.2,
+            "arm": 0.1
+          },
+          "high": {
+            "repress": 0.4,
+            "fight": 0.4,
+            "arm": 0.2
+          },
+          "because": "Each attack has been answered with more troops: in three departments in 2013, in seven since 2024, without stopping the harvests."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "arm": 0.25,
+            "split": 0.2,
+            "fight": 0.1
+          },
+          "high": {
+            "fight": 0.5,
+            "arm": 0.3,
+            "split": 0.2
+          },
+          "because": "The networks are accused of buying protection when left alone; they shot at an army helicopter in 2024, and some investigators see them behind the attack on the police post in 2026."
+        }
+      ],
+      "sources": [
+        10,
+        11,
+        12,
+        18,
+        17,
+        39,
+        73
+      ]
+    },
+    {
+      "id": "PRY:border-gangs",
+      "title": "The PCC against its rivals in the border towns",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "The PCC and its local partners",
+          "actors": [
+            "PRY:pcc"
+          ]
+        },
+        {
+          "name": "Comando Vermelho cells and the clans that resist the PCC",
+          "actors": [
+            "PRY:comando-vermelho",
+            "PRY:canindeyu-networks"
+          ]
+        }
+      ],
+      "about": "Whoever holds Pedro Juan Caballero and the fords of Canindeyú taxes everything that goes to São Paulo and Rio. The PCC won the first place in 2016 with a heavy machine gun; Comando Vermelho has come back since with small armed cells. In October 2026 police first blamed the PCC for a double murder there and then, after raids, Comando Vermelho; the dead man carried Paraguayan papers under another name.",
+      "regions": [
+        "Pedro Juan Caballero",
+        "Capitán Bado",
+        "Ypejhú",
+        "Saltos del Guairá"
+      ],
+      "since": 2016,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2016,
+          "what": "The PCC killed the trafficker who had ruled the trade in Pedro Juan Caballero",
+          "source": 17
+        },
+        {
+          "year": 2018,
+          "what": "Gunmen linked to the PCC destroyed the property of the Alderete clan in Ypejhú, reportedly in revenge for an attack in Brazil",
+          "source": 10
+        },
+        {
+          "year": 2026,
+          "what": "A man whom Brazilian police called a chief of hired killers was kidnapped and shot with his partner; police arrested three men of Comando Vermelho",
+          "source": 15
+        }
+      ],
+      "triggers": [
+        "The end of a truce between the two gangs in Brazil",
+        "The arrest or extradition of a border chief",
+        "A stolen load"
+      ],
+      "restraints": [
+        "Both gangs lose money when the border closes",
+        "Brazilian police who pass on names and addresses"
+      ],
+      "settlement": "A division of fords and airstrips agreed inside Brazilian prisons, which no Paraguayan authority signs or confirms.",
+      "rupture": "Open war in Pedro Juan Caballero and Capitán Bado, with killings every day and schools closed on both sides of the avenue that is the border.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "arm": 0.3,
+            "split": 0.15,
+            "fight": 0.2
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.3,
+            "split": 0.1
+          },
+          "because": "It took the border by an ambush in 2016 and a night raid in 2018, and otherwise buys partners."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.35,
+            "split": 0.25,
+            "fight": 0.25,
+            "bargain": 0.15
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.25,
+            "split": 0.15
+          },
+          "because": "Comando Vermelho returns in small cells that kill named targets; the clans keep a low profile until they are attacked."
+        }
+      ],
+      "sources": [
+        15,
+        17,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "PRY:land",
+      "title": "Those without land against the ranches and the soy",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The ranchers’ association and the government that applies the eviction law",
+          "actors": [
+            "PRY:arp",
+            "PRY:presidency"
+          ]
+        },
+        {
+          "name": "The peasant federation and the Indigenous and peasant unity movement",
+          "actors": [
+            "PRY:fnc",
+            "PRY:land-unity"
+          ]
+        }
+      ],
+      "about": "Some 2.6% of the owners hold more than 80% of the farmland, and nearly eight million hectares were given away illegally under the dictatorship. Since 2021 occupying land can bring ten years in prison: ranchers say this ended the invasions, movements that it made poverty a crime. More than 130 peasant leaders have been killed since 1989. In August 2026 a community leader and a teacher of Tekoha Yapo were killed. Anti-drug agents spoke of a shoot-out with traffickers, the families of an ambush over land.",
+      "regions": [
+        "San Pedro",
+        "Canindeyú",
+        "Caaguazú",
+        "Concepción",
+        "Alto Paraná",
+        "Boquerón"
+      ],
+      "since": 1989,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2012,
+          "what": "Six policemen and eleven farmers died in Curuguaty during the eviction of an estate; a week later Congress removed the president",
+          "source": 26
+        },
+        {
+          "year": 2017,
+          "what": "More than fifty properties and over 100,000 hectares were occupied, according to the ranchers’ association",
+          "source": 19
+        },
+        {
+          "year": 2025,
+          "what": "Some two thousand people were called to occupy an estate in San Pedro that the state had seized; three leaders were arrested and police reinforcements sent",
+          "source": 25
+        },
+        {
+          "year": 2025,
+          "what": "Indigenous protesters made the government take its Indigenous affairs office back out of a military base",
+          "source": 69
+        }
+      ],
+      "triggers": [
+        "An eviction in which someone is killed",
+        "The passing of the bill that changes the land institute",
+        "A fall in the price of soy or beef that empties the villages",
+        "The repeal of the law of 2021, or a mass trial under it"
+      ],
+      "restraints": [
+        "Migration to Asunción, Argentina and Spain, which empties the villages before they revolt",
+        "Gains won by past marches, which keep the leaders talking to ministers",
+        "Marches that draw fewer people than hoped: rain thinned the one of April 2026"
+      ],
+      "settlement": "Titles for those already on reform plots, a land register that courts accept, and the return or taxation of the estates granted illegally before 1989.",
+      "rupture": "Occupations in five departments at once, private guards who fire first, and an eviction that ends like Curuguaty.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.4,
+            "bargain": 0.3,
+            "repress": 0.3
+          },
+          "high": {
+            "repress": 0.6,
+            "campaign": 0.15,
+            "bargain": 0.15,
+            "arm": 0.1
+          },
+          "because": "It defends the law of 2021 in public, receives the marchers’ papers when they reach the capital, and sends police and prosecutors when an estate is about to be entered."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.35,
+            "bargain": 0.35,
+            "protest": 0.2,
+            "split": 0.1
+          },
+          "high": {
+            "protest": 0.65,
+            "campaign": 0.15,
+            "fight": 0.1,
+            "bargain": 0.1
+          },
+          "because": "It marched on Asunción in March for some thirty years, rallied there in April and September 2026, and has occupied estates when talks failed."
+        }
+      ],
+      "sources": [
+        19,
+        21,
+        22,
+        23,
+        24,
+        54,
+        26
+      ]
+    },
+    {
+      "id": "PRY:epp-war",
+      "title": "The small war in the north",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The presidency and the Joint Task Force",
+          "actors": [
+            "PRY:presidency",
+            "PRY:armed-forces"
+          ]
+        },
+        {
+          "name": "The Paraguayan People’s Army",
+          "actors": [
+            "PRY:epp"
+          ]
+        }
+      ],
+      "about": "For twenty-one years a guerrilla band, put at two hundred people at most, has kept an army busy. The war has killed about 170 people. It is now less than it was: 19 dead in 2021, one in 2023, three in 2026, and even those are disputed. The families of three kidnapped men still ask where they are, and critics ask why the soldiers’ zone grows while the enemy shrinks.",
+      "regions": [
+        "Concepción",
+        "San Pedro",
+        "Amambay",
+        "Canindeyú"
+      ],
+      "since": 2005,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "Soldiers who raided a camp of the EPP near Yby Yaú killed two girls of eleven, who had come from Argentina to see their parents",
+          "source": 12
+        },
+        {
+          "year": 2020,
+          "what": "A week later the EPP kidnapped a former vice president, in revenge for the girls according to the authorities; he has not been seen since",
+          "source": 12
+        },
+        {
+          "year": 2021,
+          "what": "A bomb on a road in San Pedro killed three soldiers",
+          "source": 12
+        },
+        {
+          "year": 2022,
+          "what": "Soldiers killed a leader of the EPP; two civilians died in the same clash",
+          "source": 12
+        }
+      ],
+      "triggers": [
+        "A new kidnapping of a rancher",
+        "The death of civilians or children in an army raid",
+        "A union with traffickers who can pay for weapons"
+      ],
+      "restraints": [
+        "A dozen or so known families, watched by everyone",
+        "Leaders in prison for decades",
+        "Farmers who want land more than a revolution"
+      ],
+      "settlement": "The last fighters surrender for shorter sentences and say where the missing are; the army goes back to barracks and the state stays with schools and roads.",
+      "rupture": "The rest of the band becomes the armed wing of a drug network, and attacks on police posts spread from Concepción to the Paraná.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.55,
+            "campaign": 0.2,
+            "fight": 0.25
+          },
+          "high": {
+            "fight": 0.6,
+            "repress": 0.3,
+            "arm": 0.1
+          },
+          "because": "The task force of 2013 has outlasted three presidents and its zone has only grown."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.4,
+            "split": 0.3,
+            "fight": 0.2,
+            "settle": 0.1
+          },
+          "high": {
+            "fight": 0.6,
+            "arm": 0.25,
+            "split": 0.15
+          },
+          "because": "It hides for months, then kidnaps, bombs a road or raids a post; two factions broke away and were destroyed."
+        }
+      ],
+      "sources": [
+        12,
+        11,
+        10,
+        14,
+        13,
+        73
+      ]
+    },
+    {
+      "id": "PRY:colorado-rule",
+      "title": "Colorado rule since 1948 against those who want it ended",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The Colorado Party and its ruling faction",
+          "actors": [
+            "PRY:anr",
+            "PRY:honor-colorado"
+          ]
+        },
+        {
+          "name": "The Liberals, Yo Creo, National Crusade and their allies",
+          "actors": [
+            "PRY:plra",
+            "PRY:yo-creo",
+            "PRY:cruzada-nacional"
+          ]
+        }
+      ],
+      "about": "One party has governed since 1948 with a single pause of five years, before, during and after the dictatorship. In 2023 its two main rivals together won 51.8% against its 43.9% and lost because they stood apart, though a broad alliance had lost in 2018 all the same. In November 2026 the bank collapse filled the square before Congress; in December some 22 parties promised a single ticket for April 2028. The Colorados still hold 187 of the 263 town halls.",
+      "regions": [
+        "Asunción",
+        "Central",
+        "Alto Paraná"
+      ],
+      "since": 1947,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2017,
+          "what": "Demonstrators set fire to Congress over a plan to allow re-election; police stormed the Liberal headquarters and killed a young Liberal",
+          "source": 28
+        },
+        {
+          "year": 2012,
+          "what": "Congress removed the only president elected against the Colorados since 1948, in two days",
+          "source": 26
+        },
+        {
+          "year": 2023,
+          "what": "Supporters of the third-placed candidate blocked roads after the vote; 70 people were arrested",
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "what": "A youth protest called on social networks brought clashes and dozens of arrests in Asunción",
+          "source": 69
+        }
+      ],
+      "triggers": [
+        "A disputed count in April 2028",
+        "A conviction that bars the opposition’s best-known mayor from standing",
+        "A new attempt to allow the re-election of presidents",
+        "Savers of Ueno Bank who are not paid"
+      ],
+      "restraints": [
+        "Colorado and Liberal families who live, marry and trade together",
+        "A Congress that prefers a two-day trial to a long crisis",
+        "The state jobs and town halls that both sides hold"
+      ],
+      "settlement": "An opposition victory that the Colorados accept, or electoral and court reforms that make their own victories hard to doubt.",
+      "rupture": "Two winners proclaim themselves on election night, crowds hold the squares of Asunción, and the police choose a side.",
+      "share": 0.11,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.35,
+            "repress": 0.1,
+            "split": 0.05
+          },
+          "high": {
+            "repress": 0.35,
+            "bargain": 0.3,
+            "split": 0.25,
+            "campaign": 0.1
+          },
+          "because": "It courts one half of the opposition against the other, uses police in the square, and in 2026 dropped its own president within three days."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "split": 0.35,
+            "bargain": 0.2
+          },
+          "high": {
+            "protest": 0.55,
+            "campaign": 0.25,
+            "bargain": 0.15,
+            "split": 0.05
+          },
+          "because": "It won in 2008 behind a single candidate, lost in 2018 with an alliance and in 2023 without one, and came together in the street in 2017 and in November 2026."
+        }
+      ],
+      "sources": [
+        29,
+        7,
+        5,
+        0,
+        3,
+        28,
+        59,
+        63
+      ]
+    },
+    {
+      "id": "PRY:colorado-war",
+      "title": "Colorados against Colorados",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Honor Colorado, which holds the party board",
+          "actors": [
+            "PRY:honor-colorado"
+          ]
+        },
+        {
+          "name": "Añetete and the dissident senators",
+          "actors": [
+            "PRY:colorado-dissidents"
+          ]
+        }
+      ],
+      "about": "The real presidential election is often the Colorado primary, and it has been the most dangerous one. In 1999 a vice president was murdered in the middle of a party feud and seven demonstrators were shot. Today the fight is over who owns the party after the fall of its president: the former president who chairs it, or a second former president and ten senators who want it back. Both camps call for unity, each on its own terms.",
+      "regions": [
+        "Asunción",
+        "Central",
+        "Paraguarí",
+        "Ñeembucú"
+      ],
+      "since": 1989,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1999,
+          "what": "The vice president was murdered during a feud between Colorado leaders; snipers killed seven demonstrators and the president resigned",
+          "source": 27
+        },
+        {
+          "year": 2017,
+          "what": "Colorado dissidents joined the Liberals against the re-election plan of their own president",
+          "source": 28
+        },
+        {
+          "year": 2026,
+          "what": "A quarrel over the ticket for 2028 divided the ruling faction; weeks later its president fell and its founder took back the lead",
+          "source": 8
+        }
+      ],
+      "triggers": [
+        "The primary of December 2027",
+        "Charges against a leader of one faction by prosecutors close to the other",
+        "The succession at the head of the party"
+      ],
+      "restraints": [
+        "Fear of losing the state in 2028",
+        "The habit of an embrace after each primary, which has a name, the “republican embrace”",
+        "Shared control of governorships and Itaipú posts"
+      ],
+      "settlement": "A primary whose loser is given the vice presidency, the ministries he asks for and time to forget.",
+      "rupture": "The losing faction votes with the opposition in April 2028, or a killing in the campaign brings 1999 back.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.35,
+            "split": 0.15
+          },
+          "high": {
+            "campaign": 0.3,
+            "repress": 0.3,
+            "split": 0.25,
+            "bargain": 0.15
+          },
+          "because": "It has made peace with defeated rivals after each primary; one dissident deputy says that prosecutors are also being used against his side’s candidate."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.4,
+            "split": 0.15
+          },
+          "high": {
+            "split": 0.45,
+            "protest": 0.2,
+            "campaign": 0.25,
+            "bargain": 0.1
+          },
+          "because": "It formed its own Senate bloc in December 2026, and in 2017 it voted and marched with the Liberals."
+        }
+      ],
+      "sources": [
+        8,
+        9,
+        27,
+        28,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "PRY:who-pays",
+      "title": "Who pays for Ueno Bank",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The presidency and the party in Congress",
+          "actors": [
+            "PRY:presidency",
+            "PRY:anr"
+          ]
+        },
+        {
+          "name": "Teachers, pensioners and savers",
+          "actors": [
+            "PRY:teachers"
+          ]
+        }
+      ],
+      "about": "A bank with three million accounts, about two adults in three, closed overnight on 3 November 2026 with a hole of 1.9 billion dollars. Payouts to small savers began two days later. The rest is a quarrel about who comes last: pension funds, savers above the limit, other public bodies or foreign bondholders. On 22 December prosecutors charged the former head of the social security fund over deposits there on which they put the loss at some 516 million dollars. The pension fund of public employees was already losing a million dollars a day.",
+      "regions": [
+        "Asunción",
+        "Central",
+        "Ciudad del Este",
+        "Encarnación"
+      ],
+      "since": 2026,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "Savers and police clashed for four days in Asunción, with tear gas and rubber pellets, until the president fell",
+          "source": 3
+        },
+        {
+          "year": 2026,
+          "what": "Education unions called an open-ended national strike to get the pension money back",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "A second bank in trouble",
+        "A payout to bondholders before pensioners",
+        "A cut in Itaipú’s money for school meals and grants"
+      ],
+      "restraints": [
+        "Payments that did reach 1.8 million people",
+        "Low public debt for the region and inflation near 2%",
+        "The accused already in custody, which cools the street"
+      ],
+      "settlement": "Pension funds repaid in full with Treasury bonds, and a banking law that keeps the owner, the regulator and the president apart.",
+      "rupture": "Schools and hospitals stop for weeks, pensions are paid late, and savers empty a second bank.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.7,
+            "campaign": 0.3
+          },
+          "high": {
+            "bargain": 0.55,
+            "repress": 0.25,
+            "settle": 0.2
+          },
+          "because": "It answered the anger with advances, a liquidation law and a president sent to trial, and with water cannon for a few nights."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.35,
+            "protest": 0.15
+          },
+          "high": {
+            "protest": 0.75,
+            "bargain": 0.25
+          },
+          "because": "Teachers strike before each budget and sign when posts are added; pensioners have called a national march for 7 January 2027."
+        }
+      ],
+      "sources": [
+        1,
+        2,
+        3,
+        33,
+        34,
+        35,
+        74
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "BRA",
+      "about": "The two own Itaipú in equal halves and disagree on its price: for 2027 Brazil’s regulator set a provisional tariff a third below the old one, and Paraguay wants another year at the old one. Talks on 16 December 2026 ended without a deal. Gangs, contraband and a half-open bridge fill the rest of the agenda.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 71
+    },
+    {
+      "iso3": "ARG",
+      "about": "Argentina has charged barges for using the Paraná since 2023, without agreeing it with the other countries of the waterway. Paraguay, whose trade depends on that river, wants the toll cut to less than half. The two governments are otherwise close.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 36
+    },
+    {
+      "iso3": "CHN",
+      "about": "Beijing sanctioned a Paraguayan minister in October 2026 because the country recognises Taiwan, and banned dealings with him.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 37
+    },
+    {
+      "iso3": "BOL",
+      "about": "The two fought over the Chaco from 1932 to 1935. The border is settled; in December 2026 Bolivian officials and firms came to Asunción to propose a road from Roboré to Filadelfia.",
+      "rung": 0,
+      "trend": "easing",
+      "source": 42
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.75,
+    "coup": 0.9,
+    "autocracy": 1.1,
+    "growth": 1.1,
+    "because": "The guerrilla is tiny and shrinking, the gangs do not want to govern, and quarrels between parties have ended in quick trials in Congress rather than in war. Officers staged a coup in 1989 and tried again in 1996 and 2000, but the crisis of 2026 passed without them. One party has held the state for almost eighty years, and opposition mayors have been removed. The economy grew by 6.6% in 2025 with low debt and two investment-grade ratings; the bank collapse and the coming limit of the dams weigh against that."
+  },
+  "economy": {
+    "engines": [
+      "Soy, meal and oil, 4.8 billion dollars of exports by mid-December 2026",
+      "Beef, 2.1 billion dollars in 2025",
+      "Electricity from Itaipú and Yacyretá, 1.2 billion dollars in 2025",
+      "Assembly plants for the Brazilian market, 1.2 billion dollars in 2025",
+      "Low taxes and re-export trade in Ciudad del Este"
+    ],
+    "weakSpots": [
+      "Existing dams may no longer cover demand after 2030",
+      "A bank failure of 1.9 billion dollars, and a loan of 400 million to reach the end of 2026",
+      "All heavy trade depends on two rivers that flood, dry up and cross Argentina",
+      "A state pension fund that loses about a million dollars a day",
+      "22% of the countryside is poor",
+      "Three quarters of 15-year-olds do not reach the basic level in reading"
+    ]
+  },
+  "threads": [
+    {
+      "id": "PRY:annex-c",
+      "title": "A new Annex C for Itaipú",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Paraguay and Brazil signed a new Annex C, and Paraguay may now sell its share of Itaipú to whoever pays most",
+      "aside": "The first version had lasted fifty years; the negotiators of the second felt that they had too.",
+      "earliest": 2028,
+      "latest": 2039,
+      "chance": 0.32,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The tariff agreed for 2024–2026, 19.28 dollars per kilowatt a month, lapses on 31 December 2026. Brazil’s regulator has set a provisional 12.76 for 2027; Paraguay asks for one more year at the old price to protect some 500 million dollars of social spending. The review of the treaty’s Annex C, due after fifty years, is still open. In 2025 Brazil admitted that its intelligence agency had spied on Paraguayan officials.",
+      "sources": [
+        30,
+        31,
+        6,
+        70,
+        71,
+        72
+      ]
+    },
+    {
+      "id": "PRY:rationing",
+      "title": "The lights go out beside the dam",
+      "kind": "energy",
+      "tone": "bad",
+      "headline": "The state power company rationed electricity for a whole summer in a country that owns half of Itaipú",
+      "aside": "The engineers’ warning was reprinted with only the date changed.",
+      "earliest": 2030,
+      "latest": 2038,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "cheapPower"
+      ],
+      "today": "An institute of power engineers warned in October 2026 that existing dams will reach their limit around 2030 and that shortages could begin in 2031. In the 2030s the country would need 800 to 1,000 more megawatts every year; new dams take ten to fourteen years, solar plants with batteries three or four.",
+      "sources": [
+        32
+      ]
+    },
+    {
+      "id": "PRY:alternation",
+      "title": "The Colorados leave the palace",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "A joint opposition ticket won the presidency, and the Colorado Party left power for the second time since the civil war",
+      "aside": "The handover took a morning. Working out who was a civil servant and who was a party worker took the whole term.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "The party has held the presidency since 1948 except from 2008 to 2013. In December 2026 some 22 parties agreed to present one ticket in 2028. In 2023 the two main rivals of the Colorado candidate together won 51.8% against his 43.9%.",
+      "sources": [
+        29,
+        7,
+        0
+      ],
+      "power": {
+        "from": [
+          "PRY:anr"
+        ]
+      }
+    },
+    {
+      "id": "PRY:integration-bridge",
+      "title": "The second bridge to Foz",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The Integration Bridge opened to everyone, years after it was finished",
+      "aside": "Joining the two banks had been the simple part; the form for crossing went through nine drafts.",
+      "earliest": 2027,
+      "latest": 2034,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The bridge between Presidente Franco and Foz do Iguaçu ends 2026 still limited to some lorries, buses and residents with a border card. The access works on the Paraguayan side are missing, and people have sued in both countries, while the old Friendship Bridge is jammed.",
+      "sources": [
+        40
+      ]
+    },
+    {
+      "id": "PRY:panam-2031",
+      "title": "The Pan American Games of Asunción",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Asunción opened the first Pan American Games ever held in Paraguay",
+      "aside": "The surfing took place in El Salvador, since Paraguay had been unable to provide a sea.",
+      "earliest": 2031,
+      "latest": 2031,
+      "chance": 0.9,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Asunción was chosen in October 2025 over Rio de Janeiro and Niterói. The plans include an athletics stadium, an arena and a larger airport, with surfing in El Salvador.",
+      "sources": [
+        57
+      ]
+    },
+    {
+      "id": "PRY:bioceanic-road",
+      "title": "Lorries across the Chaco",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Lorries bound for the Pacific caused the first traffic jam in the history of Carmelo Peralta",
+      "aside": "Residents photographed it for their grandchildren, who would be stuck in it.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.62,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The two halves of the bridge between Carmelo Peralta and Porto Murtinho met on 15 July 2026. The corridor is meant to link Santos in Brazil to the ports of Chile, over 3,200 kilometres. A senator hopes for 300,000 lorries a year.",
+      "sources": [
+        41,
+        42
+      ]
+    },
+    {
+      "id": "PRY:last-epp",
+      "title": "The end of the EPP",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The last members of the Paraguayan People’s Army handed over their rifles and told prosecutors where to look for the missing",
+      "aside": "Three families had been asking that one question for years.",
+      "earliest": 2028,
+      "latest": 2039,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "quits": [
+        "PRY:epp"
+      ],
+      "today": "The group formed in 2005–2008 has lost most of its leaders to prison or death. The families of three kidnapped men, among them a former vice president taken in September 2020, still have no answer.",
+      "sources": [
+        12,
+        14,
+        13
+      ]
+    },
+    {
+      "id": "PRY:ueno-closed",
+      "title": "The Ueno file is closed",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "The liquidators of Ueno Bank closed the file with a quarter of a billion dollars of public money still missing",
+      "aside": "The bank had lived for five years. Its liquidation lived longer and kept better books.",
+      "earliest": 2032,
+      "latest": 2048,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "The central bank puts the hole at 1.9 billion dollars. It expects private savers and pension funds to be covered, but about 268 million dollars of other public money could be lost, and how long the liquidation will take is not known.",
+      "sources": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "PRY:beijing",
+      "title": "Taipei or Beijing",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Paraguay recognised Beijing, and the last embassy of Taiwan in South America lowered its flag",
+      "aside": "The beef exporters gave the dinner. The statue of Chiang Kai-shek was not invited and did not move.",
+      "earliest": 2028,
+      "latest": 2045,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [],
+      "today": "Paraguay has recognised Taiwan since 1957 and is its only South American ally. In October 2026 China sanctioned a Paraguayan minister over these ties. Ranchers and soy traders have long argued for the larger market, and Stroessner’s statue of Chiang still stands for the old friendship.",
+      "sources": [
+        37,
+        38,
+        6
+      ]
+    },
+    {
+      "id": "PRY:hospital-medicines",
+      "title": "Medicines in the public hospital",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Public hospitals went a whole year without sending a patient’s family out to buy the medicines",
+      "aside": "The sign that said “come back on Monday” was framed and hung in the waiting room.",
+      "earliest": 2030,
+      "latest": 2056,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "In June 2026 the head of the ruling party himself asked the president to guarantee medicines in public hospitals all year round. Two months later doctors struck across the country for three days over pay and working conditions. The government promised more medicines in the budget for 2027.",
+      "sources": [
+        77
+      ]
+    },
+    {
+      "id": "PRY:third-removal",
+      "title": "Congress removes another president",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Congress removed a president by impeachment for the third time since the return of democracy",
+      "aside": "The procedure takes about two days and by then had its own stationery.",
+      "earliest": 2029,
+      "latest": 2060,
+      "chance": 0.6,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "The Senate removed a president in June 2012 by 39 votes to 4, one day after the charges, and another in November 2026 by 44 to 0, also one day after. A third had resigned in 1999 while Congress was about to vote.",
+      "sources": [
+        26,
+        2,
+        27
+      ]
+    },
+    {
+      "id": "PRY:commuter-train",
+      "title": "The commuter train",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The commuter train left Asunción with passengers on board",
+      "aside": "It was eleven minutes late, which nobody who had waited for it thought worth mentioning.",
+      "earliest": 2033,
+      "latest": 2058,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "The government negotiated the line with Etihad Rail of the United Arab Emirates. After the change of president in November 2026 the new minister said that he would first study the draft contract and whether the train is worth it.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "PRY:one-pension-fund",
+      "title": "One pension fund for all",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Soldiers, police officers and teachers were moved into the same pension fund as everyone else",
+      "aside": "The bill had been urgent for so long that two of its authors had retired under the old rules.",
+      "earliest": 2031,
+      "latest": 2056,
+      "chance": 0.42,
+      "needs": [
+        "ageing"
+      ],
+      "stops": [],
+      "today": "The state employees’ fund lost 361 million dollars in the first eleven months of 2026, about a million a day, paid from taxes. Contributions cover 28% of soldiers’ pensions, 41% of those of the police and 55% of those of teachers. A reform passed this year was watered down in Congress.",
+      "sources": [
+        33
+      ]
+    },
+    {
+      "id": "PRY:chaco-water",
+      "title": "Water for the central Chaco",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Drinking water from the Paraguay River reached every village on the Chaco aqueduct, and stayed on",
+      "aside": "This time somebody had tested the pipe before inviting the president.",
+      "earliest": 2035,
+      "latest": 2062,
+      "chance": 0.42,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The aqueduct from Puerto Casado to Loma Plata cost more than 100 million dollars. The comptroller reported in 2025 that it does not work, that no feasibility study could be shown and that contracts were irregular under three governments. The state water company has repaired it enough to work in part. Prosecutors are investigating.",
+      "sources": [
+        43
+      ]
+    },
+    {
+      "id": "PRY:ypacarai",
+      "title": "Swimming in Lake Ypacaraí",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Children swam in Lake Ypacaraí again, and the health ministry did not object",
+      "aside": "The song about the lake had never gone out of fashion; now it was also accurate.",
+      "earliest": 2038,
+      "latest": 2064,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "warming3"
+      ],
+      "today": "The lake is the most polluted in the country, green with toxic algae, and bathing is discouraged. In December 2026 the Senate approved a loan of 154 million dollars for sewers in four towns of its basin, after the bill had waited a year; the Chamber of Deputies has yet to vote.",
+      "sources": [
+        45,
+        44
+      ]
+    },
+    {
+      "id": "PRY:copa-america",
+      "title": "A third Copa América",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Paraguay won the Copa América for the third time, and the holiday was declared before the final whistle",
+      "aside": "It was the only decree of that year which nobody challenged in court.",
+      "earliest": 2028,
+      "latest": 2064,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [],
+      "cycle": "Copa América",
+      "prize": "winner of the Copa América",
+      "today": "Paraguay won the Copa América in 1953 and 1979 and lost the final of 2011. At the World Cup of 2026 it knocked out Germany on penalties, and the calendar gained a “World Cup holiday” on 30 June.",
+      "sources": [
+        58,
+        62
+      ]
+    },
+    {
+      "id": "PRY:ayoreo-forest",
+      "title": "The last Ayoreo groups in the forest",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "The last Ayoreo families living without contact walked out of the Chaco forest",
+      "aside": "They said that they had been moving away from the machines for as long as they could remember.",
+      "earliest": 2036,
+      "latest": 2078,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "About a hundred Ayoreo were thought to live in isolation in the northern Chaco in 2013, the only such groups in South America outside the Amazon. Seventeen came out in 2004 as ranches cleared their forest. In 2024 Ayoreo organisations asked the state to stop projects that threaten the rest.",
+      "sources": [
+        55,
+        56
+      ]
+    },
+    {
+      "id": "PRY:guarani-court",
+      "title": "Justice in Guaraní",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The Supreme Court published its first judgment written entirely in Guaraní",
+      "aside": "Several law firms asked for a translation, for once in the other direction.",
+      "earliest": 2045,
+      "latest": 2084,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "In 2025, 38.7% of people used both languages at home and 27.9% only Guaraní, yet it remains mostly a spoken language: in 2018, 77% of ninth-graders fell below the expected level in written Guaraní.",
+      "sources": [
+        6,
+        51
+      ]
+    },
+    {
+      "id": "PRY:ill-gotten-land",
+      "title": "The estates of the dictatorship",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A court gave back to the state a great estate handed out illegally under the dictatorship",
+      "aside": "The case file had outlived the owner, his lawyers and the building it was kept in.",
+      "earliest": 2042,
+      "latest": 2082,
+      "chance": 0.2,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "Nearly eight million hectares were granted against the agrarian law to supporters of the regime between 1954 and 1989. The state has since done nothing to identify those who received them.",
+      "sources": [
+        54
+      ]
+    },
+    {
+      "id": "PRY:ten-metres",
+      "title": "The river at ten metres",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The Paraguay River passed ten metres at the port of Asunción, and the water stayed for two months",
+      "aside": "The marks of earlier floods on the harbour wall had to be checked by divers.",
+      "earliest": 2036,
+      "latest": 2080,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The record at Asunción is 9.01 metres, from May 1983. On 22 December 2026 the river stood at 8.68, and forecasts for the last days of the year ran from 8.90 to 9.95. Upstream, Concepción had already passed its own record. Nearly 42,000 families were affected, and newspapers counted more than twenty dead in the storms since 8 December.",
+      "sources": [
+        49,
+        47,
+        75,
+        76
+      ]
+    },
+    {
+      "id": "PRY:banado-park",
+      "title": "The low districts go back to the river",
+      "kind": "environment",
+      "tone": "neutral",
+      "headline": "The last families left the Bañado Sur for higher ground, and Asunción opened a park that is meant to flood",
+      "aside": "The river, which had never recognised the district boundaries, made no statement.",
+      "earliest": 2062,
+      "latest": 2094,
+      "chance": 0.38,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The poor riverside districts are evacuated at each great flood. In August 2026 the government opened bids for the first homes of a new district on 67 hectares of raised ground, planned for 2,500 families.",
+      "sources": [
+        46,
+        48
+      ]
+    },
+    {
+      "id": "PRY:last-soy",
+      "title": "The soy moves on",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Growers in San Pedro harvested their last soy and gave up on the crop",
+      "aside": "One silo was kept as a museum of the plant that had paid for the town.",
+      "earliest": 2066,
+      "latest": 2096,
+      "chance": 0.3,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "Soy, its meal and its oil had brought in 4.8 billion dollars by mid-December 2026, a record year. The exporters’ chamber says that months of extreme weather have already darkened the outlook for the next harvest.",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "id": "PRY:jaguar",
+      "title": "A jaguar crosses the east",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "A jaguar walked from the Mbaracayú forest to the reserves of Itaipú without leaving the trees",
+      "aside": "It was the first resident of the border region to make the journey without showing a document.",
+      "earliest": 2066,
+      "latest": 2097,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "today": "Nearly 90% of the original forest has disappeared since the 1960s. Itaipú’s refuge breeds jaguars in captivity, and in 2026 sent a female born there to a reserve in Brazil to widen the species’ gene pool.",
+      "sources": [
+        54,
+        64
+      ]
+    },
+    {
+      "id": "PRY:fewer-people",
+      "title": "Fewer Paraguayans",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The census found fewer Paraguayans than the one before",
+      "aside": "The statistics institute had announced it decades ahead, and was still asked to count again.",
+      "earliest": 2057,
+      "latest": 2092,
+      "chance": 0.58,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "people",
+          "under": 1,
+          "against": 10,
+          "first": true
+        }
+      ],
+      "today": "Women have 1.9 children on average, against seven in the 1950s, and 700,000 people have left in two decades. The population is put at 6.46 million, and the head of the statistics institute expects it to start shrinking.",
+      "sources": [
+        52,
+        53
+      ]
+    },
+    {
+      "id": "PRY:bicentenary",
+      "title": "Two hundred years of two parties",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Colorado Party celebrated its two hundredth birthday, two months after the Liberals had celebrated theirs",
+      "aside": "Each speech blamed the other party for everything since the second year.",
+      "earliest": 2087,
+      "latest": 2087,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "The Colorado Party was founded on 11 September 1887. The Liberals trace their own history to 10 July of the same year. The two are still the largest parties of the country.",
+      "sources": [
+        29,
+        59
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2023 Paraguayan general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2023_Paraguayan_general_election",
+      "date": "2026-11-22"
+    },
+    {
+      "title": "Paraguay Crisis: Peña Removal and Ueno Bank",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/paraguay-ueno-bank-crisis/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "2026 Paraguayan banking crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Paraguayan_banking_crisis",
+      "date": null
+    },
+    {
+      "title": "Protests over Ueno Bank and the impeachment push",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/paraguay-ueno-bank-protests-impeachment-push/",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Paraguay’s opposition takes Asunción from the Colorado Party and holds Ciudad del Este",
+      "publisher": "MercoPress",
+      "url": "https://en.mercopress.com/2026/10/05/paraguay-s-opposition-takes-asuncion-from-the-colorado-party-and-holds-ciudad-del-este",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "Paraguay Opposition Leads Asunción at 99.92% Counted",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/paraguay-municipal-election-results-asuncion-2026/",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "Paraguay explained 2026",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/paraguay-explained-2026/",
+      "date": "2026-10-04"
+    },
+    {
+      "title": "Oposición firma acuerdo electoral para presentar chapa presidencial única en 2028",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/politica/2026/12/15/oposicion-firma-acuerdo-electoral-para-presentar-chapa-presidencial-unica-en-2028/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "A un mes de la caída del peñismo, Cartes recupera el poder y marca el rumbo de la ANR hacia 2028",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/politica/2026/12/06/a-un-mes-de-la-caida-del-penismo-cartes-recupera-el-poder-y-marca-el-rumbo-de-la-anr-hacia-2028/",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Senadores colorados disidentes sellan unidad legislativa con miras al 2028",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/politica/2026/12/01/senadores-colorados-disidentes-sellan-unidad-legislativa-con-miras-al-2028/",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Presencia de la FTC no intimida a criminales y capos mafiosos siguen operando con total impunidad",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/policiales/2026/12/09/presencia-de-la-ftc-no-intimida-a-criminales-y-capos-mafiosos-siguen-operando-con-total-impunidad/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Ataque en Naranjito: Juan Martens cuestiona la hipótesis sobre el EPP",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/policiales/2026/07/23/ataque-en-naranjito-juan-martens-advierte-improvisacion-del-gobierno-y-cuestiona-la-hipotesis-sobre-el-epp/",
+      "date": "2026-07-23"
+    },
+    {
+      "title": "Insurgency in Paraguay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Insurgency_in_Paraguay",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Hija de Óscar Denis al Gobierno: “Si el EPP está debilitado, ¿cómo puede seguir matando y secuestrando?”",
+      "publisher": "Última Hora",
+      "url": "https://www.ultimahora.com/hija-de-oscar-denis-al-gobierno-si-el-epp-esta-debilitado-como-puede-seguir-matando-y-secuestrando",
+      "date": "2026-07"
+    },
+    {
+      "title": "A seis años del secuestro, Lorena Denis renueva el pedido de justicia y recuerda a Óscar Denis",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2026/09/07/a-seis-anos-del-secuestro-lorena-denis-renueva-el-pedido-de-justicia-y-recuerda-a-oscar-denis/",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Doble crimen en PJC: Policía descarta al PCC y señala al Comando Vermelho tras allanamientos",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/policiales/2026/10/21/doble-crimen-en-pjc-policia-descarta-al-pcc-y-senala-al-comando-vermelho-tras-allanamientos/",
+      "date": "2026-10-21"
+    },
+    {
+      "title": "Caen en Ciudad del Este dos miembros del PCC buscados por sicariato y narcotráfico",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/este/2026/12/16/caen-en-ciudad-del-este-dos-miembros-del-pcc-buscados-por-sicariato-y-narcotrafico/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Primeiro Comando da Capital",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Primeiro_Comando_da_Capital",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Sebastián Marset sobornó a funcionarios en Paraguay, según fiscales de EE.UU.",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/policiales/2026/11/16/sebastian-marset-soborno-a-funcionarios-en-paraguay-segun-fiscales-de-eeuu/",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Revocar la ley contra invasiones podría costarle al país US$ 200 millones al año",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/negocios/abc-campo/2026/08/22/revocar-la-ley-contra-invasiones-podria-costarle-al-pais-us-200-millones-al-ano/",
+      "date": "2026-08-22"
+    },
+    {
+      "title": "Ueno Bank: ARP exige señales para recuperar la confianza y una investigación sin privilegios",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/economia/2026/11/08/ueno-bank-arp-exige-senales-para-recuperar-la-confianza-y-una-investigacion-sin-privilegios/",
+      "date": "2026-11-08"
+    },
+    {
+      "title": "Movilización indígena y campesina en Asunción: reclaman tierra, presupuesto y fin de desalojos",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2026/04/22/movilizacion-indigena-y-campesina-en-asuncion-reclaman-tierra-presupuesto-y-fin-de-desalojos/",
+      "date": "2026-04-22"
+    },
+    {
+      "title": "Campesinos e indígenas ratifican rechazo a modificación de ley orgánica del Indert",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/politica/2026/09/16/campesinos-e-indigenas-ratifican-rechazo-a-modificacion-de-ley-organica-del-indert/",
+      "date": "2026-09-16"
+    },
+    {
+      "title": "FNC suspende su tradicional marcha anual: esto explican los campesinos",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2026/03/13/campesinos-de-la-fnc-no-marcharan-este-marzo-y-anuncian-nueva-etapa-en-la-lucha/",
+      "date": "2026-03-13"
+    },
+    {
+      "title": "¿Ataque a comunidad indígena? La versión de familiares sobre lo ocurrido en Canindeyú",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/policiales/2026/08/15/ataque-a-comunidad-indigena-la-version-de-familiares-sobre-lo-ocurrido-en-canindeyu/",
+      "date": "2026-08-15"
+    },
+    {
+      "title": "San Pedro: Policía y Fiscalía activan operativo mientras campesinos se alistan para invadir tierras de Senabico",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2025/12/03/san-pedro-policia-y-fiscalia-activan-operativo-mientras-campesinos-se-alistan-para-invadir-tierras-de-senabico/",
+      "date": "2025-12-03"
+    },
+    {
+      "title": "Impeachment of Fernando Lugo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Impeachment_of_Fernando_Lugo",
+      "date": null
+    },
+    {
+      "title": "Marzo paraguayo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Marzo_paraguayo",
+      "date": null
+    },
+    {
+      "title": "2017 Paraguayan crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2017_Paraguayan_crisis",
+      "date": null
+    },
+    {
+      "title": "Colorado Party (Paraguay)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Colorado_Party_(Paraguay)",
+      "date": null
+    },
+    {
+      "title": "Itaipú: Brasil plantea US$ 12,76 y que ANDE contrate 90% más potencia; Paraguay, seguir en US$ 19,28",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/economia/2026/12/15/itaipu-brasil-plantea-us-1276-y-que-ande-contrate-90-mas-potencia-paraguay-seguir-en-us-1928/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Itaipú: el Gobierno quiere mantener la tarifa de US$ 19,28 para sostener US$ 500 millones en gasto social",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/economia/2026/12/17/itaipu-el-gobierno-quiere-mantener-la-tarifa-de-us-1928-para-sostener-us-500-millones-en-gasto-social/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "IPPSE advierte riesgo de crisis energética desde 2031 y pide decisiones urgentes",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/economia/2026/10/16/ippse-advierte-riesgo-de-crisis-energetica-desde-2031-y-pide-decisiones-urgentes/",
+      "date": "2026-10-16"
+    },
+    {
+      "title": "Agujero de la Caja Fiscal crece y llegó a US$ 361 millones en once meses",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/economia/2026/12/18/agujero-de-la-caja-fiscal-crece-y-llego-a-us-361-millones-en-once-meses/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Jubilados del IPS anuncian movilización nacional y exigen un reajuste",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2026/12/21/jubilados-del-ips-anuncian-movilizacion-nacional-y-exigen-un-reajuste/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Huelga docente sigue firme; el martes conformarían una mesa de trabajo",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2026/09/11/huelga-docente-sigue-firme-el-martes-conformarian-una-mesa-de-trabajo/",
+      "date": "2026-09-11"
+    },
+    {
+      "title": "Conflicto en la Hidrovía: Paraguay presiona a Argentina por el peaje",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2026/09/01/conflicto-en-la-hidrovia-paraguay-presiona-a-argentina-por-el-peaje-y-busca-coordinar-postura-en-el-mercosur/",
+      "date": "2026-09-01"
+    },
+    {
+      "title": "China sanciona a ministros de Paraguay y Belice por sus vínculos con Taiwán",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/internacionales/2026/10/12/china-sanciona-a-ministros-de-paraguay-y-belice-por-sus-vinculos-con-taiwan/",
+      "date": "2026-10-12"
+    },
+    {
+      "title": "Paraguay–Taiwan relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Paraguay%E2%80%93Taiwan_relations",
+      "date": null
+    },
+    {
+      "title": "Cooperación militar: SOFA de EE.UU. supera US$ 32 millones",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/politica/2026/04/18/cooperacion-militar-sofa-de-eeuu-supera-us-32-millones/",
+      "date": "2026-04-18"
+    },
+    {
+      "title": "Puente de la Integración cerrará otro año sin funcionamiento pleno",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/este/2026/12/21/puente-de-la-integracion-cerrara-otro-ano-sin-funcionamiento-pleno/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Puente de la Bioceánica: se concretó anoche la unión de Paraguay y Brasil por territorio chaqueño",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/chaco/2026/07/16/puente-de-la-bioceanica-se-concreto-anoche-la-union-de-paraguay-y-brasil-por-territorio-chaqueno/",
+      "date": "2026-07-16"
+    },
+    {
+      "title": "Corredor Bioceánico: Leite habla de “interés” de tren de carga y ruta por parte de Brasil y Bolivia",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/economia/2026/12/04/corredor-bioceanico-leite-habla-de-interes-de-tren-de-carga-y-ruta-por-parte-de-brasil-y-bolivia/",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Contraloría ratifica que fracasó el acueducto Chaco: despilfarro, sin control y comunidades sin agua",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/economia/2025/12/14/contraloria-ratifica-que-fracaso-el-acueducto-chaco-despilfarro-sin-control-y-comunidades-sin-agua/",
+      "date": "2025-12-14"
+    },
+    {
+      "title": "Aprueban crédito para alcantarillado en ciudades de la cuenca del lago Ypacaraí",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/politica/2026/12/16/aprueban-credito-para-alcantarillado-en-ciudades-de-la-cuenca-del-lago-ypacarai/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Ypacaraí Lake",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ypacara%C3%AD_Lake",
+      "date": null
+    },
+    {
+      "title": "Plan de viviendas del Bañado Sur: las empresas que ofertaron y las obras previstas",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/economia/2026/08/05/plan-de-viviendas-del-banado-sur-las-empresas-que-ofertaron-y-las-obras-previstas-en-el-predio-de-67-hectareas-refuladas/",
+      "date": "2026-08-05"
+    },
+    {
+      "title": "Crecida del río Paraguay: prevén picos superiores a los de 1983 en todas las ciudades",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2026/12/21/crecida-del-rio-paraguay-preven-picos-superiores-a-los-de-1983-en-todas-las-ciudades/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Crecida del río Paraguay: suman 31.000 las familias afectadas",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2026/12/16/crecida-del-rio-paraguay-suman-31000-las-familias-afectadas/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Asunción River Half a Metre From 1983 Record",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/asuncion-river-half-metre-from-1983-record/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Juan Carlos Baruja: “Vamos a analizar la conveniencia o no del tren de cercanías”",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/economia/2026/11/15/juan-carlos-baruja-vamos-a-analizar-la-conveniencia-o-no-del-tren-de-cercanias/",
+      "date": "2026-11-15"
+    },
+    {
+      "title": "La trampa del guaraní en PISA: por qué tomar la prueba en nuestro idioma no mejoraría los resultados",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2026/09/12/la-trampa-del-guarani-en-pisa-por-que-tomar-la-prueba-en-nuestro-idioma-no-mejorara-los-resultados/",
+      "date": "2026-09-12"
+    },
+    {
+      "title": "¿Nuevo mapa demográfico en Paraguay? La natalidad cae y la población tiende a envejecer",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2026/09/15/nuevo-mapa-demografico-en-paraguay-la-natalidad-cae-y-la-poblacion-tiende-a-envejecer/",
+      "date": "2026-09-15"
+    },
+    {
+      "title": "Demographics of Paraguay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Paraguay",
+      "date": null
+    },
+    {
+      "title": "Paraguay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Paraguay",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Ayoreo people",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ayoreo_people",
+      "date": null
+    },
+    {
+      "title": "Ayoreos piden frenar proyectos que afectan a los nativos en aislamiento voluntario",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/chaco/2024/12/05/ayoreos-piden-frenar-proyectos-que-afectan-a-los-nativos-en-aislamiento-voluntario/",
+      "date": "2024-12-05"
+    },
+    {
+      "title": "2031 Pan American Games",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2031_Pan_American_Games",
+      "date": null
+    },
+    {
+      "title": "Paraguay national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Paraguay_national_football_team",
+      "date": null
+    },
+    {
+      "title": "Authentic Radical Liberal Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Authentic_Radical_Liberal_Party",
+      "date": null
+    },
+    {
+      "title": "Los abrazos republicanos marcaron la historia con fraudes e impunidad",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/politica/2023/01/07/los-abrazos-republicanos-marcaron-la-historia-con-fraudes-e-impunidad/",
+      "date": "2023-01-07"
+    },
+    {
+      "title": "Centurión: cartismo usa “el mundo del revés” contra Wiens y advierte un “efecto Prieto”",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/politica/2026/08/13/centurion-cartismo-usa-el-mundo-del-reves-contra-wiens-y-advierte-un-efecto-prieto/",
+      "date": "2026-08-13"
+    },
+    {
+      "title": "2026 in Paraguay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Paraguay",
+      "date": "2026-11-22"
+    },
+    {
+      "title": "¿Globo sonda o vocero cartista? Yamil Esgaib desliza intención de reforma constitucional",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/politica/2026/06/23/globo-sonda-o-vocero-cartista-yamil-esgaib-desliza-intencion-de-reforma-constitucional/",
+      "date": "2026-06-23"
+    },
+    {
+      "title": "Trasladan con fines de reproducción a yaguareté nacida en Itaipú",
+      "publisher": "Última Hora",
+      "url": "https://www.ultimahora.com/trasladan-con-fines-de-reproduccion-a-yaguarete-nacida-en-itaipu",
+      "date": "2026"
+    },
+    {
+      "title": "Complejo soja se acerca a los US$ 5.000 millones en exportaciones",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/negocios/abc-campo/2026/12/14/complejo-soja-se-acerca-a-los-us-5000-millones-en-exportaciones/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Miguel Prieto: queda firme inicio de juicio en caso Tajy",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/politica/2026/12/11/miguel-prieto-queda-firme-inicio-de-juicio-en-caso-tajy/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Armed Forces of Paraguay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Armed_Forces_of_Paraguay",
+      "date": null
+    },
+    {
+      "title": "Tres días después del temporal despliegan 1.000 militares para despejar calles",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2026/12/11/tres-dias-despues-del-temporal-despliegan-1000-militares-para-despejar-calles/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "2025 Paraguayan protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Paraguayan_protests",
+      "date": null
+    },
+    {
+      "title": "Brazil Cuts Itaipu Power Rate 27.7% for 2027",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/brazil-cuts-itaipu-power-rate-2027/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Sin tarifa de Itaipú a semanas del 2027: Riquelme dice que “quizás no haga falta” otra reunión",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/economia/2026/12/16/sin-tarifa-de-itaipu-a-semanas-del-2027-riquelme-dice-que-quizas-no-haga-falta-otra-reunion/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Brazilian Intelligence Agency",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brazilian_Intelligence_Agency",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "El EPP unió fuerzas con otro grupo criminal en ataque a puesto policial",
+      "publisher": "Última Hora",
+      "url": "https://www.ultimahora.com/el-epp-unio-fuerzas-con-otro-grupo-criminal-en-ataque-a-puesto-policial",
+      "date": "2026-07-24"
+    },
+    {
+      "title": "Caso Ueno: imputan y ordenan detención de extitular de IPS, Jorge Brítez, y otros más",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/nacionales/2026/12/22/caso-ueno-imputan-y-ordenan-detencion-de-extitular-de-ips-jorge-britez-y-otros-mas/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Paraguay Floods Hit 42,000 Families",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/paraguay-flood-count-passes-33000-families/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Paraguay River Tops 9 Metres at Concepción",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/paraguay-el-nino-flood-deaths-24-asuncion-river-8-07-metres/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Cartes exhortó “máxima prioridad” a la salud pero Peña ninguneó a médicos",
+      "publisher": "ABC Color",
+      "url": "https://www.abc.com.py/politica/2026/09/04/cartes-exhorto-maxima-prioridad-a-la-salud-pero-pena-ninguneo-a-medicos/",
+      "date": "2026-09-04"
+    },
+    {
+      "title": "Global Instances of Coups, version of 29 August 2026",
+      "publisher": "Jonathan Powell and Clayton Thyne",
+      "url": "https://jonathanmpowell.com/coups/",
+      "date": "2026-08-29"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Itaipú: the 12.76 dollars are a provisional tariff that Brazil’s regulator has set for 2027, not only a proposal of its staff; added the Brazilian spying admitted in 2025",
+      "Joint Task Force: it covers seven departments since 2024, not “the whole east”",
+      "Naranjito attack: ten weapons identified, not “twenty or thirty men”; added the official finding that the EPP acted with local traffickers, beside those who doubt it",
+      "EPP: added the two girls of eleven killed by soldiers in 2020, a week before the former vice president was kidnapped; trend from easing to steady, as deaths went from one in 2023 to three in 2026",
+      "Canindeyú networks: “largest network” removed, no source ranks them; both main groups named",
+      "PCC: founded in 1993; 2016 is the year it took the border",
+      "Land: removed the July camp, the yearly march without a gap and the housing subsidies, which no source supports; added the share of land held by 2.6% of owners and the peasant leaders killed since 1989",
+      "Colorado rule: the opposition did not lose only because it was divided, since an alliance lost in 2018; title made neutral",
+      "Ueno Bank: payouts began after two days, not two weeks; “culprits” replaced by “the accused”; the pension fund covers all public employees; added the charges of 22 December over the social security fund",
+      "Argentina: the toll was imposed without the other signatories; “breaks the treaty” was not in the source",
+      "Economy: removed a deficit of 4% of output in 2027, which no source gives",
+      "Electricity: 800 to 1,000 megawatts a year are the need of the 2030s, not today’s growth; chance from 0.42 to 0.30",
+      "Flood: figures of 22 December, both official forecasts, the record at Concepción and the deaths in the storms",
+      "Lake Ypacaraí: the loan still needs the Chamber of Deputies; Chaco aqueduct: it now works in part",
+      "Thread on a second presidential term replaced by one on medicines in public hospitals, a main complaint of 2026 that was missing",
+      "Chances lowered: alternation 0.50 to 0.45, end of the EPP 0.36 to 0.25, Beijing 0.38 to 0.33; four asides rewritten"
+    ],
+    "unconfirmed": [
+      "All 78 sources answer when opened one at a time; ABC Color, The Rio Times and Wikipedia drop some requests when all are opened at once",
+      "Web search ran out after two queries, so later news was followed only through links on the front pages and articles of ABC Color, Última Hora and The Rio Times",
+      "The count of town halls won in October 2026 is preliminary, and the 24.35% of 2023 belongs to an alliance led by the Liberals",
+      "Who attacked Naranjito, and what happened at Tekoha Yapo, are still disputed",
+      "River levels, families affected and storm deaths change daily; there is no single official death toll",
+      "Shares, tilts, playbooks and chances are judgements"
+    ]
+  }
+}

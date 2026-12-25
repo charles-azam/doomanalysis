@@ -1,0 +1,39 @@
+---
+import type { Middle, Nation, Range } from '../../../model/century/middle-file.ts'
+
+/** People, births and life expectancy in 2100 by income and in the largest countries, beside the United Nations' medium projection. */
+type Props = { nations: Middle['nations']; futures: number }
+const { nations, futures } = Astro.props
+const log = (value: number): number => Math.log(value)
+type Column = { title: string; unit: string; ends: [string, string]; at: (value: number, nation: Nation) => number; engine: (nation: Nation) => Range; un: (nation: Nation) => number; show: (value: number) => string }
+const millions = (value: number): string => (value >= 100 ? Math.round(value).toLocaleString('en-US') : value.toFixed(0))
+const columns: Column[] = [
+  { title: 'People', unit: 'million · bar: times 2025', ends: ['× 0.25', '× 8'], at: (value, nation) => log((4 * value) / nation.now) / log(32), engine: (nation) => nation.engine.people, un: (nation) => nation.un.people, show: millions },
+  { title: 'Births', unit: 'per woman', ends: ['0.8', '2.8'], at: (value) => (value - 0.8) / 2, engine: (nation) => nation.engine.births, un: (nation) => nation.un.births, show: (value) => value.toFixed(2) },
+  { title: 'Life expectancy', unit: 'years', ends: ['55', '105'], at: (value) => (value - 55) / 50, engine: (nation) => nation.engine.life, un: (nation) => nation.un.life, show: (value) => value.toFixed(0) },
+]
+const place = (share: number): number => Math.min(100, Math.max(0, 100 * share))
+const rows = (list: readonly Nation[]) => list.map((nation) => ({
+  name: nation.name,
+  cells: columns.map((column) => {
+    const [low, middle, high] = column.engine(nation), un = column.un(nation), at = (value: number): number => place(column.at(value, nation))
+    return { title: column.title, text: `${column.show(middle)} (${column.show(low)}–${column.show(high)})`, un: column.show(un), left: at(low), width: at(high) - at(low), middle: at(middle), other: at(un) }
+  }),
+}))
+---
+
+<p class="small grey">Published: <a class="source" href="https://population.un.org/wpp/">United Nations</a>, medium projection, 2024 revision · births and life averaged over people · {futures.toLocaleString('en-US')} futures that reach 2100</p>
+<div class="nations">
+  <div class="head"><span />{columns.map((column) => <span><b>{column.title}</b><small class="grey">{column.unit}</small><small class="ends grey" aria-hidden="true"><i>{column.ends[0]}</i><i>{column.ends[1]}</i></small></span>)}</div>
+  {[nations.groups, nations.largest].map((list) => rows(list).map((row, k) => (
+    <div class:list={['row', { first: k === 0 }]}>
+      <span class="name">{row.name}</span>
+      {row.cells.map((cell) => (
+        <span class="cell" data-title={cell.title}>
+          <span class="figures" role="group" aria-label={`${cell.title}: the engine ${cell.text}, the United Nations ${cell.un}`}>{cell.text}<em><i class="o published" />{cell.un}</em></span>
+          <span class="bar" aria-hidden="true"><i class="line" style={`left:${cell.left.toFixed(1)}%;width:${cell.width.toFixed(1)}%`} /><i class="o published" style={`left:${cell.other.toFixed(1)}%`} /><i class="o engine" style={`left:${cell.middle.toFixed(1)}%`} /></span>
+        </span>
+      ))}
+    </div>
+  )))}
+</div>

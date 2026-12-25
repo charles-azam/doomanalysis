@@ -1,0 +1,2408 @@
+{
+  "iso3": "PSE",
+  "name": "Palestine",
+  "asOf": "2026-12-23",
+  "summary": "Palestine is a state recognised by most of the world and governed in full by no one who lives there. In Gaza a ceasefire of October 2025 stopped the largest offensives, not the killing: Israel’s army holds about two thirds of the Strip, Hamas has resigned its government but not its weapons, and most people live in tents. In the West Bank settlements grow, settler attacks on the olive harvest reached a record in 2026, and the Palestinian Authority pays half salaries while Israel withholds its customs revenue. The first national elections since 2006 were put off again, to September 2027. A new Israeli government took office in December, promising to restrain violent settlers and to disarm Hamas.",
+  "government": {
+    "system": "A republic on paper, under Israeli occupation. The president has ruled by decree since his term ended in 2009 and there is no parliament. The Authority administers the cities of the West Bank. Gaza is split between an Israeli army zone and a western part still policed by Hamas, which a committee of technocrats is to take over",
+    "since": 1994,
+    "lastElection": 2006,
+    "nextElection": 2027,
+    "everyYears": 4,
+    "rules": "PSE:fatah"
+  },
+  "blocs": [
+    {
+      "actor": "PSE:fatah",
+      "share": 0.22,
+      "year": 2026,
+      "source": 2
+    },
+    {
+      "actor": "PSE:hamas",
+      "share": 0.19,
+      "year": 2026,
+      "source": 2
+    },
+    {
+      "actor": "PSE:independent-list",
+      "share": 0.08,
+      "year": 2026,
+      "source": 2
+    },
+    {
+      "actor": "PSE:pflp",
+      "share": 0.03,
+      "year": 2026,
+      "source": 2
+    },
+    {
+      "actor": "PSE:pij",
+      "share": 0.02,
+      "year": 2026,
+      "source": 2
+    },
+    {
+      "actor": "PSE:initiative",
+      "share": 0.02,
+      "year": 2026,
+      "source": 2
+    }
+  ],
+  "actors": [
+    {
+      "id": "PSE:authority",
+      "name": "Palestinian Authority and its presidency",
+      "short": "Palestinian Authority",
+      "kind": "institution",
+      "base": "The government recognised abroad as that of the State of Palestine. It administers the cities of the West Bank and claims Gaza and East Jerusalem",
+      "aim": "A state on the lines of 1967 with East Jerusalem as its capital, and one administration for the West Bank and Gaza",
+      "status": "Mahmoud Abbas, elected in 2005, governs by decree; Mohammad Mustafa is prime minister. It pays half salaries, published a draft constitution in February 2026 and put off the November elections to September 2027.",
+      "since": 1994,
+      "weight": 6,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        47,
+        9,
+        7,
+        49,
+        48
+      ]
+    },
+    {
+      "id": "PSE:security-forces",
+      "name": "Palestinian security services in the West Bank",
+      "short": "PA security services",
+      "kind": "army",
+      "base": "The Authority’s police, national security forces and intelligence services, recruited largely among Fatah supporters",
+      "aim": "Hold the cities, prevent a repeat of 2007 and remain the only Palestinians who carry arms there",
+      "status": "Fought the armed groups of Jenin camp from December 2024 to January 2025, shortly before Israel’s army emptied it. They draw half pay like other public employees and cannot act against settlers.",
+      "since": 1994,
+      "weight": 5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        36,
+        9,
+        30
+      ]
+    },
+    {
+      "id": "PSE:fatah",
+      "name": "Fatah (Palestinian National Liberation Movement)",
+      "short": "Fatah",
+      "kind": "party",
+      "base": "The party of the Authority: its officials, the older cadres of the PLO and a wide following in West Bank towns and camps",
+      "aim": "Statehood through diplomacy and recognition, and control of the succession",
+      "status": "Re-elected Mahmoud Abbas as its chairman in May 2026, while the imprisoned Marwan Barghouti drew the most votes for its Central Committee. Its supporters won most seats in the local elections of April, many without an opponent; an Israeli institute that studied the results found that independents often won or shared power where there was a contest.",
+      "since": 1959,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 45,
+        "unit": "seats of 132 in the parliament elected in 2006",
+        "year": 2006,
+        "source": 5
+      },
+      "sources": [
+        27,
+        6,
+        28,
+        5
+      ]
+    },
+    {
+      "id": "PSE:dissident-list",
+      "name": "Dissident Fatah list of 2026",
+      "short": "Dissident Fatah list",
+      "kind": "movement",
+      "base": "Fatah voters who want new leaders, former prisoners and their families",
+      "aim": "Replace the leadership of the Authority by a vote and speak for the prisoners",
+      "status": "Led by Qadoura Fares and Fadwa Barghouti and backed by Marwan Barghouti from prison. It tied for first place, at 22 percent of decided likely voters, in the last poll before the vote was put off.",
+      "since": 2026,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "PSE:reform-current",
+      "name": "Reformist Current within Fatah",
+      "short": "Fatah Reformist Current",
+      "kind": "movement",
+      "base": "Followers of a former head of security in Gaza who has lived in the Emirates since Fatah expelled him",
+      "aim": "Return to Palestinian politics, with Emirati and Egyptian goodwill, as a broker for Gaza",
+      "status": "Mohammed Dahlan, expelled from Fatah in 2011, agreed in September 2026 on a joint electoral list with Hamas, his enemy of 2007, and Islamic Jihad.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        34,
+        0,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "PSE:hamas",
+      "name": "Hamas (Islamic Resistance Movement)",
+      "short": "Hamas",
+      "kind": "party",
+      "base": "Islamist voters in Gaza and the West Bank, its charities and mosques, and leaders abroad",
+      "aim": "End the occupation, stay a force in Palestinian politics and give up arms only against an Israeli withdrawal",
+      "status": "Khalil al-Hayya became its leader in July 2026. Its administration in Gaza resigned the same month after 19 years, though its police and courts are still at work in the west of the Strip. A newspaper inquiry of December found that it raises money by threatening merchants, which it denies. It accepts disarmament by stages, and 19 percent of Palestinians said in October that they support it.",
+      "since": 1987,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 74,
+        "unit": "seats of 132 in the parliament elected in 2006",
+        "year": 2006,
+        "source": 5
+      },
+      "sources": [
+        29,
+        0,
+        1,
+        2,
+        15
+      ]
+    },
+    {
+      "id": "PSE:qassam",
+      "name": "Izz ad-Din al-Qassam Brigades",
+      "short": "Qassam Brigades",
+      "kind": "armed group",
+      "base": "The armed wing of Hamas, in western Gaza and in cells in the West Bank",
+      "aim": "Survive as a force, hold western Gaza and make Israel pay for staying",
+      "status": "Israel has killed one commander after another: two in May 2026 and a third, Nafez Sabih, on 6 December. The brigades still police western Gaza and object to a plan to destroy the weapons they would hand over.",
+      "since": 1991,
+      "weight": 5,
+      "arms": 2,
+      "size": {
+        "value": 30000,
+        "unit": "fighters when the war began, by the Israeli army’s count",
+        "year": 2023,
+        "source": 68
+      },
+      "sources": [
+        16,
+        22,
+        1,
+        29,
+        68
+      ]
+    },
+    {
+      "id": "PSE:pij",
+      "name": "Palestinian Islamic Jihad and its al-Quds Brigades",
+      "short": "Islamic Jihad",
+      "kind": "armed group",
+      "base": "A smaller Islamist movement in Gaza and the northern West Bank, whose money has historically come mainly from Iran, Syria and Hezbollah",
+      "aim": "Armed struggle until the end of Israel; it has long rejected negotiations",
+      "status": "Its fighters accepted the disarmament plan for Gaza on 2 August 2026, and it joined the electoral list agreed with Hamas in September.",
+      "since": 1981,
+      "weight": 3,
+      "arms": 1,
+      "size": {
+        "value": 4000,
+        "unit": "fighters",
+        "year": 2026,
+        "source": 31
+      },
+      "sources": [
+        31,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "PSE:camp-brigades",
+      "name": "Jenin Brigades and the other armed groups of the camps",
+      "short": "Camp brigades",
+      "kind": "armed group",
+      "base": "Young men of the refugee camps of Jenin, Tulkarm, Nur Shams and Balata, from Islamic Jihad, Hamas and the al-Aqsa Martyrs’ Brigades alike",
+      "aim": "Fight army raids and settlers, and refuse the Authority’s order to hand over their guns",
+      "status": "Scattered since the army emptied three camps in early 2025. More than 50 checkpoints were closed and Balata was surrounded in December 2026, in raids that Israel said were meant to stop an attack.",
+      "since": 2021,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        35,
+        37,
+        19,
+        17
+      ]
+    },
+    {
+      "id": "PSE:pflp",
+      "name": "Popular Front for the Liberation of Palestine",
+      "short": "PFLP",
+      "kind": "party",
+      "base": "The secular left: students, unions and prisoners’ families, in the West Bank and among refugees",
+      "aim": "One democratic state in place of the Oslo agreements, and the return of the refugees",
+      "status": "Its general secretary, Ahmad Sa’adat, has been in an Israeli prison since 2006. It boycotts the leading bodies of the PLO and polls about 3 percent.",
+      "since": 1967,
+      "weight": 2,
+      "arms": 1,
+      "size": {
+        "value": 3,
+        "unit": "seats of 132 in the parliament elected in 2006",
+        "year": 2006,
+        "source": 5
+      },
+      "sources": [
+        32,
+        2,
+        5
+      ]
+    },
+    {
+      "id": "PSE:initiative",
+      "name": "Palestinian National Initiative (al-Mubadara)",
+      "short": "National Initiative",
+      "kind": "party",
+      "base": "Secular, urban and professional voters who want neither Fatah nor Hamas",
+      "aim": "Elections, clean government and unarmed resistance",
+      "status": "Its list stood at 13 percent in October 2026. Its secretary-general, Mustafa Barghouti, called the postponement of the vote totally unacceptable.",
+      "since": 2002,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 2,
+        "unit": "seats of 132 in the parliament elected in 2006",
+        "year": 2006,
+        "source": 33
+      },
+      "sources": [
+        33,
+        2,
+        7
+      ]
+    },
+    {
+      "id": "PSE:independent-list",
+      "name": "National Independent List",
+      "short": "Independent list",
+      "kind": "movement",
+      "base": "Professionals, business owners and voters without a party, a third of the public and nearly half in the West Bank",
+      "aim": "Jobs, investment and a government of competent people",
+      "status": "Headed by the industrialist Bashar Masri, who built the new town of Rawabi. It tied for first place among nine lists in the poll of October 2026.",
+      "since": 2026,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "PSE:ncag",
+      "name": "National Committee for the Administration of Gaza",
+      "short": "Gaza committee",
+      "kind": "institution",
+      "base": "Fifteen or so technocrats from Gaza, chosen by the Palestinian factions, vetted by Israel and supervised by the Board of Peace",
+      "aim": "Take over ministries, police and services in Gaza from Hamas, and start to rebuild",
+      "status": "Appointed in January 2026 and still based in Cairo. Israel approved its work in July without a date of entry. In December it signed for the training of a new police force in Egypt.",
+      "since": 2026,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        20,
+        15
+      ]
+    },
+    {
+      "id": "PSE:board",
+      "name": "Board of Peace and its International Stabilization Force",
+      "short": "Board of Peace",
+      "kind": "foreign force",
+      "base": "A body chaired by the President of the United States and mandated for Gaza by the UN Security Council until 2027",
+      "aim": "Disarm Hamas, bring in foreign troops, rebuild Gaza and hand it to vetted Palestinians",
+      "status": "Announced a recovery plan of 2.45 billion dollars in September 2026. In November Israel approved a deployment of about 4,000 soldiers, of whom up to 500 were to enter within sixty days.",
+      "since": 2026,
+      "weight": 6,
+      "arms": 2,
+      "size": {
+        "value": 4000,
+        "unit": "soldiers approved for a first deployment",
+        "year": 2026,
+        "source": 21
+      },
+      "sources": [
+        22,
+        21,
+        1,
+        14
+      ]
+    },
+    {
+      "id": "PSE:israel",
+      "name": "State of Israel: its army, police and Civil Administration",
+      "short": "Israel",
+      "kind": "foreign force",
+      "base": "The occupying power, answerable to Israeli voters. It controls the borders, the airspace, most of Gaza and about three fifths of the West Bank",
+      "aim": "Prevent another 7 October, disarm Hamas, keep military freedom of action and protect the settlements",
+      "status": "A government led by Gadi Eisenkot took office on 10 December 2026. It promises to curb settler violence and to carry out the Gaza plan, keeps up its strikes and approved about 3,000 settlement homes in its first week.",
+      "since": 1967,
+      "weight": 10,
+      "arms": 5,
+      "size": null,
+      "sources": [
+        0,
+        17,
+        18,
+        14,
+        23
+      ]
+    },
+    {
+      "id": "PSE:yesha",
+      "name": "Yesha Council",
+      "short": "Yesha Council",
+      "kind": "community organisation",
+      "base": "The councils of the Israeli settlements in the West Bank; about 750,000 Israelis live there and in East Jerusalem",
+      "aim": "More settlements and Israeli sovereignty over the West Bank",
+      "status": "Its strongest allies left the government in December 2026, a week after the army had signed ten settlement zones into being. In October 2026 it obtained a ban on activists who help with the olive harvest. Its leaders have condemned attacks on Palestinians in the past as harmful to the settlements.",
+      "since": 1980,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        40,
+        0,
+        48,
+        66,
+        39
+      ]
+    },
+    {
+      "id": "PSE:outposts",
+      "name": "Hilltop Youth and the outpost networks",
+      "short": "Outpost groups",
+      "kind": "movement",
+      "base": "Groups of young settlers around the unauthorised outposts, more than a hundred in Area C alone; officials and some settler rabbis condemn them",
+      "aim": "Drive Palestinian herders and villagers off the land, with or without the state",
+      "status": "Behind much of the arson and beatings of 2026, including fires at churches and in olive groves. The new Israeli government ordered some thirty outposts removed and brought back detention without trial for violent settlers.",
+      "since": null,
+      "weight": 3,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        39,
+        17,
+        0,
+        12,
+        66
+      ]
+    },
+    {
+      "id": "PSE:popular-forces",
+      "name": "Popular Forces and the allied militias of eastern Gaza",
+      "short": "Popular Forces",
+      "kind": "armed group",
+      "base": "Armed men from Rafah and Khan Yunis, some of them Bedouin, on the Israeli side of the Yellow Line",
+      "aim": "Replace Hamas in their districts and earn a place in the future police",
+      "status": "Armed by Israel, as its officials acknowledge. Hamas calls them traitors, the founder’s own tribe disowned him, and they deny accusations of looting aid. He was shot in December 2025 in a quarrel inside the group; Ghassan Duhine took over.",
+      "since": 2023,
+      "weight": 2,
+      "arms": 1,
+      "size": {
+        "value": 700,
+        "unit": "men at most in the Popular Forces alone, by an estimate of 500 to 700",
+        "year": 2025,
+        "source": 24
+      },
+      "sources": [
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "id": "PSE:waqf",
+      "name": "Jerusalem Islamic Waqf",
+      "short": "Jerusalem Waqf",
+      "kind": "religious body",
+      "base": "The Jordanian-run foundation that administers the al-Aqsa compound",
+      "aim": "Keep the order of 1967: Muslim prayer, visits by others, and Jordan as custodian",
+      "status": "In 2026, during its war with Iran, Israel closed the compound to Palestinians for 40 days, Eid al-Fitr included, and restricted the Church of the Holy Sepulchre in the same way. The daily time for Jewish visits grew by half an hour.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        42,
+        43
+      ]
+    },
+    {
+      "id": "PSE:unrwa",
+      "name": "UN Relief and Works Agency for Palestine Refugees (UNRWA)",
+      "short": "UNRWA",
+      "kind": "institution",
+      "base": "Refugees of 1948 and their descendants: schools, clinics and food in the camps",
+      "aim": "Keep its services and its mandate until there is a political solution",
+      "status": "Israel bars it, accusing it of ties with Hamas, and demolished its former headquarters in East Jerusalem in January 2026. An American inspector general said that more than 100 of its staff were affiliated with Hamas’s armed wing. In December UNRWA counted 44 cases in six months of Hamas intimidating its staff or entering its premises, which Hamas dismisses.",
+      "since": 1949,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 5900000,
+        "unit": "refugees registered",
+        "year": 2026,
+        "source": 44
+      },
+      "sources": [
+        44
+      ]
+    },
+    {
+      "id": "PSE:unions",
+      "name": "Palestinian General Federation of Trade Unions",
+      "short": "Trade unions",
+      "kind": "union or business",
+      "base": "Organised workers of the West Bank and Gaza, many of them long employed in Israel",
+      "aim": "Wages paid in full, a floor on pay and work permits",
+      "status": "Split like the country between Ramallah and Gaza. Its members have lost work in Israel since 2023, and public employees receive half their pay.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        45,
+        9
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "PSE:gaza",
+      "title": "Gaza: weapons first or withdrawal first",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "Israel, with the Board of Peace",
+          "actors": [
+            "PSE:israel",
+            "PSE:board"
+          ]
+        },
+        {
+          "name": "Hamas, Islamic Jihad and their allies",
+          "actors": [
+            "PSE:hamas",
+            "PSE:qassam",
+            "PSE:pij"
+          ]
+        }
+      ],
+      "about": "On 7 October 2023 a Hamas-led attack killed 1,195 people in Israel, and 251 were taken hostage. Israel’s war in Gaza has since killed almost 75,000 Palestinians, by the count of the health ministry there. UN investigators concluded that it amounts to genocide, which Israel rejects. The ceasefire of October 2025 left the Strip cut in two and more than 1,800 people have been killed under it. Hamas says it will give up its weapons as the army leaves; Israel says the army will not leave before the weapons are gone. In December 2026 its defence minister set a limit of three months.",
+      "regions": [
+        "Gaza City",
+        "Khan Yunis",
+        "Rafah",
+        "the refugee camps of central Gaza",
+        "the Yellow Line"
+      ],
+      "local": true,
+      "since": 1967,
+      "rung": 4,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Military and diplomatic support to Israel; it wrote the peace plan and chairs the Board of Peace",
+          "source": 1
+        },
+        {
+          "who": "Iran",
+          "iso3": "IRN",
+          "side": 1,
+          "how": "Money for Hamas since the 1980s, much of it through Hezbollah, and the main backer of Islamic Jihad",
+          "source": 29
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1967,
+          "what": "Israel occupied the Gaza Strip in the Six-Day War; it withdrew its settlements and soldiers in 2005 and kept control of the borders and airspace",
+          "source": 48
+        },
+        {
+          "year": 2023,
+          "what": "The Hamas-led attack of 7 October opened the deadliest war of the conflict; a first ceasefire that November broke down",
+          "source": 1
+        },
+        {
+          "year": 2025,
+          "what": "A second ceasefire ended in March with a surprise Israeli attack; a third began on 10 October, with an exchange of hostages and prisoners",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "Hamas and other factions accepted disarmament at the end of July, on condition of an Israeli withdrawal; each side still waits for the other",
+          "source": 1
+        }
+      ],
+      "triggers": [
+        "The end of the three-month deadline in the spring of 2027",
+        "The killing of a Hamas leader or a strike on a crowded shelter",
+        "An attack on foreign or Israeli soldiers at the Yellow Line",
+        "A cut in aid during winter",
+        "The end of the Security Council mandate in 2027"
+      ],
+      "restraints": [
+        "Washington’s investment in its own plan",
+        "Egypt and Qatar, who still speak to everyone",
+        "Exhaustion: 62 percent of Palestinians say that nobody won the war",
+        "An Israeli government that wants its foreign relations back"
+      ],
+      "settlement": "Weapons and tunnels handed to the new police in stages, each matched by a withdrawal, until foreign soldiers stand on the border and Palestinians govern the whole Strip.",
+      "rupture": "The deadline passes, the army goes back into Gaza City and the camps, the foreign contingents leave, and the Yellow Line moves to the sea.",
+      "share": 0.36,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.32,
+            "repress": 0.4,
+            "campaign": 0.18,
+            "settle": 0.1
+          },
+          "high": {
+            "fight": 0.6,
+            "repress": 0.22,
+            "bargain": 0.14,
+            "settle": 0.04
+          },
+          "because": "Israel signed two truces in 2025, ended the first by surprise and has struck almost daily under the second, while its line moved from 53 to about 65 percent of the Strip."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.42,
+            "arm": 0.26,
+            "campaign": 0.12,
+            "repress": 0.14,
+            "settle": 0.06
+          },
+          "high": {
+            "fight": 0.52,
+            "bargain": 0.22,
+            "arm": 0.18,
+            "split": 0.05,
+            "settle": 0.03
+          },
+          "because": "Hamas gave back the hostages, resigned its administration and accepted disarmament on paper; under fire it has replaced each commander killed and kept its guns."
+        }
+      ],
+      "sources": [
+        1,
+        14,
+        18,
+        23,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "PSE:west-bank",
+      "title": "The West Bank: villages, settlements and army rule",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The Israeli state and the settlement movement",
+          "actors": [
+            "PSE:israel",
+            "PSE:yesha",
+            "PSE:outposts"
+          ]
+        },
+        {
+          "name": "The Palestinian Authority, its services and the armed groups of the camps",
+          "actors": [
+            "PSE:authority",
+            "PSE:security-forces",
+            "PSE:camp-brigades",
+            "PSE:pflp"
+          ]
+        }
+      ],
+      "about": "Israel has held the West Bank since 1967. The Authority governs the cities; the army controls the rest, and about 750,000 Israelis live in settlements there and in East Jerusalem. Most states hold the settlements to be illegal. Israel disputes this, and its courts and governments call part of the land state property. In 2026 settlers attacked Palestinian communities about 55 times a week, a record 483 attacks hit the olive harvest, and attacks and demolitions displaced more than 3,200 people by July, twice the pace of the three years before. Killings fell all the same: the UN counted 504 Palestinians killed by soldiers or settlers in 2024, 242 in 2025 and 105 in 2026. Israelis were killed in shootings, stabbings and car attacks. Three refugee camps emptied by the army in 2025 remain closed.",
+      "regions": [
+        "Jenin, Tulkarm and Nablus",
+        "the villages around Ramallah",
+        "Masafer Yatta and Hebron",
+        "the Jordan Valley",
+        "E1, between Jerusalem and Jericho"
+      ],
+      "since": 1967,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Canada and eleven European states, among them France, Spain and the United Kingdom",
+          "iso3": null,
+          "side": 1,
+          "how": "Sanctions on products from the settlements since September 2026",
+          "source": 0
+        },
+        {
+          "who": "Eight Western governments, among them France and the United Kingdom",
+          "iso3": null,
+          "side": 1,
+          "how": "Support for the Authority, tied to reforms and elections",
+          "source": 8
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1980,
+          "what": "The settlement councils formed a common organisation, which has pressed every Israeli government since",
+          "source": 40
+        },
+        {
+          "year": 2002,
+          "what": "Israel began the barrier during the Second Intifada, after suicide bombings; much of it runs inside the West Bank",
+          "source": 52
+        },
+        {
+          "year": 2025,
+          "what": "Operation Iron Wall emptied the camps of Jenin, Tulkarm and Nur Shams, the largest displacement in the West Bank since 1967",
+          "source": 37
+        },
+        {
+          "year": 2026,
+          "what": "The Israeli government began to register West Bank land as state property in February",
+          "source": 38
+        }
+      ],
+      "triggers": [
+        "Collapse of the Authority or of its police",
+        "A massacre in a village or on a bus",
+        "Approval of building in E1",
+        "A formal annexation vote in the Knesset",
+        "Another camp emptied"
+      ],
+      "restraints": [
+        "Security cooperation, which both sides denounce and keep",
+        "Foreign sanctions on settlers",
+        "Permits to work in Israel, on which many families live",
+        "An Israeli cabinet that says it will rein in violent settlers"
+      ],
+      "settlement": "A signed border with exchanges of land, settlers beyond it brought home or placed under Palestinian law, and East Jerusalem open to both peoples.",
+      "rupture": "Israel annexes most of the open land, the Authority dissolves, and policemen and camp fighters take up arms together against soldiers and settlers.",
+      "share": 0.27,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.5,
+            "campaign": 0.28,
+            "bargain": 0.17,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.52,
+            "fight": 0.33,
+            "campaign": 0.08,
+            "bargain": 0.06,
+            "settle": 0.01
+          },
+          "because": "Governments of every colour have built settlements and raided towns; in tense years the army has closed cities and, in 2025, emptied whole camps."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.38,
+            "bargain": 0.3,
+            "protest": 0.22,
+            "arm": 0.07,
+            "settle": 0.03
+          },
+          "high": {
+            "protest": 0.33,
+            "arm": 0.22,
+            "fight": 0.2,
+            "campaign": 0.13,
+            "split": 0.08,
+            "bargain": 0.04
+          },
+          "because": "The Authority takes its case to courts and the UN and works with Israeli security, while villages march and camp groups shoot; two uprisings showed how fast the second can overtake the first."
+        }
+      ],
+      "sources": [
+        12,
+        11,
+        13,
+        37,
+        38,
+        39,
+        0,
+        48,
+        10
+      ]
+    },
+    {
+      "id": "PSE:two-governments",
+      "title": "Ramallah and Hamas: one people, two administrations",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The Palestinian Authority, its services and Fatah",
+          "actors": [
+            "PSE:authority",
+            "PSE:security-forces",
+            "PSE:fatah"
+          ]
+        },
+        {
+          "name": "Hamas and Islamic Jihad",
+          "actors": [
+            "PSE:hamas",
+            "PSE:qassam",
+            "PSE:pij"
+          ]
+        }
+      ],
+      "about": "Hamas won the last parliamentary election, in 2006. A year later it expelled Fatah’s forces from Gaza, and since then there have been two administrations, two police forces and two versions of the law. Every reconciliation signed so far has failed on the same questions: who holds the guns, who is on the payroll and who calls the vote. In 2026 both accepted a committee of technocrats for Gaza, which is still waiting in Cairo. Hamas stayed out of the local elections in the West Bank, and a list seen as close to it won 2 of 15 seats in Deir al-Balah, the one town of Gaza that voted. The president then put off the national vote in which the two would have met.",
+      "regions": [
+        "Gaza",
+        "Hebron",
+        "Nablus and Jenin",
+        "Ramallah"
+      ],
+      "since": 2006,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Eight Western governments",
+          "iso3": null,
+          "side": 0,
+          "how": "Deal with the Authority alone, and ask it for reforms and elections",
+          "source": 8
+        },
+        {
+          "who": "Iran",
+          "iso3": "IRN",
+          "side": 1,
+          "how": "Raised its payments to Hamas after 2006, when other donors cut theirs",
+          "source": 29
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2006,
+          "what": "Hamas won 74 of 132 seats; donors cut their aid and the two parties’ gunmen began to clash",
+          "source": 30
+        },
+        {
+          "year": 2007,
+          "what": "Hamas took Gaza by force in June; more than 600 Palestinians had been killed in the fighting between January 2006 and that May",
+          "source": 30
+        },
+        {
+          "year": 2014,
+          "what": "A unity government was sworn in and promised elections within six months, which were not held",
+          "source": 5
+        },
+        {
+          "year": 2021,
+          "what": "The president called off elections three weeks before the vote, citing Israel’s refusal to let East Jerusalem take part",
+          "source": 5
+        },
+        {
+          "year": 2024,
+          "what": "The Authority’s forces besieged Jenin camp to disarm groups that include Hamas men; eight civilians were killed",
+          "source": 36
+        }
+      ],
+      "triggers": [
+        "The entry of the Gaza committee and its police",
+        "Arrests of candidates or students",
+        "A vote lost and not accepted",
+        "The death or departure of a leader"
+      ],
+      "restraints": [
+        "An occupation that neither can end by fighting the other",
+        "Voters who put unity of Gaza and the West Bank first",
+        "The memory of 2007",
+        "A committee whose members both sides approved"
+      ],
+      "settlement": "An election both accept, one payroll and one police force, and Hamas inside the PLO as a party without an army.",
+      "rupture": "Hamas and the Authority each appoint a president, arrest the other’s supporters and fight for Hebron and Nablus as they once fought for Gaza.",
+      "share": 0.12,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.42,
+            "campaign": 0.26,
+            "repress": 0.27,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.55,
+            "bargain": 0.18,
+            "fight": 0.12,
+            "split": 0.12,
+            "settle": 0.03
+          },
+          "because": "It signs reconciliations, postpones votes it may lose and arrests Hamas supporters; in Jenin it laid siege to a camp."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.32,
+            "repress": 0.18,
+            "arm": 0.05,
+            "settle": 0.05
+          },
+          "high": {
+            "campaign": 0.28,
+            "repress": 0.25,
+            "arm": 0.2,
+            "fight": 0.12,
+            "bargain": 0.12,
+            "settle": 0.03
+          },
+          "because": "It won at the ballot box in 2006 and by force in 2007, resigned its administration when cornered in 2026, and still answers street protests in Gaza with armed men."
+        }
+      ],
+      "sources": [
+        30,
+        5,
+        20,
+        6,
+        7,
+        3
+      ]
+    },
+    {
+      "id": "PSE:gaza-militias",
+      "title": "Hamas against the militias armed by Israel",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "Hamas and its police",
+          "actors": [
+            "PSE:hamas",
+            "PSE:qassam"
+          ]
+        },
+        {
+          "name": "The Popular Forces and allied militias",
+          "actors": [
+            "PSE:popular-forces"
+          ]
+        }
+      ],
+      "about": "As Hamas lost control of the south during the war, armed men led by a man who had escaped from a Hamas prison took hold of the roads around a crossing near Rafah. Israel gave several of these groups weapons; they now run small districts behind the Yellow Line and raid the other side. Hamas has shot men it calls collaborators in public and killed members of rival clans. Many people in Gaza trust neither: crowds marched against Hamas in June 2026, and armed men dispersed them.",
+      "regions": [
+        "eastern Rafah",
+        "eastern Khan Yunis",
+        "Shuja’iyya and al-Tuffah",
+        "northern Gaza"
+      ],
+      "local": true,
+      "since": 2024,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Israel",
+          "iso3": "ISR",
+          "side": 1,
+          "how": "Weapons, supplies and air cover, acknowledged by Israeli officials",
+          "source": 24
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "Within hours of the ceasefire Hamas executed men of the Doghmush family in a street of Gaza City and fought their relatives",
+          "source": 25
+        },
+        {
+          "year": 2025,
+          "what": "The founder of the Popular Forces was shot in Rafah in December, in a quarrel with members of his own group",
+          "source": 25
+        },
+        {
+          "year": 2026,
+          "what": "A militia said in January that it had killed the head of criminal investigations of the police in Khan Yunis",
+          "source": 26
+        },
+        {
+          "year": 2026,
+          "what": "Another raided Maghazi camp in April with Israeli air support and killed at least ten people",
+          "source": 25
+        }
+      ],
+      "triggers": [
+        "Recruitment of militiamen into the new police",
+        "A Hamas withdrawal from a district",
+        "Control of aid trucks and crossings",
+        "A blood feud between families"
+      ],
+      "restraints": [
+        "The families’ own reconciliation committees",
+        "Foreign soldiers between the two zones, if they come",
+        "The militias’ dependence on a protector who may leave"
+      ],
+      "settlement": "The new police takes over both zones, admits individuals but no units, and an amnesty settles the killings family by family.",
+      "rupture": "Israel or Hamas pulls back, the other’s allies rush in, and eastern Gaza breaks up into the territories of armed families.",
+      "share": 0.09,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.6,
+            "bargain": 0.25,
+            "campaign": 0.12,
+            "settle": 0.03
+          },
+          "high": {
+            "repress": 0.5,
+            "fight": 0.38,
+            "bargain": 0.1,
+            "settle": 0.02
+          },
+          "because": "It executed suspected collaborators in October 2025 and July 2026, and has offered pardons to militiamen who give themselves up."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.45,
+            "campaign": 0.3,
+            "bargain": 0.15,
+            "split": 0.1
+          },
+          "high": {
+            "fight": 0.45,
+            "arm": 0.27,
+            "split": 0.23,
+            "bargain": 0.05
+          },
+          "because": "They have raided and withdrawn behind Israeli lines, advertised their districts as an alternative to Hamas, and lost their founder to a gunman from their own ranks."
+        }
+      ],
+      "sources": [
+        25,
+        24,
+        26,
+        0
+      ]
+    },
+    {
+      "id": "PSE:succession",
+      "title": "Nearly twenty years of decrees and the vote that keeps moving",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The presidency and the official Fatah leadership",
+          "actors": [
+            "PSE:authority",
+            "PSE:fatah"
+          ]
+        },
+        {
+          "name": "Dissident Fatah lists, independents and the opposition",
+          "actors": [
+            "PSE:dissident-list",
+            "PSE:independent-list",
+            "PSE:initiative",
+            "PSE:reform-current"
+          ]
+        }
+      ],
+      "about": "The president’s term ended in 2009 and parliament no longer exists. A generation has reached its thirties without voting for either. Lists had been registered for November 2026 when the vote was put off for more than nine months; the presidency blamed Israeli obstruction, which Israel denied, and candidates said that the status quo had been put ahead of the public. An October poll of likely voters who had made up their minds gave the official Fatah list 13 percent, behind Fatah’s own dissidents, a list of independents and a pact between Hamas and Fatah’s exiled reformists. If the presidency falls vacant, a decree of October 2025 names the vice-president as temporary successor; he heads the official Fatah list, and no national vote has confirmed him.",
+      "regions": [
+        "Ramallah",
+        "Nablus",
+        "Hebron",
+        "the camps",
+        "Palestinians abroad"
+      ],
+      "since": 2005,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United Arab Emirates",
+          "iso3": "ARE",
+          "side": 1,
+          "how": "Home and patron of the exiled leader of the Reformist Current",
+          "source": 34
+        },
+        {
+          "who": "France, the United Kingdom and six other states",
+          "iso3": null,
+          "side": 1,
+          "how": "Ask for a vote in the first quarter of 2027 and tie their support to it",
+          "source": 8
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2005,
+          "what": "Fatah’s younger leaders announced their own list against the old guard who had returned from Tunis",
+          "source": 28
+        },
+        {
+          "year": 2011,
+          "what": "Fatah expelled its former strongman in Gaza, who has built a rival current from Abu Dhabi",
+          "source": 34
+        },
+        {
+          "year": 2021,
+          "what": "The leaders of two breakaway Fatah lists said that the election was called off for fear of defeat",
+          "source": 5
+        },
+        {
+          "year": 2026,
+          "what": "Fatah’s conference kept its chairman without a contest and gave most votes to an imprisoned rival",
+          "source": 27
+        }
+      ],
+      "triggers": [
+        "A vacancy at the head of the Authority",
+        "A third postponement in September 2027",
+        "The release or the death of a well-known prisoner",
+        "Rival security chiefs with men of their own"
+      ],
+      "restraints": [
+        "Fear of a repeat of 2007",
+        "Donors who pay the bills",
+        "A calendar for the vote, on paper",
+        "Israel’s army around every city"
+      ],
+      "settlement": "Presidential and parliamentary elections on one day, East Jerusalem and Gaza included, with a result the losers accept.",
+      "rupture": "The presidency falls vacant without a vote, security chiefs back different heirs, and each holds the city his men come from.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.3,
+            "bargain": 0.35,
+            "repress": 0.32,
+            "settle": 0.03
+          },
+          "high": {
+            "repress": 0.45,
+            "split": 0.28,
+            "bargain": 0.2,
+            "settle": 0.07
+          },
+          "because": "It has announced elections in 2011, 2014, 2021 and 2026, held none of them, and expelled or bypassed those who objected."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.58,
+            "bargain": 0.22,
+            "protest": 0.18,
+            "settle": 0.02
+          },
+          "high": {
+            "protest": 0.42,
+            "campaign": 0.28,
+            "split": 0.18,
+            "arm": 0.07,
+            "settle": 0.05
+          },
+          "because": "They register lists, publish polls and appeal to donors; in 2021 and again in 2026 they denounced the postponement and waited for the next date."
+        }
+      ],
+      "sources": [
+        2,
+        7,
+        8,
+        5,
+        4,
+        3,
+        65,
+        69
+      ]
+    },
+    {
+      "id": "PSE:jerusalem",
+      "title": "East Jerusalem: the mosque, the schools and the homes",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The Waqf, the Authority and UNRWA",
+          "actors": [
+            "PSE:waqf",
+            "PSE:authority",
+            "PSE:unrwa"
+          ]
+        },
+        {
+          "name": "The Israeli authorities and the settlement movement",
+          "actors": [
+            "PSE:israel",
+            "PSE:yesha"
+          ]
+        }
+      ],
+      "about": "Israel annexed East Jerusalem after 1967, which most states do not recognise; in 2021 it did not agree to let Palestinian residents vote there in their own national election. The compound known to Muslims as al-Aqsa and to Jews as the Temple Mount follows an arrangement of 1967: Muslims pray, others visit. National religious groups contest it, and in 2026, during its war with Iran, Israel closed the site to Palestinians for 40 days and restricted the Church of the Holy Sepulchre in the same way. The same year it demolished UNRWA’s former headquarters, required the Israeli curriculum for 45,000 pupils and went on demolishing homes for lack of Israeli building permits.",
+      "regions": [
+        "the Old City",
+        "Silwan",
+        "Sheikh Jarrah",
+        "Kafr Aqab"
+      ],
+      "since": 1967,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Jordan",
+          "iso3": "JOR",
+          "side": 0,
+          "how": "Runs the Waqf that administers the compound",
+          "source": 42
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1967,
+          "what": "Israel’s defence minister and the Muslim authorities agreed on who may pray and who may visit",
+          "source": 43
+        },
+        {
+          "year": 2014,
+          "what": "Israeli police entered the prayer hall of al-Aqsa for the first time since 1967, during clashes in November",
+          "source": 42
+        },
+        {
+          "year": 2026,
+          "what": "Eid al-Fitr prayers were barred at al-Aqsa for the first time since 1967",
+          "source": 42
+        },
+        {
+          "year": 2026,
+          "what": "Dozens of private schools went on strike on the first day of the school year, over limits on teachers from the West Bank",
+          "source": 0
+        }
+      ],
+      "triggers": [
+        "Open Jewish prayer or a new synagogue on the compound",
+        "A closure during Ramadan",
+        "The eviction of a whole street in Silwan",
+        "Construction in E1"
+      ],
+      "restraints": [
+        "Jordan’s treaty with Israel",
+        "Israel’s police, who fear Ramadan",
+        "Rabbis who forbid their followers to set foot on the Mount",
+        "Residents who live and work across the line"
+      ],
+      "settlement": "The order of 1967 written into a treaty with Jordan as guarantor, two municipalities, and permits granted by the same rules on both sides.",
+      "rupture": "Prayer times are divided by decree, the Waqf is dismissed, and riots spread from the Old City to every town where the news arrives.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.52,
+            "bargain": 0.28,
+            "protest": 0.18,
+            "settle": 0.02
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.24,
+            "bargain": 0.09,
+            "arm": 0.05,
+            "settle": 0.02
+          },
+          "because": "The Waqf protests through Amman; when the gates close, residents pray in the street and schools go on strike."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.42,
+            "campaign": 0.35,
+            "bargain": 0.18,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.68,
+            "campaign": 0.15,
+            "bargain": 0.14,
+            "settle": 0.03
+          },
+          "because": "Governments say that nothing has changed on the Mount while visiting time grows, and close the site when they fear unrest."
+        }
+      ],
+      "sources": [
+        42,
+        43,
+        0,
+        44,
+        10,
+        5
+      ]
+    },
+    {
+      "id": "PSE:payroll",
+      "title": "Half a salary: a treasury without its taxes",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The Authority’s government",
+          "actors": [
+            "PSE:authority",
+            "PSE:fatah"
+          ]
+        },
+        {
+          "name": "Public employees, unions and the parties that speak for them",
+          "actors": [
+            "PSE:unions",
+            "PSE:initiative",
+            "PSE:independent-list"
+          ]
+        }
+      ],
+      "about": "Israel collects customs for the Authority and has transferred nothing since May 2025. Teachers, nurses and policemen receive half their pay, the Authority owes banks, suppliers and its own pension fund, and the World Bank puts its debt near 87 percent of output. Unemployment is 28 percent in the West Bank and was 68 percent in Gaza at the end of 2025. More than eight in ten Palestinians say that there is corruption in the Authority’s institutions, and nearly two in three call it a burden.",
+      "regions": [
+        "Ramallah",
+        "Hebron",
+        "Nablus",
+        "Bethlehem"
+      ],
+      "since": 2012,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2012,
+          "what": "Crowds in West Bank towns forced the government to undo a rise in fuel prices and cut the pay of senior officials",
+          "source": 47
+        },
+        {
+          "year": 2023,
+          "what": "Teachers went on strike over their pay",
+          "source": 46
+        },
+        {
+          "year": 2026,
+          "what": "Salaries were cut further, to 50 percent, after a full year without customs revenue",
+          "source": 9
+        }
+      ],
+      "triggers": [
+        "A month without any salary",
+        "Israeli banks cutting off Palestinian ones",
+        "A donor that stops paying",
+        "A corruption case close to the presidency"
+      ],
+      "restraints": [
+        "Everyone knows who withholds the customs money",
+        "Half a salary is still a salary",
+        "Emergency loans from Europe and the Gulf"
+      ],
+      "settlement": "Customs money paid through a third party, arrears cleared over several years, and accounts that anyone can read.",
+      "rupture": "Policemen stop coming to work, banks close their counters, and the towns are run by whoever can pay.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.52,
+            "campaign": 0.23,
+            "repress": 0.17,
+            "settle": 0.08
+          },
+          "high": {
+            "bargain": 0.36,
+            "repress": 0.35,
+            "split": 0.15,
+            "settle": 0.14
+          },
+          "because": "In 2012 it gave way on prices within about two weeks; since then it has paid part of the salaries and borrowed or owed the rest."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.36,
+            "campaign": 0.31,
+            "protest": 0.3,
+            "settle": 0.03
+          },
+          "high": {
+            "protest": 0.72,
+            "campaign": 0.13,
+            "split": 0.06,
+            "bargain": 0.05,
+            "settle": 0.04
+          },
+          "because": "Teachers struck over pay in 1997, 2006 and 2023, and the crowds of 2012 marched for lower prices, not for a change of regime."
+        }
+      ],
+      "sources": [
+        9,
+        3,
+        45,
+        47,
+        46
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "ISR",
+      "about": "Land, borders, Jerusalem, refugees, prisoners and security: Israel occupies the West Bank and most of Gaza, strikes Gaza almost every day and goes on building settlements. Attacks on Israelis continue in the West Bank",
+      "rung": 4,
+      "trend": "steady",
+      "source": 0
+    },
+    {
+      "iso3": "USA",
+      "about": "Washington arms Israel, vetoes full UN membership and barred the Palestinian president from New York in September 2026; it also leads the body on which Gaza’s reconstruction depends",
+      "rung": 1,
+      "trend": "steady",
+      "source": 0
+    },
+    {
+      "iso3": "EGY",
+      "about": "The Rafah crossing, Gaza’s only door that does not lead to Israel, opened again in February 2026 to travellers on foot; about 10,000 had crossed by August, in both directions. Cairo hosts the Gaza committee and is to train its police",
+      "rung": 0,
+      "trend": "easing",
+      "source": 51
+    },
+    {
+      "iso3": "IRN",
+      "about": "Iran pays Hamas and Islamic Jihad, the Authority’s rivals. One of its missiles killed four people in the West Bank town of Beit Awwa in March 2026, during its war with Israel and the United States",
+      "rung": 1,
+      "trend": "steady",
+      "source": 0
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.6,
+    "coup": 0.75,
+    "autocracy": 1.15,
+    "growth": 0.9,
+    "because": "Several armed groups, foreign soldiers in every district, a ceasefire under which about four people a day are killed and no agreed border make renewed war much likelier than in countries of similar income. No army is strong enough to seize power, and every city can be entered by another state’s, so a classic coup is unlikely. There is no parliament and the succession rests on a decree, yet polls show a strong wish to vote and a habit of open debate. Rebuilding could bring years of fast growth; closed borders, withheld taxes and the loss of work in Israel have cancelled earlier recoveries."
+  },
+  "economy": {
+    "engines": [
+      "Wages earned in Israel by Palestinian workers, returning slowly since 2025",
+      "Public salaries, paid by half",
+      "Foreign aid and money sent by relatives abroad",
+      "Trade, construction and small industry around Hebron, Nablus and Ramallah",
+      "Olive oil, stone and food",
+      "The rebuilding of Gaza, if it begins"
+    ],
+    "weakSpots": [
+      "Customs revenue collected and, since May 2025, withheld by Israel",
+      "Public debt near 87 percent of output in 2026, by the World Bank’s estimate",
+      "Unemployment of 28 percent in the West Bank and 68 percent in Gaza at the last counts",
+      "Most of Gaza’s homes, workshops and fields destroyed or out of reach",
+      "Banks that depend on correspondents in Israel",
+      "No currency, port, airport or border of its own"
+    ]
+  },
+  "threads": [
+    {
+      "id": "PSE:ballot",
+      "title": "The vote postponed since 2009",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Palestinians elected a president and a parliament",
+      "aside": "The ink for the voters’ fingers had been ordered for an earlier decree, and proved to have kept rather better than the decree.",
+      "earliest": 2027,
+      "latest": 2033,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The last parliament was elected in 2006 and the president in 2005. The vote set for 28 November 2026 was moved to 11 September 2027, on the same day as a presidential one.",
+      "sources": [
+        5,
+        7
+      ]
+    },
+    {
+      "id": "PSE:weapons",
+      "title": "Gaza’s arsenals",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The last rockets of Gaza were handed over and cut up for scrap",
+      "aside": "The dispute over who should hold the saw had lasted a good deal longer than the sawing.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Palestinian factions agreed in July 2026 to disarm by stages if Israeli troops withdraw. Israel wants the weapons first, and Hamas objects to a plan to destroy those it hands over.",
+      "sources": [
+        0,
+        14,
+        22
+      ]
+    },
+    {
+      "id": "PSE:yellow-line",
+      "title": "A temporary line of yellow blocks",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "The yellow blocks of Gaza were replaced by a wall",
+      "aside": "They had been painted because they were meant to be moved.",
+      "earliest": 2029,
+      "latest": 2043,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "settlement"
+      ],
+      "today": "The line drawn for the ceasefire of October 2025 left 53 percent of Gaza under Israeli control. By October 2026 the share was about 65 percent, and earth banks ran along more than 23 kilometres of it.",
+      "sources": [
+        23,
+        1
+      ]
+    },
+    {
+      "id": "PSE:camps-return",
+      "title": "Jenin, Tulkarm and Nur Shams",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Families went back to live in the camps of Jenin and Tulkarm",
+      "aside": "Many had kept their keys. Few of the doors were still there, and new ones were hung first.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Israel’s army emptied the three camps in January and February 2025. The UN human rights office counted more than 33,000 people displaced in September 2026.",
+      "sources": [
+        37,
+        19
+      ]
+    },
+    {
+      "id": "PSE:e1",
+      "title": "Twelve square kilometres east of Jerusalem",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "Settlement homes filled the last open ground between East Jerusalem and Ma’ale Adumim",
+      "aside": "Diplomats had called it a red line for so many years that a bus route was eventually named after it.",
+      "earliest": 2029,
+      "latest": 2041,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "settlement"
+      ],
+      "today": "Israel approved 3,401 homes in the E1 area in August 2025 and called for bids on 1,234 of them a year later. The new government postponed the tender for the other 2,167 to 2027 without cancelling it. Building there would cut East Jerusalem off from the rest of the West Bank.",
+      "sources": [
+        41,
+        17
+      ]
+    },
+    {
+      "id": "PSE:payroll-ends",
+      "title": "The keys of the ministries",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "The Palestinian Authority closed its ministries and left the towns to their mayors",
+      "aside": "The last circular of the finance ministry announced that the arrears would be paid shortly.",
+      "earliest": 2028,
+      "latest": 2043,
+      "chance": 0.17,
+      "needs": [
+        "debt"
+      ],
+      "stops": [
+        "boom",
+        "settlement"
+      ],
+      "today": "Israel has withheld all customs revenue since May 2025 and salaries are paid by half. In August 2026, 51 percent of Palestinians were in favour of dissolving the Authority.",
+      "sources": [
+        9,
+        3
+      ]
+    },
+    {
+      "id": "PSE:last-tent",
+      "title": "Gaza under canvas",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The last tent camp in Gaza was taken down",
+      "aside": "A school was built on the site. One tent peg was left in the yard, on purpose.",
+      "earliest": 2031,
+      "latest": 2047,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In December 2026 nearly 1.4 million people, 65 percent of Gaza’s population, were living in tents and makeshift shelters.",
+      "sources": [
+        10
+      ]
+    },
+    {
+      "id": "PSE:constitution",
+      "title": "One hundred and sixty-two articles",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Palestinians approved a constitution by referendum",
+      "aside": "It had 162 articles as a draft and rather more once everyone had been consulted.",
+      "earliest": 2030,
+      "latest": 2052,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The president published a draft constitution in February 2026 and invited comments. It provides for its own referendum. Hamas denounced it, and the National Initiative says that it lets a president change it too easily.",
+      "sources": [
+        49
+      ]
+    },
+    {
+      "id": "PSE:world-cup",
+      "title": "The Fedayeen at a World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Palestine qualified for its first World Cup",
+      "aside": "The shops of Ramallah ran out of flags by noon; the honking was still being reported to the police on Thursday.",
+      "earliest": 2030,
+      "latest": 2058,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "The national team reached the third round of World Cup qualifying for the first time in 2024 and has qualified for its fourth Asian Cup in a row. It has often had to play its home matches on neutral grounds.",
+      "sources": [
+        58
+      ]
+    },
+    {
+      "id": "PSE:gaza-marine",
+      "title": "Gas under Gaza’s sea",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Gas from the Gaza Marine field came ashore",
+      "aside": "It had waited under the sea for a few million years and then, rather less patiently, for a signature.",
+      "earliest": 2033,
+      "latest": 2052,
+      "chance": 0.22,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "cheapPower",
+        "war"
+      ],
+      "today": "The field was discovered in 2000, 36 kilometres off the coast, and holds an estimated 30 billion cubic metres. Israel gave a first approval to develop it with Egypt in June 2023.",
+      "sources": [
+        53
+      ]
+    },
+    {
+      "id": "PSE:un-seat",
+      "title": "From observer to member",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Palestine took its seat as a full member of the United Nations",
+      "aside": "The delegation moved a few rows forward, which had taken longer than any other journey in the building.",
+      "earliest": 2032,
+      "latest": 2064,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "By September 2025, 157 of the 193 member states had recognised the State of Palestine. It has been an observer since 2012, as the United States has used or threatened its veto against membership.",
+      "sources": [
+        48
+      ]
+    },
+    {
+      "id": "PSE:woman-elected",
+      "title": "One name in three",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A woman was elected to lead Palestine",
+      "aside": "The law required a woman among every three names on a list; it had never said which of the three.",
+      "earliest": 2036,
+      "latest": 2066,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "Women were 32 percent of the candidates for municipal councils in April 2026 and headed eight lists. The decree on the national elections requires at least one woman in three on every list.",
+      "sources": [
+        50,
+        5
+      ]
+    },
+    {
+      "id": "PSE:aquifer",
+      "title": "The well under Gaza",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Gaza closed its last drinking well and turned to the sea",
+      "aside": "The report that recommended it had been reprinted so often that its author’s grandchildren attended the opening.",
+      "earliest": 2035,
+      "latest": 2057,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "About 90 percent of Gaza’s water came from wells in 2021, most of it unfit to drink. Desalination plants run on emergency power; one stopped for some hours in December 2026 because its spare generator had been lent out against the floods.",
+      "sources": [
+        56,
+        10
+      ]
+    },
+    {
+      "id": "PSE:harbour",
+      "title": "A harbour out of rubble",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Gaza’s seaport opened behind a breakwater made of its own rubble",
+      "aside": "The engineers kept a register of the streets that had gone into it.",
+      "earliest": 2038,
+      "latest": 2062,
+      "chance": 0.24,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "A larger port has been planned since 1993; the first works were destroyed soon after the uprising of 2000 began. In December 2026 crews were crushing debris to raise the ground under flooded camps.",
+      "sources": [
+        54,
+        10
+      ]
+    },
+    {
+      "id": "PSE:sebastia",
+      "title": "Sebastia on the danger list",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Sebastia came off the list of world heritage in danger",
+      "aside": "The columns had outlasted Rome. The inspectors’ one remaining request was for a handrail.",
+      "earliest": 2038,
+      "latest": 2062,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "UNESCO listed the ruins of ancient Samaria in July 2026 and classed them as endangered at once. Israeli forces took land at the summit in 2024.",
+      "sources": [
+        61,
+        0
+      ]
+    },
+    {
+      "id": "PSE:domari",
+      "title": "The last speakers of Domari",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "Domari was no longer spoken in Jerusalem",
+      "aside": "Its grammar had been written down a century before; its bedtime stories had not.",
+      "earliest": 2042,
+      "latest": 2070,
+      "chance": 0.72,
+      "needs": [],
+      "stops": [
+        "livingWell"
+      ],
+      "today": "Fewer than 200 people, most of them old, still speak the Domari of Jerusalem, in a community of 1,200 whose young people grow up in Arabic.",
+      "sources": [
+        60
+      ]
+    },
+    {
+      "id": "PSE:airport",
+      "title": "GZA on the departures board",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Scheduled flights returned to Gaza’s airport",
+      "aside": "The first departure was announced fifty minutes late. The passengers asked to hear the announcement again, so that they could film it.",
+      "earliest": 2048,
+      "latest": 2085,
+      "chance": 0.27,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Gaza’s airport opened in 1998 and carried 90,000 passengers the next year. The last flight left in 2001, before Israel’s army destroyed the radar and the runway.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "PSE:pound",
+      "title": "A currency of its own",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The Palestine pound came back into circulation",
+      "aside": "The first forgeries appeared within a month, which the central bank took as a vote of confidence.",
+      "earliest": 2050,
+      "latest": 2085,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "slump",
+        "debt"
+      ],
+      "today": "Palestinians pay in shekels and save in Jordanian dinars. The economic agreement of 1994 does not allow them to issue a currency of their own.",
+      "sources": [
+        67
+      ]
+    },
+    {
+      "id": "PSE:gaza-hebron",
+      "title": "Gaza to Hebron",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first train ran from Gaza to Hebron",
+      "aside": "The journey took thirty-five minutes. The timetable had taken eleven commissions.",
+      "earliest": 2050,
+      "latest": 2092,
+      "chance": 0.28,
+      "needs": [
+        "peace",
+        "settlement"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "No road or railway joins Gaza and the West Bank. Asked in August 2026 what a new parliament should do first, more Palestinians named uniting the two than anything else.",
+      "sources": [
+        3
+      ]
+    },
+    {
+      "id": "PSE:balata",
+      "title": "The camp that became a town",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "Balata camp became a district of Nablus, with a postcode of its own",
+      "aside": "The residents asked for one clause above all: that a change of address was not a change of mind.",
+      "earliest": 2055,
+      "latest": 2092,
+      "chance": 0.28,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Refugees from the Jaffa area were placed at Balata, beside Nablus, in 1950. It is still a camp; Israeli soldiers surrounded it in December 2026 with tens of thousands of people inside.",
+      "sources": [
+        63,
+        19
+      ]
+    },
+    {
+      "id": "PSE:dead-sea",
+      "title": "A beach that keeps leaving",
+      "kind": "environment",
+      "tone": "neutral",
+      "headline": "A Palestinian resort opened on the Dead Sea, well below its original plans",
+      "aside": "The brochure promised a sea view and, in smaller print, a shuttle to it.",
+      "earliest": 2055,
+      "latest": 2092,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The surface of the Dead Sea stood 439 metres below sea level in 2025, more than eight metres lower than in 2016. Sinkholes have closed most beach resorts of its north-western shore.",
+      "sources": [
+        64
+      ]
+    },
+    {
+      "id": "PSE:abu-dis",
+      "title": "The parliament of Abu Dis",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "The unfinished parliament of Abu Dis was completed, as a museum of negotiations",
+      "aside": "The maps have the largest hall. Visitors are advised to allow a full day for the annexes.",
+      "earliest": 2062,
+      "latest": 2096,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "A parliament building was begun in Abu Dis, on the edge of Jerusalem, in 2000 and never finished. The separation barrier runs close by.",
+      "sources": [
+        62
+      ]
+    },
+    {
+      "id": "PSE:olives",
+      "title": "The olive line",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last olive press south of Hebron closed for want of fruit",
+      "aside": "The trees were still alive and still tended; they had only stopped bearing.",
+      "earliest": 2065,
+      "latest": 2097,
+      "chance": 0.32,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Olives covered more than half of the cultivated land in 2011. Settler attacks on the harvest reached a record in 2026, and the country is among those most exposed to a hotter, drier climate.",
+      "sources": [
+        57,
+        11,
+        48,
+        10
+      ]
+    },
+    {
+      "id": "PSE:samaritans",
+      "title": "The Samaritans of Mount Gerizim",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The Samaritans, once a hundred people, counted their two-thousandth",
+      "aside": "The child’s name was entered by hand after all the others, in a list that begins with Adam.",
+      "earliest": 2065,
+      "latest": 2098,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "About 900 Samaritans were living in 2024, some 380 of them on Mount Gerizim above Nablus and the rest in Holon in Israel. There were 100 in 1786 and 150 in 1967.",
+      "sources": [
+        59
+      ]
+    },
+    {
+      "id": "PSE:wall",
+      "title": "The wall at Qalandia",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The wall at Qalandia came down, except for one painted stretch",
+      "aside": "The painted stretch then had to be protected by a fence.",
+      "earliest": 2065,
+      "latest": 2099,
+      "chance": 0.22,
+      "needs": [
+        "peace",
+        "livingWell"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Israel has built the barrier since 2002, citing attacks from the West Bank. Its planned route of 708 kilometres is more than twice as long as the armistice line. Painters have made its concrete panels famous.",
+      "sources": [
+        52
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 in Palestine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Palestine",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Gaza war",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gaza_war",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "October 2026 Election Poll",
+      "publisher": "Palestinian Center for Policy and Survey Research",
+      "url": "https://www.pcpsr.org/en/node/1018",
+      "date": "2026-10"
+    },
+    {
+      "title": "Press Release: Public Opinion Poll No (97)",
+      "publisher": "Palestinian Center for Policy and Survey Research",
+      "url": "https://www.pcpsr.org/en/node/1014",
+      "date": "2026-08-12"
+    },
+    {
+      "title": "Immediate Elections: The Key to Regaining Palestinian Agency (Critical Policy Brief 3/2026)",
+      "publisher": "Palestinian Center for Policy and Survey Research",
+      "url": "https://www.pcpsr.org/en/node/1022",
+      "date": "2026-12"
+    },
+    {
+      "title": "2027 Palestinian legislative election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2027_Palestinian_legislative_election",
+      "date": "2026-11-22"
+    },
+    {
+      "title": "2026 Palestinian local elections",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Palestinian_local_elections",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Abbas postpones Palestinian legislative elections to September 2027",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/10/10/abbas-postpones-palestinian-legislative-elections-to-september-2027",
+      "date": "2026-10-10"
+    },
+    {
+      "title": "Eight European countries call on Palestinian Authority to hold elections",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/29/eight-european-countries-call-on-palestinian-authority-to-hold-elections",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Macro Poverty Outlook: Palestinian Territories, October 2026",
+      "publisher": "World Bank",
+      "url": "https://thedocs.worldbank.org/en/doc/65cf93926fdb3ea23b72f277fc249a72-0500042021/related/mpo-pse.pdf",
+      "date": "2026-10"
+    },
+    {
+      "title": "Humanitarian Situation Report, 17 December 2026",
+      "publisher": "UN OCHA, Occupied Palestinian Territory",
+      "url": "https://www.ochaopt.org/content/humanitarian-situation-report-17-december-2026",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Humanitarian Situation Report, 10 December 2026",
+      "publisher": "UN OCHA, Occupied Palestinian Territory",
+      "url": "https://www.ochaopt.org/content/humanitarian-situation-report-10-december-2026",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Humanitarian Situation Report, 3 December 2026",
+      "publisher": "UN OCHA, Occupied Palestinian Territory",
+      "url": "https://www.ochaopt.org/content/humanitarian-situation-report-3-december-2026",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Occupied Palestinian Territory: West Bank casualties and demolitions by year",
+      "publisher": "UN OCHA, Occupied Palestinian Territory",
+      "url": "https://www.ochaopt.org/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
+      "publisher": "BBC News",
+      "url": "https://www.bbc.com/news/articles/cmlyy90dlxdvo",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Board of Peace and Cairo sign deal to train new Gaza police force in Egypt",
+      "publisher": "BBC News",
+      "url": "https://www.bbc.com/news/articles/ckg5rrpvl33go",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Hamas military chief killed in overnight Gaza strike",
+      "publisher": "BBC News",
+      "url": "https://www.bbc.com/news/articles/cmkgk17zkgqeo",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Palestine Weekly: New Israeli government talks change, but attacks continue",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/22/palestine-weekly-new-israeli-government-talks-change-continue-attacks",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Deadly Israeli attacks on Gaza surge as Eisenkot set to meet Trump in US",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/22/deadly-israeli-attacks-on-gaza-surge-as-eisenkot-set-to-meet-trump-in-us",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Israeli forces besiege Balata camp, arrest dozens in West Bank raids",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/22/israeli-forces-besiege-balata-camp-arrest-dozens-in-west-bank-raids",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "National Committee for the Administration of Gaza",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Committee_for_the_Administration_of_Gaza",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "International Stabilization Force",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/International_Stabilization_Force",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Board of Peace",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Board_of_Peace",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Yellow Line (Gaza)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yellow_Line_(Gaza)",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Popular Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Popular_Forces",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Anti-Hamas insurgency in the Gaza Strip",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Anti-Hamas_insurgency_in_the_Gaza_Strip",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Counter-Terrorism Strike Force",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Counter-Terrorism_Strike_Force",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Eighth General Conference of Fatah",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Eighth_General_Conference_of_Fatah",
+      "date": "2026-08-07"
+    },
+    {
+      "title": "Fatah",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fatah",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Hamas",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hamas",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Fatah–Hamas conflict",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fatah%E2%80%93Hamas_conflict",
+      "date": "2026-11-25"
+    },
+    {
+      "title": "Palestinian Islamic Jihad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palestinian_Islamic_Jihad",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Popular Front for the Liberation of Palestine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Popular_Front_for_the_Liberation_of_Palestine",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Palestinian National Initiative",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palestinian_National_Initiative",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Mohammed Dahlan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mohammed_Dahlan",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Jenin Brigades",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jenin_Brigades",
+      "date": "2026-10-31"
+    },
+    {
+      "title": "2024–2025 Palestinian Authority operation in Jenin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024%E2%80%932025_Palestinian_Authority_operation_in_Jenin",
+      "date": "2026-10-02"
+    },
+    {
+      "title": "Iron Wall (Israeli military operation)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Iron_Wall_(Israeli_military_operation)",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Proposed Israeli annexation of the West Bank",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Proposed_Israeli_annexation_of_the_West_Bank",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Israeli settler violence",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Israeli_settler_violence",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Yesha Council",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yesha_Council",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "E1 (West Bank)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/E1_(West_Bank)",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Al-Aqsa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Al-Aqsa",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Temple Mount",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Temple_Mount",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "UNRWA",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/UNRWA",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Trade unions in Palestine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trade_unions_in_Palestine",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "List of strikes in Palestine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_strikes_in_Palestine",
+      "date": "2026-09-10"
+    },
+    {
+      "title": "Palestinian Authority",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palestinian_Authority",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Palestine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palestine",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Palestinian law",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palestinian_law",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "2026 Local Elections",
+      "publisher": "Central Elections Commission – Palestine",
+      "url": "https://www.elections.ps/tabid/1301/language/en-US/Default.aspx",
+      "date": "2026-04"
+    },
+    {
+      "title": "Rafah Border Crossing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rafah_Border_Crossing",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "West Bank barrier",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/West_Bank_barrier",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Natural gas in the Gaza Strip",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Natural_gas_in_the_Gaza_Strip",
+      "date": "2026-09-16"
+    },
+    {
+      "title": "Port of Gaza",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Port_of_Gaza",
+      "date": "2026-08-17"
+    },
+    {
+      "title": "Yasser Arafat International Airport",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yasser_Arafat_International_Airport",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Gaza Strip",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gaza_Strip",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Olive cultivation in Palestine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Olive_cultivation_in_Palestine",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "Palestine national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palestine_national_football_team",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Samaritans",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Samaritans",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Domari language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Domari_language",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Sebastia, Nablus",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sebastia,_Nablus",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Abu Dis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Abu_Dis",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Balata Camp",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Balata_Camp",
+      "date": "2026-09-15"
+    },
+    {
+      "title": "Dead Sea",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dead_Sea",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Mahmoud Abbas",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mahmoud_Abbas",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Thirty-eighth government of Israel",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Thirty-eighth_government_of_Israel",
+      "date": "2026-12"
+    },
+    {
+      "title": "Palestine pound",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palestine_pound",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Al-Qassam Brigades",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Al-Qassam_Brigades",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "‘Disregarded hopes of millions’: Palestinians angered after Abbas again postpones PLC elections",
+      "publisher": "The Jerusalem Post",
+      "url": "https://www.jpost.com/middle-east/article-911295",
+      "date": "2026-10-11"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Blocs: “independent figures”, at 8 percent the third answer of the same poll, were missing. Added under the National Independent List.",
+      "Rafah crossing: the file spoke of a few people a day. The European mission counted 10,128 by early August 2026, some dozens a day.",
+      "National vote: the president put it off, he did not cancel it. The 13 percent of the official Fatah list was attributed to nobody; it is a poll of likely voters who had decided. The critics’ reading of 2021 had been given to those of 2026; replaced by what candidates said in October 2026, with a new source.",
+      "Local elections: the remark on independents is the reading of an Israeli institute and now says so; the result in Deir al-Balah added.",
+      "Popular Forces: the founder was shot in a quarrel inside his own group, not by a rival family; his tribe’s disavowal added, and the 500 to 700 men are those of one group only. The divide is now military, since “criminal” was its enemy’s word.",
+      "Al-Aqsa: the closure of 40 days came during the war with Iran, and the Church of the Holy Sepulchre was restricted too. The police entry of 2014 was the first since 1967, not the first ever.",
+      "UNRWA: the American finding on staff tied to Hamas’s armed wing and the agency’s count of intimidation by Hamas added; the file gave only one side.",
+      "West Bank: displacement by settler attacks and demolitions, and the number of attacks on the harvest, added. Settler attacks “broke records” now refers to the harvest alone, which is what the UN says.",
+      "Hamas: the inquiry of December 2026 into its return to western Gaza and its forced payments added, with its denial.",
+      "Stabilization force: “few have arrived” had no source; replaced by the number allowed in the first sixty days.",
+      "Qassam Brigades: size and founding year added, with a source. PFLP: an aim no source supported replaced.",
+      "E1: tenders for 1,234 homes had already been issued in August 2026. Desalination plant: it stopped for some hours, not for good.",
+      "Polls: 83 percent say there is corruption in the institutions, which is not the same as calling them corrupt; the 62 percent who say nobody won are Palestinians of both territories.",
+      "Fuel prices in 2012: the government gave way after about two weeks, not within days. Debt of 87 percent is an estimate for 2026.",
+      "Chances lowered for thirteen threads, among them the vote, disarmament, the return to the camps, the end of the tents, E1 and a UN seat. Four asides rewritten."
+    ],
+    "unconfirmed": [
+      "Web searches ran out before the end of the check. The last days were read in Al Jazeera, the BBC and Wikipedia up to 22 December; the outcome of the meeting between the Israeli prime minister and the American president is not covered.",
+      "Blocs are answers on party support, not votes. The same poll tested nine lists among decided likely voters and put the lists of Bashar Masri and of Marwan Barghouti’s allies first, at 22 percent each. These figures are not used, because the largest bloc is read as the party that governs today, which is Fatah.",
+      "No recent size was found for the Authority’s security services or the camp brigades. The strength of the Qassam Brigades is the Israeli army’s, for 2023; the Israeli file gives 20,000 at the least. The only count found for the trade union federation, 347,000 members, has no date and was left out.",
+      "Deaths in Gaza are the count of its health ministry. The share of the Strip that Israel holds is given as 65 percent in some sources and as more than 60 percent in others.",
+      "The finding on UNRWA staff comes from an American agency and is reported here through Wikipedia; Israel’s accusations and Hamas’s denials are likewise claims.",
+      "The West Bank is kept steady at the fourth rung of six: killings more than halved each year while settler attacks, displacement and settlement grew. A reader could fairly call it rising.",
+      "Rungs, shares of divides, tilt, weights, playbooks and chances are judgement.",
+      "The link check opens all 70 addresses at once and timed out on a different set each time, with none gone. Opened three at a time, every address answered."
+    ]
+  }
+}

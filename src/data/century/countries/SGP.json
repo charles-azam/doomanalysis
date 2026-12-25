@@ -1,0 +1,2303 @@
+{
+ "iso3": "SGP",
+ "name": "Singapore",
+ "asOf": "2026-12-23",
+ "summary": "A city-state of 6.3 million people, 3.7 million of them citizens, governed by the same party since 1959. The People’s Action Party won 65.6 per cent of the vote and 87 of 97 elected seats in May 2025; the Workers’ Party is the only opposition in parliament, and its secretary-general lost the title of Leader of the Opposition in January 2026. The state keeps a careful hand on race, religion, protest and the press, and its quarrels are fought in parliament, in court and online. An AI boom took growth to about 6 per cent in 2026 while restaurants stood still. Washington questions its chip trade and its savings scheme, smoke returned from Indonesia, the birth rate fell to 0.87, and the coast needs a wall.",
+ "government": {
+  "system": "Unitary parliamentary republic with one dominant party; an elected president guards the reserves and senior appointments, and voting is compulsory",
+  "since": 1965,
+  "lastElection": 2025,
+  "nextElection": 2030,
+  "everyYears": 5,
+  "rules": "SGP:pap"
+ },
+ "blocs": [
+  {
+   "actor": "SGP:pap",
+   "share": 0.656,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "SGP:wp",
+   "share": 0.15,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "SGP:psp",
+   "share": 0.049,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "SGP:rdu",
+   "share": 0.04,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "SGP:sdp",
+   "share": 0.037,
+   "year": 2025,
+   "source": 0
+  }
+ ],
+ "actors": [
+  {
+   "id": "SGP:cabinet",
+   "name": "Government of Singapore (Cabinet and ministries)",
+   "short": "The Cabinet",
+   "kind": "institution",
+   "base": "The executive, drawn from the majority in parliament; it also controls the statutory boards, most land and the public housing in which close to four residents in five live",
+   "aim": "Keep growth, order and racial balance, and renew itself before it is voted out",
+   "status": "Led by Prime Minister Lawrence Wong since May 2024. A reshuffle in July 2026 moved members of parliament elected only the year before into senior posts; ministers’ pay rose by up to 9 per cent in October, the first revision since 2011.",
+   "since": 1959,
+   "weight": 9.5,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "SGP:pap",
+   "name": "People’s Action Party (PAP)",
+   "short": "PAP",
+   "kind": "party",
+   "base": "Claims to speak for all citizens across race and income; strong in almost every constituency outside Aljunied, Sengkang and Hougang",
+   "aim": "Stay in government with a two-thirds majority and hand over to a younger team in good order",
+   "status": "Holds 86 of 97 elected seats after a resignation in July 2026. It has won every general election since 1959 and can amend the constitution alone.",
+   "since": 1954,
+   "weight": 9,
+   "arms": 0,
+   "size": {
+    "value": 86,
+    "unit": "elected seats of 97",
+    "year": 2026,
+    "source": 5
+   },
+   "sources": [
+    6,
+    0,
+    5,
+    2
+   ]
+  },
+  {
+   "id": "SGP:wp",
+   "name": "Workers’ Party (WP)",
+   "short": "Workers’ Party",
+   "kind": "party",
+   "base": "The one opposition party with elected members; its base is in the north-east and in Aljunied, across ethnic lines",
+   "aim": "Win a third of parliament, and use it for unemployment insurance and for payments on dismissal set by law",
+   "status": "Twelve members of parliament, ten of them elected. Its secretary-general, Pritam Singh, was removed as Leader of the Opposition in January 2026 after a conviction for lying to a parliamentary committee, kept his post in a vote of party cadres in June and was struck off as a lawyer in August. The party refused to name another leader of the opposition.",
+   "since": 1957,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 12,
+    "unit": "members of parliament, 2 of them non-constituency",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    7,
+    5,
+    8,
+    9,
+    48
+   ]
+  },
+  {
+   "id": "SGP:psp",
+   "name": "Progress Singapore Party (PSP)",
+   "short": "PSP",
+   "kind": "party",
+   "base": "Claims to speak for salaried citizens who feel exposed to foreign competition; strongest in the west of the island",
+   "aim": "A levy on foreign professionals, a review of the trade agreement with India, cheaper flats and a living wage",
+   "status": "Lost both its seats in 2025, when its vote fell by half to 4.9 per cent. It campaigns outside parliament and opposed the ministers’ pay rise.",
+   "since": 2019,
+   "weight": 1.6,
+   "arms": 0,
+   "size": {
+    "value": 117005,
+    "unit": "votes",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    10,
+    0,
+    4
+   ]
+  },
+  {
+   "id": "SGP:sdp",
+   "name": "Singapore Democratic Party (SDP)",
+   "short": "SDP",
+   "kind": "party",
+   "base": "Liberal voters and civil-liberties campaigners, mostly in the northern constituencies",
+   "aim": "A minimum wage, a lower sales tax and wider civil liberties",
+   "status": "No seat since the 1990s. It took 3.7 per cent of the national vote in 2025 and called the short campaign timetable a smash-and-grab.",
+   "since": 1980,
+   "weight": 1.3,
+   "arms": 0,
+   "size": {
+    "value": 89053,
+    "unit": "votes",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    0,
+    11,
+    4
+   ]
+  },
+  {
+   "id": "SGP:rdu",
+   "name": "Red Dot United (RDU)",
+   "short": "Red Dot United",
+   "kind": "party",
+   "base": "Opposition voters who want citizens put first in jobs and services; its slogan in 2025 was First-Class Citizens, Fairer Singapore",
+   "aim": "A first seat in parliament and a fairer deal for citizens",
+   "status": "Fourth in the national vote in 2025 with 4 per cent, up from just over 1 per cent, and no seat. It opposed the ministers’ pay rise.",
+   "since": 2020,
+   "weight": 1.1,
+   "arms": 0,
+   "size": {
+    "value": 94955,
+    "unit": "votes",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "SGP:home",
+   "name": "Ministry of Home Affairs and its Internal Security Department",
+   "short": "Home Affairs",
+   "kind": "institution",
+   "base": "Police, drug enforcement and internal security; it can detain without trial under the Internal Security Act",
+   "aim": "No attack, no riot, no unlicensed assembly, and few drugs",
+   "status": "Dealt with eight people under the Internal Security Act in the year to September 2026, six of them under 21. In the same period it brought charges over vigils and marches held without a permit.",
+   "since": 1959,
+   "weight": 7.5,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "SGP:saf",
+   "name": "Singapore Armed Forces",
+   "short": "Armed forces",
+   "kind": "army",
+   "base": "All services; two years of compulsory service for men, then reserve duty",
+   "aim": "Deter larger neighbours and keep the sea lanes open with fewer conscripts and more machines",
+   "status": "About 51,000 full-time personnel and more than 250,000 reservists. It has never intervened in politics. A new medical grading of conscripts starts in October 2027 which should open roles to about 1,200 servicemen a year who were barred from them before.",
+   "since": 1965,
+   "weight": 4,
+   "arms": 5,
+   "size": {
+    "value": 51000,
+    "unit": "full-time personnel",
+    "year": 2026,
+    "source": 16
+   },
+   "sources": [
+    16,
+    2,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "SGP:president",
+   "name": "Presidency of Singapore",
+   "short": "The President",
+   "kind": "institution",
+   "base": "The head of state, elected by all citizens for six years; candidates must meet strict conditions",
+   "aim": "Guard the past reserves and the public service without becoming a second government",
+   "status": "Held by Tharman Shanmugaratnam, elected in 2023 with 70.4 per cent. In August 2025 he granted the first clemency to a prisoner on death row since 1998. The Workers’ Party would return the office to a ceremonial one.",
+   "since": 1965,
+   "weight": 3.5,
+   "arms": 0,
+   "size": {
+    "value": 1749261,
+    "unit": "votes in the last election",
+    "year": 2023,
+    "source": 19
+   },
+   "sources": [
+    19,
+    15
+   ]
+  },
+  {
+   "id": "SGP:ntuc",
+   "name": "National Trades Union Congress (NTUC)",
+   "short": "NTUC",
+   "kind": "union or business",
+   "base": "About one million union members; also runs supermarkets and training centres",
+   "aim": "Wages and retraining by agreement with government and employers rather than by strike",
+   "status": "Its secretary-general, Ng Chee Meng, returned to the Cabinet in July 2026. Critics call the tie to the ruling party too close; the unions call it the reason they are heard.",
+   "since": 1961,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 1000000,
+    "unit": "members",
+    "year": 2021,
+    "source": 20
+   },
+   "sources": [
+    20,
+    21
+   ]
+  },
+  {
+   "id": "SGP:muis",
+   "name": "Islamic Religious Council of Singapore (MUIS)",
+   "short": "Islamic Council",
+   "kind": "religious body",
+   "base": "Administers mosques, religious teaching and the affairs of Muslims, who are 15 per cent of residents",
+   "aim": "Local religious authority that answers modern questions and training for religious teachers at home",
+   "status": "Runs 71 of the country’s 72 mosques; the last belongs to the State of Johor, across the water. Its council is appointed by the president.",
+   "since": 1968,
+   "weight": 3.5,
+   "arms": 0,
+   "size": {
+    "value": 15,
+    "unit": "per cent of residents who are Muslim",
+    "year": 2025,
+    "source": 22
+   },
+   "sources": [
+    23,
+    22,
+    89
+   ]
+  },
+  {
+   "id": "SGP:hdb",
+   "name": "Housing and Development Board (HDB)",
+   "short": "Housing Board",
+   "kind": "institution",
+   "base": "Builds, sells and manages the flats of close to 80 per cent of residents, on 99-year leases",
+   "aim": "Enough flats at prices young couples can pay, on an island with no spare land",
+   "status": "In October 2026 it cut about 1,200 homes from two sites, Maju Forest and Gillman Barracks, after some 9,500 public submissions. In November it opened to comment a plan to build on part of a green coastal site at Pasir Ris.",
+   "since": 1960,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 80,
+    "unit": "per cent of residents in public housing",
+    "year": 2025,
+    "source": 3
+   },
+   "sources": [
+    3,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "SGP:nature",
+   "name": "Nature Society (Singapore)",
+   "short": "Nature Society",
+   "kind": "movement",
+   "base": "Naturalists and residents who want the last secondary forests and coastal habitats kept",
+   "aim": "Build on used land first, and leave corridors for wildlife",
+   "status": "One of several nature groups consulted on housing plans. The chair of its marine group called the plan to develop the Pasir Ris plot a pity.",
+   "since": null,
+   "weight": 1.2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    25,
+    24
+   ]
+  },
+  {
+   "id": "SGP:tjc",
+   "name": "Transformative Justice Collective",
+   "short": "Justice Collective",
+   "kind": "movement",
+   "base": "Campaigners against the death penalty and families of prisoners",
+   "aim": "End executions, above all for drug offences",
+   "status": "The government declared its website and pages a source of repeated falsehoods in December 2024 and requires a notice on them. One of its co-founders went on trial in October 2026 for refusing a correction order.",
+   "since": null,
+   "weight": 1.2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    15,
+    26,
+    90
+   ]
+  },
+  {
+   "id": "SGP:pinkdot",
+   "name": "Pink Dot SG",
+   "short": "Pink Dot",
+   "kind": "movement",
+   "base": "LGBTQ people and their families and friends",
+   "aim": "Equal treatment in law and in daily life",
+   "status": "Drew thousands to Hong Lim Park in June 2026 for its eighteenth rally, the fourth since sex between men stopped being a crime.",
+   "since": 2009,
+   "weight": 1.4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    27,
+    28
+   ]
+  },
+  {
+   "id": "SGP:twc2",
+   "name": "Transient Workers Count Too (TWC2)",
+   "short": "TWC2",
+   "kind": "community organisation",
+   "base": "Volunteers who take up the cases of migrant workers on work permits",
+   "aim": "Wages paid on time and a permit that does not depend on one employer",
+   "status": "Said in June 2026 that it had already helped workers of one of the firms whose wage arrears then became a national case.",
+   "since": null,
+   "weight": 1.1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    29
+   ]
+  },
+  {
+   "id": "SGP:is",
+   "name": "Islamic State supporters and recruiters online",
+   "short": "IS online",
+   "kind": "armed group",
+   "base": "A foreign organisation that claims to act for Islam, though the Islamic Council publicly refutes its teaching. It reaches a few young people through social media",
+   "aim": "Attacks by followers who have never met one another",
+   "status": "No attack has succeeded in Singapore. Five of the eight people dealt with under the Internal Security Act in the year to September 2026 were supporters; some mixed its ideas with far-right ones.",
+   "since": 2014,
+   "weight": 0.8,
+   "arms": 0.3,
+   "size": {
+    "value": 5,
+    "unit": "supporters dealt with in one year",
+    "year": 2026,
+    "source": 12
+   },
+   "sources": [
+    12,
+    13,
+    91
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "SGP:one-party",
+   "title": "One governing party and the space left for an opposition",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The People’s Action Party and the government it forms",
+     "actors": [
+      "SGP:pap",
+      "SGP:cabinet"
+     ]
+    },
+    {
+     "name": "The Workers’ Party and the opposition outside parliament",
+     "actors": [
+      "SGP:wp",
+      "SGP:psp",
+      "SGP:sdp",
+      "SGP:rdu"
+     ]
+    }
+   ],
+   "about": "The PAP has governed since 1959 and has never lost the two-thirds of parliament needed to change the constitution. The Workers’ Party asks voters for a third, not for power. In January 2026 parliament, on party lines, declared its leader unsuitable as Leader of the Opposition after his conviction for lying to a committee, and the post has been empty since the party refused to name another. The government says honesty in parliament was at stake; the opposition points to electoral boundaries redrawn weeks before a vote, to defamation suits and to a press close to the state.",
+   "regions": [
+    "Aljunied",
+    "Sengkang",
+    "Hougang",
+    "Tampines",
+    "Punggol"
+   ],
+   "since": 1959,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1981,
+     "what": "The Workers’ Party won a by-election in Anson, the first opposition seat since independence",
+     "source": 6
+    },
+    {
+     "year": 2011,
+     "what": "The Workers’ Party took Aljunied, the first group constituency ever lost by the PAP",
+     "source": 9
+    },
+    {
+     "year": 2026,
+     "what": "Parliament voted on party lines that the Workers’ Party leader was unfit to be Leader of the Opposition, and the prime minister removed him the next day",
+     "source": 5
+    },
+    {
+     "year": 2026,
+     "what": "The High Court ordered Bloomberg and one of its reporters to pay S$460,000 to two ministers for defamation",
+     "source": 2
+    }
+   ],
+   "triggers": [
+    "An election that brings the PAP below two-thirds of the seats",
+    "The conviction or disqualification of sitting opposition members",
+    "A contested succession inside the PAP",
+    "A recession that breaks the bargain of growth for trust"
+   ],
+   "restraints": [
+    "Compulsory voting and counts that all parties accept",
+    "Both main parties draw voters from every ethnic group",
+    "The Workers’ Party seeks a larger opposition, not the fall of the state",
+    "After the cost of living, efficient government was the main concern of voters in 2025"
+   ],
+   "settlement": "A recognised opposition with staff, information and a fair boundary commission, and a governing party that accepts it may one day hand over.",
+   "rupture": "A close election in which candidates are disqualified, followed by crowds in the housing estates and emergency use of security laws.",
+   "share": 0.14,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.3,
+      "campaign": 0.55,
+      "repress": 0.1,
+      "settle": 0.05
+     },
+     "high": {
+      "bargain": 0.25,
+      "campaign": 0.4,
+      "repress": 0.3,
+      "split": 0.05
+     },
+     "because": "It answers lost votes with policy and new faces, as after 2011, and answers offences by opponents with courts, parliament and correction orders rather than with police."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.3,
+      "campaign": 0.65,
+      "split": 0.05
+     },
+     "high": {
+      "bargain": 0.2,
+      "campaign": 0.62,
+      "protest": 0.08,
+      "split": 0.1
+     },
+     "because": "The Workers’ Party moves by speeches, motions and house visits, settled its own leadership quarrel by a secret ballot in June 2026, and does not call people into the street."
+    }
+   ],
+   "sources": [
+    30,
+    5,
+    9,
+    8,
+    0,
+    31,
+    32,
+    2
+   ]
+  },
+  {
+   "id": "SGP:permits",
+   "title": "Who may protest, and what the state may punish with death",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The Ministry of Home Affairs and the Cabinet",
+     "actors": [
+      "SGP:home",
+      "SGP:cabinet"
+     ]
+    },
+    {
+     "name": "Abolitionists and the organisers of unlicensed vigils and marches",
+     "actors": [
+      "SGP:tjc"
+     ]
+    }
+   ],
+   "about": "A cause may be shown in public only with a permit or at Speakers’ Corner in Hong Lim Park. Vigils for prisoners facing execution, a walk past the presidential palace with letters for Palestine and a kite-flying for Gaza have all led to charges. Three women who organised the walk were acquitted in 2025; in April 2026 the High Court overturned that and fined each of them S$3,000. In October 2026 an abolitionist was the first person tried for defying a correction order. Executions rose from 17 in 2025 to 19 by September 2026. The ministry cites its own survey: 86.9 per cent of residents back the death penalty for the gravest crimes. Campaigners say the debate is not free.",
+   "regions": [
+    "Hong Lim Park",
+    "Changi",
+    "State Courts"
+   ],
+   "since": 1987,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "United Nations experts and international rights groups",
+     "iso3": null,
+     "side": 1,
+     "how": "Public appeals against executions and against charges over peaceful assembly",
+     "source": 15
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1987,
+     "what": "In Operation Spectrum 22 people were detained without trial over an alleged Marxist conspiracy that historians have since questioned",
+     "source": 33
+    },
+    {
+     "year": 2026,
+     "what": "The High Court overturned the acquittal of three women who had organised a walk with letters for Palestine, and fined each S$3,000",
+     "source": 83
+    },
+    {
+     "year": 2026,
+     "what": "Six people were charged over vigils, processions and a kite-flying event held without a permit",
+     "source": 14
+    }
+   ],
+   "triggers": [
+    "A prison term for a peaceful organiser",
+    "An execution later shown to rest on a mistake",
+    "A war abroad that brings thousands rather than dozens to an unlicensed gathering"
+   ],
+   "restraints": [
+    "Broad public support for the drug laws",
+    "Fines rather than prison so far for the organisers of peaceful walks",
+    "Small groups with no wish for violence",
+    "Heavy penalties and quick police work"
+   ],
+   "settlement": "A notice in place of a permit for peaceful gatherings, and a death penalty that falls out of use.",
+   "rupture": "A banned mass gathering cleared by force, detentions without trial and a generation of activists in exile.",
+   "share": 0.12,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.15,
+      "campaign": 0.35,
+      "repress": 0.5
+     },
+     "high": {
+      "bargain": 0.08,
+      "campaign": 0.22,
+      "repress": 0.7
+     },
+     "because": "It argues its case with surveys and symposiums and prosecutes small gatherings years after they were held; it lets the licensed rally in Hong Lim Park go ahead every year."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.1,
+      "campaign": 0.65,
+      "protest": 0.25
+     },
+     "high": {
+      "bargain": 0.05,
+      "campaign": 0.45,
+      "protest": 0.5
+     },
+     "because": "Letters, vigils, kites and chants, usually by dozens of people; some refuse correction orders and accept the trial. None has used violence."
+    }
+   ],
+   "sources": [
+    14,
+    26,
+    34,
+    35,
+    15,
+    27,
+    30,
+    83
+   ]
+  },
+  {
+   "id": "SGP:extremists",
+   "title": "Online extremists against the multiracial state",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "Home Affairs, the Islamic Council and the multiracial framework",
+     "actors": [
+      "SGP:home",
+      "SGP:muis",
+      "SGP:cabinet"
+     ]
+    },
+    {
+     "name": "Followers of Islamic State and of mixed extremist ideas online",
+     "actors": [
+      "SGP:is"
+     ]
+    }
+   ],
+   "about": "The Internal Security Department says the main driver of the threat at home is people who radicalise themselves online, and six of the eight it dealt with in the year to September 2026 were under 21. In July 2026 it announced the detention of three. All had planned attacks, two of them on their own schools; the youngest was 14. Fifteen young people have come under the Internal Security Act since 2022, against four in the five years before. The ideas come from Islamic State, from the far right and from both at once. Religious counsellors and mentors work with those detained. No attack has succeeded.",
+   "regions": [
+    "Islandwide"
+   ],
+   "since": 2001,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "Islamic State propaganda channels abroad",
+     "iso3": null,
+     "side": 1,
+     "how": "Material on social media, through which all five supporters dealt with in the last year were first exposed",
+     "source": 12
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2001,
+     "what": "Members of Jemaah Islamiyah were arrested over a plot to bomb embassies; 36 alleged members of it and an allied group were in detention by 2005",
+     "source": 36
+    },
+    {
+     "year": 2021,
+     "what": "The authorities disclosed that a 16-year-old inspired by the Christchurch killings had planned to attack two mosques",
+     "source": 36
+    },
+    {
+     "year": 2026,
+     "what": "Three teenagers were detained in unrelated cases; all had planned attacks, two of them on their schools",
+     "source": 13
+    }
+   ],
+   "triggers": [
+    "A first attack that kills",
+    "A war in the Middle East followed hour by hour online",
+    "A reprisal against a mosque, a temple or a church"
+   ],
+   "restraints": [
+    "Early reports from families and schools",
+    "Religious leaders who meet across faiths and act fast after an incident",
+    "Almost no guns",
+    "Counselling and mentoring, after which at least one young detainee was released and went back to his studies"
+   ],
+   "settlement": "Cases that become rare again as platforms, schools and families act early, and detention without trial used less each year.",
+   "rupture": "An attack, a revenge attack on another faith, and curfews of the kind last seen in the 1960s.",
+   "share": 0.3,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.35,
+      "campaign": 0.35,
+      "repress": 0.3
+     },
+     "high": {
+      "bargain": 0.25,
+      "campaign": 0.25,
+      "repress": 0.5
+     },
+     "because": "It detains early, publishes each case, and works through families and religious counsellors; after the arrests of 2001 it opened talks between communities."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.86,
+      "arm": 0.11,
+      "fight": 0.03
+     },
+     "high": {
+      "campaign": 0.66,
+      "arm": 0.21,
+      "fight": 0.13
+     },
+     "because": "Followers mostly share material; a few prepare knives and plans on their own, and every plot disclosed so far was stopped before it began."
+    }
+   ],
+   "sources": [
+    12,
+    13,
+    36,
+    37
+   ]
+  },
+  {
+   "id": "SGP:race-boxes",
+   "title": "Four official races: keep the boxes or loosen them",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "The government, which keeps quotas and categories",
+     "actors": [
+      "SGP:cabinet",
+      "SGP:pap"
+     ]
+    },
+    {
+     "name": "Opposition members who want the system reviewed",
+     "actors": [
+      "SGP:psp",
+      "SGP:wp"
+     ]
+    }
+   ],
+   "about": "Every resident is recorded as Chinese, Malay, Indian or Other. The box decides which flat may be sold to whom, which mother tongue is taught and when a presidential election is reserved for a minority. The government says the numbers prevent enclaves and that dropping them would blind it. In a survey of 2024, 58 per cent of those with a view wanted to keep the system, 32 per cent to widen it and 8 per cent to drop it. An opposition member asked in 2025 for a review, and Workers’ Party members voted against the constitutional part of the racial harmony law. Foreign voices press on the same nerve: in the 2025 campaign the government blocked posts by two politicians of a Malaysian Islamic party which it said asked citizens to vote by religion, and in June 2026 it blocked posts against Indians that it said probably came from Chinese platforms.",
+   "regions": [
+    "Public housing estates islandwide",
+    "Geylang Serai",
+    "Little India"
+   ],
+   "since": 1964,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1964,
+     "what": "Riots between Chinese and Malay groups in July and September killed 36 people while the island was part of Malaysia",
+     "source": 38
+    },
+    {
+     "year": 1969,
+     "what": "Race riots that followed those in Kuala Lumpur killed four people and wounded eighty",
+     "source": 39
+    },
+    {
+     "year": 2025,
+     "what": "Parliament passed the Maintenance of Racial Harmony Act without a vote against; seven Workers’ Party members opposed the constitutional change that came with it",
+     "source": 40
+    }
+   ],
+   "triggers": [
+    "A campaign that asks one community to vote as a bloc",
+    "A viral video of racial abuse that turns out to be fabricated",
+    "Riots across the Causeway",
+    "A sharp change in the ethnic mix of new citizens"
+   ],
+   "restraints": [
+    "Nine residents in ten say the government has done well on racial and religious harmony",
+    "Mixed estates, schools and military service",
+    "Laws that stop incitement quickly",
+    "All main parties refuse to campaign on race"
+   ],
+   "settlement": "Categories that people may leave or combine, housing quotas that end when estates stay mixed without them, and help given by need.",
+   "rupture": "An incident spread by foreign accounts, street fights in one estate and the first racial curfew since 1969.",
+   "share": 0.2,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.4,
+      "campaign": 0.5,
+      "repress": 0.1
+     },
+     "high": {
+      "bargain": 0.35,
+      "campaign": 0.35,
+      "repress": 0.3
+     },
+     "because": "It adjusts the system in small steps, such as mixed races on identity cards since 2010, blocks foreign posts and punishes incitement."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.35,
+      "campaign": 0.65
+     },
+     "high": {
+      "bargain": 0.45,
+      "campaign": 0.55
+     },
+     "because": "It raises the matter by parliamentary question and vote, supported the harmony law itself and publicly refused appeals to vote by religion."
+    }
+   ],
+   "sources": [
+    41,
+    42,
+    40,
+    43,
+    44,
+    45
+   ]
+  },
+  {
+   "id": "SGP:whose-growth",
+   "title": "An open city: foreign talent, AI money and whose growth it is",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "The government and the union congress that sits with it",
+     "actors": [
+      "SGP:cabinet",
+      "SGP:ntuc",
+      "SGP:pap"
+     ]
+    },
+    {
+     "name": "Opposition parties that speak for exposed workers",
+     "actors": [
+      "SGP:wp",
+      "SGP:psp",
+      "SGP:sdp",
+      "SGP:rdu"
+     ]
+    }
+   ],
+   "about": "Four people in ten are not citizens, and growth of about 6 per cent in 2026 came from chips, AI servers and the trade in them while restaurants and local shops lagged. The prime minister said in August that with births alone the citizen population would shrink, and that new citizens would be welcomed at a measured pace. The opposition asks for legal minimum pay on dismissal, unemployment insurance, a levy on foreign professionals and ministers who earn less. The government raised the salary a foreign professional must earn and says support after a dismissal must lead back to work.",
+   "regions": [
+    "Central business district",
+    "Changi Business Park",
+    "Jurong",
+    "Tuas"
+   ],
+   "since": 2011,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2013,
+     "what": "Parliament passed, in amended form, a motion on a white paper foreseeing up to 6.9 million people by 2030; all seven elected Workers’ Party members voted against it",
+     "source": 46
+    },
+    {
+     "year": 2026,
+     "what": "Parliament amended a Workers’ Party motion on an economy that works for all citizens and passed it, with the party recording its dissent",
+     "source": 47
+    },
+    {
+     "year": 2026,
+     "what": "Ministers’ pay rose by up to 9 per cent over the objections of three opposition parties",
+     "source": 4
+    }
+   ],
+   "triggers": [
+    "A burst AI boom with dismissals in finance and technology",
+    "A rise in the sales tax in a bad year",
+    "A target for new citizens announced without warning",
+    "American tariffs raised from 12.5 to 20 per cent"
+   ],
+   "restraints": [
+    "Large reserves and budgets able to spend in a crisis",
+    "High home ownership",
+    "Wage councils in which unions and employers settle before anyone strikes"
+   ],
+   "settlement": "Unemployment insurance, a published count of who gets which jobs, and a pace of immigration agreed across parties.",
+   "rupture": "A long slump, dismissals of citizens before foreigners, and unlicensed rallies of people with no job to lose.",
+   "share": 0.06,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.55,
+      "campaign": 0.4,
+      "settle": 0.05
+     },
+     "high": {
+      "bargain": 0.55,
+      "campaign": 0.3,
+      "repress": 0.05,
+      "settle": 0.1
+     },
+     "because": "It raises the bar for work passes step by step, amends opposition motions rather than defeating them and answers price rises with vouchers and rent support."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.3,
+      "campaign": 0.7
+     },
+     "high": {
+      "bargain": 0.2,
+      "campaign": 0.68,
+      "protest": 0.12
+     },
+     "because": "Motions in parliament, manifestos and online argument; the parties compete on jobs and pay and do not call strikes."
+    }
+   ],
+   "sources": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    10,
+    53,
+    22,
+    4,
+    54,
+    47,
+    59,
+    86,
+    87
+   ]
+  },
+  {
+   "id": "SGP:migrant-wages",
+   "title": "Work permits, dormitories and unpaid wages",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "The Cabinet, its manpower ministry and the union congress",
+     "actors": [
+      "SGP:cabinet",
+      "SGP:ntuc"
+     ]
+    },
+    {
+     "name": "Migrant workers’ groups",
+     "actors": [
+      "SGP:twc2"
+     ]
+    }
+   ],
+   "about": "More than 800,000 people hold work permits, not counting domestic workers. They build and clean the city, live mostly in dormitories, cannot vote and depend on one employer for the right to stay. In June 2026 more than 400 filed claims for unpaid wages against three firms, whose director was declared bankrupt in August; in October nearly 240 more were unpaid for up to two months, and the union congress brought meals. The ministry had already barred two of the firms from hiring, and says five complaints of 2025 against one of them were settled within a week. The volunteers of TWC2 say it had been warned, and rights groups note that the main employment law still leaves these workers out.",
+   "regions": [
+    "Little India",
+    "Tuas",
+    "Kranji",
+    "Jurong Island"
+   ],
+   "since": 2013,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2013,
+     "what": "After a bus killed a construction worker, about 300 people rioted in Little India; 62 were hurt, 25 were sentenced and 53 deported",
+     "source": 39
+    },
+    {
+     "year": 2026,
+     "what": "Close to 200 workers went to the manpower ministry on one day in June over unpaid wages",
+     "source": 29
+    }
+   ],
+   "triggers": [
+    "A string of contractor failures in a building slump",
+    "Deaths in one dormitory or on one site",
+    "Repatriation of workers with open claims",
+    "An epidemic confined to the dormitories"
+   ],
+   "restraints": [
+    "Claims offices and shelters that pay out part of what is owed",
+    "Permits that no longer expire after a fixed number of years",
+    "Workers who support families and fear deportation",
+    "Rapid police response since 2013"
+   ],
+   "settlement": "Wages paid through accounts the ministry can see, a permit that survives a change of employer, and the same employment law for all.",
+   "rupture": "Hundreds of unpaid men on a road at night, a clash with police and mass deportations.",
+   "share": 0.16,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.2,
+      "repress": 0.2,
+      "settle": 0.1
+     },
+     "high": {
+      "bargain": 0.35,
+      "campaign": 0.1,
+      "repress": 0.4,
+      "settle": 0.15
+     },
+     "because": "It mediates claims, blocks bad employers and pays for meals; in 2013 it also deported dozens and restricted alcohol in the district."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.35,
+      "campaign": 0.65
+     },
+     "high": {
+      "bargain": 0.3,
+      "campaign": 0.55,
+      "protest": 0.15
+     },
+     "because": "Volunteers publish cases and accompany claimants; the workers themselves have queued at the ministry in large groups rather than marched."
+    }
+   ],
+   "sources": [
+    29,
+    55,
+    56,
+    15,
+    39,
+    88
+   ]
+  },
+  {
+   "id": "SGP:land",
+   "title": "Flats, forests and leases that run out",
+   "kind": "generational",
+   "sides": [
+    {
+     "name": "The Housing Board and the Cabinet",
+     "actors": [
+      "SGP:hdb",
+      "SGP:cabinet"
+     ]
+    },
+    {
+     "name": "Nature groups and the residents who write in with them",
+     "actors": [
+      "SGP:nature"
+     ]
+    }
+   ],
+   "about": "The state owns most of the land and sells flats for 99 years. Couples want new ones, older owners watch the years on their lease fall, and each new estate now needs a forest that somebody loves. At Maju Forest and Gillman Barracks the board received about 9,500 submissions in 2026 and gave up some 1,200 homes and kept six more hectares of green; residents who had taken part said that this was no endorsement. At Pasir Ris it proposes to build on 20 hectares and to keep 13. The first flats sold under the ownership scheme of 1964 will reach the end of their leases in the 2060s. Before that, from the 2030s, the owners of chosen old blocks are to vote on selling them back early; where they refuse, they stay until the lease expires.",
+   "regions": [
+    "Clementi",
+    "Pasir Ris",
+    "Tengah",
+    "Queenstown"
+   ],
+   "since": 2020,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1995,
+     "what": "The government began to buy back selected old blocks and rebuild them; politicians of the ruling party said that estates which voted for it would be upgraded first",
+     "source": 3
+    },
+    {
+     "year": 2026,
+     "what": "Plans for Maju Forest and Gillman Barracks were cut after thousands of public submissions",
+     "source": 24
+    }
+   ],
+   "triggers": [
+    "A resale market that marks down short leases all at once",
+    "The first blocks returned to the state without payment",
+    "Another forest named for housing just before an election",
+    "A first vote on an early buyback that owners reject as too cheap"
+   ],
+   "restraints": [
+    "The board now publishes environmental studies and changes plans",
+    "Nature groups that sit in the consultations",
+    "Large grants for first-time buyers"
+   ],
+   "settlement": "A rule known in advance for old leases, and a list of forests that will not be built on.",
+   "rupture": "Pensioners told to leave flats worth nothing, and a protest vote in the oldest estates.",
+   "share": 0.02,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.65,
+      "campaign": 0.25,
+      "settle": 0.1
+     },
+     "high": {
+      "bargain": 0.6,
+      "campaign": 0.2,
+      "settle": 0.2
+     },
+     "because": "It consults, trims and builds; in October 2026 it gave up part of two sites after public feedback."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.5
+     },
+     "high": {
+      "bargain": 0.35,
+      "campaign": 0.55,
+      "protest": 0.1
+     },
+     "because": "Petitions, surveys of wildlife, joint statements and seats at the consultation table."
+    }
+   ],
+   "sources": [
+    24,
+    25,
+    3,
+    84
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "MYS",
+   "about": "Water from the Johor River under an agreement that ends in 2061, and sea limits around Pedra Branca and off Tuas that are still under negotiation. In December 2026 the two updated the boundary they already agree on; a rail link is due to open in February 2027 and a shared economic zone is under way.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 57
+  },
+  {
+   "iso3": "IDN",
+   "about": "Smoke. The fires of 2026 brought the worst haze in more than ten years. Singapore served notices on 20 companies and widened its law to reach those that burn abroad; the two governments answered with a joint task force.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 58
+  },
+  {
+   "iso3": "USA",
+   "about": "Tariffs and chips. Washington has taxed many Singaporean goods at 12.5 per cent since July 2026 and proposed in November to go up to 20, citing among other things the compulsory savings scheme; a deal could bring it to 10. It also wants licences for advanced chips and is investigating whether a Singapore firm passed them to China. Singapore is investigating the same firm and remains a close security partner.",
+   "rung": 1,
+   "trend": "rising",
+   "source": 86
+  },
+  {
+   "iso3": "CHN",
+   "about": "Trade is close and views are warm, but the government has named a group linked by researchers to Beijing in attacks on its critical systems, and blocked posts against Indians in Singapore that it said came from Chinese platforms. Singapore keeps its unofficial ties with Taiwan.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 45
+  }
+ ],
+ "tilt": {
+  "civilWar": 0.6,
+  "coup": 0.5,
+  "autocracy": 0.85,
+  "growth": 1.05,
+  "because": "No riot of citizens has occurred since 1969, guns are almost absent and the conscript army has never touched politics, so war at home and a coup are less likely than in countries with similar limits on opposition. The system has bent little in either direction for sixty years, with fair counts and unequal conditions; the tools for harder rule exist, which keeps the risk from falling further. Growth of about 6 per cent in 2026 and large reserves help, a birth rate of 0.87 and dependence on open trade weigh the other way."
+ },
+ "economy": {
+  "engines": [
+   "Chips, precision engineering and AI servers, made or traded",
+   "Finance and foreign exchange",
+   "The second-busiest port in the world by shipping tonnage and its move to Tuas",
+   "Oil refining and chemicals on Jurong Island",
+   "Changi airport and business services"
+  ],
+  "weakSpots": [
+   "A burst of the AI boom, named by almost nine economists in ten as a risk",
+   "About 95 per cent of electricity from imported gas",
+   "American tariffs of 12.5 per cent that could rise to 20, and licences for chips",
+   "0.87 children per woman and a citizen population that would shrink without newcomers",
+   "Thirty per cent of the island less than five metres above the sea datum",
+   "Weak shops and restaurants beside strong exports"
+  ]
+ },
+ "threads": [
+  {
+   "id": "SGP:checkin-down",
+   "title": "A cyberattack stops the airport",
+   "kind": "infrastructure",
+   "tone": "bad",
+   "headline": "Hackers shut down check-in at Changi for two days",
+   "aside": "Staff wrote boarding passes by hand, and several passengers asked to keep theirs.",
+   "earliest": 2027,
+   "latest": 2047,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [],
+   "today": "In December 2026 the airport group said data on 1.7 million passengers had been stolen. In February the government had disclosed an eleven-month operation, its largest, against a group known as UNC3886 that had attacked the telecoms networks.",
+   "sources": [
+    60,
+    45,
+    85
+   ]
+  },
+  {
+   "id": "SGP:haze-conviction",
+   "title": "First conviction under the haze law",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "A plantation company was convicted for the smoke over Singapore, the first since the law was passed",
+   "aside": "It had taken an act, an amendment to the act and a change of wind.",
+   "earliest": 2027,
+   "latest": 2038,
+   "chance": 0.32,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The haze law of 2014 has produced no conviction. In November 2026 parliament raised the maximum fine to S$20 million, and two listed palm-oil groups said they were under investigation.",
+   "sources": [
+    61,
+    58,
+    62
+   ]
+  },
+  {
+   "id": "SGP:oxley-gates",
+   "title": "A founder’s house opens to visitors",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "The gates of 38 Oxley Road were opened to the public",
+   "aside": "The owner had asked for the house to be demolished, and the leaflet at the gate described the visit as a way of respecting his privacy.",
+   "earliest": 2029,
+   "latest": 2043,
+   "chance": 0.6,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The state took possession of Lee Kuan Yew’s house in July 2026 as a national monument, against his wish that it be pulled down, and is studying how to make it a public space.",
+   "sources": [
+    63
+   ]
+  },
+  {
+   "id": "SGP:terminal-five",
+   "title": "Changi’s fifth terminal opens",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "Changi opened its fifth terminal, built for fifty million passengers a year",
+   "aside": "The first complaint form was received at nine minutes past six and acknowledged at ten past.",
+   "earliest": 2034,
+   "latest": 2043,
+   "chance": 0.82,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Ground was broken in May 2025 on reclaimed land east of the airport, with opening planned for the middle of the 2030s.",
+   "sources": [
+    64
+   ]
+  },
+  {
+   "id": "SGP:lions",
+   "title": "The Lions win Southeast Asia again",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Singapore won the football championship of Southeast Asia again, after a generation of semi-finals",
+   "aside": "The home matches had been moved to the smaller ground, since the National Stadium was needed for a parade rehearsal.",
+   "earliest": 2028,
+   "latest": 2046,
+   "chance": 0.32,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "Southeast Asian football championship",
+   "today": "The last of four titles came in 2012. In August 2026 Singapore won in Bangkok and still lost the semi-final to Thailand by a goal, after a home leg at Jalan Besar because of National Day rehearsals.",
+   "sources": [
+    65,
+    66
+   ]
+  },
+  {
+   "id": "SGP:one-third",
+   "title": "The two-thirds majority ends",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The opposition won a third of the elected seats, enough to stop a change to the constitution",
+   "aside": "The parliamentary caterers were informed the same evening that lunch might now run late.",
+   "earliest": 2030,
+   "latest": 2049,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [
+    "autocracy",
+    "coup"
+   ],
+   "today": "The Workers’ Party holds 10 of 97 elected seats and lost two more constituencies narrowly in 2025. Amending the constitution takes two-thirds of parliament.",
+   "sources": [
+    0,
+    30,
+    7
+   ]
+  },
+  {
+   "id": "SGP:sultan-shoal",
+   "title": "A lighthouse loses its sea",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "Sultan Shoal Lighthouse was moved to a place from which it could see ships",
+   "aside": "It was the first lighthouse in the strait to lose its view to a container yard.",
+   "earliest": 2031,
+   "latest": 2050,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Built in 1895, the lighthouse now stands between the fingers of the new port at Tuas. The maritime authority says it has no plan to move it; experts doubt that it can stay as it is.",
+   "sources": [
+    67
+   ]
+  },
+  {
+   "id": "SGP:last-independent",
+   "title": "The last independent news site closes",
+   "kind": "society",
+   "tone": "bad",
+   "headline": "The last independent news site on the island stopped publishing",
+   "aside": "The register of licensed sites became much easier to maintain.",
+   "earliest": 2028,
+   "latest": 2054,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "democracy"
+   ],
+   "today": "Reporters Without Borders ranks the country 123rd of 180 and says harassment has silenced most independent sites. One outlet may not earn money from its pages until 2027.",
+   "sources": [
+    31,
+    15
+   ]
+  },
+  {
+   "id": "SGP:reactors",
+   "title": "Small reactors for a small island",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "Singapore ordered its first small nuclear reactors",
+   "aside": "The search for a site far from any housing began on the main island and ended, by arithmetic, offshore.",
+   "earliest": 2036,
+   "latest": 2060,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "war",
+    "cheapPower"
+   ],
+   "today": "No decision has been taken. The International Atomic Energy Agency reviews the country’s readiness in 2027, and about 95 per cent of its electricity comes from imported gas.",
+   "sources": [
+    68,
+    69
+   ]
+  },
+  {
+   "id": "SGP:partners",
+   "title": "Same-sex couples in law",
+   "kind": "society",
+   "tone": "good",
+   "headline": "Parliament recognised same-sex couples in law",
+   "aside": "It had reserved the question for itself, out of the reach of the courts, and had taken its time to answer it.",
+   "earliest": 2033,
+   "latest": 2064,
+   "chance": 0.42,
+   "needs": [],
+   "stops": [
+    "war",
+    "autocracy"
+   ],
+   "today": "Sex between men has been legal since 2023, and the constitution leaves the definition of marriage to parliament. Disapproval of gay marriage fell by about 23 points between 2013 and 2024, to half of residents.",
+   "sources": [
+    28,
+    70,
+    27
+   ]
+  },
+  {
+   "id": "SGP:gallows",
+   "title": "The end of executions",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Singapore abolished the death penalty",
+   "aside": "The ministry had published a survey in favour of it every two years, and published no more of them.",
+   "earliest": 2038,
+   "latest": 2074,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [
+    "war",
+    "autocracy"
+   ],
+   "today": "Nineteen people were executed in the first nine months of 2026, all for drug offences, and 86.9 per cent of residents told a government survey that they supported the penalty for the gravest crimes.",
+   "sources": [
+    35,
+    34,
+    15
+   ]
+  },
+  {
+   "id": "SGP:robot-wok",
+   "title": "A hawker centre without hawkers",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "A hawker centre reopened with nobody behind the stoves",
+   "aside": "Tables were still reserved in the usual way, with a packet of tissues.",
+   "earliest": 2040,
+   "latest": 2068,
+   "chance": 0.5,
+   "needs": [
+    "robots"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Stallholders work alone or with part-timers as costs rise; in July 2026 the government promised S$1,200 towards the rent of each cooked-food stall, spread over six months.",
+   "sources": [
+    54,
+    76
+   ]
+  },
+  {
+   "id": "SGP:last-container",
+   "title": "The harbour leaves the city",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "The last container left Pasir Panjang, and the port of Singapore moved to Tuas",
+   "aside": "More than two centuries of harbour had ended, and the flats with the best view of it had already been advertised as quiet.",
+   "earliest": 2040,
+   "latest": 2053,
+   "chance": 0.72,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "All container traffic is to move to a largely automated port at Tuas, with the terminals in the city closing from 2027 and Pasir Panjang around 2040. Fifteen Tuas berths were working in November 2026.",
+   "sources": [
+    71
+   ]
+  },
+  {
+   "id": "SGP:own-taps",
+   "title": "A year without imported water",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The island drank for a full year from its own taps",
+   "aside": "The pipes from Johor were kept in perfect order throughout, in case anyone in Johor was watching.",
+   "earliest": 2044,
+   "latest": 2060,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Water from Johor still covers about half of demand. Reclaimed water, desalination and reservoirs are meant to replace it before the agreement of 1962 ends in 2061.",
+   "sources": [
+    72,
+    73
+   ]
+  },
+  {
+   "id": "SGP:long-island",
+   "title": "A new coast in the east",
+   "kind": "climate",
+   "tone": "good",
+   "headline": "Long Island was completed off the East Coast, and the old beach became the shore of a lake",
+   "aside": "Long Island had been a working title, and the committee asked for a better one reported that it was long and an island.",
+   "earliest": 2048,
+   "latest": 2078,
+   "chance": 0.52,
+   "needs": [
+    "rich"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Works in the water begin in January 2027 for about 800 hectares of new land that would hold back the sea and enclose a reservoir. The project is expected to take decades.",
+   "sources": [
+    74,
+    75
+   ]
+  },
+  {
+   "id": "SGP:march",
+   "title": "Marching without a permit",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "A march crossed the city centre without a police permit, because none was needed any more",
+   "aside": "The organisers had applied for one anyway, to be safe.",
+   "earliest": 2036,
+   "latest": 2074,
+   "chance": 0.28,
+   "needs": [],
+   "stops": [
+    "war",
+    "autocracy"
+   ],
+   "today": "Any public gathering for a cause needs a permit, even for one person. In 2026 three organisers of a walk were fined on appeal, and six people were charged over marches, vigils and a kite-flying event.",
+   "sources": [
+    15,
+    14,
+    83
+   ]
+  },
+  {
+   "id": "SGP:minority-pm",
+   "title": "A prime minister from a minority",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "A member of a minority community became prime minister",
+   "aside": "Whether the country was ready had been the subject of surveys for some fifty years, and the matter was settled in an afternoon by a party committee.",
+   "earliest": 2034,
+   "latest": 2078,
+   "chance": 0.42,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "All four prime ministers have been Chinese Singaporeans. In 2023 Tharman Shanmugaratnam won the presidency with 70 per cent, the first candidate who is not Chinese to be directly elected to it.",
+   "sources": [
+    19,
+    42
+   ]
+  },
+  {
+   "id": "SGP:lease-end",
+   "title": "The first ninety-nine years run out",
+   "kind": "society",
+   "tone": "bad",
+   "headline": "The first flats sold on ninety-nine-year leases went back to the state",
+   "aside": "The date had been printed on every contract, where few buyers could later recall having seen it.",
+   "earliest": 2063,
+   "latest": 2074,
+   "chance": 0.42,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The state began selling flats to residents in 1964, on leases of 99 years. Close to 80 per cent of residents live in public housing, and many regard the flat as their savings. A scheme planned for the 2030s would let owners of old blocks vote to sell back early.",
+   "sources": [
+    3,
+    84
+   ]
+  },
+  {
+   "id": "SGP:singlish-exam",
+   "title": "Singlish becomes a school subject",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "Singlish entered the school syllabus, with a written examination",
+   "aside": "The campaign that had been set up to discourage it was thanked for its contribution to the source material.",
+   "earliest": 2050,
+   "latest": 2092,
+   "chance": 0.18,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "A government movement has urged good English since 2000 with limited success. English is now the main home language of 58 per cent of residents, and Singlish has come to be treated as part of the identity.",
+   "sources": [
+    76,
+    77
+   ]
+  },
+  {
+   "id": "SGP:langurs",
+   "title": "The leaf monkeys come back",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Two hundred banded langurs were counted in the forests of Singapore",
+   "aside": "Each had a name, a file and a favourite among the rope bridges.",
+   "earliest": 2052,
+   "latest": 2095,
+   "chance": 0.28,
+   "needs": [],
+   "stops": [
+    "war",
+    "warming3"
+   ],
+   "today": "About 70 Raffles’ banded langurs were counted on the island by 2022, up from about 60 in 2019, mostly around the Central Catchment reserve, out of 300 to 400 in the world.",
+   "sources": [
+    78,
+    25
+   ]
+  },
+  {
+   "id": "SGP:reserves-told",
+   "title": "The size of the reserves",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "The government published the size of its reserves",
+   "aside": "Economists who had been estimating the figure for decades were found to have been nearly right, and were not thanked.",
+   "earliest": 2050,
+   "latest": 2098,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [
+    "war",
+    "neighbourWar"
+   ],
+   "today": "The full amount is kept secret. A finance minister told parliament in 2021 that revealing it would be like laying open the country’s defence plan.",
+   "sources": [
+    79,
+    19
+   ]
+  },
+  {
+   "id": "SGP:handover",
+   "title": "The governing party loses an election",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The People’s Action Party lost a general election and handed over the keys",
+   "aside": "Nobody then working in the ministries had ever packed an office, and the first boxes were ordered in the wrong size.",
+   "earliest": 2027,
+   "latest": 2100,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [
+    "autocracy",
+    "coup",
+    "war"
+   ],
+   "today": "The PAP has won every general election since 1959. Its share of the vote rose to 65.6 per cent in 2025, and the next election is due by December 2030.",
+   "sources": [
+    6,
+    5,
+    30
+   ],
+   "power": {
+    "from": [
+     "SGP:pap"
+    ]
+   }
+  },
+  {
+   "id": "SGP:last-refinery",
+   "title": "Jurong Island after oil",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "The last oil refinery on Jurong Island was shut down",
+   "aside": "The island had been made by joining seven, and the first plan for its reuse proposed to separate two of them again.",
+   "earliest": 2052,
+   "latest": 2096,
+   "chance": 0.5,
+   "needs": [
+    "oilDecline"
+   ],
+   "stops": [],
+   "today": "Refineries and chemical plants fill an island of about 3,500 hectares made from seven islets; the country is the third largest centre of oil refining and trading.",
+   "sources": [
+    80,
+    22
+   ]
+  },
+  {
+   "id": "SGP:spring-tide",
+   "title": "The sea reaches the expressway",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "A spring tide and a cloudburst closed the coastal expressway to the airport for three days",
+   "aside": "The drains had been designed to empty into the sea, which that week was higher than the drains.",
+   "earliest": 2060,
+   "latest": 2098,
+   "chance": 0.33,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "Parts of East Coast Park already flood without rain when tides pass 3.3 metres. The government expects the sea to rise by 0.23 to 1.15 metres by the end of the century.",
+   "sources": [
+    81,
+    75
+   ]
+  },
+  {
+   "id": "SGP:last-recruits",
+   "title": "The end of national service",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "The last conscripts of Singapore went home, and machines took over the guard",
+   "aside": "The army kept the haircut for volunteers.",
+   "earliest": 2056,
+   "latest": 2097,
+   "chance": 0.24,
+   "needs": [
+    "robots",
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "Men serve two years at 18 and then in the reserve. Births are at a record low, a new medical grading begins in October 2027, and recruits already train with drones.",
+   "sources": [
+    16,
+    18,
+    17,
+    82
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2025 Singaporean general election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025_Singaporean_general_election",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Analysis: New Cabinet line-up bears PM Wong’s stamp as first-term MPs get fast-tracked through political ranks",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/cabinet-reshuffle-lawrence-wong-5g-team-analysis-6271281",
+   "date": "2026-07-23"
+  },
+  {
+   "title": "2026 in Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_in_Singapore",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Public housing in Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Public_housing_in_Singapore",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Opposition parties criticise ministerial pay hike, question need for high salaries to draw talent",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/ministerial-salaries-increase-opposition-psp-sdp-rdu-6373066",
+   "date": "2026-09-09"
+  },
+  {
+   "title": "Next Singaporean general election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Next_Singaporean_general_election",
+   "date": "2026-09-19"
+  },
+  {
+   "title": "People’s Action Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/People's_Action_Party",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Workers’ Party (Singapore)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Workers'_Party_(Singapore)",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Pritam Singh says WP will respect cadres’ 'supermajority’ vote to retain him as secretary-general",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/pritam-singh-workers-party-secret-vote-cadre-member-meeting-6216296",
+   "date": "2026-06-28"
+  },
+  {
+   "title": "Pritam Singh",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pritam_Singh",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Progress Singapore Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Progress_Singapore_Party",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Singapore Democratic Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Singapore_Democratic_Party",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "ISD warns terrorism threat to Singapore remains high; youth radicalisation a pressing concern",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/isd-terrorism-threat-report-high-youth-radicalisation-singapore-6369431",
+   "date": "2026-09-10"
+  },
+  {
+   "title": "3 self-radicalised teens detained by ISD; 2 planned attacks on schools in Singapore",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/teens-radicalisation-detained-planned-school-attacks-isd-6280021",
+   "date": "2026-07-27"
+  },
+  {
+   "title": "6 charged over prohibited processions, public assemblies",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/six-charged-prohibited-processions-assemblies-6371541",
+   "date": "2026-09-09"
+  },
+  {
+   "title": "World Report 2026: Singapore",
+   "publisher": "Human Rights Watch",
+   "url": "https://hrw.org/world-report/2026/country-chapters/singapore",
+   "date": "2026-01-15"
+  },
+  {
+   "title": "Singapore Armed Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Singapore_Armed_Forces",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Commentary: New NS medical grading system prepares Singapore for evolving threats",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/commentary/ns-medical-classification-system-nsmen-nsf-mindef-6058321",
+   "date": "2026-04-16"
+  },
+  {
+   "title": "Commentary: How will SAF prepare for the age of AI-enabled warfare?",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/commentary/saf-day-ai-defence-war-drone-military-6237926",
+   "date": "2026-07-08"
+  },
+  {
+   "title": "2023 Singaporean presidential election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2023_Singaporean_presidential_election",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "National Trades Union Congress",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/National_Trades_Union_Congress",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Ng Chee Meng’s Cabinet return 'timely’ amid jobs, workplace transformation challenges: PM Wong",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/ng-chee-meng-minister-cabinet-reshuffle-6270696",
+   "date": "2026-07-22"
+  },
+  {
+   "title": "Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Singapore",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Islam in Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Islam_in_Singapore",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Commentary: What revised Maju Forest plans could mean for future development decisions",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/commentary/maju-forest-housing-hdb-flats-revised-plans-nature-6510501",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Pasir Ris housing plans: Nature groups welcome coastal habitat conservation, but concerned over wildlife connectivity",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/pasir-ris-housing-plans-hdb-nature-groups-environment-conservation-6574741",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "Activist Kokila Annamalai contests charge of defying POFMA order in first such trial",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/kokila-annamalai-pofma-correction-direction-trial-6438196",
+   "date": "2026-10-07"
+  },
+  {
+   "title": "Thousands show up at Hong Lim Park for 18th Pink Dot rally",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/pink-dot-rally-lgbtq-community-hong-lim-park-6210706",
+   "date": "2026-06-27"
+  },
+  {
+   "title": "LGBTQ rights in Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LGBTQ_rights_in_Singapore",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Unpaid migrant workers case: Earlier salary complaints resolved in 2025 before mass claims were filed, says Tan See Leng",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/migrant-workers-unpaid-salaries-kpa-engineering-mom-parliament-6237031",
+   "date": "2026-07-07"
+  },
+  {
+   "title": "Politics of Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Politics_of_Singapore",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "Singapore",
+   "publisher": "Reporters Without Borders",
+   "url": "https://rsf.org/en/country/singapore",
+   "date": null
+  },
+  {
+   "title": "Cost of living was top voter concern in GE2025, IPS post-election survey shows",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/cost-living-voter-concerns-pap-wp-psp-sdp-ips-survey-5328376",
+   "date": "2025-09-02"
+  },
+  {
+   "title": "Operation Spectrum",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Operation_Spectrum",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "More Singapore residents polled back death penalty, believe removing it will bring more drugs in: Shanmugam",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/shanmugam-drugs-death-penalty-trafficking-serious-crimes-6591921",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Capital punishment in Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capital_punishment_in_Singapore",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Counter-terrorism in Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Counter-terrorism_in_Singapore",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Singapore will strengthen rehabilitation capabilities to deal with rising self-radicalisation: Lawrence Wong",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/radicalisation-rehabilitation-lawrence-wong-extremism-isd-isa-5347641",
+   "date": "2025-09-13"
+  },
+  {
+   "title": "1964 race riots in Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1964_race_riots_in_Singapore",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "2013 Little India riot",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2013_Little_India_riot",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "New law not panacea for solving all racial issues, powerful signal of resolve to stay united: Shanmugam",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/singapore-parliament-k-shanmugam-racism-racial-harmony-4915996",
+   "date": "2025-02-04"
+  },
+  {
+   "title": "Commentary: The CMIO model should be a tool for harmony, not another method for stereotyping",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/commentary/cmio-race-government-framework-citizen-identity-4935941",
+   "date": "2025-02-14"
+  },
+  {
+   "title": "Race in Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Race_in_Singapore",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "Temptation to play race, religion card will grow as elections become more tightly contested: PM Wong",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/singapore-must-guard-against-temptation-play-race-religion-card-lawrence-wong-5366111",
+   "date": "2025-09-24"
+  },
+  {
+   "title": "More Singapore residents want the government to be more involved in race, religious issues: IPS survey",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/ips-survey-government-race-religion-immigration-socioeconomic-lgbt-4914676",
+   "date": "2025-02-04"
+  },
+  {
+   "title": "China–Singapore relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/China–Singapore_relations",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Demographics of Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Demographics_of_Singapore",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Ex-Senior Minister of State Lee Yi Shyan, WP MPs spar over party’s stance on foreign firms",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/lee-yi-shyan-kenneth-tiong-jamus-lim-wp-pap-6323211",
+   "date": "2026-08-17"
+  },
+  {
+   "title": "WP asks for 'updated growth model’ that benefits workers; govt says approach 'always built around Singaporeans'",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/workers-party-motion-retrenchment-benefits-workers-pap-parliament-6301411",
+   "date": "2026-08-05"
+  },
+  {
+   "title": "Singapore’s economy is growing — why aren’t all workers feeling it?",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/artificial-intelligence-economy-inequality-6339571",
+   "date": "2026-08-27"
+  },
+  {
+   "title": "Economists expect Singapore’s economy to grow 3.8% in 2027, flag potential AI bubble burst as key risk: MAS survey",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/singapore-economy-gdp-growth-ai-bubble-mas-survey-6716571",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "New US tariffs: Limited near-term impact on Singapore, but analysts warn of lasting trade barriers",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/us-tariffs-singapore-economy-trade-6584716",
+   "date": "2026-11-26"
+  },
+  {
+   "title": "NDR 2026: Singapore’s multiracial character will endure even as country stays open to newcomers, says PM Wong",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/national-day-rally-2026-immigration-new-citizens-6335821",
+   "date": "2026-08-23"
+  },
+  {
+   "title": "Budget 2026: Higher qualifying salaries for Employment Pass, S Pass holders",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/budget-2026-foreign-workers-employment-pass-qualifying-salary-lower-wage-workers-5925671",
+   "date": "2026-02-12"
+  },
+  {
+   "title": "Rental support a boost for hawkers and market stallholders feeling the pinch from the Middle East crisis",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/hawkers-rent-support-market-food-middle-east-crisis-6286106",
+   "date": "2026-07-29"
+  },
+  {
+   "title": "Nearly 240 migrant workers unpaid for up to two months, NTUC providing assistance",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/migrant-workers-unpaid-ntuc-assistance-6486371",
+   "date": "2026-10-23"
+  },
+  {
+   "title": "Work permit holders will no longer have limit on employment period, maximum age to rise to 63",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/work-permit-no-maximum-employment-period-age-s-pass-foreign-workers-4981096",
+   "date": "2025-03-06"
+  },
+  {
+   "title": "Singapore, Malaysia ink supplementary agreement to update Johor Strait maritime boundary coordinates",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/singapore-malaysia-maritime-boundary-dispute-leaders-retreat-6604236",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "Commentary: Singapore’s haze law gets sharper teeth. Will it finally bite?",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/commentary/singapore-haze-law-indonesia-fire-companies-pay-6527156",
+   "date": "2026-11-06"
+  },
+  {
+   "title": "Commentary: How Singapore should respond to recent challenges to its national sovereignty",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/commentary/singapore-nvidia-megaspeed-chips-tariffs-cpf-haze-6682131",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Changi Airport Group hit by cybersecurity incident; personal data of about 1.7 million passengers stolen",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/changi-airport-cybersecurity-data-passport-6688226",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Singapore’s stronger haze law: How it might work and what it may not fix",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/stronger-haze-law-singapore-parliament-experts-6527081",
+   "date": "2026-11-06"
+  },
+  {
+   "title": "Palm oil producers Bumitama Agri, Golden Agri say NEA is probing them over possible haze-related offences",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/nea-haze-offence-bumitama-agri-golden-agri-6706001",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Government completes acquisition and takes possession of 38 Oxley Road site",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/38-oxley-road-national-monument-lky-6290361",
+   "date": "2026-07-31"
+  },
+  {
+   "title": "Changi Airport",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Changi_Airport",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "2026 ASEAN Championship",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_ASEAN_Championship",
+   "date": "2026-11-29"
+  },
+  {
+   "title": "Singapore national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Singapore_national_football_team",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Singapore’s lighthouses may face an uncertain future as coastal developments close in",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/lighthouses-tuas-port-long-island-bedok-sultan-shoal-6146891",
+   "date": "2026-06-02"
+  },
+  {
+   "title": "Singapore commissions studies to deepen capabilities in nuclear safety, regulation and environmental protection",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/nuclear-energy-studies-safety-regulation-environment-iaea-review-6495236",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Commentary: Singapore cannot import its way to energy security",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/commentary/energy-crisis-singapore-import-natural-gas-solar-nuclear-6043761",
+   "date": "2026-04-09"
+  },
+  {
+   "title": "Singapore residents’ views on gay sex and marriage liberalised over past decade: IPS study",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/gay-same-sex-lgbtq-marriage-ips-study-survey-5319326",
+   "date": "2025-08-28"
+  },
+  {
+   "title": "Port of Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Port_of_Singapore",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Water supply and sanitation in Singapore",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Water_supply_and_sanitation_in_Singapore",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Water Agreements",
+   "publisher": "Ministry of Foreign Affairs, Singapore",
+   "url": "https://www.mfa.gov.sg/SINGAPORES-FOREIGN-POLICY/Key-Issues/Water-Agreements",
+   "date": null
+  },
+  {
+   "title": "Preparatory works, new public engagement phase for 'Long Island’ to begin in January 2027",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/long-island-preparatory-works-january-2027-6558101",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Impact of Climate Change in Singapore",
+   "publisher": "National Climate Change Secretariat, Singapore",
+   "url": "https://www.nccs.gov.sg/singapores-climate-action/impact-of-climate-change-in-singapore/",
+   "date": null
+  },
+  {
+   "title": "Singlish",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Singlish",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "More young Singapore residents staying single as family sizes shrink",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/household-survey-singles-married-english-dialect-religion-6220661",
+   "date": "2026-06-30"
+  },
+  {
+   "title": "Raffles’ banded langur",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Raffles'_banded_langur",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Not in Singapore’s interest to reveal size of reserves: DPM Heng",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/not-in-singapores-interest-reveal-size-reserves-dpm-heng-5655556",
+   "date": "2021-02-27"
+  },
+  {
+   "title": "Jurong Island",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jurong_Island",
+   "date": "2026-11-22"
+  },
+  {
+   "title": "Flood risk to rise during northeast monsoon as high tides may coincide with heavy rain",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/flood-risk-pub-high-tide-northeast-monsoon-6573936",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "Researchers working on White Paper on fertility as Singapore pushes to reverse birth rate decline",
+   "publisher": "CNA",
+   "url": "https://www.channelnewsasia.com/singapore/singapore-tfr-birth-rate-paternity-leave-white-paper-6133731",
+   "date": "2026-05-21"
+  },
+  {
+   "title": "S’pore High Court reverses acquittal of pro-Palestinian procession trio, each fined S$3,000",
+   "publisher": "Mothership",
+   "url": "https://mothership.sg/2026/04/high-court-reverses-acquittal-pro-palestine-procession/",
+   "date": "2026-04-30"
+  },
+  {
+   "title": "Selective En bloc Redevelopment Scheme",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Selective_En_bloc_Redevelopment_Scheme",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Cyber Security Agency",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cyber_Security_Agency",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "S’pore takes reputation as trusted place for doing business seriously, says PM Wong amid Megaspeed probe",
+   "publisher": "The Straits Times, on Singapore Law Watch",
+   "url": "https://www.singaporelawwatch.sg/Headlines/spore-takes-reputation-as-trusted-place-for-doing-business-seriously-says-pm-wong-amid-megaspeed-probe",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "S’pore prepared to consider new laws against abuse of advanced chip export controls",
+   "publisher": "The Straits Times, on Singapore Law Watch",
+   "url": "https://www.singaporelawwatch.sg/Headlines/spore-prepared-to-consider-new-laws-against-abuse-of-advanced-chip-export-controls",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Director of firms in case involving 400 unpaid workers declared bankrupt in Singapore",
+   "publisher": "The Straits Times, in The Star",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/08/20/director-of-firms-in-case-involving-400-unpaid-workers-declared-bankrupt-in-singapore",
+   "date": "2026-08-20"
+  },
+  {
+   "title": "Majlis Ugama Islam Singapura",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Majlis_Ugama_Islam_Singapura",
+   "date": "2026-08-16"
+  },
+  {
+   "title": "Kokila Annamalai",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kokila_Annamalai",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "MUIS’ statement on the detention of Singaporean ISIS supporter",
+   "publisher": "Islamic Religious Council of Singapore",
+   "url": "https://www.muis.gov.sg/resources/media-releases/10-feb-20-muis-statement-on-the-detention-of-singaporean-isis-supporter/",
+   "date": "2020-02-10"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Protest: the file said a court had acquitted three women who organised a walk for Palestine. The High Court overturned the acquittals in April 2026 and fined each S$3,000; the precedent, the text and a restraint that counted on acquittals were rewritten.",
+   "Population: 6.3 million in June 2026, not 6.1 million.",
+   "United States: the 12.5 per cent tariff in force since July 2026 was missing; 20 per cent is a proposed ceiling and 10 is on offer. The licences for chips and both investigations are now described.",
+   "The prime minister’s words on births and new citizens, and the government’s on dismissals, had been sharpened; both now follow the reports.",
+   "The Workers’ Party motion of August 2026 passed amended with the party dissenting; all seven of its elected members had voted against the white paper of 2013.",
+   "The party’s aim no longer names smaller ministerial salaries, which its page does not support; the target of a third of parliament is added.",
+   "Migrant wages: the ministry’s claim covered five complaints of 2025, not most cases; one volunteer group, not several, says it had warned; the director’s bankruptcy is added.",
+   "Extremism: the claim that this is what the state fears most is replaced by the department’s own wording; all three teenagers detained in July 2026 had planned attacks, not two; the restraint on returning to school rests on one case.",
+   "Pink Dot was taken off the side that contests executions and unlicensed marches: its yearly rally is held in the park set aside for the purpose, and no source shows it campaigning on either.",
+   "Housing: the planned vote on early buyback of old blocks was missing; residents’ refusal to endorse the revised forest plans added; an unsupported remark on marches removed.",
+   "The word pity came from the chair of the Nature Society’s marine group, not from the society.",
+   "Hawkers’ rent support was promised in July 2026 and is paid from September; langurs, Jurong Island and the cyberattacks brought up to date.",
+   "Added the Bloomberg defamation ruling of July 2026 and the survey of 2024 on the four race categories.",
+   "China’s trend set to steady: the prime minister described strong and growing ties in December 2026, while the cyber cases continue.",
+   "Shares moved towards race, the only quarrel that has killed dozens here, and away from housing and jobs; five thread chances lowered; two asides rewritten."
+  ],
+  "unconfirmed": [
+   "No report of a verdict in the first trial for defying a correction order was found; it opened on 7 October 2026.",
+   "The format allows one source for a rival. For the United States the 12.5 and 10 per cent rates and the savings scheme are in sources 51 and 59; for Malaysia the water agreement is in source 73 and the rail date on Wikipedia’s page RTS Link.",
+   "Executions are counted to 9 September 2026; no later total was found.",
+   "The year 2014 for Islamic State’s online following is the year it declared its caliphate, not a date given by the Singaporean authorities.",
+   "Web search ran out several times during the check; news of 2026 was read on CNA, Mothership, The Straits Times and Wikipedia, so an event they do not carry may be missing.",
+   "The link test of the check opens every page at once, and each run left a different set unanswered; opened four at a time, all 92 sources answered.",
+   "Seven sources are opinion columns, used for facts they report.",
+   "Shares, playbooks, tilt and chances are judgements; the least certain are the shares of extremism (0.30) and race (0.20) and the chance that the governing party loses by 2099 (0.40)."
+  ]
+ }
+}

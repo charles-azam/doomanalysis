@@ -1,0 +1,7 @@
+---
+import BookPage from '../../../components/century/BookPage.astro'
+import { writtenBooks } from '../../../model/century/published.ts'
+
+export const getStaticPaths = () => writtenBooks().map(book => ({ params: { seed: String(book.seed) } }))
+---
+<BookPage seed={Number(Astro.params.seed)}/>

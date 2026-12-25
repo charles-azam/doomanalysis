@@ -1,0 +1,47 @@
+---
+import parameters from '../../../data/century/world/parameters.json'
+import { originName, steps, type Origin } from '../../../data/century/method.ts'
+import source from '../../../model/century/engine.ts?raw'
+
+/** How a year is computed: what the engine starts from, what one century draws once, the twelve steps of a year, and what is kept. */
+type Props = { countries: number; first: number; last: number; readings: number; panels: number; fits: number; technologies: number; hazards: number; years: number; events: number }
+const { countries, first, last, readings, panels, fits, technologies, hazards, years, events } = Astro.props
+// Only the published numbers that the engine asks for by name.
+const used = parameters.filter((entry) => source.includes(`'${entry.id}'`)).length
+const once: { text: string; from: Origin }[] = [
+  { text: `one of ${fits} fits of the rates`, from: 'counted' }, { text: 'growth over the long run', from: 'published' }, { text: 'how much a tonne of carbon warms', from: 'published' },
+  { text: `one of ${readings} readings or ${panels} panels on AI and the bomb`, from: 'judged' }, { text: 'the path of AI', from: 'judged' }, { text: 'the pace of clean power', from: 'judged' },
+]
+---
+
+<div class="year-picture">
+  <details open class="known folds-small">
+    <summary><h3>What it starts from</h3></summary>
+    <div class="box"><h4><i class="o counted" />The record</h4><p>{countries} countries, {first} to {last}: people, income, health, democracy, conflicts, coups, carbon</p></div>
+    <div class="box"><h4><i class="o published" />Published work</h4><p>{used} numbers from studies, such as the warming for each tonne of carbon, {panels} panels of forecasters on what cannot be counted, and {hazards} disasters and epidemics with their chances</p></div>
+    <div class="box"><h4><i class="o judged" />Claude, a language model</h4><p>one file for each country, with its groups, quarrels and rivals; {technologies} technologies; {readings} readings of what cannot be counted</p></div>
+  </details>
+  <details open class="once folds-small">
+    <summary><h3>Drawn once</h3></summary>
+    <ul>{once.map((entry) => <li><i class={`o ${entry.from}`} title={originName[entry.from]} />{entry.text}</li>)}</ul>
+  </details>
+  <section class="loop">
+    <h3>Every year, in this order</h3>
+    <ol>
+      {steps.map((step, k) => (
+        <li><b class="figures">{k + 1}</b><span>{step.name} <span class="marks">{step.from.map((from) => <i class={`o ${from}`} title={originName[from]} />)}</span></span><small>{step.does}</small></li>
+      ))}
+    </ol>
+    <p class="again">{years} times: the next year starts from what this one left</p>
+  </section>
+  <section class="kept">
+    <h3>Events</h3>
+    <p>A draw decides each one. The draw is fixed by the century, the event, the place and the year. Take an event out, and every other draw stays: what changes is its doing.</p>
+    <p class="grey">About {events.toLocaleString('en-US')} a century, each with its causes. Most are small moves of one group.</p>
+    <h3 class="down">A history</h3>
+    <p>The book tells the events that weighed most. Claude wrote its sentences; the engine decided what they tell.</p>
+  </section>
+</div>
+<script is:inline>
+  if (window.matchMedia('(max-width: 1000px)').matches) document.querySelectorAll('.year-picture .folds-small').forEach((part) => { part.open = false })
+</script>

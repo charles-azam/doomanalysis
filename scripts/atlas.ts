@@ -3,7 +3,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import iso from 'i18n-iso-countries'
-import { countryCode, placeOf } from '../src/data/places.ts'
+import { placeOf } from '../src/data/places.ts'
+import { lifeEvaluations } from './happiness.ts'
 import { firstYear, lastYear, metrics, tradeData, whrData, type Economy, type Trade } from '../src/data/atlas/metrics.ts'
 
 const cache = process.env.ATLAS_CACHE ?? join(tmpdir(), 'doom-atlas')
@@ -89,33 +90,8 @@ for (const [code] of metrics) {
   }
   console.log(code, rows[0]?.indicator.value, Object.values(data).filter((r) => r.series[code]).length)
 }
-const book = get({ file: 'happiness.xlsx', url: whrData })
-const xml = ({ part }: { part: string }) =>
-  execFileSync('unzip', ['-p', book, 'xl/' + part + '.xml'], { encoding: 'utf8', maxBuffer: 16e6 })
-const strings = Array.from(xml({ part: 'sharedStrings' }).matchAll(/<si><t>(.*?)<\/t><\/si>/g), (m) => m[1])
-const aliases: Record<string, string> = {
-  Kosovo: 'XKX',
-  'Taiwan Province of China': 'TWN',
-  'Hong Kong SAR of China': 'HKG',
-  'State of Palestine': 'PSE',
-  'Côte d’Ivoire': 'CIV',
-  'Republic of Moldova': 'MDA',
-  'Republic of Korea': 'KOR',
-  Swaziland: 'SWZ',
-}
-const missing = new Set<string>()
-for (const match of xml({ part: 'worksheets/sheet1' }).matchAll(
-  /<row r="\d+"><c r="A\d+"[^>]*><v>([\d.]+)<\/v><\/c>.*?<c r="C\d+"[^>]*><v>(\d+)<\/v><\/c><c r="D\d+"[^>]*><v>([\d.]+)<\/v>/g,
-)) {
-  if (+match[1] < firstYear) continue
-  const name = strings[+match[2]]
-  const id = aliases[name] ?? countryCode({ name })
-  if (!id) {
-    missing.add(name)
-    continue
-  }
-  put({ id, code: 'WHR', year: +match[1], value: +match[3] })
-}
+const { values, missing } = lifeEvaluations({ book: get({ file: 'happiness.xlsx', url: whrData }) })
+for (const { id, year, value } of values) put({ id, code: 'WHR', year, value })
 console.log('unmatched WHR', missing)
 const codes: Record<string, string> = { WBG: 'PSE', KOS: 'XKX' }
 const lines = readFileSync(get({ file: 'trade.csv', url: tradeData, csv: true }), 'utf8').split('\n')

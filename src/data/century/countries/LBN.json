@@ -1,0 +1,2621 @@
+{
+  "iso3": "LBN",
+  "name": "Lebanon",
+  "asOf": "2026-12-23",
+  "summary": "Lebanon shares its offices among eighteen recognised religious communities and has not counted them since 1932. In March 2026, after American and Israeli strikes had killed Iran’s supreme leader, Hezbollah fired on Israel without asking the state, and the war of 2024 began again; more than 4,300 people were killed, Israel occupies a strip of the south, and the government outlawed the group’s armed wing. Since 1 December Hezbollah’s supporters have blocked roads and filled central Beirut, while the prime minister refuses to give way and the army tries not to have to choose. The banks have been insolvent for seven years, the UN peacekeepers leave in 2027, and the election due last May has been moved to 2028.",
+  "government": {
+    "system": "Parliamentary republic in which offices and seats are shared among religious communities",
+    "since": 1943,
+    "lastElection": 2022,
+    "nextElection": 2028,
+    "everyYears": 4,
+    "rules": "LBN:government"
+  },
+  "blocs": [
+    {
+      "actor": "LBN:lebanese-forces",
+      "share": 0.148,
+      "year": 2022,
+      "source": 2
+    },
+    {
+      "actor": "LBN:fpm",
+      "share": 0.133,
+      "year": 2022,
+      "source": 2
+    },
+    {
+      "actor": "LBN:hezbollah",
+      "share": 0.117,
+      "year": 2022,
+      "source": 2
+    },
+    {
+      "actor": "LBN:amal",
+      "share": 0.117,
+      "year": 2022,
+      "source": 2
+    },
+    {
+      "actor": "LBN:october",
+      "share": 0.102,
+      "year": 2022,
+      "source": 33
+    },
+    {
+      "actor": "LBN:psp",
+      "share": 0.062,
+      "year": 2022,
+      "source": 2
+    },
+    {
+      "actor": "LBN:kataeb",
+      "share": 0.031,
+      "year": 2022,
+      "source": 2
+    }
+  ],
+  "actors": [
+    {
+      "id": "LBN:government",
+      "name": "Council of Ministers",
+      "short": "Government",
+      "kind": "institution",
+      "base": "The whole state; 24 ministers, most of the large parties among them, Hezbollah and Amal included",
+      "aim": "Put every weapon and every decision of war under the state, recover the south by negotiation and unlock foreign money",
+      "status": "Led since February 2025 by Nawaf Salam, a former president of the International Court of Justice. Banned Hezbollah’s military activities on 2 March 2026 and has refused to go back on it.",
+      "since": 1943,
+      "weight": 8,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        2,
+        45,
+        1,
+        27,
+        5
+      ]
+    },
+    {
+      "id": "LBN:presidency",
+      "name": "Presidency of the Republic",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "Head of state, by custom a Maronite, elected by parliament",
+      "aim": "A full Israeli withdrawal and a state monopoly on arms, without a battle between the army and Hezbollah",
+      "status": "Held since 9 January 2025 by Joseph Aoun, the former army commander, after two years without a president. He signed the decree that sent the explosives case to the top security court on 8 December 2026, and said two weeks later that the state would not back down.",
+      "since": 1943,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        2,
+        48,
+        26,
+        0,
+        44,
+        82
+      ]
+    },
+    {
+      "id": "LBN:army",
+      "name": "Lebanese Armed Forces",
+      "short": "Army",
+      "kind": "army",
+      "base": "Volunteers from all communities; the commander is by custom a Maronite",
+      "aim": "Take over the south and the armed groups’ depots without splitting along community lines",
+      "status": "Short of money, so that many soldiers hold second jobs. It cleared Hezbollah’s roadblocks in December 2026 without forcing disarmament, and waits for a donors’ conference postponed since February.",
+      "since": 1945,
+      "weight": 7,
+      "arms": 4,
+      "size": {
+        "value": 80000,
+        "unit": "troops; other counts on the same page give 60,000 and 90,200",
+        "year": 2026,
+        "source": 15
+      },
+      "sources": [
+        15,
+        4,
+        49,
+        14
+      ]
+    },
+    {
+      "id": "LBN:hezbollah",
+      "name": "Hezbollah",
+      "short": "Hezbollah",
+      "kind": "armed group",
+      "base": "Says it defends Shia Muslims and the south; party, schools, hospitals and an armed wing backed by Iran",
+      "aim": "Keep its weapons as long as Israel occupies Lebanese land, and have the ban on its military activities lifted",
+      "status": "Lost much of its command in two wars with Israel. It has called marches against the government since 1 December 2026, says they may last a year or two, and still sits in the cabinet with two ministers. The strength given is an Israeli institute’s estimate.",
+      "since": 1982,
+      "weight": 8,
+      "arms": 4,
+      "size": {
+        "value": 40000,
+        "unit": "regular fighters, according to the Alma institute in Israel",
+        "year": 2026,
+        "source": 13
+      },
+      "sources": [
+        13,
+        4,
+        5,
+        27,
+        81
+      ]
+    },
+    {
+      "id": "LBN:amal",
+      "name": "Amal Movement",
+      "short": "Amal",
+      "kind": "party",
+      "base": "Shia voters of the south, the Bekaa and Beirut’s suburbs; its leader has long been speaker of parliament",
+      "aim": "Protect the share of the state it has held since the civil war, and settle the quarrel over weapons by dialogue",
+      "status": "Its men fought beside Hezbollah in the war of 2026. Its ministers opposed the December decision but stayed in the room, and it has not called its supporters out, though some have gone on their own.",
+      "since": 1974,
+      "weight": 7,
+      "arms": 2,
+      "size": {
+        "value": 15,
+        "unit": "seats of 128",
+        "year": 2022,
+        "source": 2
+      },
+      "sources": [
+        46,
+        18,
+        17,
+        1,
+        74
+      ]
+    },
+    {
+      "id": "LBN:lebanese-forces",
+      "name": "Lebanese Forces",
+      "short": "Lebanese Forces",
+      "kind": "party",
+      "base": "Christian voters, strongest in Mount Lebanon and the north; a militia until the end of the civil war",
+      "aim": "Disarm Hezbollah soon, and keep the Christian weight in the electoral law",
+      "status": "Largest party in parliament. It has four ministers and asks the army and the police to be firmer with the marchers; during the war it even suggested to France that its own militia might rearm.",
+      "since": 1976,
+      "weight": 6,
+      "arms": 1,
+      "size": {
+        "value": 19,
+        "unit": "seats of 128",
+        "year": 2022,
+        "source": 2
+      },
+      "sources": [
+        43,
+        19,
+        1,
+        2,
+        73
+      ]
+    },
+    {
+      "id": "LBN:kataeb",
+      "name": "Kataeb Party",
+      "short": "Kataeb",
+      "kind": "party",
+      "base": "Christian voters of Metn and Beirut",
+      "aim": "A state with no weapons but its own, and no concession under pressure from the street",
+      "status": "Supports the government and said in mid-December 2026 that it had barely kept people in Metn from going out to face the marchers.",
+      "since": 1936,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 4,
+        "unit": "seats of 128",
+        "year": 2022,
+        "source": 2
+      },
+      "sources": [
+        21,
+        2,
+        78
+      ]
+    },
+    {
+      "id": "LBN:fpm",
+      "name": "Free Patriotic Movement",
+      "short": "FPM",
+      "kind": "party",
+      "base": "Christian voters, first gathered around a general who led the army and later the state",
+      "aim": "Restrict arms to the state and get Israel out, while standing apart from this government",
+      "status": "Hezbollah’s main Christian partner for years, it has broken with it and called its roadblocks a coup. In opposition; its founder, the former president Michel Aoun, is now named in the port case.",
+      "since": 1994,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 17,
+        "unit": "seats of 128",
+        "year": 2022,
+        "source": 2
+      },
+      "sources": [
+        44,
+        20,
+        4,
+        11
+      ]
+    },
+    {
+      "id": "LBN:psp",
+      "name": "Progressive Socialist Party",
+      "short": "PSP",
+      "kind": "party",
+      "base": "Druze voters of the Chouf and Aley",
+      "aim": "Keep the mountain out of any fight, and take Hezbollah’s fighters into the army as militiamen were in 1991",
+      "status": "Has two ministers. It backs the army’s caution and wants the talks with Israel tied to the Taif Agreement and the armistice of 1949.",
+      "since": 1949,
+      "weight": 5,
+      "arms": 1,
+      "size": {
+        "value": 8,
+        "unit": "seats of 128",
+        "year": 2022,
+        "source": 2
+      },
+      "sources": [
+        45,
+        22,
+        23
+      ]
+    },
+    {
+      "id": "LBN:future",
+      "name": "Future Movement",
+      "short": "Future Movement",
+      "kind": "party",
+      "base": "Sunni voters of Beirut, Tripoli and Sidon who followed the Hariri family",
+      "aim": "Return to parliament after sitting out the election of 2022",
+      "status": "Suspended itself in January 2022 and announced its return in February 2025. The vote it was waiting for has moved to 2028.",
+      "since": 2007,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        41,
+        2
+      ]
+    },
+    {
+      "id": "LBN:dar-al-fatwa",
+      "name": "Dar al-Fatwa and the Council of Muftis",
+      "short": "Dar al-Fatwa",
+      "kind": "religious body",
+      "base": "The official Sunni clergy, led by the Grand Mufti",
+      "aim": "Defend the office of prime minister, by custom a Sunni post, and the Taif Agreement",
+      "status": "The Grand Mufti went to the Serail on 16 December 2026 to support the prime minister, and said he feared an attempted coup by disorder.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        24,
+        48
+      ]
+    },
+    {
+      "id": "LBN:bkerke",
+      "name": "Maronite Patriarchate of Bkerke",
+      "short": "Patriarchate",
+      "kind": "religious body",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "base": "The church of the Maronites, the largest Christian community of the country",
+      "aim": "A neutral Lebanon, recognised as such abroad, with no army but its own",
+      "status": "In his sermon of 20 December 2026 the patriarch called the demand of Hezbollah’s marchers neither right nor lawful, and welcomed the UN’s plan for the south after the peacekeepers.",
+      "sources": [
+        79,
+        80,
+        32
+      ]
+    },
+    {
+      "id": "LBN:october",
+      "name": "October 2019 movement and the deputies of change",
+      "short": "October movement",
+      "kind": "movement",
+      "base": "Mostly young and urban voters of every community, without a common leadership",
+      "aim": "Courts that work, deposits repaid, and a state that does not count its citizens by faith",
+      "status": "Brought down a government in 2019 and sent 13 deputies to parliament in 2022; they do not form one party.",
+      "since": 2019,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 13,
+        "unit": "seats of 128",
+        "year": 2022,
+        "source": 33
+      },
+      "sources": [
+        33,
+        16
+      ]
+    },
+    {
+      "id": "LBN:islamic-group",
+      "name": "Islamic Group (al-Jamaa al-Islamiya)",
+      "short": "Islamic Group",
+      "kind": "party",
+      "base": "Sunni Islamists close to the Muslim Brotherhood, with a small armed wing, the Fajr Forces",
+      "aim": "Fight Israel beside Hezbollah while speaking to Sunni voters",
+      "status": "Fought alongside Hezbollah in 2024 and 2026. The United States listed it as a terrorist organisation in January 2026.",
+      "since": 1964,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        42,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "LBN:ssnp",
+      "name": "Syrian Social Nationalist Party",
+      "short": "SSNP",
+      "kind": "party",
+      "base": "Secular nationalists of every faith, few in number; no seat in the parliament of 2022",
+      "aim": "A Greater Syria that would take in Lebanon, and support for Hezbollah’s fight against Israel",
+      "status": "Marched with Hezbollah in central Beirut on 20 December 2026. It had fought on its side in May 2008.",
+      "since": 1932,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        6,
+        29,
+        1,
+        77
+      ]
+    },
+    {
+      "id": "LBN:judiciary",
+      "name": "Judicial Council and the investigating judges",
+      "short": "Judges",
+      "kind": "institution",
+      "base": "Magistrates, long subject to pressure from the parties that share out the posts",
+      "aim": "Bring to trial the port explosion, blocked for years by the parties, and the explosives seized from Hezbollah",
+      "status": "On 21 December 2026 the port investigator had former generals arrested and asked parliament to consider the case of a former president. The Judicial Council has been given the case of Hezbollah’s explosives.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        9,
+        27,
+        0
+      ]
+    },
+    {
+      "id": "LBN:banks",
+      "name": "Association of Banks in Lebanon",
+      "short": "Banks",
+      "kind": "union or business",
+      "base": "The commercial banks and their shareholders",
+      "aim": "Have the state and the central bank carry the larger part of the losses",
+      "status": "Banks have kept dollar deposits blocked since 2019 without a law allowing it. The World Bank says the country has no functioning banking system.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        34,
+        12
+      ]
+    },
+    {
+      "id": "LBN:central-bank",
+      "name": "Banque du Liban",
+      "short": "Central bank",
+      "kind": "institution",
+      "base": "The central bank, keeper of the dollar peg and of what is left of the deposits",
+      "aim": "Hold the pound at 89,500 to the dollar and keep out of the quarrel over Hezbollah’s finances",
+      "status": "Hezbollah’s supporters declared it closed on 14 December 2026; a sign on the door answered that it was open by order of the state.",
+      "since": 1963,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        12,
+        28,
+        63
+      ]
+    },
+    {
+      "id": "LBN:fatah",
+      "name": "Fatah and the PLO factions in the camps",
+      "short": "Fatah",
+      "kind": "armed group",
+      "base": "Palestinian refugees in the 12 camps, where the army does not enter by an old understanding",
+      "aim": "Run the camps in agreement with the Lebanese state",
+      "status": "Gave the army close to twenty truckloads of arms, mostly heavy ones, between August and September 2025. The state did not ask for the light weapons, and Fatah’s men still carry them.",
+      "since": null,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        35,
+        36,
+        38,
+        65,
+        66
+      ]
+    },
+    {
+      "id": "LBN:camp-islamists",
+      "name": "Hamas, Islamic Jihad and Islamist groups in the camps",
+      "short": "Hamas and allies",
+      "kind": "armed group",
+      "base": "Rivals of Fatah in the camps, first of all in Ain al-Hilweh near Sidon",
+      "aim": "Keep an armed presence facing Israel and a share of the camps",
+      "status": "Hamas and Islamic Jihad refuse to hand over their arms unless Palestinians’ civil rights are discussed too. Israel struck both in Lebanon during the war of 2026.",
+      "since": null,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        1,
+        36,
+        0,
+        66
+      ]
+    },
+    {
+      "id": "LBN:bekaa-networks",
+      "name": "Smuggling networks of Baalbek-Hermel",
+      "short": "Bekaa smugglers",
+      "kind": "criminal group",
+      "base": "Family-based drug and arms traffickers on both sides of the Syrian border; they speak for no one but themselves",
+      "aim": "Keep the crossings, the workshops and the protection they enjoy open",
+      "status": "The army killed three of the most wanted dealers in August 2025 and arrested the best known in November 2025.",
+      "since": null,
+      "weight": 2,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "id": "LBN:israeli-army",
+      "name": "Israeli army in southern Lebanon",
+      "short": "Israeli army",
+      "kind": "foreign force",
+      "base": "Occupies a strip about ten kilometres deep along the border, almost emptied of its inhabitants",
+      "aim": "Hold what Israel calls a security zone until Hezbollah is disarmed",
+      "status": "Invaded in March 2026. It has left a few pilot areas since July, still strikes, and on 20 December was told to stop demolitions unless a general approves them. A UN human rights report of December 2026 accuses it of war crimes, and Hezbollah as well.",
+      "since": 2026,
+      "weight": 6,
+      "arms": 5,
+      "size": null,
+      "sources": [
+        50,
+        1,
+        3,
+        51
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "LBN:south",
+      "title": "The south: Israel’s army and Hezbollah",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The Israeli army in the south",
+          "actors": [
+            "LBN:israeli-army"
+          ]
+        },
+        {
+          "name": "Hezbollah",
+          "actors": [
+            "LBN:hezbollah"
+          ]
+        }
+      ],
+      "about": "Hezbollah was formed in 1982 against an Israeli occupation, which ended in 2000. The two fought in 2006, in 2023 and 2024, and again from March 2026, when Hezbollah fired on Israel and Israel invaded. The Uppsala programme has counted about 4,600 deaths in this fighting up to November 2026. A ceasefire has held in the main since June, with strikes now and then. Israel holds a strip about ten kilometres deep until Hezbollah is disarmed; Hezbollah keeps its arms until Israel has left.",
+      "regions": [
+        "South Lebanon and Nabatieh",
+        "The strip along the border",
+        "Tyre",
+        "Beirut’s southern suburbs"
+      ],
+      "local": true,
+      "since": 1982,
+      "rung": 4,
+      "trend": "easing",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Ally of Israel; it brokered the framework of June 2026 that ties withdrawal to disarmament",
+          "source": 3
+        },
+        {
+          "who": "Iran",
+          "iso3": "IRN",
+          "side": 1,
+          "how": "Funds and arms Hezbollah",
+          "source": 1
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2000,
+          "what": "Israel left the south after eighteen years of occupation.",
+          "source": 13
+        },
+        {
+          "year": 2006,
+          "what": "A war of 34 days ended with a UN resolution that asked for no arms in the south but those of the state.",
+          "source": 13
+        },
+        {
+          "year": 2024,
+          "what": "A ceasefire in November ended the war that had begun beside the one in Gaza.",
+          "source": 13
+        },
+        {
+          "year": 2026,
+          "what": "Israel invaded in March after rockets from Hezbollah; a ceasefire and a framework followed in June.",
+          "source": 1
+        }
+      ],
+      "triggers": [
+        "A strike that kills one of Hezbollah’s leaders",
+        "Rockets fired at Israel for the sake of Iran",
+        "A raid beyond the strip",
+        "The UN peacekeepers leave in 2027 and nobody replaces them"
+      ],
+      "restraints": [
+        "Washington’s stake in its own framework",
+        "Supporters driven from their homes twice in three years",
+        "An Israeli government that wants its foreign relations back",
+        "The loss of much of Hezbollah’s command in two wars"
+      ],
+      "settlement": "Israel leaves the strip stage by stage, and at each stage the Lebanese army takes over the weapons and the posts that are left behind.",
+      "rupture": "A strike in Beirut is answered with rockets on Haifa, and Israeli columns go back over the Litani.",
+      "share": 0.3,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "repress": 0.4,
+            "campaign": 0.15,
+            "settle": 0.1
+          },
+          "high": {
+            "fight": 0.6,
+            "repress": 0.25,
+            "bargain": 0.12,
+            "settle": 0.03
+          },
+          "because": "It has kept striking under the ceasefires of 2024 and 2026 and invaded in the month when rockets came; since July 2026 it has left only a few pilot areas."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.25,
+            "arm": 0.4,
+            "campaign": 0.3,
+            "settle": 0.05
+          },
+          "high": {
+            "fight": 0.5,
+            "arm": 0.2,
+            "bargain": 0.25,
+            "settle": 0.05
+          },
+          "because": "It opened fire for Gaza in 2023 and after the strikes on Iran in 2026, and it accepted the ceasefires of 2006, 2024 and 2026."
+        }
+      ],
+      "sources": [
+        1,
+        3,
+        13,
+        50,
+        51,
+        81,
+        83
+      ]
+    },
+    {
+      "id": "LBN:weapons",
+      "title": "Who decides on war: the state, or Hezbollah under arms",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The government, the army and the parties that want one armed force",
+          "actors": [
+            "LBN:government",
+            "LBN:presidency",
+            "LBN:army",
+            "LBN:judiciary",
+            "LBN:lebanese-forces",
+            "LBN:kataeb",
+            "LBN:bkerke"
+          ]
+        },
+        {
+          "name": "Hezbollah and the smaller groups that fight beside it",
+          "actors": [
+            "LBN:hezbollah",
+            "LBN:ssnp",
+            "LBN:islamic-group"
+          ]
+        },
+        {
+          "name": "Those who want the weapons settled by dialogue",
+          "actors": [
+            "LBN:amal",
+            "LBN:psp"
+          ]
+        }
+      ],
+      "about": "Other militias gave up their arms after the civil war; Hezbollah kept its own to fight Israel’s occupation. In March 2026, after Iran’s supreme leader was killed by American and Israeli strikes, it fired on Israel without asking the state; Israel invaded, and the government banned its military activities. Hezbollah answers that a state unable to protect the south cannot disarm those who try. Since 1 December, when ministers sent a seized load of its explosives to the top security court, its supporters have blocked roads, and more than 150 soldiers and police have been hurt.",
+      "regions": [
+        "Beirut and its southern suburbs",
+        "South Lebanon and Nabatieh",
+        "Baalbek-Hermel and the Bekaa",
+        "Northern Metn"
+      ],
+      "since": 1990,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Brokered the June 2026 framework that ties Israel’s withdrawal to disarmament, and presses Beirut to act",
+          "source": 3
+        },
+        {
+          "who": "France",
+          "iso3": "FRA",
+          "side": 0,
+          "how": "Supports the army and offers a new multinational force once the UN peacekeepers have gone",
+          "source": 8
+        },
+        {
+          "who": "Iran",
+          "iso3": "IRN",
+          "side": 1,
+          "how": "Funds and arms Hezbollah; its ambassador was ordered out in March 2026 and refused to leave",
+          "source": 1
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1990,
+          "what": "The civil war ended with the disbanding of the militias, except Hezbollah, which kept its arms in the name of resistance to Israel.",
+          "source": 31
+        },
+        {
+          "year": 2008,
+          "what": "When ministers moved against its telephone network, Hezbollah took Sunni districts of Beirut by force; the government gave way.",
+          "source": 29
+        },
+        {
+          "year": 2025,
+          "what": "The cabinet approved the army’s plan for a monopoly on weapons after all five Shia ministers had walked out.",
+          "source": 14
+        },
+        {
+          "year": 2026,
+          "what": "On 2 March the government banned Hezbollah’s military activities, hours after its rockets had reopened the war.",
+          "source": 1
+        }
+      ],
+      "triggers": [
+        "A death at a roadblock or in a raid on an arms depot",
+        "The Judicial Council summons one of Hezbollah’s leaders",
+        "Hezbollah joins another war for Iran",
+        "Soldiers refuse an order in a district they come from",
+        "The UN peacekeepers leave in 2027 and nobody replaces them"
+      ],
+      "restraints": [
+        "The memory of fifteen years of civil war",
+        "An army drawn from every community, whose command refuses to fire first",
+        "Amal’s refusal to call its people out",
+        "Supporters worn out by two wars, many of them driven from their homes",
+        "Arab and French mediators"
+      ],
+      "settlement": "Heavy weapons go to the army in stages as Israel leaves, the fighters who wish to are enlisted, and Hezbollah stays in parliament as a party.",
+      "rupture": "The army storms a depot in the southern suburbs, Hezbollah takes the airport road and the ministries, and brigades begin to come apart by community.",
+      "share": 0.3,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.3,
+            "repress": 0.15,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.35,
+            "campaign": 0.15,
+            "repress": 0.35,
+            "fight": 0.1,
+            "settle": 0.05
+          },
+          "because": "In 2025 and 2026 it voted plans, bans and court referrals, then cleared the roads with tear gas and arrests and avoided storming any stronghold."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.2,
+            "campaign": 0.35,
+            "protest": 0.2,
+            "arm": 0.25
+          },
+          "high": {
+            "protest": 0.45,
+            "bargain": 0.1,
+            "campaign": 0.05,
+            "arm": 0.2,
+            "fight": 0.2
+          },
+          "because": "It took West Beirut in 2008 when its network was threatened, but in December 2026 it marched, blocked roads and said it did not want to clash with the army."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.7,
+            "campaign": 0.25,
+            "settle": 0.05
+          },
+          "high": {
+            "bargain": 0.65,
+            "campaign": 0.15,
+            "split": 0.1,
+            "settle": 0.1
+          },
+          "because": "Amal’s ministers stayed in the cabinet when Hezbollah’s walked out, and the PSP keeps proposing the integration of the fighters, as in 1991."
+        }
+      ],
+      "sources": [
+        4,
+        5,
+        27,
+        1,
+        14,
+        13,
+        64,
+        81
+      ]
+    },
+    {
+      "id": "LBN:street",
+      "title": "Hezbollah’s camp and its rivals, street against street",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Hezbollah and its allies in the street",
+          "actors": [
+            "LBN:hezbollah",
+            "LBN:ssnp"
+          ]
+        },
+        {
+          "name": "Parties and clergy that stand by the government",
+          "actors": [
+            "LBN:lebanese-forces",
+            "LBN:kataeb",
+            "LBN:future",
+            "LBN:dar-al-fatwa",
+            "LBN:bkerke"
+          ]
+        },
+        {
+          "name": "Those who keep their followers at home",
+          "actors": [
+            "LBN:amal",
+            "LBN:psp"
+          ]
+        }
+      ],
+      "about": "Neighbourhoods in Beirut still largely follow community lines, and so do parties. On 20 December 2026 shots fired at Hezbollah supporters leaving a rally killed two people at the Cola roundabout, next to a mainly Sunni district; residents’ associations there condemned the shooting and a suspect was arrested. Hezbollah calls it a planned attack, and the prime minister promises to treat it like any other case. Days before, the marches had entered mainly Christian towns and stopped the capital’s rubbish trucks. Every leader says he does not want a fight between communities.",
+      "regions": [
+        "Cola and Tariq al-Jdideh (Beirut)",
+        "Zoqaq al-Blat and Hamra (Beirut)",
+        "Tayouneh and Ain el-Remmaneh",
+        "Northern Metn",
+        "Chtoura and the central Bekaa",
+        "Aley",
+        "Tripoli"
+      ],
+      "since": 1975,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Iran",
+          "iso3": "IRN",
+          "side": 0,
+          "how": "Hezbollah’s sponsor since its foundation",
+          "source": 13
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1975,
+          "what": "Fighting between Christian militias and Palestinian factions, joined by left-wing and Muslim parties, opened a civil war that killed about 120,000 people.",
+          "source": 31
+        },
+        {
+          "year": 2008,
+          "what": "Hezbollah and its allies fought supporters of the Future Movement and the PSP in Beirut, Aley and Tripoli, until an agreement in Doha.",
+          "source": 29
+        },
+        {
+          "year": 2021,
+          "what": "Seven people were killed at Tayouneh when gunmen fired at a march of Hezbollah and Amal against the port judge; Hezbollah blamed the Lebanese Forces, which denied it.",
+          "source": 30
+        },
+        {
+          "year": 2026,
+          "what": "Two people were shot dead at Cola after a Hezbollah rally in central Beirut.",
+          "source": 7
+        }
+      ],
+      "triggers": [
+        "A second Cola, with the gunman’s party known this time",
+        "A march through a rival’s stronghold",
+        "The killing of a party leader",
+        "Rubbish, fuel or the airport used as a siege",
+        "Loss of control among young men on scooters"
+      ],
+      "restraints": [
+        "Party leaders who lived through the civil war",
+        "The army’s posts on the old front lines",
+        "Quick arrests after the Cola shooting",
+        "Amal and the PSP, which have called nobody into the street"
+      ],
+      "settlement": "A meeting abroad, as at Doha in 2008, ends the blockade, brings a new cabinet and draws up a common text on arms and marches.",
+      "rupture": "Barricades return to the line that cut Beirut in two, parties hand out rifles and each district guards its own entrances.",
+      "share": 0.17,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.45,
+            "protest": 0.35,
+            "bargain": 0.2
+          },
+          "high": {
+            "protest": 0.5,
+            "bargain": 0.15,
+            "arm": 0.1,
+            "fight": 0.25
+          },
+          "because": "It fought its rivals in 2008 and clashed at Tayouneh in 2021; after the Cola shooting it asked for an investigation and warned against strife."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.7,
+            "bargain": 0.3
+          },
+          "high": {
+            "campaign": 0.4,
+            "bargain": 0.25,
+            "protest": 0.2,
+            "arm": 0.1,
+            "fight": 0.05
+          },
+          "because": "In December 2026 they held their followers back and called for a firmer army; in 2008 Future Movement men fought and lost within days."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.4
+          },
+          "high": {
+            "bargain": 0.6,
+            "campaign": 0.2,
+            "split": 0.15,
+            "fight": 0.05
+          },
+          "because": "Both fought in 2008, on opposite sides; in December 2026 Amal kept out of the marches, and the PSP defended the right to march while asking that no street rise against another."
+        }
+      ],
+      "sources": [
+        7,
+        6,
+        5,
+        21,
+        20,
+        25,
+        24,
+        64,
+        81,
+        23,
+        17
+      ]
+    },
+    {
+      "id": "LBN:sharing",
+      "title": "A state shared out by faith, or one of citizens",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Parties that defend the Christian half of parliament and small districts",
+          "actors": [
+            "LBN:lebanese-forces",
+            "LBN:kataeb",
+            "LBN:fpm"
+          ]
+        },
+        {
+          "name": "Those who want a single national district",
+          "actors": [
+            "LBN:amal"
+          ]
+        },
+        {
+          "name": "Those who want an end to quotas",
+          "actors": [
+            "LBN:october"
+          ]
+        }
+      ],
+      "about": "The presidency goes to a Maronite, the government to a Sunni and parliament to a Shia, and all 128 seats are reserved by community on the memory of a census of 1932. The constitution has called since 1990 for steps beyond this order; none has been taken. The speaker proposed one national district, which Christian parties fear would drown their voters. Meanwhile the parliament of 2022 has given itself two more years because of the war.",
+      "regions": [
+        "Beirut",
+        "Mount Lebanon",
+        "Tripoli and the north",
+        "The diaspora"
+      ],
+      "since": 1943,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1943,
+          "what": "An unwritten pact shared out the highest offices by community on the basis of the 1932 census.",
+          "source": 32
+        },
+        {
+          "year": 1989,
+          "what": "The Taif Agreement rebalanced the shares, and the amended constitution announced the end of the system in stages.",
+          "source": 32
+        },
+        {
+          "year": 2019,
+          "what": "Crowds of every community marched against the whole political class and the government resigned.",
+          "source": 33
+        },
+        {
+          "year": 2026,
+          "what": "Parliament put off the May election to 2028; most Christian parties wanted a shorter delay.",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "A second extension of parliament’s term",
+        "A census, or a leak of one",
+        "An electoral law voted without one of the large communities",
+        "A vacant presidency"
+      ],
+      "restraints": [
+        "Every community holds a veto",
+        "The parties that would lose from reform are the ones that would vote it",
+        "Fear that opening Taif reopens the civil war"
+      ],
+      "settlement": "Elections are held on time under a law all large parties accept, and the first reserved posts are opened to anyone.",
+      "rupture": "Christian parties leave the institutions and organise their districts apart, while the others govern without them.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.45
+          },
+          "high": {
+            "campaign": 0.5,
+            "bargain": 0.3,
+            "protest": 0.15,
+            "split": 0.05
+          },
+          "because": "They oppose the single district and the two-year extension with votes and speeches, and have boycotted sessions before."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.4
+          },
+          "high": {
+            "bargain": 0.6,
+            "campaign": 0.3,
+            "protest": 0.1
+          },
+          "because": "Its leader has presided over parliament for more than 30 years and settles such questions by deciding what is put on the agenda."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.6,
+            "protest": 0.3,
+            "bargain": 0.1
+          },
+          "high": {
+            "protest": 0.65,
+            "campaign": 0.35
+          },
+          "because": "It filled the squares in 2019 and turned to elections in 2022; it has never been armed."
+        }
+      ],
+      "sources": [
+        32,
+        2,
+        33,
+        48,
+        16
+      ]
+    },
+    {
+      "id": "LBN:deposits",
+      "title": "Who pays for the bankrupt banks",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Depositors and the movement of 2019",
+          "actors": [
+            "LBN:october"
+          ]
+        },
+        {
+          "name": "The banks and their shareholders",
+          "actors": [
+            "LBN:banks"
+          ]
+        },
+        {
+          "name": "The government and the central bank",
+          "actors": [
+            "LBN:government",
+            "LBN:central-bank"
+          ]
+        }
+      ],
+      "about": "In 2019 banks shut savers out of their dollar accounts without any law, and the state defaulted a few months later. The pound lost 98% of its value. In December 2025 the cabinet adopted a law that would repay each saver up to 100,000 dollars over four years and the rest in bonds. A year later parliament has still not voted it, and the World Bank calls the banks insolvent. Meanwhile savers may take out up to 1,200 dollars a month, a third of it only by card.",
+      "regions": [
+        "Beirut",
+        "Tripoli",
+        "Sidon",
+        "The diaspora"
+      ],
+      "since": 2019,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "World Bank",
+          "iso3": null,
+          "side": 2,
+          "how": "Presses for a law that repairs the banks and respects the legal order of creditors",
+          "source": 12
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2019,
+          "what": "Banks closed for two weeks after the first large marches and reopened with limits on every dollar account.",
+          "source": 34
+        },
+        {
+          "year": 2020,
+          "what": "The state failed to repay a foreign bond for the first time in its history.",
+          "source": 34
+        },
+        {
+          "year": 2022,
+          "what": "Several savers held up bank branches to withdraw their own money, and the banks closed for three days.",
+          "source": 34
+        }
+      ],
+      "triggers": [
+        "A law that cancels part of the small deposits",
+        "A break in the monthly payments",
+        "A fall of the pound from its peg",
+        "A verdict that frees the former managers of the central bank"
+      ],
+      "restraints": [
+        "Budget surpluses that finance the payments",
+        "Money sent home by relatives abroad",
+        "A rate that has held since 2023"
+      ],
+      "settlement": "Small savers are repaid in full over some years, large ones in part with long bonds, and the banks’ owners lose their capital.",
+      "rupture": "The peg breaks, branches are attacked across the country and the surviving banks close for good.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.55,
+            "protest": 0.35,
+            "bargain": 0.1
+          },
+          "high": {
+            "protest": 0.75,
+            "campaign": 0.25
+          },
+          "because": "Savers went from marches in 2019 to sit-ins and armed withdrawals of their own money in 2022, then back to courts and associations."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.5
+          },
+          "high": {
+            "campaign": 0.45,
+            "bargain": 0.45,
+            "protest": 0.1
+          },
+          "because": "The banks lobby against their share of the losses and answer trouble by closing, as in 2019 and 2022."
+        },
+        {
+          "side": 2,
+          "low": {
+            "bargain": 0.65,
+            "campaign": 0.25,
+            "settle": 0.1
+          },
+          "high": {
+            "bargain": 0.6,
+            "repress": 0.2,
+            "campaign": 0.1,
+            "settle": 0.1
+          },
+          "because": "It has kept a budget surplus and the exchange rate through a war, and sent parliament a law on the losses that nobody has hurried to vote."
+        }
+      ],
+      "sources": [
+        34,
+        12,
+        67,
+        68,
+        69
+      ]
+    },
+    {
+      "id": "LBN:immunity",
+      "title": "The judges against the immunity of office-holders",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The port investigators and those who back them",
+          "actors": [
+            "LBN:judiciary",
+            "LBN:government"
+          ]
+        },
+        {
+          "name": "Parties that contest the investigating judge",
+          "actors": [
+            "LBN:amal",
+            "LBN:fpm",
+            "LBN:hezbollah"
+          ]
+        }
+      ],
+      "about": "On 4 August 2020 a badly stored cargo of ammonium nitrate destroyed the port of Beirut and killed more than 200 people. For years politicians named in the file sued the judge, and in 2023 he had to stop. On 21 December 2026 he issued his indictment, which speaks of an accident and blames no party for the cargo. He had a former army commander and other officers arrested, issued warrants for a former prime minister and three ministers, and asked parliament to weigh the case of a former president, who calls it a settlement of scores. Amal replies that only a special court can try ministers.",
+      "regions": [
+        "Beirut"
+      ],
+      "since": 2020,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2021,
+          "what": "Hezbollah and Amal marched to demand the removal of the judge; seven people died in the gunfire that followed.",
+          "source": 30
+        },
+        {
+          "year": 2023,
+          "what": "The investigation was suspended, and the public prosecutor released the suspects.",
+          "source": 9
+        },
+        {
+          "year": 2026,
+          "what": "Generals were arrested and proceedings opened against a former head of state, a first in the country’s history.",
+          "source": 9
+        }
+      ],
+      "triggers": [
+        "Police refuse to carry out a warrant",
+        "Parliament refuses to lift the immunity of two deputies",
+        "The judge is removed or attacked",
+        "The appeal court cancels the indictment"
+      ],
+      "restraints": [
+        "The families of the dead, who have not let the case go in six years",
+        "A prime minister who has promised to shield nobody",
+        "Parties that prefer lawyers to crowds since 2021"
+      ],
+      "settlement": "A trial opens for all the accused, some before the ordinary court and some before the special one, and sentences are served.",
+      "rupture": "The accused parties leave the government, the police split over the warrants and the file is closed again.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.5,
+            "repress": 0.2
+          },
+          "high": {
+            "campaign": 0.4,
+            "bargain": 0.3,
+            "repress": 0.3
+          },
+          "because": "The judge stopped for two years, resumed when the balance of power had shifted, then had eight former officers detained in one day."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.4
+          },
+          "high": {
+            "campaign": 0.45,
+            "bargain": 0.2,
+            "protest": 0.3,
+            "fight": 0.05
+          },
+          "because": "They answered with lawsuits and immunity, and once, in 2021, with a march that ended in shooting."
+        }
+      ],
+      "sources": [
+        9,
+        10,
+        11,
+        30,
+        70,
+        71,
+        72
+      ]
+    },
+    {
+      "id": "LBN:camps",
+      "title": "Weapons in the Palestinian camps",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "The state, and the factions that agreed to hand over arms",
+          "actors": [
+            "LBN:government",
+            "LBN:army",
+            "LBN:fatah"
+          ]
+        },
+        {
+          "name": "Hamas, Islamic Jihad and the Islamist groups",
+          "actors": [
+            "LBN:camp-islamists"
+          ]
+        }
+      ],
+      "about": "A census of 2017 counted 174,000 Palestinians in Lebanon, and the UN agency for refugees puts them at up to 250,000. Most were born there, without citizenship and barred from dozens of professions. By an old understanding the army stays outside the 12 camps, which armed factions police and sometimes fight over. Fatah gave up heavy weapons in the late summer of 2025; the state did not ask for the light ones. Hamas and Islamic Jihad want civil rights discussed first, and keep theirs. An Israeli strike on Ain al-Hilweh killed 13 people in November 2025.",
+      "regions": [
+        "Ain al-Hilweh (Sidon)",
+        "Bourj el-Barajneh and Shatila (Beirut)",
+        "Rashidieh (Tyre)",
+        "Nahr al-Bared and Beddawi (north)"
+      ],
+      "since": 1969,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1991,
+          "what": "The army took the Palestinian positions around Sidon in three days; heavy weapons were surrendered and light ones left in the camps.",
+          "source": 36
+        },
+        {
+          "year": 2007,
+          "what": "The army besieged the Nahr al-Bared camp from May to September to defeat Fatah al-Islam.",
+          "source": 37
+        },
+        {
+          "year": 2023,
+          "what": "Islamist fighters killed a Fatah commander in Ain al-Hilweh; eleven people died in the first two days and more than 2,000 left the camp.",
+          "source": 36
+        },
+        {
+          "year": 2025,
+          "what": "Fatah handed the army close to twenty truckloads of arms from the camps of Beirut, Tyre, Sidon and the north.",
+          "source": 65
+        }
+      ],
+      "triggers": [
+        "The killing of a faction leader in Ain al-Hilweh",
+        "An Israeli strike on a camp",
+        "Cuts in the UN agency’s schools and clinics",
+        "An army raid without the factions’ consent"
+      ],
+      "restraints": [
+        "Cooperation between the army and the factions",
+        "The memory of Nahr al-Bared, which was destroyed",
+        "Residents who want schools and work more than guards"
+      ],
+      "settlement": "The army takes the gates and the police the streets, in exchange for the right to work and to own a home.",
+      "rupture": "Fighting between factions in Ain al-Hilweh spills into Sidon and the army lays siege to the camp.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.7,
+            "campaign": 0.2,
+            "repress": 0.1
+          },
+          "high": {
+            "bargain": 0.5,
+            "repress": 0.35,
+            "fight": 0.15
+          },
+          "because": "The army prefers understandings with the factions, and went to battle in 1991 and 2007 when they failed."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.2,
+            "arm": 0.35
+          },
+          "high": {
+            "bargain": 0.25,
+            "arm": 0.4,
+            "fight": 0.35
+          },
+          "because": "Islamist groups fought Fatah in Ain al-Hilweh in 2003, 2008 and 2023 and the army in 2007, then went back to an armed truce."
+        }
+      ],
+      "sources": [
+        35,
+        36,
+        37,
+        38,
+        65,
+        66
+      ]
+    },
+    {
+      "id": "LBN:bekaa",
+      "title": "The state and the smugglers of the Syrian border",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "The army and the government",
+          "actors": [
+            "LBN:army",
+            "LBN:government"
+          ]
+        },
+        {
+          "name": "Armed smuggling networks",
+          "actors": [
+            "LBN:bekaa-networks"
+          ]
+        }
+      ],
+      "about": "Fuel, drugs, weapons and subsidised flour cross the hills of Baalbek-Hermel by unofficial roads, and the traffic grew during the Syrian war. The new rulers in Damascus set out to close these routes, and in March 2025 the shooting killed ten people on both sides. The Lebanese army has since hunted down the best-known dealers. An amnesty law passed in August 2026 would reach fugitives as well as prisoners, but its application has stalled.",
+      "regions": [
+        "Hermel and Qasr",
+        "Baalbek",
+        "Wadi Khaled (Akkar)",
+        "Haweek, on the border"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Syria",
+          "iso3": "SYR",
+          "side": 0,
+          "how": "Closes smuggling routes and seals tunnels on its side of the border",
+          "source": 40
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "Clashes on the border in February and March between Syrian forces and Lebanese armed groups ended with a ceasefire between the two armies.",
+          "source": 38
+        },
+        {
+          "year": 2025,
+          "what": "Soldiers killed three wanted dealers in Baalbek in August and arrested the most wanted trafficker in November.",
+          "source": 38
+        }
+      ],
+      "triggers": [
+        "A soldier killed at a checkpoint and the raids that follow",
+        "The amnesty law is buried, or applied without the wanted men of the Bekaa",
+        "Syrian troops crossing the line in pursuit",
+        "Arms for Hezbollah found in a drug convoy"
+      ],
+      "restraints": [
+        "A region that needs roads, jobs and pardons only the state can give",
+        "Contacts between the Lebanese and Syrian armies",
+        "Legal cannabis, if it ever pays"
+      ],
+      "settlement": "The border is mapped and guarded on both sides, sentences are reviewed, and farmers get licences and roads.",
+      "rupture": "A raid in Hermel turns into weeks of ambushes, and Syrian guns answer across the border.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "repress": 0.65
+          },
+          "high": {
+            "repress": 0.7,
+            "fight": 0.2,
+            "bargain": 0.1
+          },
+          "because": "The army raids, shoots and arrests in short operations, as in August and November 2025."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.35,
+            "arm": 0.5,
+            "split": 0.15
+          },
+          "high": {
+            "arm": 0.3,
+            "fight": 0.5,
+            "bargain": 0.2
+          },
+          "because": "They fire on patrols when a chief is threatened and fought Syrian troops in 2025, then withdraw across the hills."
+        }
+      ],
+      "sources": [
+        39,
+        40,
+        38,
+        0
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "ISR",
+      "fighter": "LBN:hezbollah",
+      "about": "Invaded in March 2026 after Hezbollah’s rockets and still holds a strip of the south. A ceasefire has held in the main since June, with strikes now and then; the framework signed that month trades withdrawal for disarmament, and the talks have stalled.",
+      "rung": 4,
+      "trend": "easing",
+      "source": 1
+    },
+    {
+      "iso3": "IRN",
+      "about": "Arms and pays Hezbollah. In March 2026 Beirut banned the Revolutionary Guards and ordered the ambassador out; he defied the order. Tehran says that attempts to disarm its ally will fail.",
+      "rung": 1,
+      "trend": "rising",
+      "source": 1
+    },
+    {
+      "iso3": "SYR",
+      "fighter": "LBN:hezbollah",
+      "about": "Occupied Lebanon until 2005. Its new rulers want Hezbollah disarmed and work with Beirut, but the border has never been fixed in full, smugglers cross it, and shooting there in March 2025 killed ten people before the two states agreed a ceasefire.",
+      "rung": 3,
+      "trend": "easing",
+      "source": 38
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.3,
+    "coup": 0.6,
+    "autocracy": 0.6,
+    "growth": 0.85,
+    "because": "Few countries of this income have an outlawed force able to stand up to the army, a foreign occupation and daily marches at the same time; the memory of 1975, and the care that the army, Amal, the PSP and so far Hezbollah itself take not to fire first, keep the risk from being higher still. The army is drawn from every community and would break if it tried to rule, and no community can govern alone, which makes both a coup and a dictatorship unlikely. Without banks, credit or a settled south, recovery should be slower than elsewhere, although relatives abroad keep sending money."
+  },
+  "economy": {
+    "engines": [
+      "Money sent home by emigrants, above all from the Gulf, West Africa and the Americas",
+      "Trade, tourism and restaurants when there is no war",
+      "Private schools, universities and hospitals",
+      "Farming in the Bekaa, wine and food processing",
+      "Aid and reconstruction"
+    ],
+    "weakSpots": [
+      "Insolvent banks and frozen deposits; public debt of 127% of output",
+      "An economy that shrank by an estimated 7.2% in 2026",
+      "A public utility that cannot supply power all day",
+      "Villages of the south in ruins and hundreds of thousands displaced",
+      "Prices up 82% in three years with a fixed exchange rate",
+      "One main airport, at the end of one road; the second is only just opening"
+    ]
+  },
+  "threads": [
+    {
+      "id": "LBN:port-verdict",
+      "title": "A verdict for the port explosion",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A Beirut court convicted former officials over the port explosion",
+      "aside": "The names of the dead were read out before the names of the convicted, at the families’ request.",
+      "earliest": 2027,
+      "latest": 2038,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "On 21 December 2026 the investigating judge closed his indictment, had former generals arrested and issued warrants for a former prime minister and three ministers. Nobody has yet been punished for the explosion of 2020.",
+      "sources": [
+        9,
+        70
+      ]
+    },
+    {
+      "id": "LBN:north-airport",
+      "title": "The airport of the north fills up",
+      "kind": "infrastructure",
+      "tone": "good",
+      "earliest": 2031,
+      "latest": 2052,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "headline": "The airport of Qleiat, in Akkar, received its millionth passenger in a single year",
+      "aside": "The passenger was given flowers, a certificate and a speech, and missed the minibus to Tripoli.",
+      "today": "The René Mouawad airport at Qleiat was certified on 19 December 2026 and made a test flight the next day; bad weather had put off its first commercial flight. It hopes for 114,000 passengers in its first year and 600,000 a year by the fourth.",
+      "sources": [
+        53,
+        76
+      ]
+    },
+    {
+      "id": "LBN:israeli-withdrawal",
+      "title": "The Israeli army leaves the south",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The last Israeli soldiers left southern Lebanon",
+      "aside": "The first task of the returning town councils was to work out where the streets had been.",
+      "earliest": 2027,
+      "latest": 2042,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [],
+      "quits": [
+        "LBN:israeli-army"
+      ],
+      "today": "Israeli forces hold a strip about ten kilometres deep. The framework of June 2026 provides for their gradual departure; only small pilot areas have been returned. The previous occupation ended in 2000, after 18 years.",
+      "sources": [
+        50,
+        3,
+        8
+      ]
+    },
+    {
+      "id": "LBN:last-rockets",
+      "title": "Hezbollah’s heavy weapons go to the army",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The army drove the last of Hezbollah’s heavy rockets out of the Bekaa",
+      "aside": "The convoy moved at night, so that each side could describe it in its own words the next morning.",
+      "earliest": 2028,
+      "latest": 2048,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The army’s plan has five phases, from the Litani to the Bekaa and the north. The army declared the first one complete in January 2026; Hezbollah refuses the others while Israel occupies the south.",
+      "sources": [
+        14,
+        4
+      ]
+    },
+    {
+      "id": "LBN:naqoura-school",
+      "title": "The border villages reopen",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Naqoura opened its school again",
+      "aside": "The first lesson was geography.",
+      "earliest": 2028,
+      "latest": 2045,
+      "chance": 0.5,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The school, the town hall and the main street of Naqoura are in ruins. The UN human rights office counted 60 whole villages destroyed in 2026.",
+      "sources": [
+        50
+      ]
+    },
+    {
+      "id": "LBN:term-extended",
+      "title": "Parliament extends itself again",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "Parliament extended its own term once more",
+      "aside": "The motion passed by a comfortable majority, all of it already seated.",
+      "earliest": 2028,
+      "latest": 2041,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "Elected in 2022 for four years, the deputies voted in March 2026 to stay until 2028 because of the war. Local elections had been put off three times before they took place in 2025.",
+      "sources": [
+        2,
+        47
+      ]
+    },
+    {
+      "id": "LBN:deposits-paid",
+      "title": "Small savers are repaid",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Small savers withdrew the last of their frozen dollars",
+      "aside": "The banks, which had called the restrictions temporary in 2019, felt that events had proved them right.",
+      "earliest": 2029,
+      "latest": 2046,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "today": "Dollar accounts have been restricted since 2019. Since December 2026 savers may take out up to 1,200 dollars a month, a third of it by card. The law to repay the first 100,000 dollars of each saver waits in parliament.",
+      "sources": [
+        34,
+        12,
+        69,
+        67,
+        68
+      ]
+    },
+    {
+      "id": "LBN:three-zeros",
+      "title": "Three zeros leave the pound",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Lebanon struck three zeros off its pound",
+      "aside": "A generation of waiters lost overnight the ability to divide by 89,500 in their heads.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The official rate was 1,507.5 pounds to the dollar until 2023; the central bank now holds it at 89,500.",
+      "sources": [
+        63,
+        12
+      ]
+    },
+    {
+      "id": "LBN:bekaa-licence",
+      "title": "Legal cannabis from the Bekaa",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The Bekaa shipped its first licensed cannabis medicine abroad",
+      "aside": "The inspectors remarked on how quickly the growers had learned the trade.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Lebanon allowed cultivation for medical use in 2020, the first Arab country to do so. The prime minister said in 2025 that it could bring in more than a billion dollars a year.",
+      "sources": [
+        57
+      ]
+    },
+    {
+      "id": "LBN:asia-cup",
+      "title": "The basketball team wins Asia",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Lebanon won basketball’s Asia Cup at the fifth final",
+      "aside": "The federation moved four silver medals to a lower shelf.",
+      "earliest": 2029,
+      "latest": 2055,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "basketball championships of Asia and Africa",
+      "today": "The team has lost four Asian finals. On 29 November 2026 it beat China 101–100 in overtime at Zouk Mikael and qualified for the 2027 World Cup.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "LBN:tripoli-housing",
+      "title": "The old buildings of Tripoli",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "An old block of flats collapsed in Tripoli, and the city went on strike for safe housing",
+      "aside": "The city had asked for repair money in each of its nine previous budgets.",
+      "earliest": 2028,
+      "latest": 2056,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "rich"
+      ],
+      "today": "Two adjoining buildings fell in Tripoli on 8 February 2026 and killed 15 people.",
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "LBN:day-and-night-power",
+      "title": "Electricity all day",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Beirut went a full year without a power cut",
+      "aside": "The owners of the neighbourhood generators protested against unfair competition from the state.",
+      "earliest": 2032,
+      "latest": 2060,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Households pay private generators for the hours the public utility cannot supply. In October 2026 the energy minister boycotted the cabinet over 250 million dollars that state bodies owe the utility.",
+      "sources": [
+        52,
+        34
+      ]
+    },
+    {
+      "id": "LBN:last-tents",
+      "title": "The last tents of the Bekaa",
+      "kind": "society",
+      "tone": "good",
+      "earliest": 2031,
+      "latest": 2054,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "neighbourWar"
+      ],
+      "headline": "The last tented settlement of Syrian refugees in the Bekaa was taken down",
+      "aside": "The potato growers of the valley advertised for hands, which they had not had to do for a generation.",
+      "today": "In December 2026 about 800,000 Syrians were still registered in Lebanon with the UN refugee agency; about as many had gone home since the start of 2025. Many who remain have no house to return to.",
+      "sources": [
+        75
+      ]
+    },
+    {
+      "id": "LBN:mothers-nationality",
+      "title": "Citizenship from the mother",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Lebanese mothers won the right to pass on their nationality",
+      "aside": "Parliament had long worried about the balance of communities; the registry worried about running out of forms.",
+      "earliest": 2030,
+      "latest": 2062,
+      "chance": 0.38,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Only fathers pass on Lebanese nationality. Opponents of a change say it would alter the balance between communities; women’s associations have campaigned for it for years.",
+      "sources": [
+        58
+      ]
+    },
+    {
+      "id": "LBN:dry-wells",
+      "title": "No gas offshore",
+      "kind": "energy",
+      "tone": "bad",
+      "headline": "The companies handed back Lebanon’s last offshore block, dry",
+      "aside": "The committee on how to spend the revenue had met for years and left excellent minutes.",
+      "earliest": 2031,
+      "latest": 2054,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "In January 2026 the government signed with TotalEnergies, Eni and QatarEnergy for Block 8, off the southern coast.",
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "LBN:professions-open",
+      "title": "The closed professions open to Palestinians",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Palestinians born in Lebanon won the right to practise medicine and law",
+      "aside": "Several of the first licences went to people who had been practising for years without mentioning it.",
+      "earliest": 2034,
+      "latest": 2068,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Palestinians in Lebanon are barred from at least 39 professions, among them medicine, law and engineering, and may not own property.",
+      "sources": [
+        35
+      ]
+    },
+    {
+      "id": "LBN:coastal-train",
+      "title": "Beirut to Tripoli by train",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Trains ran again between Beirut and Tripoli",
+      "aside": "The first one was announced as being on time, the timetable having been printed that morning.",
+      "earliest": 2038,
+      "latest": 2070,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "today": "The last trains stopped in the 1990s. In October 2026 a small solar-powered tourist train opened on 3.5 kilometres of the old coastal line at Barbara; a study put a Beirut–Tripoli line at 3 billion dollars.",
+      "sources": [
+        54
+      ]
+    },
+    {
+      "id": "LBN:peace-treaty",
+      "title": "A treaty with Israel",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Lebanon and Israel signed a peace treaty",
+      "aside": "The lawyers kept the text of 1983 on the table, as a guide to what to avoid.",
+      "earliest": 2032,
+      "latest": 2072,
+      "chance": 0.22,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "once": "peace of Israel and Lebanon",
+      "today": "The two states have been formally at war since 1948. An agreement of May 1983 collapsed within a year. Direct talks resumed in April 2026 and produced a framework in June, which Hezbollah rejects.",
+      "sources": [
+        3,
+        0
+      ]
+    },
+    {
+      "id": "LBN:census",
+      "title": "The country counts itself",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Lebanon held its first census since the French mandate",
+      "aside": "The total was published at once, and the breakdown referred to a committee.",
+      "earliest": 2040,
+      "latest": 2080,
+      "chance": 0.22,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The only official census dates from 1932. It still underlies the division of offices between communities.",
+      "sources": [
+        32,
+        48
+      ]
+    },
+    {
+      "id": "LBN:open-seats",
+      "title": "A parliament without reserved seats",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Lebanon elected a parliament with no seat reserved by faith",
+      "aside": "The reform had been promised in 1989, for the near future.",
+      "earliest": 2045,
+      "latest": 2092,
+      "chance": 0.15,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "All 128 seats are allotted by community. The constitution as amended in 1990 foresees moving beyond this in stages, none of which has been taken.",
+      "sources": [
+        32,
+        2
+      ]
+    },
+    {
+      "id": "LBN:qaraoun-dry",
+      "title": "The Qaraoun reservoir runs low",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The Qaraoun reservoir fell below its turbines for a whole summer",
+      "aside": "The boats stayed at their moorings, on grass.",
+      "earliest": 2050,
+      "latest": 2090,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The dam at Qaraoun, on the Litani, was finished in 1966. Its lake of 12 square kilometres feeds the largest hydroelectric project in Lebanon, and sewage and fertiliser contaminate it beyond permitted levels.",
+      "sources": [
+        59
+      ]
+    },
+    {
+      "id": "LBN:last-ski-lift",
+      "title": "The end of the ski season",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The largest ski resort in Lebanon took down its lifts",
+      "aside": "Brochures had always promised skiing in the morning and swimming in the afternoon; they now recommended an early swim.",
+      "earliest": 2050,
+      "latest": 2092,
+      "chance": 0.45,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Lebanon has six ski resorts. Mzaar, the largest in the Middle East, opened its first lifts in the 1960s.",
+      "sources": [
+        48,
+        61
+      ]
+    },
+    {
+      "id": "LBN:cedar-seedlings",
+      "title": "The cedars stop renewing themselves",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Foresters found no living seedling at the Cedars of God",
+      "aside": "The flag was not changed.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.2,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The Cedars of God stand above 2,000 metres. Logging and climate change have reduced Lebanon’s cedars; a committee has planted 200,000 there since 1985.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "LBN:tyre-shore",
+      "title": "The sea takes part of old Tyre",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Winter storms carried away the shore front of ancient Tyre",
+      "aside": "UNESCO kept the site on its list and asked for new coordinates.",
+      "earliest": 2065,
+      "latest": 2100,
+      "chance": 0.24,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "A study of Mediterranean heritage sites in 2018 gave Tyre’s city site the highest risk of coastal erosion. In July 2026 the war placed the city on the list of World Heritage in Danger.",
+      "sources": [
+        60,
+        0
+      ]
+    },
+    {
+      "id": "LBN:mansouri-turtles",
+      "title": "Turtles on Mansouri beach",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Mansouri beach counted more turtle nests than it had houses",
+      "aside": "The village turned off its street lamps for the hatching, which the utility had often done for it in the past.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "warming3"
+      ],
+      "today": "Mansouri, south of Tyre, is a major nesting beach. The woman who had protected it since 2000 died in June 2026, and the village was bombed and shelled that summer and autumn.",
+      "sources": [
+        62,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "LBN:train-to-haifa",
+      "title": "Across the border by rail",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "A passenger train from Beirut to Haifa crossed the border at Naqoura",
+      "aside": "Customs officers on both sides had to be shown where the platform was.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.07,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "neighbourWar"
+      ],
+      "today": "Army engineers joined Haifa and Beirut by rail in 1942. Today the border at Naqoura is a wall with a military zone on the Lebanese side.",
+      "sources": [
+        54,
+        50
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 in Lebanon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Lebanon",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "2026 Lebanon war",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Lebanon_war",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2028 Lebanese general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2028_Lebanese_general_election",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "2026 Israel–Lebanon peace talks",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Israel%E2%80%93Lebanon_peace_talks",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Power struggle intensifies between Lebanon’s government and Hezbollah",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324327-power-struggle-intensifies-between-lebanon-s-government-and-hezbollah",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Lebanon’s president hits back at Hezbollah as power struggle intensifies",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/20/hezbollah-rallies-near-government-hq-as-lebanon-power-struggle-intensifies",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Thousands rally, one killed: Hezbollah protests in Lebanon raise alarm",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/features/2026/12/21/thousands-rally-one-killed-hezbollah-protests-in-lebanon-raise-alarm",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "‘No double standards’: Salam supports referring Cola incident to Judicial Council if required",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324605-no-double-standards-salam-supports-referring-cola-incident-to-judicial-council-if-required",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "France’s Macron proposes new multinational force in Lebanon",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/22/frances-macron-proposes-new-multinational-force-in-lebanon",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Bitar refers Michel Aoun to parliament, issues arrest warrant for Diab",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324590-bitar-refers-michel-aoun-to-parliament-issues-arrest-warrant-for-diab",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Berri accuses Bitar of selectivity and breach of constitution",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324594-berri-accuses-bitar-of-selectivity-and-breach-of-constitution",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Michel Aoun responding to Bitar’s decision: I’m the one who accuses",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324607-michel-aoun-responding-to-bitar-s-decision-i-m-the-one-who-accuses",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Lebanon Faces Deeper Contraction as Conflict Persists without Policy Buffers",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/12/22/lebanon-faces-deeper-contraction-as-conflict-persists-without-policy-buffers",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Hezbollah",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hezbollah",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Disarmament of Hezbollah",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Disarmament_of_Hezbollah",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Lebanese Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lebanese_Armed_Forces",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "2022 Lebanese general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2022_Lebanese_general_election",
+      "date": "2026-09-24"
+    },
+    {
+      "title": "Amal distances itself from Hezbollah’s protests",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324170-amal-distances-itself-from-hezbollah-s-protests",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Berri walks fine line between cabinet moves and longtime ally Hezbollah",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324315-berri-walks-fine-line-between-cabinet-moves-and-longtime-ally-hezbollah",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Geagea says Hezbollah disarmament is ‘a matter of time’",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324586-geagea-says-hezbollah-disarmament-is-a-matter-of-time",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Bassil slams Hezbollah road blockades as ‘repression and a coup’",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324318-bassil-slams-hezbollah-road-blockades-as-repression-and-a-coup",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Gemayel warns that Hezbollah wants to ‘sectarianize’ the standoff",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324447-gemayel-warns-that-hezbollah-wants-to-sectarianize-the-standoff",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "‘And then what?’ Jumblat asks Qassem as protests drag on",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324583-and-then-what-jumblat-asks-qassem-as-protests-drag-on",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Jumblat defends Haykal, says negotiations with Israel are dead",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324440-jumblat-defends-haykal-says-negotiations-with-israel-are-dead",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Daryan visits Salam in solidarity, condemns Hezbollah’s roadblocks",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324474-daryan-visits-salam-in-solidarity-condemns-hezbollah-s-roadblocks",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Fears of ‘sectarian’ rift as Beirut garbage crisis drags on",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324511-fears-of-sectarian-rift-as-beirut-garbage-crisis-drags-on",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Aoun defends framework agreement, says lack of sovereignty perpetuates occupation",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324528-aoun-defends-framework-agreement-says-lack-of-sovereignty-perpetuates-occupation",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Cabinet refers Dahr al-Baidar case to Judicial Council as Hezbollah ministers walk out",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324133-cabinet-refers-dahr-al-baidar-case-to-judicial-council-as-hezbollah-ministers-walk-out",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "War of signs between Hezbollah and central bank amid protest",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324420-war-of-signs-between-hezbollah-and-central-bank-amid-protest",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "2008 Lebanon conflict",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2008_conflict_in_Lebanon",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "2021 Beirut clashes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2021_Beirut_clashes",
+      "date": "2026-10-14"
+    },
+    {
+      "title": "Lebanese Civil War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lebanese_Civil_War",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Sectarianism in Lebanon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sectarianism_in_Lebanon",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "17 October Revolution",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/17_October_Revolution",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Lebanese liquidity crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lebanese_liquidity_crisis",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Palestinians in Lebanon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palestinians_in_Lebanon",
+      "date": "2026-11-15"
+    },
+    {
+      "title": "Ain al-Hilweh",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ain_al-Hilweh",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "2007 Lebanon conflict",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2007_Lebanon_conflict",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "2025 in Lebanon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_in_Lebanon",
+      "date": "2026-07-07"
+    },
+    {
+      "title": "Lebanon–Syria relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lebanon%E2%80%93Syria_relations",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Lebanon–Syria border",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lebanon%E2%80%93Syria_border",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Future Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Future_Movement",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Islamic Group (Lebanon)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Islamic_Group_(Lebanon)",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Lebanese Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lebanese_Forces",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Free Patriotic Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Free_Patriotic_Movement",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Progressive Socialist Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Progressive_Socialist_Party",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Amal Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Amal_Movement",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "2025 Lebanese municipal elections",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Lebanese_municipal_elections",
+      "date": "2026-09-15"
+    },
+    {
+      "title": "Lebanon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lebanon",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Leaders from Lebanon, France and Jordan to discuss struggling Lebanese military",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/322529-leaders-from-lebanon-france-and-jordan-to-discuss-struggling-lebanese-military",
+      "date": "2026-09-17"
+    },
+    {
+      "title": "In south Lebanon, UN peacekeepers bear last witness to Israeli occupation",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324439-in-south-lebanon-un-peacekeepers-bear-last-witness-to-israeli-occupation",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Israel puts restrictions on demolitions in south Lebanon",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324585-israel-puts-restrictions-on-demolitions-in-south-lebanon",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Report: Energy minister seriously thinking of resignation",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/323030-report-energy-minister-seriously-thinking-of-resignation",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "René Mouawad Air Base",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rene_Mouawad_Air_Base",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Rail transport in Lebanon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Lebanon",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Lebanon men’s national basketball team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lebanon_men%27s_national_basketball_team",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Cedars of God",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cedars_of_God",
+      "date": "2026-08-05"
+    },
+    {
+      "title": "Cannabis in Lebanon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cannabis_in_Lebanon",
+      "date": "2026-10-10"
+    },
+    {
+      "title": "Lebanese nationality law",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lebanese_nationality_law",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Litani River",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Litani_River",
+      "date": "2026-09-04"
+    },
+    {
+      "title": "Tyre, Lebanon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tyre,_Lebanon",
+      "date": "2026-11-22"
+    },
+    {
+      "title": "Mzaar Kfardebian",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mzaar_Kfardebian",
+      "date": "2026-08-23"
+    },
+    {
+      "title": "Mansouri, Lebanon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mansouri,_Lebanon",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "Lebanese pound",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lebanese_pound",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "2026 Lebanese protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Lebanese_protests",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Disarming the Camps: Palestinian Factions and the Limits of Lebanese Sovereignty",
+      "publisher": "MERIP",
+      "url": "https://www.merip.org/2026/02/disarming-the-camps-palestinian-factions-and-the-limits-of-lebanese-sovereignty/",
+      "date": "2026-02-11"
+    },
+    {
+      "title": "Palestinian factions split over weapons handover in Lebanon’s refugee camps",
+      "publisher": "Annahar",
+      "url": "https://en.annahar.com/en/region/lebanon/266226/palestinian-factions-split-over-weapons-handover-in-lebanons-refugee-camps",
+      "date": "2026-01-01"
+    },
+    {
+      "title": "What is Lebanon’s ‘gap law’ that attempts to end the financial crisis?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2025/12/30/what-is-lebanons-gap-law-that-attempts-to-end-the-financial-crisis",
+      "date": "2025-12-30"
+    },
+    {
+      "title": "IMF says more work needed on Lebanon reforms",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/323779-imf-says-more-work-needed-on-lebanon-reforms",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "Lebanon: Depositors to Receive Higher Monthly Payments from Tuesday as Rights Remain Unresolved",
+      "publisher": "Asharq Al-Awsat",
+      "url": "https://english.aawsat.com/business/5346936-lebanon-depositors-receive-higher-monthly-payments-tuesday-rights-remain",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Bitar issues indictment in port case: accidental blast, not a bombing",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324589-bitar-issues-indictment-in-port-case-accidental-blast-not-a-bombing",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Salam welcomes arrests, warrants in port blast case as essential step",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324591-salam-welcomes-arrests-warrants-in-port-blast-case-as-essential-step",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Hajj refers Khalil and Zoaiter’s arrest warrants to Berri and Oueidat’s to Abboud",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324593-hajj-refers-khalil-and-zoaiter-s-arrest-warrants-to-berri-and-oueidat-s-to-abboud",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "From beyond Haifa to below the Costa Brava: Geagea mocks Hezbollah, slams state leniency",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324532-from-beyond-haifa-to-below-the-costa-brava-geagea-mocks-hezbollah-slams-state-leniency",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Are Amal supporters participating in Hezbollah’s protests?",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324468-are-amal-supporters-participating-in-hezbollah-s-protests",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Syrian refugees in Lebanon still fearful of going home two years after Assad’s ouster",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324213-syrian-refugees-in-lebanon-still-fearful-of-going-home-two-years-after-assad-s-ouster",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "First commercial flight from Lebanon’s new airport delayed by bad weather",
+      "publisher": "The National",
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/14/first-commercial-flight-from-lebanons-new-airport-delayed-by-bad-weather",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Syrian Social Nationalist Party in Lebanon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Syrian_Social_Nationalist_Party_in_Lebanon",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Kataeb Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kataeb_Party",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Rahi to Hezbollah: come back to your senses, only the state of Lebanon protects you (in Arabic)",
+      "publisher": "Annahar",
+      "url": "https://www.annahar.com/lebanon/376835/%D8%A7%D9%84%D8%B1%D8%A7%D8%B9%D9%8A-%D9%84%D9%80%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87-%D8%B9%D9%88%D8%AF%D9%88%D8%A7-%D8%A5%D9%84%D9%89-%D8%B1%D8%B4%D8%AF%D9%83%D9%85-%D9%88%D8%AD%D8%AF%D9%87%D8%A7-%D8%AF%D9%88%D9%84%D8%A9-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D8%AA%D8%AD%D9%85%D9%8A%D9%83%D9%85",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Bechara Boutros al-Rahi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bechara_Boutros_al-Rahi",
+      "date": "2026-06-02"
+    },
+    {
+      "title": "Fadlallah accuses state of refusing to add Israeli withdrawal to new UN resolution",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324609-fadlallah-accuses-state-of-refusing-to-add-israeli-withdrawal-to-new-un-resolution",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Aoun says Shiites have paid heavy price for choices made by Hezbollah",
+      "publisher": "Naharnet",
+      "url": "https://www.naharnet.com/stories/en/324610-aoun-says-shiites-have-paid-heavy-price-for-choices-made-by-hezbollah",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "UCDP Candidate Events Dataset, January to November 2026 (provisional)",
+      "publisher": "Uppsala Conflict Data Program",
+      "url": "https://ucdp.uu.se/downloads/",
+      "date": "2026-12"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Airport of Qleiat: the thread foretold a first flight from an airfield “still being refitted”; it was certified on 19 December 2026 and made a test flight the next day. Replaced by a thread on its millionth yearly passenger.",
+      "Iran’s ambassador was not expelled: he was ordered out in March 2026 and defied the order.",
+      "War with Israel brought from rung 5 to 4: a ceasefire has held in the main since June 2026.",
+      "Border with Syria brought from rung 2 to 3, since the shooting of March 2025 killed ten; that figure and the ceasefire now cite the page that gives them.",
+      "Camps: added Fatah’s handover of heavy weapons in 2025, the refusal of Hamas and Islamic Jihad, the strike of November 2025 and the fighting of 2023; population corrected.",
+      "Deposits: added the draft law the cabinet adopted in December 2025, still not voted, and the monthly sums, now with a source.",
+      "Port case: added the indictment of 21 December 2026; the accused side no longer reads as if Hezbollah’s ministers were charged, and the judges’ aim no longer says politicians had closed the arms case.",
+      "Lebanese Forces: its leader blames the authorities for leniency and wants the army firmer; the file said he found the army too lenient.",
+      "The PSP does not forbid its members to march: it defends the right to demonstrate.",
+      "Amal: added its part in the war of 2026, and that some supporters joined the marches on their own.",
+      "Fairness: said that Hezbollah’s fire of March 2026 followed the killing of Iran’s leader, gave its account of the Cola shooting, and the UN report that accuses both armies.",
+      "Added the Maronite Patriarchate as an actor and a thread on Syrian refugees, both missing.",
+      "Added founding dates of the Kataeb, SSNP, Islamic Group and central bank, and sources for the SSNP and Kataeb; dropped “Bsharri and Koura”, which no source supported.",
+      "Removed a private person’s name, a politician’s name from a party’s base, and a decade from a headline.",
+      "Judgements: civil war tilt from 1.4 to 1.3; lower chances for the cedars, the shore of Tyre and the ski lifts.",
+      "The fighting between Israel’s army and Hezbollah added as a divide of its own. It was only among the rivals, so Lebanon began the century at peace after a year in which this war killed about 4,600 people."
+    ],
+    "unconfirmed": [
+      "Whether the first commercial flight, announced for 23 December 2026, left Qleiat.",
+      "Whether the Iranian ambassador ordered out in March 2026 is still in Beirut.",
+      "Hezbollah’s 40,000 regular fighters: one Israeli institute’s estimate.",
+      "The army’s size: the page cited gives 60,000, 80,000 and 90,200.",
+      "No report found on the camps after February 2026 or on the Bekaa networks in 2026; those parts rest on 2025."
+    ]
+  }
+}

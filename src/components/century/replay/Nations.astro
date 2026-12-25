@@ -1,0 +1,27 @@
+---
+import type { Score } from '../../../model/century/replay.ts'
+import { offOf, totalsOf } from './totals.ts'
+
+/** The totals of the world at the end of the run, a bar each: what the engine expected, from nothing, against a line at what came. The one furthest off stands last. */
+type Props = { score: Score }
+const { score } = Astro.props
+const rows = totalsOf({ score: score }).map((total) => ({ ...total, off: offOf(total) })).sort((a, b) => Math.abs(a.off) - Math.abs(b.off))
+/** What came stands at one place in every row, so the longest bar reaches the end. */
+const reach = Math.max(1, ...rows.map((row) => 1 + row.off))
+const wide = (share: number): string => `${((100 * share) / reach).toFixed(1)}%`
+const said = (off: number): string => (Math.abs(off) < 0.005 ? 'right' : `${Math.round(100 * Math.abs(off))}% too ${off < 0 ? 'low' : 'high'}`)
+---
+
+<div class="plainly">
+  <p class="key small"><span><i class="box blue" />the engine expected</span><span><i class="line came" />what came</span></p>
+  <ol>
+    {rows.map((row) => (
+      <li>
+        <span class="name">{row.name}<small class="grey">{row.note}</small></span>
+        <span class="track" aria-hidden="true"><i class="fill" style={`width:${wide(1 + row.off)}`} /><i class="came" style={`left:${wide(1)}`} /></span>
+        <span class="figures"><b>{row.write(row.middle)}</b>, and {row.write(row.truth)} came</span>
+        <span class="off">{said(row.off)}</span>
+      </li>
+    ))}
+  </ol>
+</div>

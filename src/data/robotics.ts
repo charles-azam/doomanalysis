@@ -123,7 +123,7 @@ export const references = {
   frame: 'https://www.unitree.com/robocup/',
   control: 'https://github.com/unitreerobotics/unitree_sdk2/blob/main/example/h1/README.md',
   motor: 'https://www.maxongroup.com/assets/public/caas/v1/media/117970/data/6a87359a188b8031b2d2b05a56540918/knowledge-support-support-antriebswissen-kurz-erklaert-ec-motor-frameless-download.pdf#page=1',
-  gear: 'https://www.harmonicdrive.net/products/gear-units/miniature-gear-units/csf-2up',
+  gear: 'https://www.hds.co.jp/english/products/detail.html?pdid=01hd11_csf_mini',
   atlas: 'https://bostondynamics.com/products/atlas/',
   magnets: 'https://www.iea.org/commentaries/with-new-export-controls-on-critical-minerals-supply-concentration-risks-become-reality',
   energy: 'https://www.iea.org/files/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf#page=92',

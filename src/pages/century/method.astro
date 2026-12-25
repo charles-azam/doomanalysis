@@ -1,0 +1,243 @@
+---
+import Base from '../../layouts/Base.astro'
+import Beside from '../../components/century/method/Beside.astro'
+import Chances from '../../components/century/method/Chances.astro'
+import Emitters from '../../components/century/method/Emitters.astro'
+import EventCosts from '../../components/century/method/EventCosts.astro'
+import Held from '../../components/century/method/Held.astro'
+import Incomes from '../../components/century/method/Incomes.astro'
+import Likeliest from '../../components/century/method/Likeliest.astro'
+import Named from '../../components/century/method/Named.astro'
+import Nations from '../../components/century/method/Nations.astro'
+import Readings from '../../components/century/method/Readings.astro'
+import Slopes from '../../components/century/method/Slopes.astro'
+import SlowEnds from '../../components/century/method/SlowEnds.astro'
+import Voices from '../../components/century/method/Voices.astro'
+import Timing from '../../components/century/method/Timing.astro'
+import Year from '../../components/century/method/Year.astro'
+import Weights from '../../components/century/Weights.astro'
+import judgement from '../../data/century/judgement.json'
+import { assumed, data, earlier, missing, perhapsNew } from '../../data/century/method.ts'
+import { onIncome, onNames, onRanges, onWorld } from '../../data/century/replay-verdict.ts'
+import { besideCentury } from '../../data/two-models.ts'
+import bets from '../../data/century/bets.json'
+import apartFile from '../../data/century/apart.json'
+import energyFile from '../../data/century/energy.json'
+import history from '../../data/century/history.json'
+import middleFile from '../../data/century/middle.json'
+import nestedFile from '../../data/century/nested.json'
+import pairs from '../../data/century/pairs.json'
+import projections from '../../data/century/projections.json'
+import rates from '../../data/century/rates.json'
+import shelf from '../../data/century/shelf.json'
+import stamps from '../../data/century/stamps.json'
+import freshFile from '../../data/century/fresh.json'
+import replayFile from '../../data/century/replay.json'
+import start from '../../data/century/starts/2025.json'
+import { missedTurn, oneBlind, unreached } from '../../model/century/limits.ts'
+import { countryFiles, worldFile } from '../../model/century/load.ts'
+import { blindly, chosenBlind, type Nested } from '../../model/century/nested.ts'
+import { growthSet } from '../../model/century/growth-words.ts'
+import { inWords } from '../../model/century/measure.ts'
+import { behind, fewest, type Middle } from '../../model/century/middle-file.ts'
+import type { Replay } from '../../model/century/replay.ts'
+import { percent } from '../../model/century/replay-words.ts'
+import { ready, stretches } from '../../model/century/widen.ts'
+import { acting as actingOn, effectsRead, type Hazard, type Scheduled, type Technology } from '../../model/century/world-files.ts'
+import { compiledContent } from '../../../research/century/engine.md'
+import '../../styles/century.css'
+import '../../styles/century-method.css'
+
+const middle = middleFile as unknown as Middle, nested = nestedFile as unknown as Nested
+const files = countryFiles()
+const hazards = worldFile<Hazard>({ kind: 'hazards' }).filter((entry) => !entry.general), technologies = worldFile<Technology>({ kind: 'technology' }), dates = worldFile<Scheduled>({ kind: 'scheduled' })
+const acting = technologies.filter((entry) => effectsRead.some((effect) => actingOn({ technology: entry })[effect])).length
+const epidemics = hazards.filter((entry) => entry.kind === 'pandemic').length
+const pacts = projections.find((entry) => entry.id === 'pacts')!
+const { countries } = start
+const unasked = countries.filter((country) => country.feelSafe === null).length
+/** The places where a quantity was not measured at the start, by name. */
+const filled = (what: string): string => {
+  const places = new Set(start.filled.filter((entry) => entry.what === what && !entry.how.startsWith('V-Dem')).flatMap((entry) => entry.places))
+  return new Intl.ListFormat('en-GB').format(countries.filter((country) => places.has(country.iso3)).map((country) => country.name))
+}
+
+const { starts } = replayFile as unknown as Replay
+const score = starts['2000']
+// The ranges drawn beside published projections are of the kind that these tests measured: the world, year after year, 80 runs in 100.
+const past = [...Object.values(starts), ...Object.values((freshFile as unknown as Replay).starts)].sort((a, b) => a.from - b.from), rows = stretches({ starts: ready({ starts: past }) })
+const income = onIncome({ scores: past })
+const factors = Object.fromEntries(rows.map((row) => [row.id, row.factor]))
+
+/** The same futures with energy saved no faster than in the world's best 25 years, and the rule of energy given the incomes that came after each past start. */
+type Ends = Record<'pace' | 'energy' | 'warming', number[]>
+const { held } = apartFile as unknown as { held?: { pace: number; own: Ends; slower: Ends } }, fed = energyFile.record.fed, thrifty = fed.filter((entry) => (entry.made[0] + entry.made[1]) / 2 < entry.came).length
+const million = (value: number): string => `$${(value / 1e6).toFixed(1)} million`
+const futures = middle.futures.toLocaleString('en-US'), reached = behind({ middle: middle, year: 2100 }), explosive = middle.roads.explosive
+/** Said where some futures stop before the end. */
+const cut = reached === middle.futures ? '' : `, ${reached.toLocaleString('en-US')} by 2100: one that stops counts up to then`
+/** Countries with a conflict inside, and what the world makes a person, in a year of the record. */
+const recorded = (year: number): { fighting: number; income: number } => {
+  const row = Object.values(history.countries).map((country) => ({ civil: country.civil[year - history.from] ?? 0, gdp: country.gdp[year - history.from] ?? 0, pop: country.pop[year - history.from] ?? 0 }))
+  return { fighting: row.filter((entry) => entry.civil > 0).length, income: row.reduce((sum, entry) => sum + entry.gdp * entry.pop, 0) / row.reduce((sum, entry) => sum + entry.pop, 0) }
+}
+const then = recorded(history.from), today = recorded(start.year)
+/** Growth of income a person in the world's best 25 years on record, and in the middle future from the start to 2050, in per cent a year. */
+const spans = Array.from({ length: start.year - 25 - history.from + 1 }, (_, k) => history.from + k).map((year) => ({ year: year, pace: 4 * Math.log(recorded(year + 25).income / recorded(year).income) }))
+const best = spans.reduce((top, entry) => (entry.pace > top.pace ? entry : top)), halfway = middle.all?.halfway ? 4 * Math.log(middle.all.halfway[1] / today.income) : null
+/** The share of the states of a year with a conflict inside. */
+const fought = (year: number): string => { const [, fighting, states] = pairs.shares.find(([of]) => of === year)!; return `${Math.round((100 * fighting) / states)}%` }
+/** What is left out and matters most to the end of a century, which the page says first. */
+const leading = ['Causes that move together', 'Trade, debt and finance', 'Borders']
+const left = [
+  ...missing.filter((entry) => leading.includes(entry.head)),
+  { head: 'Great turns', text: `may come unseen. ${missedTurn}` },
+  { head: 'Safety', text: `is measured by a survey in ${countries.length - unasked} countries. In the other ${unasked} it is estimated from homicides.` },
+  { head: 'Not measured today', text: `Income is the last one known in ${filled('gdp')}. Democracy is taken from similar places in ${filled('libdem')}. What households have is set from countries of like income in ${filled('median')}.` },
+  ...missing.filter((entry) => !leading.includes(entry.head)),
+  { head: 'Technologies', text: `change a number in ${acting} cases out of ${technologies.length}: child deaths, length of life, growth, clean power or carbon taken from the air. The others are only told. None makes energy or food cheaper.` },
+  { head: 'Explosive AI', text: `reaches incomes far above any ever seen${(explosive.reached ?? explosive.futures) < fewest ? '' : `: in its middle future the richest country makes ${million(explosive.richest[1])} a person a year`}. Yearly growth is added up, and nobody knows what such a sum would buy.` },
+]
+/** The judgments that move the result most. */
+const first = ['Whose view of AI is right', 'Long-run growth', 'Clean power']
+/** The judgments of the data, and one whose figures come from the record. */
+const judged = [...first.map((head) => assumed.find((entry) => entry.head === head)!).map((entry) => (entry.head === 'Long-run growth' ? { ...entry, text: entry.text.replace('is set by hand.', `is set by hand. ${growthSet}`) } : entry)),
+  { head: 'Riches and peace', text: `did not come together on the record: the share of states with a conflict inside went from ${fought(history.from)} in ${history.from} to ${fought(1990)} in 1990 and ${fought(start.year)} in ${start.year}, while the world’s income per person became ${(today.income / then.income).toFixed(1)} times as large. The fit cannot tell whether a country calms as it grows rich, so each century draws a share between none and all.` },
+  ...assumed.filter((entry) => !first.includes(entry.head))]
+/** How many of a long list stand open. */
+const open = 3
+/** The whole method in three sentences. */
+const minute = [
+  `${countries.length} countries go from ${start.year} to 2100 a year at a time. People are born, earn, vote, move and fight, and the carbon they burn warms the world.`,
+  'The past sets the chance of what it can count, such as wars and coups. What no past can count, such as an AI that escapes, is judged by Claude, a language model, and by panels of forecasters, half and half.',
+  `The dice were thrown for ${shelf.futures.toLocaleString('en-US')} futures. A percentage is the share of them where a thing happens. A book is one of them, in sentences that Claude wrote.`,
+]
+/** The full note, kept in one place, without the marks that scripts/century/guide.ts finds its numbers by. Its links to other notes of the repository lead to the parts of this page. */
+const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[^>]*>.*?<\/h1>/s, '').replaceAll('href="data.md"', 'href="#data"').replaceAll('href="replay.md"', 'href="/century/2000/"').replace(/<a href="[a-z-]+\.md">(.*?)<\/a>/g, '$1').replaceAll('fertilizer', 'fertiliser')
+---
+
+<Base title="Method · Century" description="How the century engine works: what it counts, what is judged, how it did when started in 2000, and what it leaves out." active="century-method">
+  <div class="method">
+    <header>
+      <h1>How a century is simulated</h1>
+      {minute.map((sentence) => <p class="minute">{sentence}</p>)}
+    </header>
+
+    <section>
+      <h2>How it did on the past</h2>
+      <p class="trust">The engine was started in the past, with what was known then, and run to {nested.end}. {blindly({ blind: chosenBlind({ nested: nested }), versions: nested.versions.length })} <a class="act" href="/century/2000/#blind">Start by start</a></p>
+      <p class="trust">{unreached}</p>
+      <p class="trust">{oneBlind({ bets: bets, engine: stamps['bets.json'] })} <a class="act" href="/century/2000/#next">The forecast</a></p>
+      <h3 class="in-use">The version in use, after the scores were seen</h3>
+      <p class="trust">{onNames({ score: score }).text} <a class="act" href="/century/2000/">Name five countries yourself</a></p>
+      <Named score={score} />
+      <details class="fold">
+        <summary>People, income and warming, and how often its ranges held what came</summary>
+        {income !== '' && <p class="trust">{income}</p>}
+        <p class="trust">{onWorld({ score: score })}</p>
+        <p class="trust">{onRanges({ scores: past })}</p>
+        <Held rows={rows} />
+      </details>
+    </section>
+
+    <section>
+      <h2>What is judged, and by whom</h2>
+      <p class="two-models">{besideCentury.century}{besideCentury.forecast !== '' && <> <a class="act" href="/">The forecast on the front page</a> {besideCentury.forecast}</>}</p>
+      <p class="small grey">Right: how often in an average century, or the share of futures that see one by 2100 · {futures} futures</p>
+      <Chances middle={middle} pacts={{ value: pacts.value, url: pacts.source.url }} hazards={hazards.length - epidemics} epidemics={epidemics} technologies={technologies.length} threads={files.reduce((sum, file) => sum + file.threads.length, 0)} dates={dates.length} />
+      <Voices middle={middle} />
+
+      <details class="fold">
+        <summary>What the record cannot measure: {inWords(judgement.readings.length)} separate readings by Claude, and {inWords(judgement.panels.length)} panels of forecasters</summary>
+        <p class="small grey">Each square is one reading of the evidence of December 2026 · tick and figure: their middle · each ring is what a panel says · half of the centuries follow a reading, half a panel: that weight is judged</p>
+        <Readings />
+      </details>
+      {middle.desk && middle.window && middle.voices && <details class="fold"><summary>When AI does most desk work and what it adds to growth, beside the panels</summary><Timing desk={middle.desk} window={middle.window} voices={middle.voices} futures={middle.futures} /></details>}
+      {middle.checks?.nuclearBy && middle.checks.rebels && <details class="fold"><summary>Which quarrels carry the bomb, and where rebels win most often</summary><Likeliest nuclear={middle.checks.nuclearBy} rebels={middle.checks.rebels} futures={middle.futures} /></details>}
+    </section>
+
+    <section>
+      <h2>What it does not know</h2>
+      <div class="limits">
+        {[{ title: 'Left out', all: left }, { title: 'Judged, and it moves the result', all: judged }].map(({ title, all }) => (
+          <div>
+            <h3>{title}</h3>
+            {[all.slice(0, open), all.slice(open)].map((some, k) => {
+              const items = <ul>{some.map((entry) => <li><b>{entry.head}</b> {entry.text}{entry.link && <> <a class="source" href={entry.link.url}>{entry.link.name}</a></>}</li>)}</ul>
+              return k === 0 ? items : <details class="fold"><summary>{some.length} more</summary>{items}</details>
+            })}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2>What it expects, beside what others publish</h2>
+      <p class="key small"><span><i class="line" />the record</span><span><i class="band" />the engine: middle and 80% range of {futures} futures{cut}</span><span><i class="band wider" />the same range, as wide as the past asks for</span><span><i class="o published" />published, with its 80% range where there is one</span></p>
+      <Beside middle={middle} factors={factors} lines={['people', 'warming']} growth />
+      {halfway !== null && <p class="small grey">Income a person in the middle future grows {halfway.toFixed(2)}% a year from {start.year} to 2050. The world’s best 25 years on record, {best.year} to {best.year + 25}, had {best.pace.toFixed(2)}%.</p>}
+      <details class="fold">
+        <summary>Eight more: births, length of life, child deaths, energy, oil, clean power, carbon and conflicts, and income by the path of AI</summary>
+        <Beside middle={middle} factors={factors} lines={['births', 'life', 'child', 'energy', 'oil', 'clean', 'carbon', 'conflict']} roads />
+        {middle.energies && <p class="small grey">Energy in 2100: {percent(middle.energies.above)} of futures use more than the highest of the five published scenarios, {percent(middle.energies.below)} less than the lowest. Those scenarios have no climate policy and burn mostly fuel, where a unit of power takes nearly three of energy.{middle.energies.counted && ` Counted that way, the middle future uses ${middle.energies.counted[1].toFixed(2)} times the energy of 2025, not ${middle.lines.energy.at(-1)![1].toFixed(2)}.`}
+          {held && ` The rest is saving: in the middle the world here needs ${held.own.pace[1].toFixed(1)}% less energy a year for the same output, where its best 25 years had ${held.pace.toFixed(1)}%. Kept to that pace, it would use ${held.slower.energy[1].toFixed(2)} times the energy of 2025, and the warming of 2100 would be ${held.slower.warming[1].toFixed(2)} °C, not ${held.own.warming[1].toFixed(2)} °C.`}
+          {thrifty > 0 && ` We kept the faster pace. Given the incomes that came, the same rule asked for more energy than the world used from ${thrifty === fed.length ? 'all' : `${inWords(thrifty)} of`} ${inWords(fed.length)} past starts.`}</p>}
+      </details>
+      <details class="fold"><summary>Why conflicts fall, and how far to trust it</summary><Slopes now={today.fighting} scores={past} /></details>
+      {middle.emitters && middle.goals && <details class="fold"><summary>Carbon dioxide, by the largest emitters</summary><Emitters middle={middle} emitters={middle.emitters} goals={middle.goals} /></details>}
+      <details class="fold"><summary>2100, by income today and in the 20 largest countries</summary><Nations nations={middle.nations} futures={reached} /></details>
+      {middle.nations.largest[0].income && <details class="fold"><summary>Income in 2100 in the 20 largest countries, beside the published scenarios</summary><Incomes largest={middle.nations.largest} /></details>}
+    </section>
+
+    <Weights />
+
+    <section>
+      <h2>How a year is computed</h2>
+      <p class="key small"><span><i class="o counted" />counted in the record</span><span><i class="o published" />taken from published work</span><span><i class="o judged" />judged by Claude or by hand</span></p>
+      <Year countries={countries.length} first={start.year - pairs.sets['2025'].years} last={start.year} readings={judgement.readings.length} panels={judgement.panels.length} fits={rates['2025'].rates.onset.again.length} technologies={technologies.length} hazards={hazards.length} years={2100 - start.year} events={Number(middle.events.toPrecision(3))} />
+      <p class="small grey">No event of 2026 is drawn. Who rules that year comes from the country files, written in December 2026. Who fights comes from the record of 2025, changed where the files and UCDP’s count of January to November 2026 both say so.</p>
+    </section>
+
+    <section id="hinges">
+      <h2>What moves the end of a century</h2>
+      <details class="fold"><summary>What every kind of event costs</summary><EventCosts /></details>
+      <details class="fold"><summary>Everything that builds up slowly, and how far apart centuries end</summary><SlowEnds /></details>
+    </section>
+
+    <section class="folds">
+      <details class="full">
+      <summary><h2>Earlier work</h2></summary>
+      <div class="scroll"><table>
+        <thead><tr><th>Work</th><th>What it did</th><th>Here</th></tr></thead>
+        <tbody>{earlier.map((entry) => <tr><td><a class="source" href={entry.url}>{entry.name}</a></td><td>{entry.did}</td><td>{entry.here}</td></tr>)}</tbody>
+      </table></div>
+      <div class="new"><p>Seven searches found no earlier work that has:</p><ul>{perhapsNew.map((entry) => <li>{entry}.</li>)}</ul><p class="grey">Seven searches do not prove that none exists.</p></div>
+      </details>
+
+      <details class="full" id="data">
+      <summary><h2>Data and licences</h2></summary>
+      <div class="scroll"><table>
+        <thead><tr><th>Data</th><th>Used for</th><th>Terms</th></tr></thead>
+        <tbody>{data.map((entry) => <tr><td><a class="source" href={entry.url}>{entry.name}</a></td><td>{entry.used}</td><td>{entry.terms}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small grey">The country files list {files.reduce((sum, file) => sum + file.sources.length, 0).toLocaleString('en-US')} sources of their own, shown in the book beside what they support.</p>
+      </details>
+
+      <details class="full">
+        <summary><h2>Every equation, in the order of the code</h2></summary>
+        <div class="note" set:html={full} />
+      </details>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // A link to a folded part opens it, and the parts around it.
+  const open = (): void => {
+    const target = document.getElementById(location.hash.slice(1))
+    for (let fold = target?.closest('details'); fold; fold = fold.parentElement?.closest('details')) fold.open = true
+    target?.scrollIntoView()
+  }
+  if (location.hash !== '') open()
+  window.addEventListener('hashchange', open)
+</script>

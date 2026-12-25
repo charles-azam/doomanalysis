@@ -3,8 +3,10 @@ import { AtlasMenu } from './AtlasMenu.tsx'
 import { useRanking } from './useRanking.tsx'
 import { useState, useEffect, useRef, useMemo } from 'react'
 import observations from '../data/atlas/observations.json'
+import coverageData from '../data/atlas/coverage.json'
 import {
   firstYear,
+  historyStart,
   lastYear,
   metrics,
   indicators,
@@ -14,11 +16,13 @@ import {
 } from '../data/atlas/metrics.ts'
 import supplement from '../data/atlas/totals.json'
 import { measurement, withTotals, pairedRate, type Supplement } from '../model/atlas-units.ts'
+import { decades, padded, reporting, seriesPath, type Coverage } from '../model/atlas-history.ts'
 import { mapScale } from '../model/map-scale.ts'
 import {
   atlasDestination,
   atlasLink,
   displayEconomy,
+  displaySeries,
   ranked,
   referenceYear,
   latest,
@@ -28,16 +32,25 @@ import {
 } from '../model/atlas-present.ts'
 import { IndicatorHistory } from './IndicatorHistory.tsx'
 import { AtlasMap } from './AtlasMap.tsx'
+import { AtlasYears } from './AtlasYears.tsx'
+import { useSeries } from './useSeries.ts'
 
 const inputs = supplement.values as unknown as Supplement
 const rows = (observations.rows as unknown as Economy[]).map((row) =>
-  withTotals({ row: displayEconomy(row), extra: inputs[row.id] }),
+  withTotals({ row: displayEconomy(row), extra: displaySeries(inputs[row.id] ?? {}) }),
 )
+const coverage: Coverage = coverageData
 const globalSeries: Record<string, Series> = { ...observations.world }
 for (const [key, values] of Object.entries(inputs.WLD)) globalSeries[key] ??= values.slice(1)
 const byId = new Map(rows.map((r) => [r.id, r]))
 const defaultCode = 'NY.GDP.MKTP.CD'
-const available = (code: string) => years.filter((_, i) => rows.some((r) => r.series[code]?.[i] != null))
+const reports = new Map<string, Map<number, number>>()
+function reportsOf(code: string) {
+  const known = reports.get(code) ?? reporting({ rows, code, coverage })
+  reports.set(code, known)
+  return known
+}
+const available = (code: string) => [...reportsOf(code).keys()].sort((a, b) => a - b)
 const units = (unit: string) => (unit === 'USD' ? 'current US$' : unit)
 
 // The native menu stays keyboard and touch accessible. The selected measure
@@ -165,6 +178,10 @@ export function PresentAtlas() {
   })
   const [query, setQuery] = useState('')
   const [peek, setPeek] = useState('')
+  // A year under the pointer or being played. The URL waits for the one the reader stops at.
+  const [draft, setDraft] = useState<number>()
+  const [ahead, setAhead] = useState(false)
+  const address = useRef<ReturnType<typeof setTimeout>>(undefined)
   const results = useRef<HTMLDivElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
@@ -178,7 +195,9 @@ export function PresentAtlas() {
         location.replace(url)
         return
       }
+      clearTimeout(address.current)
       setView(readSelection())
+      setDraft(undefined)
       if (url.hash === '#profile') requestAnimationFrame(() => document.getElementById('profile')?.scrollIntoView())
       setPeek('')
       setQuery('')
@@ -188,17 +207,25 @@ export function PresentAtlas() {
     window.addEventListener('popstate', read)
     return () => window.removeEventListener('popstate', read)
   }, [])
-  const { metric, total, id, year, compare, map } = view
+  const { metric, total, id, compare, map } = view
+  const year = draft ?? view.year
   // A given value keeps its colour as the reader moves through time.
   const { code, title, unit, source, rate, rateUnit, pair, active, scale } = useMemo(() => {
     const measure = measurement({ metric, total })
-    const scale = mapScale({
-      values: rows.flatMap((row) => row.series[measure.code] ?? []).filter((v): v is number => v != null),
-      unit: units(measure.unit),
-    })
+    const { low, high } = coverage[measure.code]
+    const scale = mapScale({ values: [low, high], unit: units(measure.unit) })
     return { ...measure, scale }
   }, [metric, total])
   const country = map ? undefined : byId.get(id)
+  const early = coverage[code].places.length > 0
+  const { file, failed, retry } = useSeries(early && (ahead || !map || year < firstYear) ? code : undefined)
+  // The selected measure on the axis of the whole record, 1960 to the latest year.
+  const table = useMemo(
+    () => rows.map((r) => ({ ...r, series: { [code]: file ? (file.values[r.id] ?? []) : (padded(r.series[code]) ?? []) } })),
+    [code, file],
+  )
+  const loading = year < firstYear && !file
+  const seen = loading ? referenceYear({ rows, code }) : year
   useEffect(() => {
     document.title = (country?.name ?? 'World atlas') + ' · Doom Analysis'
   }, [country])
@@ -210,6 +237,7 @@ export function PresentAtlas() {
     const next = { ...view, ...update }
     if (!next.id || next.id === next.compare) next.compare = ''
     setView(next)
+    setDraft(undefined)
     setQuery('')
     const url = atlasLink({ url: new URL(location.href), id: next.id, map: next.map })
     url.searchParams.delete('partner')
@@ -222,24 +250,29 @@ export function PresentAtlas() {
     url.searchParams.delete('product')
     if (next.id !== view.id || next.map !== view.map) {
       setPeek('')
+      clearTimeout(address.current)
       history.pushState(null, '', url)
       requestAnimationFrame(toTop)
-    } else history.replaceState(null, '', url)
+    } else {
+      // Browsers limit how often the address can change, and a held arrow key goes faster.
+      clearTimeout(address.current)
+      address.current = setTimeout(() => history.replaceState(null, '', url), 'year' in update ? 200 : 0)
+    }
   }
   const other = byId.get(compare)
   const related = country && statisticLink({ id, rate, code, year, other })
 
   const rank = useRanking()
-  const ranks = ranked({ rows, code, year })
+  const ranks = ranked({ rows: table, code, year: seen, start: historyStart })
 
-  const marks = rows.map((r) => {
-    const value = r.series[code]?.[year - firstYear] ?? undefined
+  const marks = table.map((r) => {
+    const value = r.series[code][seen - historyStart] ?? undefined
     const index = ranks.findIndex((row) => row.id === r.id)
     return {
       ...r,
       value,
       label: amount({ value, unit }),
-      detail: index < 0 ? 'No data · ' + year : '#' + (index + 1) + ' of ' + ranks.length + ' · ' + year,
+      detail: index < 0 ? 'No data · ' + seen : '#' + (index + 1) + ' of ' + ranks.length + ' · ' + seen,
     }
   })
   const peak = Math.max(...ranks.map((r) => Math.abs(r.value)))
@@ -250,7 +283,9 @@ export function PresentAtlas() {
     const hasSeparateTotal = metrics.some(([key]) => key === directCode)
     const absolute = !!pairedRate(metric) || (total && !hasSeparateTotal)
     const next = measurement({ metric, total: absolute })
-    change({ metric, total: absolute, year: when ?? referenceYear({ rows, code: next.code }) })
+    // A reader who has gone back in time stays there, where the next measure has that year.
+    const same = view.year < firstYear && available(next.code).includes(view.year) ? view.year : undefined
+    change({ metric, total: absolute, year: when ?? same ?? referenceYear({ rows, code: next.code }) })
     if (!map) requestAnimationFrame(toTop)
   }
   const pick = (key: string) => change({ id: key, map: false })
@@ -263,7 +298,8 @@ export function PresentAtlas() {
     ['NY.GDP.MKTP.CD', 'SP.POP.TOTL', 'AG.PRD.CREL.MT', 'AG.LND.TOTL.K2', 'IS.AIR.PSGR', 'IS.SHP.GOOD.TU'].includes(
       code,
     )
-  const world = additive ? globalSeries[code]?.[year - firstYear] : null
+  const worldSeries = additive ? (file?.world ?? padded(globalSeries[code])) : undefined
+  const world = worldSeries?.[seen - historyStart]
   function switchUnit(total: boolean) {
     const next = measurement({ metric: rate, total })
     const when = available(next.code).includes(year) ? year : referenceYear({ rows, code: next.code })
@@ -350,11 +386,13 @@ export function PresentAtlas() {
         <div className="toolbar">
           <IndicatorPicker label="Map indicator" value={selectedOption} title={title} select={selectMetric} />
           <select aria-label="Observation year" value={year} onChange={(e) => change({ year: Number(e.target.value) })}>
-            {available(code)
-              .reverse()
-              .map((y) => (
-                <option key={y}>{y}</option>
-              ))}
+            {decades(available(code).reverse()).map(([decade, list]) => (
+              <optgroup key={decade} label={decade + 's'}>
+                {list.map((y) => (
+                  <option key={y}>{y}</option>
+                ))}
+              </optgroup>
+            ))}
           </select>
           {choice}
           {world != null && (
@@ -368,26 +406,44 @@ export function PresentAtlas() {
         </div>
         {method}
         <div className="duo global-grid">
-          <AtlasMap
-            scale={scale}
-            interactive
-            marks={marks}
-            chosen={id}
-            preview={peek || (matches.length === 1 ? matches[0].id : '')}
-            title={title + ' in ' + year}
-            onPick={pick}
-          />
+          <div className={'map-years' + (loading ? ' waiting' : '')} aria-busy={loading}>
+            <AtlasMap
+              scale={scale}
+              interactive
+              marks={marks}
+              chosen={id}
+              preview={peek || (matches.length === 1 ? matches[0].id : '')}
+              title={title + ' in ' + seen}
+              onPick={pick}
+            />
+            {map && (
+              <AtlasYears
+                key={code}
+                counts={reportsOf(code)}
+                places={rows.length}
+                year={year}
+                title={title}
+                ready={!early || !!file}
+                loading={loading}
+                failed={failed}
+                retry={retry}
+                approach={() => setAhead(true)}
+                preview={setDraft}
+                select={(y) => change({ year: y })}
+              />
+            )}
+          </div>
           <div className="ranking">
             {query.trim() && (
               <div className="search-measure">
-                {title} · {year} · {units(unit)}
+                {title} · {seen} · {units(unit)}
               </div>
             )}
             <div className="rank-controls">
               {rank.heading('name', 'Country or territory', true)}
               {rank.heading('value', units(unit) || 'Value')}
             </div>
-            <div id="world-ranking" ref={results} className="scroll leaders" key={code + year + query + rank.key}>
+            <div id="world-ranking" ref={results} className="scroll leaders" key={code + query + rank.key}>
               {rank
                 .sort(ranks, { name: (r) => r.name, value: (r) => r.value })
                 .filter((r) => show.has(r.id))
@@ -440,9 +496,14 @@ export function PresentAtlas() {
         </div>
         <div className="atlas-meta sub">
           <span>
-            {rows.length} countries & territories · {metrics.length} indicators · {firstYear}–{lastYear}
+            {rows.length} countries & territories · {metrics.length} indicators · {historyStart}–{lastYear}
           </span>
-          <a href="/country-futures/">Country futures →</a>
+          <span>
+            <a href={seriesPath({ code })} download>
+              {title} · JSON ↓
+            </a>
+            <a href="/country-futures/">Country futures →</a>
+          </span>
         </div>
       </div>
       {country && (
@@ -465,13 +526,18 @@ export function PresentAtlas() {
             country={country}
             other={other}
             code={code}
+            from={Math.min(available(code)[0], firstYear)}
+            file={file}
+            early={early}
+            failed={failed}
+            retry={retry}
             sourceCode={source}
             title={title}
             unit={unit}
             year={year}
             select={(y) => change({ year: y })}
-            rows={rows}
-            world={additive ? globalSeries[code] : undefined}
+            rows={table}
+            world={worldSeries}
           />
           {related && (
             <div className="industry-links">
@@ -491,7 +557,7 @@ export function PresentAtlas() {
           </div>
           <p className="sub">
             Latest available · {firstYear}–{lastYear} · {total ? 'Totals' : 'Rates'} where available. Select a measure
-            for its history.
+            for its history since {historyStart}.
           </p>
           <div className="industry-links">
             <a href={'/economy/profile/?country=' + id}>Economic profile →</a>

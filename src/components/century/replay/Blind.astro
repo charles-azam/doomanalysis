@@ -1,0 +1,42 @@
+---
+import nested from '../../../data/century/nested.json'
+import { blindly, blindRows, blindUpTo, chosenBlind, type Nested } from '../../../model/century/nested.ts'
+
+/** The clean test: each start in the past takes the version of the engine that the starts ten years older would have chosen, and is scored on what came after. */
+const file = nested as unknown as Nested, blind = chosenBlind({ nested: file }), rows = blindRows({ blind: blind })
+const sides = [['chosen', 'Chosen blind'], ['used', 'In use, picked after the scores were seen']] as const
+---
+
+<figure class="blind">
+  <p class="verdict">{blindly({ blind: blind, versions: file.versions.length })}</p>
+  <figcaption><h3>Seven measures of each country, against the best simple forecast</h3><small class="grey">start to {file.end} · income, length of life, child deaths, births, people, carbon, democracy</small></figcaption>
+  <div class="key small"><span><i class="cell closer" />closer</span><span><i class="cell level" />level, within 3%</span><span><i class="cell further" />further off</span></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Start</th><th>Chosen by the starts of</th>{sides.map(([, name]) => <th>{name}</th>)}</tr></thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <td class="figures">{row.from}</td><td class="figures">{row.by.length === 1 ? row.by[0] : `${row.by[0]} to ${row.by.at(-1)}`}</td>
+          {sides.map(([side]) => <td><span class="cells" role="img" aria-label={`${row[side].closer} closer, ${row[side].level} level, ${row[side].further} further off`}>{(['closer', 'level', 'further'] as const).flatMap((kind) => Array.from({ length: row[side][kind] }, () => <i class:list={['cell', kind]} />))}</span></td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p class="small grey">{blindUpTo}</p>
+</figure>
+
+<style>
+  .blind { max-width: 56rem; margin: 1.2rem 0 1.6rem; }
+  h3 { margin: 0; }
+  small { display: block; font-size: .88rem; }
+  .scroll { overflow-x: auto; margin: .8rem 0; }
+  table { border-collapse: collapse; }
+  th, td { padding: .35rem 1.4rem .35rem 0; text-align: left; border-bottom: 1px solid var(--hair, #dcdcd6); font-weight: 400; }
+  .key { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .6rem; }
+  .cells { display: inline-flex; gap: 3px; }
+  .cell { display: inline-block; width: .8rem; height: .8rem; border: 1px solid #111; }
+  .key .cell { margin-right: .4rem; vertical-align: -.1em; }
+  .closer { background: var(--engine, #2f6fbf); border-color: var(--engine, #2f6fbf); }
+  .level { background: #fff; }
+  .further { background: #111; }
+</style>

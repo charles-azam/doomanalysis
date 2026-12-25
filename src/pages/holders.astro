@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
+import '../styles/front.css'
 import { WorldAtlas, type AtlasDomain } from '../components/WorldAtlas.tsx'
 import { chainMeta, chainOrder } from '../data/chain-meta.ts'
 import { chainOf, chains } from '../data/chains.ts'
@@ -39,10 +40,11 @@ const holders = categories.reduce((sum, category) => sum + category.rows.length,
 const countries = new Set(categories.flatMap((category) => category.rows.flatMap((row) => (row.numeric === null ? [] : [row.numeric])))).size
 ---
 
-<Base title="How the world works" description="Who makes what the future runs on, and who holds what can hurt: oil, gas, uranium, chips, metals, weapons and more, every holder ranked by its share of the world, from Wikipedia's tables." active="domains">
+<Base title="How the world works" description="Who holds what the future runs on and what can hurt: oil, gas, uranium, chips, metals, weapons and more, ranked by share of the world, from Wikipedia." active="domains">
+  <div class="front">
   <section class="pb-4 pt-2">
-    <h1 class="serif text-5xl leading-[1.05] tracking-tight">How the world works</h1>
-    <p class="mt-2 text-sm muted">{categories.length} categories · {holders.toLocaleString('en-US')} holders in {countries} countries · read from Wikipedia's tables and sentences</p>
+    <h1>How the world works</h1>
+    <p class="mt-2 text-sm muted">{categories.length} categories · {holders.toLocaleString('en-US')} holders in {countries} countries · read from Wikipedia’s tables and sentences</p>
     <nav class="mt-4 flex flex-wrap gap-1.5">
       {
         domains.map((domain) => (
@@ -55,4 +57,5 @@ const countries = new Set(categories.flatMap((category) => category.rows.flatMap
     </nav>
   </section>
   <WorldAtlas client:load domains={domains} points={points} />
+  </div>
 </Base>

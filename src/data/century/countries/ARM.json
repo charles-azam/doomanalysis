@@ -1,0 +1,2155 @@
+{
+ "iso3": "ARM",
+ "name": "Armenia",
+ "asOf": "2026-12-23",
+ "summary": "A small, old and mostly Armenian country of three million, with a diaspora larger than itself, which lost Karabakh in 2023 and is now trying to exchange a claim for a border. The government re-elected in June 2026 wants a treaty with Azerbaijan, a train to Türkiye and a road to Europe; the opposition says the price is being set in Baku, and three of its leaders spent part of the autumn in custody. Moscow, which used to guarantee the borders, now turns back the fruit. The economy has grown fast and is slowing, the head of the Church is on trial, and the next argument, over a new constitution, is due in 2027.",
+ "government": {
+  "system": "Parliamentary republic under the constitution of 2015: the 105 members of the National Assembly are elected by party lists for five years and choose the prime minister, who holds the power; the president is elected by parliament for one seven-year term and is a figurehead",
+  "since": 2018,
+  "lastElection": 2026,
+  "nextElection": 2031,
+  "everyYears": 5,
+  "rules": "ARM:civil-contract"
+ },
+ "blocs": [
+  {
+   "actor": "ARM:civil-contract",
+   "share": 0.499,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "ARM:strong-armenia",
+   "share": 0.233,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "ARM:armenia-alliance",
+   "share": 0.1,
+   "year": 2026,
+   "source": 0
+  },
+  {
+   "actor": "ARM:prosperous-armenia",
+   "share": 0.04,
+   "year": 2026,
+   "source": 0
+  }
+ ],
+ "actors": [
+  {
+   "id": "ARM:government",
+   "name": "Government of Armenia (Office of the Prime Minister)",
+   "short": "Government",
+   "kind": "institution",
+   "base": "The state; the prime minister is chosen by the majority in parliament and leads the executive",
+   "aim": "A signed peace with Azerbaijan, open borders with Türkiye, a new constitution without the 1990 declaration, and a path to the European Union, under the name of a “Real Armenia”",
+   "status": "Led since 2018 by Nikol Pashinyan, whose party won again in June 2026. On 22 December 2026 he promised a referendum on joining the European Union in 2027, and wants it held on the same day as the vote on the constitution",
+   "since": null,
+   "weight": 9,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    2,
+    11,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "ARM:civil-contract",
+   "name": "Civil Contract",
+   "short": "Civil Contract",
+   "kind": "party",
+   "base": "The voters who backed the 2018 revolution and those who put peace first; strong in the state and in Yerevan, weaker in the towns",
+   "aim": "Keep its majority, pass the constitution and finish the opening of borders",
+   "status": "64 of 105 seats after the election of 7 June 2026, six short of the two thirds it needs to send a constitution to referendum by itself. In November and December it lost several local elections, Spitak among them",
+   "since": null,
+   "weight": 8,
+   "arms": 0,
+   "size": {
+    "value": 64,
+    "unit": "seats of 105 in the National Assembly",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    3,
+    0,
+    8,
+    18
+   ]
+  },
+  {
+   "id": "ARM:strong-armenia",
+   "name": "Strong Armenia",
+   "short": "Strong Armenia",
+   "kind": "party",
+   "base": "Voters who want calmer relations with Moscow, defend the Church’s leadership, or resent the treatment of its founder’s companies",
+   "aim": "Remove the government, block the new constitution and keep trade with Russia open",
+   "status": "Founded in December 2025, second in June 2026 with 23.3% and 29 seats. Its leader, the businessman Samvel Karapetyan, first arrested in June 2025, was moved from detention to house arrest in December 2026 in a second case, over the power grid he used to own; his party calls it political",
+   "since": 2025,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 29,
+    "unit": "seats of 105 in the National Assembly",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    4,
+    0,
+    15,
+    10
+   ]
+  },
+  {
+   "id": "ARM:armenia-alliance",
+   "name": "Armenia Alliance (Hayastan)",
+   "short": "Armenia Alliance",
+   "kind": "party",
+   "base": "Supporters of the governments before 2018 and of the Dashnaktsutyun, many of them close to the cause of Karabakh",
+   "aim": "Restore the alliance with Russia and refuse what it calls concessions to Baku and Ankara",
+   "status": "12 seats, down from 29. Its leader, former president Robert Kocharyan, has been in custody since 25 August 2026 on corruption charges he calls political; his trial opened on 18 December and he was taken to hospital two days later",
+   "since": 2021,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 12,
+    "unit": "seats of 105 in the National Assembly",
+    "year": 2026,
+    "source": 0
+   },
+   "sources": [
+    5,
+    0,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "ARM:arf",
+   "name": "Armenian Revolutionary Federation (Dashnaktsutyun)",
+   "short": "Dashnaktsutyun",
+   "kind": "party",
+   "base": "A disciplined membership at home and one of the oldest networks of the diaspora",
+   "aim": "National claims, recognition of the genocide of 1915 and rights for the Armenians of Karabakh, joined to a socialist programme",
+   "status": "Founded in Tiflis in 1890; in parliament through the Armenia Alliance and, across the diaspora, through schools, community centres and a dozen newspapers run by the party and its affiliates",
+   "since": 1890,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    6,
+    5
+   ]
+  },
+  {
+   "id": "ARM:prosperous-armenia",
+   "name": "Prosperous Armenia",
+   "short": "Prosperous Armenia",
+   "kind": "party",
+   "base": "Rural voters, above all in Kotayk province, its stronghold",
+   "aim": "Return to parliament and end the prosecution of its leader",
+   "status": "Took 4.00% in June 2026 and fell just under the threshold. Its founder, Gagik Tsarukyan, has been detained since 7 July on fraud and money-laundering charges; seven opposition parties call it persecution",
+   "since": 2004,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    7,
+    0,
+    14
+   ]
+  },
+  {
+   "id": "ARM:mother-see",
+   "name": "Mother See of Holy Etchmiadzin, Armenian Apostolic Church",
+   "short": "The Mother See",
+   "kind": "religious body",
+   "base": "The national church, in Armenia and the diaspora; 95.2% of residents named it in the 2022 census",
+   "aim": "Run its own affairs and choose its own head without the state",
+   "status": "Its head, Catholicos Garegin II, and six bishops have been on trial since August 2026, accused of obstructing a court ruling. The prime minister calls for his removal; the Mother See calls it persecution, and on 21 December its bishops called parliament’s commission on the Church unconstitutional. The travel ban on him was lifted on 4 December",
+   "since": null,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 95.2,
+    "unit": "% of residents who named this church, census",
+    "year": 2022,
+    "source": 28
+   },
+   "sources": [
+    20,
+    21,
+    22,
+    28,
+    80
+   ]
+  },
+  {
+   "id": "ARM:armed-forces",
+   "name": "Armed Forces of Armenia",
+   "short": "Armed Forces",
+   "kind": "army",
+   "base": "Conscripts of eighteen months’ service and contract soldiers from every province",
+   "aim": "Hold the border as it is now drawn, rebuild after the defeats of 2020 and 2023, and buy from someone other than Russia",
+   "status": "Paraded new weapons, some of them Armenian-made drones, on Republic Day 2026. Its general staff asked a prime minister to resign once, in February 2021, and went back to barracks",
+   "since": 1992,
+   "weight": 6,
+   "arms": 4,
+   "size": {
+    "value": 55000,
+    "unit": "active personnel, estimate",
+    "year": 2026,
+    "source": 29
+   },
+   "sources": [
+    29,
+    30,
+    54,
+    44
+   ]
+  },
+  {
+   "id": "ARM:nss",
+   "name": "National Security Service and its border guards",
+   "short": "NSS",
+   "kind": "institution",
+   "base": "Secret service and border troops, answering to the prime minister",
+   "aim": "Take over every border post from Russian guards and pursue plots against the government",
+   "status": "Took the Margara and Akhurik crossings to Türkiye; the government plans to hand it the whole border with Azerbaijan, now held by the army, and in 2026 proposed to recruit graduates for it. Its officers raided the home of an opposition member of parliament in August 2026",
+   "since": null,
+   "weight": 5,
+   "arms": 2,
+   "size": null,
+   "sources": [
+    31,
+    13
+   ]
+  },
+  {
+   "id": "ARM:anti-corruption",
+   "name": "Anti-Corruption Committee and Investigative Committee",
+   "short": "Investigators",
+   "kind": "institution",
+   "base": "State investigators in Yerevan who handle corruption and other serious crimes",
+   "aim": "Bring former rulers and rich businessmen to court and recover what the state says was stolen",
+   "status": "Behind the cases against the leaders of three opposition forces. Observers of the 2026 election said that investigations aimed mostly at the opposition raised concerns about selective justice",
+   "since": null,
+   "weight": 5,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    13,
+    15,
+    1
+   ]
+  },
+  {
+   "id": "ARM:russian-base",
+   "name": "Russian 102nd Military Base, Gyumri",
+   "short": "Russia’s 102nd base",
+   "kind": "foreign force",
+   "base": "A few thousand Russian soldiers and their families in Gyumri, under a treaty that runs to 2044",
+   "aim": "Keep Moscow’s last garrison in the South Caucasus outside Georgia’s breakaway regions",
+   "status": "The government says it sees no need for the base and does not ask it to leave. Russian border guards on the lines with Iran and Türkiye are to go by 2029",
+   "since": 1992,
+   "weight": 4,
+   "arms": 3,
+   "size": {
+    "value": 3000,
+    "unit": "soldiers, as reported",
+    "year": 2026,
+    "source": 33
+   },
+   "sources": [
+    33,
+    34,
+    32
+   ]
+  },
+  {
+   "id": "ARM:artsakh-institutions",
+   "name": "Institutions of the Republic of Artsakh in exile",
+   "short": "Artsakh in exile",
+   "kind": "community organisation",
+   "base": "Officials and deputies from Karabakh who speak for the 100,000 or so people who fled in September 2023",
+   "aim": "A collective right to return, the release of the 19 Armenians held in Baku, and housing and papers that say where people come from",
+   "status": "Tolerated in Yerevan by a government that says no other government can exist in Armenia. Its president resigned in July 2026 and the post is empty",
+   "since": 2023,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    38,
+    39,
+    78
+   ]
+  },
+  {
+   "id": "ARM:lydian",
+   "name": "Lydian Armenia",
+   "short": "Lydian Armenia",
+   "kind": "union or business",
+   "base": "The Amulsar gold mine above Jermuk; the state owns an eighth of it",
+   "aim": "Reach the planned output of about six and a half tonnes of gold a year, after a decade of blockades and lawsuits",
+   "status": "Poured its first gold on 10 October 2026, with the prime minister, who had once helped to stop the project, looking on",
+   "since": null,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 210000,
+    "unit": "ounces of gold a year, planned",
+    "year": 2026,
+    "source": 59
+   },
+   "sources": [
+    59
+   ]
+  },
+  {
+   "id": "ARM:zcmc",
+   "name": "Zangezur Copper and Molybdenum Combine",
+   "short": "ZCMC",
+   "kind": "union or business",
+   "base": "Kajaran and much of Syunik, where it is the largest employer",
+   "aim": "Keep the great pit at Kajaran running and remain the main employer of the south",
+   "status": "The country’s largest taxpayer in 2025, with 41.6 billion drams; the state holds about a fifth of the shares",
+   "since": null,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 4500,
+    "unit": "employees",
+    "year": 2025,
+    "source": 58
+   },
+   "sources": [
+    58
+   ]
+  },
+  {
+   "id": "ARM:amulsar-without-mine",
+   "name": "Amulsar Without a Mine and the Vanadzor Green Council",
+   "short": "Mine opponents",
+   "kind": "movement",
+   "base": "Residents of Jermuk, Vanadzor and nearby villages, with environmental lawyers from Yerevan",
+   "aim": "Stop open pits and cyanide near springs, rivers and homes",
+   "status": "Lost at Amulsar in October 2026; in Lori, five NGOs are still in court against gold exploration at Karaberd",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    59,
+    60
+   ]
+  },
+  {
+   "id": "ARM:vanadzor",
+   "name": "Vanadzor Municipality and the Lori provincial administration",
+   "short": "Vanadzor and Lori",
+   "kind": "regional government",
+   "base": "Armenia’s third city and the province around it",
+   "aim": "Keep a new gold mine away from the city and its already dusty air",
+   "status": "Both offices spoke against the Karaberd project at the hearings of 17 December 2026",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    60
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "ARM:price-of-peace",
+   "title": "What to give up for peace with Azerbaijan",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The government and its party",
+     "actors": [
+      "ARM:government",
+      "ARM:civil-contract"
+     ]
+    },
+    {
+     "name": "The opposition blocs that defend the 1990 declaration",
+     "actors": [
+      "ARM:strong-armenia",
+      "ARM:armenia-alliance",
+      "ARM:arf",
+      "ARM:prosperous-armenia"
+     ]
+    }
+   ],
+   "about": "Baku says it will sign the peace treaty once Armenia’s constitution no longer refers to the declaration of 1990, which recalls a decision to unite with Karabakh. The government’s draft of November 2026 drops the reference and says Armenia needs a new constitution anyway. Baku also raises the return of Azerbaijanis who left Armenia, under the name of “Western Azerbaijan”, which Yerevan calls a threat to the peace. The opposition calls it the “Aliyev Constitution”: on 16 December every one of its members of parliament signed a pledge never to send it to a referendum. The government is six votes short. It calls its opponents the party of war, and they say it is writing the law of the country to Baku’s order.",
+   "regions": [
+    "Yerevan",
+    "Tavush",
+    "Syunik"
+   ],
+   "since": 2020,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "United States, as mediator",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Brokered the text initialled in Washington on 8 August 2025 and has a stake in the route that is to follow it",
+     "source": 42
+    },
+    {
+     "who": "Russia, according to OSCE observers",
+     "iso3": "RUS",
+     "side": 1,
+     "how": "Trade restrictions and threats before the vote of June 2026 were meant to move voters towards the opposition, the observers found",
+     "source": 1
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1999,
+     "what": "Gunmen entered parliament and killed the prime minister, the speaker and six others. Their motive has never been fully explained.",
+     "source": 50
+    },
+    {
+     "year": 2016,
+     "what": "An armed group of veterans seized a police station in Yerevan for two weeks; police officers were killed and crowds came out in support.",
+     "source": 52
+    },
+    {
+     "year": 2020,
+     "what": "On the night the ceasefire with Azerbaijan was announced, a crowd stormed parliament and government offices; protests lasted until an early election.",
+     "source": 54
+    },
+    {
+     "year": 2024,
+     "what": "An archbishop led marches from Tavush to Yerevan against the return of four border villages to Azerbaijan. They failed to remove the government.",
+     "source": 27
+    }
+   ],
+   "triggers": [
+    "A referendum won or lost by a few thousand votes",
+    "Opposition deputies who break the pledge and give the government its six votes",
+    "A new incident on the border before the treaty is signed; an Azerbaijani serviceman is on trial for shooting a woman in Shaki in October 2026",
+    "A decision on the enclaves that costs a road or a village"
+   ],
+   "restraints": [
+    "The marches of 2024 faded without bringing down the government",
+    "The government won the election of June 2026 with the treaty already initialled",
+    "No armed group is active in the country",
+    "The opposition has seats, and uses them"
+   ],
+   "settlement": "The constitution passes or fails in a vote both camps accept, the treaty is signed, and the border is drawn with nobody moved by force.",
+   "rupture": "A contested referendum fills Republic Square, parliament is stormed as in 2020, and part of the security forces refuses to clear it.",
+   "share": 0.34,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.3,
+      "repress": 0.2
+     },
+     "high": {
+      "repress": 0.42,
+      "campaign": 0.25,
+      "bargain": 0.23,
+      "settle": 0.1
+     },
+     "because": "In 2021 it answered months of protest with an early election and won it. In 2024 and 2025 it waited out the marches, then arrested the archbishop who had led them. In November 2026 the prime minister offered to resign after the vote if the opposition let it take place."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.62,
+      "protest": 0.28,
+      "split": 0.1
+     },
+     "high": {
+      "protest": 0.56,
+      "campaign": 0.2,
+      "split": 0.12,
+      "bargain": 0.08,
+      "fight": 0.04
+     },
+     "because": "Crowds stormed parliament in 2020. The parties camped and marched that winter and again in 2024, and each time went on to contest elections. Its parties unite in declarations and divide over leaders. The armed attacks of 1999 and 2016 came from small groups outside the parties."
+    }
+   ],
+   "sources": [
+    8,
+    9,
+    42,
+    0,
+    54,
+    27,
+    26,
+    1,
+    81,
+    43
+   ]
+  },
+  {
+   "id": "ARM:courts",
+   "title": "Three opposition leaders and the courts",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The government and the investigators",
+     "actors": [
+      "ARM:government",
+      "ARM:anti-corruption",
+      "ARM:nss"
+     ]
+    },
+    {
+     "name": "The parties whose leaders are on trial or detained",
+     "actors": [
+      "ARM:strong-armenia",
+      "ARM:armenia-alliance",
+      "ARM:prosperous-armenia"
+     ]
+    }
+   ],
+   "about": "By December 2026 the leaders of the three largest forces outside the government were in prison, in hospital under guard or under house arrest, on charges of corruption or fraud and, for one of them, of calling for the seizure of power. The head of a smaller party, Mother Armenia, is held on a charge of treason. They or their parties reject the charges as political. The government says the fortunes made before 2018 are at last being examined, and that Armenians voted for it. The parties say the prime minister promised to jail his rivals and kept his word. OSCE observers judged the June election a genuine choice and well run, but worried that investigations fell mostly on the opposition. A candidate of Strong Armenia died in custody in the autumn.",
+   "regions": [
+    "Yerevan",
+    "Kotayk",
+    "Lori",
+    "Tavush"
+   ],
+   "since": 2018,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2008,
+     "what": "Protests against a presidential result were broken up on 1 March; ten people were killed and a state of emergency was declared.",
+     "source": 51
+    },
+    {
+     "year": 2018,
+     "what": "Weeks of peaceful strikes and marches brought down a former president who had made himself prime minister, and the opposition leader he had detained took his place.",
+     "source": 53
+    },
+    {
+     "year": 2026,
+     "what": "The ruling party was beaten in Noyemberyan, already run by its opponents, and lost Spitak in local elections in November. Several opposition mayors have been prosecuted, one of them jailed two weeks before his group won again.",
+     "source": 18
+    }
+   ],
+   "triggers": [
+    "The death or grave illness of a leader in custody",
+    "Long sentences just before a referendum",
+    "A ban on a party over foreign money",
+    "A mayor arrested just before or just after winning"
+   ],
+   "restraints": [
+    "No camp can speak for the country: about half of those polled in 2026 trust no politician at all",
+    "Independent newsrooms and observers publish what they see",
+    "The government wants to join the European Union, which reads court judgments",
+    "Opposition parties still win towns"
+   ],
+   "settlement": "Judges who fear neither camp finish the trials, those not convicted go home, and the next election is fought by leaders who are at liberty.",
+   "rupture": "A prisoner’s death brings crowds to the prison gates, police fire as in 2008, and the opposition leaves parliament for good.",
+   "share": 0.22,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "repress": 0.52,
+      "campaign": 0.36,
+      "bargain": 0.12
+     },
+     "high": {
+      "repress": 0.62,
+      "bargain": 0.2,
+      "campaign": 0.12,
+      "settle": 0.06
+     },
+     "because": "Arrests came in series: the archbishops in 2025, then the leaders of three parties in 2025 and 2026. Courts and doctors have softened some cases, with house arrest instead of prison. Police used stun grenades on a crowd that tried to enter parliament in June 2024."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.62,
+      "protest": 0.28,
+      "split": 0.1
+     },
+     "high": {
+      "protest": 0.52,
+      "campaign": 0.26,
+      "bargain": 0.12,
+      "split": 0.1
+     },
+     "because": "Strong Armenia rejected the June result and still took its 29 seats. In November 2026 more than a dozen groups, the Republican Party that ruled until 2018 among them, formed a common front. None has an armed wing."
+    }
+   ],
+   "sources": [
+    12,
+    13,
+    15,
+    14,
+    1,
+    17,
+    16,
+    18,
+    19,
+    27,
+    82
+   ]
+  },
+  {
+   "id": "ARM:church-state",
+   "title": "Who may dismiss the head of the Church",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "The government and the ruling party’s commission",
+     "actors": [
+      "ARM:government",
+      "ARM:civil-contract"
+     ]
+    },
+    {
+     "name": "The Mother See and the parties that defend it",
+     "actors": [
+      "ARM:mother-see",
+      "ARM:strong-armenia",
+      "ARM:armenia-alliance"
+     ]
+    }
+   ],
+   "about": "In June 2025 the prime minister called for the Catholicos to go, and a year later put his removal in the ruling party’s manifesto. He says the Church was captured by a small circle and accuses its head of ties to foreign intelligence. The Mother See rejects this: a state, it says, has no business choosing a patriarch, and its bishops are on trial for applying canon law. Some clergy have sided with the government; others are in prison or were. The opposition boycotts the parliamentary commission on the Church, which hears former bishops all the same.",
+   "regions": [
+    "Vagharshapat",
+    "Yerevan",
+    "Shirak"
+   ],
+   "since": 2025,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2024,
+     "what": "An archbishop of the Church led the protests against the return of four villages, and asked for the prime minister’s resignation.",
+     "source": 27
+    },
+    {
+     "year": 2025,
+     "what": "Senior clergymen were arrested in the course of the year, among them an archbishop accused of preparing a coup, who was still in prison at the end of the year.",
+     "source": 26
+    },
+    {
+     "year": 2026,
+     "what": "The Catholicos and six bishops went on trial in August; a judge who had stepped aside from the case was dismissed in December.",
+     "source": 21
+    }
+   ],
+   "triggers": [
+    "A conviction of the Catholicos",
+    "An attempt to enter Holy Etchmiadzin by force",
+    "A rival assembly that elects another head",
+    "A law that gives the state a say in church property"
+   ],
+   "restraints": [
+    "Both camps say they are defending the same Church",
+    "Lawyers in Yerevan and churches abroad are watching the trials",
+    "The government’s own report says that reform must come from the Church",
+    "The travel ban was lifted in December 2026"
+   ],
+   "settlement": "The Church holds its own assembly under its own rules, the state stays outside the door, and the cases against the clergy end or are judged in public.",
+   "rupture": "Police enter the Mother See, two men claim the same throne, and parishes at home and abroad must choose.",
+   "share": 0.14,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.42,
+      "repress": 0.42,
+      "bargain": 0.16
+     },
+     "high": {
+      "repress": 0.58,
+      "campaign": 0.18,
+      "bargain": 0.16,
+      "settle": 0.08
+     },
+     "because": "It used speeches, a 74-page report, a commission and the criminal code within eighteen months. It has stopped short of taking the buildings, and says reform must come from the Church."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.66,
+      "protest": 0.16,
+      "bargain": 0.1,
+      "split": 0.08
+     },
+     "high": {
+      "protest": 0.44,
+      "campaign": 0.26,
+      "split": 0.16,
+      "bargain": 0.14
+     },
+     "because": "It answers with statements and prayers, defrocks clergy who side with the government and goes to court. In 2024 one of its archbishops filled the squares of Yerevan for a few weeks."
+    }
+   ],
+   "sources": [
+    20,
+    23,
+    21,
+    22,
+    25,
+    26,
+    80
+   ]
+  },
+  {
+   "id": "ARM:moscow-brussels",
+   "title": "Moscow’s market or Brussels’s",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The government and its party, for Europe",
+     "actors": [
+      "ARM:government",
+      "ARM:civil-contract"
+     ]
+    },
+    {
+     "name": "The parties that want to stay in the Eurasian union, and Russia’s garrison",
+     "actors": [
+      "ARM:strong-armenia",
+      "ARM:armenia-alliance",
+      "ARM:russian-base"
+     ]
+    }
+   ],
+   "about": "Armenia sits in Russia’s customs union and has passed a law to seek membership of the European Union. Russia, Belarus, Kazakhstan and Kyrgyzstan expect it to choose by a vote before December 2027. Moscow has meanwhile blocked its fruit, flowers, fish and mineral water, on sanitary grounds: exports of plant products fell by more than 40% from January to October 2026. In a poll of November 2026, 53% would vote to join the EU and 19% against. The opposition calls the turn to Europe reckless and says that the EU will not admit Armenia for a long time.",
+   "regions": [
+    "Yerevan",
+    "Ararat plain",
+    "Shirak"
+   ],
+   "since": 2024,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "Russia",
+     "iso3": "RUS",
+     "side": 1,
+     "how": "Western intelligence officials quoted by Reuters described covert efforts to help the parties closest to Moscow before the election of June 2026; the bans on Armenian farm goods came the same spring",
+     "source": 0
+    },
+    {
+     "who": "United States, by a stake in the route through Meghri",
+     "iso3": "USA",
+     "side": 0,
+     "how": "Will own 74% of the company that builds and runs the TRIPP railway and road",
+     "source": 45
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2018,
+     "what": "The revolution was called European in spirit, and Russia’s foreign ministry still praised it for being peaceful.",
+     "source": 53
+    },
+    {
+     "year": 2024,
+     "what": "Armenia froze its part in the CSTO, the alliance led by Moscow; in November 2026 it lost its vote there.",
+     "source": 35
+    },
+    {
+     "year": 2026,
+     "what": "Border guards from Russia are to leave the lines with Iran and Türkiye by 2029, the Armenian prime minister said after talks in Moscow.",
+     "source": 32
+    }
+   ],
+   "triggers": [
+    "A referendum on the EU held on the same day as the constitution",
+    "A cold winter after a rise in the price of gas",
+    "An incident with soldiers of the base in Gyumri",
+    "Remittances and jobs in Russia cut off"
+   ],
+   "restraints": [
+    "Both camps want the Russian market and the European visa",
+    "The government does not ask the base to leave",
+    "Iran, Georgia and Türkiye offer other roads",
+    "Many families live partly on wages earned in Russia"
+   ],
+   "settlement": "One union is chosen in a vote with a long transition, the base leaves on an agreed date, and farmers find buyers for the second harvest.",
+   "rupture": "Moscow cuts gas and trade in January, the opposition calls strikes in the cold, and soldiers from the base appear in the streets of Gyumri.",
+   "share": 0.15,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.52,
+      "campaign": 0.42,
+      "repress": 0.06
+     },
+     "high": {
+      "bargain": 0.5,
+      "campaign": 0.3,
+      "repress": 0.12,
+      "settle": 0.08
+     },
+     "because": "It leaves by small steps: it froze its place in the CSTO without quitting, and offered subsidies to farmers who find new buyers. In December 2026 it accepted the referendum Moscow had asked for, on condition that it is held with the vote on the constitution, and gave no date."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.66,
+      "bargain": 0.18,
+      "protest": 0.16
+     },
+     "high": {
+      "campaign": 0.34,
+      "protest": 0.36,
+      "bargain": 0.18,
+      "split": 0.08,
+      "fight": 0.04
+     },
+     "because": "The parties campaigned for closer ties with Russia in 2026 and finished second and third. The garrison has stayed out of politics, but its soldiers killed civilians in Gyumri in 1999, 2004 and 2015; the murder of a family in 2015 brought crowds into the streets of Gyumri and Yerevan."
+    }
+   ],
+   "sources": [
+    11,
+    3,
+    37,
+    19,
+    36,
+    35,
+    34,
+    32,
+    0,
+    33
+   ]
+  },
+  {
+   "id": "ARM:karabakh-exiles",
+   "title": "The Armenians of Karabakh in Armenia",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The government",
+     "actors": [
+      "ARM:government",
+      "ARM:civil-contract"
+     ]
+    },
+    {
+     "name": "The institutions in exile and the opposition that speaks for them",
+     "actors": [
+      "ARM:artsakh-institutions",
+      "ARM:arf",
+      "ARM:armenia-alliance"
+     ]
+    }
+   ],
+   "about": "More than 100,000 people came from Karabakh in a week in 2023. The state is borrowing 250 million dollars to house them, on condition that they take Armenian citizenship, and says that no second government can exist in Yerevan. Their institutions in exile say that peace is being bought with their right to return. Words and papers have hurt too: in 2026 new passports named Azerbaijan as their place of birth, and the prime minister, in an argument on the metro, used a word for runaways, then apologised twice.",
+   "regions": [
+    "Yerevan",
+    "Kotayk",
+    "Ararat"
+   ],
+   "since": 2023,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2023,
+     "what": "Azerbaijan took the rest of Karabakh in a day; almost all of its Armenians left within a week.",
+     "source": 39
+    },
+    {
+     "year": 2024,
+     "what": "Leaders of the institutions in exile met the archbishop at the head of the Tavush marches, and the prime minister threatened to act against them.",
+     "source": 38
+    },
+    {
+     "year": 2026,
+     "what": "More than twenty NGOs asked for the place of birth on passports to be changed.",
+     "source": 40
+    }
+   ],
+   "triggers": [
+    "Aid that ends before homes are built",
+    "A treaty that says nothing about the right to return",
+    "A treaty signed while the Armenians sentenced in Baku in February 2026, five of them to life, stay in prison",
+    "A speech that calls them guests"
+   ],
+   "restraints": [
+    "They speak the language and are scattered over the country, and those who take citizenship can vote",
+    "Ministries, NGOs and the diaspora all pay for housing",
+    "Their leaders have no armed men any more"
+   ],
+   "settlement": "Families get homes and passports with a name they accept, and some may visit graves and churches under an agreed permit.",
+   "rupture": "Aid stops, evictions start, and tents go up in front of the government building.",
+   "share": 0.1,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.3,
+      "repress": 0.2
+     },
+     "high": {
+      "repress": 0.34,
+      "bargain": 0.36,
+      "campaign": 0.2,
+      "settle": 0.1
+     },
+     "because": "It borrows abroad to house the refugees and asks them to become citizens first, and the prime minister apologised twice for his words. In 2024 he also threatened to act against the leaders in exile."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.7,
+      "protest": 0.2,
+      "bargain": 0.1
+     },
+     "high": {
+      "protest": 0.5,
+      "campaign": 0.34,
+      "bargain": 0.1,
+      "split": 0.06
+     },
+     "because": "They write appeals, meet foreign diplomats and in 2024 joined the marches of others. Their president resigned in 2026, citing pressure, while a colleague spoke of trouble over funds. There has been no violence."
+    }
+   ],
+   "sources": [
+    38,
+    39,
+    40,
+    41,
+    24,
+    78,
+    79
+   ]
+  },
+  {
+   "id": "ARM:mines",
+   "title": "Gold, springs and the towns between them",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "The mining companies and the ministries that license them",
+     "actors": [
+      "ARM:lydian",
+      "ARM:zcmc",
+      "ARM:government"
+     ]
+    },
+    {
+     "name": "Mine opponents and the municipalities",
+     "actors": [
+      "ARM:amulsar-without-mine",
+      "ARM:vanadzor"
+     ]
+    }
+   ],
+   "about": "Mines are among the few things Armenia sells to the whole world, and pay for much of the south. At Amulsar, residents of the spa town of Jermuk blocked the road in 2018 and lost in 2026, when the first gold was poured. In Lori the argument has started again over exploration near Vanadzor, where the municipality, the provincial office and the environmentalists are on the same side. The companies cite safeguards and taxes; opponents cite old tailings, landslides and dust. To repair the ground it explores at Karaberd, one company has set aside 79 drams a square metre, about 20 cents.",
+   "regions": [
+    "Vayots Dzor",
+    "Lori",
+    "Syunik"
+   ],
+   "since": 2018,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2018,
+     "what": "After the revolution, blockades by residents and activists stopped the work at Amulsar for years. The new prime minister helped to hold it up, and later praised the mine.",
+     "source": 59
+    },
+    {
+     "year": 2022,
+     "what": "Residents and environmentalists broke up a hearing on more gold at Karaberd.",
+     "source": 60
+    },
+    {
+     "year": 2026,
+     "what": "The Court of Appeal revived a suit by five NGOs against the approval of gold exploration near Karaberd.",
+     "source": 60
+    }
+   ],
+   "triggers": [
+    "A leak of cyanide or a slide of tailings",
+    "Water in Jermuk that smells or stops",
+    "A mine licensed over the vote of a town"
+   ],
+   "restraints": [
+    "Both sides go to court",
+    "The mines pay the wages of whole towns",
+    "The state publishes its measurements of dust and river water"
+   ],
+   "settlement": "Licences need the agreement of the town, closure is paid for in advance, and the springs are tested by people nobody employs.",
+   "rupture": "A dam of waste gives way above a village, and the roads to every mine are blocked in the same week.",
+   "share": 0.05,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.46,
+      "bargain": 0.46,
+      "repress": 0.08
+     },
+     "high": {
+      "bargain": 0.44,
+      "repress": 0.24,
+      "campaign": 0.24,
+      "settle": 0.08
+     },
+     "because": "The state took an eighth of Amulsar, and a prime minister who had once helped to stop the mine came to praise its first gold. The company held on through ten years of blockades."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.66,
+      "protest": 0.26,
+      "bargain": 0.08
+     },
+     "high": {
+      "protest": 0.58,
+      "campaign": 0.28,
+      "bargain": 0.14
+     },
+     "because": "They block roads, crowd hearings and file suits, as in Jermuk from 2018 and at Karaberd in 2022 and 2026."
+    }
+   ],
+   "sources": [
+    59,
+    60,
+    58
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "AZE",
+   "about": "A peace treaty was initialled in Washington in August 2025 and awaits a signature that Baku ties to a new Armenian constitution. By Hetq’s estimate Azerbaijani troops hold about 200 square kilometres of Armenia since 2021 and 2022, which Baku disputes.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 10
+  },
+  {
+   "iso3": "TUR",
+   "about": "No diplomatic relations, and a land border closed since 1993. In December 2026 the Armenian prime minister said the two had agreed on a roadmap to open it; he gave no date.",
+   "rung": 0,
+   "trend": "easing",
+   "source": 46
+  },
+  {
+   "iso3": "RUS",
+   "about": "An ally on paper, with a base in Gyumri and the railway under concession. In 2026 Russia banned Armenian farm goods and warned of dearer gas, and the alliance it leads, the CSTO, took away Armenia’s vote over unpaid dues; Yerevan accuses Moscow of meddling in the election.",
+   "rung": 1,
+   "trend": "rising",
+   "source": 37
+  },
+  {
+   "iso3": "IRN",
+   "about": "A friendly neighbour and a buyer of electricity, worried about an American company along the forty kilometres of their common border.",
+   "rung": 0,
+   "trend": "steady",
+   "source": 49
+  }
+ ],
+ "tilt": {
+  "civilWar": 0.65,
+  "coup": 1,
+  "autocracy": 1,
+  "growth": 1.1,
+  "because": "The population is almost all of one language and one church, no region asks to leave and no armed group is active, so civil war is less likely than in most countries that have just lost a war. The army asked a prime minister to resign in 2021 and then obeyed him; gunmen killed another in parliament in 1999. The election of June 2026 was judged a genuine choice, which speaks for democracy, while the detention of three opposition leaders and the trial of the Catholicos speak against. The economy grew by 7.1% in 2025 and open borders could add to that; Russian bans and a shrinking trade in re-exported gold take some of it back."
+ },
+ "economy": {
+  "engines": [
+   "Construction, up by about a quarter in a year in October 2026",
+   "Software and other services, which pay for part of the trade deficit",
+   "Copper and molybdenum from Kajaran, and gold from Amulsar since October 2026",
+   "Money sent home by relatives, above all from Russia",
+   "Tourism, with record arrivals in the first half of 2026",
+   "Transit still to come: the route through Meghri and an open border with Türkiye"
+  ],
+  "weakSpots": [
+   "Russia took 26.7% of trade in 2026 and closed its market to much of the harvest",
+   "Exports down by about a quarter in October 2026 as the re-export of gold and goods fades",
+   "Gas comes mostly from Russia, whose state railways also run the trains",
+   "Two of four borders shut since the 1990s",
+   "Poverty of 42.4% in Shirak against 14.6% in Yerevan",
+   "Growth down to 3.5% in October 2026, with public works behind plan: 61% of the year’s money spent in ten months"
+  ]
+ },
+ "threads": [
+  {
+   "id": "ARM:new-constitution",
+   "title": "A constitution by referendum",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Voters approved a constitution that no longer mentions the declaration of independence",
+   "aside": "One side had called it the Real Armenia and the other the Aliyev Constitution; most of the articles turned out to be about judges.",
+   "earliest": 2027,
+   "latest": 2034,
+   "chance": 0.42,
+   "needs": [],
+   "stops": [
+    "coup",
+    "war"
+   ],
+   "today": "A draft was published in November 2026. The ruling party needs six more votes to call the referendum, and every opposition member of parliament has signed a pledge to refuse them.",
+   "sources": [
+    9,
+    8
+   ]
+  },
+  {
+   "id": "ARM:party-ban",
+   "title": "Money from abroad",
+   "kind": "politics",
+   "tone": "bad",
+   "headline": "The Constitutional Court banned an opposition party over money from abroad",
+   "aside": "The party’s lawyers asked for a definition of abroad, which in a country with a diaspora of millions took the court some time.",
+   "earliest": 2028,
+   "latest": 2045,
+   "chance": 0.12,
+   "needs": [],
+   "stops": [],
+   "today": "The draft constitution of November 2026 widens the grounds for banning a party, foreign funding among them. In 2026 members of the second-largest party were arrested on suspicion of buying votes, and its leaders called the cases fabricated.",
+   "sources": [
+    9,
+    4,
+    0
+   ]
+  },
+  {
+   "id": "ARM:gas-winter",
+   "title": "The price of Russian gas",
+   "kind": "energy",
+   "tone": "bad",
+   "headline": "Russia cut gas deliveries in January, and Armenia spent the winter on Iranian gas and firewood",
+   "aside": "The contract had often been described as brotherly, which proved not to be one of its clauses.",
+   "earliest": 2027,
+   "latest": 2038,
+   "chance": 0.1,
+   "needs": [],
+   "stops": [
+    "cheapPower"
+   ],
+   "today": "Armenia pays 177 dollars for a thousand cubic metres; in 2026 a Russian official spoke of 800 unless it changed its foreign policy. A pipeline from Iran could carry at least twice what it does.",
+   "sources": [
+    36
+   ]
+  },
+  {
+   "id": "ARM:enclaves",
+   "title": "The file on the enclaves",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Armenia and Azerbaijan drew the last of their border and closed the file on the enclaves",
+   "aside": "The surveyors needed two summers to agree on the line, and the cows somewhat longer.",
+   "earliest": 2028,
+   "latest": 2042,
+   "chance": 0.4,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war",
+    "neighbourWar"
+   ],
+   "today": "In December 2026 the prime minister spoke of a political agreement on the enclaves, with a decision expected in 2027; Baku has neither confirmed nor denied it. Artsvashen, an Armenian village, has been under Azerbaijani control since the 1990s; several Azerbaijani villages are under Armenian control.",
+   "sources": [
+    43
+   ]
+  },
+  {
+   "id": "ARM:ajapnyak",
+   "title": "The eleventh station",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "Yerevan opened a metro station at Ajapnyak, its first new one since the last century",
+   "aside": "The first tunnels had been dug for a state that no longer existed, and were found to point in roughly the right direction.",
+   "earliest": 2030,
+   "latest": 2043,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [
+    "war",
+    "slump"
+   ],
+   "today": "The metro has ten stations and has not opened one since 1996. Work on the eleventh is expected to begin in 2027, and the government has proposed a Russian builder.",
+   "sources": [
+    65,
+    32
+   ]
+  },
+  {
+   "id": "ARM:last-domik",
+   "title": "Gyumri’s last shelter",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The last temporary shelter of the earthquake was removed from Gyumri",
+   "aside": "The emergency housing had outlasted the state that put it up and every date set for its removal.",
+   "earliest": 2030,
+   "latest": 2048,
+   "chance": 0.55,
+   "needs": [],
+   "stops": [
+    "war",
+    "poor"
+   ],
+   "today": "About 2,500 temporary shelters were still standing in Gyumri in December 2026, 38 years after the earthquake. The authorities plan to remove all of them by 2031, a date that used to be 2027. Shirak is the country’s poorest province.",
+   "sources": [
+    73,
+    57
+   ]
+  },
+  {
+   "id": "ARM:handover",
+   "title": "A government voted out",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "The governing party lost an election, conceded before midnight and left office within the month",
+   "aside": "The two leaders spoke on the telephone, and both offices kept a recording in case it was needed.",
+   "earliest": 2027,
+   "latest": 2100,
+   "chance": 0.55,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup",
+    "autocracy"
+   ],
+   "today": "Armenia’s last changes of ruler came through a revolution in 2018 or were followed by disputes. In June 2026 the largest opposition party rejected the result and took its seats anyway.",
+   "sources": [
+    53,
+    0,
+    4
+   ],
+   "power": {}
+  },
+  {
+   "id": "ARM:finals",
+   "title": "A place in the finals",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Armenia’s men qualified for the finals of a World Cup or a European Championship for the first time",
+   "aside": "Parliament rose early for the first match, and both sides of the chamber blamed the same referee.",
+   "earliest": 2028,
+   "latest": 2060,
+   "chance": 0.27,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "football tournament",
+   "today": "The men’s team has entered every qualifying campaign since Euro 1996 and has never reached a World Cup or a European Championship.",
+   "sources": [
+    74
+   ]
+  },
+  {
+   "id": "ARM:base-leaves",
+   "title": "The garrison in Gyumri",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The last Russian soldiers left the 102nd base in Gyumri",
+   "aside": "Both governments said the departure had long been planned, and neither could find the plan.",
+   "earliest": 2030,
+   "latest": 2050,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "neighbourWar"
+   ],
+   "once": "Russian base in Armenia",
+   "quits": [
+    "ARM:russian-base"
+   ],
+   "today": "The treaty on the base runs to 2044. In December 2026 the government said it saw no need for it but did not ask it to leave; Russian border guards are to go by 2029.",
+   "sources": [
+    33,
+    34,
+    32
+   ]
+  },
+  {
+   "id": "ARM:kars-train",
+   "title": "Gyumri to Kars",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "A passenger train ran from Gyumri to Kars for the first time since the border was closed",
+   "aside": "The passengers had waited for decades, and then for another hour at customs.",
+   "earliest": 2029,
+   "latest": 2050,
+   "chance": 0.5,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "Türkiye has shut the land border since 1993. In 2026 it began to restore the track between Akyaka and Gyumri, and in December the Armenian prime minister said a roadmap to open the crossing had been agreed.",
+   "sources": [
+    48,
+    46,
+    47
+   ]
+  },
+  {
+   "id": "ARM:bargushat",
+   "title": "The road from north to south",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The Bargushat tunnel opened, and the North–South road was at last a road from north to south",
+   "aside": "It had been approved when it cost under a billion dollars, and was opened by officials who preferred to talk about the view.",
+   "earliest": 2035,
+   "latest": 2056,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "war",
+    "debt"
+   ],
+   "today": "The 461-kilometre road was approved around 2010. The Bargushat tunnel through Syunik, 8.6 kilometres long, was only being designed in December 2026, and the whole is now expected to cost several billion dollars.",
+   "sources": [
+    63,
+    64
+   ]
+  },
+  {
+   "id": "ARM:metsamor-off",
+   "title": "The old reactor at Metsamor",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "The old reactor at Metsamor was switched off for the last time",
+   "aside": "It had been retired once before, after the earthquake, and had come back when the lights went out.",
+   "earliest": 2036,
+   "latest": 2052,
+   "chance": 0.72,
+   "needs": [],
+   "stops": [],
+   "today": "Metsamor makes 30 to 40% of Armenia’s electricity and may run until 2036. It was closed in 1989 and restarted in 1995. A choice of the reactor to replace it is due by the end of 2027.",
+   "sources": [
+    61,
+    62
+   ]
+  },
+  {
+   "id": "ARM:church-pact",
+   "title": "Church and state sign",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "The government and the Mother See signed an agreement to stay out of each other’s elections",
+   "aside": "It ran to four pages, and the letters complaining about it to nine.",
+   "earliest": 2032,
+   "latest": 2060,
+   "chance": 0.4,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "In 2026 the head of the Church and six bishops went on trial, and his removal was in the ruling party’s manifesto. The Mother See calls this interference in an institution older than the state.",
+   "sources": [
+    20,
+    23,
+    22
+   ]
+  },
+  {
+   "id": "ARM:chess-gold",
+   "title": "Gold at the Olympiad",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Armenia won the Chess Olympiad again",
+   "aside": "The game had been compulsory in schools for so long that several hundred thousand people claimed to have taught the winners.",
+   "earliest": 2030,
+   "latest": 2064,
+   "chance": 0.28,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "Chess Olympiad",
+   "today": "Armenia won the Olympiad in 2006, 2008 and 2012, and made chess a school subject in 2011. In May 2026 it ranked thirteenth in the world.",
+   "sources": [
+    75
+   ]
+  },
+  {
+   "id": "ARM:ani-bridge",
+   "title": "A bridge to Ani",
+   "kind": "culture",
+   "tone": "good",
+   "headline": "A footbridge over the Akhurian joined Armenia to the ruins of Ani",
+   "aside": "After generations of looking at the city across a gorge, visitors complained mainly about the queue.",
+   "earliest": 2036,
+   "latest": 2074,
+   "chance": 0.3,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "Ani, a capital of medieval Armenia, stands in Türkiye about 400 metres from the closed border, on the far side of the river gorge.",
+   "sources": [
+    76,
+    47
+   ]
+  },
+  {
+   "id": "ARM:ishkhan",
+   "title": "The prince of Sevan",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Ishkhan trout spawned again in the rivers of Lake Sevan",
+   "aside": "The fish had long been doing well in a lake in Kyrgyzstan, and the delegation sent to fetch it was careful not to call it a return.",
+   "earliest": 2036,
+   "latest": 2072,
+   "chance": 0.32,
+   "needs": [],
+   "stops": [
+    "warming3"
+   ],
+   "today": "The Sevan trout, called ishkhan, was driven to the edge of extinction in its own lake by a lower water level and by fish brought in from elsewhere. It lives on mainly in hatcheries and in Issyk Kul. The European Union is paying to restore the lake and its rivers.",
+   "sources": [
+    67,
+    68,
+    66
+   ]
+  },
+  {
+   "id": "ARM:eu-member",
+   "title": "The Union, in the end",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Armenia joined the European Union",
+   "aside": "Accession brought decades of paperwork to an end, and about as much again into force.",
+   "earliest": 2038,
+   "latest": 2074,
+   "chance": 0.18,
+   "needs": [
+    "democracy",
+    "peace"
+   ],
+   "stops": [
+    "autocracy",
+    "war"
+   ],
+   "today": "Parliament passed a law to seek membership in 2025. A referendum is promised for 2027, and 53% said in November 2026 that they would vote in favour.",
+   "sources": [
+    3,
+    11,
+    19
+   ]
+  },
+  {
+   "id": "ARM:karabakh-visits",
+   "title": "A day in Karabakh",
+   "kind": "society",
+   "tone": "good",
+   "headline": "Families who had fled Karabakh returned for a day to visit their graves",
+   "aside": "The permits gave no reason for the visit, because the form had no box for it.",
+   "earliest": 2034,
+   "latest": 2070,
+   "chance": 0.2,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war",
+    "neighbourWar"
+   ],
+   "today": "More than 100,000 Armenians left Karabakh in a week in September 2023. Azerbaijan denies them a right of return, and eleven of the last who had stayed were moved out in January 2026.",
+   "sources": [
+    39
+   ]
+  },
+  {
+   "id": "ARM:yazidi-count",
+   "title": "The Yazidis of the plain",
+   "kind": "society",
+   "tone": "good",
+   "headline": "For the first time in generations, the census counted more Yazidis than the one before",
+   "aside": "The increase was about the size of a village wedding, and was celebrated as one.",
+   "earliest": 2041,
+   "latest": 2092,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [
+    "war",
+    "poor"
+   ],
+   "today": "The census counted 40,620 Yazidis in 2001, 35,272 in 2011 and 31,079 in 2022. They have a seat of their own in parliament, a theatre in Vagharshapat and, in Aknalich, the largest Yazidi temple in the world.",
+   "sources": [
+    77
+   ]
+  },
+  {
+   "id": "ARM:apricots",
+   "title": "Water for the Ararat plain",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Irrigation on the Ararat plain was rationed for good, and the apricot orchards moved uphill",
+   "aside": "The trees took about nine years to bear fruit at the new height, and the land registry took eleven.",
+   "earliest": 2045,
+   "latest": 2086,
+   "chance": 0.4,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "The plain covers 4% of Armenia and grows about 40% of its farm output. River flow is expected to fall by 14 to 39% during the century, and average temperature has already risen by more than 1.2 °C since 1929.",
+   "sources": [
+    71,
+    70
+   ]
+  },
+  {
+   "id": "ARM:aragats-ice",
+   "title": "The ice on Aragats",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Surveyors took the glacier of Aragats off the map",
+   "aside": "The cosmic-ray station beside it, built to record arrivals from very far away, noted the departure.",
+   "earliest": 2045,
+   "latest": 2088,
+   "chance": 0.55,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "The ice in the crater of the country’s highest mountain covered more than five square kilometres in 1896 and has shrunk ever since. A cosmic-ray station has worked on its slopes since 1943.",
+   "sources": [
+    69
+   ]
+  },
+  {
+   "id": "ARM:route-lease",
+   "title": "The first lease at Meghri",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "The first term of the route through Meghri ran out, and Armenia renewed it with a larger share",
+   "aside": "The clause had been drafted by people with no plans to be in the room, and it showed.",
+   "earliest": 2075,
+   "latest": 2084,
+   "chance": 0.45,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "The company that will build the 43-kilometre railway and road is to be 74% American and 26% Armenian for 49 years. If both sides extend it, Armenia’s share rises to 49%.",
+   "sources": [
+    45
+   ]
+  },
+  {
+   "id": "ARM:kajaran",
+   "title": "The pit at Kajaran",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "The mine at Kajaran shipped its last copper",
+   "aside": "The town had paid more tax than any other in the country, and asked politely whether some of it could now come back.",
+   "earliest": 2048,
+   "latest": 2097,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [],
+   "today": "The combine is the country’s largest mining company and in 2025 was its largest taxpayer, with about 4,500 workers. It digs 22 million tonnes of ore a year from reserves put at 550 million.",
+   "sources": [
+    58
+   ]
+  },
+  {
+   "id": "ARM:volunteer-army",
+   "title": "The end of the draft",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The last conscripts went home, and Armenia’s army became a volunteer force",
+   "aside": "The barracks habit of counting the days left was abandoned, the number having reached zero.",
+   "earliest": 2050,
+   "latest": 2096,
+   "chance": 0.26,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar",
+    "war"
+   ],
+   "today": "Men serve eighteen months. After the defeats of 2020 and 2023 the ministry began to build a more professional army and pays students who sign on as officers.",
+   "sources": [
+    29,
+    31
+   ]
+  },
+  {
+   "id": "ARM:next-earthquake",
+   "title": "The next earthquake",
+   "kind": "environment",
+   "tone": "bad",
+   "headline": "A strong earthquake struck Lori and Shirak",
+   "aside": "The buildings put up since the last one stood far better than those put up before it; the difference was counted in people.",
+   "earliest": 2030,
+   "latest": 2099,
+   "chance": 0.24,
+   "needs": [],
+   "stops": [],
+   "today": "The earthquake of 7 December 1988 destroyed Spitak and much of Gyumri and killed at least 25,000 people. The north lies in a belt that has had large earthquakes before.",
+   "sources": [
+    72
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2026 Armenian parliamentary election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_Armenian_parliamentary_election",
+   "date": "2026-11-26"
+  },
+  {
+   "title": "OSCE: Armenia’s Parliamentary Elections Offered Genuine Political Choice Despite Foreign Interference and Campaign Shortcomings",
+   "publisher": "MassisPost",
+   "url": "https://massispost.com/2026/12/osce-armenias-parliamentary-elections-offered-genuine-political-choice-despite-foreign-interference-and-campaign-shortcomings/",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Politics of Armenia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Politics_of_Armenia",
+   "date": "2026-10-11"
+  },
+  {
+   "title": "Civil Contract (Armenia)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Civil_Contract_(Armenia)",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Strong Armenia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Strong_Armenia",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Armenia Alliance",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Armenia_Alliance",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Armenian Revolutionary Federation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Armenian_Revolutionary_Federation",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Prosperous Armenia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Prosperous_Armenia",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "‘The Kremlin calls shots, and puppet forces do its bidding’: views on declaration adopted by Armenia’s opposition",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/the-kremlin-calls-shots-and-puppet-forces-do-its-bidding-views-on-declaration-adopted-by-armenias-opposition/",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Armenia debates draft new Constitution amid controversy over key provisions",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/armenia-debates-draft-new-constitution-amid-controversy-over-key-provisions/",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Top stories in Azerbaijan, Armenia, and Georgia from 14-18 December, 2026",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/news-in-azerbaijan-armenia-georgia-14-18-december-2026/",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Pashinian Vows Referendum On Armenia’s EU Entry",
+   "publisher": "Azatutyun (RFE/RL)",
+   "url": "https://www.azatutyun.am/a/33925928.html",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Kocharian Unable To Attend Start Of New Trial",
+   "publisher": "Azatutyun (RFE/RL)",
+   "url": "https://www.azatutyun.am/a/33923693.html",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Kocharian Hospitalized From Prison",
+   "publisher": "Azatutyun (RFE/RL)",
+   "url": "https://www.azatutyun.am/a/33924910.html",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Yerevan Court Extends Detention of Opposition Leader Gagik Tsarukyan by Three Months",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/185252",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "Armenian Billionaire and Opposition Leader Samvel Karapetyan Transferred from Detention to House Arrest",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/185911",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "‘An alliance of political has-beens’: members of Armenia’s ruling party on opposition efforts to unite",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/an-alliance-of-political-has-beens-members-of-armenias-ruling-party-on-opposition-efforts-to-unite/",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "Death of opposition politician in Armenian prison",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/this-restraining-measure-cost-man-his-life-armenia-debates-opposition-figures-death-in-prison/",
+   "date": "2026-11-10"
+  },
+  {
+   "title": "Armenian Opposition Mayor Reelected After Vote Controversy",
+   "publisher": "Azatutyun (RFE/RL)",
+   "url": "https://www.azatutyun.am/a/33925068.html",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "‘53% would vote for Armenia to join EU if referendum were held’: IRI poll",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/53-would-vote-for-armenia-to-join-eu-if-referendum-were-held-iri-poll/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Garegin II",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Karekin_II",
+   "date": "2026-10-19"
+  },
+  {
+   "title": "Armenia’s Judicial Council Ousts Judge Over Recusal in Catholicos Karekin II Case",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/186004",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Removing Catholicos Garegin II from office to resolve crisis: Armenia debates special report",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/report-on-crisis-in-armenian-church/",
+   "date": "2026-09-29"
+  },
+  {
+   "title": "Armenian Catholicos Garegin II attends first court hearing in criminal case",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/armenian-catholicos-garegin-ii-attends-first-court-hearing-in-criminal-case/",
+   "date": "2026-08-07"
+  },
+  {
+   "title": "Yerevan to secure $250m loan to provide housing for Karabakh Armenians",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/yerevan-to-secure-250m-loan-to-provide-housing-for-karabakh-armenians/",
+   "date": "2025-12-16"
+  },
+  {
+   "title": "Parliamentary Commission Investigating Armenian Church Affairs Holds Second Session",
+   "publisher": "MassisPost",
+   "url": "https://massispost.com/2026/12/parliamentary-commission-investigating-armenian-church-affairs-holds-second-session/",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Bagrat Galstanyan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bagrat_Galstanyan",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "2024 Armenian protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tavush_for_the_Homeland",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "Armenia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Armenia",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Armed Forces of Armenia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Armed_Forces_of_Armenia",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "‘New army, new weapons’: military parade in Yerevan marks Republic Day",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/new-army-new-weapons-military-parade-in-yerevan-marks-republic-day/",
+   "date": "2026-05-28"
+  },
+  {
+   "title": "Armenia begins recruiting and training border guards for Azerbaijan border",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/armenia-begins-recruiting-and-training-border-guards-for-azerbaijan-border/",
+   "date": "2026-07-21"
+  },
+  {
+   "title": "Pashinyan Details 2029 Russian Border Guard Withdrawal Following Putin Meeting, Downplays Trump’s Azerbaijan Move",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/185916",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Russian 102nd Military Base",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Russian_102nd_Military_Base",
+   "date": "2026-09-26"
+  },
+  {
+   "title": "‘Russia’s blackmail will not work’: Pashinyan and Putin to discuss withdrawal of Russian military base",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/russias-blackmail-will-not-work-pashinyan-and-putin-to-discuss-withdrawal-of-russian-military-base/",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "‘The ball is in Armenia’s court’: Yerevan voices on Armenia losing its voting rights in Russia-led CSTO",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/the-ball-is-in-armenias-court-yerevan-voices-on-armenia-losing-its-voting-rights-in-russia-led-csto/",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "Armenia seeks alternatives amid concerns over possible Russian gas price hike",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/russian-gas-pressure-on-armenia/",
+   "date": "2026-08-11"
+  },
+  {
+   "title": "Armenian Agricultural Exports Tumble After Russian Sanctions",
+   "publisher": "Azatutyun (RFE/RL)",
+   "url": "https://www.azatutyun.am/a/33925833.html",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Republic of Artsakh (government in exile)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Republic_of_Artsakh_(government_in_exile)",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Expulsion of Nagorno-Karabakh Armenians",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flight_of_Nagorno-Karabakh_Armenians",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Armenian passports list Azerbaijan as place of birth for Karabakh Armenians: NGOs react",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/armenian-passports-list-azerbaijan-as-place-of-birth-for-karabakh-armenians-ngos-react/",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "‘Stigmatising refugees is unacceptable’: Pashinyan refers to Karabakh Armenians as ‘fleeing people’",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/pashinyan-calls-karabakh-armenians-fugitives/",
+   "date": "2026-03-23"
+  },
+  {
+   "title": "Armenia–Azerbaijan peace agreement",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Armenia%E2%80%93Azerbaijan_peace_agreement",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "Yerevan speaks of agreement on enclaves, while Baku raises issue of “Western Azerbaijan”: what is happening? Opinion from Baku",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/yerevan-speaks-of-agreement-on-enclaves-while-baku-raises-issue-of-western-azerbaijan-what-is-happening/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Azerbaijan Occupies 37% of Nature Sanctuary Near Armenia’s Jermuk Resort",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/185619",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "Construction of railway under Trump Route (TRIPP) project to begin in 2027",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/construction-of-railway-under-trump-route-tripp-project-to-begin-in-2027/",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Armenia and Turkey Have Agreed on Roadmap for Border Opening, Pashinyan Says",
+   "publisher": "MassisPost",
+   "url": "https://massispost.com/2026/12/armenia-and-turkey-have-agreed-on-roadmap-for-border-opening-pashinyan-says/",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Armenia–Turkey relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Armenia%E2%80%93Turkey_relations",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Turkey takes practical steps to restore rail link with Armenia",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/turkey-restores-akyaka-gyumri-railway/",
+   "date": "2026-07-28"
+  },
+  {
+   "title": "Iran’s Concerns Over ‘Trump Route’ Legitimate For Russia",
+   "publisher": "Azatutyun (RFE/RL)",
+   "url": "https://www.azatutyun.am/a/33923617.html",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Armenian parliament shooting",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1999_Armenian_parliament_shooting",
+   "date": "2026-10-31"
+  },
+  {
+   "title": "2008 Armenian presidential election protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2008_Armenian_presidential_election_protests",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "2016 Yerevan hostage crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2016_Yerevan_hostage_crisis",
+   "date": "2026-08-28"
+  },
+  {
+   "title": "2018 Armenian Revolution",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2018_Armenian_revolution",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "2020–2021 Armenian protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2020%E2%80%932021_Armenian_protests",
+   "date": "2026-09-19"
+  },
+  {
+   "title": "Armenia: overview",
+   "publisher": "World Bank",
+   "url": "https://www.worldbank.org/en/country/armenia/overview",
+   "date": null
+  },
+  {
+   "title": "Armenia Monthly Economic Update, December 2026",
+   "publisher": "World Bank",
+   "url": "https://thedocs.worldbank.org/en/doc/93f6b2812f3e65f397061e81e57a3b35-0080012026/original/ARM-MEU-DEC-2026.pdf",
+   "date": null
+  },
+  {
+   "title": "‘Multidimensional’ Poverty Up In Armenia",
+   "publisher": "Azatutyun (RFE/RL)",
+   "url": "https://www.azatutyun.am/a/33923556.html",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Zangezur Copper and Molybdenum Combine",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zangezur_Copper_and_Molybdenum_Combine",
+   "date": "2026-11-26"
+  },
+  {
+   "title": "Controversial Amulsar Gold Mine Reopens in Armenia After Decade of Environmental Delays",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/184636",
+   "date": "2026-10-12"
+  },
+  {
+   "title": "Gold Exploration Sparks Heated Debate in Armenia’s Lori Province",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/186425",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Armenia’s Metsamor Nuclear Plant Celebrates Fiftieth Anniversary Amid Regional Grid Expansion",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/186476",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Armenian Nuclear Power Plant",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Metsamor_Nuclear_Power_Plant",
+   "date": "2026-08-30"
+  },
+  {
+   "title": "Armenia Allocates $45 Million for Infrastructure, Advances Landmark Tunnel and Power Grid Projects",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/186398",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "The Long Road to a Shorter Route: Armenia’s North-South Highway",
+   "publisher": "EVN Report",
+   "url": "https://evnreport.com/politics/the-long-road-to-a-shorter-route-armenias-north-south-highway/",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "Yerevan Metro",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yerevan_Metro",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Lake Sevan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lake_Sevan",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Sevan trout",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sevan_trout",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "COP17 First Week Outcomes: Armenia Advances Accords on AI Biosecurity, Gender Financing, and Massive Lake Sevan Restoration",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/184982",
+   "date": "2026-10-26"
+  },
+  {
+   "title": "Mount Aragats",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mount_Aragats",
+   "date": "2026-11-22"
+  },
+  {
+   "title": "Climate of Armenia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Climate_change_in_Armenia",
+   "date": "2026-09-07"
+  },
+  {
+   "title": "Ararat Plain",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ararat_Plain",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "1988 Armenian earthquake",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1988_Armenian_earthquake",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "38 years after Armenia’s devastating earthquake, some people are still homeless",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/38-years-after-armenias-devastating-earthquake-some-people-are-still-homeless/",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Armenia national football team",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Armenia_national_football_team",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Chess in Armenia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chess_in_Armenia",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Ani",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ani",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Yazidis in Armenia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yazidis_in_Armenia",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Rights activist Siranush Sahakyan: ‘Lives of all Armenians held in Baku are in danger’",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/trials-of-armenian-prisoners-in-baku/",
+   "date": "2026-09-04"
+  },
+  {
+   "title": "Displaced Artsakh Serviceman Denied Military Contract Extension Over Family’s Lack of Armenian Citizenship",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/185946",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Armenian Apostolic Church Condemns Parliamentary Probe as Unconstitutional",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/186484",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Hospitalized Shooting Victim Files AMD 5 Million Claim Against Azerbaijani Soldier",
+   "publisher": "Hetq",
+   "url": "https://hetq.am/en/article/186319",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Armenia, Azerbaijan, and Georgia, top stories this morning",
+   "publisher": "JAMnews",
+   "url": "https://jam-news.net/news-in-azerbaijan-armenia-georgia-21-25-december-2026/",
+   "date": "2026-12-22"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Karabakh: the file treated the sentences of the Armenians held in Baku as still to come. Five former leaders got life and two former presidents 20 years on 5 February 2026, and a former state minister 20 years on 17 February; trigger, aim and sources corrected",
+   "Karabakh: it said the refugees vote. Voting and housing aid need Armenian citizenship, which about 26,000 had received by the end of 2025; the source on housing was about large families and was replaced",
+   "Karabakh: removed a phrase that made light of what hurts the refugees",
+   "Courts: the charges are not all of corruption or fraud. One leader is also accused of calling for the seizure of power, and the head of Mother Armenia, held for treason, was missing; the file now says that they reject the charges",
+   "Courts: Noyemberyan was already run by the opposition; the towns lost are now told apart, and the stun grenades of June 2024 are mentioned",
+   "Courts: removed the claim that few regret the governments before 2018, which no source holds",
+   "Peace: Azerbaijan was listed as a backer of the government, which is the opposition’s view of it. The United States, which mediated, takes its place",
+   "Peace: the parties did not storm parliament in 2020, crowds did; “party of surrender” had no source; added the shooting in Shaki and Baku’s claim about “Western Azerbaijan”",
+   "Church: added the bishops’ statement of 21 December; removed an unsourced denial by the archbishop",
+   "Moscow and Brussels: the prime minister chose no date for the referendum; four states expect it before December 2027; removed the line that Brussels sends reports; one side renamed in neutral words; deaths caused by soldiers of the base in 1999 and 2004 added",
+   "Russia: the CSTO, not Moscow alone, suspended Armenia’s vote, over unpaid dues. Türkiye: the roadmap is known only from the Armenian prime minister",
+   "Mines: 79 drams a square metre is the company’s own budget, not its opponents’ estimate; the court case is about an approval for exploration",
+   "Civil Contract: “most town halls” had no source, and it lost several local elections at the end of 2026",
+   "Security service: recruiting graduates for the border is a proposal, not a practice",
+   "Economy: removed an AI data centre and a forecast of public debt that no source holds; added the slowdown of October 2026",
+   "Football: youth teams have reached finals before, so the headline now names the World Cup and the European Championship",
+   "Ajapnyak: the first tunnels were dug in Soviet years; Sevan trout: its decline began in Soviet times",
+   "Kajaran: at the present rate the reserves last about 25 years, so the earliest date moves from 2056 to 2048",
+   "Chances lowered: new constitution, party ban, Russian gas cut, football finals, visits to Karabakh, Yazidi census"
+  ],
+  "unconfirmed": [
+   "Russian covert efforts in the election of June 2026 rest on unnamed Western officials quoted by Reuters",
+   "The 3,000 soldiers of the 102nd base are a reported figure, not an official one",
+   "Web search was not available for this check: 2026 events were looked for in the cited pages and on the sites of Hetq, Azatutyun and JAMnews only",
+   "All 83 addresses answered when opened one at a time; the link check still reports some as silent, and different ones each run, because the sites drop many requests at once"
+  ]
+ }
+}

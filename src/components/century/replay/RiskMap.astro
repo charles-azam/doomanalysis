@@ -1,0 +1,54 @@
+---
+import observations from '../../../data/atlas/observations.json'
+import type { Score } from '../../../model/century/replay.ts'
+import { came, percent } from '../../../model/century/replay-words.ts'
+import { atlas, edge, height, placed, width, type Label } from './labels.ts'
+
+type Props = { score: Score }
+const { score } = Astro.props
+const steps = [0.2, 0.4, 0.6, 0.8, 1.01]
+const step = (chance: number): string => `c${steps.findIndex((top) => chance < top)}`
+
+const map = atlas()
+const places = new Map(observations.rows.map((row) => [row.id, { numeric: row.numeric, name: row.name, point: 'point' in row ? (row.point as [number, number] | undefined) : undefined }]))
+const kosovo: [number, number] = [20.9, 42.6]
+const spot = (iso3: string): [number, number] => map.spotOf(places.get(iso3)?.point ?? kosovo)
+const name = (iso3: string): string => places.get(iso3)?.name ?? iso3
+
+const risks = new Map(score.risk.map((risk) => [places.get(risk.iso3)?.numeric, risk]))
+const unborn = new Map(score.unborn.map((risk) => [places.get(risk.iso3)?.numeric, risk]))
+const fighting = new Map(score.fighting.map((iso3) => [places.get(iso3)?.numeric, iso3]))
+const shapes = map.shapes.map(({ code, name: plain, d }) => {
+  const risk = risks.get(code), war = fighting.get(code), later = unborn.get(code)
+  return { d: d, code: code, class: risk ? step(risk.chance) : war ? 'war' : 'none', title: risk ? `${name(risk.iso3)}: ${percent(risk.chance)}, ${came({ risk: risk })}` : war ? `${name(war)}: fighting in ${score.from}` : later ? `${name(later.iso3)}: counts as a state from ${later.since}, not scored` : plain }
+})
+const drawn = new Set(shapes.map((shape) => shape.code))
+// Countries too small for the map: a disc in the colour of their chance.
+const small = score.risk.filter((risk) => !drawn.has(places.get(risk.iso3)?.numeric ?? ''))
+const began = score.risk.filter((risk) => risk.began !== null)
+
+// The conflicts it gave less than even odds carry their names. A phone shows fewer, in larger letters: the wars first, the least expected before the others.
+const spots = began.filter((risk) => risk.chance < 0.5).map((risk) => ({ risk: risk, id: risk.iso3, code: places.get(risk.iso3)?.numeric ?? '', text: `${name(risk.iso3)} ${percent(risk.chance)}`, at: spot(risk.iso3) }))
+const dots = began.map((risk) => spot(risk.iso3))
+const least = [...spots].sort((a, b) => Number(b.risk.war) - Number(a.risk.war) || a.risk.chance - b.risk.chance)
+const sets: { kind: string; drop: number; labels: Label[] }[] = [
+  { kind: 'wide', drop: 4.6, labels: placed({ spots: spots, dots: dots, letter: 9.4, line: 20, dot: 7, longest: 190, landAt: map.landAt }) },
+  { kind: 'phone', drop: 8, labels: placed({ spots: least, dots: dots, letter: 17, line: 34, dot: 10, longest: 300, landAt: map.landAt, most: 6 }) },
+]
+---
+
+<figure class="risk-map">
+  <svg viewBox={`${edge} 0 ${width - edge} ${height - 6}`} role="img" aria-label={`World map: the chance of a new conflict the engine gave each country in ${score.from}, and the ${began.length} countries where one began by ${score.to}. The lists below hold every figure.`}>
+    <defs><pattern id="at-war" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff" /><rect width="1.5" height="5" fill="#85857e" /></pattern></defs>
+    {shapes.map((shape) => <path d={shape.d} class={shape.class}><title>{shape.title}</title></path>)}
+    {small.map((risk) => { const [x, y] = spot(risk.iso3); return <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="4" class:list={['isle', step(risk.chance)]}><title>{`${name(risk.iso3)}: ${percent(risk.chance)}, ${came({ risk: risk })}`}</title></circle> })}
+    {sets.map(({ kind, labels }) => labels.map(({ at, to }) => <line x1={at[0].toFixed(1)} y1={at[1].toFixed(1)} x2={to[0].toFixed(1)} y2={to[1].toFixed(1)} class:list={['lead', kind]} />))}
+    {began.map((risk) => { const [x, y] = spot(risk.iso3); return <circle cx={x.toFixed(1)} cy={y.toFixed(1)} class="came"><title>{`${name(risk.iso3)}: ${percent(risk.chance)}, ${came({ risk: risk })}`}</title></circle> })}
+    {sets.map(({ kind, drop, labels }) => labels.map(({ box, text }) => <text x={((box.left + box.right) / 2).toFixed(1)} y={(box.bottom - drop).toFixed(1)} class={kind}>{text}</text>))}
+  </svg>
+  <figcaption class="small">
+    <span class="ramp"><span>Chance given in {score.from}</span><b class="figures">0</b>{steps.map((_, at) => <i class={`c${at}`} />)}<b class="figures">100%</b></span>
+    <span><i class="dot came" />civil conflict began by {score.to}</span>
+    <span><i class="box war" />fighting in {score.from}</span>
+  </figcaption>
+</figure>

@@ -217,7 +217,7 @@ function Timeline({
   )
 }
 
-export default function Conflict({ id, choose, countries }: DeskProps) {
+export default function Conflict({ id, choose, countries, divides }: DeskProps) {
   const [metric, changeMetric] = useState<Choice>(() =>
     stringChoice<Choice>({ key: 'measure', allowed: [...keys, ...peaceKeys], initial: 'deaths' }),
   )
@@ -348,6 +348,12 @@ export default function Conflict({ id, choose, countries }: DeskProps) {
         <button type="button" className="rl-link" onClick={() => setMeasure('peace')}>
           Peace agreements →
         </button>
+        {divides && (
+          <>
+            {' · '}
+            <a href={divides}>{names[id]} · Divides →</a>
+          </>
+        )}
       </p>
       <RankedMap
         id={id}

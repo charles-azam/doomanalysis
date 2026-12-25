@@ -9,7 +9,7 @@ export const measures = {
   spend: ['Military spending', 'USD', 'Military expenditure · current US dollars'],
   gdp: ['Share of GDP', '%', 'Military expenditure as a share of GDP'],
   person: ['Per person', 'USD', 'Annual military expenditure per resident'],
-  growth: ['Real change', '%', 'Cumulative change in military expenditure · 2015–25 · constant 2024 US dollars'],
+  growth: ['Real change, 2015–25', '%', 'Cumulative change in military expenditure · 2015–25 · constant 2024 US dollars'],
 }
 export type Measure = keyof typeof measures
 export const worldDefense = { spend: snapshot.world, gdp: 2.5, person: 352, growth: snapshot.growth }

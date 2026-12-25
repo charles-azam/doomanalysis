@@ -1,0 +1,2231 @@
+{
+  "iso3": "SSD",
+  "name": "South Sudan",
+  "asOf": "2026-12-23",
+  "summary": "South Sudan has been independent since 2011 and has never held a national election. The peace that ended its civil war in 2018 has come apart: the opposition leader, first vice-president until September 2026, is on trial, the army and the opposition have fought in most states this year, and Ugandan troops protect the capital. Voting is set for 11 February 2027, without a census or a permanent constitution, and the two armed wings of the main opposition stay out of it. Community militias, many of them raised in cattle camps, now harm more civilians, by the UN’s count, than the two armies do. Nine-tenths of the state’s income is oil that must cross Sudan, floods cover up to a quarter of the country in bad years, and three counties face famine.",
+  "government": {
+    "system": "Presidential republic under a transitional constitution, with a caretaker cabinet and no sitting parliament since September 2026; ministers and governors are appointed by decree",
+    "since": 2011,
+    "lastElection": 2010,
+    "nextElection": 2027,
+    "everyYears": 5,
+    "rules": "SSD:splm"
+  },
+  "blocs": [
+    {
+      "actor": "SSD:splm",
+      "share": 0.604,
+      "year": 2026,
+      "source": 1
+    },
+    {
+      "actor": "SSD:io",
+      "share": 0.233,
+      "year": 2026,
+      "source": 1
+    },
+    {
+      "actor": "SSD:ssoa",
+      "share": 0.091,
+      "year": 2026,
+      "source": 1
+    }
+  ],
+  "actors": [
+    {
+      "id": "SSD:presidency",
+      "name": "Office of the President and caretaker government",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "The head of state and the ministers, governors and county heads he appoints and removes by decree. It speaks for the state recognised abroad.",
+      "aim": "Reach an election it organises, keep the army and the oil money under the presidency, and settle with armed opponents one by one.",
+      "status": "Salva Kiir, president since independence in 2011, dissolved the unity government in September 2026 and rules with a caretaker cabinet. He filed for the February 2027 election on 17 December.",
+      "since": 2011,
+      "weight": 9,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        0,
+        3,
+        2,
+        12
+      ]
+    },
+    {
+      "id": "SSD:splm",
+      "name": "Sudan People’s Liberation Movement",
+      "short": "SPLM",
+      "kind": "party",
+      "base": "The party of the independence war, which has governed since 2011. It is organised in every state and is closely tied to the army and the civil service.",
+      "aim": "Win its first contested national election and stay the party of the state.",
+      "status": "Held 332 of 550 seats in the appointed assembly. Its candidate for president is Salva Kiir. Primaries stalled in Unity State, and a former vice-president once seen as the heir was dismissed in November 2025.",
+      "since": 1983,
+      "weight": 8.5,
+      "arms": 0,
+      "size": {
+        "value": 332,
+        "unit": "seats of 550 in the appointed assembly",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        1,
+        55,
+        69,
+        0,
+        72
+      ]
+    },
+    {
+      "id": "SSD:sspdf",
+      "name": "South Sudan People’s Defence Forces",
+      "short": "Army (SSPDF)",
+      "kind": "army",
+      "base": "The national army, built from the guerrilla army of 1983 to 2005 and, since, from militias that signed deals. Units often follow their own commanders.",
+      "aim": "Hold the towns, the roads and the oilfields, and defeat the opposition forces.",
+      "status": "Its chief was replaced again in May 2026. On the offensive in Jonglei since January 2026 and accused of bombing civilian areas. The plan to merge it with opposition troops is unfinished, and pay is many months late.",
+      "since": 1983,
+      "weight": 8.5,
+      "arms": 3.5,
+      "size": {
+        "value": 185000,
+        "unit": "soldiers (estimate)",
+        "year": 2018,
+        "source": 50
+      },
+      "sources": [
+        50,
+        2,
+        11,
+        9,
+        34,
+        37
+      ]
+    },
+    {
+      "id": "SSD:nss",
+      "name": "National Security Service",
+      "short": "National Security (NSS)",
+      "kind": "institution",
+      "base": "The state’s intelligence and security service. A law of 2024 lets it arrest without a warrant, with little oversight.",
+      "aim": "Keep the government in office, and watch its rivals, its critics and its press.",
+      "status": "With military intelligence it detained at least 22 members of the opposition army in March 2025. Human Rights Watch accuses it of arresting and harassing politicians, activists and journalists.",
+      "since": null,
+      "weight": 5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": "SSD:io",
+      "name": "SPLM/SPLA in Opposition, Political Bureau wing",
+      "short": "SPLM-IO (Bureau wing)",
+      "kind": "movement",
+      "base": "The main opposition of the 2013–2018 war, with a party and an army. Its strongest areas are in Jonglei, Upper Nile and Unity; it presents itself as a national and federalist movement.",
+      "aim": "Free its leader, return to the 2018 peace deal or replace the government that broke it.",
+      "status": "Split in August 2026, when the movement’s deputy chair and its interim secretary-general suspended each other. This wing follows the latter, now its acting chairperson. Both wings swear loyalty to Riek Machar, removed as first vice-president in September and on trial with seven others; he denies the charges.",
+      "since": 2013,
+      "weight": 7,
+      "arms": 3,
+      "size": {
+        "value": 128,
+        "unit": "seats of 550 in the appointed assembly",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        51,
+        18,
+        13,
+        7,
+        76
+      ]
+    },
+    {
+      "id": "SSD:io-deputy",
+      "name": "SPLM/SPLA in Opposition, wing of the deputy chair",
+      "short": "SPLM-IO (deputy’s wing)",
+      "kind": "armed group",
+      "base": "Opposition units, best attested in Western Equatoria, that follow the movement’s deputy chair and the former governor of that state. It too swears loyalty to Machar and claims to be the rightful leadership.",
+      "aim": "Lead the opposition army, hold Western Equatoria’s countryside and win a federal system.",
+      "status": "Its head led the whole movement after March 2025 and rejects his suspension by the other wing. A division at Kediba left it on 20 December 2026. Britain put him under sanctions that month.",
+      "since": 2026,
+      "weight": 3.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        13,
+        20,
+        36,
+        76
+      ]
+    },
+    {
+      "id": "SSD:io-juba",
+      "name": "SPLM in Opposition, Juba wing",
+      "short": "SPLM-IO (Juba wing)",
+      "kind": "party",
+      "base": "Opposition politicians in the capital who broke with the detained leadership and kept working with the president.",
+      "aim": "Keep a share of posts and carry the opposition’s name into the election.",
+      "status": "Allied with the president. Its leader, Stephen Par Kuol, was peacebuilding minister until the unity government was dissolved in September 2026, and its members were given seats and ministries taken from Machar’s side. The movement’s name was on the parties’ joint statement on election fees in December.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        9,
+        10,
+        7,
+        74
+      ]
+    },
+    {
+      "id": "SSD:white-army",
+      "name": "White Army",
+      "short": "White Army",
+      "kind": "armed group",
+      "base": "A loose force of armed youth raised by villages and cattle camps in parts of Jonglei and Upper Nile, mostly Nuer-speaking. It has no single command.",
+      "aim": "Defend home areas and herds, keep its weapons and oppose the army’s deployments there.",
+      "status": "Overran the army base at Nasir in March 2025 and fights beside the SPLM-IO in Jonglei. Pibor’s authorities say that some of its men took part in the attack on Gumuruk in December 2026. The last outside estimate found of its strength is from 2013.",
+      "since": 1991,
+      "weight": 5,
+      "arms": 2.5,
+      "size": {
+        "value": 25000,
+        "unit": "fighters (estimate)",
+        "year": 2013,
+        "source": 52
+      },
+      "sources": [
+        52,
+        4,
+        23,
+        11,
+        42
+      ]
+    },
+    {
+      "id": "SSD:agwelek",
+      "name": "Agwelek forces",
+      "short": "Agwelek",
+      "kind": "armed group",
+      "base": "A force raised in Upper Nile, largely among Shilluk communities along the White Nile, that has kept its own command inside the army.",
+      "aim": "Hold the west bank and Malakal, and turn its alliance with Juba into land and posts.",
+      "status": "On the government side. Its commander is also an assistant chief of the army; in January 2026 he told troops in Jonglei to spare no lives, and Britain sanctioned him in December.",
+      "since": 2015,
+      "weight": 3.5,
+      "arms": 2.5,
+      "size": null,
+      "sources": [
+        24,
+        9,
+        36
+      ]
+    },
+    {
+      "id": "SSD:nas",
+      "name": "National Salvation Front",
+      "short": "NAS",
+      "kind": "armed group",
+      "base": "A rebel movement founded by a former deputy logistics chief of the army, with its base in Central and Western Equatoria. It stayed out of the 2018 peace deal.",
+      "aim": "A federal state, and an end to what it calls ethnic bias in the army and the state.",
+      "status": "Allied with the SPLA-IO since September 2025 and fighting beside it in Equatoria. Its leader was put under British sanctions in December 2026. A separate registered party uses the same name.",
+      "since": 2017,
+      "weight": 3.5,
+      "arms": 2,
+      "size": {
+        "value": 20000,
+        "unit": "fighters (its own claim)",
+        "year": 2017,
+        "source": 54
+      },
+      "sources": [
+        53,
+        11,
+        10,
+        36,
+        31
+      ]
+    },
+    {
+      "id": "SSD:prm",
+      "name": "People’s Revolution Movement/Army",
+      "short": "PRM/A",
+      "kind": "armed group",
+      "base": "A new group announced in Jonglei by a former officer, who appeals to unpaid soldiers.",
+      "aim": "Bring down the government by an uprising on polling day.",
+      "status": "Declared on 18 December 2026. Its strength is unknown.",
+      "since": 2026,
+      "weight": 1,
+      "arms": 0.5,
+      "size": null,
+      "sources": [
+        14
+      ]
+    },
+    {
+      "id": "SSD:upa",
+      "name": "United People’s Alliance",
+      "short": "UPA",
+      "kind": "movement",
+      "base": "A coalition of opposition groups led from abroad by politicians and officers who left the ruling party or its army.",
+      "aim": "Replace the government through a new transition negotiated outside South Sudan.",
+      "status": "Lost its military chief on 7 December 2026, when he accepted a pardon and a promotion in Juba.",
+      "since": null,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        44
+      ]
+    },
+    {
+      "id": "SSD:ssoa",
+      "name": "South Sudan Opposition Alliance",
+      "short": "SSOA",
+      "kind": "party",
+      "base": "Smaller parties that signed the 2018 peace deal and took posts in the unity government.",
+      "aim": "Win seats and governorships, and stay inside whatever government comes next.",
+      "status": "Registered as an election coalition in October 2026, but split into two wings, each led by a former vice-president. One of them has named a candidate to run Greater Pibor against the ruling party.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 0.5,
+      "size": {
+        "value": 50,
+        "unit": "seats of 550 in the appointed assembly",
+        "year": 2026,
+        "source": 1
+      },
+      "sources": [
+        1,
+        31,
+        47
+      ]
+    },
+    {
+      "id": "SSD:napp",
+      "name": "National Alliance of Political Parties",
+      "short": "NAPP",
+      "kind": "party",
+      "base": "Four registered opposition parties based in Juba.",
+      "aim": "Have the postponement of the election judged, and get rules that small parties can afford.",
+      "status": "Its challenge to moving the vote to February may proceed, the Supreme Court ruled in December 2026.",
+      "since": 2026,
+      "weight": 1.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        31,
+        32
+      ]
+    },
+    {
+      "id": "SSD:pibor",
+      "name": "Greater Pibor Administrative Area",
+      "short": "Pibor administration",
+      "kind": "regional government",
+      "base": "The administration and local forces of an area of about 42,000 square kilometres in the south-east, set up to end a rebellion based there.",
+      "aim": "Keep its autonomy from Jonglei and protect its people and herds.",
+      "status": "The president has replaced its chief four times since 2024. Its local forces fought off armed youth at Gumuruk in December 2026 and said Juba had sent no help.",
+      "since": 2014,
+      "weight": 3,
+      "arms": 1.5,
+      "size": {
+        "value": 126480,
+        "unit": "registered voters",
+        "year": 2026,
+        "source": 47
+      },
+      "sources": [
+        60,
+        47,
+        33,
+        77
+      ]
+    },
+    {
+      "id": "SSD:camps",
+      "name": "Armed cattle-camp and section defence groups of Warrap, Lakes and Unity",
+      "short": "Cattle-camp armed groups",
+      "kind": "community organisation",
+      "base": "Armed young men who guard herds for local sections, among them groups in Tonj North, Rumbek and Mayom. They fight each other more often than the state.",
+      "aim": "Protect and recover cattle, grazing and water, and avenge the dead.",
+      "status": "The UN mission counted community militias behind 73% of civilian victims from July to September 2026. A state of emergency in four states ended on 26 November.",
+      "since": null,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        15,
+        27,
+        28,
+        43
+      ]
+    },
+    {
+      "id": "SSD:arrow",
+      "name": "Arrow Boys and other home guards of Western Equatoria",
+      "short": "Arrow Boys",
+      "kind": "community organisation",
+      "base": "Village defence groups first formed against foreign rebels, bandits and incoming herders. Many members later joined the opposition army.",
+      "aim": "Keep armed outsiders and herds off farmland, and have a say over who governs the state.",
+      "status": "Part of the opposition’s recruiting ground around Yambio and Tambura. The road between Tambura and Nagero saw repeated ambushes in November 2026; the authorities did not name the attackers.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 1.5,
+      "size": null,
+      "sources": [
+        20,
+        54,
+        46
+      ]
+    },
+    {
+      "id": "SSD:churches",
+      "name": "South Sudan Council of Churches",
+      "short": "Council of Churches",
+      "kind": "religious body",
+      "base": "The ecumenical body of the main Christian churches, present in all corners of the country, including places officials rarely reach.",
+      "aim": "Stop the fighting, protect aid and hold leaders to a peaceful vote.",
+      "status": "Its Christmas message of 2026 told candidates that disputes must not become violence.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        25,
+        12
+      ]
+    },
+    {
+      "id": "SSD:nec",
+      "name": "National Elections Commission",
+      "short": "Elections commission",
+      "kind": "institution",
+      "base": "The state body that registers voters and candidates. Its members are appointed by decree.",
+      "aim": "Hold the country’s first general election on 11 February 2027.",
+      "status": "Its chair was replaced in September 2026. It counted more than 3.5 million voters in early December, and has said it was given 40 days for work that needed 115.",
+      "since": null,
+      "weight": 3.5,
+      "arms": 0,
+      "size": {
+        "value": 3161,
+        "unit": "registration centres",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        7,
+        34,
+        73
+      ]
+    },
+    {
+      "id": "SSD:updf",
+      "name": "Uganda People’s Defence Force in South Sudan",
+      "short": "Ugandan army",
+      "kind": "foreign force",
+      "base": "Troops sent by Kampala at the president’s request, as in the civil war of 2013.",
+      "aim": "Keep the government in Juba in place and Uganda’s trade and border safe.",
+      "status": "Deployed since March 2025 in Juba and in operations in the north-east. A UN report says its air strikes used cluster munitions.",
+      "since": 2025,
+      "weight": 5,
+      "arms": 3.5,
+      "size": null,
+      "sources": [
+        4,
+        11,
+        70
+      ]
+    },
+    {
+      "id": "SSD:unmiss",
+      "name": "United Nations Mission in South Sudan",
+      "short": "UN mission (UNMISS)",
+      "kind": "foreign force",
+      "base": "Peacekeepers sent by the Security Council on the day of independence, based near the main towns and displaced people’s camps.",
+      "aim": "Protect civilians, bring in aid and keep the 2018 deal alive.",
+      "status": "About 9,300 troops in August 2026, of 12,500 authorised: a shortage of UN money cut its military part by a third, and it patrols half as often. The government has asked it to close bases, and two peacekeepers were killed in an ambush in Jonglei in August.",
+      "since": 2011,
+      "weight": 4,
+      "arms": 2,
+      "size": {
+        "value": 9308,
+        "unit": "troops",
+        "year": 2026,
+        "source": 8
+      },
+      "sources": [
+        7,
+        8,
+        2,
+        9,
+        40
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "SSD:broken-peace",
+      "title": "The broken peace deal: Juba’s forces against the SPLM-IO and its allies",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "Government and its allies",
+          "actors": [
+            "SSD:presidency",
+            "SSD:sspdf",
+            "SSD:agwelek",
+            "SSD:updf"
+          ]
+        },
+        {
+          "name": "Opposition forces",
+          "actors": [
+            "SSD:io",
+            "SSD:io-deputy",
+            "SSD:white-army"
+          ]
+        }
+      ],
+      "about": "The deal of 2018 shared posts between the president and his rival, and promised one army, a constitution and an election. The army was never merged. After fighters overran the base at Nasir in March 2025 the first vice-president was arrested and put on trial, and his movement declared the deal dead. By early 2026 there was fighting in eight of ten states, the widest since 2018. The army holds most towns, though some change hands; the opposition holds much of the countryside.",
+      "regions": [
+        "Jonglei",
+        "Upper Nile",
+        "Unity",
+        "Central Equatoria"
+      ],
+      "since": 2013,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Uganda’s army",
+          "iso3": "UGA",
+          "side": 0,
+          "how": "Troops and air strikes at the president’s request since March 2025",
+          "source": 4
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2013,
+          "what": "Fighting between units in Juba in December became a civil war that lasted until 2018; one study puts its toll at about 383,000 deaths",
+          "source": 54
+        },
+        {
+          "year": 2016,
+          "what": "The first unity government broke down in July, and the war spread to Equatoria",
+          "source": 54
+        },
+        {
+          "year": 2025,
+          "what": "The White Army overran the army base at Nasir in March, and the first vice-president was arrested",
+          "source": 4
+        },
+        {
+          "year": 2026,
+          "what": "The opposition took Pajut in January and called for an advance on Juba; the army answered with an offensive in Jonglei",
+          "source": 9
+        },
+        {
+          "year": 2026,
+          "what": "Armed youth linked by reports to a rebel faction killed at least 169 people in Abiemnom on 1 March",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "A verdict in the trial of the opposition’s leader",
+        "Voting held only where the army is in control",
+        "The end of ceasefire monitoring on 31 December 2026",
+        "The dry season, when roads open to vehicles"
+      ],
+      "restraints": [
+        "The opposition’s two armed wings quarrel over who leads",
+        "Both sides are short of money and ammunition",
+        "A task force of the African Union, IGAD and the UN has set a three-month timetable",
+        "Rains close most roads for half the year"
+      ],
+      "settlement": "The detained leader is freed, both armies accept a new timetable, and governors’ posts are shared before a second vote is called.",
+      "rupture": "Opposition columns reach the outskirts of Juba, Uganda sends more troops, and the war of 2013 starts again in the capital.",
+      "share": 0.44,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.42,
+            "repress": 0.28,
+            "arm": 0.18,
+            "settle": 0.12
+          },
+          "high": {
+            "fight": 0.52,
+            "repress": 0.22,
+            "arm": 0.14,
+            "bargain": 0.12
+          },
+          "because": "It signed deals in 2015 and 2018 under pressure, then replaced opposition ministers by decree, tried their leader and launched an offensive in January 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.36,
+            "arm": 0.28,
+            "split": 0.2,
+            "settle": 0.16
+          },
+          "high": {
+            "fight": 0.5,
+            "arm": 0.2,
+            "split": 0.16,
+            "bargain": 0.14
+          },
+          "because": "It returned to Juba twice for posts, in 2016 and 2020, took up arms when its leader was threatened, and has broken into rival wings each time he was away."
+        }
+      ],
+      "sources": [
+        4,
+        9,
+        7,
+        8,
+        19,
+        17,
+        41,
+        76,
+        40
+      ]
+    },
+    {
+      "id": "SSD:jonglei-pibor",
+      "title": "Cattle, children and revenge between Jonglei and Pibor",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Armed youth of Jonglei, chiefly the White Army",
+          "actors": [
+            "SSD:white-army"
+          ]
+        },
+        {
+          "name": "Pibor’s administration and local forces",
+          "actors": [
+            "SSD:pibor"
+          ]
+        }
+      ],
+      "about": "Armed youth from Jonglei, of several communities, and from Greater Pibor raid each other for cattle in the dry season, and abduct women and children. Each side calls its raids an answer to the last one. Soldiers from both areas have joined in, and in December 2026 Pibor said that the national government had not reacted. That month attackers held Gumuruk, a county seat razed four years before, for a day. Pibor’s officials blame men from Jonglei; the other side has not given its account.",
+      "regions": [
+        "Jonglei",
+        "Greater Pibor"
+      ],
+      "since": null,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "Six months of raids and counter-raids: the UN counted more than 1,058 people killed or wounded, probably too few, and some 150,000 were displaced",
+          "source": 61
+        },
+        {
+          "year": 2022,
+          "what": "Gumuruk was razed in a large attack in December",
+          "source": 42
+        },
+        {
+          "year": 2026,
+          "what": "Attackers overran Gumuruk on 15 December and lost it the next day; a Pibor minister spoke of about 48 bodies, a figure nobody has checked",
+          "source": 42
+        }
+      ],
+      "triggers": [
+        "The dry season, when herds and raiders can move",
+        "A large theft of cattle or the abduction of children",
+        "An army disarmament campaign that takes guns from one side only",
+        "Hunger in northern Jonglei"
+      ],
+      "restraints": [
+        "Rains and floods close the routes for part of the year",
+        "Church leaders keep contact with both sides",
+        "The army has units in both areas, when it chooses to use them"
+      ],
+      "settlement": "A joint court of chiefs returns the abducted, fines are paid in cattle, and a mixed police force guards the road through Gumuruk.",
+      "rupture": "Thousands of youths march on Pibor town, local forces answer with a raid deep into Jonglei, and the main war absorbs both.",
+      "share": 0.11,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "arm": 0.3,
+            "fight": 0.15,
+            "settle": 0.1
+          },
+          "high": {
+            "fight": 0.62,
+            "arm": 0.2,
+            "bargain": 0.18
+          },
+          "because": "In 2020 about 15,000 men gathered for the first attacks; outside the raiding season they mostly stay with their herds."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "arm": 0.25,
+            "fight": 0.1,
+            "settle": 0.15
+          },
+          "high": {
+            "fight": 0.55,
+            "arm": 0.23,
+            "bargain": 0.22
+          },
+          "because": "In December 2026 it complained that Juba had not answered and sent its own men; in 2020 militias from the area struck back months after the first attacks."
+        }
+      ],
+      "sources": [
+        61,
+        33,
+        42,
+        60,
+        77
+      ]
+    },
+    {
+      "id": "SSD:cattle-camps",
+      "title": "Armed cattle camps against each other and the state in Warrap, Lakes and Unity",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Armed cattle-camp groups",
+          "actors": [
+            "SSD:camps"
+          ]
+        },
+        {
+          "name": "State authorities and army",
+          "actors": [
+            "SSD:presidency",
+            "SSD:sspdf"
+          ]
+        }
+      ],
+      "about": "From July to September 2026 the UN mission counted 510 of the country’s civilian victims in Warrap alone, most of them in Tonj North, where herding sections raid each other. Automatic rifles are common, courts are rare, and cattle are a family’s savings. A civil society coalition accuses politicians and officers of stirring up the fighting. The government answers with emergencies and disarmament, which rarely reach both sides of a quarrel.",
+      "regions": [
+        "Warrap",
+        "Lakes",
+        "Unity"
+      ],
+      "since": null,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2026,
+          "what": "Two attacks on cattle camps in August killed 195 people",
+          "source": 15
+        },
+        {
+          "year": 2026,
+          "what": "Fighting between armed youth reached Rumbek town on 9 October; a government count gave 71 dead, four of them soldiers",
+          "source": 28
+        },
+        {
+          "year": 2026,
+          "what": "A state of emergency in four states lasted from 29 July to 26 November",
+          "source": 43
+        }
+      ],
+      "triggers": [
+        "Early grazing on wetlands in a dry year",
+        "The killing of a chief or an official",
+        "Forced disarmament of one section",
+        "Politicians who stir up their home areas before the vote"
+      ],
+      "restraints": [
+        "Chiefs still settle most killings with compensation in cattle",
+        "Many neighbouring sections have long shared pastures peacefully",
+        "The army has troops in each state capital"
+      ],
+      "settlement": "Grazing calendars signed by the chiefs, courts that sit in the dry season, and rifles handed in on both sides on the same day.",
+      "rupture": "Sections with officers behind them fight for a state capital, and soldiers leave their units to defend their own cattle camps.",
+      "share": 0.11,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.48,
+            "arm": 0.27,
+            "fight": 0.15,
+            "settle": 0.1
+          },
+          "high": {
+            "fight": 0.62,
+            "arm": 0.22,
+            "bargain": 0.16
+          },
+          "because": "Seasonal movements between neighbours are usually agreed; when an agreement failed in Tonj South in November 2026, revenge killings followed within weeks."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.42,
+            "repress": 0.4,
+            "settle": 0.1,
+            "campaign": 0.08
+          },
+          "high": {
+            "repress": 0.6,
+            "fight": 0.2,
+            "bargain": 0.2
+          },
+          "because": "It sent joint forces into Rumbek and declared an emergency, then lifted it four months later with most weapons still in private hands."
+        }
+      ],
+      "sources": [
+        15,
+        28,
+        27,
+        43,
+        8,
+        71,
+        12
+      ]
+    },
+    {
+      "id": "SSD:equatoria",
+      "title": "Equatoria’s rebels and home guards against Juba over land and federal rule",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Equatorian armed groups",
+          "actors": [
+            "SSD:nas",
+            "SSD:io-deputy",
+            "SSD:arrow"
+          ]
+        },
+        {
+          "name": "Government and army",
+          "actors": [
+            "SSD:presidency",
+            "SSD:sspdf"
+          ]
+        }
+      ],
+      "about": "Farming communities in the three Equatoria states complain of herds on their fields, soldiers from elsewhere and land taken in and around Juba. The main rebel group there asks for a federal state. The National Salvation Front refused the 2018 deal. Since September 2025 it has fought beside the SPLA-IO, and the governor whom the president dismissed in 2025 commands troops in the west.",
+      "regions": [
+        "Western Equatoria",
+        "Central Equatoria",
+        "Eastern Equatoria"
+      ],
+      "since": 2015,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2015,
+          "what": "Home guards in Western Equatoria took up arms after herders occupied farmland, and some joined the opposition",
+          "source": 54
+        },
+        {
+          "year": 2017,
+          "what": "A deputy chief of the army resigned, accused it of ethnic bias and founded the National Salvation Front",
+          "source": 53
+        },
+        {
+          "year": 2025,
+          "what": "The National Salvation Front and the SPLA-IO formed a military alliance in September",
+          "source": 11
+        },
+        {
+          "year": 2026,
+          "what": "Opposition forces took Panyume, near the Ugandan border, in January",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "Large herds driven onto farmland before the harvest",
+        "An attack on the road from Juba to Uganda",
+        "The dismissal of an elected or popular governor",
+        "Land in Juba given to officers"
+      ],
+      "restraints": [
+        "The armed groups do not share one command and one wing has just lost a division",
+        "Uganda watches the border and backs Juba",
+        "Church leaders keep contact with every side"
+      ],
+      "settlement": "A federal chapter in the constitution, elected governors, and herders’ routes that farming counties have agreed to.",
+      "rupture": "The road to Uganda is cut, Juba loses its food and fuel, and the three states declare a government of their own.",
+      "share": 0.13,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.32,
+            "bargain": 0.3,
+            "arm": 0.23,
+            "split": 0.15
+          },
+          "high": {
+            "fight": 0.46,
+            "split": 0.2,
+            "arm": 0.2,
+            "bargain": 0.14
+          },
+          "because": "They petition for federalism, fight small actions along the roads when a governor falls, and often split, as at Kediba in December 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "repress": 0.4,
+            "settle": 0.1,
+            "campaign": 0.1
+          },
+          "high": {
+            "repress": 0.4,
+            "fight": 0.42,
+            "bargain": 0.18
+          },
+          "because": "The authorities of Central Equatoria ordered herders out in December 2026, but the president had dismissed the opposition’s governor in the west by decree, and shooting followed in Yambio."
+        }
+      ],
+      "sources": [
+        53,
+        11,
+        20,
+        22,
+        13,
+        54
+      ]
+    },
+    {
+      "id": "SSD:succession",
+      "title": "The succession: the inner circle against commanders and old comrades",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Presidency and ruling party",
+          "actors": [
+            "SSD:presidency",
+            "SSD:splm"
+          ]
+        },
+        {
+          "name": "Commanders and former party leaders",
+          "actors": [
+            "SSD:sspdf",
+            "SSD:agwelek",
+            "SSD:upa"
+          ]
+        }
+      ],
+      "about": "The country has had one president and no vote to choose another. Party and army posts change hands by decree, often announced on television in the evening. In 2025 a vice-president seen as the heir was promoted and, nine months later, dismissed. Opponents now claim that a relative of the president, named a senior envoy that year, is being prepared. Commanders have men of their own, soldiers wait many months for pay, and former party leaders have formed opposition movements abroad.",
+      "regions": [
+        "Juba",
+        "Unity",
+        "Warrap"
+      ],
+      "since": 2013,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2013,
+          "what": "The president dismissed his vice-president and whole cabinet in July; by December his guards were fighting each other",
+          "source": 54
+        },
+        {
+          "year": 2025,
+          "what": "A vice-president appointed in February was dismissed in November",
+          "source": 69
+        },
+        {
+          "year": 2026,
+          "what": "The chief of the army was replaced in May, during an offensive",
+          "source": 2
+        }
+      ],
+      "triggers": [
+        "A sudden vacancy in the presidency",
+        "The dismissal of a commander who has his own troops",
+        "A pay strike in the garrison of Juba",
+        "A disputed nomination for vice-president"
+      ],
+      "restraints": [
+        "Posts and pardons are cheaper than battles, and the presidency has many to give",
+        "Ugandan troops stand in the capital",
+        "Rival commanders distrust each other more than the president"
+      ],
+      "settlement": "The party writes down an order of succession, holds a congress that elects its leaders, and the army pays its men on time.",
+      "rupture": "Two units in Juba back two different heirs, and the fighting follows the commanders home to their states.",
+      "share": 0.16,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "repress": 0.3,
+            "campaign": 0.12,
+            "settle": 0.08
+          },
+          "high": {
+            "repress": 0.5,
+            "bargain": 0.28,
+            "fight": 0.22
+          },
+          "because": "It rules by appointment, pardon and dismissal: rebel generals were promoted in 2013 and 2026, and an heir was removed by a decree on television."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.52,
+            "campaign": 0.2,
+            "split": 0.28
+          },
+          "high": {
+            "split": 0.42,
+            "fight": 0.28,
+            "bargain": 0.3
+          },
+          "because": "Dismissed commanders have usually negotiated a return or founded a movement; in December 2013 units in the capital fought."
+        }
+      ],
+      "sources": [
+        69,
+        2,
+        44,
+        12,
+        24,
+        54,
+        39,
+        14
+      ]
+    },
+    {
+      "id": "SSD:the-vote",
+      "title": "A first election without a census, a constitution or the armed opposition",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Government and elections commission",
+          "actors": [
+            "SSD:presidency",
+            "SSD:splm",
+            "SSD:nec",
+            "SSD:nss"
+          ]
+        },
+        {
+          "name": "Registered opposition parties",
+          "actors": [
+            "SSD:napp",
+            "SSD:ssoa"
+          ]
+        },
+        {
+          "name": "Those who reject the vote by force",
+          "actors": [
+            "SSD:prm"
+          ]
+        }
+      ],
+      "about": "Changes to the peace deal in July 2026 dropped the census and the permanent constitution as conditions for voting. The two armed wings of the largest opposition party stay out, and the opposition’s commissioner in Akobo says that his county will not vote; a wing allied with the president takes part. Registered parties object to the fees and to the new date. The head of the UN’s human rights commission called the end of the unity government a “constitutional coup”; the government says that its changes follow national law.",
+      "regions": [
+        "Juba",
+        "Jonglei",
+        "Abyei"
+      ],
+      "since": 2015,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2015,
+          "what": "The first general election was put off; five more postponements followed",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "The vote of 22 December was moved to 11 February 2027 in November",
+          "source": 49
+        },
+        {
+          "year": 2026,
+          "what": "The Supreme Court let the case against the postponement go ahead in December",
+          "source": 32
+        }
+      ],
+      "triggers": [
+        "Rejection of candidates or of a court challenge",
+        "Results announced from areas where nobody could vote",
+        "An armed attack on polling day",
+        "Another postponement"
+      ],
+      "restraints": [
+        "Smaller parties hope for posts and rarely leave the process",
+        "Churches ask every party for restraint",
+        "Donors and neighbours still want a vote they can recognise"
+      ],
+      "settlement": "A second round of voting in the excluded counties, with a census and a constitution promised by dated law.",
+      "rupture": "The result is refused in several states at once, and the parties that ran join those who fight.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.35,
+            "repress": 0.2
+          },
+          "high": {
+            "repress": 0.55,
+            "campaign": 0.2,
+            "bargain": 0.25
+          },
+          "because": "It has moved the date six times rather than lose control of it, and the security service may arrest without a warrant."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.4,
+            "bargain": 0.42,
+            "protest": 0.18
+          },
+          "high": {
+            "protest": 0.4,
+            "bargain": 0.35,
+            "split": 0.25
+          },
+          "because": "One alliance went to court over the date, and 21 parties and coalitions asked for fees to be cut by 70% without threatening a boycott; the SSOA took posts under the 2018 deal and wants to keep them."
+        },
+        {
+          "side": 2,
+          "low": {
+            "arm": 0.45,
+            "campaign": 0.3,
+            "split": 0.25
+          },
+          "high": {
+            "fight": 0.45,
+            "arm": 0.3,
+            "split": 0.25
+          },
+          "because": "It announced itself with a call to rise on polling day, and small armed movements in Jonglei have often merged or taken amnesties."
+        }
+      ],
+      "sources": [
+        1,
+        3,
+        10,
+        26,
+        38,
+        49,
+        32,
+        74,
+        11,
+        14,
+        0,
+        7
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "SDN",
+      "about": "Both claim Abyei, where a drone strike on the market killed more than 80 people by the count of UN peacekeepers, and more than 150 by that of local officials, in October 2026. Juba protested to Khartoum, whose army denies it. South Sudan’s oil needs Sudan’s pipeline, and its troops guard the Heglig field under an agreement with both of Sudan’s warring sides.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 80
+    },
+    {
+      "iso3": "UGA",
+      "about": "Uganda’s army props up the government in Juba, while stretches of the border around Kajo-Keji and Magwi are disputed. A clash between the two armies near Pogee killed two South Sudanese soldiers in 2020.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 70
+    },
+    {
+      "iso3": "KEN",
+      "about": "South Sudan claims the Ilemi Triangle, a dry pasture of about 11,000 square kilometres that Kenya administers. The question is raised now and then and left there.",
+      "rung": 0,
+      "trend": "steady",
+      "source": 59
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.6,
+    "coup": 1.35,
+    "autocracy": 1.3,
+    "growth": 0.85,
+    "because": "Two civil war rounds since independence, a peace deal in ruins, an army of former militias paid months late, and arms coming over the border from Sudan put it well above other poor countries for war. There has been no successful coup, but the succession is open and commanders have their own men. Power is already concentrated in one office. Growth depends on one pipeline through a country at war, though recovery from a low base is possible."
+  },
+  "economy": {
+    "engines": [
+      "Oil: about 157,000 barrels a day in the second half of 2025, some 95% of exports",
+      "Cattle and other livestock, the savings of most rural families",
+      "Rain-fed farming, most of it for the family’s own table",
+      "Foreign aid, which feeds millions of people",
+      "Gold dug by hand in Equatoria, often taxed by whoever holds the road"
+    ],
+    "weakSpots": [
+      "One export route, a pipeline through Sudan’s war",
+      "Salaries of soldiers and officials many months late",
+      "Public debt of about US$3.5 billion, close to a year’s output",
+      "Food prices that rose 234% in the budget year 2024/25, and by outside estimates 22% to 42% in the next one",
+      "Extreme poverty of about 87% and food brought in from Uganda",
+      "Floods that cover up to a quarter of the country in bad years"
+    ]
+  },
+  "threads": [
+    {
+      "id": "SSD:famine",
+      "title": "Famine in northern Jonglei",
+      "kind": "health",
+      "tone": "bad",
+      "headline": "Famine was declared in northern Jonglei",
+      "aside": "The counties had been named in a public warning before the food ran out.",
+      "earliest": 2027,
+      "latest": 2030,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "settlement"
+      ],
+      "today": "In December 2026 UN agencies projected famine in Nyirol, Uror and Akobo West by the end of March 2027, after fighting, blocked aid and a dry spell. That same day Western embassies protested against an order making aid groups register again. Famine was declared in Unity in 2017.",
+      "sources": [
+        16,
+        78,
+        54
+      ]
+    },
+    {
+      "id": "SSD:first-vote",
+      "title": "The first national election",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "South Sudanese queued to vote in the first general election since independence",
+      "aside": "The commission’s staff had by then far more practice in postponing elections than in holding one.",
+      "earliest": 2027,
+      "latest": 2032,
+      "chance": 0.66,
+      "needs": [],
+      "stops": [
+        "coup"
+      ],
+      "today": "The first general election was due in 2015 and has been put off six times. The current date is 11 February 2027. Fourteen people had taken forms for the presidency by mid-December, and the two armed wings of the largest opposition party stay out.",
+      "sources": [
+        1,
+        0,
+        49,
+        38
+      ]
+    },
+    {
+      "id": "SSD:pipeline-cut",
+      "title": "The pipeline stops again",
+      "kind": "energy",
+      "tone": "bad",
+      "headline": "The pipeline to Port Sudan stopped, and the treasury in Juba stopped with it",
+      "aside": "The budget had a chapter for what to do with the oil money and none for what to do without it.",
+      "earliest": 2027,
+      "latest": 2038,
+      "chance": 0.5,
+      "needs": [
+        "neighbourWar"
+      ],
+      "stops": [],
+      "today": "Oil brings about 90% of state income and leaves through Sudan, which is at war. A rupture in early 2024 halted most exports for about a year. Troops of South Sudan now guard the Heglig field across the border.",
+      "sources": [
+        37,
+        62,
+        48
+      ]
+    },
+    {
+      "id": "SSD:nimule-road",
+      "title": "The road to Uganda is cut",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "Fighting closed the road from Juba to the Ugandan border, and the capital ran short of flour",
+      "aside": "The road had fifteen checkpoints, and for once none of them collected anything.",
+      "earliest": 2027,
+      "latest": 2042,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "settlement",
+        "peace"
+      ],
+      "today": "Juba lives on goods trucked in from Uganda: the World Bank said in 2025 that the crossing at Nimule handled 90% of the country’s cargo, and counted 15 checkpoints on the 192 km to the capital. Opposition forces took Panyume, near that border, in January 2026.",
+      "sources": [
+        48,
+        12,
+        2,
+        53
+      ]
+    },
+    {
+      "id": "SSD:basketball-title",
+      "title": "An African title in basketball",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "South Sudan’s basketball team won the championship of Africa",
+      "aside": "The team had once come within a point of the United States, which is nearer than the railway ever came to Juba.",
+      "earliest": 2029,
+      "latest": 2045,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "cycle": "basketball championships of Asia and Africa",
+      "today": "The men’s team lost 100–101 to the United States in July 2024 and then won its first Olympic game. It was seventh in Africa in 2021 and tenth in 2025.",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "id": "SSD:paid-on-time",
+      "title": "Twelve paydays in a row",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Every state employee was paid on time for twelve months running",
+      "aside": "Several offices reported the last of the payments to the ministry as an error.",
+      "earliest": 2029,
+      "latest": 2045,
+      "chance": 0.27,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "In January 2026 public salaries were 8 to 13 months late; by August staff spoke of two years. The central bank aims for inflation of 8% and itself projects 20.8%.",
+      "sources": [
+        5,
+        37,
+        45
+      ]
+    },
+    {
+      "id": "SSD:guinea-worm",
+      "title": "Free of Guinea worm",
+      "kind": "health",
+      "tone": "good",
+      "headline": "South Sudan was certified free of Guinea worm",
+      "aside": "The campaign had been won by village volunteers, and no general claimed it.",
+      "earliest": 2030,
+      "latest": 2046,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "before": [
+        "guinea-worm-eradication"
+      ],
+      "today": "The country had 15,539 cases in 2006, two in 2025 and none reported in the first eight months of 2026. Certification takes three years without a case in people or animals.",
+      "sources": [
+        67
+      ]
+    },
+    {
+      "id": "SSD:constitution",
+      "title": "A constitution without the word transitional",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A permanent constitution replaced the transitional one",
+      "aside": "Lawyers who had studied the transitional text as students were by then sitting as judges.",
+      "earliest": 2030,
+      "latest": 2050,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The transitional constitution dates from 2011 and foresaw elections by 2015. In 2026 the permanent one was dropped as a condition for voting.",
+      "sources": [
+        26,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "SSD:hybrid-court",
+      "title": "The war crimes court sits",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The Hybrid Court for South Sudan opened its first trial",
+      "aside": "The agreement that promised it was already being taught as history.",
+      "earliest": 2031,
+      "latest": 2054,
+      "chance": 0.15,
+      "needs": [
+        "settlement"
+      ],
+      "stops": [],
+      "today": "The peace deals of 2015 and 2018 provided for a court of South Sudanese and other African judges for the crimes of the civil war. It has never been set up.",
+      "sources": [
+        3,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "SSD:hospital-lights",
+      "title": "A hospital that keeps the lights on",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Juba Teaching Hospital completed a full year without a power cut",
+      "aside": "The surgeons kept their telephones charged all the same.",
+      "earliest": 2032,
+      "latest": 2054,
+      "chance": 0.36,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "In December 2026 a journalist found patients and relatives at the country’s main hospital making their way through the wards by the light of their telephones. Power in Juba was rationed from March 2026.",
+      "sources": [
+        35,
+        2
+      ]
+    },
+    {
+      "id": "SSD:flooded-oilfield",
+      "title": "Flood water in the oilfield",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Flood water broke into an oilfield in Unity and spread crude oil through the swamp",
+      "aside": "Fishermen downstream reported it first and were compensated last.",
+      "earliest": 2033,
+      "latest": 2062,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "Bentiu and its camp live behind earth dykes next to the oilfields, with villages around them under water for years. In severe years floods cover up to a quarter of the country.",
+      "sources": [
+        19,
+        6,
+        58
+      ]
+    },
+    {
+      "id": "SSD:abyei-referendum",
+      "title": "Abyei is asked",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Abyei voted on which of the two Sudans it belonged to",
+      "aside": "The question took one line of the ballot paper; the definition of a resident took forty pages.",
+      "earliest": 2034,
+      "latest": 2064,
+      "chance": 0.15,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "A referendum was promised in the peace deal of 2005 and never held, because the two sides disagree on who counts as a resident. In October 2026 a drone strike destroyed Abyei’s market; UN peacekeepers counted more than 80 dead, local officials more than 150.",
+      "sources": [
+        39,
+        63,
+        80,
+        48
+      ]
+    },
+    {
+      "id": "SSD:bentiu-moves",
+      "title": "Bentiu goes uphill",
+      "kind": "climate",
+      "tone": "good",
+      "headline": "Bentiu opened a new market, hospital and court on ground above the flood",
+      "aside": "The old dykes were kept, and children learnt to ride bicycles on them.",
+      "earliest": 2036,
+      "latest": 2062,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Bentiu has been ringed by water since the floods of recent years. The World Bank counts US$13 billion of adaptation work needed in the country by 2050.",
+      "sources": [
+        19,
+        6
+      ]
+    },
+    {
+      "id": "SSD:handover",
+      "title": "A president loses and leaves",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A president of South Sudan lost an election and left office",
+      "aside": "The protocol office had no form for it, and used the one for leave of absence.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup",
+        "war"
+      ],
+      "today": "The country has had one president since independence in 2011. No national office has ever changed hands through a vote.",
+      "sources": [
+        12,
+        0
+      ],
+      "power": {}
+    },
+    {
+      "id": "SSD:quiet-dry-season",
+      "title": "A dry season without a raid",
+      "kind": "society",
+      "tone": "good",
+      "headline": "A whole dry season passed between Jonglei and Pibor without a cattle raid",
+      "aside": "The peace committee had no procedure for a quiet year, and met anyway.",
+      "earliest": 2038,
+      "latest": 2068,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The UN counted more than 1,058 people killed or wounded in the raids of 2020, and Gumuruk was overrun again in December 2026.",
+      "sources": [
+        61,
+        33,
+        42
+      ]
+    },
+    {
+      "id": "SSD:lamu-train",
+      "title": "The train from Lamu",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first train from the Kenyan coast pulled into Juba",
+      "aside": "The plan had called for thirty trains a day; the stationmaster asked to begin with this one.",
+      "earliest": 2040,
+      "latest": 2076,
+      "chance": 0.12,
+      "needs": [],
+      "stops": [
+        "war",
+        "neighbourWar"
+      ],
+      "today": "The corridor from the port of Lamu was meant to bring a railway to Juba by 2015 and carry 30 trains a day by 2030. The country’s only line is 248 km of old track to Wau.",
+      "sources": [
+        66,
+        75
+      ]
+    },
+    {
+      "id": "SSD:girls-exams",
+      "title": "More girls than boys in the exam hall",
+      "kind": "society",
+      "tone": "good",
+      "headline": "More girls than boys sat the secondary school certificate",
+      "aside": "The ministry described the boys’ results as encouraging.",
+      "earliest": 2036,
+      "latest": 2066,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Girls were 22,264 of the 53,301 candidates for the secondary certificate in November 2026, or 42%. Most children never get that far: the UN children’s fund counts more than 2.8 million out of school, and girls are the largest group.",
+      "sources": [
+        79,
+        68
+      ]
+    },
+    {
+      "id": "SSD:last-barrel",
+      "title": "The last barrel",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The last oilfield in South Sudan was shut",
+      "aside": "The following budget still listed it as the main source of revenue.",
+      "earliest": 2046,
+      "latest": 2084,
+      "chance": 0.7,
+      "needs": [],
+      "stops": [],
+      "today": "Fields in Unity and Upper Nile gave about 157,000 barrels a day in the second half of 2025. Most of the state’s budget rests on them, and oil is about 95% of exports.",
+      "sources": [
+        5,
+        37,
+        56
+      ]
+    },
+    {
+      "id": "SSD:ilemi-map",
+      "title": "The Ilemi line",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Kenya and South Sudan signed a map of the Ilemi Triangle",
+      "aside": "Wakanda, which is sometimes placed there, raised no objection.",
+      "earliest": 2050,
+      "latest": 2092,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Kenya administers the Ilemi Triangle and South Sudan claims it. The line has been drawn in several places since 1914 and agreed in none.",
+      "sources": [
+        59
+      ]
+    },
+    {
+      "id": "SSD:sudd-rent",
+      "title": "Rent for a swamp",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Countries down the Nile agreed to pay South Sudan to leave the Sudd undrained",
+      "aside": "The digger abandoned on the old canal was repainted for the signing; one delegation called it Lucy and the other Sarah.",
+      "earliest": 2052,
+      "latest": 2090,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The Jonglei Canal would have drained part of the Sudd to send more water north. Its digger was abandoned in 1984 after 240 of 360 km. The swamp, about 57,000 square kilometres under protection, loses about half its water to evaporation.",
+      "sources": [
+        57,
+        58
+      ]
+    },
+    {
+      "id": "SSD:jubilee-dance",
+      "title": "The dance that was banned",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "A dance once forbidden in Aweil opened the golden jubilee of independence",
+      "aside": "The ministry that had banned it sent a troupe.",
+      "earliest": 2061,
+      "latest": 2061,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "In December 2026 Northern Bahr el Ghazal banned the “bend-over” dance and told the police to stop it. Independence dates from 9 July 2011.",
+      "sources": [
+        29,
+        75
+      ]
+    },
+    {
+      "id": "SSD:kob-stop",
+      "title": "The antelope do not come",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The great antelope migration east of the Nile did not take place",
+      "aside": "The aerial count had once taken weeks, and was finished in an afternoon.",
+      "earliest": 2064,
+      "latest": 2098,
+      "chance": 0.28,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "About six million antelope cross the Boma and Badingilo parks, the largest known migration of land mammals. The area became a World Heritage Site in July 2026 and went straight onto the list of sites in danger, partly over oil exploration.",
+      "sources": [
+        21,
+        64
+      ]
+    },
+    {
+      "id": "SSD:splm-ends",
+      "title": "The liberators close the office",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Sudan People’s Liberation Movement voted to dissolve itself",
+      "aside": "Three other parties using the same name issued statements, two of regret and one of denial.",
+      "earliest": 2064,
+      "latest": 2098,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [],
+      "today": "The party was founded in 1983 and has governed since independence. Its splits of 1991 and 2013 left several movements that still carry its name.",
+      "sources": [
+        55,
+        51
+      ]
+    },
+    {
+      "id": "SSD:two-sudans",
+      "title": "No visa between the Sudans",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The two Sudans abolished visas and customs between them",
+      "aside": "Officials stressed that this was not reunification, more often than anyone had asked.",
+      "earliest": 2066,
+      "latest": 2099,
+      "chance": 0.18,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "The two countries parted in 2011 and still dispute Abyei and parts of the border. More than a million people have crossed south since Sudan’s war began in 2023.",
+      "sources": [
+        75,
+        8,
+        39
+      ]
+    },
+    {
+      "id": "SSD:last-camp",
+      "title": "The last great cattle camp",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "The last great cattle camp of Bahr el Ghazal sold its herd",
+      "aside": "The songs about the oxen have lasted longer than the oxen.",
+      "earliest": 2068,
+      "latest": 2099,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Cattle are savings, bride wealth and standing across much of the country. The World Bank expects heat and flooding to cut income from livestock.",
+      "sources": [
+        6,
+        54
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "South Sudan’s President Files for Election",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/south-sudan-president-kiir-due-to-file-nomination/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "2027 South Sudanese general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2027_South_Sudanese_general_election&oldid=1392734612",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "2026 in South Sudan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_South_Sudan&oldid=1386973418",
+      "date": "2026-11-21"
+    },
+    {
+      "title": "Populations at Risk: South Sudan",
+      "publisher": "Global Centre for the Responsibility to Protect",
+      "url": "https://www.globalr2p.org/countries/south-sudan/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Civil War in South Sudan",
+      "publisher": "Council on Foreign Relations, Global Conflict Tracker",
+      "url": "https://www.cfr.org/global-conflict-tracker/conflict/civil-war-south-sudan",
+      "date": null
+    },
+    {
+      "title": "South Sudan: Overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/country/southsudan/overview",
+      "date": null
+    },
+    {
+      "title": "Narrow Path to Recovery: Finding a Climate-Smart Pathway and Stabilizing South Sudan’s Economy",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/02/05/narrow-path-to-recovery-finding-a-climate-smart-pathway-and-stabilizing-south-sudan-s-economy",
+      "date": "2026-02-05"
+    },
+    {
+      "title": "South Sudan: Briefing and Consultations (What’s in Blue)",
+      "publisher": "Security Council Report",
+      "url": "https://www.securitycouncilreport.org/whatsinblue/2026/11/south-sudan-briefing-and-consultations-33.php",
+      "date": "2026-11"
+    },
+    {
+      "title": "South Sudan, November 2026 Monthly Forecast",
+      "publisher": "Security Council Report",
+      "url": "https://www.securitycouncilreport.org/monthly-forecast/2026-11/south-sudan-41.php",
+      "date": "2026-11"
+    },
+    {
+      "title": "South Sudan, February 2026 Monthly Forecast",
+      "publisher": "Security Council Report",
+      "url": "https://www.securitycouncilreport.org/monthly-forecast/2026-02/south-sudan-37.php",
+      "date": "2026-02"
+    },
+    {
+      "title": "Credible elections are no longer possible in South Sudan – what next?",
+      "publisher": "Institute for Security Studies",
+      "url": "https://issafrica.org/iss-today/credible-elections-are-no-longer-possible-in-south-sudan-what-next",
+      "date": "2026-09"
+    },
+    {
+      "title": "World Report 2026: South Sudan",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2026/country-chapters/south-sudan",
+      "date": "2026"
+    },
+    {
+      "title": "BTI 2026 Country Report: South Sudan",
+      "publisher": "Bertelsmann Stiftung",
+      "url": "https://bti-project.org/en/reports/country-report/SSD",
+      "date": "2026"
+    },
+    {
+      "title": "Senior SPLA-IO commander dumps Futuyo and Oyet, returns sector 6 forces to Regina",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/senior-spla-io-commander-dumps-futuyo-and-oyet-returns-sector-6-forces-to-machar/",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "New rebel movement emerges, calls for uprising on election day",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/new-rebel-movement-emerges-calls-for-uprising-on-election-day/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "UNMISS records 515 civilians killed in third quarter of 2026",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/unmiss-records-515-civilians-killed-in-third-quarter-of-2026/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "UN agencies project famine in three Jonglei counties by March 2027",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/un-agencies-project-famine-in-three-jonglei-counties-by-march-2027/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "AU, IGAD, UN task force sets three-month timeline for South Sudan peace deal",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/au-igad-un-task-force-sets-three-month-timeline-for-south-sudan-peace-deal/",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "South Sudan’s Machar Says He Is in a Cell",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/south-sudan-machar-says-he-is-in-a-cell-not-house-arrest/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Understanding the conflict dynamics in Unity State",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/understanding-the-conflict-dynamics-in-unity-state/",
+      "date": "2026-01-05"
+    },
+    {
+      "title": "The polarizing strongman shaping Western Equatoria’s politics",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/the-polarizing-strongman-shaping-western-equatorias-politics/",
+      "date": "2025-12-07"
+    },
+    {
+      "title": "South Sudan, UNESCO discuss oil exploration concerns at Boma-Badingilo site",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/south-sudan-unesco-discuss-oil-exploration-concerns-at-boma-badingilo-site/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Magwi communities give Ambororo herders two days to leave over security concerns",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/magwi-communities-give-ambororo-herders-two-days-to-leave-over-security-concerns/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Violence looms as thousands of rival forces converge on Jonglei",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/violence-looms-as-thousands-of-rival-forces-converge-on-jonglei/",
+      "date": "2026-01-24"
+    },
+    {
+      "title": "Factbox: the general who wants to ‘end the problem’ with massacre",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/the-general-who-wants-to-end-the-problem-with-massacre/",
+      "date": "2026-01-25"
+    },
+    {
+      "title": "Churches warn leaders against election violence",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/churches-warn-leaders-against-election-violence/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "South Sudan peace deal: what could change if parliament approves amendments?",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/south-sudan-peace-deal-what-could-change-if-parliament-approves-amendments/",
+      "date": "2026-04-27"
+    },
+    {
+      "title": "Tonj North commissioner injured in renewed communal fighting",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/tonj-north-commissioner-injured-in-renewed-communal-fighting/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "South Sudan civil society blames political interference for worsening communal violence",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/south-sudan-civil-society-blames-political-interference-for-worsening-communal-violence/",
+      "date": "2026-10-12"
+    },
+    {
+      "title": "Bend-over dance banned in Aweil over cultural concerns",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/bend-over-dance-banned-in-aweil-over-cultural-concerns/",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Central bank establishes committee to scrutinize government borrowing",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/central-bank-establishes-committee-to-scrutinize-government-borrowing/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Abdelbagi, Dr Lomuro among prominent leaders in newly registered pre-election coalitions",
+      "publisher": "Eye Radio",
+      "url": "https://eyeradio.org/abdelbagi-dr-lomuro-among-prominent-leaders-in-newly-registered-pre-election-coalitions/",
+      "date": "2026-10-23"
+    },
+    {
+      "title": "Supreme Court rejects election postponement case objections",
+      "publisher": "Eye Radio",
+      "url": "https://eyeradio.org/supreme-court-rejects-election-postponement-case-objections/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Fighting resumes in Gumuruk after armed youth overrun county headquarters – official",
+      "publisher": "Eye Radio",
+      "url": "https://eyeradio.org/fighting-resumes-in-gumuruk-after-armed-youth-overrun-county-headquarters-official/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "S. Sudan’s December 22 elections missed twice: progress in preparations, but peace agreement still unfinished",
+      "publisher": "Eye Radio",
+      "url": "https://eyeradio.org/s-sudans-december-22-elections-missed-twice-progress-in-preparations-but-peace-agreement-still-unfinished/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Juba Teaching Hospital: journalist recounts ordeal as patients rely on phone flashlights",
+      "publisher": "Eye Radio",
+      "url": "https://eyeradio.org/juba-teaching-hospital-journalist-ngor-deng-recounts-ordeal-as-patients-rely-on-phone-flashlights/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "UK sanctions four South Sudanese figures over violence, atrocities",
+      "publisher": "Radio Tamazuj",
+      "url": "https://www.radiotamazuj.org/en/news/article/uk-sanctions-four-south-sudanese-figures-over-violence-atrocities",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "South Sudan economy stalls as oil exports resume",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/south-sudan-oil-pipeline-election-2026/",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Akobo Says It Will Skip South Sudan’s Vote",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/akobo-says-it-will-skip-south-sudan-vote/",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "South Sudan Says Abyei Residents Can Vote",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/south-sudan-abyei-residents-right-to-vote-2027-elections/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Jonglei clashes (2025–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jonglei_clashes_(2025%E2%80%93present)&oldid=1388014460",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "South Sudan Ceasefire Monitors Face Shutdown",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/south-sudan-ceasefire-monitors-face-shutdown/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Pibor Official Says About 48 Bodies Found",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/south-sudan-gumuruk-48-bodies-official-says/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "South Sudan Ends Emergency Rule in 4 States",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/south-sudan-ends-state-of-emergency-four-states-kiir/",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Juba Pardons and Promotes Opposition General",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/stephen-buay-returns-juba-government-deal/",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "South Sudan Central Bank Sets 8% Inflation Target Again",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/south-sudan-central-bank-inflation-target-2026/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Four Ambushes Hit South Sudan Voter Convoy",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/nagero-convoy-ambushed-south-sudan-voter-registration/",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "South Sudan Opposition Names Rival to Ruling Party in Pibor",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/south-sudan-pibor-opposition-lokurnyang-challenges-gola-boyoi/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "South Sudan and Its Neighbours in East Africa",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/south-sudan-in-east-africa-explained-2026/",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "South Sudan postpones first-ever national elections until February",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/14/south-sudan-postpones-first-ever-national-elections-until-february",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "South Sudan People’s Defence Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=South_Sudan_People%27s_Defence_Forces&oldid=1392730781",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Sudan People’s Liberation Movement-in-Opposition",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sudan_People%27s_Liberation_Movement-in-Opposition&oldid=1390204973",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Nuer White Army",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nuer_White_Army&oldid=1384638182",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "National Salvation Front (South Sudan)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Salvation_Front_(South_Sudan)&oldid=1384638137",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "South Sudanese Civil War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=South_Sudanese_Civil_War&oldid=1391616158",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Sudan People’s Liberation Movement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sudan_People%27s_Liberation_Movement&oldid=1391324309",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Economy of South Sudan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Economy_of_South_Sudan&oldid=1391626641",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Jonglei Canal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jonglei_Canal&oldid=1386402997",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Sudd",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sudd&oldid=1391147598",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Ilemi Triangle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ilemi_Triangle&oldid=1388874158",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Greater Pibor Administrative Area",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Greater_Pibor_Administrative_Area&oldid=1390193911",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "2020 Greater Jonglei war",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2020_Greater_Jonglei_war&oldid=1373077502",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "Heglig",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Heglig&oldid=1391074759",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Abyei",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Abyei&oldid=1392798148",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Boma–Badingilo Migratory Landscape",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Boma%E2%80%93Badingilo_Migratory_Landscape&oldid=1387295482",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "South Sudan men’s national basketball team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=South_Sudan_men%27s_national_basketball_team&oldid=1360415460",
+      "date": "2026-06-21"
+    },
+    {
+      "title": "Lamu Port and Lamu–Southern Sudan–Ethiopia Transport Corridor",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lamu_Port_and_Lamu%E2%80%93Southern_Sudan%E2%80%93Ethiopia_Transport_Corridor&oldid=1385569172",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "Eradication of dracunculiasis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Eradication_of_dracunculiasis&oldid=1389490501",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Education",
+      "publisher": "UNICEF South Sudan",
+      "url": "https://www.unicef.org/southsudan/what-we-do/education",
+      "date": null
+    },
+    {
+      "title": "Benjamin Bol Mel",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Benjamin_Bol_Mel&oldid=1384635796",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "South Sudan–Uganda relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=South_Sudan%E2%80%93Uganda_relations&oldid=1384638798",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Grazing Dispute Kills Seven in South Sudan",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/south-sudan-warrap-grazing-dispute-tonj-south/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "NEC says political parties responsible for candidate selection amid stalled SPLM primaries in Unity State",
+      "publisher": "Eye Radio",
+      "url": "https://eyeradio.org/nec-says-political-parties-responsible-for-candidate-selection-amid-stalled-splm-primaries-in-unity-state/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "South Sudan Voter Count Reaches 2.86 Million",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/south-sudan-voter-registration-2-86-million-nec/",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Parties defy NEC, insist on nomination fee cut",
+      "publisher": "Radio Tamazuj",
+      "url": "https://www.radiotamazuj.org/en/news/article/parties-defy-nec-insist-on-nomination-fee-cut",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "South Sudan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=South_Sudan&oldid=1391897293",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "SPLM-IO rocked by deepening leadership crisis",
+      "publisher": "Radio Tamazuj",
+      "url": "https://www.radiotamazuj.org/en/news/article/splm-io-rocked-by-deepening-leadership-crisis",
+      "date": "2026-09-01"
+    },
+    {
+      "title": "Fighting rages in parts of GPAA",
+      "publisher": "Radio Tamazuj",
+      "url": "https://www.radiotamazuj.org/en/news/article/fighting-rages-in-parts-of-gpaa",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Western donors rebuke Mayen’s NGO order as deadline hits and famine looms",
+      "publisher": "Sudans Post",
+      "url": "https://www.sudanspost.com/western-donors-rebuke-mayens-ngo-order-as-deadline-hits-and-famine-looms/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Over 50,000 candidates begin 2026 South Sudan secondary school examinations",
+      "publisher": "Eye Radio",
+      "url": "https://eyeradio.org/over-50000-candidates-begin-2026-south-sudan-secondary-school-examinations/",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "2026 Amiet market drone strike",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Amiet_market_drone_strike&oldid=1384628091",
+      "date": "2026-11-09"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Girls’ exams: the file said that under 1% of girls finish primary school and that one pupil in four is a girl. Ministry figures for November 2026 give girls 42% of the candidates for the secondary certificate. Text, window and chance changed.",
+      "SPLM-IO: the file called one wing the mainstream. Each side suspended the other’s leader in August 2026 and both follow the detained leader, so both are now named by what they are; date and origin of the split added.",
+      "Opposition leader: no longer first vice-president since 22 September 2026, when all vice-presidents were removed; his trial is still under way.",
+      "Election: the largest opposition party is not absent as a whole. Its two armed wings stay out and its Juba wing takes part. “Constitutional coup” was said of the end of the unity government, not of the voting rules.",
+      "Abyei strike: “more than 150 dead” is the count of local officials. The UN force counted more than 80. Both are given, with the Sudanese army’s denial.",
+      "Jonglei and Pibor: the UN’s 1,058 for 2020 counts killed and wounded together. The attackers of 2020, 2022 and 2026 were not the White Army alone, and the toll at Gumuruk is one official’s claim.",
+      "Oil: 157,000 barrels a day was reached in the second half of 2025, not early 2026.",
+      "Prices: 234% was food inflation in 2024/25, not the last budget year; later estimates added.",
+      "UN mission: it shrank for lack of money, not because the ceiling was lowered; newer troop count.",
+      "Nagero ambushes: no longer linked to the Arrow Boys, since the attackers were not named.",
+      "Famine warning: caused by fighting, blocked access and a dry spell, not floods; the dispute over aid groups added.",
+      "Equatoria: removed the claim that Juba sent troops after the dismissed governor; the order against herders came from the state, not from Juba.",
+      "SSOA: its split into two wings added.",
+      "Fees: 21 parties asked for a 70% cut without refusing to pay or threatening a boycott.",
+      "Added the National Security Service, the Abiemnom killings of March 2026 and the claim about a relative in the succession, attributed to opponents.",
+      "Lower chances for the first vote, the handover, the hospital, the flooded oilfield, the war crimes court, the basketball title and the paydays."
+    ],
+    "unconfirmed": [
+      "Main conflict kept at armed conflict, not war: no total of battle deaths for 2026 was found. UCDP’s last coded year, 2025, is below 1,000. Fighting has since spread, so war is a defensible reading.",
+      "Many December 2026 events rest on one outlet, often Sudans Post or the automated newsroom of The Rio Times, itself relying on Eye Radio and Radio Tamazuj.",
+      "Sizes of the armed groups are old or their own claims (army 2018, White Army 2013, National Salvation Front 2017). None was found for the SPLM-IO’s wings, the Agwelek forces or the PRM/A.",
+      "Seats are those of the appointed assembly dissolved in September 2026; no vote stands behind them.",
+      "Who attacked Gumuruk, how many died there, and who flew the drones over Abyei.",
+      "The figure of 383,000 deaths in the civil war of 2013–2018 is one study’s estimate.",
+      "Web search ran out during the check: later events were looked for on the cited publishers’ own pages, so some may be missing.",
+      "Links: opened a few at a time, all 81 addresses answered. The checker, which opens them all at once, never came back clean: many timed out, different ones each time, and none was reported gone."
+    ]
+  }
+}

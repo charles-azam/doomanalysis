@@ -1,0 +1,2558 @@
+{
+  "iso3": "PER",
+  "name": "Peru",
+  "asOf": "2026-12-23",
+  "summary": "Peru has had nine presidents in ten years and one governor of the central bank in twenty. Politics falls, the currency stands, and the country has grown used to living between the two. In June 2026 Keiko Fujimori won the presidency at her fourth attempt, by 49,641 votes, and took office with 22 of 60 senators, just enough not to be removed. Lima and the northern coast voted for her, the southern Andes against her by up to 86%, and the killing of 49 civilians in the protests of 2022 and 2023 has led to no known conviction. The daily fear is another: extortion, which kills bus drivers in the capital, and gold, which is dug illegally at record prices from Pataz to the Amazon. The year ends with warm water off the coast and an El Niño that the governor of the central bank calls without precedent in 200 years.",
+  "government": {
+    "system": "Unitary presidential republic under the constitution of 1993, with a Senate and a Chamber of Deputies again since July 2026 and a Congress that can remove the president for \"moral incapacity\"",
+    "since": 1993,
+    "lastElection": 2026,
+    "nextElection": 2031,
+    "everyYears": 5,
+    "rules": "PER:popular-force"
+  },
+  "blocs": [
+    {
+      "actor": "PER:popular-force",
+      "share": 0.1506,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "PER:together-for-peru",
+      "share": 0.1223,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "PER:popular-renewal",
+      "share": 0.1104,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "PER:good-government",
+      "share": 0.1048,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "PER:obras",
+      "share": 0.0884,
+      "year": 2026,
+      "source": 0
+    },
+    {
+      "actor": "PER:ahora-nacion",
+      "share": 0.0818,
+      "year": 2026,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "PER:presidency",
+      "name": "Presidency of the Republic",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "The national executive in Lima. The current president won by 49,641 votes and lost most of the southern Andes",
+      "aim": "Finish a full term, crush extortion with the armed forces at the side of the police, and keep mining investment flowing",
+      "status": "Held since 28 July 2026 by Keiko Fujimori, the ninth president in ten years. Congress gave her 90 days of decree powers on crime and El Niño in October; four polls of early December put approval between 32% and 41%.",
+      "since": 1821,
+      "weight": 8,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        2,
+        1,
+        15,
+        25,
+        74
+      ]
+    },
+    {
+      "id": "PER:congress",
+      "name": "Congress of the Republic",
+      "short": "Congress",
+      "kind": "institution",
+      "base": "60 senators and 130 deputies elected in April 2026, the first two-chamber Congress elected since 1990",
+      "aim": "Keep the powers it gained over presidents, courts and electoral bodies during a decade of weak governments",
+      "status": "Popular Force presides over the Senate and the opposition Party of Good Government over the Chamber of Deputies. Removing a president takes two thirds of the votes for \"permanent moral incapacity\", a phrase no law defines.",
+      "since": 1822,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 190,
+        "unit": "legislators",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        21,
+        22
+      ]
+    },
+    {
+      "id": "PER:popular-force",
+      "name": "Popular Force (Fuerza Popular)",
+      "short": "Popular Force",
+      "kind": "party",
+      "base": "Voters who credit the government of the 1990s with ending hyperinflation and the insurgency, strongest in Lima and on the northern coast",
+      "aim": "Order, private investment, and the 1993 constitution left as it is",
+      "status": "The governing party, with 22 senators and 41 deputies: enough to block a removal, not enough to pass a law. It holds none of the 25 regional governments and only a handful of town halls.",
+      "since": 2010,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 22,
+        "unit": "Senate seats of 60",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        3,
+        0,
+        21,
+        16,
+        43
+      ]
+    },
+    {
+      "id": "PER:popular-renewal",
+      "name": "Popular Renewal (Renovación Popular)",
+      "short": "Popular Renewal",
+      "kind": "party",
+      "base": "Conservative and religious voters, above all in Lima and Callao",
+      "aim": "Keep the constitution of 1993, oppose abortion and LGBT rights, and take back the city hall of Lima with cameras, checkpoints and elite units against extortion",
+      "status": "Ally of the government, with 8 senators and 15 deputies; it won the region of Callao. It came first in the vote for Lima, where the electoral court barred its leader, a former mayor, from taking the office back; the Constitutional Court has the case. In April it alleged a fraud that EU observers did not find.",
+      "since": 2020,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 8,
+        "unit": "Senate seats of 60",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        44,
+        21,
+        23,
+        42,
+        81
+      ]
+    },
+    {
+      "id": "PER:together-for-peru",
+      "name": "Together for Peru (Juntos por el Perú)",
+      "short": "Together for Peru",
+      "kind": "party",
+      "base": "The rural and southern vote that chose a schoolteacher as president in 2021; it won 86% of the 2026 run-off in Puno and 78% in Cusco",
+      "aim": "A referendum on a new constitution and a larger role for the state in mines and gas",
+      "status": "The largest opposition party, with 14 senators and 32 deputies; an alliance it belonged to lost the December run-off for governor of Puno. Its leader conceded the presidential race on 6 July; his trial over party accounts was sent back for redrafting on 18 December.",
+      "since": 2017,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 14,
+        "unit": "Senate seats of 60",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        4,
+        0,
+        40,
+        79
+      ]
+    },
+    {
+      "id": "PER:good-government",
+      "name": "Party of Good Government (Partido del Buen Gobierno)",
+      "short": "Good Government",
+      "kind": "party",
+      "base": "Voters of the centre; it asked them to spoil their ballots or leave them blank in the run-off of 2026",
+      "aim": "Act as what it calls a loyal opposition: pass security laws without handing the executive a free hand",
+      "status": "Presides over the Chamber of Deputies, where it has 18 seats, and has 7 in the Senate. That chamber cut the decree powers the government asked for from eight subjects to two.",
+      "since": 2020,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 7,
+        "unit": "Senate seats of 60",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        21,
+        0,
+        83
+      ]
+    },
+    {
+      "id": "PER:obras",
+      "name": "Civic Party OBRAS",
+      "short": "OBRAS",
+      "kind": "party",
+      "base": "An anti-establishment vote gathered by a broadcaster and former mayor of Lima",
+      "aim": "Public works, daily public accounts by the president, and a policy of “hugs, not bullets” borrowed from Mexico",
+      "status": "A swing bloc of 5 senators and 14 deputies. It backed the left in the run-off; in September three of its deputies withdrew their signatures and a censure of the interior minister collapsed.",
+      "since": 1989,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 5,
+        "unit": "Senate seats of 60",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        21,
+        84
+      ]
+    },
+    {
+      "id": "PER:ahora-nacion",
+      "name": "Ahora Nación",
+      "short": "Ahora Nación",
+      "kind": "party",
+      "base": "Voters of the centre-left and left outside Together for Peru; it was founded by the rector who opened his university to the marchers of 2023",
+      "aim": "A social-democratic programme, and reform of the institutions from the opposition",
+      "status": "Four senators and 10 deputies; it won the regions of Apurímac and Madre de Dios outright in October and led the Puno run-off with 57% in December. One of its senators wants Congress to investigate leaked recordings about the presidential count, which nobody has authenticated.",
+      "since": 2023,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 4,
+        "unit": "Senate seats of 60",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        42,
+        41,
+        79,
+        82
+      ]
+    },
+    {
+      "id": "PER:constitutional-court",
+      "name": "Constitutional Court (Tribunal Constitucional)",
+      "short": "Constitutional Court",
+      "kind": "institution",
+      "base": "Seven magistrates chosen by Congress, six of them replaced in 2022",
+      "aim": "Have the last word between Congress, the executive and the electoral court",
+      "status": "It gave control of spending back to the executive days before the 2026 inauguration. On its desk: who oversees the port of Chancay and who may be mayor of Lima.",
+      "since": 1993,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 7,
+        "unit": "magistrates",
+        "year": 2022,
+        "source": 2
+      },
+      "sources": [
+        2,
+        17,
+        44,
+        87
+      ]
+    },
+    {
+      "id": "PER:armed-forces",
+      "name": "Armed Forces of Peru",
+      "short": "Armed Forces",
+      "kind": "army",
+      "base": "The army, navy and air force; barracks in every region and emergency duty in several",
+      "aim": "New fighter aircraft, legal cover for troops in internal operations, and an end to the war in the VRAEM",
+      "status": "Refused to follow the president who tried to close Congress in December 2022. Now joined with the police in a command of 1,350 against gangs, present in the VRAEM and sent to the northern border in December.",
+      "since": 1821,
+      "weight": 7,
+      "arms": 5,
+      "size": null,
+      "sources": [
+        1,
+        24,
+        32,
+        73,
+        38
+      ]
+    },
+    {
+      "id": "PER:national-police",
+      "name": "National Police of Peru",
+      "short": "National Police",
+      "kind": "institution",
+      "base": "The single national force, in charge of order under every state of emergency",
+      "aim": "Break the extortion networks, with better equipment and more legal protection for officers who use force",
+      "status": "Counts 105 dead in 171 attacks on Lima transport from January to November 2026. Its commander resigned in September after a kidnapping by men in police uniform. One of its officers shot a demonstrator dead in October 2025.",
+      "since": 1988,
+      "weight": 5,
+      "arms": 3,
+      "size": null,
+      "sources": [
+        26,
+        7,
+        23,
+        74,
+        78,
+        86
+      ]
+    },
+    {
+      "id": "PER:mpcp",
+      "name": "Militarized Communist Party of Peru",
+      "short": "MPCP",
+      "kind": "armed group",
+      "base": "Claims to fight a Maoist revolution for the poor. It grew out of a Shining Path column in the coca valleys of the Apurímac, Ene and Mantaro and lives by taxing the drug trade",
+      "aim": "Keep its valley, its tolls and the language of a revolution",
+      "status": "About 300 members in 2022. One of its commanders was killed by early August 2026; the United States offers up to five million dollars for its leader.",
+      "since": 1999,
+      "weight": 2,
+      "arms": 2,
+      "size": {
+        "value": 300,
+        "unit": "members",
+        "year": 2022,
+        "source": 8
+      },
+      "sources": [
+        8,
+        9,
+        74,
+        80
+      ]
+    },
+    {
+      "id": "PER:pulpos",
+      "name": "Los Pulpos and rival extortion gangs",
+      "short": "Los Pulpos",
+      "kind": "criminal group",
+      "base": "A family-run gang from El Porvenir in Trujillo; others such as La Jauría copy or fight it, and Lima alone had more than 200 criminal groups in 2025",
+      "aim": "A weekly payment from every bus, shop, school and mine within reach, and a branch in Chile",
+      "status": "Its alleged leader was arrested in Bolivia on 1 September 2026, and the cousin said to have replaced him in Santiago, Chile, on 16 December. The government plans to call such gangs terrorist groups.",
+      "since": null,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        18,
+        19,
+        25
+      ]
+    },
+    {
+      "id": "PER:gold-bands",
+      "name": "Armed bands of illegal gold: Guardianes de la Trocha, Los Huahuis and others",
+      "short": "Illegal gold bands",
+      "kind": "criminal group",
+      "base": "Gunmen who tax or seize pits, tunnels and dredges in Pataz, Madre de Dios and the Cenepa",
+      "aim": "Control of tunnels and river stretches at record gold prices",
+      "status": "Explosives wounded six guards in a Pataz mine on 17 December 2026, according to its owner. Three days later about 15 armed men fired on the police on the Interoceanic Highway; the owner of a stolen taxi named Los Huahuis, the police have named nobody.",
+      "since": null,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        19,
+        27,
+        28,
+        33
+      ]
+    },
+    {
+      "id": "PER:small-miners",
+      "name": "Guilds of informal small miners",
+      "short": "Small miners",
+      "kind": "union or business",
+      "base": "Miners who worked for years under a temporary registry, the REINFO, and the towns that live from them",
+      "aim": "More time, simpler permits, and access to concessions that large companies hold without digging",
+      "status": "Blocked roads in four regions in December 2026 and lost: the law closes the registry on 31 December and gives about 31,000 of them one year. Of some 80,000 registered over 15 years, 2,000 to 3,000 became legal.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 31000,
+        "unit": "miners with an active registration",
+        "year": 2026,
+        "source": 30
+      },
+      "sources": [
+        30,
+        29,
+        31
+      ]
+    },
+    {
+      "id": "PER:mining-companies",
+      "name": "Large mining companies and their society, SNMPE",
+      "short": "Mining companies",
+      "kind": "union or business",
+      "base": "Firms from China, the United States, Mexico, Japan, Europe and Peru that dig most of the copper and part of the gold",
+      "aim": "Stable contracts, faster permits, and the state between them and the invaders of their concessions",
+      "status": "Mining exports reached 58.1 billion dollars from January to August 2026, 54% more than a year before.",
+      "since": null,
+      "weight": 7,
+      "arms": 1,
+      "size": {
+        "value": 58.134,
+        "unit": "billion dollars of mining exports, January to August",
+        "year": 2026,
+        "source": 46
+      },
+      "sources": [
+        46,
+        49,
+        27,
+        6
+      ]
+    },
+    {
+      "id": "PER:cunarc",
+      "name": "National Sole Central of Peasant Rounds (CUNARC)",
+      "short": "Peasant rounds",
+      "kind": "community organisation",
+      "base": "Village patrols of the Andes, born against cattle thieves in 1976, with their own assemblies and justice",
+      "aim": "Recognition of their patrols and of communal justice",
+      "status": "Announced 2,000 of its patrolmen for the march on Lima in January 2023; the patrols still stand guard where the police do not come.",
+      "since": null,
+      "weight": 4,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        10,
+        6
+      ]
+    },
+    {
+      "id": "PER:victims-families",
+      "name": "Associations of the families of Juliaca and Ayacucho",
+      "short": "Families of the dead",
+      "kind": "community organisation",
+      "base": "Relatives of the civilians killed in the protests of December 2022 and January 2023",
+      "aim": "A trial that goes up the chain of command, and reparations",
+      "status": "In December 2026 they told the president she could come to Juliaca if she came to answer for the deaths. Human Rights Watch knew of no conviction by September 2025.",
+      "since": 2023,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        39,
+        12
+      ]
+    },
+    {
+      "id": "PER:cgtp",
+      "name": "General Confederation of Workers of Peru (CGTP)",
+      "short": "CGTP",
+      "kind": "union or business",
+      "base": "The largest union federation, in a country where seven workers in ten are informal",
+      "aim": "Labour rights and public pensions",
+      "status": "In the protests of 2022 and 2023 it called for the president and Congress to resign. Most workers are beyond the reach of any union.",
+      "since": 1929,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        6,
+        12,
+        88
+      ]
+    },
+    {
+      "id": "PER:cusco-government",
+      "name": "Regional Government of Cusco",
+      "short": "Cusco government",
+      "kind": "regional government",
+      "base": "The region of Machu Picchu and of the Camisea gas, which gave the left 78% in the run-off",
+      "aim": "More of the gas for the south, a pipeline, and a harder bargain with the copper mines",
+      "status": "Changes hands on 1 January 2027: the governor-elect, Verónika Mendoza of the left-wing Venceremos alliance, won with 33% in the first round.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        42,
+        0,
+        51,
+        50
+      ]
+    },
+    {
+      "id": "PER:gtanw",
+      "name": "Autonomous Territorial Government of the Wampís Nation",
+      "short": "Wampís government",
+      "kind": "community organisation",
+      "base": "Wampís communities on the Santiago and Morona rivers by the border with Ecuador",
+      "aim": "Self-government over an undivided territory, and the dredges out of the rivers",
+      "status": "Runs its own patrols, the Charip. In May 2026 it spoke of a violent invasion by illegal economies; in December the state declared a 60-day emergency in two districts of the area.",
+      "since": null,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        34,
+        32
+      ]
+    },
+    {
+      "id": "PER:aidesep",
+      "name": "Interethnic Association for the Development of the Peruvian Rainforest (AIDESEP)",
+      "short": "AIDESEP",
+      "kind": "community organisation",
+      "base": "By its own count 109 federations and 2,439 communities of the Amazon",
+      "aim": "Land titles, prior consultation, and protection for people threatened by loggers, miners and traffickers",
+      "status": "Led the blockades of 2009 that made Congress repeal decrees on Amazon land; backs Awajún communities against illegal mining today.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 2439,
+        "unit": "communities, by its own count",
+        "year": 2026,
+        "source": 35
+      },
+      "sources": [
+        35,
+        11
+      ]
+    },
+    {
+      "id": "PER:transport-guilds",
+      "name": "Bus and minibus guilds of Lima",
+      "short": "Transport guilds",
+      "kind": "union or business",
+      "base": "Owners, drivers and fare collectors of the capital, nine in ten of whom pay protection according to their unions",
+      "aim": "To drive a route without paying for the right to come home",
+      "status": "Several stoppages since 2024. They marched beside the young demonstrators of October 2025.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        26,
+        7,
+        23
+      ]
+    },
+    {
+      "id": "PER:youth-collectives",
+      "name": "Youth collectives of the “Generation Z” marches",
+      "short": "Youth collectives",
+      "kind": "movement",
+      "base": "Students and other young people of Lima, Arequipa and other cities, called out by loose groups rather than by a party",
+      "aim": "An end to corruption and to the crime wave, demanded of presidents and Congresses they reject alike",
+      "status": "Marched from September 2025 over a pension law, then over crime; an officer shot one demonstrator dead that October. In October 2026 thousands marched again in several cities, peacefully, over forest fires, pesticides and crime.",
+      "since": 2025,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        7,
+        74
+      ]
+    },
+    {
+      "id": "PER:united-states",
+      "name": "United States government",
+      "short": "United States",
+      "kind": "foreign force",
+      "base": "A major arms supplier and partner of the present government; Peru has been a major non-NATO ally since January 2026",
+      "aim": "Action against cartels and illegal gold, and Chinese state firms kept away from the ports",
+      "status": "Peru joined its Shield of the Americas in September 2026. Southern Command discussed the VRAEM with the defence minister in Iquitos in October; foreign troops need the consent of the Peruvian Congress.",
+      "since": null,
+      "weight": 4,
+      "arms": 5,
+      "size": null,
+      "sources": [
+        37,
+        38,
+        17
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "PER:lima-south",
+      "title": "Lima against the southern Andes",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The national government, its majority and the security forces",
+          "actors": [
+            "PER:presidency",
+            "PER:popular-force",
+            "PER:popular-renewal",
+            "PER:armed-forces",
+            "PER:national-police"
+          ]
+        },
+        {
+          "name": "Southern regional governments, peasant rounds, unions and families of the dead",
+          "actors": [
+            "PER:cusco-government",
+            "PER:cunarc",
+            "PER:victims-families",
+            "PER:cgtp",
+            "PER:together-for-peru"
+          ]
+        }
+      ],
+      "about": "Lima and Callao make 42% of what the country produces and most of its presidents. Copper and gas go down from the southern Andes to the coast. The president most southern regions chose in 2021 was removed by Congress after sixteen months, hours after he tried to dissolve it; the candidate they chose in 2026 missed by 49,641 votes. Between the two lie 49 civilians killed in the protests of 2022 and 2023, no conviction, and an amnesty law for older crimes. The new government answers with waterworks for Juliaca. The families answer that they had asked for something else. In August 2026 the ombudsman counted 138 active social conflicts in the country, with Puno at the top of the list.",
+      "regions": [
+        "Puno",
+        "Cusco",
+        "Ayacucho",
+        "Apurímac",
+        "Arequipa",
+        "Lima"
+      ],
+      "since": null,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2022,
+          "what": "After the removal of the president, protests spread through the south; at least 60 people died by March 2023",
+          "source": 6
+        },
+        {
+          "year": 2023,
+          "what": "Eighteen civilians and a police officer were killed in Juliaca on 9 January",
+          "source": 39
+        },
+        {
+          "year": 2026,
+          "what": "The run-off split the map: 86% for the left in Puno, a national victory for Popular Force by 0.27 points",
+          "source": 0
+        }
+      ],
+      "triggers": [
+        "Deaths at a road blockade in the south",
+        "A pardon or a closed case for the shootings of 2023",
+        "The jailing or banning of the runner-up of 2026 before the next vote",
+        "The new governor of Cusco and the ministry in open conflict over gas or a mine"
+      ],
+      "restraints": [
+        "The relatives themselves announce that they will not protest",
+        "Regional budgets fed by a share of mining and gas income",
+        "Protest without a common leadership, tired since 2023",
+        "Governors of all colours queue in Lima for the same public works"
+      ],
+      "settlement": "Commanders are tried for the shootings of 2022 and 2023, reparations are paid, and the regions get a guaranteed say over gas, water and mining money.",
+      "rupture": "A disputed election or new deaths close the southern highways for months, elected governors side with the blockades and the army is sent to reopen them.",
+      "share": 0.3,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.35,
+            "repress": 0.15,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.6,
+            "bargain": 0.25,
+            "campaign": 0.1,
+            "settle": 0.05
+          },
+          "because": "It offers works and ministers in quiet years; in January 2023 it answered blockades with states of emergency and live fire."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.35,
+            "protest": 0.2
+          },
+          "high": {
+            "protest": 0.7,
+            "campaign": 0.12,
+            "bargain": 0.1,
+            "split": 0.05,
+            "fight": 0.03
+          },
+          "because": "It votes, files cases and negotiates for works, and closed roads in much of the south between December 2022 and March 2023."
+        }
+      ],
+      "sources": [
+        6,
+        39,
+        0,
+        55,
+        12,
+        14
+      ]
+    },
+    {
+      "id": "PER:gangs",
+      "title": "The state against the extortion gangs",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Government, police, armed forces and the transport guilds",
+          "actors": [
+            "PER:presidency",
+            "PER:national-police",
+            "PER:armed-forces",
+            "PER:transport-guilds"
+          ]
+        },
+        {
+          "name": "Extortion gangs of Trujillo and Lima",
+          "actors": [
+            "PER:pulpos"
+          ]
+        }
+      ],
+      "about": "Extortion rose from about 12 complaints per 100,000 people in 2019 to 78 in 2025. In Lima buses are the first target: 105 people were killed in 171 attacks up to November 2026, and the unions say that nine companies in ten pay. Schools, corner shops and mines pay too. Each government of the decade has answered with a state of emergency, and this one adds soldiers, decrees and the word terrorist. The guilds, on the same side, say that guarding the terminal does not protect the route.",
+      "regions": [
+        "Lima",
+        "Callao",
+        "La Libertad (Trujillo)"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "FBI information that led to the arrest of a leader of Los Pulpos in Bolivia",
+          "source": 38
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "Transport guilds and young demonstrators marched against crime and Congress; a protester was shot dead on 15 October",
+          "source": 7
+        },
+        {
+          "year": 2026,
+          "what": "A bomb in a Trujillo nightclub injured 44 people in March",
+          "source": 5
+        },
+        {
+          "year": 2026,
+          "what": "A joint command of 1,350 soldiers and police was created in October",
+          "source": 24
+        },
+        {
+          "year": 2026,
+          "what": "After the murder of a tourism businessman, a crowd attacked and burned part of the police station of Oxapampa in December; one person died in the clashes",
+          "source": 74
+        }
+      ],
+      "triggers": [
+        "A bus burned with its passengers",
+        "A massacre in a prison",
+        "Proof that officers sold weapons or lists to a gang",
+        "A general transport stoppage in Lima"
+      ],
+      "restraints": [
+        "Gangs are many, small and at war with each other",
+        "Bolivia and Chile each arrested an alleged leader of Los Pulpos in 2026",
+        "They want income, not office",
+        "Voters watch the homicide count: the government announced a fall, then November had the highest daily rate of the year"
+      ],
+      "settlement": "Investigators follow the phones and digital wallets, prisons stop being call centres, and the routes are paid for once, with a ticket.",
+      "rupture": "The gangs merge under two or three names, finance mayors and judges, and districts of Lima and Trujillo are ruled by whoever collects the payment.",
+      "share": 0.19,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.4,
+            "repress": 0.45,
+            "bargain": 0.15
+          },
+          "high": {
+            "repress": 0.7,
+            "protest": 0.15,
+            "campaign": 0.1,
+            "arm": 0.05
+          },
+          "because": "Governments of every colour declared states of emergency and sent soldiers out, while the transport guilds went on strike."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.4,
+            "split": 0.3,
+            "fight": 0.3
+          },
+          "high": {
+            "fight": 0.6,
+            "split": 0.25,
+            "arm": 0.15
+          },
+          "because": "Los Pulpos split into rival factions and expanded to Chile and Ecuador, and attacks grew under the emergencies."
+        }
+      ],
+      "sources": [
+        23,
+        26,
+        18,
+        19,
+        24,
+        15,
+        74,
+        78
+      ]
+    },
+    {
+      "id": "PER:gold",
+      "title": "Gold: companies, small miners and the men with dynamite",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Mining companies and the government",
+          "actors": [
+            "PER:mining-companies",
+            "PER:presidency",
+            "PER:national-police",
+            "PER:armed-forces"
+          ]
+        },
+        {
+          "name": "Guilds of informal small miners",
+          "actors": [
+            "PER:small-miners"
+          ]
+        },
+        {
+          "name": "Armed bands of illegal gold",
+          "actors": [
+            "PER:gold-bands"
+          ]
+        }
+      ],
+      "about": "By an estimate of the Peruvian Institute of Economics, a private research body, illegal gold made up 54% of the volume Peru exported in the first half of 2026, which would make this the first year it passes legal gold. For fifteen years a \"temporary\" registry let informal miners keep digging, and Congress prolonged it each time it ran out. The government has now closed it for good. The guilds say they are workers whose files the state never read; the companies say that criminals hide behind them. In Pataz part of the argument is held underground, with explosives.",
+      "regions": [
+        "La Libertad (Pataz)",
+        "Madre de Dios",
+        "Puno",
+        "Arequipa",
+        "Ayacucho",
+        "Ica"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Military talks on illegal mining, intelligence and joint exercises since October 2026",
+          "source": 37
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "Thirteen mine workers were kidnapped and killed in Pataz",
+          "source": 23
+        },
+        {
+          "year": 2026,
+          "what": "Informal miners blocked roads in four regions against the end of their registry",
+          "source": 29
+        },
+        {
+          "year": 2026,
+          "what": "Explosives wounded six guards of a Pataz mine on 17 December, according to its owner",
+          "source": 27
+        }
+      ],
+      "triggers": [
+        "The end of the one-year grace period on 31 December 2027",
+        "An army raid that kills registered miners",
+        "Another massacre of workers in a tunnel",
+        "A sudden fall in the price of gold"
+      ],
+      "restraints": [
+        "Agreements between concession holders and small miners in Algamarca and Condesuyos",
+        "Record prices leave room to share",
+        "Votes: thousands of families in each mining province"
+      ],
+      "settlement": "Permits take months instead of decades, idle concessions are opened to small miners who pay tax and use no mercury, and the armed bands lose their cover.",
+      "rupture": "The registry ends, the permits do not come, and the guilds, the bands and the companies’ guards fight for the same tunnels with the army in the middle.",
+      "share": 0.17,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.3,
+            "repress": 0.25
+          },
+          "high": {
+            "repress": 0.55,
+            "bargain": 0.3,
+            "arm": 0.15
+          },
+          "because": "It brokers agreements with small miners in Cajamarca and Arequipa and sends troops and emergencies to Pataz and Madre de Dios."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.4,
+            "protest": 0.2
+          },
+          "high": {
+            "protest": 0.75,
+            "bargain": 0.2,
+            "split": 0.05
+          },
+          "because": "Each time the registry came near its end they closed highways, and until 2026 Congress prolonged it."
+        },
+        {
+          "side": 2,
+          "low": {
+            "arm": 0.55,
+            "fight": 0.35,
+            "split": 0.1
+          },
+          "high": {
+            "fight": 0.75,
+            "arm": 0.2,
+            "split": 0.05
+          },
+          "because": "Mine owners report tunnels seized with explosives, and a police officer died in October 2026 in a clash at La Pampa with a group tied to illegal mining."
+        }
+      ],
+      "sources": [
+        12,
+        31,
+        30,
+        29,
+        27,
+        23,
+        77,
+        28
+      ]
+    },
+    {
+      "id": "PER:constitution",
+      "title": "Fujimorism against the left, and the constitution of 1993 between them",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Popular Force and Popular Renewal",
+          "actors": [
+            "PER:popular-force",
+            "PER:popular-renewal"
+          ]
+        },
+        {
+          "name": "Together for Peru, Ahora Nación and the unions",
+          "actors": [
+            "PER:together-for-peru",
+            "PER:ahora-nacion",
+            "PER:cgtp"
+          ]
+        }
+      ],
+      "about": "Three presidential elections in a row were decided by a hair: Fujimorism lost the first two and won the third. For one side the constitution of 1993, written after the closing of Congress, saved the economy; for the other it sold the country. Each side has cried fraud after losing. Observers found no serious irregularity in 2026, the loser conceded, and unauthenticated recordings about the count now feed the doubt again. Run-offs here are votes against someone, and for years the someone has had the same surname.",
+      "regions": [
+        "Lima",
+        "Cusco",
+        "Puno",
+        "Cajamarca",
+        "Piura"
+      ],
+      "since": 1992,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1992,
+          "what": "The president closed Congress in a self-coup; a new constitution followed a year later",
+          "source": 2
+        },
+        {
+          "year": 2021,
+          "what": "Popular Force tried to have votes for the winner annulled and lost before the electoral court",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "The presidency was decided by 49,641 votes; the runner-up first alleged fraud, then conceded",
+          "source": 0
+        }
+      ],
+      "triggers": [
+        "Proof, or a convincing forgery, about the 2026 count",
+        "A conviction that bars the opposition’s candidate from 2031",
+        "A constituent assembly called without Congress",
+        "A change of the electoral court’s members before a vote"
+      ],
+      "restraints": [
+        "Neither side comes near a two-thirds majority",
+        "The parties of the centre hold the balance in both chambers",
+        "An independent central bank that both have left alone",
+        "Electoral bodies that resisted both in 2021 and 2026"
+      ],
+      "settlement": "A referendum on a list of articles, not on the past: the removal of presidents, the regions’ powers and the state’s role in mines and gas are voted one by one.",
+      "rupture": "An election is annulled or stolen, two presidents claim the palace, and each calls its own crowds and its own generals.",
+      "share": 0.14,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.35,
+            "repress": 0.1
+          },
+          "high": {
+            "campaign": 0.45,
+            "repress": 0.3,
+            "protest": 0.15,
+            "bargain": 0.1
+          },
+          "because": "It used its seats to remove presidents and shape the courts, and contested its defeat of 2021 with lawyers and marches."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.25,
+            "split": 0.2
+          },
+          "high": {
+            "protest": 0.55,
+            "campaign": 0.25,
+            "split": 0.2
+          },
+          "because": "It campaigns on the constitution, joined the marches of 2022 and 2023, and has broken into factions after most elections."
+        }
+      ],
+      "sources": [
+        0,
+        1,
+        2,
+        16,
+        4,
+        41,
+        85
+      ]
+    },
+    {
+      "id": "PER:congress-president",
+      "title": "Congress against the president, whoever it is",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The presidency",
+          "actors": [
+            "PER:presidency"
+          ]
+        },
+        {
+          "name": "The two chambers and their shifting majorities",
+          "actors": [
+            "PER:congress",
+            "PER:good-government",
+            "PER:obras"
+          ]
+        },
+        {
+          "name": "Youth collectives that march against both",
+          "actors": [
+            "PER:youth-collectives"
+          ]
+        }
+      ],
+      "about": "Nine presidents in ten years, and none elected in that time had finished a term when the ninth took office. The tool is a clause on \"moral incapacity\" that needs no crime, only votes; presidents have answered with threats of dissolution, and one with a coup announced on television that was over the same day. The current president has 22 senators, one more than she needs to survive a vote. That is what stability looks like in Lima: an arithmetic.",
+      "regions": [
+        "Lima",
+        "Arequipa"
+      ],
+      "since": 2016,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "Congress removed the president; his successor resigned after five days of protest",
+          "source": 1
+        },
+        {
+          "year": 2022,
+          "what": "A president tried to dissolve Congress, was abandoned by the army and arrested the same day",
+          "source": 1
+        },
+        {
+          "year": 2025,
+          "what": "Congress removed the president in October; five days later a demonstrator was shot dead in a march against her successor",
+          "source": 7
+        },
+        {
+          "year": 2026,
+          "what": "Congress removed the interim president in February, after four months, by 75 votes to 24",
+          "source": 1
+        }
+      ],
+      "triggers": [
+        "Defections that leave the president below 21 senators",
+        "Two cabinets censured, which allows her to dissolve the lower chamber",
+        "A corruption case with recordings",
+        "A flood response that ends in a scandal"
+      ],
+      "restraints": [
+        "A blocking third in the new Senate",
+        "A Senate that cannot be dissolved",
+        "Armed forces that refused the last attempt",
+        "Legislators who would have to face voters again"
+      ],
+      "settlement": "The clause on moral incapacity is defined by law, and with it what a president can be removed for.",
+      "rupture": "A cornered president closes a chamber beyond the rules, or a chamber swears in its own president, and the barracks are asked to choose.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.4
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.3,
+            "repress": 0.25
+          },
+          "because": "Presidents traded ministries for votes until one tried to close Congress by decree in 2022."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.55,
+            "campaign": 0.45
+          },
+          "high": {
+            "campaign": 0.65,
+            "split": 0.2,
+            "bargain": 0.15
+          },
+          "because": "Majorities formed for a day removed three presidents by vacancy and a fourth by censure, then dissolved again."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.55,
+            "protest": 0.35,
+            "split": 0.1
+          },
+          "high": {
+            "protest": 0.85,
+            "split": 0.12,
+            "fight": 0.03
+          },
+          "because": "Five days of marches made a president resign in 2020; in 2025 they clashed with the police in Lima, and in October 2026 they marched in peace."
+        }
+      ],
+      "sources": [
+        22,
+        1,
+        16,
+        21,
+        7,
+        74
+      ]
+    },
+    {
+      "id": "PER:vraem",
+      "title": "The last column of the Shining Path war, in the VRAEM",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "Armed forces, police and government",
+          "actors": [
+            "PER:armed-forces",
+            "PER:national-police",
+            "PER:presidency"
+          ]
+        },
+        {
+          "name": "Militarized Communist Party of Peru",
+          "actors": [
+            "PER:mpcp"
+          ]
+        }
+      ],
+      "about": "The war that killed about 69,000 people between 1980 and 2000 ended almost everywhere. In the valleys of the Apurímac, Ene and Mantaro a remnant of it lives from cocaine, with a few hundred members and a family at its head. It loses commanders, including one in 2026, and the coca area has shrunk three years running. In November eight servicemen died when their helicopter crashed on the way to fetch a patrol: in this valley the terrain is still the hardest enemy.",
+      "regions": [
+        "Ayacucho (Huanta, La Mar)",
+        "Junín (Satipo)",
+        "Cusco (La Convención)",
+        "Huancavelica"
+      ],
+      "local": true,
+      "since": 1980,
+      "rung": 3,
+      "trend": "easing",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "A reward of up to 5 million dollars for the leader, and the group named among the targets of the Shield of the Americas",
+          "source": 80
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2021,
+          "what": "Eighteen people were killed in San Miguel del Ene two weeks before the presidential run-off; the group was blamed",
+          "source": 8
+        },
+        {
+          "year": 2023,
+          "what": "Seven police officers were killed in February, and the group was blamed",
+          "source": 8
+        },
+        {
+          "year": 2026,
+          "what": "A commander of the group was killed in an operation at the start of August",
+          "source": 74
+        }
+      ],
+      "triggers": [
+        "An ambush before an election",
+        "Forced eradication of coca in the heart of the valley",
+        "A US strike or troops on Peruvian soil"
+      ],
+      "restraints": [
+        "A very small force without support in the cities",
+        "Village self-defence committees on the state’s side",
+        "A coca area that has shrunk three years running"
+      ],
+      "settlement": "The remaining leaders surrender or are arrested, and roads, titles and cacao buyers arrive before the next buyer of coca.",
+      "rupture": "The group becomes the armed wing of foreign traffickers and spreads along the river routes to Bolivia and Brazil.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.7,
+            "campaign": 0.2,
+            "bargain": 0.1
+          },
+          "high": {
+            "repress": 0.75,
+            "fight": 0.25
+          },
+          "because": "It has kept bases and patrols in the valley for two decades and hunts one commander after another."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.6,
+            "fight": 0.2,
+            "split": 0.2
+          },
+          "high": {
+            "fight": 0.65,
+            "arm": 0.25,
+            "split": 0.1
+          },
+          "because": "It lives quietly from tolls on the drug trade and strikes with ambushes when bases come closer."
+        }
+      ],
+      "sources": [
+        8,
+        9,
+        23,
+        73,
+        72,
+        5,
+        80
+      ]
+    },
+    {
+      "id": "PER:amazon",
+      "title": "Amazon self-government against dredges and loggers",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Wampís government, AIDESEP and allied communities",
+          "actors": [
+            "PER:gtanw",
+            "PER:aidesep"
+          ]
+        },
+        {
+          "name": "Owners and gunmen of the illegal dredges",
+          "actors": [
+            "PER:gold-bands"
+          ]
+        },
+        {
+          "name": "The national government",
+          "actors": [
+            "PER:presidency",
+            "PER:armed-forces"
+          ]
+        }
+      ],
+      "about": "More than 60 dredges work the Cenepa according to a Wampís spokesperson, bringing mercury and armed men. The communities patrol, the state declares emergencies by the sixty days, and both know who stays when the sixty days end. Behind it stands an older quarrel, open since the deaths of Bagua in 2009: whether the forest belongs to those who live there or to those who hold a paper from Lima. At least two environmental defenders were killed in 2025, and the Ministry of Justice counted at least 161 defenders and Indigenous people in dangerous situations that year.",
+      "regions": [
+        "Amazonas (Condorcanqui)",
+        "Loreto",
+        "Ucayali",
+        "Madre de Dios",
+        "San Martín"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2009,
+          "what": "Clashes near Bagua over decrees on Amazon land killed more than thirty police officers and Indigenous protesters; the decrees were repealed",
+          "source": 11
+        },
+        {
+          "year": 2026,
+          "what": "Four people were sentenced to up to 35 years for the murder of an Indigenous defender",
+          "source": 5
+        },
+        {
+          "year": 2026,
+          "what": "The government declared a 60-day emergency in El Cenepa and Río Santiago on 21 December",
+          "source": 32
+        }
+      ],
+      "triggers": [
+        "The murder of a Wampís or Awajún leader",
+        "A clash between a community patrol and dredge gunmen",
+        "Oil or mining rights granted without consultation"
+      ],
+      "restraints": [
+        "Courts that have begun to convict killers of defenders",
+        "Distance and rivers",
+        "Organisations that prefer lawsuits and patrols to weapons"
+      ],
+      "settlement": "The state recognises the territory and the patrols, titles the land and burns the dredges for longer than sixty days.",
+      "rupture": "Communities arm themselves against the dredges, a patrol is massacred, and the highway at Bagua is closed again.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.35,
+            "protest": 0.1
+          },
+          "high": {
+            "protest": 0.55,
+            "campaign": 0.3,
+            "arm": 0.1,
+            "fight": 0.05
+          },
+          "because": "They sue, patrol and talk; in 2009 they closed a highway for weeks and clashes followed."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.6,
+            "fight": 0.3,
+            "split": 0.1
+          },
+          "high": {
+            "fight": 0.65,
+            "arm": 0.3,
+            "split": 0.05
+          },
+          "because": "Dredge owners pay for armed protection, and defenders of the forest have been murdered."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.5,
+            "bargain": 0.3,
+            "repress": 0.2
+          },
+          "high": {
+            "repress": 0.65,
+            "bargain": 0.25,
+            "settle": 0.1
+          },
+          "because": "It answers with temporary emergencies and raids, and in 2009 with police force before it gave way."
+        }
+      ],
+      "sources": [
+        32,
+        33,
+        34,
+        13,
+        11
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "CHL",
+      "about": "The memory of the War of the Pacific and competition between ports. The sea border was settled by the court in The Hague in 2014, and both sides applied the ruling.",
+      "rung": 0,
+      "trend": "easing",
+      "source": 56
+    },
+    {
+      "iso3": "COL",
+      "about": "Santa Rosa, a river island on the Amazon opposite Leticia. Peru made it a district in July 2025 and the Colombian president of the time called it a usurpation of Colombian territory.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 76
+    },
+    {
+      "iso3": "BOL",
+      "about": "In 2023 the Peruvian government accused groups from Bolivia of feeding the protests in Puno, without showing proof. The two countries share Lake Titicaca and its trade.",
+      "rung": 0,
+      "trend": "easing",
+      "source": 6
+    },
+    {
+      "iso3": "ECU",
+      "about": "A border the two armies fought over for the last time in the Cenepa valley in 1995 and closed by the peace of 1998. The common worry now is the gangs and the gold that cross it.",
+      "rung": 0,
+      "trend": "steady",
+      "source": 75
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.9,
+    "coup": 1.2,
+    "autocracy": 1.25,
+    "growth": 1.0,
+    "because": "The insurgency is reduced to one valley, protest has no arms and no single leader, and the army refused to follow the last self-coup, so a civil war is a little less likely than in countries with a similar past. A coup from the palace or from Congress is more likely than elsewhere: one succeeded in 1992, one failed in 2022, and presidents fall every year or two. Courts have lost independence, the dismissed head of the statistics office spoke of pressure over the homicide figures, V-Dem sees the country turning autocratic, and the governing party descends from a government that closed Congress. Growth is average: record metal prices and a sound central bank against extortion, political turnover and El Niño."
+  },
+  "economy": {
+    "engines": [
+      "Copper, third producer in the world, with three quarters of exports going to China",
+      "Gold at record prices, legal and illegal",
+      "Fresh fruit from the irrigated desert coast",
+      "Camisea gas, half of the electricity",
+      "Anchovy fishmeal",
+      "A central bank whose governor has served since 2006"
+    ],
+    "weakSpots": [
+      "Seven workers in ten are informal",
+      "Extortion as a second tax on transport, shops and schools",
+      "Illegal mines supply about half of the gold exported, by one institute’s estimate",
+      "El Niño: inflation near 7% and more than a point of growth lost in 2026",
+      "Proven gas for about 13 years",
+      "Petroperú, rescued again and again",
+      "Close to nine tenths of the copper leaves the country unrefined"
+    ]
+  },
+  "threads": [
+    {
+      "id": "PER:metro-line-2",
+      "title": "Lima finishes Line 2 of its metro",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Line 2 Opened From Ate to the Port of Callao, and Lima Crossed Town Underground",
+      "aside": "The works had been planned to take five years, and some of the engineers at the opening had been in primary school when the contract was signed.",
+      "earliest": 2028,
+      "latest": 2036,
+      "chance": 0.85,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "The contract was signed in 2014 for five years of work. In October 2026 the line stood at 81%, its tunnel complete, five stations open, and the regulator said there was no valid calendar for the rest.",
+      "sources": [
+        61,
+        62,
+        63
+      ]
+    },
+    {
+      "id": "PER:registry-returns",
+      "title": "Congress reopens the registry of informal miners",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "Congress Revived the Miners’ Registry It Had Closed for Good",
+      "aside": "It was the final extension, as each of the others had been.",
+      "earliest": 2027,
+      "latest": 2035,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "A law of December 2026 closes the REINFO on the last day of the year and gives 31,000 miners twelve months. Fewer than 4% of those registered in 15 years became legal, and a senator already expects them back in the street in December 2027.",
+      "sources": [
+        31,
+        30,
+        12
+      ]
+    },
+    {
+      "id": "PER:tia-maria",
+      "title": "Tía María digs its first copper",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Tía María Shipped Its First Copper Under Police Guard",
+      "aside": "The company published the tonnage within the hour; the farmers of Islay asked for the water readings and were sent the tonnage again.",
+      "earliest": 2028,
+      "latest": 2033,
+      "chance": 0.8,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The mine in Islay province, Arequipa, is more than half built, with first copper announced for 2028. Four people died in the protests against it in 2015, when farmers feared for their water.",
+      "sources": [
+        47
+      ]
+    },
+    {
+      "id": "PER:petroperu",
+      "title": "Private operators take over the working parts of Petroperú",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Petroperú’s Refinery Went to Private Operators, and the State Kept the Name",
+      "aside": "The state also kept the title deeds and the anniversary parade; the debt took longer to find an owner.",
+      "earliest": 2027,
+      "latest": 2038,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "today": "The state oil company is under a government-led reorganisation until the end of 2027, with its assets to be split into blocks and a rescue of up to two billion dollars. Its unions call it a break-up; the agency in charge says the company keeps title to its strategic assets.",
+      "sources": [
+        52,
+        53
+      ]
+    },
+    {
+      "id": "PER:world-cup",
+      "title": "Peru goes back to the football World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Peru Qualified for the World Cup, and the Country Took the Day Off",
+      "aside": "The public holiday was decreed before midnight, a record for the drafting office that no flood had come close to.",
+      "earliest": 2029,
+      "latest": 2042,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "Peru has qualified for five World Cups, most recently in 2018. In November 2026 it stood 52nd in the FIFA ranking.",
+      "sources": [
+        64
+      ]
+    },
+    {
+      "id": "PER:juliaca-verdict",
+      "title": "A court convicts commanders for the deaths of Juliaca",
+      "kind": "society",
+      "tone": "good",
+      "headline": "A Court Convicted Senior Commanders for the Killings of Juliaca",
+      "aside": "The judgment ran to more than a thousand pages, and in the square the families read out the eighteen names.",
+      "earliest": 2029,
+      "latest": 2044,
+      "chance": 0.2,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup",
+        "war"
+      ],
+      "today": "Eighteen civilians and a police officer were killed in Juliaca on 9 January 2023. By September 2025 no one had been convicted for any of the 49 deaths of those months.",
+      "sources": [
+        39,
+        12
+      ]
+    },
+    {
+      "id": "PER:vraem-ends",
+      "title": "The last column of the VRAEM lays down its weapons",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The Last Shining Path Splinter Gave Itself Up in the VRAEM",
+      "aside": "The command set up to defeat it was dissolved six years later, once a commission had established that it had won.",
+      "earliest": 2029,
+      "latest": 2046,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "quits": [
+        "PER:mpcp"
+      ],
+      "today": "The Militarized Communist Party of Peru had about 300 members in 2022, lost a commander in 2026 and lives from a coca area that has fallen three years running.",
+      "sources": [
+        8,
+        74,
+        23,
+        80
+      ]
+    },
+    {
+      "id": "PER:another-removal",
+      "title": "Congress removes yet another president",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "Congress Removed the President After Breakfast and Swore In the Next Before Lunch",
+      "aside": "The palace had by then replaced the frame of the official portrait with one that opened on hinges.",
+      "earliest": 2032,
+      "latest": 2048,
+      "chance": 0.5,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "settlement"
+      ],
+      "today": "Nine presidents have held office since 2016. The constitution lets two thirds of Congress remove one for \"permanent moral incapacity\", which it does not define.",
+      "sources": [
+        22,
+        1
+      ]
+    },
+    {
+      "id": "PER:anchovy-treaty",
+      "title": "Peru and Chile share one quota for the anchovy",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Peru and Chile Signed One Quota for the Fish They Share",
+      "aside": "The anchovies had never taken notice of the maritime border, not even after the judges in The Hague drew it.",
+      "earliest": 2031,
+      "latest": 2058,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Scientists of both countries met in Valparaíso in December 2026 to build a single model of the anchovy stock of southern Peru and northern Chile. The Hague settled the sea border in 2014.",
+      "sources": [
+        68,
+        20
+      ]
+    },
+    {
+      "id": "PER:buses-without-graves",
+      "title": "A year without a murdered driver in Lima",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Lima’s Buses Ran for a Whole Year Without a Killing",
+      "aside": "The drivers’ unions marked the day by reading out the names from the years before, which took the morning.",
+      "earliest": 2033,
+      "latest": 2058,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Police counted 105 people killed in 171 attacks on transport in Lima from January to November 2026. Unions say about 90% of companies pay protection money.",
+      "sources": [
+        26,
+        23
+      ]
+    },
+    {
+      "id": "PER:new-constitution",
+      "title": "Peru replaces the constitution of 1993",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Peruvians Voted In a New Constitution and Retired the One Born of a Self-Coup",
+      "aside": "The assembly spent eleven days defining \"moral incapacity\" and then deleted it.",
+      "earliest": 2033,
+      "latest": 2062,
+      "chance": 0.22,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The runner-up of 2026, with 49.87% of the vote, stood for a referendum on a new constitution. The present one dates from 1993, the year after the self-coup.",
+      "sources": [
+        40,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "PER:wampis-law",
+      "title": "Congress recognises the self-government of the Wampís",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Congress Recognised the Wampís Government and Its Forest",
+      "aside": "Surveyors sent to mark the boundary found that the patrols had been walking it for decades and could show them the way back.",
+      "earliest": 2034,
+      "latest": 2064,
+      "chance": 0.2,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The Wampís Nation has its own autonomous government and patrols, without a law that recognises them as such. In December 2026 Lima put part of the area under emergency rule against illegal gold.",
+      "sources": [
+        34,
+        32
+      ]
+    },
+    {
+      "id": "PER:camisea-runs-low",
+      "title": "The Camisea gas runs low before a replacement is ready",
+      "kind": "energy",
+      "tone": "bad",
+      "headline": "Camisea Ran Short, and Lima Rationed Its Evenings",
+      "aside": "The pipeline to the south, promised at one election after another, was cancelled that spring for lack of gas.",
+      "earliest": 2038,
+      "latest": 2058,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "cheapPower"
+      ],
+      "today": "Camisea gives about 95% of the gas, and gas about half of the electricity. Proven reserves were worth some 13 years of use at the end of 2024. The ministry has asked for the southern pipeline project to be revived.",
+      "sources": [
+        50,
+        51
+      ]
+    },
+    {
+      "id": "PER:titicaca-low",
+      "title": "Lake Titicaca falls to a record low",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Titicaca Fell to Its Lowest Level on Record and Left the Ferries on the Mud",
+      "aside": "The two navies of the lake agreed on a joint plan for the first time, and it consisted of waiting for rain.",
+      "earliest": 2036,
+      "latest": 2068,
+      "chance": 0.5,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The level of the lake has tended to fall since 2000 with shorter rains and shrinking glaciers. A plan for the basin approved in December 2026 lists 49 measures to 2035.",
+      "sources": [
+        66,
+        67
+      ]
+    },
+    {
+      "id": "PER:chan-chan",
+      "title": "Rain brings down a palace of Chan Chan",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "El Niño Rains Brought Down the Walls of a Palace at Chan Chan",
+      "aside": "The adobe had outlasted the Chimú, the Incas and the viceroys, and it melted in a week and a half.",
+      "earliest": 2034,
+      "latest": 2068,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "The adobe city near Trujillo has been on the list of World Heritage in Danger since 1986. In December 2026 crews were finishing protective works ahead of an extraordinary El Niño.",
+      "sources": [
+        69,
+        70,
+        57
+      ]
+    },
+    {
+      "id": "PER:chancay-changes-hands",
+      "title": "The Chinese owner sells its majority in Chancay",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "COSCO Sold Control of the Port of Chancay",
+      "aside": "Lima, Beijing and Washington each announced a diplomatic victory, and the cranes went on unloading cars.",
+      "earliest": 2036,
+      "latest": 2068,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [],
+      "today": "COSCO owns 60% of the port, open since November 2024. The Constitutional Court must decide whether the state may supervise it, and Washington has warned Peru that it could lose sovereignty there.",
+      "sources": [
+        49,
+        17
+      ]
+    },
+    {
+      "id": "PER:three-handovers",
+      "title": "Three elected presidents in a row finish their terms",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "For the Third Time Running, an Elected President Handed the Sash to Another",
+      "aside": "Political scientists asked for more time, since every model they had built for Peru required a crisis.",
+      "earliest": 2041,
+      "latest": 2066,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup",
+        "war"
+      ],
+      "today": "Between 2016 and July 2026 no elected president of Peru finished a term; only two caretakers left on schedule.",
+      "sources": [
+        22,
+        1
+      ]
+    },
+    {
+      "id": "PER:oath-in-quechua",
+      "title": "A president takes the oath in Quechua",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The President Took the Oath in Quechua First and in Spanish Second",
+      "aside": "The official transcript came out in Spanish that evening and in Quechua eleven weeks later.",
+      "earliest": 2036,
+      "latest": 2075,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Quechua is an official language where it predominates and was the first language of 3.7 million people in 2017. Eleven of the 18 presidents elected between 1919 and 2021 came from Lima.",
+      "sources": [
+        54,
+        6
+      ]
+    },
+    {
+      "id": "PER:search-closes",
+      "title": "The search for the missing of 1980–2000 closes its register",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The State Closed Its Search for the Missing of the Internal War",
+      "aside": "The register had by then outlived nearly everyone who had first asked for it.",
+      "earliest": 2055,
+      "latest": 2085,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In December 2026 eight families in Huánuco received the remains of relatives killed in 1988 and 1989. The truth commission estimated 69,280 dead between 1980 and 2000.",
+      "sources": [
+        71,
+        72
+      ]
+    },
+    {
+      "id": "PER:ranges-without-ice",
+      "title": "Half of the glaciated ranges lose their ice",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Ten of the Twenty White Ranges of Peru Were Declared Free of Ice",
+      "aside": "The institute for glaciers and mountain ecosystems moved most of its staff to the second half of its name.",
+      "earliest": 2055,
+      "latest": 2088,
+      "chance": 0.55,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Peru counted 4,518 glaciers in 2026 and has lost 59% of its glacier area in 62 years. Of its 20 ranges with ice, 12 are in critical condition and one is stable.",
+      "sources": [
+        59,
+        60
+      ]
+    },
+    {
+      "id": "PER:anchovy-ban",
+      "title": "The anchovy fishery closes for three years",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Warm Water Emptied the Nets, and Peru Closed the Anchovy Fishery for Three Years",
+      "aside": "The pelicans left Callao in the first month; the fishmeal lobbyists held out until the third winter.",
+      "earliest": 2050,
+      "latest": 2088,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The cold Humboldt Current feeds the anchovy behind 1.9 billion dollars of fishmeal exports in 2025. Each strong El Niño, like that of 2026, drives the fish away from the coast.",
+      "sources": [
+        48,
+        45,
+        68
+      ]
+    },
+    {
+      "id": "PER:sea-water-lima",
+      "title": "Lima drinks more sea than river",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Lima Drew More of Its Water From the Pacific Than From the Rímac",
+      "aside": "For the first time since its foundation the city was at peace with its river, largely by ignoring it.",
+      "earliest": 2064,
+      "latest": 2095,
+      "chance": 0.25,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Ten million people live in a desert capital with 5 to 10 millimetres of rain a year, below glaciers that are shrinking. The state is looking for investors in desalination plants.",
+      "sources": [
+        54,
+        57,
+        59,
+        58
+      ]
+    },
+    {
+      "id": "PER:la-pampa-forest",
+      "title": "Forest closes over the gold pits of La Pampa",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Forest Covered the Old Gold Pits of La Pampa Again",
+      "aside": "It was not the forest that had stood there, as the botanists said at the ceremony, but it had begun to behave like one.",
+      "earliest": 2068,
+      "latest": 2098,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Illegal gold mining has stripped and polluted parts of Madre de Dios, where a police officer died in October 2026 in a clash at La Pampa with a group tied to illegal mining. From 2031 the law bans mercury.",
+      "sources": [
+        36,
+        28,
+        30
+      ]
+    },
+    {
+      "id": "PER:two-thirds-outside",
+      "title": "Lima falls below a third of the economy",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Two Thirds of Peru’s Wealth Was Made Outside Lima for the First Time",
+      "aside": "The announcement was made in Lima.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Lima and Callao produced 42.4% of national output in 2024. The next region, Arequipa, produced 5.4%.",
+      "sources": [
+        55
+      ]
+    },
+    {
+      "id": "PER:huascar",
+      "title": "The Huáscar sails into Callao",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The Huáscar Sailed Into Callao, Escorted by Two Navies",
+      "aside": "The plaque on the quay took four years to negotiate and said that the ship was a ship.",
+      "earliest": 2068,
+      "latest": 2100,
+      "chance": 0.05,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "The ironclad of Admiral Grau, captured in 1879, is a museum ship of the Chilean Navy, restored as a shrine to the glory of both navies and held in high regard in both countries.",
+      "sources": [
+        65,
+        56
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 Peruvian general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Peruvian_general_election&oldid=1385611832",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "Peruvian political crisis (2016–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Peruvian_political_crisis_(2016%E2%80%93present)&oldid=1391952976",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Keiko Fujimori",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Keiko_Fujimori&oldid=1392739772",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Popular Force",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Popular_Force&oldid=1389165016",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Together for Peru",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Together_for_Peru&oldid=1389030299",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "2026 in Peru",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_in_Peru&oldid=1392218751",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Peruvian protests (2022–2023)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Peruvian_protests_(2022%E2%80%932023)&oldid=1386201536",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "2025 Peruvian protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025_Peruvian_protests&oldid=1379420475",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Militarized Communist Party of Peru",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Militarized_Communist_Party_of_Peru&oldid=1383131421",
+      "date": "2026-11-01"
+    },
+    {
+      "title": "Shining Path",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shining_Path&oldid=1392876651",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Rondas campesinas",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rondas_campesinas&oldid=1360683363",
+      "date": "2026-06-23"
+    },
+    {
+      "title": "2009 Peruvian political crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2009_Peruvian_political_crisis&oldid=1382688368",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "World Report 2026: Peru",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2026/country-chapters/peru",
+      "date": "2026-01-12"
+    },
+    {
+      "title": "Human rights in Peru",
+      "publisher": "Amnesty International",
+      "url": "https://www.amnesty.org/en/location/americas/south-america/peru/report-peru/",
+      "date": null
+    },
+    {
+      "title": "Reporte de Conflictos Sociales n.º 270, agosto 2026",
+      "publisher": "Defensoría del Pueblo",
+      "url": "https://www.defensoria.gob.pe/wp-content/uploads/2026/09/Reporte-de-conflictos-sociales-n-270.pdf",
+      "date": "2026-09"
+    },
+    {
+      "title": "Fujimori’s Early Victories Mask Growing Challenges",
+      "publisher": "Americas Quarterly",
+      "url": "https://www.americasquarterly.org/article/fujimoris-early-victories-mask-growing-challenges/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Keiko Fujimori’s Defining Choice in Peru",
+      "publisher": "Americas Quarterly",
+      "url": "https://www.americasquarterly.org/article/keiko-fujimoris-defining-choice-in-peru/",
+      "date": "2026-06-15"
+    },
+    {
+      "title": "Peru’s Chancay Conundrum",
+      "publisher": "Americas Quarterly",
+      "url": "https://www.americasquarterly.org/article/perus-chancay-conundrum/",
+      "date": "2026-10-21"
+    },
+    {
+      "title": "Pulpos",
+      "publisher": "InSight Crime",
+      "url": "https://insightcrime.org/peru-organized-crime-news/pulpos-criminal-profile/",
+      "date": "2025-11-06"
+    },
+    {
+      "title": "Arrest of Jhonsson Pulpo Unlikely to Slow Peru’s Extortion Crisis",
+      "publisher": "InSight Crime",
+      "url": "https://insightcrime.org/news/arrest-jhonsson-pulpo-unlikely-slow-peru-extortion-crisis/",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "Maritime Dispute (Peru v. Chile)",
+      "publisher": "International Court of Justice",
+      "url": "https://www.icj-cij.org/case/137",
+      "date": "2014-01-27"
+    },
+    {
+      "title": "Peru Politics Explained, Who Holds Power in 2026",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-politics-key-players-2026/",
+      "date": "2026-10-06"
+    },
+    {
+      "title": "Peru Political Instability: 9 Presidents Since 2016",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-political-instability-explained-2026/",
+      "date": "2026-09-28"
+    },
+    {
+      "title": "Peru Security and Crime Explained",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-security-crime-explained-2026/",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Peru Launches Military-Police Crime Command",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-launches-military-police-crime-command/",
+      "date": "2026-10-07"
+    },
+    {
+      "title": "Peru Plans Terrorist Label for Crime Gangs",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-fujimori-terrorist-label-criminal-gangs-2026/",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Lima Transport Attacks Kill 105 This Year",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/lima-transport-attacks-kill-105-police-count-december-2026/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Peru Gold Mine Guards Hurt in Second Attack",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-gold-mine-guards-hurt-second-attack-pataz-2026/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Peru Police Clash With Gunmen in Gold Region",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-madre-de-dios-inambari-shootout-police-two-dead-2026/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Peru Woman Dies Amid Miners’ Road Blockade",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-woman-dies-at-quiruvilca-mining-strike-blockade/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Peru Doubts 31,000 Miners Can Legalise",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-reinfo-ley-mape-31000-miners-formalise-doubts/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Ley MAPE es un marco normativo moderno y permanente con reglas claras hacia la formalidad",
+      "publisher": "Ministerio de Energía y Minas",
+      "url": "https://www.gob.pe/institucion/minem/noticias/1490247-ministro-guillermo-shinno-ley-mape-es-un-marco-normativo-moderno-y-permanente-con-reglas-claras-hacia-la-formalidad",
+      "date": "2026-12"
+    },
+    {
+      "title": "Peru Declares Amazon Gold Mining Emergency",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-condorcanqui-state-of-emergency-illegal-gold-mining-2026/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Peru Illegal Mining Dredges: 60 Found on Amazon Rivers",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-illegal-gold-mining-dredges-awajun-wampis-2026/",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Gobierno Territorial Autónomo de la Nación Wampís",
+      "publisher": "GTANW",
+      "url": "https://nacionwampis.com/",
+      "date": null
+    },
+    {
+      "title": "Organización nacional indígena de la Amazonía peruana",
+      "publisher": "AIDESEP",
+      "url": "https://aidesep.org.pe/",
+      "date": null
+    },
+    {
+      "title": "Illegal mining in Peru",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Illegal_mining_in_Peru&oldid=1325634282",
+      "date": "2025-12-04"
+    },
+    {
+      "title": "Peru and US Step Up Fight on Illegal Mining",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-us-illegal-mining-fight-2026/",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Peru Geopolitics Explained 2026",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-geopolitics-explained-2026/",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "Juliaca Families Ask Fujimori to Face Them",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/juliaca-families-fujimori-face-them-peru/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Peru Court Delays Runner-Up Sánchez’s Trial",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-opposition-leader-goes-on-trial-today/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Peru Senator Seeks Probe of Tapes on 49,641-Vote Runoff",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-senator-demands-probe-cerimedo-audios/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Peru Elects 10 Regional Governors Outright",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-elects-10-regional-governors-outright/",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Amazon Region Governor Race Flips in Peru",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-regional-runoffs-leave-four-races-close/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Peru Ombudsman Backs Lima Ex-Mayor’s Comeback",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-ombudsman-backs-lima-ex-mayors-comeback/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Peru Cuts Growth Forecast to 3% on El Niño",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-central-bank-cuts-growth-forecast-3-percent-el-nino-2026/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Exportaciones mineras suman US$ 58,134 millones",
+      "publisher": "Ministerio de Energía y Minas",
+      "url": "https://www.gob.pe/institucion/minem/noticias/1485048-minem-exportaciones-mineras-suman-us-58-134-millones-por-desempeno-de-metales-clave-como-cobre-plata-y-oro",
+      "date": "2026-12"
+    },
+    {
+      "title": "Southern Copper Eyes 900,000 Tonnes in Peru",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/southern-copper-peru-900000-tonnes-copper-plan/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Peru Natural Resources Explained 2026",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-natural-resources-explained-2026/",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Foreign Powers and Investors in Peru 2026",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-foreign-players-2026/",
+      "date": "2026-10-07"
+    },
+    {
+      "title": "Peru Energy Explained, From Camisea Gas to Oil",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-energy-camisea-gas-explained-2026/",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "Gasoducto SITGAS y adenda para masificación en 7 regiones son proyectos prioritarios",
+      "publisher": "Ministerio de Energía y Minas",
+      "url": "https://www.gob.pe/institucion/minem/noticias/1480654-ministro-shinno-gasoducto-sitgas-y-adenda-para-masificacion-en-7-regiones-son-proyectos-prioritarios-para-el-gobierno",
+      "date": "2026-11"
+    },
+    {
+      "title": "Peru Extends State Oil Firm’s Rescue a Year",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-petroperu-reorganisation-extended-2027/",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Petroperú Concludes Up to US$2B Funding Deal",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/petroperu-signs-us2-billion-funding-deal-peru/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Peru Demographics, Falling Fertility, Lima and Ethnic Groups",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-population-ethnic-groups-explained-2026/",
+      "date": "2026-10-07"
+    },
+    {
+      "title": "Departments of Peru Explained, Regions, Provinces and Money",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-regions-provinces-explained-2026/",
+      "date": "2026-11-08"
+    },
+    {
+      "title": "Peru Neighbours Explained, the Andean Power Balance",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-in-andes-explained-2026/",
+      "date": "2026-10-02"
+    },
+    {
+      "title": "Lima Flood Study Finds 1.1 Million at Risk",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/lima-flood-study-finds-1-1-million-at-risk-el-nino/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "PROINVERSIÓN busca atraer inversión europea para desarrollar energía y agua",
+      "publisher": "ProInversión",
+      "url": "https://www.gob.pe/institucion/proinversion/noticias/1481860-proinversion-busca-atraer-inversion-europea-para-desarrollar-energia-y-agua-por-mas-de-us-11-mil-millones",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "INAIGEM presenta el Inventario Nacional de Glaciares",
+      "publisher": "INAIGEM",
+      "url": "https://www.gob.pe/institucion/inaigem/noticias/1489740-inaigem-conmemora-12-anos-de-investigacion-cientifica-presentando-el-inventario-nacional-de-glaciares",
+      "date": "2026-12"
+    },
+    {
+      "title": "INAIGEM presenta nuevo inventario de glaciares para orientar la gestión del agua",
+      "publisher": "Ministerio del Ambiente",
+      "url": "https://www.gob.pe/institucion/minam/noticias/1487086-minam-inaigem-presenta-nuevo-inventario-de-glaciares-para-orientar-la-gestion-del-agua-y-la-prevencion-de-desastres",
+      "date": "2026-12"
+    },
+    {
+      "title": "Línea 2 del Metro alcanza 81 % de avance físico a octubre",
+      "publisher": "Ositrán",
+      "url": "https://www.gob.pe/institucion/ositran/noticias/1460934-ositran-linea-2-del-metro-alcanza-81-de-avance-fisico-a-octubre",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Ositrán destaca necesidad de contar con un cronograma actualizado para culminación de la Línea 2 del metro",
+      "publisher": "Ositrán",
+      "url": "https://www.gob.pe/institucion/ositran/noticias/1441961-ositran-destaca-necesidad-de-contar-con-un-cronograma-actualizado-para-culminacion-de-la-linea-2-del-metro",
+      "date": "2026-09-10"
+    },
+    {
+      "title": "Lima and Callao Metro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lima_and_Callao_Metro&oldid=1386358912",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Peru national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Peru_national_football_team&oldid=1392787688",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Huáscar (ironclad)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hu%C3%A1scar_(ironclad)&oldid=1386071609",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Lake Titicaca",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lake_Titicaca&oldid=1392206439",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "ANA aprueba el Plan de Gestión de Recursos Hídricos de la Cuenca Titicaca",
+      "publisher": "Autoridad Nacional del Agua",
+      "url": "https://www.gob.pe/institucion/ana/noticias/1491008-puno-ana-aprueba-el-plan-de-gestion-de-recursos-hidricos-de-la-cuenca-titicaca-con-49-medidas-para-mejorar-el-acceso-al-agua",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Perú y Chile avanzan en un modelo conjunto para evaluar el stock compartido de anchoveta",
+      "publisher": "IMARPE",
+      "url": "https://www.gob.pe/institucion/imarpe/noticias/1488140-peru-y-chile-avanzan-en-la-implementacion-de-un-modelo-conjunto-para-evaluar-el-stock-compartido-de-anchoveta",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Chan Chan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chan_Chan&oldid=1392557263",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "80 % de avance en trabajos de prevención y protección de Chan Chan ante el FEN 2026-2027",
+      "publisher": "Ministerio de Cultura",
+      "url": "https://www.gob.pe/institucion/cultura/noticias/1484396-ministerio-de-cultura-registra-80-de-avance-en-trabajos-de-prevencion-y-proteccion-de-chan-chan-ante-el-fen-2026-2027",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Restitución de ocho víctimas del terrorismo en Huánuco",
+      "publisher": "Ministerio de Justicia y Derechos Humanos",
+      "url": "https://www.gob.pe/institucion/minjus/noticias/1485161-minjusdh-acompano-en-huanuco-la-restitucion-de-ocho-victimas-del-terrorismo-y-apoyo-a-sus-familias-para-brindarles-una-sepultura-digna",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Peru History Explained, From Origins to 2026",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-history-explained-2026/",
+      "date": "2026-10-08"
+    },
+    {
+      "title": "Perú rinde honores póstumos a miembros de las Fuerzas Armadas fallecidos en el VRAEM",
+      "publisher": "Ministerio de Defensa",
+      "url": "https://www.gob.pe/institucion/mindef/noticias/1482384-peru-rinde-honores-postumos-a-miembros-de-las-fuerzas-armadas-fallecidos-en-el-vraem",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Gobierno de Keiko Fujimori",
+      "publisher": "Wikipedia (es)",
+      "url": "https://es.wikipedia.org/w/index.php?title=Gobierno_de_Keiko_Fujimori&oldid=176813773",
+      "date": "2026-12"
+    },
+    {
+      "title": "Cenepa War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cenepa_War&oldid=1392244722",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Santa Rosa Island (Amazon River)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Santa_Rosa_Island_(Amazon_River)&oldid=1380322556",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Peru’s Illegal Gold Set to Outsell Legal Gold",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-illegal-gold-exports-overtake-legal-2026/",
+      "date": "2026-09-18"
+    },
+    {
+      "title": "Lima and Callao State of Emergency Extended",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/lima-callao-state-of-emergency-extended-december-2026/",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "Eduardo Quispe Set to Govern Puno",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/eduardo-quispe-puno-governor-runoff-winner-peru/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Peru Jails Man for 15 Years for Aiding Shining Path",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/peru-shining-path-supporter-15-years-2026/",
+      "date": "2026-10-06"
+    },
+    {
+      "title": "Popular Renewal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Popular_Renewal&oldid=1389030742",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Ahora Nación",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ahora_Naci%C3%B3n&oldid=1389040836",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Partido del Buen Gobierno",
+      "publisher": "Wikipedia (es)",
+      "url": "https://es.wikipedia.org/w/index.php?title=Partido_del_Buen_Gobierno&oldid=176651344",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Partido Cívico Obras",
+      "publisher": "Wikipedia (es)",
+      "url": "https://es.wikipedia.org/w/index.php?title=Partido_C%C3%ADvico_Obras&oldid=176413741",
+      "date": "2026-11-22"
+    },
+    {
+      "title": "Julio Velarde",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Julio_Velarde&oldid=1378361310",
+      "date": "2026-10-04"
+    },
+    {
+      "title": "National Police of Peru",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Police_of_Peru&oldid=1387538949",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Constitutional Court of Peru",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Constitutional_Court_of_Peru&oldid=1373444052",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Confederación General de Trabajadores del Perú",
+      "publisher": "Wikipedia (es)",
+      "url": "https://es.wikipedia.org/w/index.php?title=Confederaci%C3%B3n_General_de_Trabajadores_del_Per%C3%BA&oldid=175044993",
+      "date": "2026-08-26"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Presidency: approval “between 28% and 33%” was wrong; four polls of early December give 32% to 41%.",
+      "Pataz and Madre de Dios: the attack on the mine is now given as the owner’s account, and Los Huahuis as the name a taxi owner gave. The police named no gang and did not tie the shootout to mining; it no longer supports the playbook or the La Pampa thread, which now cite the officer killed at La Pampa in October.",
+      "Lima and the south: the file said Congress removed the president chosen in 2021 and left out that he had tried to dissolve it hours before; added.",
+      "Wampís government: its statement on a “violent invasion” dates from May 2026, not December.",
+      "Amazon: the 161 people “at risk” are a count by the Ministry of Justice of people in dangerous situations, quoted by Amnesty, not Amnesty’s own; the two defenders killed in 2025 added.",
+      "Los Pulpos: the alleged new leader was arrested in Santiago on 16 December 2026.",
+      "Gold: the 2024 estimate replaced by the one for the first half of 2026 (54% of the volume exported). A census of small mining due in 2027 removed, no cited page has it.",
+      "Homicides: the government’s claim of a fall now stands beside the official November figure, the highest daily rate of the year.",
+      "Popular Renewal: the April statement on the vote came from EU observers, not the OAS; aims taken from its programme; its victory in Callao and the case at the Constitutional Court added.",
+      "Ahora Nación and Together for Peru: the December run-off for governor of Puno added. OBRAS: aims taken from its campaign.",
+      "National Police: “keep its officers out of court” was its critics’ wording; replaced. The commander’s resignation in September added.",
+      "Peasant rounds and CGTP: aims on mines and a new constitution removed, not in the cited pages.",
+      "Added the youth collectives of the 2025 and 2026 marches, as a third side of Congress against the president, and the attack on the Oxapampa police station of December 2026.",
+      "Founding years filled for six parties and institutions and the CGTP; a source for the central bank governor in office since 2006 and for the US reward.",
+      "Congress is the first with two chambers elected since 1990; Lima has ten million people, not eleven; close to nine tenths of the copper leaves unrefined, not nearly all.",
+      "Chances lowered: another removal 0.60 to 0.50, end of the VRAEM column 0.50 to 0.40, anchovy quota with Chile 0.40 to 0.30, World Cup 0.80 to 0.75, buses without a killing 0.40 to 0.35, sea water for Lima 0.30 to 0.25, the Huáscar 0.07 to 0.05.",
+      "Aside on the anchovy ban rewritten; the headline on the constitution no longer carries the family name of the president in office."
+    ],
+    "unconfirmed": [
+      "Web search was not available for this check (its shared limit was reached). Events of 2026 were followed through the cited pages, pages they link to and Wikipedia, so something may be missing.",
+      "More than thirty sources are The Rio Times, which says an automated AI newsroom writes its articles. The late-2026 figures that rest on it alone: 105 killed on Lima transport, the 60-day emergency in Condorcanqui, the Puno run-off.",
+      "The recordings about the 2026 count are not authenticated. The 60 dredges on the Cenepa are one spokesperson’s estimate, and “nine in ten pay” is the transport unions’.",
+      "The deaths of 2022 and 2023 are 49 civilians for Human Rights Watch and at least 60 people on Wikipedia, which counts more than those killed by the security forces. That nobody was convicted is known up to September 2025.",
+      "The winners of the December run-offs come from full counts; the proclamation in Puno was not found.",
+      "The murder of Susy Aponte, candidate for the regional government of Áncash, on 19 September 2026 is left out: the page read gives no motive.",
+      "Not listed as actors, for want of room: Alliance for Progress and Somos Perú, which lead ten of the 15 regional run-offs; the ethnocacerist reservists of Antauro Humala; the Catholic bishops.",
+      "Weights, arms, shares of the divides, tilt, playbooks and the chances of the threads are judgements.",
+      "The checker’s link test opens every page at once and some 40 timed out. Opened three at a time on 23 December 2026, all 89 answered."
+    ]
+  }
+}

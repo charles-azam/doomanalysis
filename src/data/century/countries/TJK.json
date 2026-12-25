@@ -1,0 +1,2163 @@
+{
+ "iso3": "TJK",
+ "name": "Tajikistan",
+ "asOf": "2026-12-23",
+ "summary": "Tajikistan has 10.8 million people, one family in charge and money sent home by workers in Russia worth about half of its GDP. The economy grew 8.2 percent in the first half of 2026, while the energy ministry asked people to heat with coal and firewood. The world’s tallest dam is meant to fix that by 2033. A presidential election is due in 2027 and the eldest son is waiting. The quarrels are about that handover, about the Pamirs since the shootings of 2022, about who crosses the Afghan river, and about a war of the 1990s that is told from one side only.",
+ "government": {
+  "system": "Presidential republic in which one family holds the main offices. Five parties sit in a lower house of 63, all of them loyal to the president, who is elected for seven years. The last parliamentary election was in March 2025, the next presidential one is due in 2027.",
+  "since": 1994,
+  "lastElection": 2020,
+  "nextElection": 2027,
+  "everyYears": 7,
+  "rules": "TJK:pdpt"
+ },
+ "blocs": [
+  {
+   "actor": "TJK:pdpt",
+   "share": 0.778,
+   "year": 2025,
+   "source": 0
+  },
+  {
+   "actor": "TJK:loyal",
+   "share": 0.222,
+   "year": 2025,
+   "source": 0
+  }
+ ],
+ "actors": [
+  {
+   "id": "TJK:presidency",
+   "name": "Presidency and its Executive Office",
+   "short": "Presidency",
+   "kind": "institution",
+   "base": "The president, his advisers and relatives in office, and the governors and judges he names",
+   "aim": "Keep every appointment in one house, finish the Roghun dam and pass the office on without a contest",
+   "status": "Emomali Rahmon has ruled since the civil war and has been president since 1994. Official results gave him 92 percent in 2020; the term runs to 2027. As “Leader of the Nation” he is exempt from term limits and prosecution. One of his daughters runs the Executive Office.",
+   "since": 1994,
+   "weight": 9.5,
+   "arms": 0,
+   "size": {
+    "value": 3853987,
+    "unit": "votes for the president (92.08%)",
+    "year": 2020,
+    "source": 1
+   },
+   "sources": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "TJK:cityhall",
+   "name": "Chair of the National Assembly and Dushanbe City Hall",
+   "short": "Senate chair and City Hall",
+   "kind": "institution",
+   "base": "The upper house and the capital, two offices held by the same man",
+   "aim": "Be ready to govern, and be seen as ready by governors, generals and neighbours",
+   "status": "Rustam Emomali, the president’s eldest son, has been mayor since 2017 and chair of the upper house since 2020. The constitution makes the chair acting president if the post falls vacant. Reports say the wider family does not agree on him.",
+   "since": 2017,
+   "weight": 7,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "TJK:pdpt",
+   "name": "People’s Democratic Party of Tajikistan",
+   "short": "People’s Democratic Party",
+   "kind": "party",
+   "base": "Officials in every district; membership is expected of senior and middle-rank civil servants",
+   "aim": "Give the presidency a parliament, a list of candidates and a congress when one is needed",
+   "status": "It took 49 of the 63 seats in March 2025, in the first election since the civil war without independent observers.",
+   "since": 1994,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 49,
+    "unit": "seats of 63 in the lower house",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    0,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "TJK:loyal",
+   "name": "Agrarian Party and the three smaller loyal parties",
+   "short": "Loyal small parties",
+   "kind": "party",
+   "base": "Officials and professionals who hold the seats left by the ruling party",
+   "aim": "Keep a seat at the table by supporting the president on every vote that matters",
+   "status": "The Agrarian Party has seven seats, the Party of Economic Reforms five, the Socialists and the Democrats one each. A former Democratic leader was sentenced to 27 years for treason in 2025.",
+   "since": 2005,
+   "weight": 1,
+   "arms": 0,
+   "size": {
+    "value": 14,
+    "unit": "seats of 63 in the lower house",
+    "year": 2025,
+    "source": 0
+   },
+   "sources": [
+    0,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "TJK:gknb",
+   "name": "State Committee for National Security (GKNB) and its Border Troops",
+   "short": "Security Committee",
+   "kind": "institution",
+   "base": "The heir of the Soviet KGB, with the posts along the Afghan and Chinese borders under it",
+   "aim": "Watch opponents at home and abroad, hold the Panj and stay indispensable in any handover",
+   "status": "It holds opposition figures sent back from Europe, searched the homes of Afghan refugees in 2025 and is receiving nine border facilities paid for by China.",
+   "since": 1991,
+   "weight": 7,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "TJK:interior",
+   "name": "Interior Ministry and Internal Troops",
+   "short": "Police and Internal Troops",
+   "kind": "institution",
+   "base": "Police, special units and troops with a structure like the army’s",
+   "aim": "Keep streets, mosques and markets quiet",
+   "status": "In 2022 it dispersed the crowds in Khorog, with troops sent from the capital. Men with beards still report being detained and shaved; the police did not answer the claim.",
+   "since": 1991,
+   "weight": 5.5,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "TJK:army",
+   "name": "Armed Forces of Tajikistan",
+   "short": "Army",
+   "kind": "army",
+   "base": "Conscripts from every province, trained and equipped with Russian, Chinese and American help",
+   "aim": "Guard the borders, and avoid being drawn into politics again",
+   "status": "About 9,500 active troops. A deputy defence minister was accused of a revolt in 2015 and killed. The army fought Kyrgyz forces in 2021 and 2022.",
+   "since": 1993,
+   "weight": 4,
+   "arms": 3.5,
+   "size": {
+    "value": 9500,
+    "unit": "active troops",
+    "year": 2026,
+    "source": 13
+   },
+   "sources": [
+    13,
+    6,
+    16,
+    17,
+    3
+   ]
+  },
+  {
+   "id": "TJK:islamiccenter",
+   "name": "Islamic Center and the state Committee on Religion",
+   "short": "State religious bodies",
+   "kind": "religious body",
+   "base": "Imams who are certified, paid and dressed by the state, and the officials who approve their sermons",
+   "aim": "One Hanafi Islam, under the government and in national dress",
+   "status": "They set the topics of Friday sermons and supervise mosques and religious schools. A law of 2024 bans clothing “alien to national culture”, and officials do not agree on what it covers.",
+   "since": null,
+   "weight": 3.5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    3,
+    14,
+    18
+   ]
+  },
+  {
+   "id": "TJK:irt",
+   "name": "Islamic Renaissance of Tajikistan (formerly the Islamic Renaissance Party)",
+   "short": "Islamic Renaissance",
+   "kind": "party",
+   "base": "Observant voters of the Rasht and Vakhsh valleys and exiles in Europe",
+   "aim": "Return to legal politics as a peaceful Islamic party",
+   "status": "Legal from the peace of 1997 until 2015, then banned as terrorist, which it denies. It dropped the word “Party” in August 2026 and in September, in Vilnius, elected Islomiddin Saidov after 20 years under Muhiddin Kabiri.",
+   "since": 1990,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 40000,
+    "unit": "registered members before the ban",
+    "year": 2015,
+    "source": 6
+   },
+   "sources": [
+    6,
+    16,
+    3
+   ]
+  },
+  {
+   "id": "TJK:group24",
+   "name": "Group 24 and the secular exile movements",
+   "short": "Group 24",
+   "kind": "movement",
+   "base": "Young migrants and activists in Russia, Türkiye and the European Union",
+   "aim": "End one-family rule through protests abroad and social media",
+   "status": "Banned; its founder was murdered in 2015. A member of the allied Reforms and Development movement, deported from Germany in June 2026, was given 17 years in September.",
+   "since": 2012,
+   "weight": 1,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    19,
+    9
+   ]
+  },
+  {
+   "id": "TJK:pamiri",
+   "name": "Commission 44 and the Pamiri networks abroad",
+   "short": "Pamiri civic networks",
+   "kind": "movement",
+   "base": "Lawyers, journalists and elders from Khorog, most of them now in prison or in exile",
+   "aim": "The release of the prisoners, an inquiry into the dead of 2021 and 2022 and an autonomy that means something",
+   "status": "The commission was formed to investigate the killings of November 2021; its members were arrested the next May. Five Pamiri prisoners died in custody in the first half of 2025, some without medical care by the account of rights groups.",
+   "since": 2021,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    12,
+    7,
+    10,
+    15
+   ]
+  },
+  {
+   "id": "TJK:akdn",
+   "name": "Ismaili councils and the Aga Khan Development Network",
+   "short": "Aga Khan institutions",
+   "kind": "religious body",
+   "base": "The Ismaili community of the Pamirs, and the clinics, schools and loans that kept it going after 1991",
+   "aim": "Keep teaching, healing and praying, and stay out of politics",
+   "status": "Most of its facilities in the Pamirs have been closed or taken over by the state, and prayer meetings in homes are banned. In February 2025 the power was cut at the Dushanbe centre during the mourning for the Aga Khan.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    15,
+    7,
+    20
+   ]
+  },
+  {
+   "id": "TJK:rasht",
+   "name": "Networks of former opposition commanders in the Rasht Valley",
+   "short": "Rasht ex-commanders",
+   "kind": "community organisation",
+   "base": "Families and former fighters of the side that signed the peace of 1997 and then lost its posts",
+   "aim": "Jobs, land and a way back into public office, and no visit from the special police",
+   "status": "No organised force is known today. The last campaign was in 2010: an ambush killed at least 25 soldiers, and about 30 more died weeks later, in a helicopter crash or a second ambush, as accounts differ. The peace had promised the opposition 30 percent of government posts.",
+   "since": 1992,
+   "weight": 1.5,
+   "arms": 0.5,
+   "size": null,
+   "sources": [
+    21,
+    3,
+    6,
+    61
+   ]
+  },
+  {
+   "id": "TJK:ansarullah",
+   "name": "Jamaat Ansarullah",
+   "short": "Jamaat Ansarullah",
+   "kind": "armed group",
+   "base": "Tajik militants based in northern Afghanistan; the founders had refused the peace of 1997",
+   "aim": "Overthrow the government in Dushanbe and replace it with an Islamic one",
+   "status": "United Nations experts say it has taken part in attacks in Gorno-Badakhshan since 2025, and that the Taliban use its men as border guards and have given them Afghan papers. Kabul denies that it shelters such groups.",
+   "since": 2006,
+   "weight": 1.5,
+   "arms": 1.5,
+   "size": null,
+   "sources": [
+    22,
+    7,
+    23,
+    63
+   ]
+  },
+  {
+   "id": "TJK:iskp",
+   "name": "Islamic State – Khorasan Province, Tajik-language network",
+   "short": "Islamic State Khorasan",
+   "kind": "armed group",
+   "base": "Cells and recruiters who address Tajik speakers online, above all migrants in Russia and Europe",
+   "aim": "Attacks abroad that make its name, and followers in Central Asia",
+   "status": "Weakened by Taliban, Pakistani and Turkish operations but still able to strike, by the UN’s account. Tajik citizens were tried or arrested over plots from Moscow to Vienna; no lasting network has been shown inside the country.",
+   "since": 2015,
+   "weight": 1,
+   "arms": 1.5,
+   "size": null,
+   "sources": [
+    22,
+    24,
+    3
+   ]
+  },
+  {
+   "id": "TJK:smugglers",
+   "name": "Smuggling bands of the Panj",
+   "short": "Panj smugglers",
+   "kind": "criminal group",
+   "base": "Armed carriers of opiates, methamphetamine and gold on both banks",
+   "aim": "An open river at night",
+   "status": "Armed clashes with them rose from 6 in 2024 to 17 in 2025, and 2.74 tonnes of drugs were seized on the border. The Bertelsmann report says ruling circles on both banks benefit from the trade.",
+   "since": null,
+   "weight": 2,
+   "arms": 1,
+   "size": {
+    "value": 17,
+    "unit": "armed clashes with border troops in the year",
+    "year": 2025,
+    "source": 25
+   },
+   "sources": [
+    25,
+    3,
+    11
+   ]
+  },
+  {
+   "id": "TJK:base201",
+   "name": "Russia’s 201st Military Base",
+   "short": "Russia’s 201st Base",
+   "kind": "foreign force",
+   "base": "Russian troops around Dushanbe, in place since before independence",
+   "aim": "Keep Moscow’s largest base abroad and its say in Tajik security",
+   "status": "Both presidents backed its continued presence in November 2026. The equipment promised by the Russian-led alliance for the Afghan border had still not arrived in October.",
+   "since": 1991,
+   "weight": 4,
+   "arms": 4,
+   "size": {
+    "value": 5000,
+    "unit": "troops deployed",
+    "year": 2021,
+    "source": 13
+   },
+   "sources": [
+    13,
+    26,
+    11
+   ]
+  },
+  {
+   "id": "TJK:beijing",
+   "name": "China’s security post and state companies in the east",
+   "short": "Chinese posts and firms",
+   "kind": "foreign force",
+   "base": "A forward post near the Chinese border, road builders, miners and the bank that is the largest foreign creditor",
+   "aim": "No militants on the road to Xinjiang, and safe mines, cables and highways",
+   "status": "After five Chinese workers were killed in November 2025, Tajik special forces were assigned to guard the others. Beijing asked for closer intelligence sharing in October 2026.",
+   "since": null,
+   "weight": 4,
+   "arms": 1,
+   "size": null,
+   "sources": [
+    27,
+    28,
+    3,
+    8,
+    56
+   ]
+  },
+  {
+   "id": "TJK:farmers",
+   "name": "Village mahallas and cotton growers",
+   "short": "Villages and growers",
+   "kind": "community organisation",
+   "base": "Rural households, 72 percent of the country, and the families moved out of the Roghun valley",
+   "aim": "The right to choose the crop, a fair price, light in winter and the compensation that was promised",
+   "status": "Gins pay 5 somoni for a kilogram of cotton that costs 14 to grow, and district offices still ask for the plan. More than 50,000 people have to leave the future reservoir.",
+   "since": null,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    29,
+    30,
+    31,
+    3,
+    32
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "TJK:succession",
+   "title": "After the father: the chosen heir and those who would lose by him",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The presidency, its chosen heir and the ruling party",
+     "actors": [
+      "TJK:presidency",
+      "TJK:cityhall",
+      "TJK:pdpt"
+     ]
+    },
+    {
+     "name": "Relatives, commanders and officials who could lose their posts in the handover",
+     "actors": [
+      "TJK:gknb",
+      "TJK:interior",
+      "TJK:army"
+     ]
+    }
+   ],
+   "about": "One man has decided since 1992 and the next presidential election is due in 2027. The age limit was cut to 30 in 2016, and the eldest son has been given the capital, the upper house and the right to act as president. Reports speak of disagreement within the family. Analysts call the security services loyal; what has not been tested is loyalty to the next name. In 2025 a former foreign minister and seven others were convicted, behind closed doors, of plotting to seize power.",
+   "regions": [
+    "Dushanbe",
+    "Danghara",
+    "Kulob"
+   ],
+   "since": 2016,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "The Kremlin",
+     "iso3": "RUS",
+     "side": 0,
+     "how": "Decorated the heir apparent in December 2026 and keeps its largest foreign base in the country",
+     "source": 4
+    },
+    {
+     "who": "China",
+     "iso3": "CHN",
+     "side": 0,
+     "how": "Lends to the government and builds its border posts; analysts call it the most dependable friend the presidency has left",
+     "source": 27
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1992,
+     "what": "Months of street rallies and rival militias turned into civil war within a year of independence",
+     "source": 21
+    },
+    {
+     "year": 2015,
+     "what": "A deputy defence minister took up arms, by the official account, and was killed with several dozen followers",
+     "source": 16
+    },
+    {
+     "year": 2016,
+     "what": "A referendum lifted term limits for the president and lowered the minimum age for candidates to 30",
+     "source": 4
+    },
+    {
+     "year": 2025,
+     "what": "Eight defendants, among them a former foreign minister, received up to 27 years for treason after a secret trial",
+     "source": 10
+    }
+   ],
+   "triggers": [
+    "The presidency falling vacant before a handover has been arranged",
+    "The election of 2027 and the choice of candidate",
+    "The dismissal or trial of a security chief",
+    "A fall in transfers from Russia in the same year"
+   ],
+   "restraints": [
+    "Senior officials owe their posts, and often their businesses, to the presidency",
+    "The constitution names an acting president",
+    "Moscow and Beijing both want a quiet handover",
+    "Everyone over forty remembers the war"
+   ],
+   "settlement": "A handover on the date and by the rules the constitution gives, with guarantees for the relatives and officers who step down",
+   "rupture": "The post is vacant, the security committee and the presidential guard recognise different men, and governors wait to see who wins",
+   "share": 0.3,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.35,
+      "campaign": 0.35,
+      "repress": 0.3
+     },
+     "high": {
+      "bargain": 0.15,
+      "campaign": 0.15,
+      "repress": 0.65,
+      "split": 0.05
+     },
+     "because": "It bought former enemies with posts after 1997 and then removed them one by one; since 2015 the answer to a suspected rival has been a closed trial."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.9,
+      "split": 0.1
+     },
+     "high": {
+      "bargain": 0.52,
+      "repress": 0.12,
+      "split": 0.22,
+      "arm": 0.1,
+      "fight": 0.04
+     },
+     "because": "Officers and officials have kept their disagreements private, apart from the revolt of 2015, which drew a few dozen men and was soon over."
+    }
+   ],
+   "sources": [
+    3,
+    4,
+    5,
+    6,
+    10,
+    7
+   ]
+  },
+  {
+   "id": "TJK:pamir",
+   "title": "The Pamirs: Dushanbe against an autonomy that was used",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "The government and its security forces",
+     "actors": [
+      "TJK:presidency",
+      "TJK:gknb",
+      "TJK:interior",
+      "TJK:army"
+     ]
+    },
+    {
+     "name": "Pamiri civic networks, in prison and in exile",
+     "actors": [
+      "TJK:pamiri"
+     ]
+    }
+   ],
+   "about": "Gorno-Badakhshan is 45 percent of the territory and about 2 percent of the people, with its own languages and an Ismaili faith. For 25 years Dushanbe ruled it through deals with local leaders. That ended in 2021 and 2022: about 20 dead by the official count, at least 40 by Human Rights Watch, some 80 by the Bertelsmann index. Since then there have been no protests, and the rights group ADC Memorial estimates that more than 50,000 of 230,000 residents have left. In November 2026 Tajikistan began to withdraw from the International Criminal Court.",
+   "regions": [
+    "Khorog",
+    "Rushon",
+    "Shughnon",
+    "Ishkoshim",
+    "Murghob",
+    "Pamiri communities in Russia and Europe"
+   ],
+   "since": 1992,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "Russia",
+     "iso3": "RUS",
+     "side": 0,
+     "how": "At least seven Pamiri activists living in Russia were seized and turned up in Tajik custody in 2021 and 2022",
+     "source": 12
+    },
+    {
+     "who": "China",
+     "iso3": "CHN",
+     "side": 0,
+     "how": "Pays for the highway and runs the cable through the region, and wants it guarded",
+     "source": 28
+    },
+    {
+     "who": "States at the UN human rights review",
+     "iso3": null,
+     "side": 1,
+     "how": "Asked in November 2026 for accountability for the crackdowns",
+     "source": 15
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1992,
+     "what": "The regional government declared independence as civil war broke out; it did not last",
+     "source": 20
+    },
+    {
+     "year": 2012,
+     "what": "The army fought men loyal to a former warlord in Khorog after a general was killed",
+     "source": 20
+    },
+    {
+     "year": 2021,
+     "what": "Security forces killed a young man wanted by the police; crowds carried his body to the administration building",
+     "source": 15
+    },
+    {
+     "year": 2022,
+     "what": "A march in Khorog was broken up with tear gas and rubber bullets; an operation across the region followed and hundreds were jailed",
+     "source": 15
+    }
+   ],
+   "triggers": [
+    "The death of a well-known prisoner",
+    "A decree that ends the autonomous status",
+    "Another official accused of harassing a local woman, as in the case of 2020 that led to the protests",
+    "An attack from Afghanistan answered with house searches"
+   ],
+   "restraints": [
+    "Many of those who would protest are in prison or abroad",
+    "Two roads lead in, and avalanches shut both for parts of the winter",
+    "The clashes of 2008 to 2018 each ended in talks",
+    "No neighbour backs a secession"
+   ],
+   "settlement": "Prisoners freed, an open inquiry into the dead of 2021 and 2022, prayer and language left alone, and a governor chosen with the local council",
+   "rupture": "A new killing brings crowds back to the square in Khorog, soldiers fire, and men with old weapons take to the side valleys",
+   "share": 0.2,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.15,
+      "campaign": 0.1,
+      "repress": 0.75
+     },
+     "high": {
+      "bargain": 0.06,
+      "repress": 0.76,
+      "fight": 0.18
+     },
+     "because": "It negotiated after the clashes of 2008, 2012, 2014 and 2018, and in 2022 sent the army and arrested the people it used to negotiate with."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.12,
+      "campaign": 0.83,
+      "protest": 0.05
+     },
+     "high": {
+      "campaign": 0.36,
+      "protest": 0.46,
+      "split": 0.05,
+      "arm": 0.09,
+      "fight": 0.04
+     },
+     "because": "They used petitions, a commission of inquiry and vigils in the square; armed men loyal to a former warlord fought the army in 2012, and no armed group has been reported since the arrests of 2022."
+    }
+   ],
+   "sources": [
+    15,
+    7,
+    12,
+    3,
+    20,
+    10,
+    62
+   ]
+  },
+  {
+   "id": "TJK:panj",
+   "title": "The Panj: the state against militants and smugglers across the river",
+   "kind": "criminal",
+   "sides": [
+    {
+     "name": "Border troops, the army and their Russian and Chinese partners",
+     "actors": [
+      "TJK:gknb",
+      "TJK:army",
+      "TJK:base201",
+      "TJK:beijing"
+     ]
+    },
+    {
+     "name": "Jamaat Ansarullah, Islamic State cells and armed smugglers, who do not act together",
+     "actors": [
+      "TJK:ansarullah",
+      "TJK:iskp",
+      "TJK:smugglers"
+     ]
+    }
+   ],
+   "about": "The Afghan border runs for some 1,360 kilometres, mostly through mountains. In late November 2025 a drone and then gunmen killed five Chinese workers; on 24 December a clash left two guards and three intruders dead. In August 2026 fire from a fight between Taliban commanders killed a young woman at home in Darvoz. Dushanbe calls most of it terrorism, others point to gold mines and opium. Afghan opium output grew nearly fivefold in 2026, most of it in the north-east.",
+   "regions": [
+    "Shamsiddin Shohin",
+    "Darvoz",
+    "Farkhor",
+    "Ishkoshim",
+    "Panj"
+   ],
+   "since": 1992,
+   "rung": 3,
+   "trend": "rising",
+   "backers": [
+    {
+     "who": "China",
+     "iso3": "CHN",
+     "side": 0,
+     "how": "Pays for nine border facilities, worth about 57 million dollars",
+     "source": 8
+    },
+    {
+     "who": "Collective Security Treaty Organization",
+     "iso3": "RUS",
+     "side": 0,
+     "how": "Promised weapons and equipment for the border in 2024; the first deliveries were due before the end of 2026",
+     "source": 11
+    },
+    {
+     "who": "Taliban authorities",
+     "iso3": "AFG",
+     "side": 1,
+     "how": "UN experts say they post men of Jamaat Ansarullah on the border and gave them papers; Kabul denies harbouring such groups",
+     "source": 22
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2010,
+     "what": "An ambush in the Rasht Valley killed at least 25 soldiers who were hunting escaped militants",
+     "source": 61
+    },
+    {
+     "year": 2018,
+     "what": "Five men killed foreign cyclists on a mountain road; Islamic State showed them pledging allegiance",
+     "source": 16
+    },
+    {
+     "year": 2019,
+     "what": "A riot at the prison in Vahdat followed one in Khujand; together at least 50 prisoners and five guards died",
+     "source": 12
+    },
+    {
+     "year": 2025,
+     "what": "Five Chinese workers were killed in two attacks from Afghan territory within a week",
+     "source": 11
+    }
+   ],
+   "triggers": [
+    "Fighting inside Afghan Badakhshan that crosses the river",
+    "An attack on Chinese workers or on the Roghun site",
+    "Mass return of young men expelled from Russia",
+    "A riot in a prison that holds convicted militants"
+   ],
+   "restraints": [
+    "The Taliban and Dushanbe now speak, from border commanders up to the president",
+    "Militants have no known base inside the country",
+    "Russian and Chinese forces are close by",
+    "Smugglers prefer quiet nights"
+   ],
+   "settlement": "A border agreement with Kabul that names the armed groups, sets joint patrols and opens legal markets for gold and goods",
+   "rupture": "A band holds a district town for days, the army shells villages to retake it and Chinese companies leave",
+   "share": 0.2,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.25,
+      "campaign": 0.05,
+      "repress": 0.6,
+      "fight": 0.1
+     },
+     "high": {
+      "bargain": 0.12,
+      "repress": 0.5,
+      "fight": 0.38
+     },
+     "because": "It answers with searches, arrests and calls for foreign aid; after the shooting of August 2025 its officers also crossed the river to talk."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.1,
+      "split": 0.2,
+      "arm": 0.45,
+      "fight": 0.25
+     },
+     "high": {
+      "split": 0.12,
+      "arm": 0.38,
+      "fight": 0.5
+     },
+     "because": "Raids come in short bursts, by small groups with different aims, and stop when the Afghan side needs calm."
+    }
+   ],
+   "sources": [
+    11,
+    22,
+    33,
+    25,
+    28,
+    34,
+    57,
+    61
+   ]
+  },
+  {
+   "id": "TJK:mosque",
+   "title": "One leader, one sermon: the state and the banned opposition",
+   "kind": "religious",
+   "sides": [
+    {
+     "name": "The presidency, the state clergy and the police",
+     "actors": [
+      "TJK:presidency",
+      "TJK:islamiccenter",
+      "TJK:interior"
+     ]
+    },
+    {
+     "name": "The Islamic Renaissance and the exile movements",
+     "actors": [
+      "TJK:irt",
+      "TJK:group24"
+     ]
+    }
+   ],
+   "about": "Until 2015 Tajikistan had the only legal Islamic party in Central Asia, a clause of the peace that ended its war. The party is now banned as terrorist, one of its founders died in prison in 2025, and the constitution excludes religious parties. The Social Democrats, the one legal party that opposed the president, saw their deputy chairman jailed for 18 years in 2025. The state trains the imams, picks the sermon and fines the wrong clothes. Most supporters stayed in the country, silent. A change of president would reopen the question of whether they may speak.",
+   "regions": [
+    "Dushanbe",
+    "Rasht Valley",
+    "Vakhsh Valley",
+    "Sughd",
+    "Warsaw, Berlin and Vilnius"
+   ],
+   "since": 1990,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "European states",
+     "iso3": null,
+     "side": 1,
+     "how": "Shelter most exiles, though Germany, Austria and Poland have also deported activists who were then jailed",
+     "source": 9
+    }
+   ],
+   "precedents": [
+    {
+     "year": 1997,
+     "what": "A peace accord promised the opposition 30 percent of government posts and legalised its parties",
+     "source": 6
+    },
+    {
+     "year": 2015,
+     "what": "The party lost its last two seats in March and was banned in September",
+     "source": 6
+    },
+    {
+     "year": 2016,
+     "what": "The constitution was amended to forbid parties based on religion",
+     "source": 16
+    },
+    {
+     "year": 2024,
+     "what": "Parliament banned the import, sale and wearing of clothing “alien to national culture”",
+     "source": 14
+    },
+    {
+     "year": 2025,
+     "what": "A former opposition leader seized near Moscow twenty years earlier was let out of prison at five in the morning, without an announcement",
+     "source": 60
+    }
+   ],
+   "triggers": [
+    "The death in custody of a senior party member",
+    "A new campaign against beards or headscarves",
+    "A change of president",
+    "A mass return of migrants, more observant than when they left"
+   ],
+   "restraints": [
+    "Prison terms of 8 to 25 years",
+    "Families at home are pressed to answer for exiles",
+    "Fear of another civil war",
+    "The party’s own promise to stay peaceful"
+   ],
+   "settlement": "The ban lifted for those who renounce violence, prisoners released and believers left to dress and pray as they like",
+   "rupture": "Banned preachers become the voice of angry crowds, police raid mosques on a Friday, and a younger wing gives up on peaceful politics",
+   "share": 0.12,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.05,
+      "campaign": 0.3,
+      "repress": 0.65
+     },
+     "high": {
+      "campaign": 0.13,
+      "repress": 0.85,
+      "settle": 0.02
+     },
+     "because": "Since 2015 it has answered with bans, long sentences and requests for extradition; the places promised in 1997 have been taken back."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.1,
+      "campaign": 0.9
+     },
+     "high": {
+      "campaign": 0.6,
+      "protest": 0.25,
+      "split": 0.1,
+      "arm": 0.05
+     },
+     "because": "The party spent ten years as a legal opposition under pressure and another ten broadcasting from Europe; it denies any part in the revolt of 2015."
+    }
+   ],
+   "sources": [
+    6,
+    16,
+    3,
+    9,
+    14,
+    18,
+    7,
+    10,
+    12,
+    60,
+    64
+   ]
+  },
+  {
+   "id": "TJK:gharm",
+   "title": "Danghara at the table, Gharm at the door",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "The presidential network from Danghara and Kulob, and the ruling party",
+     "actors": [
+      "TJK:presidency",
+      "TJK:pdpt"
+     ]
+    },
+    {
+     "name": "Networks of the side that lost, in the Rasht and Vakhsh valleys",
+     "actors": [
+      "TJK:rasht",
+      "TJK:irt"
+     ]
+    }
+   ],
+   "about": "The civil war set militias from Kulob against others from Gharm and the Pamirs, and more than 100,000 people died. The winners’ home district still supplies most senior officials and owners. People from the Rasht and Vakhsh valleys, from Sughd in the north and from the Uzbek minority, which independent analysts put at a fifth or more of the population, report closed doors. Nobody has had to account for the war, and textbooks now blame one side for it.",
+   "regions": [
+    "Rasht Valley",
+    "Vakhsh Valley",
+    "Kulob",
+    "Danghara",
+    "Sughd"
+   ],
+   "since": 1992,
+   "rung": 0,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1992,
+     "what": "Regional militias fought for the capital; the war lasted five years and drove more than 500,000 people from their homes",
+     "source": 21
+    },
+    {
+     "year": 1997,
+     "what": "The accord signed in Moscow reserved 30 percent of posts for the opposition; within a few years they were taken back",
+     "source": 6
+    },
+    {
+     "year": 2010,
+     "what": "Troops searched the Rasht Valley for two months after an ambush on an army convoy",
+     "source": 21
+    }
+   ],
+   "triggers": [
+    "A contested succession that reopens the sharing of posts",
+    "Land taken in Rasht for the Roghun reservoir without payment",
+    "An anniversary of the war marked by one side only",
+    "Migrants sent home to valleys without jobs"
+   ],
+   "restraints": [
+    "The memory of the war",
+    "Work in Russia has emptied the valleys of young men",
+    "Most of the population was born after the war",
+    "No commander from the war still has a force"
+   ],
+   "settlement": "A written share of posts and money for each region, and an open history of the war with the names of all its dead",
+   "rupture": "Two claimants to the presidency look for men in their home valleys, and the roads out of Dushanbe are blocked by each",
+   "share": 0.12,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.3,
+      "campaign": 0.3,
+      "repress": 0.4
+     },
+     "high": {
+      "bargain": 0.15,
+      "repress": 0.7,
+      "fight": 0.1,
+      "settle": 0.05
+     },
+     "because": "It hands out visible posts such as the premiership to northerners and keeps the rest; when Rasht resisted in 2010 it sent the army."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.65,
+      "campaign": 0.28,
+      "split": 0.07
+     },
+     "high": {
+      "bargain": 0.25,
+      "protest": 0.32,
+      "split": 0.15,
+      "arm": 0.18,
+      "fight": 0.1
+     },
+     "because": "After 1997 most commanders accepted posts or left for Russia; a few fought on, the last of them in 2010."
+    }
+   ],
+   "sources": [
+    3,
+    21,
+    6,
+    2
+   ]
+  },
+  {
+   "id": "TJK:light",
+   "title": "Cotton orders, dark winters and the price of the dam",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "The government, the ruling party and the district offices",
+     "actors": [
+      "TJK:presidency",
+      "TJK:pdpt",
+      "TJK:loyal"
+     ]
+    },
+    {
+     "name": "Village mahallas, cotton growers and resettled families",
+     "actors": [
+      "TJK:farmers"
+     ]
+    }
+   ],
+   "about": "Energy took a quarter of public spending in the first nine months of 2026, more than schools. In the winter before, villages had four or five hours of power a day. Electricity went up 17 percent in February, and Dushanbe’s heating company asks to double its rate. Growers sell cotton at about a third of its cost because districts want the plan met. Money sent by workers abroad, worth about half of GDP, has kept most of this from becoming politics.",
+   "regions": [
+    "Khatlon",
+    "Roghun",
+    "Dushanbe",
+    "Rural Sughd"
+   ],
+   "since": null,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2025,
+     "what": "Rationing began in September; by December households in affected areas had power for four to five hours a day",
+     "source": 32
+    },
+    {
+     "year": 2025,
+     "what": "Growers in Hamadoni were made to plant cotton and then found the local gins closed",
+     "source": 29
+    },
+    {
+     "year": 2026,
+     "what": "Residential electricity rose by about 17 percent in the middle of the heating season",
+     "source": 32
+    }
+   ],
+   "triggers": [
+    "Russia expelling workers by the hundred thousand",
+    "A doubling of heating and power prices in one winter",
+    "Late payment to families moved for the reservoir",
+    "A jump in the price of flour or petrol"
+   ],
+   "restraints": [
+    "Transfers from abroad",
+    "The third turbine at Roghun, due in 2027",
+    "Poverty that keeps falling, to 14.8 percent in 2025 by the World Bank’s line",
+    "Little room to organise"
+   ],
+   "settlement": "Farmers choose their crop, tariffs rise with an allowance for poor households, and resettled families are paid at today’s prices",
+   "rupture": "In a dark January crowds block a road in Khatlon, a district office burns and the governor calls for troops",
+   "share": 0.06,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.4,
+      "campaign": 0.4,
+      "repress": 0.2
+     },
+     "high": {
+      "bargain": 0.35,
+      "campaign": 0.15,
+      "repress": 0.45,
+      "settle": 0.05
+     },
+     "because": "It kept household heating prices unchanged from 2019, hands the cotton plan down through district offices and has jailed journalists who wrote about hardship or corruption."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.75,
+      "campaign": 0.2,
+      "protest": 0.05
+     },
+     "high": {
+      "bargain": 0.45,
+      "campaign": 0.15,
+      "protest": 0.37,
+      "split": 0.03
+     },
+     "because": "Complaints go to the mahalla or to a newspaper, and for thirty years the usual answer to a bad harvest has been a ticket to Russia."
+    }
+   ],
+   "sources": [
+    35,
+    32,
+    36,
+    29,
+    30,
+    37,
+    3
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "AFG",
+   "about": "Dushanbe was the slowest of Afghanistan’s northern neighbours to deal with the Taliban. After several incidents on the river in 2025, among them the killing of five Chinese workers, delegations began to visit. In December 2026 the president shook hands with the Taliban foreign minister in Tehran, a first; Tajik state agencies left it out.",
+   "rung": 2,
+   "trend": "easing",
+   "source": 57
+  },
+  {
+   "iso3": "KGZ",
+   "about": "Quarrels over pasture, roads and water became battles between two armies in 2021 and 2022; the second alone killed more than 100 people. A border treaty was signed in March 2025, crossings reopened and pillars are going up; compensation for moved families is still disputed.",
+   "rung": 1,
+   "trend": "easing",
+   "source": 17
+  },
+  {
+   "iso3": "UZB",
+   "about": "Tashkent opposed the Roghun dam until 2016 and spoke of war over water in 2012. It has since dropped that language and plans joint energy projects, while people downstream still worry about how the reservoir will be filled.",
+   "rung": 0,
+   "trend": "easing",
+   "source": 38
+  },
+  {
+   "iso3": "RUS",
+   "about": "About 160,000 Tajik citizens were on Russia’s register of foreigners without legal status in July 2026, and migrants’ children must pass a language test to enter school. Dushanbe raises their treatment with Moscow but lives on their wages.",
+   "rung": 1,
+   "trend": "rising",
+   "source": 39
+  },
+  {
+   "iso3": "CHN",
+   "about": "China’s export-import bank is the largest single creditor, with about a quarter of the foreign debt. China also has a post in the Pamirs that neither side likes to discuss. Its weight grows as Russia’s declines; there is no open quarrel.",
+   "rung": 0,
+   "trend": "steady",
+   "source": 56
+  }
+ ],
+ "tilt": {
+  "civilWar": 1.05,
+  "coup": 1.15,
+  "autocracy": 1.4,
+  "growth": 1.1,
+  "because": "No armed group holds ground inside the country, the services are judged loyal and people remember the 1990s, which speaks for less war than among peers. Against that stand attacks across the Afghan border, the crackdown in the Pamirs and a first change of president in more than thirty years, so civil war is put just above average. A deputy defence minister rebelled in 2015 and eight people were convicted of a plot in 2025, which raises the risk of a coup. No opposition party has a seat, and its best-known voices are in prison or abroad, and the family is preparing its own succession. Young workers, gold and the Roghun dam favour growth; dependence on wages in Russia limits it."
+ },
+ "economy": {
+  "engines": [
+   "Money from workers abroad, about half of GDP",
+   "Gold, antimony and other ores",
+   "Hydropower and the building of Roghun",
+   "Aluminium and cotton",
+   "A young population",
+   "Construction in Dushanbe"
+  ],
+  "weakSpots": [
+   "Russian migration rules and the rouble",
+   "Winter power shortages",
+   "Jobs at home for only 36 percent of working-age people",
+   "Roghun still needs about 6 billion dollars",
+   "Petrol and diesel, until mid-2026 nearly all from Russia",
+   "Monopolies held by people close to the government",
+   "Schools short of teachers"
+  ]
+ },
+ "threads": [
+  {
+   "id": "TJK:last-pillar",
+   "title": "The last pillar of the Kyrgyz border",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Kyrgyzstan and Tajikistan set the last pillar of their common border",
+   "aside": "Agreeing on the line had taken thirty-three years; digging the holes was the quick part.",
+   "earliest": 2027,
+   "latest": 2033,
+   "chance": 0.86,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The two countries fought in 2021 and 2022, signed a border treaty in March 2025 and began to install markers in July 2026 along roughly 1,000 kilometres.",
+   "sources": [
+    17
+   ]
+  },
+  {
+   "id": "TJK:winter-light",
+   "title": "A winter without rationing",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "Tajik villages went through a whole winter without scheduled power cuts",
+   "aside": "The printed timetables of cuts were kept in a drawer, just in case.",
+   "earliest": 2029,
+   "latest": 2043,
+   "chance": 0.6,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "In December 2026 the energy ministry asked households to heat with coal and firewood. It hopes that a third turbine at Roghun will end the shortages from September 2027.",
+   "sources": [
+    32
+   ]
+  },
+  {
+   "id": "TJK:prisoners-home",
+   "title": "The prisoners of Khorog go home",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The last people jailed over the protests in Khorog were released",
+   "aside": "Five of those jailed with them had died in custody in the first half of 2025 alone.",
+   "earliest": 2028,
+   "latest": 2046,
+   "chance": 0.35,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "People arrested in 2022 received terms from eight years to life. The amnesty of March 2025 left them out. A second one, in June 2026, freed several journalists; the family of a Pamiri journalist serving 21 years had heard nothing by late June on whether it covered her.",
+   "sources": [
+    7,
+    10,
+    12,
+    58,
+    59
+   ]
+  },
+  {
+   "id": "TJK:expulsions",
+   "title": "Russia sends them back",
+   "kind": "society",
+   "tone": "bad",
+   "headline": "Russia expelled more than a hundred thousand Tajik workers in a single year",
+   "aside": "In the villages of Khatlon the shops stopped giving credit before the first buses arrived.",
+   "earliest": 2027,
+   "latest": 2042,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [],
+   "today": "About 160,000 Tajik citizens, 25,000 of them minors, were on Russia’s register of foreigners without legal status in July 2026. Transfers from workers abroad are worth between 46 and 58 percent of the economy, depending on the World Bank page consulted.",
+   "sources": [
+    39,
+    37,
+    26
+   ]
+  },
+  {
+   "id": "TJK:judo-gold",
+   "title": "An Olympic title on the mat",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "A Tajik judoka won the country’s first Olympic title in the sport",
+   "aside": "The winner’s village renamed its main street the same evening; it had only the one.",
+   "earliest": 2028,
+   "latest": 2040,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [],
+   "cycle": "Summer Olympics",
+   "today": "In December 2026 Tajikistan won its first gold at the World Judo Masters, held in Dushanbe.",
+   "sources": [
+    40
+   ]
+  },
+  {
+   "id": "TJK:tower",
+   "title": "The Dushanbe Tower",
+   "kind": "infrastructure",
+   "tone": "neutral",
+   "headline": "The Dushanbe Tower opened as the tallest building in Central Asia",
+   "aside": "Three heights had been announced for it by three offices; the building settled on a fourth.",
+   "earliest": 2031,
+   "latest": 2042,
+   "chance": 0.45,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war",
+    "slump"
+   ],
+   "today": "Work began in 2026 on a tower of 77 floors, due within five years. The presidency gives 340 metres, the developer 359 and the architects 400.",
+   "sources": [
+    41
+   ]
+  },
+  {
+   "id": "TJK:cotton-plan",
+   "title": "The end of the cotton plan",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "Tajikistan’s districts stopped telling farmers to plant cotton",
+   "aside": "The plan outlived the planners by several decades and missed its last target as well.",
+   "earliest": 2029,
+   "latest": 2048,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "Gins paid 4.8 to 5.2 somoni a kilogram in 2026 for cotton that costs 13.84 to grow, while local authorities asked for the sowing plan to be met.",
+   "sources": [
+    29
+   ]
+  },
+  {
+   "id": "TJK:sixth-turbine",
+   "title": "Roghun complete",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "The sixth and last turbine at Roghun began to turn",
+   "aside": "The state that drew the first plans had ceased to exist and sent no delegation.",
+   "earliest": 2033,
+   "latest": 2047,
+   "chance": 0.68,
+   "needs": [],
+   "stops": [
+    "war",
+    "debt"
+   ],
+   "today": "Begun in 1976, the dam stood at about 190 of its planned 335 metres in August 2026, with two units running. The World Bank expects completion in 2033, other estimates 2035.",
+   "sources": [
+    42,
+    30
+   ]
+  },
+  {
+   "id": "TJK:power-south",
+   "title": "Tajik power for Pakistan",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "Electricity from Tajik rivers reached Pakistan",
+   "aside": "The line crosses Afghanistan, an item every feasibility study had listed under assumptions.",
+   "earliest": 2028,
+   "latest": 2046,
+   "chance": 0.42,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar",
+    "war"
+   ],
+   "today": "The converter station at Sangtuda is built and about three quarters of the Afghan section was done in October 2025. The line is meant to carry 1,300 megawatts in summer, but Afghanistan and Pakistan have been in conflict for months.",
+   "sources": [
+    43,
+    57
+   ]
+  },
+  {
+   "id": "TJK:autonomy-ends",
+   "title": "An autonomy struck out",
+   "kind": "politics",
+   "tone": "bad",
+   "headline": "Parliament abolished the autonomous status of Gorno-Badakhshan",
+   "aside": "The word had survived since 1925; the thing had not.",
+   "earliest": 2030,
+   "latest": 2055,
+   "chance": 0.25,
+   "needs": [
+    "autocracy"
+   ],
+   "stops": [
+    "democracy",
+    "settlement"
+   ],
+   "today": "The region keeps its autonomous title, but the president appoints its head, and local authority has been reduced since the crackdown of 2022.",
+   "sources": [
+    20,
+    3,
+    15
+   ]
+  },
+  {
+   "id": "TJK:world-cup",
+   "title": "At last the World Cup",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "Tajikistan qualified for the football World Cup",
+   "aside": "Factories closed for the afternoon by decree, which spared everyone the trouble of being ill.",
+   "earliest": 2030,
+   "latest": 2062,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "cycle": "football World Cup",
+   "today": "The team reached the Asian quarter-finals at its first attempt in 2024 and beat China in October 2026. Its under-17s were Central Asian champions in 2026.",
+   "sources": [
+    44,
+    45
+   ]
+  },
+  {
+   "id": "TJK:wedding-guests",
+   "title": "As many guests as you like",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "Tajikistan repealed the law that limited the number of wedding guests",
+   "aside": "The inspectors were not invited.",
+   "earliest": 2032,
+   "latest": 2060,
+   "chance": 0.33,
+   "needs": [],
+   "stops": [],
+   "today": "Since 2007 a law has regulated weddings, funerals and birthdays, including the number of guests. In 2026 a court in Sughd fined a man 117,000 somoni for a birthday party streamed from his café.",
+   "sources": [
+    46,
+    18
+   ]
+  },
+  {
+   "id": "TJK:last-division",
+   "title": "The Russians leave their base",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The last Russian unit left the 201st base in Tajikistan",
+   "aside": "The division had been in Dushanbe since before independence and had never quite been told which country was moving.",
+   "earliest": 2034,
+   "latest": 2065,
+   "chance": 0.38,
+   "needs": [],
+   "stops": [],
+   "quits": [
+    "TJK:base201"
+   ],
+   "today": "Some 5,000 Russian troops were at the base in 2021. Both presidents supported its presence in November 2026, while China pays for new border posts.",
+   "sources": [
+    13,
+    26,
+    8
+   ]
+  },
+  {
+   "id": "TJK:wages-at-home",
+   "title": "Wages earned at home",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "Tajik families received more from jobs at home than from relatives in Russia, for the first time since the war",
+   "aside": "The departures hall at Dushanbe airport was found to be too large.",
+   "earliest": 2036,
+   "latest": 2064,
+   "chance": 0.35,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war",
+    "slump"
+   ],
+   "today": "About a quarter of the labour force works abroad, and more than 702,000 people left for jobs in 2025. Only 36 percent of working-age people have a job in the country.",
+   "sources": [
+    47,
+    37,
+    39
+   ]
+  },
+  {
+   "id": "TJK:islamic-ballot",
+   "title": "The Islamic party back on the ballot",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "An Islamic party stood in a Tajik election again",
+   "aside": "It won fewer votes than its enemies had feared and fewer than its friends had promised.",
+   "earliest": 2034,
+   "latest": 2070,
+   "chance": 0.2,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The Islamic Renaissance Party sat in parliament from 2000 to 2015. It was then banned, and the constitution was amended to exclude religious parties. It dropped the word “Party” from its name in August 2026 and elected a new leader the month after.",
+   "sources": [
+    6,
+    3,
+    16
+   ]
+  },
+  {
+   "id": "TJK:second-round",
+   "title": "A president who lost",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "A sitting president of Tajikistan lost an election and left the palace",
+   "aside": "The palace had no procedure for this, and the staff borrowed one from Moldova.",
+   "earliest": 2027,
+   "latest": 2100,
+   "chance": 0.28,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "autocracy",
+    "war"
+   ],
+   "today": "No Tajik election has been judged free and fair. The winner in 2020 had 92 percent by the official count, and the runner-up 3.",
+   "sources": [
+    1
+   ],
+   "power": {}
+  },
+  {
+   "id": "TJK:train-south",
+   "title": "A train to the sea",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The first freight train left Dushanbe for the Persian Gulf through Afghanistan",
+   "aside": "The line had been on the agenda of more summits than it has stations.",
+   "earliest": 2042,
+   "latest": 2084,
+   "chance": 0.2,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war",
+    "neighbourWar"
+   ],
+   "today": "Tajikistan has yet to build a major international railway. A Tajik political scientist proposed in December 2026 a corridor from China through Dushanbe, Afghanistan and Iran.",
+   "sources": [
+    48
+   ]
+  },
+  {
+   "id": "TJK:war-inquiry",
+   "title": "The names of the civil war",
+   "kind": "society",
+   "tone": "good",
+   "headline": "A public inquiry published the names of the dead of the Tajik civil war",
+   "aside": "The list was printed in alphabetical order, so that for the first time the two sides lay together.",
+   "earliest": 2048,
+   "latest": 2095,
+   "chance": 0.24,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The war of 1992 to 1997 is thought to have killed more than 100,000 people. No official inquiry has been held, and schoolbooks blame the opposition.",
+   "sources": [
+    3,
+    21
+   ]
+  },
+  {
+   "id": "TJK:sarez-tunnel",
+   "title": "Lake Sarez brought down",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Engineers opened a tunnel and began to lower Lake Sarez",
+   "aside": "Since 1997 experts had declared the natural dam unstable and stable in turn; the tunnel was for the years in between.",
+   "earliest": 2048,
+   "latest": 2096,
+   "chance": 0.16,
+   "needs": [
+    "peace",
+    "rich"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The lake holds 16 cubic kilometres behind a landslide of 1911. A conference in 1997 judged the dam unstable, a World Bank study in 2004 stable. A loose mass of about 3 cubic kilometres hangs above the water.",
+   "sources": [
+    49
+   ]
+  },
+  {
+   "id": "TJK:glacier-breaks",
+   "title": "The Tajikistan Glacier comes apart",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "The Tajikistan Glacier separated into two pieces of ice",
+   "aside": "It was on its third official name by then, and none of them had slowed it.",
+   "earliest": 2055,
+   "latest": 2098,
+   "chance": 0.33,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "The longest glacier outside the polar regions, 77 kilometres, was called Fedchenko, then Vanj-Yakh, and by a decree of June 2026 Tajikistan. A smaller Pamir glacier under study lost more than a metre of thickness in 2025.",
+   "sources": [
+    50,
+    51,
+    52
+   ]
+  },
+  {
+   "id": "TJK:vakhsh-low",
+   "title": "The Vakhsh past its peak",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "Engineers on the Vakhsh cut the rated output of every dam as the summer river shrank for good",
+   "aside": "The turbines were sound; they had been sized for another river.",
+   "earliest": 2064,
+   "latest": 2100,
+   "chance": 0.36,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "More than 90 percent of Tajikistan’s electricity comes from its rivers, which snow and glaciers feed. Scientists reported in 2026 that Pamir ice is now melting fast even above 5,000 metres.",
+   "sources": [
+    32,
+    52,
+    42
+   ]
+  },
+  {
+   "id": "TJK:town-country",
+   "title": "More towns than villages",
+   "kind": "society",
+   "tone": "neutral",
+   "headline": "The census found more Tajiks in towns than in villages for the first time",
+   "aside": "The villages kept the weddings.",
+   "earliest": 2060,
+   "latest": 2094,
+   "chance": 0.55,
+   "needs": [],
+   "stops": [],
+   "today": "In 2026 only 28 percent of the population lived in towns, the lowest share in Central Asia.",
+   "sources": [
+    31
+   ]
+  },
+  {
+   "id": "TJK:persian-letters",
+   "title": "Back to the Persian alphabet",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "Tajik schools began to teach reading in the Persian alphabet again",
+   "aside": "Grandparents who read Cyrillic were asked to help with the older documents, such as birth certificates.",
+   "earliest": 2050,
+   "latest": 2100,
+   "chance": 0.1,
+   "needs": [],
+   "stops": [],
+   "today": "Tajik is a form of Persian written in Cyrillic. The Soviet authorities replaced the Persian script with Latin letters in 1928 and later with Cyrillic ones.",
+   "sources": [
+    21
+   ]
+  },
+  {
+   "id": "TJK:yaghnobi",
+   "title": "The last heir of Sogdian",
+   "kind": "culture",
+   "tone": "bad",
+   "headline": "Linguists recorded no child growing up with Yaghnobi, the last descendant of Sogdian",
+   "aside": "Merchants once wrote home in its ancestor from one end of the Silk Road to the other.",
+   "earliest": 2062,
+   "latest": 2100,
+   "chance": 0.36,
+   "needs": [],
+   "stops": [],
+   "today": "About 12,500 people speak Yaghnobi, whose speakers were moved out of their valley in the 1970s. UNESCO lists it as definitely endangered.",
+   "sources": [
+    53
+   ]
+  },
+  {
+   "id": "TJK:tigers",
+   "title": "Tigers in Tiger Gully",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "Tigers were released in the Tigrovaya Balka reserve",
+   "aside": "The reserve had kept the name for more than a century in case the animal came back.",
+   "earliest": 2060,
+   "latest": 2100,
+   "chance": 0.07,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The last tiger tracks in the reserve were seen in 1953, though the deer it hunted are still there. In November 2025 the IUCN rated the state of the reserve “alarming”.",
+   "sources": [
+    54,
+    55
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2025 Tajik parliamentary election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025_Tajik_parliamentary_election",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "2020 Tajik presidential election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2020_Tajik_presidential_election",
+   "date": "2026-11-26"
+  },
+  {
+   "title": "Politics of Tajikistan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Politics_of_Tajikistan",
+   "date": "2026-10-09"
+  },
+  {
+   "title": "BTI 2026 Country Report: Tajikistan",
+   "publisher": "Bertelsmann Stiftung",
+   "url": "https://bti-project.org/en/reports/country-report/TJK",
+   "date": "2026"
+  },
+  {
+   "title": "Rustam Emomali",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rustam_Emomali",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Amid Questions, Tajikistan’s Presidency Says Rahmon Has Upcoming Meetings",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/amid-questions-tajikistans-presidency-says-rahmon-has-upcoming-meetings/",
+   "date": "2026-02-12"
+  },
+  {
+   "title": "Tajikistan’s Islamic Opposition Changes Leader After 20 Years",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/tajikistans-islamic-opposition-changes-leader-after-20-years/",
+   "date": "2026-09-22"
+  },
+  {
+   "title": "World Report 2026: Tajikistan",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/world-report/2026/country-chapters/tajikistan",
+   "date": "2026"
+  },
+  {
+   "title": "China to Fund Construction of Nine Border Facilities in Tajikistan Near Afghanistan",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/china-to-fund-construction-of-nine-border-facilities-in-tajikistan-near-afghanistan/",
+   "date": "2026-03-11"
+  },
+  {
+   "title": "Deportations And Jail Terms Leave Tajik Dissidents In Europe Fearing For Their Future",
+   "publisher": "Radio Free Europe/Radio Liberty",
+   "url": "https://www.rferl.org/a/tajikistan-asadullo-boboev-deportation-activists-germany-austria-democracy/33881765.html",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "Human rights in Tajikistan",
+   "publisher": "Amnesty International",
+   "url": "https://www.amnesty.org/en/location/europe-and-central-asia/eastern-europe-and-central-asia/tajikistan/report-tajikistan/",
+   "date": "2026"
+  },
+  {
+   "title": "CSTO in No Hurry to Help Tajikistan",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/csto-in-no-hurry-to-help-tajikistan/",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "World Report 2023: Tajikistan",
+   "publisher": "Human Rights Watch",
+   "url": "https://www.hrw.org/world-report/2023/country-chapters/tajikistan",
+   "date": "2023"
+  },
+  {
+   "title": "Tajikistani Armed Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tajikistani_Armed_Forces",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Tajikistan Hijab Ban Denied by Authorities Amid Confusion",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/tajikistan-hijab-ban-denied/",
+   "date": "2026-07-29"
+  },
+  {
+   "title": "Gorno-Badakhshan Faces a Population Exodus",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/gorno-badakhshan-faces-a-population-exodus/",
+   "date": "2026-11-16"
+  },
+  {
+   "title": "Islamic Renaissance Party of Tajikistan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Islamic_Renaissance_Party_of_Tajikistan",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Kyrgyzstan-Tajikistan Border Fencing Complete in Batken, Demarcation Continues",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/kyrgyzstan-tajikistan-border-fencing-complete/",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "Why Central Asian Governments Are Regulating Religious Life",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/religion-in-central-asia-secular-boundaries/",
+   "date": "2026-10-02"
+  },
+  {
+   "title": "Group 24",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Group_24",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Gorno-Badakhshan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gorno-Badakhshan",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Tajikistan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tajikistan",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "UN Warns of Persistent Terrorist Threats to Central Asia From Afghanistan",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/un-warns-of-persistent-terrorist-threats-to-central-asia-from-afghanistan/",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Afghanistan–Tajikistan relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Afghanistan%E2%80%93Tajikistan_relations",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "ISKP and Central Asia: How the Threat Extends Beyond Afghanistan’s Borders",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/iskp-central-asia-threat-beyond-geography/",
+   "date": "2026-09-30"
+  },
+  {
+   "title": "The Golden Crescent Is Shifting: Opium Returns as Synthetic Drugs Spread",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/golden-crescent-central-asia-drug-market/",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "Rahmon and Putin Discuss Migration, Afghanistan and Military Cooperation in Dushanbe",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/rahmon-and-putin-discuss-migration-afghanistan-and-military-cooperation-in-dushanbe/",
+   "date": "2026-11-21"
+  },
+  {
+   "title": "Rahmon Looks to China as Tajikistan’s Options Narrow",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/rahmon-looks-to-china-as-tajikistans-options-narrow/",
+   "date": "2026-05-15"
+  },
+  {
+   "title": "China Seeks Closer Intelligence Cooperation with Tajikistan",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/china-seeks-closer-intelligence-cooperation-with-tajikistan/",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "Tajikistan’s cotton harvest continues, but farmers struggle to make a profit",
+   "publisher": "Asia-Plus",
+   "url": "https://asiaplus.news/en/2026/12/19/tajik-cotton-harvests-continue-but-making-money-from-it-is-getting-harder/",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "The Rise Of Roghun: ‘World’s Tallest’ Dam Takes Shape In Tajikistan",
+   "publisher": "Radio Free Europe/Radio Liberty",
+   "url": "https://www.rferl.org/a/roghun-dam-tajikistan-tallest-in-world-soviet-infrastructure/33880952.html",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "Urbanization: Only One in Four Tajik Residents Lives in a City",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/urbanization-only-one-in-four-tajik-residents-lives-in-a-city/",
+   "date": "2026-07-13"
+  },
+  {
+   "title": "Tajikistan Electricity Shortages Prompt Appeal to Burn Coal and Firewood",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/tajikistan-electricity-shortages-coal-firewood/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Badakhshan Fighting Raises Risks for Tajikistan and Uzbekistan",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/badakhshan-fighting-raises-risks-for-tajikistan-and-uzbekistan/",
+   "date": "2026-08-25"
+  },
+  {
+   "title": "2025 in Tajikistan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025_in_Tajikistan",
+   "date": "2026-10-09"
+  },
+  {
+   "title": "Tajikistan Energy Spending Overtakes Education",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/tajikistan-energy-spending-overtakes-education/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Dushanbe proposes doubling heating tariffs for residents",
+   "publisher": "Asia-Plus",
+   "url": "https://asiaplus.news/en/2026/12/21/dushanbe-officials-propose-doubling-heating-tariffs-for-residents/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Tajikistan: overview",
+   "publisher": "World Bank",
+   "url": "https://www.worldbank.org/en/country/tajikistan/overview",
+   "date": "2026"
+  },
+  {
+   "title": "Central Asia Agrees New Water Limits, but National Quotas Remain Unclear",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/central-asia-agrees-new-water-limits-but-national-quotas-remain-unclear/",
+   "date": "2026-10-09"
+  },
+  {
+   "title": "Putin Visits Tajikistan as Pressure Mounts on Migrants in Russia",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/putin-visits-tajikistan-as-pressure-mounts-on-migrants-in-russia/",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Historic gold: Emomali Nourali becomes Tajikistan’s first World Judo Masters champion",
+   "publisher": "Asia-Plus",
+   "url": "https://asiaplus.news/en/2026/12/19/historic-gold-emomali-nurali-becomes-first-tajikistan-champion-at-world-judo-masters/",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Tajikistan Plans to Build Central Asia’s Tallest Building",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/tajikistan-begins-construction-of-central-asias-tallest-building/",
+   "date": "2026-09-10"
+  },
+  {
+   "title": "Tajikistan Ratifies $300 Million World Bank Grant for Rogun Dam",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/tajikistan-ratifies-world-bank-grant-for-rogun-dam/",
+   "date": "2026-10-05"
+  },
+  {
+   "title": "CASA-1000",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CASA-1000",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "Tajikistan Football Coach Igor Angelovski to Stay Until 2028",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/tajikistan-football-coach-angelovski-contract-extension/",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Tajikistan Didn’t Qualify for World Cup, But Its Young Players Are Winning",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/tajikistan-didnt-qualify-for-world-cup-but-its-young-players-are-winning/",
+   "date": "2026-04-13"
+  },
+  {
+   "title": "Entrepreneur in Sughd fined for violating the law on traditions and rituals",
+   "publisher": "Asia-Plus",
+   "url": "https://old.asiaplustj.info/en/news/tajikistan/society/20260330/entrepreneur-in-sughd-fined-for-violating-the-law-on-traditions-and-rituals",
+   "date": "2026-03-30"
+  },
+  {
+   "title": "New Tajikistan Migration Law Aims to Improve Overseas Recruitment",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/tajikistan-migration-law-overseas-recruitment/",
+   "date": "2026-10-26"
+  },
+  {
+   "title": "From China to Europe via Tajikistan: why the country needs a new transport corridor",
+   "publisher": "Asia-Plus",
+   "url": "https://asiaplus.news/en/2026/12/21/from-china-to-europe-via-tajikistan-why-the-country-needs-a-new-route/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Sarez Lake",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sarez_Lake",
+   "date": "2026-07-29"
+  },
+  {
+   "title": "Tajikistan Renames Central Asia’s Largest Glacier",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/tajikistan-renames-central-asias-largest-glacier/",
+   "date": "2026-06-09"
+  },
+  {
+   "title": "Vanch-Yakh Glacier",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vanch-Yakh_Glacier",
+   "date": "2026-07-30"
+  },
+  {
+   "title": "Pamir Glaciers Rapidly Melting Even Above 5,000 Meters, Tajik Scientists Warn",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/pamir-glaciers-rapidly-melting-even-above-5000-meters-tajik-scientists-warn/",
+   "date": "2026-05-19"
+  },
+  {
+   "title": "Yaghnobi language",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yaghnobi_language",
+   "date": "2026-12-13"
+  },
+  {
+   "title": "Tigrovaya Balka Nature Reserve",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tigrovaya_Balka_Nature_Reserve",
+   "date": "2026-07-25"
+  },
+  {
+   "title": "What Is Happening to Tajikistan’s Main Nature Reserve?",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/what-is-happening-to-tajikistans-main-nature-reserve/",
+   "date": "2026-02-25"
+  },
+  {
+   "title": "Tajikistan’s external debt decreased by $170 million in the first quarter of 2026",
+   "publisher": "Asia-Plus",
+   "url": "https://asiaplus.news/en/2026/05/25/tajikistans-external-debt-decreased-by-170-million-in-the-first-quarter-of-2026/",
+   "date": "2026-05-25"
+  },
+  {
+   "title": "Central Asia’s Growing Engagement With the Taliban Goes Largely Unreported",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/central-asias-growing-engagement-with-the-taliban-goes-largely-unreported/",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Amnesty for imprisoned journalists in Tajikistan: whose sentences will be reduced?",
+   "publisher": "Asia-Plus",
+   "url": "https://asiaplus.news/en/2026/06/23/amnesty-for-imprisoned-journalists-in-tajikistan-how-many-years-will-their-sentences-be-reduced/",
+   "date": "2026-06-23"
+  },
+  {
+   "title": "Tajik journalist Abdullo Ghurbati released after more than four years in prison",
+   "publisher": "Asia-Plus",
+   "url": "https://asiaplus.news/en/2026/12/18/tajik-journalist-abdullo-ghurbati-officially-released/",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Former Tajik opposition leader Mahmadruzi Iskandarov released from prison",
+   "publisher": "Asia-Plus",
+   "url": "https://asiaplus.news/en/2025/12/29/former-tajik-opposition-leader-mahmadruzi-iskandarov-released-from-prison/",
+   "date": "2025-12-29"
+  },
+  {
+   "title": "Insurgency in Gorno-Badakhshan (2010–2015)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Insurgency_in_Gorno-Badakhshan_(2010%E2%80%932015)",
+   "date": "2026-08-22"
+  },
+  {
+   "title": "EU Notes Some Rights Progress in Tajikistan, Raises Concerns Over Freedoms",
+   "publisher": "The Times of Central Asia",
+   "url": "https://timesca.com/eu-notes-some-rights-progress-in-tajikistan-raises-concerns-over-freedoms/",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Tajikistan Jamaat Ansarullah",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tajikistan_Jamaat_Ansarullah",
+   "date": "2026-10-02"
+  },
+  {
+   "title": "Social Democratic Party (Tajikistan)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Social_Democratic_Party_(Tajikistan)",
+   "date": "2026-12-01"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "China does not hold three quarters of the foreign debt: its export-import bank holds about a quarter (some $700 million of $2.84 billion in April 2026) and is the largest single creditor. Corrected in the rival and in the actor",
+   "Prisoners of Khorog: added the amnesty of June 2026, which freed journalists; the file stopped at that of 2025",
+   "Rasht, 2010: the second loss of life may have been a helicopter crash; the file counted two ambushes and 58 dead as certain",
+   "Afghanistan: added the first meeting of the president with a Taliban minister, in December 2026; the trend is now easing",
+   "Kyrgyzstan: the battle of 2022 alone killed more than 100, not the two years together",
+   "Islamic Renaissance: the name changed in August 2026, the vote in Vilnius came in September",
+   "The civil war is discussed, but told from one side only; the summary said that it was not discussed",
+   "Pamirs: added the withdrawal from the International Criminal Court begun in November 2026; removed the claim that the Aga Khan’s institutions counsel patience, which no source states; winter shuts the two roads at times, not for the season",
+   "Banned opposition: added the Social Democrats and the release of a former opposition leader in December 2025; sources added for the founder who died in prison",
+   "Poverty was 14.8 percent in 2025; the 13 percent of the file is a projection for 2026",
+   "Army: training and equipment also come from China and the United States",
+   "Jamaat Ansarullah: added its founding in 2006 and a source",
+   "Fuel: Russia’s share of imports fell from about 91 percent in the first half of 2026 to 44 percent between July and October (RFE/RL)",
+   "The Panj divide is criminal rather than religious: most armed clashes are with smugglers",
+   "The second side of the succession is named by what it could lose, not by what is supposed to happen to it",
+   "Chances lowered for the Olympic judo title, power for Pakistan and wages earned at home; the judo aside is rewritten",
+   "exiles: the actor is called Group 24, not secular exiles in general"
+  ],
+  "unconfirmed": [
+   "The general web search was exhausted after one query: news of 2026 comes from The Times of Central Asia, Asia-Plus, RFE/RL, Human Rights Watch, Amnesty International and Wikipedia, so an event they did not report may be missing",
+   "The dead of the Pamirs in 2021 and 2022 are given as about 20, at least 40 or some 80, according to the source; the file shows all three",
+   "The 50,000 departures from the Pamirs are the estimate of one rights group",
+   "Disagreement in the president’s family over the heir rests on unnamed reports",
+   "The World Bank gives transfers from abroad as 46 percent of GDP on one page and 58 on another",
+   "The Bertelsmann report gives China a far larger share of the debt; the Finance Ministry’s figures are preferred",
+   "The number of dead in the Rasht Valley in October 2010, and how they died, differ between two Wikipedia articles",
+   "The Rasht commanders and the cotton growers are loose networks, not organisations"
+  ]
+ }
+}

@@ -82,10 +82,10 @@ test('Pair searches land on actual chart comparisons and respect inventory years
       '/societies/?country=DNK&metric=fertility&partner=SWE&year=1980#population',
     ),
   )
-  assert.equal(
-    href('Sweden Denmark arable land 2010')[0],
+  assert.deepEqual(href('Sweden Denmark arable land 2010').slice(0, 2), [
+    '/world/?country=SWE&metric=AG.LND.ARBL.HA&compare=DNK&year=2010',
     '/planet/land/?country=SWE&measure=arable&compare=DNK&year=2010#land-comparison',
-  )
+  ])
   assert.equal(
     href('France Sweden water stress 2022')[0],
     '/planet/water/?country=FRA&measure=4550&compare=SWE&year=2022#water-comparison',

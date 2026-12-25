@@ -43,6 +43,23 @@ test('country totals match the publisher and Taiwanese headquarters are counted 
     assert.equal(rows[0][1], leader)
     assert.ok(rows.every((r, i) => !i || r[0] > rows[i - 1][0]))
   }
+  assert.deepEqual(
+    companyRows({ id: 'FRA' })
+      .slice(0, 10)
+      .map(([rank, name]) => [rank, name]),
+    [
+      [40, 'TotalEnergies'],
+      [58, 'BNP Paribas'],
+      [74, 'Electricité de France'],
+      [94, 'AXA'],
+      [103, 'Société Générale'],
+      [106, 'Carrefour'],
+      [126, 'Christian Dior'],
+      [149, 'Vinci'],
+      [150, 'Crédit Agricole'],
+      [160, 'Engie'],
+    ],
+  )
   assert.deepEqual(companyRows({ id: 'DEU' })[0], [13, 'Volkswagen', 475420, 363090.5, 8259.7])
   assert.deepEqual(companyRows({ id: 'JPN' })[1], [55, 'Honda Motor', 475420, 144625.1, -2812.9])
 })

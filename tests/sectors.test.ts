@@ -9,7 +9,7 @@ import {
 import { isFarm } from '../src/model/agriculture.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { history, trade, directory, snapshot } from '../src/data/atlas/sectors.ts'
+import { history, trade, directory, imputed, snapshot } from '../src/data/atlas/sectors.ts'
 import {
   sectorSelection,
   mineralPath,
@@ -30,7 +30,7 @@ import { buyers } from '../src/data/atlas/product-routes.ts'
 import { industryFor } from '../src/model/trade-products.ts'
 
 test('industry maps and market links preserve the chosen country and product', () => {
-  assert.equal(directory.length, 19)
+  assert.equal(directory.length, 20)
   for (const { slug, metrics, goods, share } of directory) {
     assert.ok(share > 0 && share <= 100)
     const places = snapshot(slug)
@@ -116,9 +116,17 @@ test('steel distinguishes crude output, mill power, imported raw materials and f
   assert.equal(germany.scrapIn, 4.3)
   assert.equal(germany.routeElectric, 29.1)
   assert.equal(history.IND[2024].steelPower, undefined)
-  assert.equal(history.CHN[2024].ironOre, 300.1)
+  // USGS lists the countries that World Steel groups. China counts usable ore, not the crude ore beside it.
+  assert.equal(history.CHN[2024].ironOre, 292.783)
+  assert.equal(history.RUS[2024].ironOre, 90.4)
+  assert.equal(history.IRN[2024].ironOre, 95.440943)
+  assert.equal(history.KAZ[2024].ironOre, 36.96)
+  assert.equal(history.UKR[2024].ironOre, 54.7)
+  assert.equal(history.UKR[2023].ironOre, 28.8)
+  assert.equal(history.USA[2024].ironOre, 45.1)
+  assert.equal(history.BHR[2024]?.ironOre, undefined)
   assert.equal(history.WLD[2024].crudeSteel, 1884.6)
-  assert.equal(history.WLD[2024].ironOre, 2604.5)
+  assert.equal(Math.round(history.WLD[2024].ironOre), 2601)
   assert.equal(history.WLD[2022].crudeSteel, 1890.2)
   assert.equal(history.FRA[2020].steelUse, 12.2)
   assert.equal(trade.DEU['2601']!.imports[0][0], 'SWE')
@@ -135,6 +143,17 @@ test('fertilizer accounts retain FAO world totals and distinguish mass, area and
   assert.equal(history.BRA[2024].kIn, 8.718811)
   assert.equal(history.CHN[2024].nProd, 30.161179)
   assert.equal(history.FRA[2024].kProd, 0)
+  const flag = (id: string, year: number) => imputed({ id, key: 'kProd', year })
+  assert.deepEqual(
+    [2018, 2019, 2024].map((year) => flag('CHN', year)),
+    [false, true, true],
+  )
+  assert.equal(flag('RUS', 2024), false)
+  assert.ok(
+    snapshot('fertilizers')
+      .find((p) => p.id === 'CHN')!
+      .imputed.includes('kProd'),
+  )
   for (const k of sectors.fertilizers.metrics) for (let y = 2000; y <= 2024; y++) assert.ok(history.WLD[y][k] > 0)
 })
 test('trade links follow the selected input and retain fertilizer maps in Agriculture', () => {
@@ -181,7 +200,8 @@ test('industrial routes work from an input, a material or its end use', () => {
 })
 test('industrial production retains separate grades and avoids counting wet and dry ore twice', () => {
   assert.equal(history.GIN[2024].bauxite, 141.708931)
-  assert.equal(history.IDN[2024].bauxite, undefined)
+  assert.equal(history.IDN[2024].bauxite, 9.9)
+  assert.equal(Math.round(history.WLD[2024].bauxite), 427)
   assert.equal(history.USA[2024].bauxite, undefined)
   assert.equal(history.SAU[2024].bauxite, 6.1)
   assert.equal(history.CHN[2024].aluminium, 44.005)
@@ -190,7 +210,7 @@ test('industrial production retains separate grades and avoids counting wet and 
   assert.equal(history.IND[2024].cement, 440)
   assert.equal(Math.round(history.FRA[2024].cementPerson), 218)
   assert.equal(trade.CHN['2606']!.imports[0][0], 'GIN')
-  for (const field of ['cement', 'aluminium', 'bauxite', 'alumina']) {
+  for (const field of ['cement', 'aluminium', 'bauxite', 'alumina', 'ironOre']) {
     for (let y = 2021; y <= 2024; y++) {
       const sum = Object.entries(history).reduce((s, [id, h]) => s + (id !== 'WLD' ? (h[y]?.[field] ?? 0) : 0), 0)
       assert.ok(Math.abs(history.WLD[y][field] - sum) < 1e-6 && sum > 0)

@@ -1,0 +1,2047 @@
+{
+ "iso3": "MNG",
+ "name": "Mongolia",
+ "asOf": "2026-12-23",
+ "summary": "A democracy of about 3.5 million people between China and Russia, rich in coal and copper and short of patience with those who sell them. In the thirteen months to November 2026 it lost a speaker, a prime minister and a president, all from the same party, and it votes for a new president on 25 February 2027. The quarrels are fought in parliament, in court and on Sükhbaatar Square, seldom with weapons: where the mining money goes, whether a president or parliament should govern, and how close to stand to two very large neighbours. Exports are at a record, and prices rise by 14% a year.",
+ "government": {
+  "system": "Semi-presidential republic led by its parliament. The State Great Khural (126 seats, elected every four years, last in June 2024) chooses the prime minister. The president, elected for one six-year term, resigned in November 2026; the speaker is acting president until the election of 25 February 2027",
+  "since": 1992,
+  "lastElection": 2024,
+  "nextElection": 2028,
+  "everyYears": 4,
+  "rules": "MNG:mpp"
+ },
+ "blocs": [
+  {
+   "actor": "MNG:mpp",
+   "share": 0.35,
+   "year": 2024,
+   "source": 0
+  },
+  {
+   "actor": "MNG:dp",
+   "share": 0.301,
+   "year": 2024,
+   "source": 0
+  },
+  {
+   "actor": "MNG:hun",
+   "share": 0.104,
+   "year": 2024,
+   "source": 0
+  }
+ ],
+ "actors": [
+  {
+   "id": "MNG:mpp",
+   "name": "Mongolian People’s Party (MPP)",
+   "short": "MPP",
+   "kind": "party",
+   "base": "A national party machine with branches in every province, strongest in the countryside and among public servants; it was the only legal party until 1990",
+   "aim": "Keep the government it has led since 2016, win back the presidency in February 2027 and hold its two camps together until the 2028 parliamentary election",
+   "status": "Holds 68 of 126 seats and governs with the HUN Party and the National Coalition. Its chairman, Nyam-Osoryn Uchral, has been prime minister since March 2026, the third in nine months",
+   "since": 1920,
+   "weight": 10,
+   "arms": 0,
+   "size": {
+    "value": 68,
+    "unit": "of 126 seats in parliament",
+    "year": 2024,
+    "source": 0
+   },
+   "sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    40
+   ]
+  },
+  {
+   "id": "MNG:mpp-old",
+   "name": "MPP camp close to the former president",
+   "short": "MPP’s presidential camp",
+   "kind": "movement",
+   "base": "Senior MPP politicians, mostly born in the 1970s, who rose with Ukhnaagiin Khürelsükh, party leader until 2021 and president until November 2026",
+   "aim": "Keep control of the party and its nominations; some of its members favour a stronger presidency",
+   "status": "Lost its hold on the presidency when Khürelsükh resigned in November 2026 over a kickback claim that he denies. Its best-known contender, a former prime minister, is seeking the party’s nomination. Analysts see few differences of policy between the two camps, mostly personal loyalties",
+   "since": 2017,
+   "weight": 6,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    6,
+    3,
+    2,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "MNG:mpp-reform",
+   "name": "MPP camp of the 2021–2025 government",
+   "short": "MPP’s parliamentary camp",
+   "kind": "movement",
+   "base": "Mostly younger MPP members of parliament, born in the 1980s, who came up with the government of 2021 to 2025",
+   "aim": "Regain the party leadership, keep a strong parliament and prevent the presidency from directing the cabinet",
+   "status": "Lost the premiership in June 2025 and the speaker’s chair in October 2025. Its former speaker is under investigation for corruption, which his allies call political. In February 2026 the party chairman suggested taking away the membership of four politicians, he among them; in April some of the camp’s members joined the cabinet",
+   "since": 2021,
+   "weight": 4,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    6,
+    9,
+    10,
+    72
+   ]
+  },
+  {
+   "id": "MNG:dp",
+   "name": "Democratic Party (DP)",
+   "short": "Democratic Party",
+   "kind": "party",
+   "base": "Heir of the 1990 democracy movement, strong among city voters, business people and those who vote against the MPP",
+   "aim": "Win the presidential election of February 2027, its first national victory since 2017, and break the MPP’s hold on every high office",
+   "status": "Main opposition. Won 42 seats in 2024, sat in government until it was expelled in May 2025, and boycotted parliament for two weeks in March 2026. It asked for the president’s resignation in November. One of its deputies left for a smaller party in December",
+   "since": 2000,
+   "weight": 7,
+   "arms": 0,
+   "size": {
+    "value": 42,
+    "unit": "of 126 seats in parliament",
+    "year": 2024,
+    "source": 0
+   },
+   "sources": [
+    0,
+    11,
+    12,
+    13,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "MNG:hun",
+   "name": "HUN Party",
+   "short": "HUN Party",
+   "kind": "party",
+   "base": "Young, urban and educated voters, and Mongolians abroad",
+   "aim": "Become the third force and grow in the 2028 parliamentary election",
+   "status": "Won 8 seats in 2024 and holds 7 since a member who disagreed with its role in government left in 2025. In government with the MPP; its chairman is a deputy prime minister and does not intend to run for president",
+   "since": 2011,
+   "weight": 3,
+   "arms": 0,
+   "size": {
+    "value": 8,
+    "unit": "of 126 seats in parliament",
+    "year": 2024,
+    "source": 0
+   },
+   "sources": [
+    0,
+    14,
+    7,
+    13
+   ]
+  },
+  {
+   "id": "MNG:presidency",
+   "name": "Presidency of Mongolia",
+   "short": "Presidency",
+   "kind": "institution",
+   "base": "Elected by the whole country for a single six-year term; commands the armed forces, appoints judges and can veto laws",
+   "aim": "Keep a say over justice, security and the choice of governments, against a parliament that claims the last word",
+   "status": "Vacant since 19 November 2026, when a president resigned for the first time. The speaker of parliament is acting head of state until the vote of 25 February 2027",
+   "since": 1990,
+   "weight": 6,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    7,
+    15,
+    3,
+    8
+   ]
+  },
+  {
+   "id": "MNG:army",
+   "name": "Mongolian Armed Forces",
+   "short": "Armed forces",
+   "kind": "army",
+   "base": "The state; conscripts serve twelve months and professionals serve in peacekeeping",
+   "aim": "Guard a country of two neighbours and earn standing through United Nations missions",
+   "status": "Takes no visible part in politics; it was called into the capital for two days during the riot of July 2008. About 19,000 soldiers have served in peacekeeping, a high number for a country of this size; much of the equipment dates from the Soviet years",
+   "since": 1921,
+   "weight": 3,
+   "arms": 3,
+   "size": null,
+   "sources": [
+    16,
+    17
+   ]
+  },
+  {
+   "id": "MNG:iaac",
+   "name": "Independent Authority Against Corruption",
+   "short": "Anti-graft agency",
+   "kind": "institution",
+   "base": "Citizens who want officials investigated; its director is nominated by the president and approved by parliament",
+   "aim": "Prosecute bribery and unexplained wealth in public office",
+   "status": "Indicted a former mayor of the capital in September 2026 and said in November that it had found no proof of a cash payout to the president.",
+   "since": 2007,
+   "weight": 5,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    18,
+    19,
+    15,
+    20
+   ]
+  },
+  {
+   "id": "MNG:square",
+   "name": "Sükhbaatar Square protest movements",
+   "short": "The square",
+   "kind": "movement",
+   "base": "Young people of the capital, organised online and without a single leader: the coal protests of 2022, “It’s easy to resign” in 2025, the mining dividend petition of 2026",
+   "aim": "Make officials answer for missing mining money and give citizens a direct share of it",
+   "status": "Its petition of 2025 helped bring down a prime minister. Petitions with about 100,000 signatures each forced parliament to take up asset seizure and cash payment of the copper dividend in late 2026; the anti-corruption rally of 9 December was called by a mining businessman who is open to running for president",
+   "since": 2022,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 59000,
+    "unit": "signatures on the 2025 petition",
+    "year": 2025,
+    "source": 12
+   },
+   "sources": [
+    21,
+    12,
+    22,
+    20,
+    7
+   ]
+  },
+  {
+   "id": "MNG:cmtu",
+   "name": "Confederation of Mongolian Trade Unions",
+   "short": "Trade unions",
+   "kind": "union or business",
+   "base": "Teachers, doctors, miners, railway and energy workers",
+   "aim": "Pay that keeps up with prices, first in schools and hospitals",
+   "status": "Teachers and doctors struck for about a week in October 2025 for a basic salary of 3.5 million tugrik. Public pay rises by 10% in 2027 with inflation at 14%",
+   "since": 1927,
+   "weight": 4,
+   "arms": 0,
+   "size": {
+    "value": 230000,
+    "unit": "members",
+    "year": 2025,
+    "source": 23
+   },
+   "sources": [
+    23,
+    6,
+    24
+   ]
+  },
+  {
+   "id": "MNG:erdenes",
+   "name": "State mining companies (Erdenes Mongol, Erdenes Tavan Tolgoi, Erdenet)",
+   "short": "State mines",
+   "kind": "union or business",
+   "base": "Owned by the state on behalf of all citizens; run by appointees of the government of the day",
+   "aim": "Sell as much coal and copper as the railways and China will take, and pay for the budget",
+   "status": "They earn more than the whole net profit of the 67 state-owned groups, because the others together lose money. The coal company was put under special rule after the scandal of 2022, and free shares in the Erdenet copper mine are proposed for every citizen",
+   "since": 2010,
+   "weight": 6,
+   "arms": 0,
+   "size": {
+    "value": 1.8,
+    "unit": "trillion tugrik of profit from state mining companies",
+    "year": 2025,
+    "source": 25
+   },
+   "sources": [
+    25,
+    26,
+    21
+   ]
+  },
+  {
+   "id": "MNG:ot",
+   "name": "Oyu Tolgoi LLC and Rio Tinto",
+   "short": "Oyu Tolgoi",
+   "kind": "union or business",
+   "base": "Foreign and Mongolian shareholders of the largest copper mine; the state owns 34%",
+   "aim": "Repay the cost of the underground mine, pay a dividend only when lenders and copper prices allow it, and keep its agreements with the state",
+   "status": "Agreed cheaper financing with the government in June 2026 and a first dividend in 2027, without promising the 3 trillion tugrik that politicians have announced",
+   "since": 2009,
+   "weight": 5,
+   "arms": 0,
+   "size": {
+    "value": 34,
+    "unit": "percent held by the state",
+    "year": 2026,
+    "source": 22
+   },
+   "sources": [
+    22,
+    27
+   ]
+  },
+  {
+   "id": "MNG:rivers",
+   "name": "River and pasture protection groups",
+   "short": "River movements",
+   "kind": "community organisation",
+   "base": "Herder families and small towns near mines, each defending its own river or valley",
+   "aim": "Stop or repair mining that spoils water and grazing, and get a legal say over land that they use but do not own",
+   "status": "Many small groups and no national party. A coalition of river movements won stricter rules in 2006 and dissolved in 2008 after disagreements; a successor obtained a ban on mining at the headwaters of rivers. The law still leaves social impact and compensation vague",
+   "since": 2001,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    28,
+    29,
+    30,
+    61
+   ]
+  },
+  {
+   "id": "MNG:city",
+   "name": "Government of the Capital City, Ulaanbaatar",
+   "short": "Ulaanbaatar city hall",
+   "kind": "regional government",
+   "base": "About 1.8 million people, around half the country; two-thirds live in ger districts without full services",
+   "aim": "Replace coal stoves and ger districts with flats and pipes, and get the traffic to move",
+   "status": "Led since May 2026 by a new MPP mayor after his predecessor was dismissed. 36% of the 2027 budget goes to debt, fuel subsidies and transport",
+   "since": 1924,
+   "weight": 6,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    31,
+    32,
+    19,
+    33
+   ]
+  },
+  {
+   "id": "MNG:gandan",
+   "name": "Gandantegchinlen Monastery",
+   "short": "Gandan Monastery",
+   "kind": "religious body",
+   "base": "The country’s main Buddhist monastery; about half of Mongolians are Buddhists",
+   "aim": "Restore Buddhist teaching after the destruction of the 1930s and keep its ties with the Tibetan school",
+   "status": "Respected and careful. The recognition of a new Mongolian lineage holder at a ceremony in India in 2023 is watched closely in Beijing",
+   "since": 1809,
+   "weight": 3,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    34,
+    35,
+    36,
+    37
+   ]
+  },
+  {
+   "id": "MNG:bayan",
+   "name": "Bayan-Ölgii provincial government",
+   "short": "Bayan-Ölgii",
+   "kind": "regional government",
+   "base": "The westernmost province, where 93% of people are Kazakhs and Kazakh is the first language of most",
+   "aim": "Keep Kazakh in school and public life, and get roads and money from a distant capital",
+   "status": "Works within the national parties, mostly on questions of culture and investment. Output per person is less than a quarter of the capital’s",
+   "since": 1940,
+   "weight": 2,
+   "arms": 0,
+   "size": null,
+   "sources": [
+    38,
+    39,
+    29,
+    33
+   ]
+  }
+ ],
+ "divides": [
+  {
+   "id": "MNG:coal-money",
+   "title": "Who ate the money from the mines",
+   "kind": "class",
+   "sides": [
+    {
+     "name": "The governing party and the state mining companies",
+     "actors": [
+      "MNG:mpp",
+      "MNG:erdenes"
+     ]
+    },
+    {
+     "name": "The square, the unions and the opposition",
+     "actors": [
+      "MNG:square",
+      "MNG:cmtu",
+      "MNG:dp"
+     ]
+    }
+   ],
+   "about": "Coal and copper pay for the state, and many citizens believe that insiders take the best part. In 2022 crowds tried to enter the Government Palace over coal said to be worth 12.9 billion dollars. In 2025 a petition over the spending of a prime minister’s family helped to remove him. In 2026 the president left over a claim, unproven, that politicians took kickbacks for the coal railway, given in 2019 to a private company without a tender and under state secrecy; he and the company deny it. The anger is not only for the governing party: a scandal of 2018 involved senior officials of the Democratic Party too. Several officials have been convicted since 2022 and many cases are still open. The government answers with an asset seizure bill and a promise of cash from the copper mine. Mongolia scored 31 out of 100 for perceived corruption in 2025, its lowest in more than ten years.",
+   "regions": [
+    "Ulaanbaatar",
+    "Darkhan",
+    "Ömnögovi"
+   ],
+   "since": 2009,
+   "rung": 2,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2022,
+     "what": "About 5,000 people gathered in the frost on 4 December over stolen export coal. The next day some tried to storm the Government Palace; 13 police officers and interior troops were hurt that night, and about 30 protesters in the first week.",
+     "source": 21
+    },
+    {
+     "year": 2025,
+     "what": "Three weeks of protest led by young people ended with the prime minister losing a confidence vote on 3 June.",
+     "source": 12
+    },
+    {
+     "year": 2025,
+     "what": "Public school teachers and doctors struck for about a week in October over pay.",
+     "source": 6
+    },
+    {
+     "year": 2026,
+     "what": "Protesters blocked copper exports from Oyu Tolgoi for almost a day in June to demand a larger national share.",
+     "source": 71
+    }
+   ],
+   "triggers": [
+    "Inflation, at 14% in November 2026, with food up by almost a fifth",
+    "A promised mining dividend that arrives late, small or not at all",
+    "A new leak about contracts under state secrecy",
+    "Fuel queues in winter"
+   ],
+   "restraints": [
+    "Officials who resign or are arrested when the square fills",
+    "Elections that people still trust enough to wait for",
+    "The memory of 2008, when police killed five people",
+    "Pensions, wages and cash payments that rise before votes"
+   ],
+   "settlement": "Mining contracts and company accounts are published, stolen money is recovered through the courts, and the wealth fund pays every citizen by a rule that no cabinet can change.",
+   "rupture": "Prices jump in a cold winter, a dividend is cancelled, a crowd enters the Government Palace and the police fire on it.",
+   "share": 0.4,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.45,
+      "bargain": 0.45,
+      "repress": 0.1
+     },
+     "high": {
+      "bargain": 0.5,
+      "settle": 0.2,
+      "repress": 0.2,
+      "split": 0.1
+     },
+     "because": "In 2022 it opened hearings and arrested managers of the coal company, in 2025 it let its own prime minister fall, and in 2026 it answered petitions with bills. In 2022 it also threatened to clear the square by force."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.65,
+      "protest": 0.3,
+      "bargain": 0.05
+     },
+     "high": {
+      "protest": 0.8,
+      "campaign": 0.12,
+      "fight": 0.03,
+      "settle": 0.05
+     },
+     "because": "It collects signatures in quiet months and fills Sükhbaatar Square when a scandal breaks. The crowds of 2022 and 2025 went home once someone resigned or was arrested."
+    }
+   ],
+   "sources": [
+    21,
+    12,
+    6,
+    22,
+    20,
+    24,
+    2,
+    65,
+    66,
+    14
+   ]
+  },
+  {
+   "id": "MNG:one-party",
+   "title": "One party in every chair",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The MPP and those who govern with it",
+     "actors": [
+      "MNG:mpp",
+      "MNG:hun",
+      "MNG:city"
+     ]
+    },
+    {
+     "name": "The Democratic Party and critics of concentrated power",
+     "actors": [
+      "MNG:dp",
+      "MNG:square"
+     ]
+    }
+   ],
+   "about": "The MPP has governed since 2016 and has held the presidency, the parliament and city hall together since 2021. The Democratic Party says that one party cannot check itself. It shared power for ten months, was expelled, then stayed away from parliament in March 2026 until the prime minister resigned; some MPP deputies stayed away as well. The MPP answers that voters gave it these offices. The presidential vote was moved to February 2027, in midwinter, and a second chance to vote is required wherever turnout in a polling station stays under half.",
+   "regions": [
+    "Ulaanbaatar",
+    "All provinces"
+   ],
+   "since": 1990,
+   "rung": 1,
+   "trend": "rising",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2008,
+     "what": "A protest against the election result became a riot: police killed five people, the headquarters of the ruling party burned and the first state of emergency lasted four days.",
+     "source": 17
+    },
+    {
+     "year": 2017,
+     "what": "The Democratic candidate narrowly won the first presidential run-off while the MPP controlled parliament.",
+     "source": 11
+    },
+    {
+     "year": 2026,
+     "what": "A Democratic boycott, and the absence of some MPP deputies, left parliament without a quorum for two weeks. The prime minister resigned.",
+     "source": 6
+    },
+    {
+     "year": 2026,
+     "what": "A writer who sought a small party’s nomination for president was detained for about a month in September, on suspicion of undermining national unity in an old interview. Some media linked it to his candidacy.",
+     "source": 7
+    }
+   ],
+   "triggers": [
+    "A close or repeated vote in February 2027",
+    "Turnout below half in some districts and a second round in the cold",
+    "An arrest of an opposition candidate during the campaign",
+    "A change in the electoral law shortly before the vote of 2028"
+   ],
+   "restraints": [
+    "Peaceful changes of government since 1990",
+    "The memory of July 2008",
+    "A Democratic Party with several factions of its own",
+    "A Constitutional Court that both parties still go to"
+   ],
+   "settlement": "The parties agree on electoral rules that last more than one election, and the head of the largest party no longer chairs parliament.",
+   "rupture": "A presidential result is contested, two crowds meet on Sükhbaatar Square and a state of emergency is declared with no date for its end.",
+   "share": 0.24,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.4,
+      "repress": 0.1
+     },
+     "high": {
+      "bargain": 0.5,
+      "campaign": 0.2,
+      "repress": 0.2,
+      "settle": 0.1
+     },
+     "because": "It has brought rivals into coalitions and dropped them when they disagreed. In 2008, with the party in power, a state of emergency was declared and police fired on the crowd; in 2026 it changed the prime minister to end a boycott."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.65,
+      "bargain": 0.2,
+      "protest": 0.1,
+      "split": 0.05
+     },
+     "high": {
+      "protest": 0.55,
+      "campaign": 0.25,
+      "bargain": 0.1,
+      "split": 0.1
+     },
+     "because": "It fights in parliament, by walkouts and boycotts, and joins street protests that others start. It has split over its own nominations, as in 2021."
+    }
+   ],
+   "sources": [
+    6,
+    11,
+    17,
+    7,
+    13,
+    40,
+    41
+   ]
+  },
+  {
+   "id": "MNG:party-war",
+   "title": "Two camps in the ruling party, and the question of the presidency",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "The camp of the former president and defenders of a strong presidency",
+     "actors": [
+      "MNG:mpp-old",
+      "MNG:presidency"
+     ]
+    },
+    {
+     "name": "The camp of the 2021–2025 government and defenders of parliament",
+     "actors": [
+      "MNG:mpp-reform"
+     ]
+    }
+   ],
+   "about": "Since 2025 the real contest for power has run inside the MPP. One camp grew up around the president who resigned in November 2026, the other around the prime minister who fell in June 2025. Within one autumn they drove out a speaker and voted out a prime minister, whom a president’s veto and the Constitutional Court put back. Behind the quarrel is an older one: whether an elected president should govern, or parliament. The outgoing president suggested a referendum on it. A former prime minister says that the presidency already ran a shadow cabinet through the National Security Council.",
+   "regions": [
+    "Ulaanbaatar"
+   ],
+   "since": 2017,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 2017,
+     "what": "The party split in two after losing the presidential election, and the cabinet fell in September.",
+     "source": 15
+    },
+    {
+     "year": 2025,
+     "what": "Parliament voted in October to remove a prime minister after four months; the president vetoed it and the Constitutional Court annulled it.",
+     "source": 6
+    },
+    {
+     "year": 2026,
+     "what": "The president announced his resignation on 17 November, three days after a former mayor from the rival camp accused him of taking money, which he denies. The mayor had himself been indicted in September.",
+     "source": 15
+    }
+   ],
+   "triggers": [
+    "The choice of the MPP’s presidential candidate in January 2027",
+    "A return of the former president to the party leadership",
+    "A referendum on the constitution",
+    "Indictments that fall on one camp only"
+   ],
+   "restraints": [
+    "A majority of a few seats that both camps need",
+    "A compromise chairman accepted by both",
+    "A Constitutional Court whose rulings were obeyed in 2025",
+    "95 votes needed to change the constitution"
+   ],
+   "settlement": "The constitution is amended by a wide majority to say plainly who leads the government, and the party elects its leader by a rule that the loser accepts.",
+   "rupture": "The party breaks up, two leaders claim the same office, and the police and the prosecutors must choose whom to obey.",
+   "share": 0.18,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.4,
+      "repress": 0.1
+     },
+     "high": {
+      "bargain": 0.35,
+      "campaign": 0.35,
+      "repress": 0.15,
+      "split": 0.15
+     },
+     "because": "It has worked through nominations, vetoes and well-timed resignations, and in 2025 through a justice minister who promised to investigate the other camp."
+    },
+    {
+     "side": 1,
+     "low": {
+      "bargain": 0.5,
+      "campaign": 0.45,
+      "split": 0.05
+     },
+     "high": {
+      "campaign": 0.45,
+      "bargain": 0.25,
+      "split": 0.25,
+      "protest": 0.05
+     },
+     "because": "It gathers signatures in parliament and gives interviews. In 2025 its candidate withdrew for the sake of party unity rather than leave, and in March 2026 some of its deputies stayed away from parliament."
+    }
+   ],
+   "sources": [
+    6,
+    10,
+    8,
+    42,
+    3,
+    9,
+    15,
+    19
+   ]
+  },
+  {
+   "id": "MNG:mines-pasture",
+   "title": "Mines against pasture and rivers",
+   "kind": "regional",
+   "sides": [
+    {
+     "name": "The mining companies and the ministries that license them",
+     "actors": [
+      "MNG:ot",
+      "MNG:erdenes",
+      "MNG:mpp"
+     ]
+    },
+    {
+     "name": "River movements and herder communities near the mines",
+     "actors": [
+      "MNG:rivers"
+     ]
+    }
+   ],
+   "about": "The herds and the mines need the same land and the same water. More than 2,700 mineral licences exist, and most pay little attention to the people who graze there. Herders use the pasture but have no title to it, so they have little to bargain with. The mines pay for town halls and other public buildings in the Gobi, and one elected government after another has supported mining. Protest stays local: each group defends its own river, and no herders’ party has ever formed.",
+   "regions": [
+    "Ömnögovi",
+    "Dornogovi",
+    "Övörkhangai",
+    "Khentii"
+   ],
+   "since": 2001,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "Goldman Environmental Foundation",
+     "iso3": "USA",
+     "side": 1,
+     "how": "Gave its 2007 prize to a leader of the Ongi River Movement, which made the cause known abroad",
+     "source": 28
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2006,
+     "what": "After years of campaigning, river movements obtained stricter mining rules, and a gold company on the Ongi was closed.",
+     "source": 28
+    },
+    {
+     "year": 2013,
+     "what": "An environmental leader was arrested for trying to enter a protected government area with a firearm; he was sentenced to prison and pardoned in 2015.",
+     "source": 28
+    }
+   ],
+   "triggers": [
+    "Dry wells near a mine after a summer without rain",
+    "New licences for uranium or critical minerals",
+    "A large dzud that leaves herders with nothing but the land",
+    "Road dust and accidents on the coal routes"
+   ],
+   "restraints": [
+    "Jobs and public buildings paid for by the mines",
+    "Agreements that companies must sign with each district",
+    "Groups that care for one valley and rarely unite",
+    "Coal moving from lorries to rail"
+   ],
+   "settlement": "Herders receive enforceable rights to the pasture and water they use, and a district can refuse a mine or name its price.",
+   "rupture": "A district cuts the road and the water line to a large mine, guards and herders fight, and the army is sent to protect exports.",
+   "share": 0.09,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.6,
+      "campaign": 0.35,
+      "repress": 0.05
+     },
+     "high": {
+      "bargain": 0.5,
+      "repress": 0.25,
+      "settle": 0.15,
+      "campaign": 0.1
+     },
+     "because": "Companies sign local agreements and pay for public buildings; the state imprisoned an activist arrested with a firearm in 2013 and pardoned him two years later."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.65,
+      "bargain": 0.3,
+      "protest": 0.05
+     },
+     "high": {
+      "protest": 0.6,
+      "campaign": 0.2,
+      "bargain": 0.15,
+      "fight": 0.05
+     },
+     "because": "The Ongi River Movement worked through local councils, coalitions and new laws. The arrest of 2013, with a firearm at the government building, is the exception."
+    }
+   ],
+   "sources": [
+    29,
+    30,
+    28,
+    22,
+    61
+   ]
+  },
+  {
+   "id": "MNG:two-neighbours",
+   "title": "How close to stand to China and Russia",
+   "kind": "political",
+   "sides": [
+    {
+     "name": "Government and state companies that build on the two neighbours",
+     "actors": [
+      "MNG:mpp",
+      "MNG:erdenes"
+     ]
+    },
+    {
+     "name": "Deputies, protesters and Buddhist clergy who want more distance",
+     "actors": [
+      "MNG:dp",
+      "MNG:square",
+      "MNG:gandan"
+     ]
+    }
+   ],
+   "about": "Over 90% of exports go to China and almost all fuel comes from Russia. Ministers defend the railway and coal contracts as settled business that brings money now. Critics say that each contract makes the next refusal more expensive. In 2026 deputies asked to oversee a coal and rail deal with China and were told not to antagonise Beijing. Religion is part of it: Mongolian Buddhists look to the Tibetan school, and Beijing has reacted sharply each time. The government’s answer is the “third neighbour” policy: ties with richer countries farther away, and now with Central Asia as well.",
+   "regions": [
+    "Ulaanbaatar",
+    "Ömnögovi",
+    "Selenge"
+   ],
+   "since": 1990,
+   "rung": 1,
+   "trend": "steady",
+   "backers": [
+    {
+     "who": "China, through its state companies and embassy",
+     "iso3": "CHN",
+     "side": 0,
+     "how": "Its state railway builder lays the cross-border line, its buyers take the coal, and its ambassador publicly defended the contracts in 2026",
+     "source": 43
+    },
+    {
+     "who": "Russia, as supplier of fuel",
+     "iso3": "RUS",
+     "side": 0,
+     "how": "Sells almost all of the country’s fuel and asks to open its own filling stations",
+     "source": 44
+    }
+   ],
+   "precedents": [
+    {
+     "year": 2016,
+     "what": "After a visit by the Dalai Lama, China put tariffs on Mongolian goods, closed a border crossing and broke off loan talks.",
+     "source": 35
+    },
+    {
+     "year": 2024,
+     "what": "Russia’s president was received in Ulaanbaatar although the International Criminal Court, of which Mongolia is a member, had asked for his arrest.",
+     "source": 45
+    }
+   ],
+   "triggers": [
+    "A dispute between Beijing and the Tibetan clergy over a senior lama",
+    "A long fuel cut",
+    "A gas pipeline guarded by foreign staff",
+    "A sudden fall in Chinese coal purchases"
+   ],
+   "restraints": [
+    "No party wants to break with either neighbour",
+    "China has mostly been patient with Mongolia",
+    "A policy of many partners that every government has kept",
+    "Regular visits and agreements with partners farther away"
+   ],
+   "settlement": "Contracts with both neighbours are published and voted on, a fuel reserve covers three months, and religious questions are left to the monasteries.",
+   "rupture": "A border closes for months, shops empty, crowds turn on foreign companies and one neighbour offers help that is difficult to send home.",
+   "share": 0.06,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.75,
+      "campaign": 0.25
+     },
+     "high": {
+      "bargain": 0.75,
+      "settle": 0.15,
+      "repress": 0.1
+     },
+     "because": "It has given way when pressed: there has been no visit by the Dalai Lama since the border closure of 2016, and in 2024 it left the arrest warrant aside."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.85,
+      "bargain": 0.15
+     },
+     "high": {
+      "protest": 0.5,
+      "campaign": 0.4,
+      "bargain": 0.1
+     },
+     "because": "In 2026 deputies asked to oversee the coal and rail deal, and the coal protests of 2022 demanded the names of the officials involved in sales to China. The monasteries avoid the street."
+    }
+   ],
+   "sources": [
+    43,
+    46,
+    44,
+    37,
+    35,
+    1,
+    68,
+    69,
+    36,
+    47
+   ]
+  },
+  {
+   "id": "MNG:kazakh-west",
+   "title": "The Kazakh west and a distant capital",
+   "kind": "ethnic",
+   "sides": [
+    {
+     "name": "National government in Ulaanbaatar",
+     "actors": [
+      "MNG:mpp"
+     ]
+    },
+    {
+     "name": "Bayan-Ölgii province and its representatives",
+     "actors": [
+      "MNG:bayan"
+     ]
+    }
+   ],
+   "about": "Bayan-Ölgii is the only province with a Kazakh and Muslim majority. Many people there speak Mongolian as a second language, if at all, and output per person is less than a quarter of the capital’s. About 80,000 people left for Kazakhstan in the early 1990s; some have come back. The questions are ordinary ones: the language of school, roads, jobs. No party or movement is known to ask for separation, and the province votes for the national parties.",
+   "regions": [
+    "Bayan-Ölgii",
+    "Khovd"
+   ],
+   "since": 1940,
+   "rung": 0,
+   "trend": "steady",
+   "backers": [],
+   "precedents": [
+    {
+     "year": 1991,
+     "what": "After the end of the one-party state, about 80,000 people moved from the province to Kazakhstan within three years.",
+     "source": 38
+    }
+   ],
+   "triggers": [
+    "A law that reduces teaching in Kazakh",
+    "A campaign that calls the minority disloyal",
+    "A bad winter with roads closed for weeks"
+   ],
+   "restraints": [
+    "A province of its own since 1940",
+    "Good relations between Mongolia and Kazakhstan",
+    "Seats in parliament within the national parties",
+    "Kazakhstan as an open door for those who want to leave"
+   ],
+   "settlement": "Schooling in both languages is written into law and paid for, and the road and power line to the west are finished.",
+   "rupture": "A language law passes without the province, its officials resign together, and a local quarrel is treated in the capital as a question of loyalty.",
+   "share": 0.03,
+   "playbook": [
+    {
+     "side": 0,
+     "low": {
+      "bargain": 0.8,
+      "campaign": 0.2
+     },
+     "high": {
+      "bargain": 0.7,
+      "repress": 0.15,
+      "settle": 0.15
+     },
+     "because": "Since 1940 it has governed the province through local officials, most of them Kazakh. What is argued over today is culture and money."
+    },
+    {
+     "side": 1,
+     "low": {
+      "campaign": 0.5,
+      "bargain": 0.5
+     },
+     "high": {
+      "bargain": 0.45,
+      "campaign": 0.35,
+      "protest": 0.2
+     },
+     "because": "Its politicians work inside the national parties for culture and funds; the unhappy have tended to move to Kazakhstan rather than protest."
+    }
+   ],
+   "sources": [
+    38,
+    39,
+    29,
+    33
+   ]
+  }
+ ],
+ "rivals": [
+  {
+   "iso3": "CHN",
+   "about": "Takes more than 90% of exports and builds the new railway. In 2016 it closed a crossing after a visit by the Dalai Lama; in 2026 a coal and rail deal caused a quarrel in parliament. The border itself is not disputed.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 43
+  },
+  {
+   "iso3": "RUS",
+   "about": "Supplier of almost all fuel. Its own shortages cut exports in 2026 and brought queues and rationing to Mongolia, and its ambassador used the moment to ask again for Russian filling stations. Both sides call the relationship friendly.",
+   "rung": 1,
+   "trend": "steady",
+   "source": 44
+  }
+ ],
+ "tilt": {
+  "civilWar": 0.55,
+  "coup": 0.65,
+  "autocracy": 0.9,
+  "growth": 1.1,
+  "because": "No armed group exists, no region asks to leave, and the army has stayed out of politics since 1990. Large crowds in 2022 and 2025 ended with arrests and a resignation, not deaths. Five people were killed in the election riot of 2008, which remains the worst political violence of the democratic years. Freedom House gives 84 points out of 100, but one party holds most offices and perceived corruption is at its worst in more than a decade. The World Bank expects growth of about 5.5%, driven by mining, which can also turn quickly."
+ },
+ "economy": {
+  "engines": [
+   "Coal: exports passed 100 million tonnes in 2026",
+   "Copper and gold from Oyu Tolgoi and Erdenet",
+   "Herds of about 58 million animals, with cashmere and meat",
+   "Construction and services fed by mining income",
+   "A second railway to China, due to open in 2027"
+  ],
+  "weakSpots": [
+   "More than 90% of exports go to China",
+   "Almost all fuel comes from Russia, with queues and rationing in 2026",
+   "Inflation of 14% in November 2026, and food up by 19.7%",
+   "State companies whose profit comes almost only from two mines",
+   "Dzud winters, steppe fires and worn-out pasture",
+   "A capital in debt, with a 500 million dollar bond to refinance in 2027"
+  ]
+ },
+ "threads": [
+  {
+   "id": "MNG:copper-dividend",
+   "title": "The first dividend from Oyu Tolgoi",
+   "kind": "economy",
+   "tone": "good",
+   "headline": "Every citizen received money from Oyu Tolgoi, the first dividend the copper mine had paid to the state",
+   "aside": "Shopkeepers had been informed of the date in good time, and so had the prices.",
+   "earliest": 2027,
+   "latest": 2034,
+   "chance": 0.65,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The government has announced about 857,000 tugrik a person for 2027. Rio Tinto says that a dividend will be paid but that it does not hold the full amount in cash.",
+   "sources": [
+    27,
+    22
+   ]
+  },
+  {
+   "id": "MNG:gashuun-rail",
+   "title": "Coal crosses the border by train",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The first coal train crossed into China at Gashuun Sukhait, and the queue of lorries disappeared",
+   "aside": "Two gauges were laid side by side, so that each country could keep its own opinion about the width of a railway.",
+   "earliest": 2027,
+   "latest": 2031,
+   "chance": 0.88,
+   "needs": [
+    "peace"
+   ],
+   "stops": [],
+   "today": "The last rails of the second railway between the two countries were laid in December 2026. It is due to be finished in early 2027 and to carry 30 million tonnes a year.",
+   "sources": [
+    47,
+    46,
+    66
+   ]
+  },
+  {
+   "id": "MNG:refinery",
+   "title": "The refinery at Altanshiree",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "The country’s first oil refinery began to sell petrol from Altanshiree in the Gobi",
+   "aside": "It had been promised as independence from Russian fuel, and in some years it even ran without Russian crude.",
+   "earliest": 2028,
+   "latest": 2037,
+   "chance": 0.6,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Built with an Indian loan of about 1.7 billion dollars, it was first due in 2022, then in 2026, and now in 2028. Where all its crude will come from is not settled. Russia supplied nearly all fuel before the shortages of 2026.",
+   "sources": [
+    48,
+    1,
+    49,
+    67
+   ]
+  },
+  {
+   "id": "MNG:uranium",
+   "title": "Uranium from Zuuvch-Ovoo",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "The first drums of uranium from Zuuvch-Ovoo left the Gobi for France",
+   "aside": "It lit a great many kitchens in Lyon, while the power station in Ulaanbaatar continued to burn coal.",
+   "earliest": 2029,
+   "latest": 2042,
+   "chance": 0.5,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Mongolia and the French group Orano signed a deal of 1.6 billion dollars in January 2025 for the Zuuvch-Ovoo deposit.",
+   "sources": [
+    50
+   ]
+  },
+  {
+   "id": "MNG:counter-strike",
+   "title": "A world title in Counter-Strike",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "A Mongolian team won a Counter-Strike major, and schools opened late the next morning",
+   "aside": "The victory parade used the same square as the protests and required fewer police.",
+   "earliest": 2027,
+   "latest": 2042,
+   "chance": 0.3,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "The MongolZ won the Esports World Cup in 2025 and lost the final of a major the same year, the first Asian team to get so far. The state is among the team’s partners.",
+   "sources": [
+    36,
+    51
+   ]
+  },
+  {
+   "id": "MNG:square-again",
+   "title": "The square removes another government",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "The prime minister resigned after three weeks of protest on Sükhbaatar Square",
+   "aside": "The outgoing cabinet had been in office long enough to order its official portrait but not to collect it.",
+   "earliest": 2028,
+   "latest": 2046,
+   "chance": 0.5,
+   "needs": [
+    "protest",
+    "democracy"
+   ],
+   "stops": [],
+   "today": "Protests led by young people helped to bring down a prime minister in June 2025, and Mongolia had three prime ministers within a year.",
+   "sources": [
+    12,
+    9
+   ]
+  },
+  {
+   "id": "MNG:border-closed",
+   "title": "A border closed over a ceremony",
+   "kind": "politics",
+   "tone": "bad",
+   "headline": "China closed the main border crossing for weeks after a Buddhist ceremony in Ulaanbaatar",
+   "aside": "The reason given was maintenance.",
+   "earliest": 2028,
+   "latest": 2058,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [
+    "war"
+   ],
+   "today": "In 2016, after a visit by the Dalai Lama, China raised tariffs and closed a crossing. Mongolian foreign-policy experts fear a new dispute over a reincarnation.",
+   "sources": [
+    35,
+    37
+   ]
+  },
+  {
+   "id": "MNG:great-dzud",
+   "title": "The worst winter for the herds",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "A dzud killed more than twelve million animals, the heaviest loss ever counted in one winter",
+   "aside": "The insurance paid for those animals that had been registered.",
+   "earliest": 2028,
+   "latest": 2052,
+   "chance": 0.4,
+   "needs": [],
+   "stops": [],
+   "today": "The winter of 2009–2010 killed about eight million animals and that of 2023–2024 killed 7.1 million, over a tenth of the national herd. At the end of 2025 there were about 58 million.",
+   "sources": [
+    52,
+    53
+   ]
+  },
+  {
+   "id": "MNG:referendum",
+   "title": "President or parliament, by referendum",
+   "kind": "politics",
+   "tone": "neutral",
+   "headline": "Voters were asked who should govern, a president or a parliament, and chose parliament",
+   "aside": "The question had been debated since 1992, and it was debated again the following week.",
+   "earliest": 2030,
+   "latest": 2052,
+   "chance": 0.18,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup",
+    "war"
+   ],
+   "today": "The president who resigned in November 2026 told parliament that the system of government could be put to a referendum. No step has been taken; an amendment needs 95 votes of 126.",
+   "sources": [
+    8,
+    2
+   ]
+  },
+  {
+   "id": "MNG:gas-pipeline",
+   "title": "Russian gas under the steppe",
+   "kind": "energy",
+   "tone": "neutral",
+   "headline": "Russian gas began to flow to China through a pipeline under the Mongolian steppe",
+   "aside": "The map unveiled at the ceremony showed three countries. The valve was in the first of them.",
+   "earliest": 2033,
+   "latest": 2050,
+   "chance": 0.25,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar",
+    "oilDecline"
+   ],
+   "today": "Russia calls a memorandum of September 2025 a breakthrough and China’s five-year plan now mentions preparatory work. Mongolia left the pipeline out of its own programme to 2028.",
+   "sources": [
+    54,
+    37
+   ]
+  },
+  {
+   "id": "MNG:woman-president",
+   "title": "A woman elected president",
+   "kind": "politics",
+   "tone": "good",
+   "headline": "Mongolia elected a woman as president for the first time",
+   "aside": "A woman had already headed the state for nine months from 1953, as a temporary arrangement. The permanent one took a little longer to approve.",
+   "earliest": 2033,
+   "latest": 2063,
+   "chance": 0.55,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "coup"
+   ],
+   "today": "Every president elected since 1990 has been a man; Sükhbaataryn Yanjmaa was acting head of state in 1953–1954. Two women members of parliament are seeking the Democratic nomination for the vote of February 2027, and one the MPP’s.",
+   "sources": [
+    7,
+    70
+   ]
+  },
+  {
+   "id": "MNG:metro",
+   "title": "The Ulaanbaatar metro",
+   "kind": "infrastructure",
+   "tone": "good",
+   "headline": "The first metro line opened under Peace Avenue in Ulaanbaatar",
+   "aside": "The project was approved in 2012; some of the engineers were the grandchildren of the feasibility study.",
+   "earliest": 2036,
+   "latest": 2062,
+   "chance": 0.35,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "debt",
+    "war"
+   ],
+   "today": "Approved in 2012 and due in 2020, the 19-kilometre line has no financing. In late 2026 the mayor doubted that the city could afford it, and traffic moved at 3 to 5 kilometres an hour.",
+   "sources": [
+    55,
+    32
+   ]
+  },
+  {
+   "id": "MNG:pasture-title",
+   "title": "Rights to the pasture",
+   "kind": "society",
+   "tone": "good",
+   "headline": "Parliament gave herder families a legal right to the pasture and wells that they use",
+   "aside": "Surveyors were sent out to mark the boundaries, and returned with some excellent cheese and no boundaries.",
+   "earliest": 2034,
+   "latest": 2064,
+   "chance": 0.3,
+   "needs": [
+    "democracy"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Herders own their animals but not the pasture. Private land is limited to small plots, and more than 2,700 mineral licences overlap with grazing land.",
+   "sources": [
+    30
+   ]
+  },
+  {
+   "id": "MNG:winter-medal",
+   "title": "A first winter Olympic medal",
+   "kind": "sport",
+   "tone": "good",
+   "headline": "A Mongolian skier won the country’s first medal at a Winter Olympics",
+   "aside": "The sports ministry, which had always filed snow under transport, opened a second folder.",
+   "earliest": 2034,
+   "latest": 2074,
+   "chance": 0.2,
+   "needs": [],
+   "stops": [
+    "war",
+    "warming3"
+   ],
+   "cycle": "Winter Olympics",
+   "today": "Mongolia has competed in winter since 1964. All of its 31 medals come from the Summer Games.",
+   "sources": [
+    56
+   ]
+  },
+  {
+   "id": "MNG:billion-trees",
+   "title": "The billionth tree",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "The billionth tree of the national campaign was planted in the Gobi",
+   "aside": "A second commission was appointed to find the other ones.",
+   "earliest": 2036,
+   "latest": 2066,
+   "chance": 0.25,
+   "needs": [],
+   "stops": [
+    "war",
+    "warming3"
+   ],
+   "today": "The campaign had planted about 128 million trees by early 2026, against a target of one billion by 2030.",
+   "sources": [
+    57
+   ]
+  },
+  {
+   "id": "MNG:clear-winter",
+   "title": "A winter without smog",
+   "kind": "health",
+   "tone": "good",
+   "headline": "Ulaanbaatar went through a whole winter within the national limits for clean air",
+   "aside": "Visitors took photographs of the mountain south of the city, which some residents had taken for a rumour.",
+   "earliest": 2038,
+   "latest": 2066,
+   "chance": 0.5,
+   "needs": [
+    "cheapPower"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "Raw coal was banned in the capital’s homes in 2019 and replaced by briquettes, with uncertain results. Two-thirds of residents live in ger districts, and fine dust is often many times above the recommended level.",
+   "sources": [
+    33
+   ]
+  },
+  {
+   "id": "MNG:coal-halved",
+   "title": "China buys half as much coal",
+   "kind": "economy",
+   "tone": "bad",
+   "headline": "Coal exports to China fell to half of their record, and the state budget was rewritten in a week",
+   "aside": "Ministers had described the diversification of the economy as urgent in each of the previous forty budgets.",
+   "earliest": 2038,
+   "latest": 2062,
+   "chance": 0.6,
+   "needs": [
+    "cheapPower"
+   ],
+   "stops": [],
+   "today": "Coal exports passed 100 million tonnes in 2026, a record. More than 90% of exports go to China.",
+   "sources": [
+    58,
+    43,
+    59
+   ]
+  },
+  {
+   "id": "MNG:gobi-power",
+   "title": "Selling the wind of the Gobi",
+   "kind": "energy",
+   "tone": "good",
+   "headline": "Mongolia earned more from selling the electricity of the Gobi than from selling its coal",
+   "aside": "The cables followed the old lorry road, which had already been paid for twice.",
+   "earliest": 2050,
+   "latest": 2084,
+   "chance": 0.3,
+   "needs": [
+    "cheapPower",
+    "peace"
+   ],
+   "stops": [
+    "neighbourWar"
+   ],
+   "today": "Coal gave about 87% of the electricity made in the country in 2019. Recent laws simplify the rules for renewable producers who want to join the grid.",
+   "sources": [
+    36,
+    1
+   ]
+  },
+  {
+   "id": "MNG:kharkhorum",
+   "title": "Parliament moves to Kharkhorum",
+   "kind": "infrastructure",
+   "tone": "neutral",
+   "headline": "Parliament held its first session in Kharkhorum, which became the capital again after more than five centuries",
+   "aside": "Ulaanbaatar had itself changed place twenty-nine times before it settled in 1778, and took the news calmly.",
+   "earliest": 2048,
+   "latest": 2084,
+   "chance": 0.08,
+   "needs": [
+    "rich",
+    "peace"
+   ],
+   "stops": [
+    "debt",
+    "war"
+   ],
+   "today": "A plan to rebuild the capital of the Mongol Empire was announced by the president in 2023. The present capital holds about half of the population.",
+   "sources": [
+    60,
+    33
+   ]
+  },
+  {
+   "id": "MNG:low-glaciers",
+   "title": "The low glaciers are gone",
+   "kind": "climate",
+   "tone": "bad",
+   "headline": "The last glacier below 3,600 metres in the Altai was struck from the register",
+   "aside": "The rivers it had fed in late summer were measured for another ten years, to confirm what the herders had reported.",
+   "earliest": 2052,
+   "latest": 2086,
+   "chance": 0.7,
+   "needs": [
+    "warming2"
+   ],
+   "stops": [],
+   "today": "Glaciers have lost more than a third of their area since 1990, and those below 3,600 metres about 70%.",
+   "sources": [
+    61
+   ]
+  },
+  {
+   "id": "MNG:water-pipes",
+   "title": "Water and sewers for the last ger district",
+   "kind": "society",
+   "tone": "good",
+   "headline": "The last ger district of Ulaanbaatar was connected to water, heating and sewers",
+   "aside": "The bathhouses closed one by one, and one of them was listed as a monument.",
+   "earliest": 2056,
+   "latest": 2090,
+   "chance": 0.45,
+   "needs": [
+    "livingWell"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "About 40% of the capital’s residents have no piped water at home and 80% are not connected to the city’s sanitation.",
+   "sources": [
+    61,
+    33
+   ]
+  },
+  {
+   "id": "MNG:gobi-bears",
+   "title": "A hundred bears in the Gobi",
+   "kind": "environment",
+   "tone": "good",
+   "headline": "The count of Gobi bears passed one hundred for the first time",
+   "aside": "The bears took no part in the ceremony; two of them had been invited by radio collar.",
+   "earliest": 2060,
+   "latest": 2094,
+   "chance": 0.25,
+   "needs": [
+    "peace"
+   ],
+   "stops": [
+    "warming3",
+    "war"
+   ],
+   "today": "Fewer than 50 of these desert bears are thought to live in the wild. They have been given extra food since 1985.",
+   "sources": [
+    62
+   ]
+  },
+  {
+   "id": "MNG:dukhan",
+   "title": "The Dukhan language falls silent",
+   "kind": "culture",
+   "tone": "bad",
+   "headline": "The last fluent speaker of Dukhan, the language of the northern reindeer herders, died in Tsagaannuur",
+   "aside": "The recordings are complete, and are kept in three countries.",
+   "earliest": 2062,
+   "latest": 2096,
+   "chance": 0.45,
+   "needs": [],
+   "stops": [],
+   "today": "About 500 people speak Dukhan, and many of the young are educated in Mongolian. Around 2000, some 30 households still lived with their reindeer.",
+   "sources": [
+    63
+   ]
+  },
+  {
+   "id": "MNG:vertical-script",
+   "title": "The vertical script comes first",
+   "kind": "culture",
+   "tone": "neutral",
+   "headline": "Parliament published its laws in the vertical script first and in Cyrillic second",
+   "aside": "The telephone, which is taller than it is wide, had been waiting for this since its invention.",
+   "earliest": 2064,
+   "latest": 2098,
+   "chance": 0.12,
+   "needs": [
+    "livingWell"
+   ],
+   "stops": [
+    "war"
+   ],
+   "today": "The traditional script has been co-official beside Cyrillic since 2025. Adoption is slow; a common keyboard was released that year.",
+   "sources": [
+    64
+   ]
+  },
+  {
+   "id": "MNG:oyu-tolgoi-end",
+   "title": "The last ore of Oyu Tolgoi",
+   "kind": "economy",
+   "tone": "neutral",
+   "headline": "The last ore came up from Oyu Tolgoi, and the Gobi’s largest mine closed",
+   "aside": "The state then became the owner of the whole hole, and not only of 34% of it.",
+   "earliest": 2070,
+   "latest": 2098,
+   "chance": 0.5,
+   "needs": [],
+   "stops": [],
+   "today": "Production began in 2013, and the mine was planned to last for more than fifty years. The state owns 34%.",
+   "sources": [
+    22
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "2024 Mongolian parliamentary election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2024_Mongolian_parliamentary_election",
+   "date": "2026-10"
+  },
+  {
+   "title": "Nyam-Osoryn Uchral",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nyam-Osoryn_Uchral",
+   "date": "2026-12"
+  },
+  {
+   "title": "Mongolia faces snap presidential vote as outgoing leader calls for constitutional reform",
+   "publisher": "Euronews",
+   "url": "https://www.euronews.com/2026/11/22/mongolia-faces-snap-presidential-vote-as-outgoing-leader-calls-for-constitutional-reform",
+   "date": "2026-11-22"
+  },
+  {
+   "title": "Khurelsukh Resigns as President",
+   "publisher": "Mongolia Focus",
+   "url": "https://mongoliafocus.com/2026/11/khurelsukh-resigns-as-president/",
+   "date": "2026-11-20"
+  },
+  {
+   "title": "Guest Post: Khurelsukh’s Resignation",
+   "publisher": "Mongolia Focus",
+   "url": "https://mongoliafocus.com/2026/12/guest-post-khurelsukh-resignation/",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Mongolian People’s Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mongolian_People%27s_Party",
+   "date": "2026"
+  },
+  {
+   "title": "2025 Mongolian political crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025_Mongolian_political_crisis",
+   "date": "2026"
+  },
+  {
+   "title": "2027 Mongolian presidential election",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2027_Mongolian_presidential_election",
+   "date": "2026-12"
+  },
+  {
+   "title": "Khurelsukh Reopens Mongolia’s Presidential System Debate",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/khurelsukh-reopens-mongolia-s-presidential-system-debate",
+   "date": "2026-11-29"
+  },
+  {
+   "title": "Mongolia’s third prime minister in a year faces political infighting and external crises",
+   "publisher": "Associated Press via WTOP",
+   "url": "https://wtop.com/world/2026/03/mongolia-names-new-prime-minister-in-bid-to-end-legislative-deadlock/",
+   "date": "2026-03-31"
+  },
+  {
+   "title": "What the Oyun-Erdene Interview Reveals About Mongolia’s Presidentialization",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/what-the-oyun-erdene-interview-reveals-about-mongolia-s-presidentialization",
+   "date": "2026-03-23"
+  },
+  {
+   "title": "Democratic Party (Mongolia)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Democratic_Party_(Mongolia)",
+   "date": "2026"
+  },
+  {
+   "title": "2025 Mongolian protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025_Mongolian_protests",
+   "date": "2026"
+  },
+  {
+   "title": "Presidential Election Outlook: Candidate Choice",
+   "publisher": "Mongolia Focus",
+   "url": "https://mongoliafocus.com/2026/12/presidential-election-outlook-candidate-choice/",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "HUN Party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/HUN_Party",
+   "date": "2026"
+  },
+  {
+   "title": "Ukhnaagiin Khürelsükh",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ukhnaagiin_Kh%C3%BCrels%C3%BCkh",
+   "date": "2026-12"
+  },
+  {
+   "title": "Mongolian Armed Forces",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mongolian_Armed_Forces",
+   "date": "2026"
+  },
+  {
+   "title": "2008 riot in Mongolia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2008_riot_in_Mongolia",
+   "date": "2026"
+  },
+  {
+   "title": "Independent Authority Against Corruption",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Independent_Authority_Against_Corruption",
+   "date": "2026"
+  },
+  {
+   "title": "Khishgeegiin Nyambaatar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Khishgeegiin_Nyambaatar",
+   "date": "2026"
+  },
+  {
+   "title": "Mongolia’s Asset Seizure Bill Faces Court and Election Tests",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/mongolia-s-asset-seizure-bill-faces-court-and-election-tests",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "2022 Mongolian protests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2022_Mongolian_protests",
+   "date": "2026"
+  },
+  {
+   "title": "Oyu Tolgoi mine",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Oyu_Tolgoi_mine",
+   "date": "2026"
+  },
+  {
+   "title": "Confederation of Mongolian Trade Unions",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Confederation_of_Mongolian_Trade_Unions",
+   "date": "2026"
+  },
+  {
+   "title": "Mongolia 2027 Presidential Election. Inflation and Fiscal Risk Explained",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/mongolia-2027-presidential-election-inflation-and-fiscal-risk-explained",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Mongolia Plans State-Owned Enterprise Reform With Citizen Shares in Erdenet Copper Mine",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/mongolia-plans-state-owned-enterprise-reform-with-citizen-shares-in-erdenet-copper-mine",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Erdenes Tavantolgoi",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Erdenes_Tavantolgoi",
+   "date": "2026"
+  },
+  {
+   "title": "Mongolia Promised an Oyu Tolgoi Dividend. The Cash Is Still Hidden.",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/mongolia-promised-an-oyu-tolgoi-dividend-the-cash-is-still-hidden",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Tsetsegee Munkhbayar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tsetsegee_Munkhbayar",
+   "date": null
+  },
+  {
+   "title": "Particularism, Extraction, Localism",
+   "publisher": "Mongolia Focus",
+   "url": "https://mongoliafocus.com/2026/06/particularism-extraction-localism/",
+   "date": "2026-06-19"
+  },
+  {
+   "title": "Mongolia and the 2026 Series of UN Meetings on Desertification, Rangeland Management, and Climate Change",
+   "publisher": "Mongolia Focus",
+   "url": "https://mongoliafocus.com/2026/08/mongolia-and-the-2026-series-of-un-meetings-environment/",
+   "date": "2026-08-05"
+  },
+  {
+   "title": "Ulaanbaatar 2027 Budget Refinances USD 500 Million Bond After Selbe Housing Sales Fall Short",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/ulaanbaatar-2027-budget-refinances-usd-500-million-bond-after-selbe-housing-sales-fall-short",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Ulaanbaatar Traffic at Walking Pace as Mayor Wins Party Post",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/ulaanbaatar-traffic-at-walking-pace-as-mayor-wins-party-post",
+   "date": "2026-11-16"
+  },
+  {
+   "title": "Ulaanbaatar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ulaanbaatar",
+   "date": "2026-12"
+  },
+  {
+   "title": "Gandantegchinlen Monastery",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gandantegchinlen_Monastery",
+   "date": "2026"
+  },
+  {
+   "title": "10th Jebtsundamba Khutughtu",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/10th_Jebtsundamba_Khutughtu",
+   "date": "2026"
+  },
+  {
+   "title": "Mongolia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mongolia",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "New Geopolitics: Pipeline and Dalai Lama",
+   "publisher": "Mongolia Focus",
+   "url": "https://mongoliafocus.com/2026/04/new-geopolitics-pipeline-dalailama/",
+   "date": "2026-04-14"
+  },
+  {
+   "title": "Bayan-Ölgii Province",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bayan-%C3%96lgii_Province",
+   "date": "2026"
+  },
+  {
+   "title": "Islam in Mongolia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Islam_in_Mongolia",
+   "date": "2026"
+  },
+  {
+   "title": "Presidential Election Voter Turnout Issues",
+   "publisher": "Mongolia Focus",
+   "url": "https://mongoliafocus.com/2026/12/presidential-election-voter-turnout-issues/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Mongolia: Freedom in the World 2026",
+   "publisher": "Freedom House",
+   "url": "https://freedomhouse.org/country/mongolia/freedom-world/2026",
+   "date": "2026"
+  },
+  {
+   "title": "Can Mongolia PM Uchral Reshape His Cabinet and MPP After Khurelsukh?",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/can-mongolia-pm-uchral-reshape-his-cabinet-and-mpp-after-khurelsukh",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Mongolia Blocks Oversight Push as China Coal Deal Ignites Backlash",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/mongolia-blocks-oversight-push-as-china-coal-deal-ignites-backlash",
+   "date": "2026-04-28"
+  },
+  {
+   "title": "Russia Pushes to Open Rosneft Fuel Stations Amid Mongolia Shortage",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/russia-pushes-to-open-rosneft-fuel-stations-amid-mongolia-shortage",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Mongolia–Russia relations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mongolia%E2%80%93Russia_relations",
+   "date": "2026"
+  },
+  {
+   "title": "Mongolia’s China Embrace: Liquidity Lifeline or Leverage Trap?",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/mongolia-s-china-embrace-liquidity-lifeline-or-leverage-trap",
+   "date": "2025-04-03"
+  },
+  {
+   "title": "Track laying completed on second China-Mongolia Cross-Border Railway",
+   "publisher": "The Star / Bernama-Xinhua",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/08/track-laying-completed-on-second-china-mongolia-cross-border-railway",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Mongol Refinery",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mongol_Refinery",
+   "date": "2026"
+  },
+  {
+   "title": "Can Mongolia Build Its Way Out of Fuel Shortages While Russia Controls the Price?",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/can-mongolia-build-its-way-out-of-fuel-shortages-while-russia-controls-the-price",
+   "date": "2026-08-05"
+  },
+  {
+   "title": "French Uranium Deal Marks Turning Point in Mongolia’s Resource Governance",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/french-uranium-deal-marks-turning-point-in-mongolia-s-resource-governance",
+   "date": "2025-01-21"
+  },
+  {
+   "title": "The MongolZ",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_MongolZ",
+   "date": "2026-08"
+  },
+  {
+   "title": "Zud",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zud",
+   "date": "2026"
+  },
+  {
+   "title": "Mongolia to launch nationwide campaign to support livestock sector, herder livelihoods",
+   "publisher": "The Star / Xinhua",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/03/mongolia-to-launch-nationwide-campaign-to-support-livestock-sector-herder-livelihoods",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Power of Siberia 2",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Power_of_Siberia_2",
+   "date": "2026-12"
+  },
+  {
+   "title": "Ulaanbaatar Metro",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ulaanbaatar_Metro",
+   "date": "2026"
+  },
+  {
+   "title": "Mongolia at the Olympics",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mongolia_at_the_Olympics",
+   "date": "2026"
+  },
+  {
+   "title": "Mongolia Green Ambitions at UNCCD COP17 Face Economic and Rangeland Challenges",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/mongolia-green-ambitions-at-unccd-cop17-face-economic-and-rangeland-challenges",
+   "date": "2026-08-24"
+  },
+  {
+   "title": "Mongolia 2027 Outlook: 8 Shifts in Mining, Debt & Politics",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/mongolia-2027-outlook-8-shifts-in-mining-debt-politics",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Mongolia: Overview",
+   "publisher": "World Bank",
+   "url": "https://www.worldbank.org/en/country/mongolia/overview",
+   "date": "2026"
+  },
+  {
+   "title": "Karakorum",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Karakorum",
+   "date": "2026"
+  },
+  {
+   "title": "Environmental issues in Mongolia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Environmental_issues_in_Mongolia",
+   "date": "2026-09"
+  },
+  {
+   "title": "Gobi bear",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gobi_bear",
+   "date": "2026"
+  },
+  {
+   "title": "Dukha people",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dukha_people",
+   "date": "2026"
+  },
+  {
+   "title": "Mongolian script",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mongolian_script",
+   "date": "2026"
+  },
+  {
+   "title": "Mongolia’s Corruption Index Falls to Decade Low, Testing Government’s Reform Narrative",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/mongolia-s-corruption-index-falls-to-decade-low-testing-government-s-reform-narrative",
+   "date": "2026-02-25"
+  },
+  {
+   "title": "Mongolia President Khurelsukh Resigns Over Tavan Tolgoi Railway Kickback Claim",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/mongolia-president-khurelsukh-resigns-over-tavan-tolgoi-railway-kickback-claim",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Mongolia’s $1.7 Billion Oil Refinery May Leave It Dependent on Russian Crude",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/mongolia-oil-refinery-may-leave-it-dependent-on-russian-crude",
+   "date": "2026-06-03"
+  },
+  {
+   "title": "Why Mongolia Is Turning to Central Asia",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/why-mongolia-is-turning-to-central-asia",
+   "date": "2026-08-03"
+  },
+  {
+   "title": "Mongolia Fuel Shortage Drags On as Supply Stays Shaky",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/mongolia-fuel-shortage-drags-on-as-supply-stays-shaky",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Sükhbaataryn Yanjmaa",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/S%C3%BCkhbaataryn_Yanjmaa",
+   "date": null
+  },
+  {
+   "title": "2026 in Mongolia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_in_Mongolia",
+   "date": "2026"
+  },
+  {
+   "title": "How Stable Is Uchral’s Government?",
+   "publisher": "Mongolia Weekly",
+   "url": "https://www.mongoliaweekly.org/post/how-stable-is-uchral-s-government",
+   "date": "2026-04-14"
+  }
+ ],
+ "review": {
+  "date": "2026-12-23",
+  "changed": [
+   "Kharkhorum: the headline said that it had not been the capital for more than six centuries; it was again in the early sixteenth. Ulaanbaatar moved 29 times, not some two dozen",
+   "Dzud: “more than ten million, the heaviest ever counted” was too near the toll of 2009–2010 (about eight million by May 2010), which the file left out. Threshold raised to twelve million, chance from 0.55 to 0.40",
+   "HUN Party: holds 7 seats, not 8, since a member left in 2025. The deputy who left the Democratic Party in December 2026 added",
+   "Protest of 2022: “thousands for weeks” corrected to about 5,000 on the first day; the injured protesters added beside the injured police",
+   "Boycott of March 2026: parliament also lacked a quorum because some MPP deputies stayed away; the file blamed the Democratic Party alone",
+   "MPP camps: “reform camp” is flattering to one side and became “parliamentary camp”; the file now says that analysts see few differences of policy, and gives the investigation of the former speaker with his allies’ answer",
+   "Corruption score of 31: no cited page gave it; source added",
+   "Kickback claim: now says what is claimed, that the company denies it too, and that the accuser has been indicted himself. The scandal of 2018 that touched both large parties added",
+   "A presidential hopeful detained for about a month in September 2026 added to “One party in every chair”",
+   "State mines: the 61,000 employees are those of all 67 state groups; replaced by the profit of the mining companies, which is more than the whole, not nearly all",
+   "Capital: 1.8 million people, not 1.5 million. Output per person in Bayan-Ölgii is under a quarter of the capital’s",
+   "River movements: the coalition of 2006 dissolved in 2008 and a successor won a ban on mining at river headwaters",
+   "Vertical script: co-official since 2025; the file still spoke of a plan",
+   "Oyu Tolgoi: the aim about neighbouring licences had no source and was replaced; the blockade of June 2026 has a source for its demand",
+   "Railway: due to be finished in early 2027, with a source. Refinery: first due in 2022",
+   "Woman president: a woman was acting head of state in 1953–1954; the title implied that there had been none. A third candidate for nomination added",
+   "Unsupported claims removed: no organised revolt in Bayan-Ölgii, the army “last” called in 2008, contracts published by deputies, schools and roads paid for by the mines",
+   "Chances lowered in seventeen threads, most for Counter-Strike, the square, the winter medal and Kharkhorum",
+   "Asides rewritten: gas pipeline, woman president, winter medal, Kharkhorum",
+   "Tilt towards autocracy from 0.85 to 0.90"
+  ],
+  "unconfirmed": [
+   "No web search was possible during this check (the shared limit was used up); it rests on the cited pages, on pages they link to and on others opened by address. Events of the last days before 23 December may be missing",
+   "Many Mongolia Weekly articles show only their opening paragraphs; the file uses only what those say",
+   "No source states Gandan Monastery’s own position on China. It stands with those who want more distance because its tie to the Tibetan school is what Beijing objects to",
+   "The sources say “lawmakers” asked to oversee the coal deal with China; that the Democratic Party led them was not confirmed",
+   "That no armed group exists and that nobody asks for separation in Bayan-Ölgii rests on finding no trace of either",
+   "The checker opens all the sources at once and some do not answer it that way, a different set each time; none is gone, and asked for one at a time every one of them opened",
+   "Rungs, shares, tilt, playbooks and chances are judgements"
+  ]
+ }
+}

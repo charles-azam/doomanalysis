@@ -1,0 +1,2259 @@
+{
+  "iso3": "ALB",
+  "name": "Albania",
+  "asOf": "2026-12-23",
+  "summary": "Albania ends 2026 with two stories. In Brussels it has closed seven of 33 chapters in its talks with the European Union and wants to finish them all in 2027. In Tirana, crowds have asked the government to resign every day since the end of May, first over a resort beside a lagoon of flamingos, then over corruption, schools and the two parties that have taken turns in power since 1991. Special prosecutors keep the mayor of the capital in custody, want a former deputy prime minister tried for corruption, and had the head of the intelligence service put under house arrest. Young people keep leaving, towers keep rising, and 46 new municipalities vote on 9 May 2027.",
+  "government": {
+    "system": "Parliamentary republic; 140 deputies elected by region in proportion to votes; a president chosen by parliament",
+    "since": 2013,
+    "lastElection": 2025,
+    "nextElection": 2029,
+    "everyYears": 4,
+    "rules": "ALB:ps"
+  },
+  "blocs": [
+    {
+      "actor": "ALB:ps",
+      "share": 0.5327,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "ALB:pd",
+      "share": 0.3293,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "ALB:shb",
+      "share": 0.04,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "ALB:psd",
+      "share": 0.031,
+      "year": 2025,
+      "source": 1
+    },
+    {
+      "actor": "ALB:opportunity",
+      "share": 0.031,
+      "year": 2025,
+      "source": 3
+    },
+    {
+      "actor": "ALB:bashke",
+      "share": 0.015,
+      "year": 2025,
+      "source": 3
+    }
+  ],
+  "actors": [
+    {
+      "id": "ALB:government",
+      "name": "Government of Albania",
+      "short": "Albanian government",
+      "kind": "institution",
+      "base": "Everyone in the country; it rests on the Socialist Party alone, with three Social Democrats when a law needs more votes",
+      "aim": "To close all EU chapters by the end of 2027 and join by 2030, and to keep tourism, building and foreign investment growing",
+      "status": "Led by Edi Rama since 2013, now in a fourth term. It refuses to resign, has raised fines for protesters and blames Iran and Russia for part of the unrest; both deny it. Its deputy prime minister was dismissed in February 2026, and prosecutors asked for her trial in November; she denies the charges.",
+      "since": 2013,
+      "weight": 9,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        0,
+        28,
+        11,
+        12,
+        7,
+        9,
+        62
+      ]
+    },
+    {
+      "id": "ALB:ps",
+      "name": "Socialist Party of Albania",
+      "short": "Socialists (PS)",
+      "kind": "party",
+      "base": "Voters of the centre-left and the town halls it runs across the country; successor of the communist-era Party of Labour",
+      "aim": "To stay in government through the EU talks and win the town halls in May 2027",
+      "status": "It won 83 of 140 seats in 2025 and has 81: one deputy left over the protests and another was expelled for backing them. It holds 54 of the 61 old municipalities. In December 2026 it passed a law that lets the city council hand the work of its own jailed mayor of Tirana to a deputy.",
+      "since": 1991,
+      "weight": 9,
+      "arms": 0,
+      "size": {
+        "value": 81,
+        "unit": "of 140 seats in parliament",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        45,
+        3,
+        5,
+        1,
+        9
+      ]
+    },
+    {
+      "id": "ALB:pd",
+      "name": "Democratic Party of Albania and its alliance",
+      "short": "Democrats (PD)",
+      "kind": "party",
+      "base": "Voters of the centre-right, among them families persecuted under communism",
+      "aim": "A caretaker government, a new electoral law and early elections",
+      "status": "Led by Sali Berisha, a former president and prime minister who is charged with corruption and denies it. It has 49 seats with its allies. It supports the protests without leading them, and part of the crowd shouts against it too.",
+      "since": 1990,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 49,
+        "unit": "of 140 seats in parliament, with allies",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        46,
+        3,
+        6,
+        0,
+        67
+      ]
+    },
+    {
+      "id": "ALB:psd",
+      "name": "Social Democratic Party of Albania",
+      "short": "Social Democrats (PSD)",
+      "kind": "party",
+      "base": "Voters around Shkodër, where its leader holds his seat",
+      "aim": "To make its three votes count whenever a law needs 84",
+      "status": "Outside the government but voting with it. In December 2026 its three deputies supplied the missing votes for the law on the mayor of Tirana, and asked the Socialists for more correct behaviour in return.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 3,
+        "unit": "of 140 seats in parliament",
+        "year": 2026,
+        "source": 5
+      },
+      "sources": [
+        1,
+        5,
+        9
+      ]
+    },
+    {
+      "id": "ALB:flamingo",
+      "name": "Flamingo Revolution and its Protest Coordinating Group",
+      "short": "Flamingo movement",
+      "kind": "movement",
+      "base": "Young people, residents of the coast, environmental groups and Albanians abroad who reject both old parties",
+      "aim": "Resignation of the government, twelve months of non-party rule, a two-term limit for prime ministers and repeal of the laws that opened protected land to resorts",
+      "status": "In the street every day since 31 May 2026. Albanian media put the largest march, on 20 June, above 250,000; the European Commission speaks of tens of thousands at the peak. The crowds were smaller by December, when it marked its 200th day dressed as Santa Claus.",
+      "since": 2026,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 250000,
+        "unit": "people at the largest march, by media estimate",
+        "year": 2026,
+        "source": 0
+      },
+      "sources": [
+        0,
+        57,
+        52,
+        2
+      ]
+    },
+    {
+      "id": "ALB:students",
+      "name": "National Student Movement",
+      "short": "Student movement",
+      "kind": "movement",
+      "base": "University and secondary school students, above all in Tirana, with the support of the university workers’ union",
+      "aim": "Better and cheaper education, an end to corruption and the resignation of the government",
+      "status": "The student protests began on 13 October 2026 with a week of clashes and burned offices. A boycott of classes followed. On 8 December, the anniversary of the student protests of 1990, it marched again and the evening ended in tear gas.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        8,
+        0
+      ]
+    },
+    {
+      "id": "ALB:opportunity",
+      "name": "Opportunity Party (Partia Mundësia)",
+      "short": "Opportunity Party",
+      "kind": "party",
+      "base": "City voters of the centre-right who left the Democratic Party",
+      "aim": "A flat tax of 8 percent, a smaller state and an end to the two-party order",
+      "status": "Two deputies, both barred from sittings for weeks in the summer of 2026. An Ipsos poll of late 2026 gave it 17 percent in Tirana, close behind the Democrats, and its leader was the best liked of those tested.",
+      "since": 2024,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 2,
+        "unit": "of 140 seats in parliament",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        36,
+        4,
+        0,
+        3
+      ]
+    },
+    {
+      "id": "ALB:shb",
+      "name": "Shqipëria Bëhet movement",
+      "short": "Shqipëria Bëhet",
+      "kind": "party",
+      "base": "Voters angry at both large parties, many of them reached through the protest square and the diaspora",
+      "aim": "Resignation of the government and an end to corruption and misrule",
+      "status": "One seat. It camped before the prime minister’s office for 108 days from December 2025, months before the flamingos came.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 1,
+        "unit": "of 140 seats in parliament",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        7,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "ALB:bashke",
+      "name": "Lëvizja Bashkë (Together Movement)",
+      "short": "Lëvizja Bashkë",
+      "kind": "party",
+      "base": "Students, miners, call-centre workers and the left of Tirana",
+      "aim": "Public services, progressive taxes, independent unions and an end to overbuilding in the capital",
+      "status": "One seat, its first, won in 2025. Polls of late 2026 give it 4 to 8 percent in Tirana.",
+      "since": 2022,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 1,
+        "unit": "of 140 seats in parliament",
+        "year": 2026,
+        "source": 3
+      },
+      "sources": [
+        37,
+        4,
+        3
+      ]
+    },
+    {
+      "id": "ALB:spak",
+      "name": "Special Structure against Corruption and Organized Crime",
+      "short": "SPAK",
+      "kind": "institution",
+      "base": "The law; it rests on the backing of the European Union",
+      "aim": "To try politicians and crime bosses, and to keep the tools it uses to do so",
+      "status": "It has arrested a former president and the mayor of Tirana, and has charged the leader of the opposition and a former deputy prime minister. In September 2026 its case put the head of the intelligence service under house arrest. In December it warned that the government’s draft code of criminal procedure would make corruption harder to investigate.",
+      "since": 2019,
+      "weight": 8,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        6,
+        10,
+        2,
+        9,
+        62,
+        59
+      ]
+    },
+    {
+      "id": "ALB:police",
+      "name": "Albanian State Police",
+      "short": "State Police",
+      "kind": "institution",
+      "base": "Public order in the whole country, under the interior ministry",
+      "aim": "To hold the boulevard and the government offices, and to fight trafficking with foreign partners",
+      "status": "It uses tear gas, water cannon and rubber bullets against crowds in which some throw stones and petrol bombs. The Council of Europe’s commissioner found reports of excessive force substantiated, and Amnesty International says that some of it may amount to torture. The EU calls it highly vulnerable to corruption.",
+      "since": null,
+      "weight": 6,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        11,
+        2,
+        8,
+        0,
+        61
+      ]
+    },
+    {
+      "id": "ALB:army",
+      "name": "Albanian Armed Forces",
+      "short": "Albanian army",
+      "kind": "army",
+      "base": "The state; a small professional force inside NATO",
+      "aim": "To modernise with American weapons and serve in allied missions",
+      "status": "It has stayed out of the political crisis. It ordered two American rocket launchers in December 2026, keeps 267 soldiers in Kosovo with NATO, and Albania spends about 2.6 percent of output on defence.",
+      "since": null,
+      "weight": 2,
+      "arms": 3,
+      "size": {
+        "value": 7500,
+        "unit": "active personnel",
+        "year": 2024,
+        "source": 23
+      },
+      "sources": [
+        23,
+        50
+      ]
+    },
+    {
+      "id": "ALB:cocaine",
+      "name": "Cocaine groups charged in the “Nyja” case",
+      "short": "Cocaine networks",
+      "kind": "criminal group",
+      "base": "Seven linked groups named by prosecutors, with couriers and investors from Latin America to Europe’s ports",
+      "aim": "To bring cocaine to Europe and turn the money into flats, hotels and companies",
+      "status": "On 14 December 2026 special prosecutors sought 44 people for trafficking, planned killings and money laundering. Thirteen orders were carried out; most of the others were already in prison or on the run.",
+      "since": null,
+      "weight": 5,
+      "arms": 2,
+      "size": {
+        "value": 44,
+        "unit": "people sought by prosecutors",
+        "year": 2026,
+        "source": 14
+      },
+      "sources": [
+        14,
+        26
+      ]
+    },
+    {
+      "id": "ALB:omonoia",
+      "name": "Omonoia and the Unity for Human Rights Party",
+      "short": "Omonoia",
+      "kind": "community organisation",
+      "base": "The Greek minority around Sarandë, Gjirokastër and Himarë; 23,485 people declared themselves Greek in the 2023 census, and Omonoia claims far more",
+      "aim": "Greek schools outside the old minority zones, respect for property and free registration of identity",
+      "status": "One seat in parliament, won on the Democratic list. Self-identification is now allowed, but the EU says many applications are sent back by the authorities.",
+      "since": 1991,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 1,
+        "unit": "of 140 seats in parliament",
+        "year": 2026,
+        "source": 48
+      },
+      "sources": [
+        18,
+        48,
+        2
+      ]
+    },
+    {
+      "id": "ALB:kmsh",
+      "name": "Muslim Community of Albania",
+      "short": "Muslim Community (KMSH)",
+      "kind": "religious body",
+      "base": "Sunni believers and the mosques; 46 percent of people called themselves Muslim in the 2023 census, apart from the Bektashi",
+      "aim": "Equal treatment of the faiths, and its own schools and property",
+      "status": "Independent of the state since 1923 and rebuilt in 1990. It called the plan for a sovereign Bektashi state a dangerous precedent.",
+      "since": 1923,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        47,
+        24,
+        25
+      ]
+    },
+    {
+      "id": "ALB:bektashi",
+      "name": "Bektashi World Headquarters",
+      "short": "Bektashi Order",
+      "kind": "religious body",
+      "base": "Bektashi believers, 4.8 percent of people in the 2023 census, and followers abroad",
+      "aim": "Sovereignty over its eleven hectares in Tirana, on the model of the Vatican",
+      "status": "The government announced the plan in September 2024. It needs a change to the constitution, which two thirds of the deputies must approve, and has not gone further than an announcement.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        25,
+        24
+      ]
+    },
+    {
+      "id": "ALB:ppnea",
+      "name": "PPNEA – BirdLife Albania and residents of Zvërnec and Rrjoll",
+      "short": "Coast defenders",
+      "kind": "community organisation",
+      "base": "Families who claim land on the coast, and naturalists who watch its birds",
+      "aim": "To stop the resorts in protected areas, repeal the law of 2024 that allowed them and settle who owns the land",
+      "status": "Fencing at Zvërnec started the national protests in May 2026. At Rrjoll the cranes are at work on a complex planned with 33 blocks of flats and a hotel.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        0,
+        33
+      ]
+    },
+    {
+      "id": "ALB:developers",
+      "name": "Zvërnec South Adriatic Development, Gener 2 and other coast developers",
+      "short": "Coast developers",
+      "kind": "union or business",
+      "base": "Foreign and Albanian investors in luxury resorts, among them companies linked to the American president’s son-in-law and to partners from Qatar",
+      "aim": "To build hotels and flats on Sazan, at Zvërnec and at Rrjoll",
+      "status": "They say they work within the law. Talks over Sazan have been frozen for months; a first deadline passed on 2 October 2026 and the last one is in April 2027. A court has seized 128 million euros paid to one seller of land at Zvërnec; no wrongdoing is alleged against the investors.",
+      "since": 2024,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        0,
+        31,
+        33
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "ALB:square",
+      "title": "The square against a government in its fourteenth year",
+      "kind": "generational",
+      "sides": [
+        {
+          "name": "Government, Socialist Party and State Police",
+          "actors": [
+            "ALB:government",
+            "ALB:ps",
+            "ALB:police"
+          ]
+        },
+        {
+          "name": "Flamingo movement, students and the new parties",
+          "actors": [
+            "ALB:flamingo",
+            "ALB:students",
+            "ALB:opportunity",
+            "ALB:shb",
+            "ALB:bashke"
+          ]
+        }
+      ],
+      "about": "A protest on the coast in May 2026, against a resort linked to the American president’s son-in-law, became what the European Commission calls the largest civic mobilisation since the transition to democracy. Protesters see one governing class, Socialist and Democrat, that no election removes. The government answers that it was elected in 2025 with its best result ever and that foreign powers feed the unrest, a claim that protesters, Iran and Russia reject. More than a thousand people were arrested in the first week of the student protests. The state now has heavier fines, a register of suspects and software that recognises faces.",
+      "regions": [
+        "Tirana",
+        "Durrës",
+        "Elbasan",
+        "Shkodër",
+        "Korçë",
+        "Lezhë",
+        "Vlorë"
+      ],
+      "since": 2026,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Greens–European Free Alliance group in the European Parliament",
+          "iso3": null,
+          "side": 1,
+          "how": "Declared its support and sent a mission in June and July 2026",
+          "source": 0
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1990,
+          "what": "Student protests that began on 8 December helped to end one-party rule",
+          "source": 8
+        },
+        {
+          "year": 2020,
+          "what": "The killing of a 25-year-old man by a police officer in Tirana set off protests across the country",
+          "source": 8
+        },
+        {
+          "year": 2026,
+          "what": "In June Albanian media counted more than 250,000 people on the boulevard; in October students and police fought for days and offices burned",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "Amnesty International found a pattern of unlawful police force against the protests of October and November, on peaceful marchers, journalists and passers-by",
+          "source": 61
+        }
+      ],
+      "triggers": [
+        "A protester killed by police",
+        "A disputed count on 9 May 2027",
+        "Prison sentences for students",
+        "Work starting again at Zvërnec",
+        "A court ruling on the new assembly law",
+        "A parliamentary inquiry that turns to the media and citizens’ groups"
+      ],
+      "restraints": [
+        "A Constitutional Court that has suspended part of the new fines",
+        "An EU entry that nine in ten people want",
+        "Organisers who present the movement as civic and refuse party flags",
+        "Smaller crowds in winter and emigration as a way out"
+      ],
+      "settlement": "The parties and the square agree on a new electoral law, a limit of two terms for prime ministers and the repeal of the coast laws, and early elections are held under foreign observers.",
+      "rupture": "A young protester is killed on the boulevard, crowds storm the prime minister’s office, and policemen in several towns stop taking orders.",
+      "share": 0.42,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.5,
+            "repress": 0.18,
+            "split": 0.02
+          },
+          "high": {
+            "repress": 0.6,
+            "campaign": 0.2,
+            "bargain": 0.13,
+            "split": 0.05,
+            "settle": 0.02
+          },
+          "because": "It set out chairs marked “dialogue” on 20 October 2026 and a week later approved heavy fines, a register and travel limits. It expelled a deputy who backed the protests rather than give way."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "protest": 0.35,
+            "bargain": 0.1
+          },
+          "high": {
+            "protest": 0.74,
+            "campaign": 0.14,
+            "fight": 0.06,
+            "split": 0.04,
+            "bargain": 0.02
+          },
+          "because": "Seven months of daily marches, mostly peaceful, with groups that threw stones and petrol bombs in October and December. It has refused talks until the government resigns."
+        }
+      ],
+      "sources": [
+        0,
+        2,
+        8,
+        11,
+        54,
+        12,
+        52,
+        28,
+        5,
+        61,
+        66,
+        65
+      ]
+    },
+    {
+      "id": "ALB:two-parties",
+      "title": "Socialists against Democrats, and every count in dispute",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Socialist Party, with Social Democrat votes",
+          "actors": [
+            "ALB:ps",
+            "ALB:government",
+            "ALB:psd"
+          ]
+        },
+        {
+          "name": "Democratic Party and its allies",
+          "actors": [
+            "ALB:pd"
+          ]
+        }
+      ],
+      "about": "The two parties have taken turns in power since 1991 and each has called the other’s victories stolen. Observers found the vote of May 2025 competitive and well run, but marked by misuse of public resources and pressure on public employees; the Democrats refused the result. In October 2026 the Socialists cut the municipalities from 61 to 46 against the opposition’s votes, seven months before local elections. In December they changed the electoral code alone, on the same night that both sides gave their joint committee until 30 March 2027.",
+      "regions": [
+        "Tirana",
+        "Shkodër",
+        "Durrës",
+        "Vlorë",
+        "Kukës"
+      ],
+      "since": 1991,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1997,
+          "what": "Pyramid schemes collapsed, the state lost control of the south, and more than 2,000 people died; an Italian-led force helped to restore order",
+          "source": 21
+        },
+        {
+          "year": 1998,
+          "what": "A founder of the Democratic Party was murdered and new unrest followed",
+          "source": 46
+        },
+        {
+          "year": 2011,
+          "what": "The Republican Guard shot demonstrators outside the prime minister’s office; four people died",
+          "source": 22
+        },
+        {
+          "year": 2025,
+          "what": "Democratic deputies set off flares in parliament and petrol bombs were thrown in a winter of party protests",
+          "source": 7
+        }
+      ],
+      "triggers": [
+        "The local elections of 9 May 2027",
+        "A conviction of a party leader",
+        "Electronic voting introduced without agreement",
+        "The new map of municipalities"
+      ],
+      "restraints": [
+        "Both parties want EU membership",
+        "Parliament passed the extension of the electoral committee with 91 votes",
+        "Memory of 1997",
+        "Voters tired of both"
+      ],
+      "settlement": "Both parties pass one electoral code written with the European observers, publish their accounts and accept the next result on the night it is declared.",
+      "rupture": "Both claim victory in Tirana, two mayors take the oath, and armed men guard the ballot boxes in towns that remember 1997.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.62,
+            "bargain": 0.3,
+            "repress": 0.08
+          },
+          "high": {
+            "campaign": 0.42,
+            "repress": 0.33,
+            "bargain": 0.2,
+            "split": 0.05
+          },
+          "because": "In government it uses its majority and changes rules alone, as with the map of 2026; in opposition, in 2011, it filled the same boulevard."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.6,
+            "protest": 0.25,
+            "bargain": 0.15
+          },
+          "high": {
+            "protest": 0.62,
+            "campaign": 0.2,
+            "split": 0.08,
+            "bargain": 0.06,
+            "fight": 0.04
+          },
+          "because": "It boycotts sittings, marches and calls for caretaker governments, then usually returns to the ballot. Some of its deputies opposed the boycott of 2026."
+        }
+      ],
+      "sources": [
+        1,
+        4,
+        51,
+        7,
+        32,
+        46,
+        0,
+        21,
+        9
+      ]
+    },
+    {
+      "id": "ALB:cocaine-state",
+      "title": "Cocaine money against the state",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Cocaine networks",
+          "actors": [
+            "ALB:cocaine"
+          ]
+        },
+        {
+          "name": "Special prosecutors and State Police",
+          "actors": [
+            "ALB:spak",
+            "ALB:police"
+          ]
+        }
+      ],
+      "about": "Albanian groups that once worked for Italian clans now run their own cocaine trade from Ecuador to Europe’s ports. The profits return as flats, towers and beach hotels: prosecutors followed tens of millions of euros in one case alone, and more than 100 of the 269 cases that the financial intelligence agency referred in 2025 concerned property. The prime minister denies that the building boom rests on such money. Property worth about 450 million euros was seized in 2026, ten times as much as the year before, and the EU still finds the police highly vulnerable to corruption.",
+      "regions": [
+        "Tirana",
+        "Durrës",
+        "Elbasan"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Police and prosecutors of EU member states, with Europol",
+          "iso3": null,
+          "side": 1,
+          "how": "Joint investigations of high-risk groups, with first results",
+          "source": 2
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2023,
+          "what": "Gunmen fired automatic weapons at the headquarters of a television channel and killed a guard",
+          "source": 44
+        },
+        {
+          "year": 2024,
+          "what": "Fifteen members of a group accused of contract killings and trafficking were arrested in Tirana with help from Europol",
+          "source": 6
+        },
+        {
+          "year": 2026,
+          "what": "Prosecutors sought 44 members of seven linked groups",
+          "source": 14
+        }
+      ],
+      "triggers": [
+        "A prosecutor or judge attacked",
+        "A split between groups over a lost shipment",
+        "A fall in property prices",
+        "Seizure of a large builder’s assets"
+      ],
+      "restraints": [
+        "Groups that earn abroad and prefer quiet at home",
+        "Encrypted messages in the hands of the courts",
+        "EU membership tied to convictions"
+      ],
+      "settlement": "Courts reach final sentences, seized buildings pass to public use, and the money goes elsewhere because it is no longer safe in Tirana.",
+      "rupture": "A prosecutor is murdered, builders and officials close ranks behind the groups, and rival gangs fight for the ports.",
+      "share": 0.18,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.62,
+            "arm": 0.2,
+            "split": 0.1,
+            "fight": 0.08
+          },
+          "high": {
+            "fight": 0.36,
+            "arm": 0.26,
+            "bargain": 0.24,
+            "split": 0.14
+          },
+          "because": "Case files describe money hidden in property and in relatives’ names first, bribed officials next, and planned killings of rivals when a deal goes wrong."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.4,
+            "repress": 0.6
+          },
+          "high": {
+            "repress": 0.88,
+            "campaign": 0.12
+          },
+          "because": "Case after case rests on messages from decrypted phones, with raids alongside foreign police and more seizures; the EU still asks for more final convictions."
+        }
+      ],
+      "sources": [
+        14,
+        15,
+        2,
+        26,
+        55,
+        6
+      ]
+    },
+    {
+      "id": "ALB:judges",
+      "title": "Special prosecutors against the politicians they charge",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Special prosecutors (SPAK)",
+          "actors": [
+            "ALB:spak"
+          ]
+        },
+        {
+          "name": "Government and Socialist majority",
+          "actors": [
+            "ALB:government",
+            "ALB:ps"
+          ]
+        },
+        {
+          "name": "Democratic Party",
+          "actors": [
+            "ALB:pd"
+          ]
+        }
+      ],
+      "about": "A reform of the courts created prosecutors of a new kind, who began work in 2019 and now charge leaders of both camps. In March 2026 the majority refused to let them arrest a former deputy prime minister; in November they asked for her trial all the same. In December the prosecutors said that the draft code of criminal procedure would limit wiretaps, slow searches and expose witnesses. The government says it founded and supports them. The Democrats say the charges against their leader were ordered by the government.",
+      "regions": [
+        "Tirana"
+      ],
+      "since": 2019,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "European Union",
+          "iso3": null,
+          "side": 0,
+          "how": "Praises its record and makes its independence a condition of membership",
+          "source": 6
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2024,
+          "what": "A former president was arrested, and his party called it persecution",
+          "source": 6
+        },
+        {
+          "year": 2025,
+          "what": "The mayor of Tirana was arrested; an attempt to dismiss him was struck down by the Constitutional Court",
+          "source": 9
+        },
+        {
+          "year": 2026,
+          "what": "Parliament refused to let the prosecutors arrest a former deputy prime minister",
+          "source": 62
+        },
+        {
+          "year": 2026,
+          "what": "A court put the head of the intelligence service under house arrest, on suspicion of disclosing state secrets, and the prime minister dismissed her within hours",
+          "source": 59
+        }
+      ],
+      "triggers": [
+        "A vote on the new criminal code",
+        "A verdict against a party leader",
+        "The end of the EU talks, and with them of outside pressure",
+        "The choice of a new chief prosecutor in 2028"
+      ],
+      "restraints": [
+        "A movement in the street that asks for more investigations, not fewer",
+        "EU membership that depends on them",
+        "Charges against leaders of more than one party"
+      ],
+      "settlement": "Parliament amends the draft as the prosecutors ask, and leaders of both camps accept the verdicts of ordinary courts.",
+      "rupture": "The majority moves political cases to other prosecutors, those in charge resign together, and the EU freezes the talks.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.4
+          },
+          "high": {
+            "campaign": 0.8,
+            "bargain": 0.2
+          },
+          "because": "It answers with written opinions, indictments and press conferences, and has gone on charging senior figures of both camps."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.5,
+            "repress": 0.05
+          },
+          "high": {
+            "campaign": 0.55,
+            "repress": 0.22,
+            "bargain": 0.23
+          },
+          "because": "It criticised the suspension of its deputy prime minister, dismissed her three months later, refused to lift her immunity and now proposes a code that prosecutors say ties their hands."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.8,
+            "bargain": 0.2
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.45,
+            "bargain": 0.05
+          },
+          "because": "Its deputies’ complaints opened the case of the waste incinerators; it calls the charges against its own leader political revenge."
+        }
+      ],
+      "sources": [
+        6,
+        10,
+        7,
+        2,
+        9,
+        62,
+        59,
+        0
+      ]
+    },
+    {
+      "id": "ALB:coast",
+      "title": "Who owns the coast",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Government and resort developers",
+          "actors": [
+            "ALB:government",
+            "ALB:developers"
+          ]
+        },
+        {
+          "name": "Residents of the coast and environmental groups",
+          "actors": [
+            "ALB:ppnea",
+            "ALB:flamingo"
+          ]
+        }
+      ],
+      "about": "Land registers are incomplete and contradict one another, above all where beaches became valuable. A law of 2024 allowed luxury hotels in protected areas, and strategic investors gained permits on beaches that villages call theirs. At Zvërnec, private guards assaulted protesters on 30 May 2026, and prosecutors are studying how the titles changed hands. The EU says the law of 2024 must go; the government wants to adapt it.",
+      "regions": [
+        "Zvërnec",
+        "Narta",
+        "Sazan",
+        "Rrjoll",
+        "Velipojë",
+        "Theth"
+      ],
+      "since": 2024,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "European Commission",
+          "iso3": null,
+          "side": 1,
+          "how": "Asks for the repeal of the 2024 changes to the laws on protected areas and strategic investments",
+          "source": 0
+        },
+        {
+          "who": "Standing Committee of the Bern Convention",
+          "iso3": null,
+          "side": 1,
+          "how": "Condemned the works at Zvërnec in December 2026 and asked for a plan to repair the damage",
+          "source": 64
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2025,
+          "what": "Residents of Rrjoll blocked the works and clashed with the company’s employees",
+          "source": 33
+        },
+        {
+          "year": 2026,
+          "what": "Guards at Zvërnec attacked activists and residents while police looked on; the regional police chief was suspended",
+          "source": 0
+        }
+      ],
+      "triggers": [
+        "New fences",
+        "A court ruling on the Zvërnec titles",
+        "Demolition of village houses",
+        "A new list of strategic investors"
+      ],
+      "restraints": [
+        "EU rules on nature that Albania must adopt",
+        "Frozen money and frozen talks",
+        "A register that has now digitised 4.3 million property cards"
+      ],
+      "settlement": "The land register is finished, villages are paid or get their beaches back, and building is kept out of the lagoons.",
+      "rupture": "Works start again under police guard, a villager is shot at the fence, and the coast road is blocked from Shkodër to Sarandë.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.45,
+            "repress": 0.05
+          },
+          "high": {
+            "repress": 0.35,
+            "bargain": 0.35,
+            "campaign": 0.3
+          },
+          "because": "It promised in June that the investment would not stop, then suspended the Zvërnec purchase and let the talks over Sazan sleep. The guards’ firm lost its licence."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.65,
+            "protest": 0.25,
+            "bargain": 0.1
+          },
+          "high": {
+            "protest": 0.76,
+            "campaign": 0.2,
+            "fight": 0.04
+          },
+          "because": "Court cases, reports on wildlife and marches to the fences; residents and emigrants took down part of one at Kakome in a protest reported as peaceful."
+        }
+      ],
+      "sources": [
+        0,
+        33,
+        31,
+        2,
+        64
+      ]
+    },
+    {
+      "id": "ALB:greek-south",
+      "title": "The Greek minority, its schools and its land",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Government of Albania",
+          "actors": [
+            "ALB:government"
+          ]
+        },
+        {
+          "name": "Omonoia and the Unity for Human Rights Party",
+          "actors": [
+            "ALB:omonoia"
+          ]
+        }
+      ],
+      "about": "Rights to schools and signs were long tied to 99 recognised villages, a list that left out Himarë. A law now lets people declare their identity, but offices send many forms back. In Himarë the quarrel over identity is also one over beachfront land. In 2023 the mayor-elect was arrested on charges of buying votes two days before he won, and the Greek foreign ministry protested. In November 2026 the court in Strasbourg found his arrest justified and his long detention before trial unlawful.",
+      "regions": [
+        "Himarë",
+        "Sarandë",
+        "Finiq",
+        "Dropull",
+        "Gjirokastër"
+      ],
+      "since": 1991,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [
+        {
+          "who": "Government of Greece",
+          "iso3": "GRC",
+          "side": 1,
+          "how": "Ties its support for EU accession to the rights of the minority",
+          "source": 2
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1994,
+          "what": "Five members of Omonoia were tried for treason after flawed arrests",
+          "source": 18
+        },
+        {
+          "year": 2010,
+          "what": "A Greek shopkeeper in Himarë was killed by a car whose passengers had reportedly told him not to speak Greek; residents blocked the main road",
+          "source": 19
+        },
+        {
+          "year": 2023,
+          "what": "The winner of the election in Himarë was in custody when he won",
+          "source": 20
+        },
+        {
+          "year": 2026,
+          "what": "The European Court of Human Rights ruled that the mayor-elect had been held too long before his trial",
+          "source": 60
+        }
+      ],
+      "triggers": [
+        "Himarë’s vote in May 2027",
+        "A land case on the Riviera",
+        "A Greek veto in the EU Council"
+      ],
+      "restraints": [
+        "Two NATO allies with a treaty of friendship",
+        "Hundreds of thousands of family ties across the border",
+        "A minority party that works through parliament"
+      ],
+      "settlement": "Greek classes open where parents ask for them, titles in Himarë are settled, and Athens lifts its reserve in Brussels.",
+      "rupture": "A disputed vote in Himarë brings crowds to both sides of the border, and Greece stops the last stage of the EU talks.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.7,
+            "campaign": 0.3
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.4,
+            "repress": 0.15
+          },
+          "because": "It widens rights on paper when Brussels asks and applies them slowly; it did not yield over the mayor of Himarë."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.4
+          },
+          "high": {
+            "campaign": 0.55,
+            "protest": 0.4,
+            "bargain": 0.05
+          },
+          "because": "It runs candidates on larger lists, appeals to Athens and Brussels, and has at times blocked roads, without arms."
+        }
+      ],
+      "sources": [
+        18,
+        20,
+        2,
+        19,
+        48,
+        60
+      ]
+    },
+    {
+      "id": "ALB:bektashi-state",
+      "title": "A sovereign state for one order",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "Government and the Bektashi headquarters",
+          "actors": [
+            "ALB:government",
+            "ALB:bektashi"
+          ]
+        },
+        {
+          "name": "Muslim Community of Albania",
+          "actors": [
+            "ALB:kmsh"
+          ]
+        }
+      ],
+      "about": "In 2024 the prime minister offered the Bektashi, a Sufi order that moved its seat to Tirana after Turkey banned it in 1925, a state of eleven hectares like the Vatican. The Sunni community was not consulted and called it a dangerous precedent. The constitution says the republic is indivisible, so two thirds of the deputies would have to agree.",
+      "regions": [
+        "Tirana"
+      ],
+      "since": 2024,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1967,
+          "what": "The communist state banned all public practice of religion",
+          "source": 47
+        },
+        {
+          "year": 2024,
+          "what": "The Muslim Community publicly opposed the plan days after it was announced",
+          "source": 25
+        }
+      ],
+      "triggers": [
+        "A draft amendment to the constitution",
+        "Return of religious property to one faith before the others"
+      ],
+      "restraints": [
+        "Families of mixed faith",
+        "A two-thirds majority that no party has alone",
+        "About a third of people who declare no church or mosque, or do not answer"
+      ],
+      "settlement": "The order receives the status of a recognised religious seat, with its land and tax rights, and the other faiths receive the same.",
+      "rupture": "The amendment is passed at night with bought votes, and preachers on both sides ask believers to defend their buildings.",
+      "share": 0.03,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.4
+          },
+          "high": {
+            "bargain": 0.6,
+            "campaign": 0.35,
+            "repress": 0.05
+          },
+          "because": "The plan was announced in 2024 as a gesture of tolerance and has not been put to a vote since."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.45
+          },
+          "high": {
+            "campaign": 0.75,
+            "protest": 0.15,
+            "bargain": 0.1
+          },
+          "because": "It answered with a public statement and asked why the faiths had not been consulted."
+        }
+      ],
+      "sources": [
+        25,
+        24,
+        47
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "RUS",
+      "about": "On 2 December 2026 Moscow summoned the ambassador and accused Albania of letting its territory be used for a Ukrainian drone attack on a Russian ship off Libya. Tirana denies it, asks for an independent examination, and accuses Russia of feeding its protests.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 58
+    },
+    {
+      "iso3": "IRN",
+      "about": "Albania shelters the exiled opposition group People’s Mojahedin and broke off relations in 2022 after a cyberattack that it blamed on Iran. In 2026 its prime minister accused Iran of steering the protests; Tehran called that laughable.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 27
+    },
+    {
+      "iso3": "GRC",
+      "about": "An undrawn sea border, since Albania’s Constitutional Court struck down the agreement of 2009, and the rights of the Greek minority, to which Athens ties its support for EU entry. Relations improved in 2026, and in December Tirana prepared to reopen talks on the sea.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 19
+    },
+    {
+      "iso3": "SRB",
+      "about": "Serbia objects to the defence declaration that Albania signed with Croatia and Kosovo, and Albania wants a consulate in Bujanovac. The two leaders nonetheless signed a joint article on the EU in February 2026.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 2
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.9,
+    "coup": 0.65,
+    "autocracy": 1.2,
+    "growth": 1.05,
+    "because": "The state fell apart once, in 1997, and seven months of protest have injured hundreds of people; but no region wants to leave, faith does not divide the parties, NATO covers the country, and the small army stayed in barracks. A fourth term in a row, new limits on assembly and a draft code that prosecutors say ties their hands raise the risk to democracy; the special prosecutors, the Constitutional Court and the EU talks hold it back. Growth near 4 percent, falling debt and EU money help. Emigration, an ageing population and a property boom with doubtful money weigh on it."
+  },
+  "economy": {
+    "engines": [
+      "Tourism, with 11.7 million visitors in 2024 by the UN’s count",
+      "Construction, 12.6 percent of output in 2025",
+      "Electricity from the dams on the Drin and, more and more, from the sun",
+      "Money sent home by emigrants",
+      "Clothes, shoes and call centres for Italian customers",
+      "EU funds of up to 920 million euros tied to reforms"
+    ],
+    "weakSpots": [
+      "A population that fell by 1.2 percent in 2025, with 28,000 more people leaving than arriving",
+      "An electricity system that depends heavily on rain",
+      "Property prices far above local wages, fed in part by crime",
+      "Uncertain land titles",
+      "A gas contract of about 6 billion dollars for a country without a gas network",
+      "Winter hotel bookings, of which 70 percent were cancelled during the unrest by the prime minister’s count"
+    ]
+  },
+  "threads": [
+    {
+      "id": "ALB:eu-member",
+      "title": "The country joins the European Union",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Albania joined the European Union",
+      "aside": "The last chapter to close was the one on property. The office where it was signed turned out to have two registered owners.",
+      "earliest": 2029,
+      "latest": 2039,
+      "chance": 0.55,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "Seven of 33 chapters were provisionally closed between July and December 2026. The government wants to close the rest by the end of 2027 and join by 2030; every member state must agree.",
+      "sources": [
+        13,
+        28
+      ]
+    },
+    {
+      "id": "ALB:socialists-out",
+      "title": "The Socialists lose power",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The Socialist Party lost its first parliamentary election in a generation and left government",
+      "aside": "The winners promised never to stay so long, and set up a committee to decide when the promise should begin.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.62,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "The Socialist Party has governed since 2013 and won a fourth term in 2025. The next election is due by 13 May 2029, and protesters ask for one sooner.",
+      "sources": [
+        3,
+        45,
+        0
+      ],
+      "power": {
+        "from": [
+          "ALB:ps"
+        ]
+      }
+    },
+    {
+      "id": "ALB:railway",
+      "title": "Trains between Tirana and Durrës",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Trains ran again between Tirana and Durrës, with a branch to the airport",
+      "aside": "The line was finished before the trains arrived, and for some months it had the best punctuality in Europe.",
+      "earliest": 2027,
+      "latest": 2032,
+      "chance": 0.8,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The rebuilt line and the airport link are due by mid-2027, and the European Commission sees a serious risk that there will be no rolling stock to run on them.",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "ALB:gas-bill",
+      "title": "The bill for American gas",
+      "kind": "energy",
+      "tone": "bad",
+      "headline": "Albania paid for a year of American gas that it had no pipes to receive",
+      "aside": "It was the cleanest gas in Europe, since none of it was ever burned.",
+      "earliest": 2030,
+      "latest": 2037,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "In the spring of 2026 the state company signed for a billion cubic metres a year for twenty years from 2030, about 6 billion dollars, with a duty to pay whether or not it takes the gas. The country has no gas network.",
+      "sources": [
+        16,
+        2
+      ]
+    },
+    {
+      "id": "ALB:diella",
+      "title": "The minister that was a program",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The government removed its artificial intelligence minister from the cabinet",
+      "aside": "Its 83 announced children, one for each Socialist deputy, were kept on as staff.",
+      "earliest": 2027,
+      "latest": 2035,
+      "chance": 0.68,
+      "needs": [],
+      "stops": [],
+      "today": "Diella, a virtual assistant built by a state agency, was named minister of state for artificial intelligence in September 2025 to clean up public tenders. The heads of that agency were later put under house arrest in a case of allegedly rigged tenders.",
+      "sources": [
+        34,
+        6
+      ]
+    },
+    {
+      "id": "ALB:spak-cut",
+      "title": "The special prosecutors lose their cases",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "Parliament took corruption cases away from the special prosecutors",
+      "aside": "The text was entitled the Law on Strengthening the Fight against Corruption.",
+      "earliest": 2027,
+      "latest": 2040,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [],
+      "today": "In December 2026 the special prosecution warned that the government’s draft code of criminal procedure would give suspects time to destroy evidence and make wiretaps harder to use.",
+      "sources": [
+        10
+      ]
+    },
+    {
+      "id": "ALB:narta",
+      "title": "The lagoon of the flamingos",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The Narta lagoon and the beach of Zvërnec became a national park, and the resort was cancelled for good",
+      "aside": "The flamingos, on whose account a government had been asked to resign, stood through the speeches on one leg.",
+      "earliest": 2028,
+      "latest": 2041,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Plans for more than 10,000 units of accommodation beside the lagoon set off the protests of 2026. The purchase is suspended, the money frozen, and the EU wants the law that allowed it repealed. In December the Bern Convention’s committee asked for the damaged dunes to be repaired.",
+      "sources": [
+        0,
+        31,
+        64
+      ]
+    },
+    {
+      "id": "ALB:towers",
+      "title": "The end of the tower boom",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Property prices in Tirana fell by a third, and dozens of towers stood unfinished",
+      "aside": "The new view from the boulevard was described in a brochure as minimalism.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "Prices have outrun wages for years. In 2025 more than 100 of the 269 cases that the financial intelligence agency sent to investigators concerned property; the prime minister says the industry does not rest on dirty money.",
+      "sources": [
+        15
+      ]
+    },
+    {
+      "id": "ALB:two-million",
+      "title": "Fewer than two million",
+      "kind": "society",
+      "tone": "bad",
+      "headline": "The number of people living in Albania fell below two million",
+      "aside": "The commission on emigration received its best evidence from its former members, by post.",
+      "earliest": 2034,
+      "latest": 2050,
+      "chance": 0.7,
+      "needs": [],
+      "stops": [],
+      "levels": [
+        {
+          "of": "people",
+          "under": 2000000,
+          "first": true
+        }
+      ],
+      "today": "There were 2.82 million residents in the census of 2011, 2.40 million in that of 2023 and 2.34 million in 2026. In 2025 the population shrank by 1.2 percent.",
+      "sources": [
+        29,
+        56,
+        2
+      ]
+    },
+    {
+      "id": "ALB:sea-border",
+      "title": "A line in the Ionian Sea",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Albania and Greece settled their sea border",
+      "aside": "The line ended a dispute of several decades and ran, at its narrowest, between two beach bars.",
+      "earliest": 2028,
+      "latest": 2052,
+      "chance": 0.5,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "An agreement of 2009 was struck down by Albania’s Constitutional Court in 2010, and the border at sea is still not drawn. In December 2026 the foreign minister reportedly asked for authority to reopen the talks.",
+      "sources": [
+        19,
+        63
+      ]
+    },
+    {
+      "id": "ALB:feud",
+      "title": "The last locked door",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The last family confined at home by a blood feud in the northern mountains walked out of its door",
+      "aside": "The village school had kept the children’s names on the register all along.",
+      "earliest": 2036,
+      "latest": 2066,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "A study of 2018 counted 591 families in Albania caught in blood feuds, most of all around Shkodër and Lezhë. Many live in isolation, for fear of revenge under customary law.",
+      "sources": [
+        49,
+        68
+      ]
+    },
+    {
+      "id": "ALB:world-cup",
+      "title": "A first World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Albania played at the men’s football World Cup for the first time",
+      "aside": "Parliament suspended its sitting for the first match, and for ninety minutes both sides of the chamber blamed the same referee.",
+      "earliest": 2030,
+      "latest": 2062,
+      "chance": 0.52,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "The team reached the play-offs for the first time in March 2026 and lost 2–1 in Warsaw after taking the lead. It has played at two European championships.",
+      "sources": [
+        39
+      ]
+    },
+    {
+      "id": "ALB:kosovo-border",
+      "title": "The open road to Kosovo",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The last border post between Albania and Kosovo closed, and the barrier was sent to a museum",
+      "aside": "Both countries claimed the barrier.",
+      "earliest": 2034,
+      "latest": 2064,
+      "chance": 0.42,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In a survey of autumn 2026, 44 percent of people in Kosovo wanted two states with closer ties, and nearly half thought relations with Albania had cooled in five years.",
+      "sources": [
+        17
+      ]
+    },
+    {
+      "id": "ALB:little-prespa",
+      "title": "The lake that was turned into a field",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The Albanian end of Little Prespa lake dried out completely",
+      "aside": "The river taken from it in the 1970s to water the fields was by then too low to reach them.",
+      "earliest": 2034,
+      "latest": 2062,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [],
+      "today": "In the 1970s a river that fed the lake was diverted to water fields, and its Albanian part shrank from 450 hectares to no more than 20 by 2024. In October 2026 three countries agreed to seek world heritage status for the region.",
+      "sources": [
+        35,
+        2
+      ]
+    },
+    {
+      "id": "ALB:bektashi-state",
+      "title": "The smallest state in the world",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Parliament created a sovereign Bektashi state of eleven hectares in Tirana",
+      "aside": "A visitor could walk around the whole of its border in twenty minutes, and the first diplomatic note concerned parking.",
+      "earliest": 2028,
+      "latest": 2056,
+      "chance": 0.07,
+      "needs": [
+        "peace",
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The government announced the plan in 2024. It needs two thirds of the deputies, the Muslim Community opposes it, and no text has been voted.",
+      "sources": [
+        25
+      ]
+    },
+    {
+      "id": "ALB:return",
+      "title": "More arrivals than departures",
+      "kind": "society",
+      "tone": "good",
+      "headline": "More Albanians came home than left, for the first time since the ports opened",
+      "aside": "The largest group had come to retire, and complained that everyone their age had gone abroad.",
+      "earliest": 2045,
+      "latest": 2078,
+      "chance": 0.35,
+      "needs": [
+        "livingWell"
+      ],
+      "stops": [
+        "war",
+        "poor"
+      ],
+      "levels": [
+        {
+          "of": "arrivals",
+          "over": 0,
+          "first": true
+        }
+      ],
+      "today": "About 28,000 more people left than arrived in 2025, and some 68,000 Albanians received a first residence permit in the EU in a year.",
+      "sources": [
+        2,
+        52
+      ]
+    },
+    {
+      "id": "ALB:dry-drin",
+      "title": "The summer the turbines stopped",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The reservoirs on the Drin fell so low that the turbines at Fierza stood still all summer",
+      "aside": "The country bought back at noon, at four times the price, the power it had sold in the spring.",
+      "earliest": 2044,
+      "latest": 2082,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Albania’s electricity relies heavily on hydropower, much of it on the Drin, and the country imports power in dry periods. Rainfall is expected to fall and downpours to grow heavier by 2050.",
+      "sources": [
+        2,
+        40,
+        29
+      ]
+    },
+    {
+      "id": "ALB:monarchy",
+      "title": "The king’s second referendum",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Voters turned down the return of the monarchy in a second referendum",
+      "aside": "The losing side again announced that it had won, and again gave a precise percentage.",
+      "earliest": 2045,
+      "latest": 2090,
+      "chance": 0.04,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "In 1997 two thirds of voters rejected the monarchy, while the claimant to the throne said that 65.7 percent had voted for him. A monarchist party still holds one seat in parliament.",
+      "sources": [
+        21,
+        38
+      ]
+    },
+    {
+      "id": "ALB:vjosa-fifty",
+      "title": "Fifty years of a wild river",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The Vjosa completed fifty years as a national park without a single dam",
+      "aside": "The archive of plans for improving it was kept in the driest room in the valley.",
+      "earliest": 2073,
+      "latest": 2073,
+      "chance": 0.62,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Vjosa became Europe’s first wild river national park on 15 March 2023, a status meant to protect it from dams and gravel pits.",
+      "sources": [
+        41
+      ]
+    },
+    {
+      "id": "ALB:shoes",
+      "title": "Shoes without hands",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The last large shoe factory in Durrës sent its workers home and kept its machines",
+      "aside": "The last pair made by hand was given to the foreman, who wore them to look for work.",
+      "earliest": 2058,
+      "latest": 2088,
+      "chance": 0.42,
+      "needs": [
+        "robots"
+      ],
+      "stops": [],
+      "today": "Albania’s part in European production is concentrated in textiles, shoes, food and services linked to tourism.",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "ALB:riviera-winter",
+      "title": "The Riviera changes season",
+      "kind": "climate",
+      "tone": "neutral",
+      "headline": "Hotels on the Riviera closed for July and August and opened for the winter",
+      "aside": "The brochures replaced the word “sun” with “shade”, and charged the same for it.",
+      "earliest": 2060,
+      "latest": 2094,
+      "chance": 0.25,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Most visitors come to the coast in summer, and the government speaks of 20 million a year. The average temperature is expected to rise by 1.3 to 2.2 degrees by 2050.",
+      "sources": [
+        53,
+        40,
+        29
+      ]
+    },
+    {
+      "id": "ALB:butrint",
+      "title": "Butrint under water",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The ancient theatre of Butrint stayed under water all year, and visitors saw it by boat",
+      "aside": "An earthquake and floods had emptied the city once before. This time there were tickets.",
+      "earliest": 2062,
+      "latest": 2098,
+      "chance": 0.4,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Water already covers the theatre and the forum of the ancient city at times, and a management plan has been written because of it.",
+      "sources": [
+        42
+      ]
+    },
+    {
+      "id": "ALB:arberisht",
+      "title": "The language across the sea",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Arbëresh villages in Italy counted more young speakers of their old Albanian than elderly ones",
+      "aside": "Teachers sent from Tirana reported that the pupils corrected them, in the grammar of the fifteenth century.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.12,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Albanian spoken in villages of southern Italy since the late Middle Ages has declined slowly, and several villages are trying to revive it.",
+      "sources": [
+        43
+      ]
+    },
+    {
+      "id": "ALB:one-state",
+      "title": "Albania and Kosovo in one state",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Albania and Kosovo voted to become one state",
+      "aside": "The flag was agreed in a minute and the seat of the customs office in eleven years.",
+      "earliest": 2055,
+      "latest": 2098,
+      "chance": 0.06,
+      "needs": [
+        "peace",
+        "democracy"
+      ],
+      "stops": [
+        "war",
+        "neighbourWar"
+      ],
+      "once": "union of Albania and Kosovo",
+      "today": "In late 2026 a third of people in Kosovo favoured a union, down from earlier years, and just over half preferred two states.",
+      "sources": [
+        17
+      ]
+    },
+    {
+      "id": "ALB:quake",
+      "title": "Another earthquake at Durrës",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "A strong earthquake struck the coast near Durrës and killed dozens of people",
+      "aside": "The inquiry listed beside each address the year in which the building had been made legal.",
+      "earliest": 2030,
+      "latest": 2100,
+      "chance": 0.42,
+      "needs": [],
+      "stops": [],
+      "today": "The earthquake of 26 November 2019 had a magnitude of 6.4, killed 51 people in and around Durrës and Thumanë, and damaged or destroyed more than 14,000 buildings.",
+      "sources": [
+        30
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Flamingo Revolution",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Flamingo_Revolution&oldid=1392728781",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "2025 Albanian parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025_Albanian_parliamentary_election&oldid=1391131520",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Albania 2026 Report, Commission staff working document SWD(2026) 928",
+      "publisher": "European Commission",
+      "url": "https://enlargement.ec.europa.eu/albania-report-2026_en",
+      "date": "2026-11-04"
+    },
+    {
+      "title": "Next Albanian parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Next_Albanian_parliamentary_election&oldid=1391604277",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "2027 Albanian local elections",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2027_Albanian_local_elections&oldid=1391032089",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "32nd Kuvendi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=32nd_Kuvendi&oldid=1388776228",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Special Structure against Corruption and Organized Crime",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Special_Structure_against_Corruption_and_Organized_Crime&oldid=1385686699",
+      "date": "2026-11-14"
+    },
+    {
+      "title": "2025–2026 Albanian opposition protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2025%E2%80%932026_Albanian_opposition_protests&oldid=1384281544",
+      "date": "2026-11-07"
+    },
+    {
+      "title": "Albania’s Youth Day Marked by Protests, Calls for Government’s Resignation",
+      "publisher": "Tirana Times",
+      "url": "https://www.tiranatimes.com/albanias-youth-day-marked-by-protests-calls-for-ramas-resignation/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "‘Shkarkimi’ i Veliajt nga Bashkia, PS miraton ligjin me votat e Tom Doshit",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/12/22/shkarkimi-i-veliajt-nga-bashkia-ps-miraton-ligjin-me-votat-e-tom-doshit/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "SPAK kundër draftit të qeverisë: Vështirëson hetimet ndaj korrupsionit",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/12/20/spak-kunder-draftit-te-qeverise-veshtireson-hetimet-ndaj-korrupsionit/",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Council of Europe calls on Albania to ensure respect for human rights during the policing of protests",
+      "publisher": "Euronews Albania",
+      "url": "https://euronews.al/en/council-of-europe-calls-on-albania-to-ensure-respect-for-human-rights-during-the-policing-of-protests/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "PM Rama says evidence of Russian and Iranian interference was presented to National Security Council",
+      "publisher": "Euronews Albania",
+      "url": "https://euronews.al/en/pm-rama-says-evidence-of-russian-and-iranian-interference-was-presented-to-national-security-council/",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Marta Kos says Albania has closed 20% of its EU negotiation chapters, with 2027 set to be a decisive year",
+      "publisher": "Euronews Albania",
+      "url": "https://euronews.al/en/marta-kos-says-albania-has-closed-20-of-its-eu-negotiation-chapters-with-2027-set-to-be-a-decisive-year/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Dosja “Nyja”: Paratë e kokainës kërkojnë tregje të reja investimi jashtë Shqipërisë",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/12/22/dosja-nyja-parate-e-kokaines-kerkojne-tregje-te-reja-investimi-jashte-shqiperise/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Si e thelluan paratë e pista krizën e strehimit në Shqipëri",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/12/21/si-e-thelluan-parate-e-pista-krizen-e-strehimit-ne-shqiperi/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Albania’s $6 Billion Gas Deal: Who Will Pay the Bill?",
+      "publisher": "Tirana Times",
+      "url": "https://www.tiranatimes.com/albanias-6-billion-gas-deal-who-will-pay-the-bill/",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Kosovo Favors Closer Ties with Albania Over National Unification",
+      "publisher": "Tirana Times",
+      "url": "https://www.tiranatimes.com/kosovo-favors-closer-ties-with-albania-over-national-unification/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Greeks in Albania",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Greeks_in_Albania&oldid=1382702411",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Albania–Greece relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Albania%E2%80%93Greece_relations&oldid=1384298261",
+      "date": "2026-11-07"
+    },
+    {
+      "title": "Himarë",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Himar%C3%AB&oldid=1392665812",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "1997 Albanian civil unrest",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=1997_Albanian_civil_unrest&oldid=1388474074",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "2011 Albanian opposition demonstrations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2011_Albanian_opposition_demonstrations&oldid=1390100035",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Albanian Armed Forces",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Albanian_Armed_Forces&oldid=1391449968",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Religion in Albania",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Religion_in_Albania&oldid=1392745551",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Sovereign State of the Bektashi Order",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sovereign_State_of_the_Bektashi_Order&oldid=1376517673",
+      "date": "2026-09-24"
+    },
+    {
+      "title": "Albanian mafia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Albanian_mafia&oldid=1392433922",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Albania–Iran relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Albania%E2%80%93Iran_relations&oldid=1387379882",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Potential accession of Albania to the European Union",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Potential_accession_of_Albania_to_the_European_Union&oldid=1392735067",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Albania",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Albania&oldid=1392253910",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "2019 Albania earthquake",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=2019_Albania_earthquake&oldid=1387374866",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Projekti i Sazanit: Negociatat kanë ngrirë prej muajsh, por qeveria nuk heq dorë",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/12/03/projekti-i-sazanit-negociatat-kane-ngrire-prej-muajsh-por-qeveria-nuk-heq-dore/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "“Ligjet” kalojnë Reformën Territoriale me votat e PS-së",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/10/05/ligjet-kalojne-reformen-territoriale-me-votat-e-ps-se/",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "Resort mbi ligatinë: Si u hap rruga e betonizimit në bregdetin e paprekur të Veriut",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/12/17/resort-mbi-ligatine-si-u-hap-rruga-e-betonizimit-ne-bregdetin-e-paprekur-te-veriut/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Diella (AI system)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Diella_(AI_system)&oldid=1388604443",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Lake Prespa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lake_Prespa&oldid=1391420986",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Opportunity Party (Albania)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Opportunity_Party_(Albania)&oldid=1389958491",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Lëvizja Bashkë",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=L%C3%ABvizja_Bashk%C3%AB&oldid=1392668839",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Legality Movement Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Legality_Movement_Party&oldid=1388968374",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Albania national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Albania_national_football_team&oldid=1392909136",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Climate of Albania",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Climate_of_Albania&oldid=1316608915",
+      "date": "2025-10-13"
+    },
+    {
+      "title": "Vjosa Wild River National Park",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vjosa_Wild_River_National_Park&oldid=1387310941",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Butrint",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Butrint&oldid=1391548985",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Arbëreshë people",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arb%C3%ABresh%C3%AB_people&oldid=1391884179",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Albania",
+      "publisher": "Reporters Without Borders",
+      "url": "https://rsf.org/en/country/albania",
+      "date": "2026"
+    },
+    {
+      "title": "Socialist Party of Albania",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Socialist_Party_of_Albania&oldid=1388968335",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Democratic Party of Albania",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Democratic_Party_of_Albania&oldid=1390102897",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Muslim Community of Albania",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Muslim_Community_of_Albania&oldid=1366158960",
+      "date": "2026-07-26"
+    },
+    {
+      "title": "Unity for Human Rights Party",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Unity_for_Human_Rights_Party&oldid=1388968386",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Crime in Albania",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Crime_in_Albania&oldid=1373187365",
+      "date": "2026-09-04"
+    },
+    {
+      "title": "Albania Signs Deal With US for Two HIMARS Rocket Systems",
+      "publisher": "Euronews Albania",
+      "url": "https://euronews.al/en/albania-signs-deal-with-us-for-two-himars-rocket-systems/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "PS dhe PD i japin vetes një mundësi të re për Reformën Zgjedhore",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/12/22/ps-dhe-pd-i-japin-vetes-nje-mundesi-te-re-per-reformen-zgjedhore/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Largimi i protestuesve nga rrugët nuk i zhduk pakënaqësitë e tyre",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/12/16/largimi-i-protestuesve-nga-rruget-nuk-i-zhduk-pakenaqesite-e-tyre/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "PM Rama in Kukës: Some forces oppose Albania’s progress and EU membership",
+      "publisher": "Euronews Albania",
+      "url": "https://euronews.al/en/pm-rama-in-kukes-some-forces-oppose-albanias-progress-and-eu-membership/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Shqipëria i drejtohet teknologjisë së njohjes së fytyrës mes protestave kundër qeverisë",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/12/10/shqiperia-i-drejtohet-teknologjise-se-njohjes-se-fytyres-mes-protestave-kunder-qeverise/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Albania: Freedom in the World 2026 Country Report",
+      "publisher": "Freedom House",
+      "url": "https://freedomhouse.org/country/albania/freedom-world/2026",
+      "date": "2026"
+    },
+    {
+      "title": "Analysis: Bells toll for Albania’s demographics as census results confirm corrosive effects of massive emigration",
+      "publisher": "Tirana Times",
+      "url": "https://www.tiranatimes.com/analysis-bells-toll-for-albanias-demographics-as-census-results-confirm-corrosive-effects-of-massive-emigration/",
+      "date": "2024-07-04"
+    },
+    {
+      "title": "Protesters Read Out Demands for Government as Tirana Protests Mark 200th Day",
+      "publisher": "Euronews Albania",
+      "url": "https://euronews.al/en/protesters-read-out-demands-for-government-as-tirana-protests-mark-200th-day/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Albania and Russia: A New Front of Confrontation",
+      "publisher": "Tirana Times",
+      "url": "https://www.tiranatimes.com/albania-and-russia-a-new-front-of-confrontation-2/",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Rama shkarkon Hysenin, por shmang përgjegjësitë për skandalin në SHISH",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/09/22/rama-shkarkon-hysenin-por-shmang-pergjegjesite-per-skandalin-ne-shish/",
+      "date": "2026-09-22"
+    },
+    {
+      "title": "Strasburgu gjen shkelje në paraburgimin e zgjatur të Fredi Belerit",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/11/10/strasburgu-gjen-shkelje-ne-paraburgimin-e-zgjatur-te-fredi-belerit/",
+      "date": "2026-11-10"
+    },
+    {
+      "title": "Amnesty International: Shqipëria po përdor dhunën policore për shtypjen e protestave",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/12/10/amnesty-international-shqiperia-po-perdor-dhunen-policore-per-shtypjen-e-protestave/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "SPAK kërkon gjykimin e Ballukut për korrupsion dhe pastrim parash",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/11/16/spak-kerkon-gjykimin-e-ballukut-per-korrupsion-dhe-pastrim-parash/",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Albania-Greece: Old Disputes, New Talks",
+      "publisher": "Tirana Times",
+      "url": "https://www.tiranatimes.com/albania-greece-old-disputes-new-talks/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Konventa e Bernës kërkon rehabilitimin e zonës së dëmtuar nga punimet në Zvërnec",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/12/15/konventa-e-bernes-kerkon-rehabilitimin-e-zones-se-demtuar-nga-punimet-ne-zvernec/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "PS bën një hap pas për hetimin e medias dhe shoqërisë civile",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/12/22/ps-ben-nje-hap-pas-per-hetimin-e-medias-dhe-shoqerise-civile/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Gjykata Kushtetuese pezullon gjobat 5-mijë lekëshe ndaj protestuesve",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/11/26/gjykata-kushtetuese-pezullon-gjobat-5-mije-lekeshe-ndaj-protestuesve/",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Dy botë në një shesh: Studentët dhe “Flamingot” refuzojnë deputetët e Berishës",
+      "publisher": "Reporter.al (BIRN Albania)",
+      "url": "https://www.reporter.al/2026/11/01/dy-bote-ne-nje-shesh-studentet-dhe-flamingot-refuzojne-deputetet-e-berishes/",
+      "date": "2026-11-01"
+    },
+    {
+      "title": "Albanian blood feud",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Albanian_blood_feud&oldid=1376067439",
+      "date": "2026-09-21"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Mayor of Tirana: the file said he has kept his office while in custody. In the night of 21 to 22 December 2026 parliament passed a law that lets the city council hand his work to a deputy. Corrected in the Socialist Party and the divide on prosecutors.",
+      "Missing: the head of the intelligence service was put under house arrest on 22 September 2026 and dismissed within hours. Added to the summary, SPAK and the divide on prosecutors, with a source.",
+      "Missing: prosecutors asked on 16 November 2026 for the trial of the former deputy prime minister. The vote that refused her arrest cited a page that does not mention it; source replaced.",
+      "Missing: the Social Democratic Party, whose three votes the government needs for laws that take 84. Added as an actor, to the shares of the vote and to the Socialist side.",
+      "Coast: the file did not say that the resorts are linked to the American president’s son-in-law and partners from Qatar. Added, with the note that no wrongdoing is alleged against the investors.",
+      "Zvërnec: 128 million euros seized in place of the July figure of 110 million. Sazan: 2 October 2026 was a first deadline, the last one is in April 2027.",
+      "Himarë: its borders do not change in the reform of municipalities, so the trigger no longer says so. Added the Strasbourg ruling of 10 November 2026 on the mayor-elect’s detention.",
+      "Largest march: the European Commission’s “tens of thousands” now stands next to the media estimate of 250,000.",
+      "Protests: a precedent on police force cited a page that covers only one of its two dates; replaced by Amnesty International’s findings, also added to the police. The government status now says that Russia too denies the accusation.",
+      "Cocaine: removed “killings are fewer than they were” and “buyers in Colombia”, which no source supports; the base of the networks was “themselves”. Added the 450 million euros seized in 2026; trend from easing to steady.",
+      "Prosecutors: removed “wide public trust”, for which no source was found.",
+      "Coast divide: added the Bern Convention committee, which condemned the works at Zvërnec in December 2026.",
+      "Electoral code: the Socialists changed it alone in December 2026; added.",
+      "Greece: talks on the sea border are being prepared again; added to the rival and the thread.",
+      "Vjosa: removed “companies had asked to build dams”, which the source does not say. Blood feuds: now with the count of 2018 and a better source.",
+      "Chances lowered: EU entry 0.60 to 0.55, Socialists out 0.68 to 0.62, railway 0.88 to 0.80, gas bill 0.35 to 0.30, Narta park 0.40 to 0.33, end of the tower boom 0.42 to 0.35, Bektashi state 0.10 to 0.07, monarchy vote 0.06 to 0.04, Riviera in winter 0.35 to 0.25, Arbëresh revival 0.17 to 0.12.",
+      "Asides rewritten: Narta, shoes, Riviera."
+    ],
+    "unconfirmed": [
+      "The web search quota was used up before this check. News of late 2026 was read directly on Reporter.al (day archives from 10 October), Euronews Albania, Tirana Times and Wikipedia, so an event none of them led with may be missing.",
+      "The Wikipedia page on the Flamingo Revolution carries warnings about failed verification. The 250,000 marchers, the attack by guards on 30 May, the suspended police chief, the fence at Kakome and the visit of the Greens rest on it alone.",
+      "Iran: the source cited for the rival covers the exiled group and the break of 2022. The accusation of 2026 and Tehran’s answer are in sources 0 and 12.",
+      "Greece: the source cited for the rival covers the sea border. The better relations of 2026 are in source 2; the new talks rest on the free opening of a paid article (source 63), which says “reportedly”.",
+      "Source 2 is the page that offers the Commission’s report; the facts are in the PDF behind it.",
+      "The check with --links never came back clean: it opens the 69 addresses at once and 31 to 52 of them timed out on a busy connection, a different set each time. None was reported gone, and opened one by one all 69 answered 200."
+    ]
+  }
+}

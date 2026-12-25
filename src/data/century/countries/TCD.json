@@ -1,0 +1,2521 @@
+{
+  "iso3": "TCD",
+  "name": "Chad",
+  "asOf": "2026-12-23",
+  "summary": "Chad is a state held together by its army in the middle of its neighbours’ wars. The Déby family has ruled since 1990; the constitution revised in 2025 lets the president stand without limit, and the main opposition leader, pardoned in August 2026, may not stand at all. The war in Sudan has sent well over 1.3 million refugees, drones and a quarrel over arms into the east, and divides the ruling circle itself. Boko Haram attacks on the lake, a gold war smoulders in the Tibesti, and in the south farmers and herders bury their dead almost every season. In December 2026 most of the rebel movements abroad were talking to a Congolese mediator. Oil brings in three quarters of the exports and two fifths of the state’s revenue.",
+  "government": {
+    "system": "Republic dominated by its president, with an appointed prime minister, and a National Assembly and a Senate held by the president’s party; terms of seven years, renewable without limit, from the next election",
+    "since": 2021,
+    "lastElection": 2024,
+    "nextElection": 2029,
+    "everyYears": 7,
+    "rules": "TCD:mps"
+  },
+  "blocs": [
+    {
+      "actor": "TCD:mps",
+      "share": 0.66,
+      "year": 2024,
+      "source": 4
+    },
+    {
+      "actor": "TCD:rndt",
+      "share": 0.059,
+      "year": 2024,
+      "source": 4
+    },
+    {
+      "actor": "TCD:undr",
+      "share": 0.037,
+      "year": 2024,
+      "source": 4
+    },
+    {
+      "actor": "TCD:mptr",
+      "share": 0.011,
+      "year": 2024,
+      "source": 4
+    },
+    {
+      "actor": "TCD:pdi",
+      "share": 0.005,
+      "year": 2024,
+      "source": 4
+    }
+  ],
+  "actors": [
+    {
+      "id": "TCD:presidency",
+      "name": "Presidency of the Republic",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "The office held by the Déby family since 1990, with its counsellors and special envoys. It appoints the prime minister and weighs on the naming of judges, generals and provincial officials.",
+      "aim": "Keep the last word on the army, the oil money and foreign policy, and lengthen its hold through the revised constitution.",
+      "status": "Held by Mahamat Idriss Déby Itno, installed by the army in 2021 and declared elected in May 2024 with 61% of the vote. Since October 2025 the next terms last seven years and can be renewed without limit. In 2026 it announced that Chad would leave the International Criminal Court, pardoned the main opposition leaders and, in December, asked a Congolese minister to bring the exiles home.",
+      "since": 1960,
+      "weight": 9,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        0,
+        1,
+        2,
+        3,
+        69,
+        67
+      ]
+    },
+    {
+      "id": "TCD:mps",
+      "name": "Patriotic Salvation Movement (MPS)",
+      "short": "MPS",
+      "kind": "party",
+      "base": "The ruling party, founded by Idriss Déby and led by him for thirty-one years; it gathers most office-holders, national and local.",
+      "aim": "Keep its majority at every level and turn support for the presidency into votes.",
+      "status": "Led by the head of state himself since January 2025. Holds two thirds of the National Assembly and 43 of the 46 elected Senate seats.",
+      "since": 1990,
+      "weight": 7,
+      "arms": 0,
+      "size": {
+        "value": 124,
+        "unit": "seats of 188 in the National Assembly",
+        "year": 2024,
+        "source": 4
+      },
+      "sources": [
+        5,
+        4,
+        2
+      ]
+    },
+    {
+      "id": "TCD:army",
+      "name": "Chadian National Army",
+      "short": "Army",
+      "kind": "army",
+      "base": "The regular army: ground forces, a small air force and the guard, with generals named under the eye of the president.",
+      "aim": "Hold the borders with Sudan, Libya, Niger and the lake, and keep any rebel column away from the capital.",
+      "status": "Fighting on three sides at once: Boko Haram on the lake, the Miski committee in the Tibesti, and raids and drones from the Sudanese war at Tine. The UN asked in May 2026 for an inquiry into its air strikes on lake islands; the government denies that civilians were hit. In April 1,500 of its soldiers were promised to the force fighting gangs in Haiti.",
+      "since": null,
+      "weight": 8,
+      "arms": 5,
+      "size": {
+        "value": 33250,
+        "unit": "active military personnel, all branches",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        6,
+        7,
+        8,
+        9,
+        81,
+        68
+      ]
+    },
+    {
+      "id": "TCD:guard",
+      "name": "General Directorate of the Security Services of State Institutions (DGSSIE)",
+      "short": "Presidential guard",
+      "kind": "army",
+      "base": "The force that protects the head of state and the seat of government, counted apart from the ground forces.",
+      "aim": "Protect the head of state and the seat of power.",
+      "status": "Repelled an attack on the presidential compound in January 2025. The government spoke of a disorganised band; others of a failed coup.",
+      "since": null,
+      "weight": 7,
+      "arms": 4,
+      "size": {
+        "value": 5400,
+        "unit": "personnel",
+        "year": 2024,
+        "source": 0
+      },
+      "sources": [
+        0,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "TCD:administration",
+      "name": "Ministry of Territorial Administration and its provincial delegates",
+      "short": "Territorial administration",
+      "kind": "institution",
+      "base": "Provincial delegates, prefects and sub-prefects, with the canton chiefs and sultans who answer to them.",
+      "aim": "Keep order between communities, set the calendar of the herds and decide which parties and marches are lawful.",
+      "status": "Ordered in October 2026 that herds wait for the harvest before moving south. A southern deputy says that recently arrived herders keep cattle for some of its officials, whom he has not named. Dissolved or banned several associations in 2025.",
+      "since": null,
+      "weight": 5.5,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "TCD:transformateurs",
+      "name": "Les Transformateurs",
+      "short": "Transformateurs",
+      "kind": "party",
+      "base": "The largest opposition party, founded as a movement of the young in 2018 and able to fill the streets of N’Djamena and of the southern towns.",
+      "aim": "A handover of power by the ballot, an annulment of its members’ convictions and a vote it can check.",
+      "status": "Its founder, prime minister for five months in 2024, was given 20 years in August 2025 over the killings at Mandakao, which he denies any part in, and was pardoned in August 2026. The conviction stands and bars him from elections; he left in October for medical treatment abroad. The party boycotted the 2024 parliamentary vote.",
+      "since": 2018,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 1148245,
+        "unit": "votes in the presidential election, by the official count",
+        "year": 2024,
+        "source": 1
+      },
+      "sources": [
+        3,
+        15,
+        4,
+        1,
+        73
+      ]
+    },
+    {
+      "id": "TCD:gcap",
+      "name": "Renewed Consultation Group of Political Actors (GCAP-R)",
+      "short": "GCAP-R",
+      "kind": "movement",
+      "base": "Eleven parties of the opposition that contests the president’s mandate, called radical in the Chadian press.",
+      "aim": "Contested elections, neutral institutions, security and development, with any recognised opposition party that will join.",
+      "status": "Heir of the GCAP, dissolved by the Supreme Court in April 2026 before a march; eight of its leaders were sentenced to eight years in May and pardoned in August. Came back under its new name on 14 December 2026; a week later the government had not answered.",
+      "since": 2024,
+      "weight": 3,
+      "arms": 0,
+      "size": {
+        "value": 11,
+        "unit": "member parties",
+        "year": 2026,
+        "source": 16
+      },
+      "sources": [
+        16,
+        17,
+        3,
+        74
+      ]
+    },
+    {
+      "id": "TCD:rndt",
+      "name": "National Rally of Chadian Democrats – Le Réveil (RNDT)",
+      "short": "RNDT–Le Réveil",
+      "kind": "party",
+      "base": "A party built around a former prime minister, and the largest one outside the MPS in parliament.",
+      "aim": "Win office through the institutions and a better electoral law.",
+      "status": "Third in the 2024 presidential election with 16.9% of the votes; its candidate congratulated the winner. Works inside parliament. In December 2026 it denounced an illegal polling station in the Assoungha by-election and asked for the soldiers’ vote there to be annulled.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 0,
+      "size": {
+        "value": 11,
+        "unit": "seats of 188 in the National Assembly",
+        "year": 2024,
+        "source": 4
+      },
+      "sources": [
+        1,
+        4,
+        70
+      ]
+    },
+    {
+      "id": "TCD:undr",
+      "name": "National Union for Democracy and Renewal (UNDR)",
+      "short": "UNDR",
+      "kind": "party",
+      "base": "One of the oldest parties of the multiparty era, in opposition to the first President Déby for most of his rule, now the fourth in parliament.",
+      "aim": "Weigh on the government from inside the institutions it once opposed.",
+      "status": "Joined the transition of 2021; its leader was prime minister from October 2022 to January 2024 and is now the state’s mediator. Spoke of a worrying decline in transparency after the Assoungha by-election of December 2026, and lodged no appeal.",
+      "since": 1992,
+      "weight": 2,
+      "arms": 0,
+      "size": {
+        "value": 7,
+        "unit": "seats of 188 in the National Assembly",
+        "year": 2024,
+        "source": 4
+      },
+      "sources": [
+        72,
+        71,
+        76,
+        4
+      ]
+    },
+    {
+      "id": "TCD:pdi",
+      "name": "Party for Integral Democracy and Independence (PDI)",
+      "short": "PDI (federalists)",
+      "kind": "party",
+      "base": "Supporters of a federal state, with one deputy, one senator and one town councillor.",
+      "aim": "A federal Chad, reached step by step through real decentralisation.",
+      "status": "Its president is second vice-president of the Senate and says that federation today, without preparation, would be a catastrophe.",
+      "since": null,
+      "weight": 1.5,
+      "arms": 0,
+      "size": {
+        "value": 28340,
+        "unit": "votes in the parliamentary election",
+        "year": 2024,
+        "source": 4
+      },
+      "sources": [
+        18,
+        4
+      ]
+    },
+    {
+      "id": "TCD:mptr",
+      "name": "Movement of Patriotic Chadians for the Republic (MPTR)",
+      "short": "MPTR",
+      "kind": "party",
+      "base": "A small party whose leader, a deputy, speaks for the farming villages of the Logone.",
+      "aim": "Departure of the herders who recently arrived in the Dodjé, disarmament of all sides and protection of the harvest.",
+      "status": "With a deputy of another party, its leader demanded in October 2025 that recently arrived herders leave the Dodjé department, after the fifth deadly clash of the year there.",
+      "since": null,
+      "weight": 1.5,
+      "arms": 0,
+      "size": {
+        "value": 2,
+        "unit": "seats of 188 in the National Assembly",
+        "year": 2024,
+        "source": 4
+      },
+      "sources": [
+        13,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "TCD:fact",
+      "name": "Front for Change and Concord in Chad (FACT)",
+      "short": "FACT",
+      "kind": "armed group",
+      "base": "Former officers and fighters who left an older rebellion in 2016, long based in southern Libya and recruited chiefly in the north.",
+      "aim": "Overthrow the government and replace it with what it calls a real democracy.",
+      "status": "Its fighters fatally wounded President Idriss Déby in April 2021. Declared its ceasefire over in August 2023. In October 2025 it gathered some twenty groups in France to call for a common front; in 2026 its leader gave interviews from northern Niger. In December 2026 the Congolese mediator’s team counted it among the movements in contact with Kinshasa.",
+      "since": 2016,
+      "weight": 3,
+      "arms": 2,
+      "size": {
+        "value": 1500,
+        "unit": "fighters (upper estimate; the lower one is 500)",
+        "year": 2021,
+        "source": 19
+      },
+      "sources": [
+        19,
+        20,
+        11,
+        66
+      ]
+    },
+    {
+      "id": "TCD:ccmsr",
+      "name": "Military Command Council for the Salvation of the Republic (CCMSR)",
+      "short": "CCMSR",
+      "kind": "armed group",
+      "base": "A split from the FACT, rooted along the Libyan border and around the Kouri Bougoudi goldfield.",
+      "aim": "Overthrow the government by arms.",
+      "status": "Allied itself with the southern MPRD in October 2025 and announced two months later that it was leaving Libya to return to northern Chad.",
+      "since": 2016,
+      "weight": 2.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        11,
+        19
+      ]
+    },
+    {
+      "id": "TCD:mprd",
+      "name": "Movement for Peace, Reconstruction and Development (MPRD)",
+      "short": "MPRD",
+      "kind": "armed group",
+      "base": "A rebel movement of the Moyen-Chari, on the border with the Central African Republic, that says it speaks for a neglected south.",
+      "aim": "Overthrow the government.",
+      "status": "Ambushed an army column near Korbol in January 2026 after an ultimatum to surrender: three soldiers and three rebels died.",
+      "since": 2003,
+      "weight": 2,
+      "arms": 1,
+      "size": {
+        "value": 500,
+        "unit": "fighters",
+        "year": 2007,
+        "source": 21
+      },
+      "sources": [
+        22,
+        11
+      ]
+    },
+    {
+      "id": "TCD:miski",
+      "name": "Miski Self-Defence Committee",
+      "short": "Miski committee",
+      "kind": "armed group",
+      "base": "Teda villages around Miski in the Tibesti, whose committees grew out of the customary guardians of common land.",
+      "aim": "Keep outside miners and the army off the Miski goldfield and choose the province the town belongs to.",
+      "status": "Fighting resumed on 14 October 2026 after an attack on the state’s mining brigade, for which each side blames the other; an unnamed military source spoke of 72 wounded soldiers in two weeks. The committee holds the town and denounces drone strikes.",
+      "since": 2018,
+      "weight": 2.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        8,
+        23,
+        24,
+        76
+      ]
+    },
+    {
+      "id": "TCD:exiles",
+      "name": "Chadian armed exiles allied with the Sudanese army",
+      "short": "Exiles in Darfur",
+      "kind": "armed group",
+      "base": "Officers and fighters, many of them Zaghawa, who left after the head of the PSF party, a cousin of the president, was killed in N’Djamena in February 2024.",
+      "aim": "Obtain the truth about that death and overthrow the president.",
+      "status": "Fought beside the Sudanese army to defend El Fasher. N’Djamena accuses Khartoum of backing them. Their chief campaigned in Europe in the summer of 2026.",
+      "since": 2024,
+      "weight": 3.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        25,
+        11,
+        1
+      ]
+    },
+    {
+      "id": "TCD:psf",
+      "name": "Socialist Party Without Borders (PSF)",
+      "short": "PSF",
+      "kind": "party",
+      "base": "The party of the opponent killed when security forces stormed its headquarters in February 2024.",
+      "aim": "An independent inquiry into that raid, and a say in national politics.",
+      "status": "Its new head was freed in June 2025 after eight months in detention without charge. No inquiry into the raid was opened.",
+      "since": null,
+      "weight": 1.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        26,
+        1
+      ]
+    },
+    {
+      "id": "TCD:jas",
+      "name": "Boko Haram (JAS faction)",
+      "short": "Boko Haram",
+      "kind": "armed group",
+      "base": "A jihadist movement born in north-east Nigeria that holds islands and channels of Lake Chad.",
+      "aim": "Rule by its own reading of Islamic law; on the lake, control of fishing, trade and ransoms.",
+      "status": "Killed at least 24 soldiers at Barka Tolorom on 4 May 2026 and two generals in an ambush two days later. The government declared a 20-day state of emergency in the lake region. In September eleven people fishing near Ngouboua were killed in an attack attributed to it.",
+      "since": 2002,
+      "weight": 3.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        6,
+        27,
+        28,
+        29,
+        80
+      ]
+    },
+    {
+      "id": "TCD:iswap",
+      "name": "Islamic State – West Africa Province",
+      "short": "ISWAP",
+      "kind": "armed group",
+      "base": "The rival faction, affiliated with the Islamic State since 2015, on the lake’s islands and in Nigeria’s Borno.",
+      "aim": "An Islamic state around the lake, paid for by taxes on those who fish there and by ransoms.",
+      "status": "Fights both the armies and Boko Haram for the lake’s revenue; the two factions fought a battle there in November 2025.",
+      "since": 2015,
+      "weight": 2.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        27,
+        6,
+        28
+      ]
+    },
+    {
+      "id": "TCD:ust",
+      "name": "Union of Trade Unions of Chad (UST)",
+      "short": "UST",
+      "kind": "union or business",
+      "base": "Teachers, health workers, civil servants and staff of the oil and power companies.",
+      "aim": "Hiring of graduates, payment of late pensions and application of the wage agreements already signed.",
+      "status": "Says about half of the last social pact was applied and is preparing a new one; talks of precarious work in every sector.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        30
+      ]
+    },
+    {
+      "id": "TCD:bishops",
+      "name": "Catholic Bishops of Chad",
+      "short": "Catholic bishops",
+      "kind": "religious body",
+      "base": "Nine bishops who speak for a church of about one Chadian in five, strongest in the south.",
+      "aim": "Fair elections, justice for victims of violence and peace between farmers and herders.",
+      "status": "Published in December 2023 a message against the absence of democracy and an economy that forgets the poor; appealed for calm before the 2024 election.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 0,
+      "size": {
+        "value": 9,
+        "unit": "bishops",
+        "year": 2023,
+        "source": 31
+      },
+      "sources": [
+        31,
+        1
+      ]
+    },
+    {
+      "id": "TCD:hcia",
+      "name": "High Council of Islamic Affairs",
+      "short": "Islamic Council",
+      "kind": "religious body",
+      "base": "The official body of the country’s Muslim majority, chaired by the grand imam of N’Djamena; most follow the Tijaniyya order.",
+      "aim": "Keep imams, preaching and part of the Arabic-language schools under one recognised authority.",
+      "status": "Its members are approved by the government. The main Wahhabi association is banned from it, though its president was reported in 2023 to have made peace with that association’s followers.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        31
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "TCD:palace",
+      "title": "The ruling family’s state and its own former companions",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The presidency and its guard",
+          "actors": [
+            "TCD:presidency",
+            "TCD:guard",
+            "TCD:army"
+          ]
+        },
+        {
+          "name": "The armed exiles of Darfur",
+          "actors": [
+            "TCD:exiles"
+          ]
+        },
+        {
+          "name": "The party whose leader was killed",
+          "actors": [
+            "TCD:psf"
+          ]
+        }
+      ],
+      "about": "Power in Chad has been lost more often to former companions than to declared opponents. The war in Sudan has split the circle again: the Rapid Support Forces attack Zaghawa communities in Darfur, while N’Djamena is accused, and denies, letting arms reach them. The killing of an opposition leader from the president’s own family in 2024 gave that anger a cause and, across the border, an army. His party, which stayed in Chad and has no fighters, asks for an inquiry.",
+      "regions": [
+        "N’Djamena",
+        "Ennedi-Est",
+        "Wadi Fira"
+      ],
+      "since": 2021,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Sudanese army",
+          "iso3": "SDN",
+          "side": 1,
+          "how": "N’Djamena accuses Khartoum of supporting the exiles’ group, which fought on its side at El Fasher.",
+          "source": 11
+        },
+        {
+          "who": "United Arab Emirates",
+          "iso3": "ARE",
+          "side": 0,
+          "how": "UN investigators reported in 2026 that private networks, some working from the Emirates, passed arms and men for the RSF through Chad. Abu Dhabi denies any part, and the report does not accuse the Chadian government.",
+          "source": 79
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1990,
+          "what": "Idriss Déby, a general of the ruling Hissène Habré, overthrew him and kept power for thirty years.",
+          "source": 0
+        },
+        {
+          "year": 2008,
+          "what": "A rebel coalition fought its way through N’Djamena and withdrew the next day, short of ammunition.",
+          "source": 21
+        },
+        {
+          "year": 2024,
+          "what": "Eighty officers were arrested in January over an alleged plot.",
+          "source": 11
+        },
+        {
+          "year": 2024,
+          "what": "The leader of the PSF, a cousin of the president and his expected rival, was killed when security forces besieged the party’s headquarters.",
+          "source": 1
+        },
+        {
+          "year": 2025,
+          "what": "Armed men attacked the presidential compound; 18 of them and one soldier died.",
+          "source": 10
+        }
+      ],
+      "triggers": [
+        "Proof that arms for the Rapid Support Forces crossed Chad with official help",
+        "A purge of senior officers, or an unexplained death among them",
+        "A new massacre of Zaghawa civilians in Darfur",
+        "The illness or death of the head of state"
+      ],
+      "restraints": [
+        "A guard paid and equipped ahead of the rest of the army",
+        "Posts, contracts and pardons offered to those who come home",
+        "The exiles depend on a Sudanese army with its own war",
+        "Memory of the street fighting of 2008 in the capital"
+      ],
+      "settlement": "An independent inquiry into the 2024 raid, a return under guarantee for the exiled officers, and a visible neutrality in the Sudanese war.",
+      "rupture": "Units of the guard or the army of the east change sides, and the fight for the palace takes place in N’Djamena.",
+      "share": 0.23,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.4,
+            "repress": 0.35,
+            "arm": 0.2,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.43,
+            "fight": 0.25,
+            "bargain": 0.2,
+            "arm": 0.12
+          },
+          "because": "It buys returns with posts and pardons, and arrests officers or storms premises when it feels a plot, as in January and February 2024."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.4,
+            "arm": 0.35,
+            "bargain": 0.15,
+            "split": 0.1
+          },
+          "high": {
+            "fight": 0.45,
+            "arm": 0.27,
+            "split": 0.2,
+            "bargain": 0.08
+          },
+          "because": "Former companions lobbied and armed abroad for years, then moved in one fast column, in 1990, 2006 and 2008."
+        },
+        {
+          "side": 2,
+          "low": {
+            "campaign": 0.65,
+            "bargain": 0.35
+          },
+          "high": {
+            "campaign": 0.5,
+            "protest": 0.3,
+            "split": 0.2
+          },
+          "because": "The party keeps asking for an inquiry although its new head spent eight months in detention without charge."
+        }
+      ],
+      "sources": [
+        11,
+        25,
+        33,
+        32,
+        26,
+        21,
+        1,
+        79
+      ]
+    },
+    {
+      "id": "TCD:fronts",
+      "title": "The northern rebel fronts and N’Djamena",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The government and its army",
+          "actors": [
+            "TCD:presidency",
+            "TCD:army",
+            "TCD:mps"
+          ]
+        },
+        {
+          "name": "The armed fronts of the desert",
+          "actors": [
+            "TCD:fact",
+            "TCD:ccmsr"
+          ]
+        }
+      ],
+      "about": "Since independence governments have fallen to columns of pick-ups from the north, not to elections. The fronts of today lived off the wars and goldfields of southern Libya. More than forty groups signed a ceasefire in Doha in 2022; the FACT and the CCMSR stayed out of it or left it, and late in 2025 they spoke of uniting. In December 2026 N’Djamena asked a Congolese minister to negotiate the exiles’ return. When his consultations opened in Kinshasa on the 21st, he said that 14 of 18 movements had already been in touch.",
+      "regions": [
+        "Tibesti",
+        "Borkou",
+        "Kanem",
+        "Ennedi-Ouest"
+      ],
+      "since": 2016,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "France",
+          "iso3": "FRA",
+          "side": 0,
+          "how": "Training, equipment and intelligence sharing since early 2026, after the break of 2024.",
+          "source": 34
+        },
+        {
+          "who": "Libyan National Army",
+          "iso3": "LBY",
+          "side": 0,
+          "how": "A joint border force with Chad since February 2026.",
+          "source": 35
+        },
+        {
+          "who": "Niger",
+          "iso3": "NER",
+          "side": 1,
+          "how": "N’Djamena says it has reported armed Chadian rebels on Niger’s soil for four years without result; the FACT’s leader speaks from there.",
+          "source": 36
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2006,
+          "what": "A rebel column reached N’Djamena and nearly overthrew the president, who accused Sudan of sending it.",
+          "source": 37
+        },
+        {
+          "year": 2019,
+          "what": "French jets stopped a column of the Union of Resistance Forces coming from Libya.",
+          "source": 11
+        },
+        {
+          "year": 2021,
+          "what": "The FACT came down from Libya on election day; President Idriss Déby was fatally wounded at the front.",
+          "source": 19
+        },
+        {
+          "year": 2022,
+          "what": "Some forty groups signed an agreement in Doha; several of the best armed stayed out.",
+          "source": 11
+        },
+        {
+          "year": 2026,
+          "what": "A Congolese mediator opened consultations in Kinshasa on the return of political and armed exiles.",
+          "source": 66
+        }
+      ],
+      "triggers": [
+        "A foreign sponsor with fuel and vehicles, in Sudan, Niger or Libya",
+        "The army tied down on the lake and at the Sudanese border",
+        "A contested succession in N’Djamena",
+        "A merger of the FACT, the CCMSR and the exiles of Darfur",
+        "The failure of the talks in Kinshasa, or the arrest of someone who came home"
+      ],
+      "restraints": [
+        "Rivalries between the fronts, which have split at almost every step",
+        "Contacts between most of the movements and the Congolese mediator",
+        "Joint patrols with eastern Libya, and talks with Niger since October 2026",
+        "Drones and French intelligence that see a column from afar"
+      ],
+      "settlement": "An agreement in Kinshasa that the best-armed fronts sign this time, with verified disarmament, posts for officers and an amnesty that is respected.",
+      "rupture": "Several fronts leave Niger, Libya and Sudan in the same month and the army has to choose which road to defend.",
+      "share": 0.19,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.4,
+            "arm": 0.3,
+            "fight": 0.15,
+            "settle": 0.15
+          },
+          "high": {
+            "fight": 0.5,
+            "arm": 0.2,
+            "bargain": 0.2,
+            "settle": 0.1
+          },
+          "because": "It fights columns in the open and then offers a dialogue and an amnesty, as in 2021 and 2022."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.25,
+            "arm": 0.33,
+            "split": 0.2,
+            "bargain": 0.22
+          },
+          "high": {
+            "fight": 0.45,
+            "arm": 0.25,
+            "split": 0.17,
+            "bargain": 0.13
+          },
+          "because": "The fronts wait abroad, quarrel and split, then attempt one long raid when the government looks weak."
+        }
+      ],
+      "sources": [
+        11,
+        19,
+        20,
+        35,
+        36,
+        66,
+        67,
+        77,
+        78
+      ]
+    },
+    {
+      "id": "TCD:lake",
+      "title": "The jihadists of Lake Chad and the state",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The Chadian state and its neighbours’ armies",
+          "actors": [
+            "TCD:army",
+            "TCD:administration"
+          ]
+        },
+        {
+          "name": "Boko Haram and ISWAP, rivals of each other",
+          "actors": [
+            "TCD:jas",
+            "TCD:iswap"
+          ]
+        }
+      ],
+      "about": "On the islands of the lake two jihadist groups tax fishermen, kidnap for ransom and fight each other. The army announces that they are finished, and is attacked again. Those who fish pay twice: to the groups for access, and with displacement or death when the groups raid or the aircraft come. The UN spoke in May 2026 of about a hundred civilians killed in strikes attributed to the Nigerian and Chadian forces; N’Djamena denies hitting any.",
+      "regions": [
+        "Lac",
+        "Kanem"
+      ],
+      "local": true,
+      "since": 2015,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Multinational Joint Task Force of the lake states",
+          "iso3": null,
+          "side": 0,
+          "how": "Chad belongs to the joint force that the lake states formed against the two groups.",
+          "source": 0
+        },
+        {
+          "who": "France",
+          "iso3": "FRA",
+          "side": 0,
+          "how": "Restored training, equipment and intelligence in 2026.",
+          "source": 34
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2020,
+          "what": "Boko Haram killed 92 soldiers at Boma, the army’s worst day against it; a counter-offensive followed.",
+          "source": 28
+        },
+        {
+          "year": 2024,
+          "what": "About 40 soldiers were killed at a base in the lake region in October.",
+          "source": 6
+        },
+        {
+          "year": 2025,
+          "what": "The army ended its counter-offensive in February and declared that the group had no sanctuary left in Chad.",
+          "source": 6
+        },
+        {
+          "year": 2026,
+          "what": "At least 24 soldiers died at Barka Tolorom and two generals in an ambush; air raids that followed were reported to have killed dozens of fishermen, which N’Djamena denies.",
+          "source": 7
+        }
+      ],
+      "triggers": [
+        "Withdrawal of army posts from the islands to serve elsewhere",
+        "Air strikes that kill fishermen",
+        "A quarrel between Chad and Niger that leaves one shore unwatched",
+        "Drones in the hands of either faction"
+      ],
+      "restraints": [
+        "The two factions weaken each other",
+        "A state of emergency and a strong military presence on the shore",
+        "Regional rebuilding projects in the towns of the shore"
+      ],
+      "settlement": "Permanent posts on the islands, licences and open markets for fishermen, and a way out for fighters who leave the groups.",
+      "rupture": "One faction defeats the other, holds the northern basin as a territory and taxes the road to N’Djamena.",
+      "share": 0.14,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "arm": 0.35,
+            "fight": 0.35,
+            "bargain": 0.15,
+            "campaign": 0.15
+          },
+          "high": {
+            "fight": 0.67,
+            "arm": 0.2,
+            "repress": 0.13
+          },
+          "because": "It answers each large attack with a massive operation, declares victory and is attacked again, as in 2020 and in 2024–2025."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.35,
+            "fight": 0.45,
+            "split": 0.2
+          },
+          "high": {
+            "fight": 0.72,
+            "arm": 0.18,
+            "split": 0.1
+          },
+          "because": "Both factions live from raids, ransoms and taxes, and fight each other for the same islands."
+        }
+      ],
+      "sources": [
+        6,
+        7,
+        27,
+        28,
+        81,
+        80
+      ]
+    },
+    {
+      "id": "TCD:herds",
+      "title": "Fields, wells and herds",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Farming villages of the south, spoken for by the MPTR and other local deputies",
+          "actors": [
+            "TCD:mptr"
+          ]
+        },
+        {
+          "name": "The administration and the security forces",
+          "actors": [
+            "TCD:administration",
+            "TCD:army"
+          ]
+        }
+      ],
+      "about": "Herds come south earlier in a dry year, before the harvest is in. Farmers say that the herds are let into their fields; herders say that routes nobody has marked leave them no other way. A southern deputy adds that some of the cattle belong to officials. No organisation commands the fights. They set village against camp, or two families against each other over a well, and they killed more than a thousand people, farmers and herders alike, between 2021 and 2024. A pastoral code has been discussed for years.",
+      "regions": [
+        "Logone Occidental",
+        "Logone Oriental",
+        "Mayo-Kebbi Ouest",
+        "Moyen-Chari",
+        "Mandoul",
+        "Wadi Fira",
+        "Ouaddaï",
+        "Hadjer-Lamis"
+      ],
+      "since": null,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2023,
+          "what": "Armed men killed 17 people in and around the village of Don, in Logone Oriental, most of them at a prayer meeting; twenty villages were burned.",
+          "source": 31
+        },
+        {
+          "year": 2025,
+          "what": "A massacre of 47 men, women and children of herding families at Mandakao opened two months of clashes with more than 80 dead in the south-west.",
+          "source": 14
+        },
+        {
+          "year": 2025,
+          "what": "At least 33 people died in November in a fight over a well near Ngoura, a dispute dating back to 1967.",
+          "source": 38
+        },
+        {
+          "year": 2026,
+          "what": "A quarrel between two families over a well in Wadi Fira left at least 42 dead in April.",
+          "source": 39
+        },
+        {
+          "year": 2026,
+          "what": "A farmer who asked herders to wait for the end of his harvest was killed at Sindalolo in December; two herders were killed in revenge, and a girl was found dead.",
+          "source": 75
+        }
+      ],
+      "triggers": [
+        "Rains that stop early and herds that arrive before the harvest",
+        "A killing for which nobody is tried",
+        "Refugee arrivals around the wells of the east",
+        "A politician arrested for what he said about a massacre"
+      ],
+      "restraints": [
+        "Local committees where farmers and herders agree on routes and dates",
+        "Customary compensation, though its use between Muslims and Christians is disputed",
+        "Bishops and pastors who call for calm and for justice",
+        "Trade: the village sells grain, the camp sells milk and manure"
+      ],
+      "settlement": "A pastoral code with marked routes, dated openings, courts that judge all owners alike and weapons collected from both sides.",
+      "rupture": "Self-defence groups and armed herders form lasting militias, and the south reads the violence as a war made on it by the state.",
+      "share": 0.16,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.4,
+            "bargain": 0.4,
+            "protest": 0.2
+          },
+          "high": {
+            "protest": 0.3,
+            "arm": 0.3,
+            "campaign": 0.2,
+            "bargain": 0.1,
+            "fight": 0.1
+          },
+          "because": "Deputies first appeal to the state and ask for disarmament; after repeated killings villages have taken revenge themselves."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.5,
+            "campaign": 0.2,
+            "repress": 0.25,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.5,
+            "bargain": 0.35,
+            "arm": 0.1,
+            "settle": 0.05
+          },
+          "because": "Ministers fly in, impose a mediation, make arrests and leave; Amnesty notes that killings of 2023 and 2024 have gone unpunished."
+        }
+      ],
+      "sources": [
+        26,
+        14,
+        13,
+        12,
+        39,
+        31,
+        38,
+        75
+      ]
+    },
+    {
+      "id": "TCD:alternation",
+      "title": "The ruling party and those who want a handover",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The presidency, the MPS and its allies",
+          "actors": [
+            "TCD:presidency",
+            "TCD:mps",
+            "TCD:administration"
+          ]
+        },
+        {
+          "name": "The opposition parties, and the unions with claims of their own",
+          "actors": [
+            "TCD:transformateurs",
+            "TCD:gcap",
+            "TCD:rndt",
+            "TCD:ust"
+          ]
+        }
+      ],
+      "about": "No Chadian president has yet handed power to an opponent who won an election. The transition of 2021 promised that its leaders would not stand; its head stood and won. Term limits were removed in October 2025 by a parliament most of the opposition had refused to enter. The main opponent has gone from exile to the prime minister’s office, to prison, to a pardon that leaves him barred; the streets are closed to marches. The unions keep apart from the parties: they ask for hiring and for pensions ten years late, and say they prefer dialogue.",
+      "regions": [
+        "N’Djamena",
+        "Moundou",
+        "Sarh",
+        "Doba"
+      ],
+      "since": 1990,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2022,
+          "what": "Security forces fired on marches against the extended transition on 20 October; counts of the dead run from several dozen to about two hundred.",
+          "source": 11
+        },
+        {
+          "year": 2024,
+          "what": "The president was declared elected in the first round; at least 11 people died from celebratory gunfire.",
+          "source": 5
+        },
+        {
+          "year": 2025,
+          "what": "The main opposition leader was sentenced to 20 years and presidential terms became renewable without limit.",
+          "source": 26
+        },
+        {
+          "year": 2026,
+          "what": "The GCAP was dissolved before a march, its leaders jailed and then pardoned.",
+          "source": 16
+        }
+      ],
+      "triggers": [
+        "The presidential election due in 2029",
+        "Fuel prices, unpaid pensions or a hiring freeze",
+        "The return of exiled leaders, or a refusal to let them stand",
+        "A death in custody"
+      ],
+      "restraints": [
+        "Pardons and posts, used in turn with prison",
+        "Fear left by October 2022",
+        "Division between parties inside and outside parliament",
+        "Bishops who ask for calm, and unions that prefer to negotiate"
+      ],
+      "settlement": "Convictions annulled, results posted at each polling station as the draft electoral code of December 2026 foresees, and a limit on terms written back in.",
+      "rupture": "A disputed election empties the schools and offices of the south and the capital, and the army again fires on the march.",
+      "share": 0.09,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.4,
+            "campaign": 0.35,
+            "repress": 0.25
+          },
+          "high": {
+            "repress": 0.67,
+            "bargain": 0.2,
+            "campaign": 0.1,
+            "settle": 0.03
+          },
+          "because": "It banned marches, jailed leaders and dissolved coalitions before each vote, then pardoned them once the danger had passed."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "bargain": 0.3,
+            "protest": 0.15
+          },
+          "high": {
+            "protest": 0.52,
+            "campaign": 0.25,
+            "split": 0.13,
+            "bargain": 0.1
+          },
+          "because": "The opposition marches when it can, boycotts when it cannot, and part of it accepts office, as in January 2024."
+        }
+      ],
+      "sources": [
+        2,
+        5,
+        17,
+        3,
+        16,
+        40,
+        30,
+        74
+      ]
+    },
+    {
+      "id": "TCD:south",
+      "title": "The South and the form of the state",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Defenders of the unitary state",
+          "actors": [
+            "TCD:presidency",
+            "TCD:mps",
+            "TCD:army"
+          ]
+        },
+        {
+          "name": "The federalist parties",
+          "actors": [
+            "TCD:pdi"
+          ]
+        },
+        {
+          "name": "The southern rebellion",
+          "actors": [
+            "TCD:mprd"
+          ]
+        }
+      ],
+      "about": "The south governed Chad from 1960 to the late 1970s and has been the junior partner ever since, while its oil and cotton paid for the state. Federalist parties, which reject arms, ask for a federation; the referendum of 2023 kept a unitary state with elected local councils. On the edge of the Central African Republic a small rebellion says that asking is useless. The two have the same region in mind and nothing else in common.",
+      "regions": [
+        "Moyen-Chari",
+        "Logone Oriental",
+        "Logone Occidental",
+        "Mandoul",
+        "Tandjilé"
+      ],
+      "since": 1979,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Central African Republic",
+          "iso3": "CAF",
+          "side": 0,
+          "how": "Joint operations with the Chadian army against rebel camps near Paoua in 2023.",
+          "source": 11
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1979,
+          "what": "The government dominated by southerners collapsed in the battle for the capital, and northern movements took over the state.",
+          "source": 0
+        },
+        {
+          "year": 2023,
+          "what": "A constitution keeping a unitary state was adopted with 86% of the votes; supporters of a federation had campaigned for a no or a boycott.",
+          "source": 41
+        },
+        {
+          "year": 2023,
+          "what": "A new southern rebel movement appeared at the Central African border; the two armies destroyed camps near Paoua.",
+          "source": 11
+        },
+        {
+          "year": 2026,
+          "what": "The MPRD ambushed an army column at Korbol after an ultimatum.",
+          "source": 22
+        }
+      ],
+      "triggers": [
+        "An army sweep that empties villages of the Moyen-Chari",
+        "Oil money that stops reaching the producing provinces",
+        "A massacre blamed on herders and left untried",
+        "A conviction that removes a southern candidate from an election",
+        "A border quarrel with Bangui that ends the joint patrols"
+      ],
+      "restraints": [
+        "Federalist leaders who hold office in the Senate and ask for patience",
+        "Churches that ask for justice without arms",
+        "A weak and poorly armed rebellion",
+        "Southern officers and civil servants with a stake in the state"
+      ],
+      "settlement": "Provinces with their own taxes, police and share of oil income, on the way to a federation or in place of one.",
+      "rupture": "Village self-defence groups join the rebels and the border forest becomes a second front.",
+      "share": 0.1,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.25,
+            "repress": 0.25,
+            "settle": 0.05
+          },
+          "high": {
+            "repress": 0.45,
+            "fight": 0.3,
+            "bargain": 0.2,
+            "settle": 0.05
+          },
+          "because": "It concedes councils and posts, and sends columns with ultimatums when arms appear, as in January 2026."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.4
+          },
+          "high": {
+            "campaign": 0.45,
+            "protest": 0.35,
+            "bargain": 0.2
+          },
+          "because": "The PDI campaigns town by town, holds office in the Senate and says that a federation without preparation would be a catastrophe."
+        },
+        {
+          "side": 2,
+          "low": {
+            "arm": 0.5,
+            "campaign": 0.25,
+            "split": 0.15,
+            "bargain": 0.1
+          },
+          "high": {
+            "fight": 0.5,
+            "arm": 0.35,
+            "split": 0.1,
+            "bargain": 0.05
+          },
+          "because": "The MPRD allied itself with a northern front in 2025, refused an ultimatum and ambushed the column sent after it."
+        }
+      ],
+      "sources": [
+        41,
+        18,
+        22,
+        11,
+        0
+      ]
+    },
+    {
+      "id": "TCD:miski",
+      "title": "The gold of the Tibesti",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "The state, its army and its mining brigade",
+          "actors": [
+            "TCD:army",
+            "TCD:administration",
+            "TCD:presidency"
+          ]
+        },
+        {
+          "name": "The Miski committee",
+          "actors": [
+            "TCD:miski"
+          ]
+        }
+      ],
+      "about": "Gold was found around Miski in 2012 and drew tens of thousands of miners. The villages expelled them, then the army; since 2018 the town has lived under blockade. Agreements were signed in 2019, 2023 and 2025. The first was never applied, and the commission meant to follow the last was never set up. Each broke on the same question: who may dig, and who collects. The committee says that the state’s mining brigade levied its own share; the army says that the committee attacked first.",
+      "regions": [
+        "Tibesti",
+        "Borkou"
+      ],
+      "since": 2012,
+      "rung": 4,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2018,
+          "what": "The government moved Miski out of the Tibesti province; after a month of fighting the army left the town and put it under blockade.",
+          "source": 24
+        },
+        {
+          "year": 2022,
+          "what": "More than a hundred people died in fights between gold miners in the Tibesti.",
+          "source": 11
+        },
+        {
+          "year": 2025,
+          "what": "The agreement signed at Bardaï on 20 April suspended all mining and promised a commission to follow it, which was never installed.",
+          "source": 76
+        },
+        {
+          "year": 2025,
+          "what": "In October soldiers shot three young men dead in Miski, and a new battalion took up arms against the government.",
+          "source": 11
+        },
+        {
+          "year": 2026,
+          "what": "Two agents of the mining brigade were killed on 14 October; weeks of fighting and drone strikes followed.",
+          "source": 8
+        }
+      ],
+      "triggers": [
+        "Permits given to outside companies",
+        "Drone strikes that kill civilians",
+        "The return of the CCMSR to the same mountains",
+        "A high gold price"
+      ],
+      "restraints": [
+        "Terrain where the army has lost before",
+        "The mediator of the Republic and customary chiefs, who asked for talks in October 2026",
+        "The committee asks for the agreement to be applied, not for the capital"
+      ],
+      "settlement": "A demilitarised zone, a mine run with the villages for a fixed share, and Miski back in the Tibesti province.",
+      "rupture": "The committee joins the rebel fronts, which gain wells, gold and a mountain base inside Chad.",
+      "share": 0.09,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.4,
+            "arm": 0.25,
+            "repress": 0.25,
+            "settle": 0.1
+          },
+          "high": {
+            "fight": 0.5,
+            "repress": 0.3,
+            "bargain": 0.15,
+            "settle": 0.05
+          },
+          "because": "It has alternated blockade, assault and signed agreements since 2018."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.4,
+            "arm": 0.4,
+            "campaign": 0.15,
+            "settle": 0.05
+          },
+          "high": {
+            "fight": 0.55,
+            "arm": 0.25,
+            "bargain": 0.15,
+            "settle": 0.05
+          },
+          "because": "The committee fights whoever digs, then asks for talks and demilitarisation in the same statement."
+        }
+      ],
+      "sources": [
+        8,
+        23,
+        24,
+        11,
+        76
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "SDN",
+      "about": "Khartoum accuses N’Djamena of letting arms and fighters reach the Rapid Support Forces through Amdjarass and Adré, which Chad denies. Chad blames the Sudanese army for strikes on its soil and, at the UN Security Council on 21 December 2026, reserved its right to self-defence; Sudan’s delegate called that a declaration of war.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 32
+    },
+    {
+      "iso3": "NER",
+      "about": "Niamey accuses Chad of a drone strike that killed two civilians in the Agadez region in October 2026; N’Djamena denies it and says Niger hosts bases of Chadian rebels. Niger’s order expelling nearly 2,000 Mahamid Arabs by the end of December has made the quarrel worse.",
+      "rung": 2,
+      "trend": "rising",
+      "source": 77
+    },
+    {
+      "iso3": "LBY",
+      "about": "The Aouzou Strip was fought over for two decades and awarded to Chad in 1994. Rebels and gold smugglers still cross the border, which the two sides have patrolled with a joint force since February 2026.",
+      "rung": 1,
+      "trend": "easing",
+      "source": 35
+    },
+    {
+      "iso3": "CAF",
+      "about": "In October 2026 N’Djamena said that Central African soldiers had entered Salamat and gravely wounded several people; Bangui spoke of a preventive operation on its own side, and accuses Chad of having backed the attackers of Am-Dafock, which Chad denies. The two armies have had a joint border force since September 2025.",
+      "rung": 3,
+      "trend": "rising",
+      "source": 65
+    },
+    {
+      "iso3": "NGA",
+      "about": "Allies against Boko Haram, but Chadian air raids on lake islands in May 2026 were reported to have killed dozens of Nigerian fishermen, and the UN asked for an inquiry.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 7
+    }
+  ],
+  "tilt": {
+    "civilWar": 1.25,
+    "coup": 1.15,
+    "autocracy": 1.25,
+    "growth": 0.95,
+    "because": "Among poor countries with a history of rebellion Chad carries more open fronts than most: a war on its eastern border that reaches into the ruling circle, rebel groups in three neighbouring countries and jihadists on the lake. Against that, its army is large and seasoned, no rebellion has won since 1990, most of the fronts are talking to a mediator and France is helping again. No president has been replaced by the ballot, and the limit on terms was just removed. For 2025 the IMF put growth at 5.9% and the World Bank expected 3.4%; either way it hangs on oil, rain and refugees."
+  },
+  "economy": {
+    "engines": [
+      "Oil from the Doba basin and Chinese-run fields: about 76% of exports and 41% of state revenue",
+      "Cattle, sheep, goats and camels: 107 million head in 2018 by the FAO’s estimate",
+      "Farming, about 40% of GDP: sorghum, millet, sesame, cotton and gum arabic",
+      "Gold dug by hand in the Tibesti, on sites that the state and the villages dispute"
+    ],
+    "weakSpots": [
+      "One pipeline through Cameroon for the crude, and one road for almost everything else",
+      "Fuel imported from Cameroon despite a refinery near N’Djamena: 46% of petrol in November 2026",
+      "Military spending that takes 23% of domestic revenue",
+      "About 1.5 million Sudanese refugees by the government’s count, while aid is cut",
+      "Compensation owed to Savannah Energy after the nationalisation of 2023: about 187 million dollars net"
+    ]
+  },
+  "threads": [
+    {
+      "id": "TCD:tine-reopens",
+      "title": "The road to Darfur reopens",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The border with Sudan reopened, and lorries queued at Adré and Tine from before dawn",
+      "aside": "The decree of closure had been valid “until further notice”; nobody could find the form for the notice.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.5,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "Chad closed its border with Sudan on 23 February 2026 until further notice, after fighting at Tine killed five of its soldiers; in March a drone killed 17 people in the town. Aid for Darfur still passes at Adré, and refugees are still let in.",
+      "sources": [
+        42,
+        68,
+        32,
+        49
+      ]
+    },
+    {
+      "id": "TCD:miski-pact",
+      "title": "A pact for the gold of Miski",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "Miski and the government signed a gold agreement that both of them applied",
+      "aside": "It differed from the earlier ones in that somebody had remembered to appoint the commission that was to watch over it.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.33,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Agreements signed in 2019, 2023 and 2025 all failed; the commission meant to follow the last one was never set up. Fighting over the Miski goldfield resumed in October 2026, with drone strikes in November.",
+      "sources": [
+        8,
+        23,
+        11,
+        76
+      ]
+    },
+    {
+      "id": "TCD:palace-battle",
+      "title": "The war reaches the palace",
+      "kind": "conflict",
+      "tone": "bad",
+      "headline": "Fighting reached the presidential palace in N’Djamena",
+      "aside": "Columns had reached the capital in 2006 and 2008 as well, and each time the city had paid for a quarrel decided elsewhere.",
+      "earliest": 2027,
+      "latest": 2048,
+      "chance": 0.18,
+      "needs": [
+        "war"
+      ],
+      "stops": [],
+      "today": "Rebels fought in N’Djamena in 2008, and gunmen attacked the presidential compound in January 2025. Several armed fronts said in late 2025 that they would unite; a year later most were in contact with a Congolese mediator.",
+      "sources": [
+        21,
+        10,
+        11,
+        66
+      ]
+    },
+    {
+      "id": "TCD:guinea-worm",
+      "title": "The end of the Guinea worm",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Chad was declared free of the Guinea worm",
+      "aside": "The dogs of the Chari, who had carried most of the last infections, were not invited to the ceremony.",
+      "earliest": 2032,
+      "latest": 2050,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "before": [
+        "guinea-worm-eradication"
+      ],
+      "today": "Ten people in the world caught the parasite in 2025. Chad is one of the last three countries where it is endemic, with 147 infected animals that year, most often dogs.",
+      "sources": [
+        43
+      ]
+    },
+    {
+      "id": "TCD:exiles-return",
+      "title": "The exiles come home",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Most of Chad’s armed movements came home from exile, and the amnesty they were promised was kept",
+      "aside": "Earlier returns had tended to end in a ministry, and the ministry in another departure.",
+      "earliest": 2027,
+      "latest": 2037,
+      "chance": 0.27,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "On 21 December 2026 a Congolese minister mandated by N’Djamena opened talks in Kinshasa on the return of the exiles; he said that 14 of 18 armed political movements had been in touch. One rebel leader who came home in 2022 was made a minister and resigned in March 2026.",
+      "sources": [
+        66,
+        67,
+        84,
+        68
+      ]
+    },
+    {
+      "id": "TCD:habre-museum",
+      "title": "A museum in the political police building",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The headquarters of Hissène Habré’s political police opened as a museum",
+      "aside": "A Chadian court had ordered it in 2015; most of those who had asked for it did not live to see it.",
+      "earliest": 2031,
+      "latest": 2060,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "In 2015 a court in N’Djamena ordered a memorial and a museum for the victims. By May 2026 neither existed, and survivors had received about €15 million of the €123 million awarded in 2017.",
+      "sources": [
+        44
+      ]
+    },
+    {
+      "id": "TCD:oryx-crossing",
+      "title": "The oryx goes home on foot",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Scimitar oryx born in Chad walked across the border and settled in Niger",
+      "aside": "Declared extinct in the wild in 2000, the species had never accepted the finding.",
+      "earliest": 2033,
+      "latest": 2058,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Oryx bred in captivity have been released in the Ouadi Rimé–Ouadi Achim reserve since 2016. In 2023 the species was moved from extinct in the wild to endangered.",
+      "sources": [
+        45
+      ]
+    },
+    {
+      "id": "TCD:term-limits",
+      "title": "Term limits, again",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Parliament wrote a limit on presidential terms back into the constitution",
+      "aside": "The clause had already been removed twice, and the printers had kept the plates.",
+      "earliest": 2032,
+      "latest": 2060,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "A two-term limit was dropped in 2005, restored in 2018 and dropped again in October 2025, when terms were lengthened to seven years.",
+      "sources": [
+        5,
+        46,
+        2
+      ]
+    },
+    {
+      "id": "TCD:first-cup",
+      "title": "The Sao at the Cup of Nations",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Chad qualified for the Africa Cup of Nations for the first time",
+      "aside": "The federation had once withdrawn for lack of money and once been suspended for excess of government; this time it merely had to score.",
+      "earliest": 2032,
+      "latest": 2060,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Africa Cup of Nations",
+      "today": "The national team, ranked 180th in November 2026, has never qualified. The under-15 school team won the Central African title on 22 December 2026.",
+      "sources": [
+        47,
+        48
+      ]
+    },
+    {
+      "id": "TCD:adre-town",
+      "title": "A camp becomes a town",
+      "kind": "society",
+      "tone": "neutral",
+      "headline": "The refugee settlements around Adré elected their first mayor",
+      "aside": "The town was still listed as temporary, a status the ministry renewed every January.",
+      "earliest": 2036,
+      "latest": 2062,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "Chad hosts well over 1.3 million Sudanese refugees, most of them in the east, and more than 90,000 arrived in 2026. Nearly 3,000 refugees teach in its schools.",
+      "sources": [
+        49,
+        14
+      ]
+    },
+    {
+      "id": "TCD:first-train",
+      "title": "A railway to the sea",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The first train from the Cameroonian coast pulled into N’Djamena",
+      "aside": "Work had been expected to begin in 2012, and the ministry noted that the extra time had improved the drawings.",
+      "earliest": 2038,
+      "latest": 2068,
+      "chance": 0.28,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "Chad has no railway. Lines towards Cameroon and Sudan were announced for 2012, and a new study of the Cameroonian one was funded in 2021. Imports arrive by road from Ngaoundéré.",
+      "sources": [
+        50,
+        0
+      ]
+    },
+    {
+      "id": "TCD:federation",
+      "title": "A federal Chad",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Chad became a federation, after a debate as old as its independence",
+      "aside": "The provinces agreed on everything except the number of provinces.",
+      "earliest": 2036,
+      "latest": 2074,
+      "chance": 0.12,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The 2023 constitution kept a unitary state. A poll by a journalists’ network that year found 71% in favour of a federation, and the PDI campaigns for one by stages.",
+      "sources": [
+        41,
+        18
+      ]
+    },
+    {
+      "id": "TCD:canal-shelved",
+      "title": "The canal from the Congo is shelved",
+      "kind": "environment",
+      "tone": "neutral",
+      "headline": "The states of Lake Chad gave up the canal that was to refill it from the Congo",
+      "aside": "The lake had stopped shrinking long before, but had failed to inform the commission.",
+      "earliest": 2036,
+      "latest": 2070,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [],
+      "once": "Congo–Lake Chad canal",
+      "today": "The Lake Chad Basin Commission adopted the 2,400-kilometre Transaqua canal in 2018 as the only feasible rescue. Measurements now suggest that the lake is no longer shrinking.",
+      "sources": [
+        51,
+        52
+      ]
+    },
+    {
+      "id": "TCD:last-crude",
+      "title": "The last crude from Doba",
+      "kind": "energy",
+      "tone": "neutral",
+      "headline": "The last cargo of Chadian crude left the terminal off Kribi",
+      "aside": "The first oil law had set up a fund for future generations, who wrote to ask where it was.",
+      "earliest": 2042,
+      "latest": 2070,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [],
+      "today": "Oil makes up about 76% of exports and 41% of state revenue. Chad kept control of the Doba fields in the arbitration of December 2026; its reserves were put at 1.5 billion barrels in 2021.",
+      "sources": [
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "id": "TCD:elephants",
+      "title": "Two thousand elephants at Zakouma",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Zakouma counted two thousand elephants for the first time in more than a generation",
+      "aside": "The park’s managers had been dismissed in October 2025 and hired again in July 2026; the elephants reported no interruption.",
+      "earliest": 2044,
+      "latest": 2070,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Poachers cut the herd from about 4,300 in 2002 to some 450 in 2010; it had recovered to 636 by 2021. In 2026 the state signed a new fifteen-year agreement with African Parks.",
+      "sources": [
+        56,
+        57,
+        58
+      ]
+    },
+    {
+      "id": "TCD:handover",
+      "title": "Power changes hands by the ballot",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A Chadian president handed over to the opponent who had beaten him at the polls",
+      "aside": "The protocol service, having no precedent on file, borrowed the ceremony from a neighbour.",
+      "earliest": 2027,
+      "latest": 2100,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "autocracy",
+        "war"
+      ],
+      "today": "Power passed by rebellion in 1990 and through a military council in 2021. The next presidential election is due in 2029, under rules that allow unlimited terms.",
+      "sources": [
+        11,
+        2,
+        0
+      ],
+      "power": {}
+    },
+    {
+      "id": "TCD:arabic-state",
+      "title": "Arabic moves up in the ministries",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Arabic overtook French as the working language of Chad’s administration",
+      "aside": "The circular announcing the change was issued in French, for clarity.",
+      "earliest": 2046,
+      "latest": 2086,
+      "chance": 0.28,
+      "needs": [],
+      "stops": [],
+      "today": "Both languages are official, and a form of Arabic is spoken by about 60% of people. A 2022 study found that three quarters of public offices worked only in French.",
+      "sources": [
+        59
+      ]
+    },
+    {
+      "id": "TCD:safe-births",
+      "title": "Childbirth stops being a danger",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Chad’s maternal death rate fell to a quarter of its old level",
+      "aside": "The curve turned in the years when the roads reached the clinics, as midwives had long said it would.",
+      "earliest": 2046,
+      "latest": 2080,
+      "chance": 0.4,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "About 856 women die for every 100,000 births, one of the highest rates in the world, and adolescent pregnancies are common.",
+      "sources": [
+        53
+      ]
+    },
+    {
+      "id": "TCD:desert-power",
+      "title": "Electricity from the Borkou",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Power from the Borkou desert lit N’Djamena through a whole hot season",
+      "aside": "The city’s generator dealers asked for a transition period and were granted the rainy season.",
+      "earliest": 2052,
+      "latest": 2088,
+      "chance": 0.3,
+      "needs": [
+        "cheapPower",
+        "peace"
+      ],
+      "stops": [],
+      "today": "The state utility serves about 1.5% of the population, and most homes burn wood or dung. Faya-Largeau, the main town of the Borkou, has nearly 3,800 hours of sun a year.",
+      "sources": [
+        0,
+        60
+      ]
+    },
+    {
+      "id": "TCD:laal",
+      "title": "A language with no relatives",
+      "kind": "culture",
+      "tone": "bad",
+      "headline": "Laal, a language with no known relatives, lost its last speaker on the banks of the Chari",
+      "aside": "Some six words in ten had matched nothing in any other language, and the recordings are all that is left of them.",
+      "earliest": 2060,
+      "latest": 2095,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [],
+      "today": "About 750 people speak Laal, in the villages of Gori and Damtar, and it is written only by linguists. One of them reports that most speakers under 25 are shifting to Bagirmi; a study of 2025 found that even the small languages of the Chari are still being handed down.",
+      "sources": [
+        61,
+        59
+      ]
+    },
+    {
+      "id": "TCD:woman-president",
+      "title": "A woman at the presidency",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Chad elected a woman to the presidency",
+      "aside": "The palace stores were found to contain several marshal’s uniforms and no other cut.",
+      "earliest": 2048,
+      "latest": 2094,
+      "chance": 0.27,
+      "needs": [],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "The woman who leads the federalist PDI stood in the presidential election of 2024, received just under 1% of the vote and is now second vice-president of the Senate.",
+      "sources": [
+        1,
+        18
+      ]
+    },
+    {
+      "id": "TCD:school-calendar",
+      "title": "School moves out of the hot season",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "N’Djamena’s schools closed for April and May and opened in August instead",
+      "aside": "Pupils approved of the new calendar until they had read its second half.",
+      "earliest": 2062,
+      "latest": 2092,
+      "chance": 0.42,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The average daily high in N’Djamena in April was already 41 °C between 1961 and 1990, and the record stands at 49.1 °C.",
+      "sources": [
+        60
+      ]
+    },
+    {
+      "id": "TCD:cotton-ends",
+      "title": "The end of southern cotton",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Chad’s cotton company ginned its last bale",
+      "aside": "France, Europe and a trading house from Singapore had each come to its rescue; none of them had been able to arrange the rain.",
+      "earliest": 2060,
+      "latest": 2094,
+      "chance": 0.33,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Before oil, cotton brought in about 80% of export earnings. The company Cotontchad, 60% owned by the Singaporean group Olam since 2018, saw its exports of seed cotton fall by more than half in 2025, after late rains and drought; the next harvest was expected to recover.",
+      "sources": [
+        0,
+        82,
+        83
+      ]
+    },
+    {
+      "id": "TCD:lake-returns",
+      "title": "The lake comes back over the fields",
+      "kind": "climate",
+      "tone": "neutral",
+      "headline": "Lake Chad spread over land that had been farmed for three generations",
+      "aside": "The land registry of the province went on listing several hundred plots of fish.",
+      "earliest": 2064,
+      "latest": 2099,
+      "chance": 0.22,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The lake shrank from about 25,000 to 2,000 square kilometres between 1960 and 1980. Rain has partly recovered since, and stronger downpours in a warmer climate should feed its groundwater.",
+      "sources": [
+        52
+      ]
+    },
+    {
+      "id": "TCD:ounianga-dry",
+      "title": "The lakes of Ounianga",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "The smallest of the Ounianga lakes turned to salt and sand",
+      "aside": "They had been fed by rain that fell when the Sahara was green, and that rain was not going to be repeated.",
+      "earliest": 2074,
+      "latest": 2100,
+      "chance": 0.18,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "Eighteen lakes, a World Heritage site since 2012, survive in a desert with almost no rain. Old groundwater feeds them, and evaporation takes some six metres a year from the largest.",
+      "sources": [
+        62
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Chad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chad",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "2024 Chadian presidential election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_Chadian_presidential_election",
+      "date": "2026-09-12"
+    },
+    {
+      "title": "A New Constitution for Chad: Sowing the Seeds of a Personalised and Dynastic Political Regime",
+      "publisher": "ConstitutionNet, International IDEA",
+      "url": "https://constitutionnet.org/news/voices/new-constitution-chad-sowing-seeds-personalised-and-dynastic-political-regime",
+      "date": "2025"
+    },
+    {
+      "title": "Chad: Political Opponents Freed",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/08/21/chad-political-opponents-freed",
+      "date": "2026-08-21"
+    },
+    {
+      "title": "2024 Chadian parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2024_Chadian_parliamentary_election",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Chad: constitutional manipulation consolidates authoritarian rule",
+      "publisher": "CIVICUS Lens",
+      "url": "https://lens.civicus.org/chad-constitutional-manipulation-consolidates-authoritarian-rule/",
+      "date": "2025-10"
+    },
+    {
+      "title": "Chad declares national mourning after deadly Boko Haram ambush",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/5/7/chad-declares-national-mourning-after-deadly-boko-haram-ambush",
+      "date": "2026-05-07"
+    },
+    {
+      "title": "UN urges independent probes into deadly Nigeria, Chad air attacks",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/5/13/un-urges-independent-probes-into-deadly-nigeria-chad-air-attacks",
+      "date": "2026-05-13"
+    },
+    {
+      "title": "Au Tchad, le contrôle des mines d’or de Miski provoque de nouveaux affrontements",
+      "publisher": "Jeune Afrique with AFP",
+      "url": "https://www.jeuneafrique.com/1856923/politique/au-tchad-le-controle-des-mines-dor-de-miski-provoque-de-nouveaux-affrontements/",
+      "date": "2026-10"
+    },
+    {
+      "title": "Chad accuses Sudan of air strike near shared border that killed 12",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/8/28/chad-accuses-sudan-of-deadly-air-strike-near-shared-border",
+      "date": "2026-08-28"
+    },
+    {
+      "title": "Chad’s presidency attacked: Coup attempt, Boko Haram or ‘drunk’ fighters?",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2025/1/9/chads-presidency-attacked-coup-attempt-boko-haram-or-drunk-fighters",
+      "date": "2025-01-09"
+    },
+    {
+      "title": "Insurgency in Chad (2016–present)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Insurgency_in_Chad_(2016%E2%80%93present)",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Tchad : le gouvernement prend des mesures contre les descentes précoces des transhumants",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/10/03/tchad-le-gouvernement-prend-des-mesures-contre-les-descentes-precoces-des-transhumants/",
+      "date": "2026-10-03"
+    },
+    {
+      "title": "Logone Occidental : deux élus nationaux exigent le départ de certains éleveurs du département de la Dodjé",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2025/10/19/logone-occidental-deux-elus-nationaux-exigent-le-depart-de-certains-eleveurs-du-departement-de-la-dodje/",
+      "date": "2025-10-19"
+    },
+    {
+      "title": "Chad: annual report on human rights",
+      "publisher": "Amnesty International",
+      "url": "https://www.amnesty.org/en/location/africa/west-and-central-africa/chad/report-chad/",
+      "date": "2026"
+    },
+    {
+      "title": "Chad: Former PM Succès Masra leaves country for medical treatment",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2026/10/22/chad-former-pm-succes-masra-leaves-country-for-medical-treatment/",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Politique : l’ancien GCAP revient sous la bannière du GCAP-R avec 11 partis de l’opposition",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/12/15/politique-lancien-gcap-revient-sous-la-banniere-du-gcap-r-avec-11-partis-de-lopposition/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Chad, May 2026: court sentences opposition leaders and bans coalition",
+      "publisher": "International IDEA, Democracy Tracker",
+      "url": "https://www.idea.int/democracytracker/report/chad/may-2026",
+      "date": "2026-05"
+    },
+    {
+      "title": "Le PDI continue de « labourer le terrain » pour un Tchad fédéral",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/02/22/le-pdi-continue-de-labourer-le-terrain-pour-un-tchad-federal/",
+      "date": "2026-02-22"
+    },
+    {
+      "title": "Front for Change and Concord in Chad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Front_for_Change_and_Concord_in_Chad",
+      "date": "2026-08-28"
+    },
+    {
+      "title": "Entre Tchad et Libye, le Fact de Mahamat Mahdi Ali",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1845599/politique/entre-tchad-et-libye-le-fact-de-mahamat-mahdi-ali-lex-enfant-soldat-tombeur-didriss-deby-itno/",
+      "date": "2026"
+    },
+    {
+      "title": "Chadian Civil War (2005–2010)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chadian_Civil_War_(2005%E2%80%932010)",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Chad: At least six killed in fighting between rebel group and armed forces",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2026/01/14/chad-at-least-six-killed-in-fighting-between-rebel-group-and-armed-forces/",
+      "date": "2026-01-14"
+    },
+    {
+      "title": "Au Tchad, le Comité d’autodéfense de Miski dénonce les attaques de drones de l’armée",
+      "publisher": "Jeune Afrique with AFP",
+      "url": "https://www.jeuneafrique.com/1862666/politique/au-tchad-le-comite-dautodefense-de-miski-denonce-les-attaques-de-drones-de-larmee/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Miski, Chad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Miski,_Chad",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "D’El Fasher à Paris : l’épine dans le pied de Mahamat Idriss Déby Itno",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1842291/politique/del-fasher-a-paris-ousmane-dillo-lepine-dans-le-pied-de-mahamat-idriss-deby-itno/",
+      "date": "2026"
+    },
+    {
+      "title": "World Report 2026: Chad",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2026/country-chapters/chad",
+      "date": "2026"
+    },
+    {
+      "title": "Au lac Tchad, la pêche miraculeuse des jihadistes",
+      "publisher": "Jeune Afrique",
+      "url": "https://www.jeuneafrique.com/1864528/societe/au-lac-tchad-la-peche-miraculeuse-des-jihadistes/",
+      "date": "2026-11"
+    },
+    {
+      "title": "Boko Haram",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Boko_Haram",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Chad declares state of emergency in Lake Chad region after Boko Haram attacks",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2026/05/08/chad-declares-state-of-emergency-in-lake-chad-region-after-boko-haram-attacks/",
+      "date": "2026-05-08"
+    },
+    {
+      "title": "1er mai 2026 : le dialogue plutôt que l’affrontement, l’Union des syndicats du Tchad",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/05/02/1er-mai-2026-le-dialogue-plutot-que-laffrontement-younous-mahadjir-vice-president-de-lust/",
+      "date": "2026-05-02"
+    },
+    {
+      "title": "2023 Report on International Religious Freedom: Chad",
+      "publisher": "US Department of State",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/chad/",
+      "date": "2024"
+    },
+    {
+      "title": "Conseil de sécurité de l’ONU : le Tchad au cœur des échanges sur la crise soudanaise",
+      "publisher": "Alwihda Info",
+      "url": "https://www.alwihdainfo.com/conseil-de-securite-de-lonu-le-tchad-au-coeur-des-echanges-sur-la-crise-soudanaise/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Zaghawa people",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Zaghawa_people",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "France and Chad resume military cooperation as they mend ties",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2026/10/30/france-and-chad-resume-military-cooperation-as-they-mend-ties/",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Chad–Libya relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chad%E2%80%93Libya_relations",
+      "date": "2026-08-09"
+    },
+    {
+      "title": "Accusations de frappes au Niger : le Tchad dément et exige des preuves de Niamey",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/10/27/accusations-de-frappes-au-niger-le-tchad-dement-et-exige-des-preuves-de-niamey/",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "Chad–Sudan relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chad%E2%80%93Sudan_relations",
+      "date": "2026-06-25"
+    },
+    {
+      "title": "Tchad : le bilan du conflit intercommunautaire autour d’un puits à Dibebé s’alourdit à 33 morts",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2025/11/05/tchad-le-bilan-du-conflit-intercommunautaire-autour-dun-puits-a-dibebe-salourdit-a-33-morts/",
+      "date": "2025-11-05"
+    },
+    {
+      "title": "At least 42 people killed in eastern Chad during clashes over water resources",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2026/04/27/at-least-42-people-killed-in-eastern-chad-during-clashes-over-water-resources/",
+      "date": "2026-04-27"
+    },
+    {
+      "title": "Tchad : le CPDP unanime pour réformer le Code électoral",
+      "publisher": "Alwihda Info",
+      "url": "https://www.alwihdainfo.com/tchad-le-cpdp-unanime-pour-reformer-le-code-electoral/",
+      "date": "2026-12"
+    },
+    {
+      "title": "2023 Chadian constitutional referendum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2023_Chadian_constitutional_referendum",
+      "date": "2026-09-27"
+    },
+    {
+      "title": "Chad closes border with Sudan following clashes",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2026/02/23/chad-closes-border-with-sudan-following-clashes/",
+      "date": "2026-02-23"
+    },
+    {
+      "title": "Dracunculiasis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dracunculiasis",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Chad: 10 Years On, Habré Conviction Inspires Global Justice",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/05/25/chad-10-years-on-habre-conviction-inspires-global-justice",
+      "date": "2026-05-25"
+    },
+    {
+      "title": "Scimitar oryx",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Scimitar_oryx",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Politics of Chad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Politics_of_Chad",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Chad national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chad_national_football_team",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Football scolaire U15 : le Tchad champion de la zone UNIFFAC",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/12/22/football-scolaire-u15-le-tchad-champion-de-la-zone-uniffac/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Aid needs rising in Chad as tens of thousands flee Sudan conflict: UN",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/18/aid-needs-rising-in-chad-as-tens-of-thousands-flee-sudan-conflict-un",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Transport in Chad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Transport_in_Chad",
+      "date": "2026-09-25"
+    },
+    {
+      "title": "Lake Chad replenishment project",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lake_Chad_replenishment_project",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Lake Chad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lake_Chad",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Chad: country overview",
+      "publisher": "World Bank Group",
+      "url": "https://www.worldbank.org/ext/en/country/chad",
+      "date": null
+    },
+    {
+      "title": "Pétrole : ce que le Tchad a réellement gagné face à Savannah",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/12/15/petrole-ce-que-le-tchad-a-reellement-gagne-face-a-savannah/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Chad–Cameroon Petroleum Development and Pipeline Project",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chad%E2%80%93Cameroon_Petroleum_Development_and_Pipeline_Project",
+      "date": "2026-11-01"
+    },
+    {
+      "title": "Zakouma National Park",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Zakouma_National_Park",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Chad ends ties with Prince Harry’s African Parks",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2025/10/07/chad-ends-ties-with-prince-harrys-african-parks/",
+      "date": "2025-10-07"
+    },
+    {
+      "title": "Moyen-Chari : les populations de Boum-Kébir consultées pour mieux protéger le parc de Zakouma",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/12/11/moyen-chari-les-populations-de-boum-kebir-consultees-pour-mieux-proteger-le-parc-de-zakouma-et-la-reserve-du-bahr-salamat/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Languages of Chad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Chad",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Geography of Chad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Geography_of_Chad",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Laal language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Laal_language",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Lakes of Ounianga",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lakes_of_Ounianga",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Produits pétroliers : le Tchad reste fortement dépendant des importations camerounaises",
+      "publisher": "Alwihda Info",
+      "url": "https://www.alwihdainfo.com/produits-petroliers-le-tchad-reste-fortement-dependant-des-importations-camerounaises/",
+      "date": "2026-12"
+    },
+    {
+      "title": "Le Tchad et le FMI parviennent à un accord pour un nouveau décaissement de 93 millions de dollars",
+      "publisher": "Alwihda Info",
+      "url": "https://www.alwihdainfo.com/le-tchad-et-le-fmi-parviennent-a-un-accord-pour-un-nouveau-decaissement-de-93-millions-de-dollars/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Un incident ravive les tensions entre la Centrafrique et le Tchad",
+      "publisher": "Radio Ndeke Luka",
+      "url": "https://www.radiondekeluka.org/106967-un-incident-ravive-les-tensions-entre-la-centrafrique-et-le-tchad",
+      "date": "2026-10-12"
+    },
+    {
+      "title": "Tchad : 14 mouvements politico-militaires ont pris contact avec la facilitation congolaise",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/12/21/tchad-14-mouvements-politico-militaires-ont-pris-contact-avec-la-facilitation-congolaise/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Tchad : le facilitateur congolais Didier Mazenga annonce le lancement officiel de sa mission",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/12/19/tchad-le-facilitateur-congolais-didier-mazenga-annonce-le-lancement-officiel-de-sa-mission/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "2026 in Chad",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Chad",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Chad to join raft of withdrawals from International Criminal Court",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/7/27/chad-to-join-raft-of-withdrawals-from-international-criminal-court",
+      "date": "2026-07-27"
+    },
+    {
+      "title": "Législative partielle dans le département d’Assoungha : le RNDT-Le Réveil dénonce la création illégale d’un bureau de vote au profit du MPS",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/12/12/legislative-partielle-dans-le-departement-dassoungha-le-rndt-le-reveil-denonce-la-creation-illegale-dun-bureau-de-vote-au-profit-du-mps/",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Législative partielle d’Assoungha : l’UNDR dénonce un recul de la transparence, mais refuse tout recours",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/12/22/legislative-partielle-dassoungha-lundr-denonce-un-recul-de-la-transparence-mais-refuse-tout-recours/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "National Union for Democracy and Renewal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Union_for_Democracy_and_Renewal",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Les Transformateurs",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Les_Transformateurs",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Renaissance du GCAP : « On ne peut pas faire une démocratie avec des acteurs politiques qui parlent tous le même langage »",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/12/22/renaissance-du-gcap-on-ne-peut-pas-faire-une-democratie-avec-des-acteurs-politiques-qui-parlent-tous-le-meme-langage-dr-yamingue-betinbaye/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Logone oriental : un conflit fait quatre morts à Sindalolo",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/12/10/logone-oriental-un-conflit-fait-quatre-morts-a-sindalolo/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Tibesti : de l’accord de Miski aux affrontements, ce que l’on sait des tensions dans la province",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/10/17/tibesti-de-laccord-de-miski-aux-affrontements-ce-que-lon-sait-des-tensions-dans-la-province/",
+      "date": "2026-10-17"
+    },
+    {
+      "title": "Northern Niger: a new arena for regional rivalries",
+      "publisher": "ISS Today, on allAfrica",
+      "url": "https://allafrica.com/stories/202612160388.html",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Tchad–Niger : à Moscou, N’Djamena et Niamey choisissent la voie du dialogue",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/10/31/tchad-niger-a-moscou-ndjamena-et-niamey-choisissent-la-voie-du-dialogue/",
+      "date": "2026-10-31"
+    },
+    {
+      "title": "Soudan : les Émirats rejettent toute implication après un rapport de l’ONU évoquant des réseaux ayant transité par le Tchad",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/09/05/soudan-les-emirats-rejettent-toute-implication-apres-un-rapport-de-lonu-evoquant-des-reseaux-ayant-transite-par-le-tchad/",
+      "date": "2026-09-05"
+    },
+    {
+      "title": "Lac Tchad : 11 pêcheurs tués près de Ngouboua, l’armée affirme avoir abattu neuf assaillants",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/09/21/lac-tchad-11-pecheurs-tues-pres-de-ngouboua-larmee-affirme-avoir-abattu-neuf-assaillants/",
+      "date": "2026-09-21"
+    },
+    {
+      "title": "Frappes contre Boko Haram : N’Djamena rejette les accusations de l’ONU",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/05/15/frappe-contre-boko-haram-ndjamena-rejette-les-accusations-de-lonu/",
+      "date": "2026-05-15"
+    },
+    {
+      "title": "CotonTchad",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/CotonTchad",
+      "date": "2026-09-19"
+    },
+    {
+      "title": "Tchad : les exportations de coton graine s’effondrent de plus de 50 % en 2025",
+      "publisher": "Tchadinfos",
+      "url": "https://tchadinfos.com/2026/05/26/tchad-les-exportations-de-coton-graine-seffondrent-de-plus-de-50-en-2025/",
+      "date": "2026-05-26"
+    },
+    {
+      "title": "Timane Erdimi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Timane_Erdimi",
+      "date": "2026-09-27"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Fronts: added the talks opened in Kinshasa on 21 December 2026 by a Congolese mediator, with 14 of 18 armed movements in touch, the FACT among them; trend from rising to steady, more bargaining, and a new thread on the exiles’ return (it takes the place of the fishing licences on the lake)",
+      "Summary: oil does not “pay for most of it”; it is 76% of exports and 41% of revenue. Sudanese refugees: well over 1.3 million",
+      "Central African Republic: the entry now says what its source says, with Bangui’s version, Chad’s denial and the joint force of 2025",
+      "Niger: new source (ISS) with the expulsion of the Mahamid; the trend is rising. The ministers’ meeting in Moscow now has its own source",
+      "Sudan: Chad reserved its right to self-defence, it did not invoke it",
+      "Added the UNDR, seven seats and a prime minister in 2022–2024, with its bloc",
+      "Herds: the second side was described in its opponents’ words; removed the bishops and the PDI from the farmers’ side; added the herders’ account of unmarked routes, the 47 dead of Mandakao, the death toll of 2021–2024 and the clash of December 2026; one deputy, not “deputies”, accuses officials of owning herds",
+      "South: the peaceful federalists and the MPRD rebels shared one side; each now has its own, with its own playbook",
+      "Palace: the PSF, a legal party, no longer shares a side with the armed exiles; the Emirates entry cited a page that does not name them and now rests on the UN report, with the denials",
+      "Lake: removed the Islamic Council from the army’s side, the pepper tax, the claim that the army leaves the islands and the claim that the groups never negotiated; added Chad’s denial about civilians and the fishermen killed in September 2026",
+      "Miski: three earlier agreements, not two, and a follow-up commission that was never installed; the 72 wounded come from one unnamed military source; both sides’ versions of the October 2026 attack",
+      "Alternation: the main opponent’s path put in order (exile, prime minister, prison, pardon); the unions’ own claims stated",
+      "Actors: ICC withdrawal and mandate to the mediator (presidency), Haiti deployment and denial about civilians (army), aims of the GCAP-R and the MPTR as their sources give them, by-election complaint of the RNDT, founding of the MPRD, medical departure of the Transformateurs’ founder, status and aim of the Islamic Council",
+      "Cotton: the company is not “still expected to be privatised”; Olam has held 60% since 2018. New aside",
+      "Threads: chances lowered for the Cup of Nations (0.42 to 0.30), a handover (0.30 to 0.25), Laal (0.45 to 0.35) and a battle at the palace (0.20 to 0.18), raised for the last crude (0.5 to 0.6); sun hours of the Borkou in place of N’Djamena’s; new asides for Miski and the oryx; plainer headline on childbirth",
+      "Growth in 2025: the World Bank’s 3.4% beside the IMF’s 5.9%. Economy: dropped live sales to Nigeria and gold “outside official channels”, which no source opened here supports"
+    ],
+    "unconfirmed": [
+      "Africanews pages (sources 15, 22, 29, 34, 39, 42, 57) refuse robots; they open in a browser and were read. The link check run on all addresses at once timed out on a crowded connection, a different set each time; taken a few at a time, all 85 answered and none was gone",
+      "Five Jeune Afrique articles (8, 20, 23, 25, 27) are partly behind a subscription; only their free part was checked",
+      "Herders have no organisation of their own in the file: no page opened here names a national federation that speaks for them",
+      "Herds stay at rung 4 for their death toll, although no organised force fights on either side",
+      "The exiles in Darfur are named by a description; their strength is not known. The figures for the FACT (2021) and the MPRD (2007) are old",
+      "The MPRD’s name and founding date vary: Reconstruction in Wikipedia, Reconciliation in Africanews, which gives 2003",
+      "No one names the 14 movements in contact with Kinshasa; the presence of the FACT comes from the mediator’s team alone"
+    ]
+  }
+}

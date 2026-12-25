@@ -16,6 +16,7 @@ import {
   processProducts,
   materialProducts,
   materialSectors,
+  medicineProducts,
   products,
   sectors,
   type Row,
@@ -301,6 +302,7 @@ const headings = new Set(
         !transportProducts.includes(k) &&
         !equipmentProducts.includes(k) &&
         !materialProducts.includes(k) &&
+        !medicineProducts.includes(k) &&
         !processProducts.includes(k),
     )
     .map((k) => k.slice(0, 4)),
@@ -343,6 +345,7 @@ for (let year = 2022; year <= productYear; year++) {
         !Object.hasOwn(products, code) ||
         transportProducts.includes(code) ||
         equipmentProducts.includes(code) ||
+        medicineProducts.includes(code) ||
         processProducts.includes(code)
       )
         continue
@@ -359,7 +362,8 @@ for (let year = 2022; year <= productYear; year++) {
 for (const markets of Object.values(trade))
   for (const m of Object.values(markets)) for (const rows of [m.imports, m.exports]) rows.sort((a, b) => b[1] - a[1])
 for (const [slug, s] of Object.entries(sectors)) {
-  if (isTransportSector(slug) || isProcess(slug) || materialSectors.some((k) => k === slug)) continue
+  if (isTransportSector(slug) || isProcess(slug) || slug === 'medicine' || materialSectors.some((k) => k === slug))
+    continue
   for (const m of s.metrics)
     if (!isPowerSector(slug) && m !== 'gasRatio' && history.WLD[energyYear][m] == null) throw Error(m)
   for (const c of s.goods) if (!equipmentProducts.includes(c) && !trade.WLD[c]?.exports.length) throw Error(c)

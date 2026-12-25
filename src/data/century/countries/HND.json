@@ -1,0 +1,2378 @@
+{
+  "iso3": "HND",
+  "name": "Honduras",
+  "asOf": "2026-12-23",
+  "summary": "A country of about eleven million people that votes between three parties in one round and has argued over the count since a coup in 2009. The National Party returned to the presidency in January 2026 by 26,338 votes and governs with Liberal votes in Congress; the left-wing party Libre, in power until then, has lost its seats in the electoral bodies and seen the attorney general it had backed removed. An international commission against corruption, promised by Libre and demanded by National Party leaders when they were in opposition, has still not opened. Murders are a third of what they were in 2012, but 2026 brought massacres on a palm farm in Colón and in the hills of Yoro, and three gangs were designated terrorist. Garífuna communities still wait for land that an international court recognised as theirs, and peasant cooperatives face a law that puts the palm estates out of reach. Money sent by emigrants makes up more than a quarter of the economy, in a year when drought took almost all the first maize of the families surveyed in Choluteca and left districts of the capital with water every nine days.",
+  "government": {
+    "system": "Presidential republic: a president elected by simple plurality for a single four-year term, and a one-chamber Congress of 128 deputies elected on the same day",
+    "since": 1982,
+    "lastElection": 2025,
+    "nextElection": 2029,
+    "everyYears": 4,
+    "rules": "HND:national-party"
+  },
+  "blocs": [
+    {
+      "actor": "HND:national-party",
+      "share": 0.353,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "HND:liberal-party",
+      "share": 0.346,
+      "year": 2025,
+      "source": 0
+    },
+    {
+      "actor": "HND:libre",
+      "share": 0.243,
+      "year": 2025,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "HND:presidency",
+      "name": "Presidency and government of the Republic",
+      "short": "Presidency",
+      "kind": "institution",
+      "base": "Elected in a single round for four years; appoints the cabinet, the police leadership and the military command",
+      "aim": "Restore growth, private investment and the alliance with Washington, and show quick results against gangs",
+      "status": "Held since 27 January 2026 by Nasry Asfura of the National Party, who won by 26,338 votes. His approval stood at 31% in June 2026.",
+      "since": null,
+      "weight": 7,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "HND:congress",
+      "name": "National Congress",
+      "short": "Congress",
+      "kind": "institution",
+      "base": "One chamber of 128 deputies elected by department; names and removes the attorney general and the Supreme Court",
+      "aim": "Legislate with the qualified majority that National and Liberal deputies hold together",
+      "status": "Presided by Tomás Zambrano of the National Party, already campaigning for 2029. In March 2026 it removed the attorney general with 93 votes, and the head of the Supreme Court resigned; in April it dismissed four electoral officials with 88.",
+      "since": null,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 128,
+        "unit": "seats",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        4,
+        35,
+        43,
+        49,
+        84
+      ]
+    },
+    {
+      "id": "HND:national-party",
+      "name": "National Party of Honduras",
+      "short": "National Party",
+      "kind": "party",
+      "base": "Conservative voters of the capital, the west and the centre, and a dense network of mayors",
+      "aim": "Keep the presidency in 2029 and govern with the Liberals until then",
+      "status": "Back in power after four years. Its former president Juan Orlando Hernández, convicted of drug trafficking in New York and pardoned by the US president in December 2025, returned home in July 2026; in September a judge closed the cases against him, a decision open to appeal.",
+      "since": null,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 49,
+        "unit": "deputies",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        0,
+        28,
+        34,
+        2
+      ]
+    },
+    {
+      "id": "HND:liberal-party",
+      "name": "Liberal Party of Honduras",
+      "short": "Liberal Party",
+      "kind": "party",
+      "base": "Old liberal families and mayors, and since 2025 the urban voters of its presidential candidate Salvador Nasralla",
+      "aim": "Share in government without vanishing into it, and win in 2029",
+      "status": "Lost the presidency by 0.7 points. Its deputies give the National Party the votes for a qualified majority. One of them, the wife of its candidate, accuses two other Liberals of working with the National Party to have him barred.",
+      "since": 1891,
+      "weight": 6.5,
+      "arms": 0,
+      "size": {
+        "value": 41,
+        "unit": "deputies",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        6,
+        0,
+        49,
+        62
+      ]
+    },
+    {
+      "id": "HND:libre",
+      "name": "Liberty and Refoundation",
+      "short": "Libre",
+      "kind": "party",
+      "base": "Left-wing voters, social movements and peasant groups that grew out of the resistance to the coup of 2009",
+      "aim": "Call a constituent assembly, and regain its place in the electoral bodies before 2029",
+      "status": "Governed from 2022 to 2026 and fell from about half of the vote to 19%. Led by former president Manuel Zelaya. In December 2026 it had no seat left in the bodies that run elections and refused to vote for their reform.",
+      "since": 2011,
+      "weight": 5.5,
+      "arms": 0,
+      "size": {
+        "value": 35,
+        "unit": "deputies",
+        "year": 2025,
+        "source": 0
+      },
+      "sources": [
+        3,
+        0,
+        61,
+        84
+      ]
+    },
+    {
+      "id": "HND:armed-forces",
+      "name": "Armed Forces of Honduras and Military Police",
+      "short": "Armed Forces",
+      "kind": "army",
+      "base": "The national army, navy and air force, with a military police that patrols the cities; the constitution gives them a part in elections",
+      "aim": "Keep their role in public security, forests and elections, and their budget",
+      "status": "Deployed in 2026 against gangs, in the Aguán and against illegal logging. The previous chief faces charges over attacks on press freedom. The United States handed over equipment worth 13.5 million dollars in November.",
+      "since": 1825,
+      "weight": 7,
+      "arms": 4,
+      "size": {
+        "value": 14950,
+        "unit": "active troops",
+        "year": 2026,
+        "source": 7
+      },
+      "sources": [
+        7,
+        63,
+        1,
+        76,
+        44
+      ]
+    },
+    {
+      "id": "HND:ms13",
+      "name": "Mara Salvatrucha (MS-13) in Honduras",
+      "short": "MS-13",
+      "kind": "criminal group",
+      "base": "Neighbourhoods of San Pedro Sula, Tegucigalpa and the north coast that it taxes and polices",
+      "aim": "Hold territory and move cocaine; it has put the drug trade ahead of extortion",
+      "status": "Expanding, by ACLED’s account. Designated a terrorist organisation by the government in September 2026. The United States offers up to ten million dollars for one of its fugitive leaders.",
+      "since": null,
+      "weight": 5,
+      "arms": 2.5,
+      "size": null,
+      "sources": [
+        29,
+        37,
+        1
+      ]
+    },
+    {
+      "id": "HND:barrio18",
+      "name": "Barrio 18 in Honduras",
+      "short": "Barrio 18",
+      "kind": "criminal group",
+      "base": "Poor districts of San Pedro Sula and Tegucigalpa, where it taxes transport and shops",
+      "aim": "Keep the extortion that finances it and the districts it has left",
+      "status": "Has lost much of San Pedro Sula and its surroundings to MS-13, Chamelecón above all. Designated a terrorist organisation in September 2026.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        29,
+        1
+      ]
+    },
+    {
+      "id": "HND:cartel-diablo",
+      "name": "Cártel del Diablo",
+      "short": "Devil’s Cartel",
+      "kind": "criminal group",
+      "base": "Mountain towns of Yoro, around Yorito, where an older clan has been weakened",
+      "aim": "Control the routes and the municipalities of Yoro",
+      "status": "Claimed four attacks in Yorito on 18 November 2026 that killed twelve people, two months after being designated terrorist. It announced a Christmas truce. ACLED judges it relatively small.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        26,
+        27,
+        1
+      ]
+    },
+    {
+      "id": "HND:coast-clans",
+      "name": "Montes Bobadilla clan and other traffickers of the north coast",
+      "short": "North coast clans",
+      "kind": "criminal group",
+      "base": "Family networks in Colón, on the lands of Iriona and towards La Moskitia",
+      "aim": "Keep the cocaine corridors of the coast and the new coca plots",
+      "status": "In August 2025 prosecutors raided properties they link to the clan. Three brothers named as its partners are wanted for extradition and, according to residents, still move around Punta Piedra. Security forces destroyed 208,000 coca plants in 2025, most of them in Colón.",
+      "since": null,
+      "weight": 3.5,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        30,
+        32,
+        29
+      ]
+    },
+    {
+      "id": "HND:plataforma-agraria",
+      "name": "Plataforma Agraria and the cooperatives of the lower Aguán",
+      "short": "Plataforma Agraria",
+      "kind": "movement",
+      "base": "Peasant cooperatives of Colón that claim palm estates granted under the land reform and later lost",
+      "aim": "Recover the reform land and see the killings of their members investigated",
+      "status": "Fourteen cooperatives received legal status in January 2026; one was attacked by armed men three days later. In June Congress put agro-industrial land out of reach of the land reform.",
+      "since": null,
+      "weight": 3,
+      "arms": 0.5,
+      "size": null,
+      "sources": [
+        42,
+        39,
+        41
+      ]
+    },
+    {
+      "id": "HND:agro-business",
+      "name": "Cohep and the palm and sugar companies",
+      "short": "Cohep and agro-industry",
+      "kind": "union or business",
+      "base": "The council of private enterprise and the large growers of the north coast",
+      "aim": "End land occupations, simplify permits and protect investment",
+      "status": "Its president said in December 2026 that land invasions are spreading and hold back investment. The law of June 2026 shields agro-industrial land from expropriation and puts the sector first in line for permits.",
+      "since": null,
+      "weight": 7,
+      "arms": 0.5,
+      "size": null,
+      "sources": [
+        67,
+        39
+      ]
+    },
+    {
+      "id": "HND:ofraneh",
+      "name": "Black Fraternal Organisation of Honduras (OFRANEH)",
+      "short": "OFRANEH",
+      "kind": "community organisation",
+      "base": "Garífuna communities of the Caribbean coast",
+      "aim": "Have the state carry out four judgments of the Inter-American Court that recognise their communal land",
+      "status": "Kept a protest camp in front of the Supreme Court in October 2026, after the eviction of San Juan in July and charges of aggravated usurpation against five people.",
+      "since": null,
+      "weight": 3.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        31,
+        30
+      ]
+    },
+    {
+      "id": "HND:copinh",
+      "name": "Council of Popular and Indigenous Organisations (COPINH) and its allies",
+      "short": "COPINH and allies",
+      "kind": "community organisation",
+      "base": "Lenca communities of the west and, through a joint alliance, peasant, indigenous and popular organisations",
+      "aim": "Stop dams, mines and evictions decided without consultation, and punish those who ordered the murder of its founder",
+      "status": "In October 2026 its alliance denounced the new land laws and quoted a letter of UN experts to the government. Its founder Berta Cáceres, killed in 2016, has been on a 200-lempira note since January.",
+      "since": 1993,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        48,
+        15
+      ]
+    },
+    {
+      "id": "HND:prospera",
+      "name": "Honduras Próspera Inc.",
+      "short": "Próspera",
+      "kind": "union or business",
+      "base": "Investors and residents of a private charter city on the island of Roatán, with US venture capital behind it",
+      "aim": "Keep its own rules for fifty years, or be paid for losing them",
+      "status": "Still open, although Congress repealed the charter zones in 2022 and the Supreme Court annulled them in 2024. In September 2026 the state’s lawyers asked prosecutors to investigate its technical secretary for treason. Its arbitrators visited the site in October. The claim, once 10.8 billion dollars, was put at 1.6 billion in 2025.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        12,
+        78,
+        24,
+        82
+      ]
+    },
+    {
+      "id": "HND:churches",
+      "name": "Evangelical Confraternity of Honduras and the Catholic bishops",
+      "short": "Churches",
+      "kind": "religious body",
+      "base": "The two large Christian confessions; the Catholic Church is the most trusted institution in polls",
+      "aim": "A voice in schools and in Congress for the pastors; attention to poverty and health care for the bishops",
+      "status": "Pastors pray in Congress and are close to its president, who wants the Bible read in state schools. A total ban on abortion stands, partly under the pressure of both confessions. The archbishop of San Pedro Sula said in December 2026 that the year had changed little for the poor.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        43,
+        76,
+        70
+      ]
+    },
+    {
+      "id": "HND:anti-corruption",
+      "name": "National Anti-Corruption Council (CNA) and allied watchdogs",
+      "short": "Anti-corruption council",
+      "kind": "community organisation",
+      "base": "Civil-society investigators, with research centres such as Cespad and the Jesuits’ ERIC; heirs of the torch marches of 2015",
+      "aim": "Bring back an international commission that can investigate deputies and ministers, and end the special immunity of Congress",
+      "status": "In August 2025 the National Party’s candidate signed an agreement with it. His government says that this promised no international commission, and has written a strategy of its own. Four in five Hondurans polled by the Jesuits’ research centre still want the commission.",
+      "since": null,
+      "weight": 2.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        80,
+        81,
+        49
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "HND:state-and-gangs",
+      "title": "The state and the armed gangs: who rules the neighbourhoods and the routes",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "The government, Congress and the armed forces",
+          "actors": [
+            "HND:presidency",
+            "HND:congress",
+            "HND:armed-forces"
+          ]
+        },
+        {
+          "name": "MS-13 and Barrio 18",
+          "actors": [
+            "HND:ms13",
+            "HND:barrio18"
+          ]
+        },
+        {
+          "name": "The Devil’s Cartel and the clans of the north coast",
+          "actors": [
+            "HND:cartel-diablo",
+            "HND:coast-clans"
+          ]
+        }
+      ],
+      "about": "Murders have fallen to a third of their peak of 2012: 2,332 in 2025, a rate of 23.2 per 100,000. The gangs have not gone. MS-13 has grown, a new group terrorises the mountains of Yoro, and coca is now planted as well as shipped. In 2026 the government designated three groups as terrorist, Congress raised sentences, allowed searches without a warrant and announced a prison for 6,000 people; the UN human rights office finds some of the new laws at odds with the country’s obligations. Clashes between security forces and armed groups rose by 80%. ACLED finds that operations are not followed by a lasting presence of the state.",
+      "regions": [
+        "San Pedro Sula",
+        "Tegucigalpa",
+        "Yoro",
+        "Colón",
+        "Olancho",
+        "Omoa and the Guatemalan border"
+      ],
+      "since": null,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Handed over equipment worth 13.5 million dollars in November 2026 and keeps a task force at Soto Cano",
+          "source": 1
+        },
+        {
+          "who": "Israel",
+          "iso3": "ISR",
+          "side": 0,
+          "how": "Signed a defence agreement with the government in August 2026",
+          "source": 1
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2012,
+          "what": "Murders reached their peak, 7,172 in a year",
+          "source": 11
+        },
+        {
+          "year": 2022,
+          "what": "The government declared a state of emergency against extortion and kept it in force for more than three years",
+          "source": 24
+        },
+        {
+          "year": 2023,
+          "what": "Forty-six inmates were killed in the women’s prison of Támara, and prisons went back to the military police",
+          "source": 29
+        },
+        {
+          "year": 2026,
+          "what": "Eleven mass killings with at least 47 dead were counted between January and May",
+          "source": 33
+        },
+        {
+          "year": 2026,
+          "what": "Four attacks claimed by the Devil’s Cartel killed twelve people in Yorito, two months after it was designated terrorist",
+          "source": 26
+        }
+      ],
+      "triggers": [
+        "An attack on the port or the bridges of Puerto Cortés",
+        "A massacre or a mutiny in an overcrowded prison",
+        "The capture or extradition of a gang leader",
+        "Large deportations from the United States into districts held by gangs",
+        "A mayor or a deputy killed before the vote of 2029"
+      ],
+      "restraints": [
+        "Gangs that prefer to be paid rather than noticed",
+        "Pastors and priests who mediate in the neighbourhoods",
+        "Local truces, such as the one the Devil’s Cartel announced for Christmas",
+        "US cooperation on extradition and money"
+      ],
+      "settlement": "Prosecutors who win cases, schools and jobs in the districts that paid the gangs, shorter sentences for those who leave them, and searches that need a judge’s order again.",
+      "rupture": "Gangs answer the mass trials with attacks on ports, buses and town halls, and the army takes over whole municipalities.",
+      "share": 0.36,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.6,
+            "bargain": 0.1,
+            "campaign": 0.3
+          },
+          "high": {
+            "repress": 0.75,
+            "fight": 0.15,
+            "campaign": 0.1
+          },
+          "because": "Governments of the right and the left have both answered with soldiers, emergency decrees and harsher sentences since 2022."
+        },
+        {
+          "side": 1,
+          "low": {
+            "arm": 0.25,
+            "bargain": 0.45,
+            "fight": 0.15,
+            "split": 0.15
+          },
+          "high": {
+            "fight": 0.45,
+            "arm": 0.3,
+            "bargain": 0.15,
+            "split": 0.1
+          },
+          "because": "MS-13 kept a lower profile under the state of emergency, killing less openly; ACLED links part of the fall in murders to that choice."
+        },
+        {
+          "side": 2,
+          "low": {
+            "arm": 0.35,
+            "fight": 0.3,
+            "bargain": 0.1,
+            "split": 0.25
+          },
+          "high": {
+            "fight": 0.55,
+            "arm": 0.25,
+            "split": 0.2
+          },
+          "because": "The Devil’s Cartel answered its listing as a terrorist group with coordinated attacks, then announced a truce for Christmas; on the coast, armed men described as traffickers threatened officials sent to measure land."
+        }
+      ],
+      "sources": [
+        25,
+        26,
+        27,
+        29,
+        11,
+        55,
+        53,
+        83
+      ]
+    },
+    {
+      "id": "HND:aguan-land",
+      "title": "Palm estates and cooperatives: who owns the lower Aguán",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Plataforma Agraria and allied peasant and indigenous organisations",
+          "actors": [
+            "HND:plataforma-agraria",
+            "HND:copinh"
+          ]
+        },
+        {
+          "name": "Agro-industry, Cohep and the majority in Congress",
+          "actors": [
+            "HND:agro-business",
+            "HND:congress",
+            "HND:national-party"
+          ]
+        }
+      ],
+      "about": "Cooperatives created by the land reform of 1962 say that their estates were taken by palm growers and have reoccupied some. The state’s human rights office counts more than 200 peasants killed between 2010 and 2025, nine cases in ten unpunished. Armed bands now hold farms, live off the fruit and the drug routes, and attack cooperatives; peasant leaders say that companies use them, the authorities speak of two rival bands. On 21 May 2026 some twenty people were killed at Rigores; two suspects were arrested in June. Two weeks after the killings Congress passed a bill, tabled in February, that places agro-industrial land beyond the reach of the reform.",
+      "regions": [
+        "Tocoa and Trujillo, Colón",
+        "Lower Aguán valley",
+        "Yoro",
+        "Sula Valley"
+      ],
+      "since": 1992,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Members of the United States Congress",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Seventeen of them asked for an international investigation of the Rigores killings",
+          "source": 40
+        },
+        {
+          "who": "UN human rights experts",
+          "iso3": null,
+          "side": 0,
+          "how": "Wrote to the government in August 2026, according to the peasant and indigenous alliance",
+          "source": 48
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1962,
+          "what": "A land reform law promised land to landless peasants; it created the cooperatives that are in dispute today",
+          "source": 39
+        },
+        {
+          "year": 2024,
+          "what": "Juan López, a church and environmental leader who opposed an iron-ore mine, was shot dead in Tocoa",
+          "source": 16
+        },
+        {
+          "year": 2024,
+          "what": "An armed band drove more than 160 families out of the Camarones cooperative on Christmas Day",
+          "source": 42
+        },
+        {
+          "year": 2026,
+          "what": "A former mayor of Tocoa was arrested, suspected of having ordered the murder of Juan López",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "About twenty people were killed on a farm at Rigores; two weeks later Congress passed the agro-industry bill tabled in February",
+          "source": 39
+        }
+      ],
+      "triggers": [
+        "Mass evictions under the law of June 2026",
+        "Another killing of a cooperative leader",
+        "A fall in the price of palm oil",
+        "A trial that names the people who paid for the killings"
+      ],
+      "restraints": [
+        "Cooperatives that obtained legal status in 2026",
+        "International attention to Rigores and to the murder of Juan López",
+        "Buyers of palm oil who ask where it comes from",
+        "A constitution that still recognises land reform"
+      ],
+      "settlement": "A public survey of the titles, estates returned or paid for one by one, and the armed bands removed from both kinds of farm.",
+      "rupture": "Evictions and armed bands meet on the same morning, and the valley is run by the army.",
+      "share": 0.24,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.35,
+            "protest": 0.3
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.2,
+            "arm": 0.1,
+            "bargain": 0.1
+          },
+          "because": "It has reoccupied estates, marched on the capital and signed agreements with governments; its members call for protection rather than weapons."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.2,
+            "repress": 0.35
+          },
+          "high": {
+            "repress": 0.65,
+            "campaign": 0.25,
+            "bargain": 0.1
+          },
+          "because": "It has preferred court evictions and new laws; the law of June 2026 orders police and prosecutors to act at once against occupations."
+        }
+      ],
+      "sources": [
+        39,
+        41,
+        42,
+        36,
+        40,
+        48,
+        67
+      ]
+    },
+    {
+      "id": "HND:co-government",
+      "title": "The co-government and Libre: who counts the votes",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The National Party and the Liberals who vote with it",
+          "actors": [
+            "HND:national-party",
+            "HND:liberal-party",
+            "HND:presidency",
+            "HND:congress"
+          ]
+        },
+        {
+          "name": "Libre and the movement it grew from",
+          "actors": [
+            "HND:libre"
+          ]
+        }
+      ],
+      "about": "A coup in 2009 split the Liberal Party and gave birth to Libre. The two sides have since accused each other of stealing elections and capturing the courts. In 2025 the count stopped and started for three weeks and gave the presidency to the National Party by 0.7 points; observers saw no irregularity serious enough to change the result, while Libre and the Liberal candidate spoke of fraud. The new majority of National and Liberal deputies then removed the attorney general and dismissed four electoral officials over their conduct of the vote, the councillor of Libre among them. A second round found no majority in December 2026 and may return in 2027.",
+      "regions": [
+        "Tegucigalpa",
+        "San Pedro Sula",
+        "Olancho"
+      ],
+      "since": 2009,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "President of the United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Endorsed the National Party’s candidate days before the vote, threatened to cut aid and pardoned its former president",
+          "source": 0
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2009,
+          "what": "Soldiers took President Manuel Zelaya from his bed and flew him to Costa Rica; Congress, led by his own party, replaced him",
+          "source": 9
+        },
+        {
+          "year": 2015,
+          "what": "The Supreme Court set aside the ban on re-election that the constitution declares untouchable",
+          "source": 5
+        },
+        {
+          "year": 2017,
+          "what": "The count stopped, the president was declared re-elected, and at least 23 people died in the protests that followed",
+          "source": 10
+        },
+        {
+          "year": 2025,
+          "what": "Police closed Congress to the parties then in opposition, National and Liberal, which held their session in an evangelical church",
+          "source": 43
+        },
+        {
+          "year": 2026,
+          "what": "A deputy of the National Party was wounded by an explosive device at the Legislative Palace",
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "what": "Congress removed the attorney general, close to Libre, amid shoving in the chamber",
+          "source": 35
+        },
+        {
+          "year": 2026,
+          "what": "Congress dismissed four electoral officials with 88 votes, two more than it needed",
+          "source": 84
+        }
+      ],
+      "triggers": [
+        "The disqualification of a leading candidate before 2029",
+        "Another count that stops in the night",
+        "A new attempt to allow re-election",
+        "A trial of former members of the Libre government"
+      ],
+      "restraints": [
+        "Three parties, none of which can win alone",
+        "Observers from the OAS and the European Union",
+        "An economy that lives on remittances and cannot afford a closed road",
+        "Little appetite for another coup in opinion surveys"
+      ],
+      "settlement": "A second round, electoral bodies in which every large party has a seat, and a results system tested before the vote instead of during it.",
+      "rupture": "A candidate is struck off, two winners are proclaimed on the same night, and the roads to the ports close.",
+      "share": 0.19,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.5,
+            "repress": 0.1,
+            "split": 0.05
+          },
+          "high": {
+            "repress": 0.4,
+            "campaign": 0.35,
+            "bargain": 0.15,
+            "split": 0.1
+          },
+          "because": "It shares out offices by vote in Congress, and in 2017 a National Party government met protest with a curfew."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.55,
+            "protest": 0.25,
+            "bargain": 0.1,
+            "split": 0.1
+          },
+          "high": {
+            "protest": 0.65,
+            "campaign": 0.25,
+            "split": 0.1
+          },
+          "because": "Born of street resistance, it called a national strike in 2017. In January 2026 its president handed over the office while the party went on rejecting the count."
+        }
+      ],
+      "sources": [
+        0,
+        35,
+        61,
+        49,
+        54,
+        77,
+        84
+      ]
+    },
+    {
+      "id": "HND:communal-land",
+      "title": "Communal land: Garífuna and indigenous organisations and the state",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "OFRANEH, COPINH and their allies",
+          "actors": [
+            "HND:ofraneh",
+            "HND:copinh"
+          ]
+        },
+        {
+          "name": "The government and the investors who hold competing titles",
+          "actors": [
+            "HND:presidency",
+            "HND:congress",
+            "HND:agro-business"
+          ]
+        }
+      ],
+      "about": "The Inter-American Court has condemned Honduras four times over Garífuna land, and none of the judgments has been carried out in full. Officials who began to measure Punta Piedra in 2024 left after threats from armed men. In July 2026 police evicted the community of San Juan, and leaders were charged with aggravated usurpation; a camp stood in front of the Supreme Court into the autumn. In the west and in Yoro, Lenca, Maya Chortí and Tolupan organisations oppose mines, dams and logging, and several of their leaders have been killed.",
+      "regions": [
+        "Colón and Atlántida coast",
+        "Cayos Cochinos",
+        "La Moskitia",
+        "Copán",
+        "Intibucá and La Paz",
+        "Yoro"
+      ],
+      "since": 1993,
+      "rung": 2,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "Inter-American Court of Human Rights",
+          "iso3": null,
+          "side": 0,
+          "how": "Four judgments that order the state to title, clear and return Garífuna land",
+          "source": 31
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2013,
+          "what": "A soldier shot dead a member of COPINH during a protest against a dam on the Gualcarque river",
+          "source": 15
+        },
+        {
+          "year": 2015,
+          "what": "The Inter-American Court ordered Honduras to clear and protect the land of Punta Piedra",
+          "source": 30
+        },
+        {
+          "year": 2016,
+          "what": "Berta Cáceres, co-founder of COPINH, was murdered; seven men were convicted two years later, and a dam executive after them",
+          "source": 15
+        },
+        {
+          "year": 2026,
+          "what": "Police evicted the Garífuna community of San Juan, whose land the Inter-American Court had recognised",
+          "source": 30
+        },
+        {
+          "year": 2026,
+          "what": "A town councillor who defended Tolupan land was murdered with her family in Yorito, in the attacks of the Devil’s Cartel",
+          "source": 83
+        }
+      ],
+      "triggers": [
+        "A verdict against the leaders charged in 2026",
+        "An eviction by force of the camp in the capital",
+        "Oil or tourist concessions signed without consultation",
+        "The murder of a well-known leader"
+      ],
+      "restraints": [
+        "Binding judgments of an international court",
+        "A national figure on the 200-lempira note",
+        "Alliances between Garífuna, Lenca and peasant organisations",
+        "Churches and foreign donors who watch the trials"
+      ],
+      "settlement": "The four judgments carried out in public, land measured under protection, and a consultation law written with the organisations it concerns.",
+      "rupture": "Leaders are sentenced as members of a criminal network and the villages are cleared for palm, coca and hotels.",
+      "share": 0.08,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.45,
+            "protest": 0.35,
+            "bargain": 0.2
+          },
+          "high": {
+            "protest": 0.7,
+            "campaign": 0.3
+          },
+          "because": "They go to international courts first and camp in the capital when the judgments are ignored."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.3,
+            "campaign": 0.35,
+            "repress": 0.35
+          },
+          "high": {
+            "repress": 0.65,
+            "bargain": 0.2,
+            "campaign": 0.15
+          },
+          "because": "Successive governments have promised to comply, sent commissions and withdrawn them; in 2026 the state moved to evictions and criminal charges."
+        }
+      ],
+      "sources": [
+        30,
+        31,
+        48,
+        45,
+        27,
+        83
+      ]
+    },
+    {
+      "id": "HND:army-politics",
+      "title": "The barracks and the ballot box",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The military command",
+          "actors": [
+            "HND:armed-forces"
+          ]
+        },
+        {
+          "name": "The parties in Congress",
+          "actors": [
+            "HND:congress",
+            "HND:libre",
+            "HND:liberal-party",
+            "HND:national-party"
+          ]
+        }
+      ],
+      "about": "The army ruled for much of the time between 1955 and 1982 and removed a president in 2009. It guards the ballot boxes, runs prisons and polices cities, and its economic and political role has grown since the coup. In 2025 its chief asked for a copy of the tally sheets of the presidential vote, with the support of the president of the day. He has since left the command and faces charges over his attacks on journalists.",
+      "regions": [
+        "Tegucigalpa",
+        "Soto Cano and Comayagua"
+      ],
+      "since": 1955,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "United States",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Keeps a joint task force at Soto Cano and trains and equips the forces",
+          "source": 22
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1963,
+          "what": "A general seized power in October; he did it again in 1972, and other officers followed in 1975 and 1978",
+          "source": 7
+        },
+        {
+          "year": 1982,
+          "what": "An elected president took office, and civilians governed without a coup until 2009",
+          "source": 76
+        },
+        {
+          "year": 2009,
+          "what": "The army removed the president on an arrest warrant that the Supreme Court had issued in secret",
+          "source": 9
+        },
+        {
+          "year": 2025,
+          "what": "The chief of the armed forces asked the electoral council for a copy of every presidential tally sheet",
+          "source": 44
+        }
+      ],
+      "triggers": [
+        "A disputed result in 2029 with two claimants",
+        "A sentence against former commanders",
+        "A government that tries to take the military police off the streets",
+        "A constituent assembly that rewrites the army’s mission"
+      ],
+      "restraints": [
+        "Foreign aid that a coup would cut, as in 2009",
+        "Almost no support for a coup in surveys",
+        "Budgets and posts that the officers already have"
+      ],
+      "settlement": "Policing returned to the police by stages, ballot boxes guarded by civilians, and a defence budget that Congress can read.",
+      "rupture": "Officers choose between two presidents, as they did in 2009, and this time they do not all choose the same one.",
+      "share": 0.07,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.65,
+            "campaign": 0.3,
+            "repress": 0.05
+          },
+          "high": {
+            "bargain": 0.4,
+            "repress": 0.4,
+            "fight": 0.1,
+            "split": 0.1
+          },
+          "because": "It obeys governments that give it duties and budget, and acted against one in 2009 on a warrant of the Supreme Court."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.6,
+            "campaign": 0.4
+          },
+          "high": {
+            "campaign": 0.45,
+            "bargain": 0.35,
+            "protest": 0.2
+          },
+          "because": "Parties of the left and the right promised to send soldiers back to barracks and then gave them more to do."
+        }
+      ],
+      "sources": [
+        76,
+        44,
+        63,
+        7,
+        29
+      ]
+    },
+    {
+      "id": "HND:charter-city",
+      "title": "The private city on Roatán",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "Honduras Próspera and its investors",
+          "actors": [
+            "HND:prospera"
+          ]
+        },
+        {
+          "name": "Libre and the state sued in Washington",
+          "actors": [
+            "HND:libre",
+            "HND:presidency"
+          ]
+        }
+      ],
+      "about": "A law of 2013 allowed zones with their own rules, taxes and judges. Congress repealed it in 2022 and the Supreme Court annulled it in 2024, but the city on Roatán says that its rights last fifty years and still sells plots, holds conferences and accepts bitcoin. The new government has pulled both ways: in July 2026 a minister signed an agreement with the zone and withdrew the next day, and in September the state’s lawyers asked prosecutors to investigate its officers for treason. The state remains the defendant in an arbitration that could cost it more than a billion dollars.",
+      "regions": [
+        "Roatán, Bay Islands"
+      ],
+      "since": 2013,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "US venture capital funds",
+          "iso3": "USA",
+          "side": 0,
+          "how": "Finance the city, whose founder has paid for lobbying in Washington to put pressure on Honduras",
+          "source": 12
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2022,
+          "what": "Congress repealed the law on the zones, and the company opened a claim of up to 10.7 billion dollars",
+          "source": 12
+        },
+        {
+          "year": 2024,
+          "what": "The Supreme Court declared the zones unconstitutional with effect back to their creation",
+          "source": 12
+        },
+        {
+          "year": 2026,
+          "what": "The state’s lawyers filed a complaint against two officers of the zone for treason and usurping public office",
+          "source": 82
+        },
+        {
+          "year": 2026,
+          "what": "The arbitrators visited the site in October",
+          "source": 78
+        }
+      ],
+      "triggers": [
+        "An award that the budget cannot pay",
+        "The purchase or expropriation of village land next to the zone",
+        "A law that revives the zones under another name"
+      ],
+      "restraints": [
+        "A pending arbitration that both sides want to win on paper",
+        "A small territory on one island",
+        "A government that wants investors and cannot appear to sell territory"
+      ],
+      "settlement": "The city keeps its buildings, pays Honduran taxes, and the claim is closed for a sum that both sides call a victory.",
+      "rupture": "The state seizes the site, Washington answers with sanctions, and the award is enforced against the country’s accounts abroad.",
+      "share": 0.02,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.7,
+            "bargain": 0.3
+          },
+          "high": {
+            "campaign": 0.8,
+            "bargain": 0.2
+          },
+          "because": "It has worked through arbitration, lobbying and advertising, and went on building after the annulment."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.55
+          },
+          "high": {
+            "campaign": 0.5,
+            "bargain": 0.2,
+            "repress": 0.3
+          },
+          "because": "One government repealed the zones without closing the site; the next signed an agreement with it, disowned the agreement and took its officers to the prosecutors."
+        }
+      ],
+      "sources": [
+        12,
+        78,
+        24,
+        76,
+        82
+      ]
+    },
+    {
+      "id": "HND:impunity",
+      "title": "Who may investigate the powerful",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The National Anti-Corruption Council and allied watchdogs",
+          "actors": [
+            "HND:anti-corruption"
+          ]
+        },
+        {
+          "name": "The government and the majority in Congress",
+          "actors": [
+            "HND:presidency",
+            "HND:congress",
+            "HND:national-party",
+            "HND:liberal-party"
+          ]
+        }
+      ],
+      "about": "The looting of the social security institute brought the torch marches of 2015 and, a year later, a mission of the Organization of American States. It took fourteen large cases to court, many against deputies and officials, and was closed in 2020. Libre promised a commission under the United Nations, signed a memorandum in 2022 and left office without one. Leaders of the National Party demanded one in opposition; in power they say that Honduran institutions must do the work. The governing majority has 90 votes, four more than the repeal of parliamentary immunity needs, and has not sent the bill to committee.",
+      "regions": [
+        "Tegucigalpa",
+        "San Pedro Sula"
+      ],
+      "since": 2015,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2015,
+          "what": "Torch marches filled the streets after the looting of the social security institute",
+          "source": 80
+        },
+        {
+          "year": 2016,
+          "what": "An anti-corruption mission of the Organization of American States opened in Honduras",
+          "source": 81
+        },
+        {
+          "year": 2020,
+          "what": "The mission was closed after taking fourteen large cases to court",
+          "source": 81
+        },
+        {
+          "year": 2022,
+          "what": "The government of the day signed a memorandum with the United Nations for a new commission, which never opened",
+          "source": 76
+        },
+        {
+          "year": 2026,
+          "what": "The presidency published a strategy of its own instead; a month later its commissioner had not been named",
+          "source": 81
+        }
+      ],
+      "triggers": [
+        "Another public fund found empty",
+        "The collapse of a trial the whole country has followed",
+        "A law that widens the immunity of deputies"
+      ],
+      "restraints": [
+        "Wide indifference to politics in surveys",
+        "Watchdogs that still sign agreements with each government",
+        "International rules against money laundering, which Congress wrote into law in November 2026"
+      ],
+      "settlement": "Investigators whom Congress cannot dismiss, deputies who answer to ordinary courts, and a few convictions that survive appeal.",
+      "rupture": "Hospitals run out of medicine, the accounts explain why, and the torches come back to find the new penal laws waiting.",
+      "share": 0.04,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "campaign": 0.6,
+            "bargain": 0.3,
+            "protest": 0.1
+          },
+          "high": {
+            "protest": 0.6,
+            "campaign": 0.4
+          },
+          "because": "It publishes investigations and signs agreements with candidates; in 2015 the anger went into mass marches."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "campaign": 0.55
+          },
+          "high": {
+            "campaign": 0.45,
+            "bargain": 0.35,
+            "repress": 0.2
+          },
+          "because": "Under the pressure of 2015 the parties accepted a foreign mission, and they let it lapse once it had charged deputies."
+        }
+      ],
+      "sources": [
+        80,
+        81,
+        49,
+        76
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "SLV",
+      "about": "Four days of war in 1969, a border drawn by the world court in 1992, and a rock in the Gulf of Fonseca, Conejo Island, that both still claim and Honduran soldiers occupy",
+      "rung": 1,
+      "trend": "steady",
+      "source": 14
+    },
+    {
+      "iso3": "NIC",
+      "about": "The shared waters of the Gulf of Fonseca, which the world court left to three countries in common, and a porous land border used by traffickers and fugitives",
+      "rung": 0,
+      "trend": "steady",
+      "source": 13
+    },
+    {
+      "iso3": "CHN",
+      "about": "Diplomatic relations date from 2023. Congress has called for closer ties with Taiwan’s parliament, while the foreign ministry says that it is reviewing the agreements with China, not the relation itself",
+      "rung": 0,
+      "trend": "rising",
+      "source": 52
+    },
+    {
+      "iso3": "USA",
+      "about": "The closest ally and the largest pressure: 1.8 million Hondurans live there, their money is a quarter of the economy, and Washington taxed Honduran goods at 10% in 2026",
+      "rung": 0,
+      "trend": "steady",
+      "source": 1
+    },
+    {
+      "iso3": "BLZ",
+      "about": "Both claim the Sapodilla Cayes, in the Caribbean. The world court opens its hearings in the case on 5 March 2027",
+      "rung": 1,
+      "trend": "steady",
+      "source": 85
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.9,
+    "coup": 1.2,
+    "autocracy": 1.2,
+    "growth": 0.95,
+    "because": "Honduras stayed out of the civil wars of its three neighbours in the 1980s, and its armed groups want routes and rents, not the government; that lowers the risk of civil war, although massacres over land and coca in Colón and Yoro limit the advantage. The army removed a president in 2009, guards the ballot boxes and polices the cities: a coup is a little likelier than elsewhere, although surveys find almost no support for one. More than three years of emergency decrees from 2022, the removal of the attorney general and of electoral officials in 2026, an opposition left out of the electoral bodies and cases closed for a former president raise the risk of autocracy. Growth is near 3.5%, held up by remittances and held back by drought, blackouts and extortion."
+  },
+  "economy": {
+    "engines": [
+      "Remittances: 12.4 billion dollars from January to November 2026, more than a quarter of GDP",
+      "Assembly factories around San Pedro Sula and Puerto Cortés",
+      "Arabica coffee, grown by about 120,000 smallholder families in the highlands",
+      "Palm oil, bananas, melons and farmed shrimp",
+      "Tourism on the Bay Islands and at Copán"
+    ],
+    "weakSpots": [
+      "Six households in ten poor by the national measure",
+      "Inflation of 6.6% in November 2026",
+      "A state electricity company with old debts and claims of 30 billion lempiras",
+      "Drought: households in Choluteca lost almost all of their first maize harvest in 2026",
+      "Seven firms in ten outside the formal economy, and extortion of those that are visible",
+      "Hurricanes: Mitch destroyed nearly all bridges and secondary roads in 1998",
+      "Investors’ claims: an award of 387 million dollars in December 2026, which the state wants annulled, and a larger case still open"
+    ]
+  },
+  "threads": [
+    {
+      "id": "HND:second-round",
+      "title": "A second round for the presidency",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Honduras chose its president in a second round for the first time",
+      "aside": "The bill itself had needed a good many more rounds than two.",
+      "earliest": 2027,
+      "latest": 2038,
+      "chance": 0.35,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "Asfura won in 2025 with 40.26% in a single round. Congress passed electoral reforms in December 2026 without a second round, for want of votes, and its president said that the debate may resume after 25 January 2027.",
+      "sources": [
+        0,
+        60,
+        54
+      ]
+    },
+    {
+      "id": "HND:la-acequia",
+      "title": "The great prison at La Acequia",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "The prison at La Acequia passed ten thousand inmates in cells built for six thousand",
+      "aside": "It had taken two years to build. A good many of the inmates had waited longer than that for a hearing.",
+      "earliest": 2028,
+      "latest": 2037,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "settlement"
+      ],
+      "today": "Congress announced in December 2026 a maximum-security prison for 6,000 inmates at La Acequia, in Santa Bárbara, with works from February 2027. The UN human rights office has warned that some of the new penal laws conflict with the country’s obligations.",
+      "sources": [
+        55,
+        53
+      ]
+    },
+    {
+      "id": "HND:daily-water",
+      "title": "Water every day in Tegucigalpa",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "Tegucigalpa had running water every day of the week",
+      "aside": "Most households kept the barrel, on the strength of long experience.",
+      "earliest": 2029,
+      "latest": 2044,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [
+        "war",
+        "slump"
+      ],
+      "today": "In December 2026 districts of the capital received water every nine days. The mayor calls the San José dam, still under construction, the great solution.",
+      "sources": [
+        59
+      ]
+    },
+    {
+      "id": "HND:foreign-prosecutors",
+      "title": "Foreign prosecutors in Tegucigalpa",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "An international commission against corruption opened its doors in Tegucigalpa, for the second time",
+      "aside": "It had always been a demand of the opposition, whichever party that happened to be.",
+      "earliest": 2030,
+      "latest": 2052,
+      "chance": 0.17,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "A mission of the Organization of American States worked from 2016 to 2020. Libre signed a memorandum with the United Nations in 2022 and opened nothing; in 2026 the National Party government ruled a commission out for now and wrote a strategy of its own. In a Jesuit poll 79.3% still ask for it.",
+      "sources": [
+        81,
+        80,
+        76,
+        49
+      ]
+    },
+    {
+      "id": "HND:prospera-award",
+      "title": "The bill for the charter city",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "A tribunal in Washington ordered Honduras to pay hundreds of millions for the city it had abolished",
+      "aside": "The zones had been voted, in their day, as a way to bring money in.",
+      "earliest": 2027,
+      "latest": 2034,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "The case brought by Honduras Próspera has been pending since 2023, for a claim put at 1.6 billion dollars in October 2025. On 14 December 2026, in another case, the same centre ordered Honduras to pay 387 million over the liquidation of a bank; the state says it will ask for annulment.",
+      "sources": [
+        78,
+        24,
+        82,
+        79
+      ]
+    },
+    {
+      "id": "HND:two-winners",
+      "title": "A count that stops in the night",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "The count stopped again, two candidates claimed the presidency and the road to Puerto Cortés was closed",
+      "aside": "The results system had been tested successfully the week before, in the absence of results.",
+      "earliest": 2029,
+      "latest": 2042,
+      "chance": 0.2,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "settlement"
+      ],
+      "today": "The counts of 2017 and 2025 both stopped and started before a narrow result; at least 23 people died in the protests of 2017.",
+      "sources": [
+        10,
+        0
+      ]
+    },
+    {
+      "id": "HND:taiwan-again",
+      "title": "The embassy moves back",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Honduras recognised Taiwan again and closed its embassy in Beijing",
+      "aside": "The debt to Taipei had kept up relations throughout.",
+      "earliest": 2027,
+      "latest": 2036,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [],
+      "today": "Honduras left Taiwan for China in 2023. Asfura pledged in his campaign to go back; at the end of 2026 agreements with Beijing, though not the relation, were officially under review, and Taiwan was said to be owed more than 400 million dollars.",
+      "sources": [
+        18,
+        52
+      ]
+    },
+    {
+      "id": "HND:rigores-verdict",
+      "title": "Who ordered Rigores",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "A court convicted those who ordered the killings at Rigores",
+      "aside": "The families had attended every hearing, including the ones that were postponed.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.14,
+      "needs": [],
+      "stops": [
+        "coup",
+        "war"
+      ],
+      "today": "About twenty people were killed on a farm at Rigores on 21 May 2026; two suspects were arrested in June. Seventeen members of the US Congress asked for an international investigation; nine in ten killings of peasants in the valley since 2010 have gone unpunished.",
+      "sources": [
+        36,
+        40,
+        41,
+        39
+      ]
+    },
+    {
+      "id": "HND:world-cup-win",
+      "title": "A first win at the World Cup",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Honduras won a match at a World Cup for the first time",
+      "aside": "Within the week the scorer had given his name to a stadium, a bridge and most of the boys born in Tegucigalpa.",
+      "earliest": 2030,
+      "latest": 2066,
+      "chance": 0.65,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "football World Cup",
+      "today": "Honduras has played nine World Cup matches in 1982, 2010 and 2014, drawn three and lost six. It missed the tournament of 2026.",
+      "sources": [
+        17
+      ]
+    },
+    {
+      "id": "HND:punta-piedra",
+      "title": "Punta Piedra, measured at last",
+      "kind": "society",
+      "tone": "good",
+      "headline": "The last occupied plots of Punta Piedra were handed back to the Garífuna community",
+      "aside": "The judgment had by then been translated, celebrated, taught at law schools and, finally, obeyed.",
+      "earliest": 2031,
+      "latest": 2056,
+      "chance": 0.2,
+      "needs": [],
+      "stops": [
+        "autocracy",
+        "war"
+      ],
+      "today": "The Inter-American Court ordered the land cleared in 2015. Officials who came to measure it in October 2024 left after threats. Three other judgments wait as well.",
+      "sources": [
+        30,
+        31
+      ]
+    },
+    {
+      "id": "HND:sula-dam",
+      "title": "The dams of the Sula Valley",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "The El Tablón dam held back a flood that would have covered the Sula Valley",
+      "aside": "It had been studied for so long that two of its feasibility reports were in the national archive.",
+      "earliest": 2034,
+      "latest": 2056,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "El Tablón has been awaited for more than four decades. Villagers of Quimistán who would lose their homes blocked a road in 2025; in December 2026 a deputy asked to spend 300 million dollars of US aid on three dams for the valley.",
+      "sources": [
+        58,
+        57
+      ]
+    },
+    {
+      "id": "HND:enee-debt",
+      "title": "The state electricity company pays its debts",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The state electricity company paid off its old debts and went a year without rationing",
+      "aside": "The celebration was held by daylight, as a precaution.",
+      "earliest": 2035,
+      "latest": 2062,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "A law of 2026 splits the state company ENEE into three and restructures its historic debt. Contracts renegotiated by the previous government left claims that its manager puts at more than 30 billion lempiras, and dry reservoirs threaten supply in 2027.",
+      "sources": [
+        64,
+        65
+      ]
+    },
+    {
+      "id": "HND:cedeno-inland",
+      "title": "Cedeño moves inland",
+      "kind": "climate",
+      "tone": "neutral",
+      "headline": "The last families of Cedeño moved to a new village away from the sea",
+      "aside": "The new square has no view, which was the principal requirement.",
+      "earliest": 2033,
+      "latest": 2058,
+      "chance": 0.33,
+      "needs": [],
+      "stops": [],
+      "today": "The Pacific has taken about a hundred metres of Cedeño in fifteen years, the central square included. Residents ask to be relocated and expect another great swell around 2030.",
+      "sources": [
+        47
+      ]
+    },
+    {
+      "id": "HND:rio-platano",
+      "title": "The Río Plátano off the danger list",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "The Río Plátano reserve left the list of world heritage in danger",
+      "aside": "It had been on that list longer than most of the cattle ranches had been in the forest.",
+      "earliest": 2040,
+      "latest": 2070,
+      "chance": 0.17,
+      "needs": [],
+      "stops": [
+        "war",
+        "warming3"
+      ],
+      "today": "The reserve has been listed as in danger since 2011. After 6,691 hectares were cut between 2023 and 2025, the government declared a 36-month emergency in November 2026.",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "id": "HND:soto-cano",
+      "title": "The Americans leave Soto Cano",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The last American helicopters left Soto Cano",
+      "aside": "The stay had been defined as temporary, and strictly speaking it was.",
+      "earliest": 2036,
+      "latest": 2070,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "A US joint task force is stationed at Soto Cano under a handshake agreement, since the constitution allows no permanent foreign presence. In November 2026 the head of the Pentagon visited the base.",
+      "sources": [
+        22,
+        1
+      ]
+    },
+    {
+      "id": "HND:gulf-pact",
+      "title": "One rule for the Gulf of Fonseca",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Honduras, El Salvador and Nicaragua signed a fishing pact for the Gulf of Fonseca",
+      "aside": "Conejo Island was dealt with in an annex, where all three governments could decline to read it.",
+      "earliest": 2036,
+      "latest": 2068,
+      "chance": 0.2,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "neighbourWar"
+      ],
+      "today": "The world court gave the gulf to three countries in common in 1992. El Salvador and Honduras still dispute Conejo Island, a rock with no civilians on it.",
+      "sources": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "HND:coffee-uphill",
+      "title": "Coffee climbs until there is no hill left",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Honduras exported less than half the coffee it had sold a generation before",
+      "aside": "The growers had moved the plants uphill twice; the third time there was only sky.",
+      "earliest": 2044,
+      "latest": 2076,
+      "chance": 0.3,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "About 120,000 smallholder families grow coffee, nearly all arabica, a highland variety. The crop is worth about 5% of GDP, and more than half of it goes to the European Union.",
+      "sources": [
+        69
+      ]
+    },
+    {
+      "id": "HND:home-again",
+      "title": "More people arrive than leave",
+      "kind": "society",
+      "tone": "good",
+      "headline": "More Hondurans came home than left, for the third year in a row",
+      "aside": "The airport had to open a second hall for people without a return ticket.",
+      "earliest": 2050,
+      "latest": 2080,
+      "chance": 0.28,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "slump",
+        "poor"
+      ],
+      "levels": [
+        {
+          "of": "arrivals",
+          "over": 0,
+          "running": 3,
+          "first": true
+        }
+      ],
+      "today": "About 1.8 million Hondurans live in the United States and sent home most of the 12.4 billion dollars received in eleven months of 2026, more than a quarter of the economy. The end of temporary protection, confirmed in August, exposes over 50,000 of them to deportation. More than 262,000 Hondurans have asked for asylum abroad.",
+      "sources": [
+        56,
+        43,
+        71
+      ]
+    },
+    {
+      "id": "HND:moskitia-council",
+      "title": "A council for La Moskitia",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "The Miskito, Tawahka and Pech towns of the east elected a council of their own",
+      "aside": "Its first resolution asked the capital for a road; its second asked it not to widen it.",
+      "earliest": 2048,
+      "latest": 2084,
+      "chance": 0.14,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The Miskito Kingdom never fell to Spain. Today traffickers and ranchers clear the forests of La Moskitia, and Miskito leaders meet to organise the defence of their land.",
+      "sources": [
+        8,
+        32
+      ]
+    },
+    {
+      "id": "HND:roatan-reef",
+      "title": "The reef off Roatán",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Dive schools on Roatán closed as the last large corals died",
+      "aside": "The photographs taken by visitors became the most complete record of what had been there.",
+      "earliest": 2052,
+      "latest": 2088,
+      "chance": 0.45,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "The Bay Islands stand on the second-longest barrier reef in the world, which suffers from bleaching and invasive lionfish. Satellite pictures show muddy river water from the mainland reaching the islands.",
+      "sources": [
+        23,
+        74,
+        51
+      ]
+    },
+    {
+      "id": "HND:copan-stairway",
+      "title": "The stairway of Copán, in the right order",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The stairway of Copán was read from the first step to the last",
+      "aside": "The text turned out to be about a dynasty that wished to reassure the public.",
+      "earliest": 2055,
+      "latest": 2090,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Hieroglyphic Stairway holds about 2,200 glyphs, the longest known Maya text. Its blocks were scrambled when the façade collapsed, and the order is still being worked out.",
+      "sources": [
+        20
+      ]
+    },
+    {
+      "id": "HND:second-mitch",
+      "title": "Another storm like Mitch",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "A hurricane stood over Honduras for four days and left the north, the south and the capital cut off from one another",
+      "aside": "Every bridge that failed had been listed in the same report.",
+      "earliest": 2046,
+      "latest": 2096,
+      "chance": 0.25,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Mitch destroyed about 70% of the crops and nearly all bridges and secondary roads in 1998. Eta and Iota struck within two weeks in 2020; Eta alone killed 74 people in Honduras and cost some 5 billion dollars.",
+      "sources": [
+        8,
+        72
+      ]
+    },
+    {
+      "id": "HND:garifuna-schools",
+      "title": "A language with more children than grandparents",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The census found more Garífuna speakers under twenty than over sixty",
+      "aside": "The linguists who had come to record the last speakers had to book a larger room.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.12,
+      "needs": [],
+      "stops": [
+        "war",
+        "autocracy"
+      ],
+      "today": "UNESCO proclaimed the language, dance and music of the Garífuna a masterpiece of humanity in 2001. Honduras has most of the speakers, and many now use Garífuna mainly as a language of heritage.",
+      "sources": [
+        19,
+        73
+      ]
+    },
+    {
+      "id": "HND:southern-maize",
+      "title": "The last maize of Choluteca",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "No maize was sown in Choluteca for the third year running",
+      "aside": "The seed was kept in Tegucigalpa, in a drawer with a label and a date.",
+      "earliest": 2066,
+      "latest": 2098,
+      "chance": 0.3,
+      "needs": [
+        "warming3"
+      ],
+      "stops": [],
+      "today": "In 2026 households surveyed in Choluteca lost 99.96% of their first maize harvest to drought, and 233 of 298 municipalities were under an alert.",
+      "sources": [
+        46,
+        50
+      ]
+    },
+    {
+      "id": "HND:ocean-to-ocean",
+      "title": "The train to the other ocean",
+      "kind": "infrastructure",
+      "tone": "good",
+      "headline": "A train left Puerto Cortés in the morning and reached the Pacific in the afternoon",
+      "aside": "The first contract had been signed in 1853, with some optimism about the schedule.",
+      "earliest": 2064,
+      "latest": 2100,
+      "chance": 0.1,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "poor",
+        "debt"
+      ],
+      "today": "Honduras borrowed in London and Paris in the 1860s for a railway between the oceans and got about a hundred kilometres of track. The first contract dates from June 1853.",
+      "sources": [
+        21
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2025 Honduran general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Honduran_general_election",
+      "date": "2026-10-27"
+    },
+    {
+      "title": "2026 in Honduras",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Honduras",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Nasry Asfura",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nasry_Asfura",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Liberty and Refoundation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Liberty_and_Refoundation",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "National Congress of Honduras",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/National_Congress_of_Honduras",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Politics of Honduras",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Politics_of_Honduras",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Liberal Party of Honduras",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Liberal_Party_of_Honduras",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Armed Forces of Honduras",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Armed_Forces_of_Honduras",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Honduras",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Honduras",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "2009 Honduran coup d’état",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2009_Honduran_coup_d%27%C3%A9tat",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "2017–2018 Honduran protests",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2017%E2%80%932018_Honduran_protests",
+      "date": "2026-08-08"
+    },
+    {
+      "title": "Crime in Honduras",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Crime_in_Honduras",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Próspera",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pr%C3%B3spera",
+      "date": "2026-11-22"
+    },
+    {
+      "title": "Gulf of Fonseca",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gulf_of_Fonseca",
+      "date": "2026-07-25"
+    },
+    {
+      "title": "Conejo Island",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Conejo_Island",
+      "date": "2026-07-23"
+    },
+    {
+      "title": "Bertha Cáceres",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bertha_C%C3%A1ceres",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Juan López (activist)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Juan_L%C3%B3pez_(activist)",
+      "date": "2026-05-23"
+    },
+    {
+      "title": "Honduras national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Honduras_national_football_team",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Honduras–Taiwan relations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Honduras%E2%80%93Taiwan_relations",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Garifuna language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Garifuna_language",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Copán",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cop%C3%A1n",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Rail transport in Honduras",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Honduras",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Soto Cano Air Base",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Soto_Cano_Air_Base",
+      "date": "2026-11-21"
+    },
+    {
+      "title": "Mesoamerican Barrier Reef System",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mesoamerican_Barrier_Reef_System",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "World Report 2026: Rights Trends in Honduras",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2026/country-chapters/honduras",
+      "date": "2026-01-12"
+    },
+    {
+      "title": "InSight Crime’s 2025 Homicide Round-Up",
+      "publisher": "InSight Crime",
+      "url": "https://insightcrime.org/news/insight-crime-2025-homicide-round-up/",
+      "date": "2026-03-11"
+    },
+    {
+      "title": "Terror Label Fails to Silence Honduras’s Devil’s Cartel",
+      "publisher": "InSight Crime",
+      "url": "https://insightcrime.org/news/terror-label-fails-to-silence-hondurass-devils-cartel/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Will President Nasry Asfura’s government be able to stem escalating violence in Honduras?",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/expert-comment/will-president-nasry-asfuras-government-be-able-stem-escalating-violence-honduras",
+      "date": "2026-11"
+    },
+    {
+      "title": "What does the return of Juan Orlando Hernández mean for Honduras?",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/expert-comment/what-does-return-juan-orlando-hernandez-mean-honduras",
+      "date": "2026-07"
+    },
+    {
+      "title": "Violence has gone down during Xiomara Castro’s term, but has security improved in Honduras?",
+      "publisher": "ACLED",
+      "url": "https://acleddata.com/report/violence-has-gone-down-during-xiomara-castros-term-has-security-improved-honduras",
+      "date": "2025-11"
+    },
+    {
+      "title": "The Garífuna’s Fight for Land on Honduras’ Cocaine Coast",
+      "publisher": "InSight Crime",
+      "url": "https://insightcrime.org/news/garifunas-fight-land-honduras-cocaine-coast/",
+      "date": "2026-10-02"
+    },
+    {
+      "title": "Inside the Camp at the Heart of Honduras’ Garífuna Land Struggle",
+      "publisher": "InSight Crime",
+      "url": "https://insightcrime.org/news/inside-the-camp-at-the-heart-of-honduras-garifuna-land-struggle/",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "The Moskitia: The Honduran Jungle Drowning in Cocaine",
+      "publisher": "InSight Crime",
+      "url": "https://insightcrime.org/investigations/moskitia-honduran-jungle-drowning-cocaine/",
+      "date": "2023-12-01"
+    },
+    {
+      "title": "On the Radar: US-Mexico Tensions, Massacres in Honduras, and Alleged Drug Boat Strikes",
+      "publisher": "InSight Crime",
+      "url": "https://insightcrime.org/news/on-the-radar-mexico-tensions-honduras-massacres-drug-boat-strikes/",
+      "date": "2026-05-28"
+    },
+    {
+      "title": "Juan Orlando Hernández termina de limpiar su expediente: un juez cierra sus causas en Honduras",
+      "publisher": "France 24",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20260902-juan-orlando-hern%C3%A1ndez-termina-de-limpiar-su-expediente-un-juez-cierra-sus-causas-en-honduras",
+      "date": "2026-09-02"
+    },
+    {
+      "title": "Honduras remueve al fiscal general en medio de tensiones tras cambio de poder",
+      "publisher": "France 24",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20260326-honduras-remueve-al-fiscal-general-en-medio-de-tensiones-tras-cambio-de-poder",
+      "date": "2026-03-26"
+    },
+    {
+      "title": "Honduras ordena intervención militar y policial tras ataques armados que dejaron una veintena de muertos",
+      "publisher": "France 24",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20260521-honduras-ordena-intervenci%C3%B3n-militar-y-policial-tras-ataques-armados-que-dejaron-al-menos-16-muertos",
+      "date": "2026-05-21"
+    },
+    {
+      "title": "EE. UU. alerta sobre posibles atentados contra infraestructura estratégica en el norte de Honduras",
+      "publisher": "France 24",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261031-ee-uu-alerta-sobre-posibles-atentados-contra-infraestructura-estrat%C3%A9gica-en-el-norte-de-honduras",
+      "date": "2026-10-31"
+    },
+    {
+      "title": "Asfura cumple un año de su elección, pero la inflación golpea a Honduras",
+      "publisher": "France 24",
+      "url": "https://www.france24.com/es/programas/econom%C3%ADa/20261130-economia-honduras-asfura-crecimiento-eleccion",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Ley protege a agroindustriales y profundiza conflicto en Bajo Aguán",
+      "publisher": "Contracorriente",
+      "url": "https://contracorriente.red/2026/06/10/ley-protege-a-agroindustriales-y-profundiza-conflicto-en-bajo-aguan/",
+      "date": "2026-06-10"
+    },
+    {
+      "title": "McGovern y Ramírez piden investigar masacre en Rigores",
+      "publisher": "Contracorriente",
+      "url": "https://contracorriente.red/2026/09/24/masacre-en-rigores-honduras-investigacion-internacional/",
+      "date": "2026-09-24"
+    },
+    {
+      "title": "Demócratas de EE. UU. buscan frenar ayuda a Asfura",
+      "publisher": "Contracorriente",
+      "url": "https://contracorriente.red/2026/07/02/asistencia-seguridad-honduras-asfura-eeuu/",
+      "date": "2026-07-02"
+    },
+    {
+      "title": "Tras recibir personería jurídica, cooperativas del Bajo Aguán enfrentan nueva ola de violencia criminal",
+      "publisher": "Contracorriente",
+      "url": "https://contracorriente.red/2026/01/24/tras-recibir-personeria-juridica-cooperativas-del-bajo-aguan-enfrentan-nueva-ola-de-violencia-criminal/",
+      "date": "2026-01-24"
+    },
+    {
+      "title": "Zambrano y su red internacional de ultraderecha en Honduras",
+      "publisher": "Contracorriente",
+      "url": "https://contracorriente.red/2026/11/11/tomas-zambrano-el-discipulo-de-la-ultraderecha-que-tienta-a-honduras/",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "Una elección bajo sospecha: Honduras se adentra en una crisis política con árbitros cuestionados",
+      "publisher": "Contracorriente",
+      "url": "https://contracorriente.red/2025/10/30/una-eleccion-bajo-sospecha-honduras-se-adentra-en-una-crisis-politica-con-arbitros-cuestionados/",
+      "date": "2025-10-31"
+    },
+    {
+      "title": "Gobierno extiende ocho licencias para minería metálica en Honduras",
+      "publisher": "Contracorriente",
+      "url": "https://contracorriente.red/2026/12/08/gobierno-extiende-ocho-licencias-para-mineria-metalica-en-honduras/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Lo que dejó la sequía en el pueblo lenca al occidente de Honduras",
+      "publisher": "Contracorriente",
+      "url": "https://contracorriente.red/2026/10/30/la-milpa-que-se-perdio-pueblo-lenca/",
+      "date": "2026-10-30"
+    },
+    {
+      "title": "Las juventudes que resisten ante el desplazamiento por cambio climático en el sur de Honduras",
+      "publisher": "Contracorriente",
+      "url": "https://contracorriente.red/2025/12/16/las-juventudes-que-resisten-ante-el-desplazamiento-por-cambio-climatico-en-el-sur-de-honduras/",
+      "date": "2025-12-17"
+    },
+    {
+      "title": "Pronunciamiento de la Alianza Campesina, Indígena, Garífuna y Popular de Honduras",
+      "publisher": "COPINH",
+      "url": "https://copinh.org/2026/10/pronunciamiento-alianza-campesina-indigena-garifuna-y-popular-de-honduras/",
+      "date": "2026-10"
+    },
+    {
+      "title": "Congreso cerrará 2026 sin atacar corrupción y nepotismo",
+      "publisher": "Criterio.hn",
+      "url": "https://criterio.hn/congreso-cerrara-2026-sin-discutir-reformas-clave-contra-la-corrupcion-y-el-nepotismo/",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Corredor Seco a la puertas de una hambruna",
+      "publisher": "Criterio.hn",
+      "url": "https://criterio.hn/corredor-seco-de-honduras-a-la-puertas-de-una-hambruna/",
+      "date": "2026-09-08"
+    },
+    {
+      "title": "Pescadores hondureños rechazan cantos de petróleo",
+      "publisher": "Criterio.hn",
+      "url": "https://criterio.hn/pescadores-del-caribe-hondureno-rechazan-los-cantos-de-sirena-del-petroleo/",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "La relación con China y los intereses nacionales",
+      "publisher": "Criterio.hn",
+      "url": "https://criterio.hn/la-relacion-con-china-y-los-intereses-nacionales/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Muertes y fosas comunes en cárceles salvadoreñas",
+      "publisher": "Criterio.hn",
+      "url": "https://criterio.hn/muertes-y-fosas-comunes-en-carceles-salvadorenas-mientras-honduras-adopta-medidas-similares/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Debate sobre segunda vuelta podría retomarse en enero de 2027",
+      "publisher": "La Prensa",
+      "url": "https://www.laprensa.hn/honduras/tomas-zambrano-anuncia-debate-segunda-vuelta-electoral-podria-retomarse-enero-2027-JB32998100",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Revelan dónde y cuándo comenzarán a construir la megacárcel en Honduras",
+      "publisher": "La Prensa",
+      "url": "https://www.laprensa.hn/honduras/revelan-donde-cuando-comenzaran-construir-megacarcel-seguridad-reos-HB32993136",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Honduras supera los 12,000 millones de dólares en remesas recibidas hasta noviembre",
+      "publisher": "La Prensa",
+      "url": "https://www.laprensa.hn/honduras/honduras-supera-12-000-millones-dolares-remesas-recibidas-noviembre-PA33000395",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Proponen destinar $ 300 millones de la Cuenta del Mileno a represas para “salvar” al Valle de Sula",
+      "publisher": "Hondudiario",
+      "url": "https://www.hondudiario.com/2026/12/22/proponen-destinar-300-millones-de-la-cuenta-del-mileno-a-represas-para-salvar-al-valle-de-sula/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Construcción de El Tablón desata violentas protestas, mientras Gobierno insiste en sus beneficios",
+      "publisher": "Hondudiario",
+      "url": "https://www.hondudiario.com/2025/07/21/construccion-de-el-tablon-desata-violentas-protestas-mientras-gobierno-insiste-en-sus-beneficios/",
+      "date": "2025-07-21"
+    },
+    {
+      "title": "La capital seguirá en crisis de agua en 2027 y prevén ampliar emergencia hasta junio",
+      "publisher": "Hondudiario",
+      "url": "https://www.hondudiario.com/2026/12/22/la-capital-seguira-en-crisis-de-agua-en-2027-y-preven-ampliar-emergencia-hasta-junio/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Congreso aprueba reformas electorales sin incluir la segunda vuelta presidencial",
+      "publisher": "Hondudiario",
+      "url": "https://www.hondudiario.com/2026/12/15/congreso-aprueba-reformas-electorales-sin-incluir-la-segunda-vuelta-presidencial/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Sin representación de Libre en órganos electorales no habrá apoyo a reformas, reitera diputado",
+      "publisher": "Hondudiario",
+      "url": "https://www.hondudiario.com/2026/12/15/sin-representacion-de-libre-en-organos-electorales-no-habra-apoyo-a-reformas-reitera-diputado/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Iroshka Elvir acusa a Contreras y Cálix de querer inhabilitar a Nasralla",
+      "publisher": "Hondudiario",
+      "url": "https://www.hondudiario.com/2026/12/15/iroshka-elvir-acusa-a-contreras-y-calix-de-querer-inhabilitar-a-nasralla/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Exjefe de las FFAA sigue “amedrentando” a la prensa pese a proceso en su contra",
+      "publisher": "Hondudiario",
+      "url": "https://www.hondudiario.com/2026/12/18/exjefe-de-las-ffaa-sigue-amedrentando-a-la-prensa-pese-a-proceso-en-su-contra/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Gobierno asegura que hoja de ruta de la Ley de Justicia Energética “va por buen camino”",
+      "publisher": "Hondudiario",
+      "url": "https://www.hondudiario.com/2026/12/09/gobierno-asegura-que-hoja-de-la-ruta-de-ley-de-justicia-energetica-va-por-buen-camino/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Renegociación “forzosa” de contratos de energía dejó demandas por L 30,000 millones",
+      "publisher": "Hondudiario",
+      "url": "https://www.hondudiario.com/2026/10/29/renegociacion-forzosa-de-contratos-de-energia-dejo-demandas-por-l-30000-millones/",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "Inflación 2026, la segunda más alta en los últimos 10 años en Honduras",
+      "publisher": "El Heraldo",
+      "url": "https://www.elheraldo.hn/economia/inflacion-2026-segunda-mas-alta-en-los-ultimos-10-anos-honduras-GM32943731",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Anabel Gallardo: invasiones de tierras y la tramitología frenan inversión en Honduras",
+      "publisher": "El Heraldo",
+      "url": "https://www.elheraldo.hn/economia/anabel-gallardo-invasiones-de-tierras-y-tramitologia-frenan-inversion-en-honduras-EN32953968",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Honduras declares environmental emergency in Río Plátano Biosphere Reserve",
+      "publisher": "Mongabay",
+      "url": "https://news.mongabay.com/short-article/2026/11/honduras-declares-environmental-emergency-in-rio-platano-biosphere-reserve/",
+      "date": "2026-11"
+    },
+    {
+      "title": "EU deforestation law risks leaving Honduran coffee farmers behind",
+      "publisher": "Mongabay",
+      "url": "https://news.mongabay.com/2026/05/eu-deforestation-law-risks-leaving-honduran-coffee-farmers-behind/",
+      "date": "2026-05-11"
+    },
+    {
+      "title": "Monseñor Lenihan pide emplear un plan de nación para el 2027 por el bien común",
+      "publisher": "Hondudiario",
+      "url": "https://www.hondudiario.com/2026/12/22/monsenor-lenihan-pide-emplear-un-plan-de-nacion-para-el-2027-por-el-bien-comun/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Más de 262,000 hondureños pidieron asilo en el extranjero",
+      "publisher": "La Prensa",
+      "url": "https://www.laprensa.hn/honduras/honduras-mas-262-000-hondurenos-pidieron-asilo-extranjero-violencia-otros-factores-GA33001272",
+      "date": "2026-12"
+    },
+    {
+      "title": "Hurricane Eta",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hurricane_Eta",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Garifuna",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Garifuna",
+      "date": "2026-11-21"
+    },
+    {
+      "title": "Turning the tables on lionfish: how Honduran divers are fighting back",
+      "publisher": "Mongabay",
+      "url": "https://news.mongabay.com/video/2026/08/turning-the-tables-on-lionfish-how-honduran-divers-are-fighting-back/",
+      "date": "2026-08"
+    },
+    {
+      "title": "Honduras overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/ext/en/country/honduras",
+      "date": "2026-10-06"
+    },
+    {
+      "title": "BTI 2026 country report: Honduras",
+      "publisher": "Bertelsmann Stiftung",
+      "url": "https://bti-project.org/en/reports/country-report/HND",
+      "date": "2026"
+    },
+    {
+      "title": "Freedom in the World 2026: Honduras",
+      "publisher": "Freedom House",
+      "url": "https://freedomhouse.org/country/honduras/freedom-world/2026",
+      "date": "2026"
+    },
+    {
+      "title": "Honduras Próspera Inc. and others v. Republic of Honduras, case ARB/23/2",
+      "publisher": "ICSID",
+      "url": "https://icsid.worldbank.org/cases/case-database/case-detail?CaseNo=ARB/23/2",
+      "date": null
+    },
+    {
+      "title": "CIADI condena a Honduras a pagar $387.2 millones a la familia Rosenthal",
+      "publisher": "Criterio.hn",
+      "url": "https://criterio.hn/ciadi-condena-a-honduras-a-pagar-387-2-millones-a-la-familia-rosenthal/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Gobierno de Nasry Asfura sepulta la posibilidad de instalar la CICIH",
+      "publisher": "Criterio.hn",
+      "url": "https://criterio.hn/gobierno-de-nasry-asfura-sepulta-la-posibilidad-de-instalar-la-cicih/",
+      "date": "2026-05-09"
+    },
+    {
+      "title": "Estrategia que sustituyó a la CICIH sigue sin despegar",
+      "publisher": "Criterio.hn",
+      "url": "https://criterio.hn/estrategia-que-sustituyo-a-la-cicih-sigue-sin-despegar/",
+      "date": "2026-07-14"
+    },
+    {
+      "title": "Honduras Próspera Inc. usó ante una corte federal de Estados Unidos un acuerdo con el gobierno de Honduras que ahora la ZEDE y el gobierno alegan inválido",
+      "publisher": "Contracorriente",
+      "url": "https://contracorriente.red/2026/12/01/honduras-prospera-inc-uso-ante-una-corte-federal-de-estados-unidos-un-acuerdo-con-el-gobierno-de-honduras-que-ahora-la-zede-y-el-gobierno-alegan-invalido/",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Remilitarización en Yoro pone en doble riesgo a mujeres y pueblos indígenas",
+      "publisher": "Contracorriente",
+      "url": "https://contracorriente.red/2026/12/02/militarizacion-yoro-mujeres-pueblos-indigenas/",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Congreso Nacional destituye a Morazán, Ochoa y otros dos funcionarios",
+      "publisher": "Tu Nota",
+      "url": "https://www.tunota.com/politica/congreso-nacional-destituye-a-cuatro-funcionarios-electotales-enjuiciados-2026-04-16",
+      "date": "2026-04-16"
+    },
+    {
+      "title": "ICJ sets 2027 hearing dates for Belize disputes with Guatemala, Honduras",
+      "publisher": "Caribbean National Weekly",
+      "url": "https://www.caribbeannationalweekly.com/posts/icj-sets-2027-hearing-dates-for-belize-disputes-with-guatemala-honduras",
+      "date": "2026-09-21"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Aguán: the file said that Congress “answered” the Rigores killings with the agro-industry law. The bill was tabled in February 2026, three months before them. Text, precedent and playbook corrected; two arrests of June added.",
+      "Added the divide over corruption and impunity, with the National Anti-Corruption Council and its allies: torch marches of 2015, the OAS mission of 2016 to 2020, the UN memorandum of 2022, the strategy that replaced a commission in 2026.",
+      "Added the award of 14 December 2026 that orders Honduras to pay 387.2 million dollars in the Rosenthal bank case.",
+      "Próspera: the government’s position added (an agreement signed and disowned in July 2026, a complaint for treason in September).",
+      "Added Belize as a rival: hearings on the Sapodilla Cayes open at the world court on 5 March 2027.",
+      "MS-13: the threat to Puerto Cortés is no longer laid at its door, since the source ties it to one suspect; the reward is for one of its fugitive leaders, not “its leader”.",
+      "Cohep: “a law made for its members” replaced by what the law says.",
+      "Liberal Party: its “leadership” does not stand accused of barring the candidate; two named figures do.",
+      "Added the dismissal of four electoral officials in April 2026; Libre’s playbook now says that its president handed over power while the party rejected the count.",
+      "State of emergency: described as over, after more than three years. Warrantless searches and the UN criticism of the penal laws added.",
+      "Police: “a leadership partly renewed” removed, since the source says that officers dismissed in the purge have returned to the top.",
+      "Yorito: the murdered councillor’s family and the San Juan eviction are now two precedents with their own sources; the wounded deputy is no longer called vice-president of Congress.",
+      "Army: “the longest civilian period of the century” replaced by civilian rule without a coup from 1982 to 2009.",
+      "North coast clans: “weakened by extraditions” replaced by the raids of 2025 and three men wanted for extradition.",
+      "Coffee: about 120,000 families, not 100,000. Maize: the loss is that of households surveyed in Choluteca, not of the whole south.",
+      "China: source replaced, and the campaign promise on Taiwan moved to the thread that cites it.",
+      "Chances lowered for the second round, La Acequia, the Próspera award, two winners, Taiwan, Cedeño, coffee, the Copán stairway, the great storm, Garífuna schools and southern maize; raised for a World Cup win, with ten tournaments of 48 teams to come. The dry oil well gave way to a thread on foreign prosecutors. Two flat asides rewritten."
+    ],
+    "unconfirmed": [
+      "Web searches ran out after one: nothing was found or excluded for December 2026 beyond the pages cited. No reply of a palm company to the accusations in the Aguán was found.",
+      "End of the state of emergency: a report of December 2026 dates it to early 2026, InSight Crime still called it ongoing in May. No decree was read.",
+      "Rigores: police first counted 19 dead, local media 20.",
+      "End of the OAS mission: two sources say 2020, another says that Congress voted in 2021.",
+      "Army: Wikipedia gives two sizes; the file keeps 14,950.",
+      "Weights, shares, tilt, playbooks and chances are judgements.",
+      "Links: all 86 addresses answer when opened five at a time. Criterio.hn limits robots (429), but its cited pages were read one by one. The checker’s own test opens them all at once and timed out on a busy connection."
+    ]
+  }
+}

@@ -1,8 +1,9 @@
 ---
 import AtlasPage from '../../layouts/AtlasPage.astro'
 import { published, chapterSlug, chapters } from '../../model/atlas-sections.ts'
+// Divides has pages of its own, one per country, in divides/.
 export function getStaticPaths() {
-  return published.filter(key => chapters[key][0] === 'societies').map(chapter => ({
+  return published.filter(key => chapters[key][0] === 'societies' && key !== 'divides').map(chapter => ({
     params: { topic: chapterSlug(chapter) }, props: { chapter }
   }))
 }

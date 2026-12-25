@@ -76,7 +76,7 @@ const missing = chain.nodes.filter((node) => node.missing.length > 0)
 const articles = new Set(chain.facts.map((fact) => fact.source.article)).size
 ---
 
-<Base title={meta.name} description={`${meta.line}: ${chain.facts.length} figures quoted from Wikipedia, ranked, and put to a decision model.`} active="domains">
+<Base title={`${meta.name} · Domains`} description={`${meta.line}: ${chain.facts.length} figures quoted from Wikipedia, ranked, and put to a decision model.`} active="domains">
   <MockBanner />
   <section class="pb-6 pt-2">
     <nav class="flex flex-wrap gap-1.5">

@@ -1,0 +1,21 @@
+/* Two small globes of one year, with an event and without it (src/components/century/pictures/Pair.tsx). */
+.pair { --with: #7b2d70; --without: #111; margin: 0; }
+.pair .names, .pair .globes { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.7rem, 3vw, 2rem); }
+.pair .names { margin-bottom: .4rem; text-align: center; line-height: 1.25; }
+.pair .names b { display: block; font-weight: 700; white-space: nowrap; }
+.pair .with { color: var(--with); }
+.pair .without { color: var(--without); }
+.pair .hinge-shapes { position: absolute; }
+.pair .hinge-globe { display: block; width: 100%; height: auto; overflow: visible; cursor: grab; touch-action: pan-y; user-select: none; }
+.pair .sea { fill: #fff; }
+.pair .net { fill: none; stroke: #ecece6; stroke-width: 1; }
+.pair .land { stroke: #fff; stroke-width: .8; }
+.pair .rim { fill: none; stroke-width: 4; }
+.pair .with .rim { stroke: var(--with); }
+.pair .without .rim { stroke: var(--without); }
+.pair .few { r: 6px; fill: #111; stroke: #fff; stroke-width: 2; }
+.pair .lost circle { fill: none; stroke: #fff; stroke-width: 3.4; vector-effect: non-scaling-stroke; }
+.pair .lost circle + circle { stroke: #111; stroke-width: 1.4; }
+.pair ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem 1rem; margin-top: .5rem; }
+.pair li { display: flex; align-items: center; gap: .4rem; }
+.pair li i { width: .75rem; height: .75rem; }

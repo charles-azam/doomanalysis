@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { atlasSections, type AtlasLocation, type AtlasSection } from '../model/atlas-navigation.ts'
-import type { SearchContext } from '../model/atlas-directory.ts'
+import type { NamedPlace, SearchContext } from '../model/atlas-directory.ts'
 import { AtlasFinder } from './AtlasFinder.tsx'
 import '../styles/atlas-navigation.css'
 
@@ -10,6 +10,8 @@ type MenuProps = SearchContext &
   AtlasLocation & {
     active: AtlasSection
     choose?: (next: string) => void
+    /** The countries to choose from, where only some have a page. */
+    choices?: NamedPlace[]
     chapters?: Link[]
     children?: ReactNode
     actions?: ReactNode
@@ -21,6 +23,7 @@ export function AtlasMenu({
   id,
   countries,
   choose,
+  choices,
   chapters = [],
   children,
   actions,
@@ -28,6 +31,8 @@ export function AtlasMenu({
 }: MenuProps) {
   const sections = atlasSections({ id, ...location })
   const title = sections.find((s) => s.key === active)!.title
+  const listed = choices ?? countries
+  const selected = choices && !choices.some((c) => c.id === id) ? '' : id
   const picker = section === 'trade' ? 'Trading country' : section === 'world' ? 'Selected country' : 'Country'
   return (
     <>
@@ -50,13 +55,13 @@ export function AtlasMenu({
           {choose && (
             <label>
               <span>Country</span>
-              <select aria-label={picker} disabled={!id} value={id} onChange={(e) => choose(e.target.value)}>
-                {!id && (
+              <select aria-label={picker} disabled={!choices && !id} value={selected} onChange={(e) => choose(e.target.value)}>
+                {!selected && (
                   <option value="" disabled>
                     Choose a country
                   </option>
                 )}
-                {countries.map((c) => (
+                {listed.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
                   </option>

@@ -1,0 +1,1998 @@
+{
+  "iso3": "GNB",
+  "name": "Guinea-Bissau",
+  "asOf": "2026-12-23",
+  "summary": "Guinea-Bissau should have had an elected president by now, twice. In November 2025 the army stopped the count a day before the result was due, and armed men destroyed most of the tally sheets. The generals promised one year of transition. As the year ran out they moved the vote to November 2028, for lack of money, and because the constitution they had rewritten meanwhile calls for a new census and a new electoral map. The parties may meet again but not march, and the leader of the main opposition party spent the first half of the year in detention or under house arrest. The quarrel that worries Bissau most is inside the barracks, where the High Command has been disarming the men of the president it removed, who says that he will fly home next year. Around all this goes the ordinary life of the country: a nut that pays for almost everything, wages that come late, rice fields won from the sea by hand, and a national football team at the top of its group.",
+  "government": {
+    "system": "Military transition: a High Command rules through a transitional president, a prime minister and an appointed National Transitional Council. A constitution approved by referendum in August 2026 gives the next president control of the government, cuts parliament from 102 to 65 seats and asks candidates for five years of residence in the country. It is not yet applied.",
+    "since": 2025,
+    "lastElection": 2025,
+    "nextElection": 2028,
+    "everyYears": 5,
+    "rules": "GNB:high-command"
+  },
+  "blocs": [
+    {
+      "actor": "GNB:paigc",
+      "share": 0.5294,
+      "year": 2023,
+      "source": 9
+    },
+    {
+      "actor": "GNB:madem",
+      "share": 0.2843,
+      "year": 2023,
+      "source": 9
+    },
+    {
+      "actor": "GNB:prs",
+      "share": 0.1176,
+      "year": 2023,
+      "source": 9
+    }
+  ],
+  "actors": [
+    {
+      "id": "GNB:high-command",
+      "name": "High Military Command for the Restoration of National Security and Public Order",
+      "short": "High Command",
+      "kind": "institution",
+      "base": "The generals who took power in November 2025; it says that it acts for the whole nation and against politicians tied to drug money",
+      "aim": "Rebuild the state under a stronger presidency, and decide when the country votes",
+      "status": "Rules through a transitional president, General Horta Inta-a, a government led by Ilídio Vieira Té and a National Transitional Council headed by the army chief. It won its referendum in August 2026 and put off the elections of December to 26 November 2028. A rule that kept the president and prime minister from standing was removed on 30 November.",
+      "since": 2025,
+      "weight": 10,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "GNB:farp",
+      "name": "Revolutionary Armed Forces of the People",
+      "short": "Armed forces",
+      "kind": "army",
+      "base": "The state; a force born in 1964 as the armed wing of the independence party",
+      "aim": "Keep its unity, its pay and its place as the arbiter of politics",
+      "status": "About 4,000 people by an estimate of 2022. Its chief of staff, General Tomás Djassi, also presides over the transitional council. It held a combat exercise near the capital in December 2026.",
+      "since": 1964,
+      "weight": 9,
+      "arms": 3,
+      "size": {
+        "value": 4000,
+        "unit": "personnel",
+        "year": 2022,
+        "source": 5
+      },
+      "sources": [
+        5,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "GNB:guard",
+      "name": "Presidential Guard and officers promoted under the ousted president",
+      "short": "Presidential Guard",
+      "kind": "army",
+      "base": "The unit that protects the palace, and officers who rose with the president removed in 2025",
+      "aim": "Keep their posts and weapons, and for some of them the return of their patron",
+      "status": "Unrest was reported in the guard in late September 2026. Since October many of its men have been disarmed and moved, and most officers close to the former president have lost their posts.",
+      "since": null,
+      "weight": 4,
+      "arms": 2,
+      "size": null,
+      "sources": [
+        7,
+        8,
+        2
+      ]
+    },
+    {
+      "id": "GNB:paigc",
+      "name": "African Party for the Independence of Guinea and Cape Verde",
+      "short": "PAIGC",
+      "kind": "party",
+      "base": "The party of the liberation war, with branches in every region; it leads the coalition PAI–Terra Ranka",
+      "aim": "An early and inclusive vote, the freedom of its leader and the return of its headquarters",
+      "status": "Won 54 of 102 seats with its allies in 2023, and was kept out of both votes of 2025 by the Supreme Court. Its headquarters has since been declared state property. In July 2026 a military court let its leader go to Portugal for medical care, with charges over an alleged coup plot still open. Its congress is set for March 2027.",
+      "since": 1956,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 54,
+        "unit": "seats in the National People’s Assembly, with its allies",
+        "year": 2023,
+        "source": 9
+      },
+      "sources": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "GNB:api",
+      "name": "API – Cabaz Garandi coalition",
+      "short": "API coalition",
+      "kind": "party",
+      "base": "Voters of the opposition’s candidate of 2025, who stood with the support of the PAIGC, and part of the PRS",
+      "aim": "Publication of the result of 2025, which it says it won, and a dialogue that includes it",
+      "status": "Tallies obtained by a Portuguese newspaper put its candidate about 10,000 votes ahead; no official result exists. He spent two months in the Nigerian embassy and refused a place in the transitional government.",
+      "since": null,
+      "weight": 6,
+      "arms": 0,
+      "size": {
+        "value": 278846,
+        "unit": "votes for president in unofficial tallies, 49.4%",
+        "year": 2025,
+        "source": 10
+      },
+      "sources": [
+        14,
+        15,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "GNB:prs",
+      "name": "Party for Social Renewal",
+      "short": "PRS",
+      "kind": "party",
+      "base": "Founded in 1992 by a former member of the PAIGC who became president in 2000; long the second party of the country",
+      "aim": "A share in an inclusive government, and a congress that settles who leads it",
+      "status": "Two leaderships claim the party. The opposition’s candidate of 2025 was elected its president in 2024; the one that speaks from its headquarters supports the delay to 2028. The youth of two wings agreed in October 2026 to work for a joint congress.",
+      "since": 1992,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 12,
+        "unit": "seats in the National People’s Assembly",
+        "year": 2023,
+        "source": 9
+      },
+      "sources": [
+        17,
+        16,
+        18,
+        19,
+        9
+      ]
+    },
+    {
+      "id": "GNB:madem",
+      "name": "Movement for Democratic Alternation, Group of 15",
+      "short": "Madem-G15",
+      "kind": "party",
+      "base": "Politicians who left the PAIGC in 2018, and voters who made them the second force of the last assembly",
+      "aim": "Return to government through dialogue with every camp",
+      "status": "Split into wings. The coordinator of one of them, a former prime minister, came home in late November 2026 after a year away. Weeks earlier armed and hooded men had entered the house of a deputy leader, according to the party.",
+      "since": 2018,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 29,
+        "unit": "seats in the National People’s Assembly",
+        "year": 2023,
+        "source": 9
+      },
+      "sources": [
+        20,
+        21,
+        22,
+        9
+      ]
+    },
+    {
+      "id": "GNB:nokumpu",
+      "name": "Republican Platform Nô Kumpu Guiné",
+      "short": "Nô Kumpu Guiné",
+      "kind": "party",
+      "base": "The electoral platform behind the president removed in 2025: wings of Madem-G15 and of the PRS, with five smaller parties",
+      "aim": "The return of the ousted president, and an early election in which he can stand",
+      "status": "The ousted president lives in Morocco and was barred from returning in October 2026. In November he asked his supporters to reorganise, and in December he said that he would take a commercial flight to Bissau in 2027. He denies having staged the coup against himself.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 268516,
+        "unit": "votes for president in unofficial tallies, 47.6%",
+        "year": 2025,
+        "source": 10
+      },
+      "sources": [
+        10,
+        7,
+        23,
+        24
+      ]
+    },
+    {
+      "id": "GNB:frente",
+      "name": "Frente Popular and allied youth movements",
+      "short": "Frente Popular",
+      "kind": "movement",
+      "base": "Civic groups, students and young workers, mostly in Bissau; Firkidja di Pubis and Po di Terra are the best known beside it",
+      "aim": "Respect for the vote of 2025, and an end to military rule",
+      "status": "Said in November 2026, after the election was moved, that it was weighing a national stoppage. An activist of Po di Terra was found killed outside Bissau at the end of March, and police used tear gas on the march after his funeral.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        25,
+        26,
+        27,
+        28,
+        0
+      ]
+    },
+    {
+      "id": "GNB:lgdh",
+      "name": "Guinean Human Rights League",
+      "short": "Human Rights League",
+      "kind": "community organisation",
+      "base": "Lawyers, volunteers and victims’ families, across parties",
+      "aim": "Investigations that end in court, and safety for witnesses, journalists and women",
+      "status": "Says it has credible reports that the inquiry into the killing of an activist is being hindered. In December 2026 it knew of nobody held illegally for political reasons, unlike a year earlier. It also follows violence against women and trafficking.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        29,
+        30,
+        4
+      ]
+    },
+    {
+      "id": "GNB:unions",
+      "name": "Unions and associations of hospital and school workers",
+      "short": "Public workers’ unions",
+      "kind": "union or business",
+      "base": "Staff of the national hospital, contract workers, and school cleaners and guards who are paid months late or not at all",
+      "aim": "Arrears paid, and wages that arrive every month",
+      "status": "Staff of the Simão Mendes hospital held weekly vigils in November 2026 over eleven months of unpaid allowances. School cleaners and guards stopped work in every region the same week.",
+      "since": null,
+      "weight": 3,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        31,
+        32
+      ]
+    },
+    {
+      "id": "GNB:faiths",
+      "name": "Diocese of Bissau, National Islamic Council and evangelical churches",
+      "short": "Religious leaders",
+      "kind": "religious body",
+      "base": "Catholic, Muslim and evangelical congregations; a little under half of the population is Muslim, and many people join either faith to older beliefs",
+      "aim": "Peace between the camps, and good relations between the faiths",
+      "status": "Their leaders were guests at the palace in December 2026. The bishop asked for harmony and justice, and the head of the Islamic council for concrete work on peace.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        33,
+        34
+      ]
+    },
+    {
+      "id": "GNB:networks",
+      "name": "Cocaine networks and their protectors in the state",
+      "short": "Cocaine networks",
+      "kind": "criminal group",
+      "base": "Local traders, often with a second, European nationality, partners in Latin America and Europe, and protectors among officers, officials, judges and police",
+      "aim": "Pass cocaine through islands, airstrips and the airport without a trial",
+      "status": "The Organized Crime Index of 2025 rates the part played by people inside the state at 8.5 out of 10, and finds almost no extortion and no mafia-style group. In September 2024, 2.63 tonnes were seized from a private aeroplane at the airport of Bissau.",
+      "since": null,
+      "weight": 7,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        35,
+        5
+      ]
+    },
+    {
+      "id": "GNB:pj",
+      "name": "Judicial Police",
+      "short": "Judicial Police",
+      "kind": "institution",
+      "base": "The investigators of the state, with a small unit against drugs",
+      "aim": "Arrests that lead to convictions",
+      "status": "Arrested a man with a hundred capsules of cocaine at the airport in November 2026. In October it seized vaccines at the research project where a disputed trial on newborns had been planned.",
+      "since": null,
+      "weight": 3,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        36,
+        37
+      ]
+    },
+    {
+      "id": "GNB:mfdc",
+      "name": "Movement of Democratic Forces of Casamance, factions on the border",
+      "short": "MFDC",
+      "kind": "armed group",
+      "base": "Separatist fighters from southern Senegal, some of whom have had bases on this side of the border",
+      "aim": "A settlement for Casamance, and safety for their villages in the meantime",
+      "status": "One faction signed peace agreements in 2022 and 2025 after mediation by Bissau. In October 2026 Senegalese forces closed the headquarters of the political wing near Ziguinchor and detained 28 people.",
+      "since": 1982,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        38,
+        39
+      ]
+    },
+    {
+      "id": "GNB:ecowas",
+      "name": "ECOWAS mediation and Stabilisation Support Mission",
+      "short": "ECOWAS",
+      "kind": "foreign force",
+      "base": "The regional bloc, which suspended the country in 2025 and named Senegal as mediator",
+      "aim": "A shorter transition that the parties also accept",
+      "status": "Calls the delay to 2028 too long. Its mission met the generals on 21 December 2026 and left election experts in Bissau until January. Its force of about 600 came in 2022, and units helped to guard the vote of 2025.",
+      "since": 2012,
+      "weight": 5,
+      "arms": 2,
+      "size": {
+        "value": 600,
+        "unit": "soldiers",
+        "year": 2022,
+        "source": 40
+      },
+      "sources": [
+        41,
+        42,
+        40,
+        10,
+        0
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "GNB:barracks",
+      "title": "Inside the barracks: the High Command and the ousted president’s men",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "High Military Command and the general staff",
+          "actors": [
+            "GNB:high-command",
+            "GNB:farp"
+          ]
+        },
+        {
+          "name": "Camp of the president removed in 2025",
+          "actors": [
+            "GNB:nokumpu",
+            "GNB:guard"
+          ]
+        }
+      ],
+      "about": "The generals who took power were promoted by the president they removed, and their opponents said that they were keeping his chair warm. In the autumn of 2026 the two sides parted. The High Command refused to let him land, dismissed his ministers and advisers, and disarmed part of the presidential guard. Behind this lies an older story: since 1974 power has usually changed hands in the barracks, through quarrels about rank, money from trafficking and the weight of different communities in the officer corps.",
+      "regions": [
+        "Bissau",
+        "Oio"
+      ],
+      "since": 2026,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1980,
+          "what": "The prime minister, an officer of the liberation army, overthrew the first president without bloodshed",
+          "source": 5
+        },
+        {
+          "year": 1998,
+          "what": "Soldiers led by a dismissed chief of staff rose against the president; eleven months of war killed at least 655 people and displaced about 350,000",
+          "source": 43
+        },
+        {
+          "year": 1999,
+          "what": "The president refused to let his guard be disarmed; the rebel troops surrounded the palace and he was overthrown",
+          "source": 43
+        },
+        {
+          "year": 2009,
+          "what": "The head of the joint chiefs of staff died in an explosion, and the president was killed the next day by a group of soldiers, according to first reports",
+          "source": 34
+        },
+        {
+          "year": 2022,
+          "what": "Armed men attacked the government palace on the day of a cabinet meeting; eleven people died",
+          "source": 40
+        },
+        {
+          "year": 2023,
+          "what": "National guardsmen took two detained officials from the police by force and clashed with troops of the presidency; the officers were jailed for almost three years",
+          "source": 44
+        }
+      ],
+      "triggers": [
+        "The former president lands in Bissau or is arrested on arrival",
+        "A change of army chief or a purge of a whole unit",
+        "Pay that does not reach the barracks",
+        "A large seizure of drugs that names an officer",
+        "The transitional president decides to stand for election"
+      ],
+      "restraints": [
+        "The memory of the war of 1998",
+        "A small army in which most officers know one another",
+        "A regional force and a regional mediator already in Bissau",
+        "Mutinies here have mostly ended within a day"
+      ],
+      "settlement": "An agreed retirement for the officers of both networks, a guard placed under the general staff, and a written rule on whether and how the former president may come home.",
+      "rupture": "Two parts of the garrison follow different commanders, one of them brings in the former president, and the shooting around the airport and the palace lasts longer than a night.",
+      "share": 0.46,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.5,
+            "bargain": 0.35,
+            "split": 0.15
+          },
+          "high": {
+            "repress": 0.55,
+            "fight": 0.22,
+            "split": 0.13,
+            "bargain": 0.1
+          },
+          "because": "In October 2026 it disarmed, moved and dismissed the other side rather than fight it, and in November a military court freed officers held since 2023."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.35,
+            "split": 0.2
+          },
+          "high": {
+            "fight": 0.33,
+            "arm": 0.2,
+            "split": 0.22,
+            "campaign": 0.15,
+            "bargain": 0.1
+          },
+          "because": "The former president asks his supporters to organise and says he chose not to use force; officers of earlier networks did use it in 1998, 2022 and 2023."
+        }
+      ],
+      "sources": [
+        2,
+        8,
+        7,
+        24,
+        45,
+        5,
+        44,
+        43
+      ]
+    },
+    {
+      "id": "GNB:transition",
+      "title": "The generals’ calendar against the parties that say they won",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "High Military Command and the wing of the PRS that accepts its calendar",
+          "actors": [
+            "GNB:high-command",
+            "GNB:prs"
+          ]
+        },
+        {
+          "name": "PAI–Terra Ranka, API and the civic movements",
+          "actors": [
+            "GNB:paigc",
+            "GNB:api",
+            "GNB:frente"
+          ]
+        }
+      ],
+      "about": "The vote of 23 November 2025 has no official result. The electoral commission says that armed men took its computers and destroyed the tally sheets of every region but Bissau. The generals then rewrote the constitution, passed it in a referendum that the opposition boycotted, and postponed the election until 2028 on the ground that money was short and that the new rules need a new census and a new map. Those rules also ask candidates for five years of residence, which could shut out politicians who have lived abroad. The opposition asks for the old result or an early vote. Rallies have been banned since the coup; meetings indoors have been allowed since 24 November 2026. In December 2026 the prime minister met the parties and an ECOWAS mission pressed for a shorter calendar; no new date has followed yet.",
+      "regions": [
+        "Bissau",
+        "Oio",
+        "Cacheu",
+        "Bafatá"
+      ],
+      "since": 2023,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Government of Nigeria",
+          "iso3": "NGA",
+          "side": 1,
+          "how": "Sheltered the opposition’s candidate in its embassy from the coup until the end of January 2026",
+          "source": 0
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2012,
+          "what": "Soldiers stopped a presidential election about two weeks before its second round; the next vote came two years later",
+          "source": 47
+        },
+        {
+          "year": 2020,
+          "what": "The declared winner of a disputed election was sworn in at a hotel, without the approval of parliament or the Supreme Court",
+          "source": 10
+        },
+        {
+          "year": 2023,
+          "what": "The president dissolved an assembly led by the opposition six months after its election",
+          "source": 9
+        },
+        {
+          "year": 2025,
+          "what": "The army seized power on the eve of the results, and armed men destroyed the tally sheets",
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "what": "Police used tear gas and batons on hundreds of marchers after the funeral of a murdered activist",
+          "source": 27
+        }
+      ],
+      "triggers": [
+        "A second postponement of the vote",
+        "The leader of the PAIGC comes home and is detained again",
+        "A member of the transitional government announces that he will stand",
+        "The regional experts leave without an agreed date",
+        "The investigation into the activist’s death names officials"
+      ],
+      "restraints": [
+        "Both opposition coalitions say the soldiers are not their enemies",
+        "Mediation by Senegal, with experts at work in Bissau",
+        "Part of the political class prefers posts to protest",
+        "Religious leaders who are heard by every camp"
+      ],
+      "settlement": "A date before 2028 agreed with the parties, a government in which they sit, a renewed electoral commission and Supreme Court, and no candidate from the transition.",
+      "rupture": "A stoppage in Bissau is answered with gunfire, the coalitions name their own president, and part of the garrison declares for the result of 2025.",
+      "share": 0.34,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "repress": 0.4,
+            "bargain": 0.38,
+            "campaign": 0.22
+          },
+          "high": {
+            "repress": 0.68,
+            "bargain": 0.18,
+            "arm": 0.08,
+            "fight": 0.06
+          },
+          "because": "It has jailed and released the same opponents, banned rallies while allowing meetings, and called a referendum on its own text."
+        },
+        {
+          "side": 1,
+          "low": {
+            "campaign": 0.45,
+            "bargain": 0.4,
+            "protest": 0.1,
+            "split": 0.05
+          },
+          "high": {
+            "protest": 0.48,
+            "campaign": 0.24,
+            "bargain": 0.15,
+            "split": 0.13
+          },
+          "because": "Its parties have answered each shock with statements, boycotts, court cases and offers of dialogue; the youth movements march and call stoppages."
+        }
+      ],
+      "sources": [
+        0,
+        10,
+        4,
+        1,
+        45,
+        14,
+        48,
+        15,
+        41,
+        75
+      ]
+    },
+    {
+      "id": "GNB:cocaine",
+      "title": "Cocaine and the officials who protect it",
+      "kind": "criminal",
+      "sides": [
+        {
+          "name": "Trafficking networks and their protectors",
+          "actors": [
+            "GNB:networks"
+          ]
+        },
+        {
+          "name": "Judicial Police and the courts that try",
+          "actors": [
+            "GNB:pj"
+          ]
+        }
+      ],
+      "about": "Since about 2005 cocaine from Latin America has crossed the islands and the airport on its way to Europe. The trade rarely shoots in the street. It works by buying: first officers, now also politicians, judges and police, according to the Global Organized Crime Index. The generals of 2025 said that they had acted against a plot involving a well-known drug lord, whom they have not named. The best-known case of recent years ended in an acquittal.",
+      "regions": [
+        "Bissau",
+        "Bijagós islands",
+        "Biombo"
+      ],
+      "since": 2005,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2013,
+          "what": "A former navy chief, behind a failed coup in 2008, was captured at sea off Cape Verde and taken to New York for trial on cocaine charges",
+          "source": 74
+        },
+        {
+          "year": 2022,
+          "what": "The Supreme Court acquitted two men accused of running a prominent trafficking organisation",
+          "source": 35
+        },
+        {
+          "year": 2024,
+          "what": "Police seized 2.63 tonnes of cocaine from a private aeroplane at the airport of Bissau",
+          "source": 35
+        }
+      ],
+      "triggers": [
+        "A seizure that leads to a general or a minister",
+        "A network that loses its protector in a purge",
+        "An extradition request for an officer"
+      ],
+      "restraints": [
+        "The trade profits from quiet",
+        "Joint work with Senegalese investigators, which led to an arrest in 2024",
+        "No mafia-style groups, and almost no extortion"
+      ],
+      "settlement": "A court for organised crime with judges who are protected and paid, open asset declarations for officers, and coast guards on the islands.",
+      "rupture": "Two networks back two rival commanders, and the quarrel over a cargo becomes a quarrel over the presidency.",
+      "share": 0.09,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.78,
+            "arm": 0.12,
+            "split": 0.1
+          },
+          "high": {
+            "bargain": 0.42,
+            "arm": 0.28,
+            "fight": 0.18,
+            "split": 0.12
+          },
+          "because": "Traffickers here have bought protection rather than fought for territory; its protectors have long been found in the army."
+        },
+        {
+          "side": 1,
+          "low": {
+            "repress": 0.5,
+            "campaign": 0.3,
+            "bargain": 0.2
+          },
+          "high": {
+            "repress": 0.62,
+            "bargain": 0.23,
+            "campaign": 0.15
+          },
+          "because": "It makes regular arrests at the airport and an occasional large seizure, and then sees cases stall in the courts."
+        }
+      ],
+      "sources": [
+        35,
+        5,
+        36,
+        34,
+        0,
+        74
+      ]
+    },
+    {
+      "id": "GNB:border",
+      "title": "The Casamance border",
+      "kind": "regional",
+      "sides": [
+        {
+          "name": "Bissau’s armed forces, working with Senegal",
+          "actors": [
+            "GNB:farp"
+          ]
+        },
+        {
+          "name": "MFDC factions without a final peace",
+          "actors": [
+            "GNB:mfdc"
+          ]
+        }
+      ],
+      "about": "The longest quarrel on this border is Senegalese, but a dispute over arms sold to the rebels of Casamance opened the war of 1998 in Bissau. Governments in Bissau later chose to help Dakar, and two agreements with one faction were reached with their mediation. The president who had mediated them was removed by the coup of 2025. What stops traffic at the crossing of Mpack today is mostly a quarrel between transport associations, or a difficulty with the immigration desks.",
+      "regions": [
+        "Cacheu",
+        "Oio",
+        "São Domingos"
+      ],
+      "since": 1982,
+      "rung": 1,
+      "trend": "easing",
+      "backers": [
+        {
+          "who": "Government of Senegal",
+          "iso3": "SEN",
+          "side": 0,
+          "how": "Its army holds the northern side of the border and closed the political headquarters of the movement in October 2026",
+          "source": 39
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1998,
+          "what": "A seizure of weapons meant for the separatists led to the dismissal of the chief of staff, and to war",
+          "source": 43
+        },
+        {
+          "year": 2022,
+          "what": "One faction signed a peace agreement with Senegal after mediation by the president in Bissau",
+          "source": 38
+        },
+        {
+          "year": 2025,
+          "what": "A further agreement with the same faction followed talks hosted by Guinea-Bissau",
+          "source": 38
+        }
+      ],
+      "triggers": [
+        "Arms leaving the depots during a crisis in Bissau",
+        "A Senegalese operation that pushes fighters south",
+        "A quarrel between Bissau and Dakar over the transition"
+      ],
+      "restraints": [
+        "Family, trade and language on both sides of the line",
+        "An interest in quiet that Bissau and Dakar share",
+        "A movement split and worn down"
+      ],
+      "settlement": "Weapons handed in on both sides of the line, fighters registered as citizens or residents, and a crossing that stays open.",
+      "rupture": "A faction in Bissau trades weapons for the support of fighters from the border, as in 1998.",
+      "share": 0.06,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.42,
+            "repress": 0.33,
+            "settle": 0.25
+          },
+          "high": {
+            "repress": 0.5,
+            "bargain": 0.3,
+            "fight": 0.2
+          },
+          "because": "Its army helped Senegal to overrun rebel camps in 2021 and its presidency mediated in 2022 and 2025; in the 1990s officers were accused of arming the rebels."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.45,
+            "split": 0.3,
+            "campaign": 0.15,
+            "settle": 0.1
+          },
+          "high": {
+            "arm": 0.28,
+            "split": 0.28,
+            "fight": 0.22,
+            "bargain": 0.22
+          },
+          "because": "One faction has signed twice while others stayed out, and in 1998 fighters joined a war in Bissau."
+        }
+      ],
+      "sources": [
+        38,
+        43,
+        39,
+        49
+      ]
+    },
+    {
+      "id": "GNB:wages",
+      "title": "The state and the people it pays late",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "Government and Treasury",
+          "actors": [
+            "GNB:high-command"
+          ]
+        },
+        {
+          "name": "Hospital and school workers",
+          "actors": [
+            "GNB:unions"
+          ]
+        }
+      ],
+      "about": "Taxes bring in 9.1% of the economy and public debt has reached 76.9%, so the state pays when it can. Hospital staff count eleven months of missing allowances. The people who clean and guard the schools say that they have not been paid since January 2026; many of the women among them are widows, according to their association. Governments promise, pay a part, and are replaced.",
+      "regions": [
+        "Bissau",
+        "Bafatá",
+        "Gabú",
+        "Quinara",
+        "Tombali"
+      ],
+      "since": null,
+      "rung": 2,
+      "trend": "steady",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1959,
+          "what": "Portuguese soldiers fired on striking dockworkers at the Pidjiguiti quay and killed about fifty; the independence party then chose armed struggle",
+          "source": 50
+        },
+        {
+          "year": 2026,
+          "what": "School cleaners and guards stopped work in every region, and hospital staff began weekly vigils",
+          "source": 32
+        }
+      ],
+      "triggers": [
+        "A year of low cashew prices",
+        "Donors who withhold budget support",
+        "A patient’s death blamed on missing oxygen",
+        "A dismissal of strike leaders"
+      ],
+      "restraints": [
+        "Unions divided by profession",
+        "A government that usually pays part of what it owes",
+        "Families that live from farming as well as wages"
+      ],
+      "settlement": "One published payroll, arrears paid on a calendar, and a larger share of customs revenue reaching the Treasury.",
+      "rupture": "Unpaid soldiers join unpaid nurses, and a strike becomes the pretext for another change of power.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.7,
+            "settle": 0.15,
+            "repress": 0.15
+          },
+          "high": {
+            "bargain": 0.47,
+            "repress": 0.43,
+            "settle": 0.1
+          },
+          "because": "In November 2026 it promised hospital staff three months out of eleven; marches remain banned."
+        },
+        {
+          "side": 1,
+          "low": {
+            "protest": 0.5,
+            "bargain": 0.35,
+            "campaign": 0.15
+          },
+          "high": {
+            "protest": 0.74,
+            "bargain": 0.2,
+            "campaign": 0.06
+          },
+          "because": "Hospital staff chose weekly vigils and school workers a national stoppage, and both kept talking to the ministries."
+        }
+      ],
+      "sources": [
+        31,
+        32,
+        51
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "CPV",
+      "about": "Bissau’s transitional council froze political relations in July 2026, after Praia asked for the release of the leader of the PAIGC and offered to mediate. The two countries once shared a liberation party, and the council’s statement went back to grievances of 1973 to 1980. No force is involved.",
+      "rung": 1,
+      "trend": "steady",
+      "source": 46
+    },
+    {
+      "iso3": "SEN",
+      "about": "Senegal mediates for the regional bloc and finds the delay to 2028 too long. Troops were sent from Dakar to save a president in 1998. Today the friction is over the crossing to Ziguinchor, which transport associations and border services close now and then.",
+      "rung": 0,
+      "trend": "steady",
+      "source": 49
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.85,
+    "coup": 1.5,
+    "autocracy": 1.2,
+    "growth": 0.95,
+    "because": "By one count nine coups or attempts since 1974, the last in November 2025, and the group in power is now disarming part of the palace guard: few comparable states are more exposed to another. The violence has mostly stayed among soldiers and lasted hours; the exception was the war of 1998, so civil war is put a little below the peers. The vote has been moved by two years, rallies are banned and the ban on the leaders’ own candidacy has been lifted, which weighs on democracy. Growth near 5% rests on one nut, with a debt of 76.9% of output."
+  },
+  "economy": {
+    "engines": [
+      "Cashew nuts, sold mostly raw",
+      "Farming, fishing and forestry, about 41% of output and three in five jobs (World Bank, 2025)",
+      "Fishing licences and fish",
+      "Aid, about 9% of national income, and cheap loans for roads and power lines",
+      "Money sent home by emigrants, about a tenth of output"
+    ],
+    "weakSpots": [
+      "One crop decides the income of most villages and of the Treasury",
+      "Taxes bring in 9.1% of output, and public debt has reached 76.9%",
+      "More than half of the rice eaten may be imported, by one estimate",
+      "Electricity is bought from one neighbour through one line",
+      "Sardinella stocks thinned by years of factory fishing"
+    ]
+  },
+  "threads": [
+    {
+      "id": "GNB:praia-thaw",
+      "title": "Bissau and Praia speak again",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Guinea-Bissau and Cape Verde ended the freeze in their relations",
+      "aside": "Nobody had ever said what the freeze consisted of, so the list of measures to be lifted was signed blank.",
+      "earliest": 2027,
+      "latest": 2034,
+      "chance": 0.75,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The transitional council froze political relations with Cape Verde in July 2026, after Praia asked for the release of an opposition leader. It did not say what the freeze involves. The two countries fought for independence under one party.",
+      "sources": [
+        52,
+        46,
+        50
+      ]
+    },
+    {
+      "id": "GNB:not-yet",
+      "title": "The election is postponed again",
+      "kind": "politics",
+      "tone": "bad",
+      "headline": "The High Command in Bissau postponed the general election a second time",
+      "aside": "The decree cited a lack of money, of materials and of time, although the last of these had been expected to accumulate.",
+      "earliest": 2028,
+      "latest": 2031,
+      "chance": 0.38,
+      "needs": [
+        "autocracy"
+      ],
+      "stops": [
+        "democracy"
+      ],
+      "today": "Elections due on 6 December 2026 were moved to 26 November 2028 for lack of technical, material and financial means. The previous president had also postponed a vote over money and logistics, in 2024.",
+      "sources": [
+        1,
+        45,
+        53
+      ]
+    },
+    {
+      "id": "GNB:handover",
+      "title": "The generals hand over",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "An elected president took office in Bissau and the High Military Command was dissolved",
+      "aside": "The transition had been announced for one year, a unit that its authors were later asked to define.",
+      "earliest": 2028,
+      "latest": 2035,
+      "chance": 0.45,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The officers who seized power in November 2025 promised a transition of twelve months. It now runs to November 2028, and ECOWAS is asking for less.",
+      "sources": [
+        1,
+        41
+      ]
+    },
+    {
+      "id": "GNB:knockout",
+      "title": "The Djurtus go through",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Guinea-Bissau reached the knock-out round of the Africa Cup of Nations for the first time",
+      "aside": "The federation, long said to be in debt to its referees, praised them warmly for the penalty.",
+      "earliest": 2027,
+      "latest": 2046,
+      "chance": 0.55,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "Africa Cup of Nations",
+      "today": "The team played in four tournaments between 2017 and 2023 and left each one at the group stage. In November 2026 it led its qualifying group for 2027, ahead of Nigeria.",
+      "sources": [
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "GNB:mayors",
+      "title": "The first mayors",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Bissau-Guineans elected their mayors for the first time",
+      "aside": "Local elections had been promised for so long that several of the candidates were the children of candidates.",
+      "earliest": 2028,
+      "latest": 2044,
+      "chance": 0.5,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The country has never held municipal elections. The transitional president named them in November 2026 among the reasons for needing more time.",
+      "sources": [
+        53,
+        57
+      ]
+    },
+    {
+      "id": "GNB:activist-verdict",
+      "title": "A verdict after the march",
+      "kind": "society",
+      "tone": "good",
+      "headline": "A court in Bissau convicted the men who had killed a young activist under military rule",
+      "aside": "The Human Rights League had published a report on the case every December, and that year it published the judgment.",
+      "earliest": 2028,
+      "latest": 2052,
+      "chance": 0.3,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "A 35-year-old activist was found dead outside Bissau at the end of March 2026. Rights groups say that the inquiry is being hindered and have promised a public review of it each year.",
+      "sources": [
+        27,
+        29
+      ]
+    },
+    {
+      "id": "GNB:casamance-rifles",
+      "title": "The last rifles at the border",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "The last fighters of Casamance handed in their weapons at the border of Guinea-Bissau",
+      "aside": "A customs officer asked for the papers of the rifles, which had crossed that line many times without any.",
+      "earliest": 2028,
+      "latest": 2052,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "neighbourWar"
+      ],
+      "once": "peace in Casamance",
+      "quits": [
+        "GNB:mfdc",
+        "SEN:sadio",
+        "SEN:badiatte",
+        "GMB:mfdc-north"
+      ],
+      "today": "One faction of the separatist movement signed agreements in 2022 and 2025 after mediation by Bissau. Others have not. Arms sold to the rebels helped to start the war of 1998.",
+      "sources": [
+        38,
+        43,
+        39
+      ]
+    },
+    {
+      "id": "GNB:tallies",
+      "title": "The missing tally sheets",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Guinea-Bissau published the results of the election that its army had interrupted",
+      "aside": "The totals differed by a few votes from those printed at the time by a Portuguese newspaper, and a commission was formed to look for the few.",
+      "earliest": 2030,
+      "latest": 2062,
+      "chance": 0.2,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The commission could not announce the vote of November 2025 because armed men had destroyed most tally sheets. Unofficial figures gave the opposition’s candidate about 10,000 votes more than the president.",
+      "sources": [
+        10,
+        0,
+        15
+      ]
+    },
+    {
+      "id": "GNB:saltinho",
+      "title": "Power from Saltinho",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "The Saltinho dam sent its first electricity to Bissau",
+      "aside": "A minister had said that it would be a reality within a few years, and the engineers confirmed that a few was the number.",
+      "earliest": 2032,
+      "latest": 2058,
+      "chance": 0.33,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "debt"
+      ],
+      "today": "The minister of natural resources said in October 2026 that the prime minister had approved the dam. The power sold in Bissau today comes from Guinea, by way of a regional line.",
+      "sources": [
+        58,
+        59
+      ]
+    },
+    {
+      "id": "GNB:eco",
+      "title": "The last CFA francs",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Guinea-Bissau gave up the CFA franc and paid its civil servants in ecos",
+      "aside": "The hospital staff said that they would have accepted their arrears in either.",
+      "earliest": 2030,
+      "latest": 2060,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The regional bloc announced in December 2026 that it would speed up a single currency, the eco, under an agenda for 2027 to 2030. Hospital staff were then owed eleven months of allowances in CFA francs.",
+      "sources": [
+        42,
+        31
+      ]
+    },
+    {
+      "id": "GNB:shelled",
+      "title": "The cashew is shelled at home",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Guinea-Bissau shelled more than half of its cashew crop at home",
+      "aside": "For two generations the nuts had been better travelled than the farmers who grew them.",
+      "earliest": 2033,
+      "latest": 2064,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "warming3"
+      ],
+      "today": "Cashew is the main export and most of it leaves the country raw. In December 2026 the government presented thirty projects worth about 400 million dollars, half of the money for processing.",
+      "sources": [
+        60,
+        61
+      ]
+    },
+    {
+      "id": "GNB:sardinella",
+      "title": "The sardinella return",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Shoals of sardinella returned to the coast of Guinea-Bissau",
+      "aside": "Fishermen filled their boats in two days, as their fathers had, and asked the scientists not to print the position.",
+      "earliest": 2034,
+      "latest": 2060,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "warming3"
+      ],
+      "today": "Stocks of sardinella have fallen sharply while factory ships made fishmeal off the coast, the first of them from 2019. The transitional government banned the industry in January 2026.",
+      "sources": [
+        62,
+        63
+      ]
+    },
+    {
+      "id": "GNB:kriol",
+      "title": "School in Kriol",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Schools across Guinea-Bissau began to teach children to read in Kriol",
+      "aside": "One priest had kept such classes going on the islands for decades; the ministry began with a pilot phase.",
+      "earliest": 2035,
+      "latest": 2066,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Nine in ten people speak Kriol, but schools teach in Portuguese, which about a third speak and very few learn at home. A programme in both languages in the Bijagós islands, begun in 1986, ended in 2022 when the priest who coordinated it retired.",
+      "sources": [
+        34,
+        73
+      ]
+    },
+    {
+      "id": "GNB:hepatitis",
+      "title": "A generation without hepatitis B",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Hepatitis B almost disappeared among the children of Guinea-Bissau",
+      "aside": "The vaccine had existed since the 1980s; the refrigerators, and the roads to bring them, had taken longer.",
+      "earliest": 2038,
+      "latest": 2070,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "About one person in five lives with hepatitis B. The country plans to vaccinate every baby at birth from 2028. An American-funded trial that would have delayed the vaccine for some newborns was halted in 2026, after the World Health Organization had called it unethical.",
+      "sources": [
+        37
+      ]
+    },
+    {
+      "id": "GNB:slalom",
+      "title": "A finish in the snow",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "A skier for Guinea-Bissau finished a race at the Winter Olympics for the first time",
+      "aside": "Under local training conditions the committee’s report gave an average temperature of twenty-six degrees.",
+      "earliest": 2030,
+      "latest": 2082,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "warming3"
+      ],
+      "cycle": "Winter Olympics",
+      "today": "The country made its first appearance at the Winter Games in February 2026. Its only competitor, whose father had come to look into the cashew business, did not finish the men’s slalom.",
+      "sources": [
+        64,
+        34
+      ]
+    },
+    {
+      "id": "GNB:party-hundred",
+      "title": "The hundredth birthday of the PAIGC",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "The PAIGC celebrated its hundredth birthday with two congresses on the same day",
+      "aside": "Both halls hung the slogan Unity and Struggle, and each accused the other of having kept only the second half.",
+      "earliest": 2056,
+      "latest": 2056,
+      "chance": 0.25,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The party of independence was founded in September 1956 and plans a congress for its seventy years in March 2027. In 2018 fifteen of its members left to found a rival party.",
+      "sources": [
+        50,
+        12,
+        20
+      ]
+    },
+    {
+      "id": "GNB:bolama",
+      "title": "A roof for Bolama",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "The governor’s palace at Bolama reopened as a museum",
+      "aside": "The bats, who had run the building since the administration left in 1941, were given notice and declined it.",
+      "earliest": 2042,
+      "latest": 2080,
+      "chance": 0.3,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "warming3"
+      ],
+      "today": "Bolama was the first capital of Portuguese Guinea, until 1941. Its palace is a ruin and thousands of fruit bats live in its empty houses. Scrap dealers broke up its statue of President Grant in 2007.",
+      "sources": [
+        65
+      ]
+    },
+    {
+      "id": "GNB:two-terms",
+      "title": "Two terms, and home",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "A president of Guinea-Bissau completed two terms and went home",
+      "aside": "The archives had no form for the occasion and used the one for a coup, with most of the lines crossed out.",
+      "earliest": 2039,
+      "latest": 2086,
+      "chance": 0.35,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "The constitution in force before the reform of 2026 set a limit of two terms, and no president ever reached it. The first to complete a single term of five years did so in 2019.",
+      "sources": [
+        66,
+        34
+      ]
+    },
+    {
+      "id": "GNB:centenary",
+      "title": "A hundred years of independence",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Guinea-Bissau marked a hundred years of independence under an elected president",
+      "aside": "The list of former heads of state to be honoured ran to two pages, with an annex for the transitional ones.",
+      "earliest": 2073,
+      "latest": 2073,
+      "chance": 0.6,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "Independence was declared in 1973 and recognised in 1974. Since then the country has had nine coups or attempted coups, by one count, and is governed by its generals.",
+      "sources": [
+        66,
+        0
+      ]
+    },
+    {
+      "id": "GNB:madam-president",
+      "title": "Longer than three days",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Guinea-Bissau elected a woman as president for the first time",
+      "aside": "On her fourth morning in office she set a national record.",
+      "earliest": 2042,
+      "latest": 2094,
+      "chance": 0.45,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "coup"
+      ],
+      "today": "In May 1984 the president of the assembly, a woman, was acting head of state for three days, the first in Africa. No woman has held the office in the country since.",
+      "sources": [
+        67,
+        66
+      ]
+    },
+    {
+      "id": "GNB:own-rice",
+      "title": "Rice enough",
+      "kind": "economy",
+      "tone": "good",
+      "headline": "Guinea-Bissau grew all the rice that it ate",
+      "aside": "The harvest was confirmed by both of the official statistics, which had not agreed since 2023.",
+      "earliest": 2050,
+      "latest": 2094,
+      "chance": 0.25,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "warming3"
+      ],
+      "today": "In 2023–24 the country grew about 136,000 tonnes of rice and ate 318,000, by one estimate. Another agency put the same harvest far higher.",
+      "sources": [
+        68
+      ]
+    },
+    {
+      "id": "GNB:cocaine-leaves",
+      "title": "The planes stop coming",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Guinea-Bissau dropped off the map of the cocaine trade",
+      "aside": "Investigators credited better courts and a radar; the traffickers mentioned the cost of doing business.",
+      "earliest": 2052,
+      "latest": 2096,
+      "chance": 0.25,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The Organized Crime Index gave the country’s cocaine market 8.5 out of 10 in 2025. Police found 2.63 tonnes on one private aeroplane in 2024.",
+      "sources": [
+        35
+      ]
+    },
+    {
+      "id": "GNB:salt-fields",
+      "title": "The dikes give way",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The sea took back most of the rice fields that Guinea-Bissau had won from the mangroves",
+      "aside": "The dikes had been rebuilt by hand every dry season for centuries, and no ministry had ever counted the days.",
+      "earliest": 2055,
+      "latest": 2097,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Mangrove rice grows behind dikes of mud that need constant repair. Rising seas and shorter rains are already making many fields too salty, and young people are leaving them.",
+      "sources": [
+        69,
+        70
+      ]
+    },
+    {
+      "id": "GNB:poilao",
+      "title": "The beach at Poilão",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "High tides washed away the nests on Poilão, the great turtle island of West Africa",
+      "aside": "The wardens had practised with buckets since 2019, and that year they moved every egg they could carry.",
+      "earliest": 2066,
+      "latest": 2100,
+      "chance": 0.35,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "About one in twenty of the world’s green turtles nests on this island of 43 hectares. Its beaches are still mostly safe from the tide, but eggs moved to a neighbouring island in 2019 were lost to a flood.",
+      "sources": [
+        71,
+        72
+      ]
+    },
+    {
+      "id": "GNB:low-islands",
+      "title": "The lowest islands empty",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last families left the lowest inhabited islands of the Bijagós",
+      "aside": "The register of inhabited islands, which had said twenty for most of a century, was corrected in the same handwriting.",
+      "earliest": 2072,
+      "latest": 2100,
+      "chance": 0.25,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "About twenty of the 88 islands and islets are inhabited all year. The archipelago is the old delta of two rivers, and its coast entered the World Heritage list in 2025.",
+      "sources": [
+        73,
+        72
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2025 Guinea-Bissau coup d’état",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Guinea-Bissau_coup_d%27%C3%A9tat",
+      "date": "2026-10-14"
+    },
+    {
+      "title": "Guinea-Bissau military leaders delay presidential election until 2028",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/26/guinea-bissau-presidential-election-delayed-by-two-years",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Guinea-Bissau Needs More Than Elections to Break Its Cycle of Instability",
+      "publisher": "ISS Today, on allAfrica",
+      "url": "https://allafrica.com/stories/202612110321.html",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Presidente do CNT diz que transição exige clareza e disciplina institucional",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60206",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "2026 Guinea-Bissau constitutional referendum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Guinea-Bissau_constitutional_referendum",
+      "date": "2026-09-25"
+    },
+    {
+      "title": "Revolutionary Armed Forces of the People (Guinea-Bissau)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Revolutionary_Armed_Forces_of_the_People_(Guinea-Bissau)",
+      "date": null
+    },
+    {
+      "title": "Estado-maior anuncia simulações de combate em Cumeré e apela à calma da população",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60502",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Guinea-Bissau junta blocks Embaló’s planned return, citing security concerns",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2026/10/02/guinea-bissau-junta-blocks-embalos-planned-return-citing-security-concerns/",
+      "date": "2026-10-02"
+    },
+    {
+      "title": "Guinea-Bissau junta sacks senior officer close to ousted president Embaló",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2026/10/15/guinea-bissau-junta-head-fires-officer-close-to-former-president-embalo/",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "2023 Guinea-Bissau parliamentary election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2023_Guinea-Bissau_legislative_election",
+      "date": null
+    },
+    {
+      "title": "2025 Guinea-Bissau general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2025_Guinea-Bissau_general_election",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Guinea-Bissau junta releases opposition leader after court orders medical treatment",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2026/07/24/guinea-bissau-junta-releases-opposition-leader-for-medical-care/",
+      "date": "2026-07-24"
+    },
+    {
+      "title": "Comité Central do PAIGC fixa congresso para março de 2027",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60417",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "PAIGC prepara regresso das atividades e insiste na recuperação da sede principal",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60120",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Coligações PAI-TR e API-CG contestam prolongamento da transição e exigem diálogo político",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60162",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Fernando Dias reclama publicação dos resultados eleitorais e diz ter vencido votação",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60116",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Fernando Dias da Costa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fernando_Dias_da_Costa",
+      "date": null
+    },
+    {
+      "title": "PRS pede transparência e inclusão durante período de transição",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60251",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "Jovens das duas alas do PRS acordam congresso conjunto e inclusivo",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=59648",
+      "date": "2026-10-24"
+    },
+    {
+      "title": "Party for Social Renewal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Party_for_Social_Renewal",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Madem G15",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Madem_G15",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "“Viemos para trabalhar e encontrar soluções”, diz Braima Camará no regresso ao país",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60170",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Soares Sambú alvo de alegada invasão domiciliária em Bissau",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=59897",
+      "date": "2026-11-10"
+    },
+    {
+      "title": "Sissoco Embaló convoca apoiantes para retomar atividades políticas",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=59853",
+      "date": "2026-11-07"
+    },
+    {
+      "title": "“Ninguém me pode prender na Guiné-Bissau. Só a justiça me pode prender”, afirma Umaro Sissoco Embaló",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60341",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Movimento contesta extensão da transição e ameaça convocar paralisação",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60173",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Firkidja di Pubis defende resistência cívica contra prolongamento da transição",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60272",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Protests erupt in Guinea-Bissau after activist’s killing",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2026/04/03/protests-erupt-in-guinea-bissau-after-activists-killing/",
+      "date": "2026-04-03"
+    },
+    {
+      "title": "Horta Inta-A Na Man",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Horta_Inta-A_Na_Man",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "LGDH e associação de vítimas denunciam alegados entraves à investigação da morte de Vigário Balanta",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60414",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Situação dos direitos humanos continua a exigir respostas urgentes, diz LGDH",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60383",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Trabalhadores do Hospital Simão Mendes mantêm vigílias por subsídios e horas extras em atraso",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60151",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Auxiliares de serviços gerais paralisam atividades nas escolas públicas",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60105",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Presidente de Transição defende reconciliação nacional e apela à oração pela paz",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60535",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Guinea-Bissau",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Guinea-Bissau",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Guinea-Bissau, Global Organized Crime Index 2025",
+      "publisher": "Global Initiative Against Transnational Organized Crime",
+      "url": "https://ocindex.net/country/guinea-bissau",
+      "date": "2025"
+    },
+    {
+      "title": "Suspeito de tráfico internacional de droga detido no Aeroporto Osvaldo Vieira",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=59805",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "Why Guinea-Bissau halted a controversial hepatitis vaccine trial for babies",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/11/5/why-guinea-bissau-halted-a-controversial-hepatitis-vaccine-trial-for-babies",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "Casamance conflict",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Casamance_conflict",
+      "date": null
+    },
+    {
+      "title": "Exército senegalês desmantela sede do MFDC e detém cerca de 30 pessoas em Ziguinchor",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=59680",
+      "date": "2026-10-28"
+    },
+    {
+      "title": "2022 Guinea-Bissau coup attempt",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2022_Guinea-Bissau_coup_attempt",
+      "date": null
+    },
+    {
+      "title": "Missão da CEDEAO apela ao diálogo inclusivo para definir novo calendário eleitoral",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60543",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "70.ª Cimeira da CEDEAO: moeda Eco, combate ao terrorismo e crises políticas entre as prioridades para 2027",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60427",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Guinea-Bissau Civil War",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Guinea-Bissau_Civil_War",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Tribunal Militar ordena libertação de Victor Tchongo e outros oficiais da Guarda Nacional",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=59920",
+      "date": "2026-11-10"
+    },
+    {
+      "title": "Guinea-Bissau’s Military Regime Has Delayed Democracy Again - It’s an Old Tactic",
+      "publisher": "The Conversation, on allAfrica",
+      "url": "https://allafrica.com/stories/202612160067.html",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Guiné-Bissau: Conselho de transição “congela” relações com Cabo Verde",
+      "publisher": "Expresso das Ilhas",
+      "url": "https://expressodasilhas.cv/pais/2026/07/15/guine-bissau-conselho-de-transicao-congela-relacoes-com-cabo-verde/103655",
+      "date": "2026-07-15"
+    },
+    {
+      "title": "2012 Guinea-Bissau coup d’état",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2012_Guinea-Bissau_coup_d%27%C3%A9tat",
+      "date": "2026-08-19"
+    },
+    {
+      "title": "Militares levantam parcialmente restrições na Guiné-Bissau",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=59828",
+      "date": "2026-11-06"
+    },
+    {
+      "title": "Ziguinchor: académicos discutem desafios na gestão das fronteiras entre Senegal, Guiné-Bissau e Gâmbia",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60189",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "African Party for the Independence of Guinea and Cape Verde",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/African_Party_for_the_Independence_of_Guinea_and_Cape_Verde",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Primeiro-ministro destaca crescimento económico, mas admite desafios orçamentais",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=59757",
+      "date": "2026-11-03"
+    },
+    {
+      "title": "Tensions as Guinea-Bissau freezes ties with Cape Verde over claims of interference",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2026/07/17/tensions-as-guinea-bissau-freezes-ties-with-cape-verde-over-claims-of-interference/",
+      "date": "2026-07-17"
+    },
+    {
+      "title": "Guinea-Bissau’s military government defends postponement of elections",
+      "publisher": "Africanews",
+      "url": "https://www.africanews.com/2026/11/27/guinea-bissaus-military-government-defends-postponement-of-elections/",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Guinea-Bissau national football team",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Guinea-Bissau_national_football_team",
+      "date": null
+    },
+    {
+      "title": "CAN 2027: Técnico de Madagáscar reconhece mérito dos Djurtus após derrota em Bissau",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60055",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Futebol guineense: Adilé Sebastião critica dívidas, atrasos nas competições e interferências nos clubes",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60506",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "CEDEAO manifesta preocupação com a prorrogação da transição e defende calendário consensual",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60183",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Ministro destaca avanços da OMVG e anuncia barragem de Saltinho",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=59632",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "Governo responde à ACOBES e esclarece papel da OMVG no setor energético",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=59824",
+      "date": "2026-11-06"
+    },
+    {
+      "title": "Presidente de Transição defende mudança do modelo de exportação de caju",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60359",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Mesa Redonda do Caju procura captar 238 mil milhões de FCFA para investimentos",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60329",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Report links fishmeal production to decline in key species for Guinea-Bissau communities",
+      "publisher": "Mongabay",
+      "url": "https://news.mongabay.com/short-article/2026/09/report-links-fishmeal-production-to-decline-in-key-species-for-guinea-bissau-communities/",
+      "date": "2026-09-15"
+    },
+    {
+      "title": "Guinea-Bissau’s transitional government bans fish meal production",
+      "publisher": "Mongabay",
+      "url": "https://news.mongabay.com/2026/03/guinea-bissaus-transitional-government-bans-fish-meal-production/",
+      "date": "2026-03-02"
+    },
+    {
+      "title": "Guinea-Bissau at the 2026 Winter Olympics",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Guinea-Bissau_at_the_2026_Winter_Olympics",
+      "date": null
+    },
+    {
+      "title": "Bolama (town)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bolama_(town)",
+      "date": null
+    },
+    {
+      "title": "List of presidents of Guinea-Bissau",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_Guinea-Bissau",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Carmen Pereira",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Carmen_Pereira",
+      "date": null
+    },
+    {
+      "title": "Opinião: Uma proposta da Microeconomia: Substituição de importações, começando a partir do arroz, da mandioca e da batata-doce",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60098",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "In Guinea-Bissau, saving rice fields helps sustain vital habitat for migratory birds",
+      "publisher": "Mongabay",
+      "url": "https://news.mongabay.com/2026/12/in-guinea-bissau-saving-rice-fields-helps-sustain-vital-habitat-for-migratory-birds/",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "How a holistic approach aims to heal mangroves in Guinea-Bissau",
+      "publisher": "Mongabay",
+      "url": "https://news.mongabay.com/2024/11/how-a-holistic-approach-aims-to-heal-mangroves-in-guinea-bissau/",
+      "date": "2024-11-27"
+    },
+    {
+      "title": "Guinea-Bissau turtle hatchery addresses unusual problem of too many eggs",
+      "publisher": "Mongabay",
+      "url": "https://news.mongabay.com/2022/01/guinea-bissau-turtle-hatchery-addresses-unusual-problem-of-too-many-eggs/",
+      "date": "2022-01-12"
+    },
+    {
+      "title": "UE pede reforço da proteção ambiental em Poilão para salvar tartarugas marinhas",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=59801",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "Bijagós Islands",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bissagos_Islands",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "José Américo Bubo Na Tchuto",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Am%C3%A9rico_Bubo_Na_Tchuto",
+      "date": null
+    },
+    {
+      "title": "Ilídio Vieira Té apela à reconciliação nacional e critica personalização do poder",
+      "publisher": "O Democrata",
+      "url": "https://www.odemocratagb.com/?p=60554",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "World Development Indicators for Guinea-Bissau: agriculture, forestry and fishing, value added (% of GDP)",
+      "publisher": "World Bank",
+      "url": "https://api.worldbank.org/v2/country/GNB/indicator/NV.AGR.TOTL.ZS?format=json",
+      "date": "2025"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Nô Kumpu Guiné was described as the ousted president’s supporters “in politics and in business”; it is the seven-party platform of 2025 that includes wings of Madem-G15 and the PRS.",
+      "The arrest and flight of a navy chief was dated 2010; the failed coup was in 2008. Replaced by his capture at sea in 2013, with a new source.",
+      "Farming was given as 32% of output and half of all jobs; the World Bank has 41% and 61% for 2025. Added the shares of aid and remittances.",
+      "Removed an unsourced claim that grants from abroad would shrink in 2026.",
+      "Removed Cape Verde as a backer of the opposition: it offered to mediate, and calling it a party to the quarrel is the High Command’s charge.",
+      "Added the rule of five years’ residence for presidential candidates, which the file had missed.",
+      "Added the reasons given for the delay (money, census, electoral map), and the talks of 21 December 2026.",
+      "PAIGC: kept out of both votes of 2025, not only the presidential one; its headquarters was declared state property.",
+      "Added the precedent of 1999, when the disarming of the presidential guard led to the fall of a president.",
+      "Kriol: a bilingual school programme ran in the Bijagós from 1986 to 2022, so the headline no longer calls it a beginning for the country’s children.",
+      "Hepatitis B: added the plan to vaccinate at birth from 2028.",
+      "Poilão: the headline claimed the largest nesting beach in Africa, which the sources do not say; the egg transfers began in 2019.",
+      "Human Rights League, religious leaders, cocaine index and PRS wing: wording brought back to what the sources say.",
+      "Border: removed an unsupported remark on lost friendships and lowered the chance of fighting.",
+      "Lowered the chances of the threads on Casamance, the PAIGC centenary, the eco, the football knock-out round and the end of the cocaine trade.",
+      "Filled in the dates of 23 sources."
+    ],
+    "unconfirmed": [
+      "Whether the leader of the PAIGC has come back since his 90 days of medical leave, granted in July 2026: no report found.",
+      "The vote of 2025 rests on tallies published by one Portuguese newspaper and repeated by Wikipedia; there is no official result.",
+      "Whether the constitution approved in 2026 keeps the limit of two terms.",
+      "Africanews (sources 7, 8, 11, 27, 52, 53) sometimes refuses robots (answer 406); all six pages were read, two of them in a browser. The other 71 addresses answered when opened a few at a time, but the checker’s --links run, which opens all at once, kept timing out on a slow network.",
+      "Web search was hardly available during this check: news of 2026 was checked on the cited pages, on Wikipedia’s pages for 2026 and 2028, and on the front page of O Democrata of 22 December."
+    ]
+  }
+}

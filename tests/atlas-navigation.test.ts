@@ -30,6 +30,8 @@ test('the selected country, location, comparison and year travel only to compati
     planet: '/planet/?country=FRA&lat=45&lon=2&year=2022',
     societies: '/societies/?country=FRA&lat=45&lon=2&partner=CHN&year=2022',
   })
+  assert.equal(links({ id: 'FRA', year: 1960 }).world, '/world/?country=FRA&year=1960')
+  assert.equal(links({ id: 'FRA', year: 1959 }).world, '/world/?country=FRA')
   const future = links({ id: 'DEU', year: 2026, compare: 'DEU' })
   assert.equal(future.economy, '/economy/?country=DEU')
   assert.equal(future.world, '/world/?country=DEU')

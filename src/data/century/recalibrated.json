@@ -1,0 +1,374 @@
+{
+ "runs": 400,
+ "taught": [
+  {
+   "kind": "conflict",
+   "on": 1990,
+   "by": [
+    1980
+   ],
+   "countries": 117,
+   "came": 36,
+   "learned": {
+    "level": -0.254,
+    "slope": 0.617
+   },
+   "plain": {
+    "expected": 55.6,
+    "brier": 0.1678,
+    "log": 0.5189
+   },
+   "corrected": {
+    "expected": 50.3,
+    "brier": 0.1613,
+    "log": 0.4981
+   },
+   "low": {
+    "countries": 18,
+    "came": 0,
+    "plain": 0.091,
+    "corrected": 0.149
+   }
+  },
+  {
+   "kind": "war",
+   "on": 1990,
+   "by": [
+    1980
+   ],
+   "countries": 140,
+   "came": 23,
+   "learned": {
+    "level": 0.387,
+    "slope": 1.304
+   },
+   "plain": {
+    "expected": 44.6,
+    "brier": 0.1467,
+    "log": 0.4399
+   },
+   "corrected": {
+    "expected": 48.9,
+    "brier": 0.1716,
+    "log": 0.5149
+   },
+   "low": {
+    "countries": 57,
+    "came": 2,
+    "plain": 0.064,
+    "corrected": 0.046
+   }
+  },
+  {
+   "kind": "conflict",
+   "on": 1995,
+   "by": [
+    1980,
+    1985
+   ],
+   "countries": 142,
+   "came": 43,
+   "learned": {
+    "level": 0.001,
+    "slope": 0.764
+   },
+   "plain": {
+    "expected": 61,
+    "brier": 0.1473,
+    "log": 0.4508
+   },
+   "corrected": {
+    "expected": 62.4,
+    "brier": 0.1511,
+    "log": 0.4655
+   },
+   "low": {
+    "countries": 29,
+    "came": 0,
+    "plain": 0.071,
+    "corrected": 0.117
+   }
+  },
+  {
+   "kind": "war",
+   "on": 1995,
+   "by": [
+    1980,
+    1985
+   ],
+   "countries": 163,
+   "came": 27,
+   "learned": {
+    "level": -0.132,
+    "slope": 1.009
+   },
+   "plain": {
+    "expected": 41.8,
+    "brier": 0.0984,
+    "log": 0.3118
+   },
+   "corrected": {
+    "expected": 39.2,
+    "brier": 0.0939,
+    "log": 0.3003
+   },
+   "low": {
+    "countries": 85,
+    "came": 2,
+    "plain": 0.054,
+    "corrected": 0.047
+   }
+  },
+  {
+   "kind": "conflict",
+   "on": 2000,
+   "by": [
+    1980,
+    1985,
+    1990
+   ],
+   "countries": 145,
+   "came": 33,
+   "learned": {
+    "level": -0.148,
+    "slope": 0.886
+   },
+   "plain": {
+    "expected": 51.6,
+    "brier": 0.1315,
+    "log": 0.4044
+   },
+   "corrected": {
+    "expected": 49.2,
+    "brier": 0.1257,
+    "log": 0.3944
+   },
+   "low": {
+    "countries": 51,
+    "came": 0,
+    "plain": 0.079,
+    "corrected": 0.087
+   }
+  },
+  {
+   "kind": "war",
+   "on": 2000,
+   "by": [
+    1980,
+    1985,
+    1990
+   ],
+   "countries": 161,
+   "came": 18,
+   "learned": {
+    "level": -0.497,
+    "slope": 0.902
+   },
+   "plain": {
+    "expected": 31,
+    "brier": 0.0864,
+    "log": 0.2762
+   },
+   "corrected": {
+    "expected": 24.3,
+    "brier": 0.076,
+    "log": 0.2512
+   },
+   "low": {
+    "countries": 100,
+    "came": 2,
+    "plain": 0.047,
+    "corrected": 0.037
+   }
+  },
+  {
+   "kind": "conflict",
+   "on": 2005,
+   "by": [
+    1980,
+    1985,
+    1990,
+    1995
+   ],
+   "countries": 152,
+   "came": 32,
+   "learned": {
+    "level": -0.263,
+    "slope": 1.045
+   },
+   "plain": {
+    "expected": 42.5,
+    "brier": 0.1053,
+    "log": 0.337
+   },
+   "corrected": {
+    "expected": 36.6,
+    "brier": 0.1007,
+    "log": 0.3206
+   },
+   "low": {
+    "countries": 65,
+    "came": 0,
+    "plain": 0.063,
+    "corrected": 0.044
+   }
+  },
+  {
+   "kind": "war",
+   "on": 2005,
+   "by": [
+    1980,
+    1985,
+    1990,
+    1995
+   ],
+   "countries": 168,
+   "came": 19,
+   "learned": {
+    "level": -0.571,
+    "slope": 1.006
+   },
+   "plain": {
+    "expected": 21.9,
+    "brier": 0.0767,
+    "log": 0.253
+   },
+   "corrected": {
+    "expected": 15.5,
+    "brier": 0.0773,
+    "log": 0.2547
+   },
+   "low": {
+    "countries": 124,
+    "came": 5,
+    "plain": 0.038,
+    "corrected": 0.022
+   }
+  },
+  {
+   "kind": "conflict",
+   "on": 2010,
+   "by": [
+    1980,
+    1985,
+    1990,
+    1995,
+    2000
+   ],
+   "countries": 152,
+   "came": 27,
+   "learned": {
+    "level": -0.5,
+    "slope": 1.118
+   },
+   "plain": {
+    "expected": 28,
+    "brier": 0.0911,
+    "log": 0.2959
+   },
+   "corrected": {
+    "expected": 19.3,
+    "brier": 0.0958,
+    "log": 0.3057
+   },
+   "low": {
+    "countries": 91,
+    "came": 5,
+    "plain": 0.055,
+    "corrected": 0.026
+   }
+  },
+  {
+   "kind": "war",
+   "on": 2010,
+   "by": [
+    1980,
+    1985,
+    1990,
+    1995,
+    2000
+   ],
+   "countries": 171,
+   "came": 14,
+   "learned": {
+    "level": -0.705,
+    "slope": 1.072
+   },
+   "plain": {
+    "expected": 16.5,
+    "brier": 0.0622,
+    "log": 0.2165
+   },
+   "corrected": {
+    "expected": 9.8,
+    "brier": 0.0619,
+    "log": 0.2239
+   },
+   "low": {
+    "countries": 139,
+    "came": 5,
+    "plain": 0.03,
+    "corrected": 0.013
+   }
+  }
+ ],
+ "free": {
+  "income": 25000,
+  "freedom": 0.6,
+  "starts": 7,
+  "conflict": {
+   "cases": 194,
+   "expected": 17.2,
+   "came": 2
+  },
+  "war": {
+   "cases": 199,
+   "expected": 8,
+   "came": 0
+  }
+ },
+ "becoming": [
+  {
+   "from": 1980,
+   "countries": 143,
+   "expected": 5.6,
+   "came": 57
+  },
+  {
+   "from": 1985,
+   "countries": 140,
+   "expected": 5,
+   "came": 54
+  },
+  {
+   "from": 1990,
+   "countries": 128,
+   "expected": 24.1,
+   "came": 42
+  },
+  {
+   "from": 1995,
+   "countries": 120,
+   "expected": 32,
+   "came": 34
+  },
+  {
+   "from": 2000,
+   "countries": 114,
+   "expected": 29,
+   "came": 27
+  },
+  {
+   "from": 2005,
+   "countries": 111,
+   "expected": 27.1,
+   "came": 23
+  },
+  {
+   "from": 2010,
+   "countries": 109,
+   "expected": 19.5,
+   "came": 18
+  }
+ ]
+}

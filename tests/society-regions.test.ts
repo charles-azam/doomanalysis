@@ -251,6 +251,11 @@ test('Regional source credits stay with the population tables and distinguish th
   assert.match(JSON.stringify(await get('GBR')), /Contains OS data © Crown copyright/)
   assert.match(JSON.stringify(await get('PYF')), /INSEE, ISPF/)
   assert.match(JSON.stringify(await get('CHE')), /EuroGeographics/)
+  // redatam.org/en/home returned 404 on 23 Dec 2026.
+  const redatam = Object.entries(records).filter(([, data]) => /^[^_]+_[^_]+_RED/.test(data.sources.at(-1)!))
+  assert.ok(redatam.length)
+  for (const [id, data] of redatam)
+    assert.equal(sourceCredits({ id, source: data.sources.at(-1)! })[0].href, 'https://redatam.org/en', id)
 })
 
 test('OpenStreetMap outlines have independent downloadable terms and rejoin demographics by area identifier', async () => {

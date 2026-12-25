@@ -1,0 +1,2052 @@
+{
+  "iso3": "NIC",
+  "name": "Nicaragua",
+  "asOf": "2026-12-23",
+  "summary": "A country of about seven million people led by two co-presidents, husband and wife, whose party holds every power of the state. In July 2026 the co-president in office since 2007 said that there would be no more elections. He was last seen in public on 9 November, and veterans of his own party are being jailed while the succession is prepared. The opposition of the 2018 protests lives in exile, half of the seats in the bishops’ conference are empty, and on the Caribbean coast settlers and gold concessions are spreading over indigenous land. The economy grew by 4.9% in 2025 on gold and remittances; in 2026 the United States deported more Nicaraguans than in any year before.",
+  "government": {
+    "system": "Presidential republic led by two co-presidents who oversee parliament, courts, electoral council and army. The election planned for November 2027 was called off in July 2026; one co-president later spoke of votes “based on our sovereignty”, with no date. The six-year term is being lengthened to seven",
+    "since": 2025,
+    "lastElection": 2021,
+    "nextElection": null,
+    "everyYears": 6,
+    "rules": "NIC:fsln"
+  },
+  "blocs": [
+    {
+      "actor": "NIC:fsln",
+      "share": 0.7417,
+      "year": 2021,
+      "source": 0
+    },
+    {
+      "actor": "NIC:plc",
+      "share": 0.0945,
+      "year": 2021,
+      "source": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "NIC:co-presidency",
+      "name": "Co-presidency of the Republic",
+      "short": "Co-presidency",
+      "kind": "institution",
+      "base": "Governs the whole country; since 2025 two co-presidents of equal rank “coordinate” parliament, courts, electoral council, police and army",
+      "aim": "Pass power on within its own ranks and keep every other institution beneath it",
+      "status": "Held by Daniel Ortega and Rosario Murillo. In July 2026 Mr Ortega said there would be no more elections; Ms Murillo later said they would be held “based on our sovereignty”. An amendment making the term seven years needs a second vote in 2027. Mr Ortega was last seen in public on 9 November 2026.",
+      "since": 2025,
+      "weight": 9.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        1,
+        2,
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "id": "NIC:fsln",
+      "name": "Sandinista National Liberation Front",
+      "short": "FSLN",
+      "kind": "party",
+      "base": "Heir of the 1979 revolution; public employees, town halls and neighbourhood committees in the whole country",
+      "aim": "Remain the party of the state, whoever leads it",
+      "status": "Holds 75 of the 90 elected seats and every other power of the state. Its flag is a national symbol since 2025. Several of its veterans have been arrested or stripped of office since 2025.",
+      "since": 1961,
+      "weight": 8,
+      "arms": 0,
+      "size": {
+        "value": 75,
+        "unit": "seats of 90 in the National Assembly",
+        "year": 2021,
+        "source": 0
+      },
+      "sources": [
+        0,
+        57,
+        8,
+        9,
+        2
+      ]
+    },
+    {
+      "id": "NIC:army",
+      "name": "Army of Nicaragua",
+      "short": "Army",
+      "kind": "army",
+      "base": "The national army, born of the Sandinista guerrilla; it owns large assets through its pension fund",
+      "aim": "Keep its command, its budget and its businesses through the succession",
+      "status": "Placed under the co-presidency in 2025, with a reserve of veterans and civilians added. Its chief, in post since 2010, has been given six more years. Its budget rises in 2027. In December 2026 it lost the directorate that licenses ships and supervises ports, three months after receiving it, and a retired colonel lost three posts without explanation.",
+      "since": null,
+      "weight": 7,
+      "arms": 4,
+      "size": {
+        "value": 5766.3,
+        "unit": "million córdobas in the 2027 budget",
+        "year": 2026,
+        "source": 12
+      },
+      "sources": [
+        13,
+        12,
+        7,
+        6,
+        60
+      ]
+    },
+    {
+      "id": "NIC:police",
+      "name": "National Police and volunteer police",
+      "short": "Police",
+      "kind": "institution",
+      "base": "The police, under the co-presidency, and an auxiliary body of civilians sworn in from 2025, many of them public employees",
+      "aim": "Prevent any protest and watch those who might call one",
+      "status": "An economist’s study counts 104,400 people, 76,000 of them volunteers; the budget of 2026 lists only 17,299 posts, and nobody has published how many volunteers are active. State employees say they were enrolled under threat of dismissal. The 2027 budget cuts its money by 12%.",
+      "since": null,
+      "weight": 7,
+      "arms": 3,
+      "size": {
+        "value": 104400,
+        "unit": "police, 76,000 of them volunteers, by an outside count",
+        "year": 2026,
+        "source": 11
+      },
+      "sources": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "NIC:plc",
+      "name": "Constitutionalist Liberal Party",
+      "short": "PLC",
+      "kind": "party",
+      "base": "What remains of the liberal party that governed from 1997 to 2007",
+      "aim": "Keep its registration and its seats",
+      "status": "The largest legal party besides the FSLN, with nine seats. Its complaint led to the banning of Citizens for Liberty in 2021.",
+      "since": null,
+      "weight": 1.5,
+      "arms": 0,
+      "size": {
+        "value": 9,
+        "unit": "seats of 90 in the National Assembly",
+        "year": 2021,
+        "source": 0
+      },
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "NIC:ruta-cambio",
+      "name": "Ruta del Cambio",
+      "short": "Ruta del Cambio",
+      "kind": "party",
+      "base": "Political movement in exile led by former prisoners who were stripped of their nationality",
+      "aim": "Financial pressure on the government and a transition through free elections",
+      "status": "Led from exile by Félix Maradiaga, a candidate jailed in 2021. It was among the groups heard by the OAS ministers’ group in 2026.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        16,
+        19,
+        0
+      ]
+    },
+    {
+      "id": "NIC:cxl",
+      "name": "Citizens for Liberty",
+      "short": "Citizens for Liberty",
+      "kind": "party",
+      "base": "Liberal and conservative voters of the centre-right; its leaders live abroad",
+      "aim": "Regain its registration and stand in an election",
+      "status": "Barred from the 2021 election and struck off. Coordinated from exile by Juan Sebastián Chamorro, another candidate jailed that year.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        0,
+        20
+      ]
+    },
+    {
+      "id": "NIC:unamos",
+      "name": "Democratic Renewal Union",
+      "short": "Unamos",
+      "kind": "party",
+      "base": "Sandinistas who left the FSLN in the 1990s, writers and former guerrilla commanders among them; its leaders live in exile",
+      "aim": "Social democracy, and a Sandinismo that does not rest on one leader",
+      "status": "Founded in 1995 as the Sandinista Renovation Movement and struck off the register in 2008. At least five of its leaders were imprisoned before the election of 2021. It remains active abroad, with no organisation left inside the country.",
+      "since": 1995,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        67,
+        60,
+        57
+      ]
+    },
+    {
+      "id": "NIC:peasants",
+      "name": "Peasant movement against the canal",
+      "short": "Peasant movement",
+      "kind": "movement",
+      "base": "Small farmers of the south-east who organised from 2013 against a canal law that let the state take their land",
+      "aim": "No expropriation for a canal, and the freedom to organise again",
+      "status": "Staged close to a hundred marches and joined the revolt of 2018. Its coordinator was sentenced to 261 years, amnestied after one and arrested again in 2021. The canal concession was cancelled in 2024. Another peasant leader was shot twice in Costa Rica in 2026 and survived.",
+      "since": 2013,
+      "weight": 1.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        68,
+        45,
+        32,
+        62
+      ]
+    },
+    {
+      "id": "NIC:aun",
+      "name": "Nicaraguan University Alliance",
+      "short": "AUN",
+      "kind": "movement",
+      "base": "Students and former students of the 2018 protests, mostly in exile",
+      "aim": "Free elections, the return of exiles and trials for the deaths of 2018",
+      "status": "Represents the students of 2018 before the OAS; its delegates were at the General Assembly of June 2026.",
+      "since": null,
+      "weight": 2,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        19
+      ]
+    },
+    {
+      "id": "NIC:nunca-mas",
+      "name": "Colectivo Nicaragua Nunca Más",
+      "short": "Nunca Más",
+      "kind": "community organisation",
+      "base": "Nicaraguan human rights defenders who work from Costa Rica",
+      "aim": "Document abuses so that courts can one day use the record",
+      "status": "Has recorded more than 200 cases of threats, surveillance and harassment of exiles abroad.",
+      "since": null,
+      "weight": 1.5,
+      "arms": 0,
+      "size": {
+        "value": 200,
+        "unit": "cases of repression abroad recorded, at least",
+        "year": 2026,
+        "source": 15
+      },
+      "sources": [
+        15,
+        62
+      ]
+    },
+    {
+      "id": "NIC:bishops",
+      "name": "Catholic Church and Bishops’ Conference",
+      "short": "Catholic bishops",
+      "kind": "religious body",
+      "base": "The largest church, claimed by about 45% of the population; parishes in every town",
+      "aim": "Keep open what is left of its parishes without breaking with those who were banished",
+      "status": "Five of its ten bishops remain in the country. At least 117 clergy have been banished, expelled or refused re-entry since 2018. In November 2026 those who remain elected a new president to replace one in exile. A retired bishop who criticised the government has been under house arrest since June 2026, according to Confidencial; state media deny it.",
+      "since": null,
+      "weight": 5,
+      "arms": 0,
+      "size": {
+        "value": 5,
+        "unit": "bishops of ten still in the country",
+        "year": 2026,
+        "source": 21
+      },
+      "sources": [
+        21,
+        22,
+        2
+      ]
+    },
+    {
+      "id": "NIC:yatama",
+      "name": "YATAMA",
+      "short": "YATAMA",
+      "kind": "party",
+      "base": "Indigenous party of the Caribbean coast, strongest among Miskito voters around Bilwi",
+      "aim": "Self-government and land titles for the communities of the coast",
+      "status": "Struck off in October 2023, days after its leader, Brooklyn Rivera, was arrested. He died in custody on 30 May 2026; relatives who asked for his body were detained.",
+      "since": 1988,
+      "weight": 2.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        29,
+        58,
+        3
+      ]
+    },
+    {
+      "id": "NIC:sauni-as",
+      "name": "Territorial government of Mayangna Sauni As and its forest guards",
+      "short": "Mayangna Sauni As",
+      "kind": "community organisation",
+      "base": "Mayangna communities of the Bosawás reserve; one of 23 titled indigenous territories",
+      "aim": "Have settlers without rights removed, as the land law of the coast provides",
+      "status": "Twelve Mayangna forest guards are in prison. Four have revisable life sentences for the killings at Kiwakumbai, which relatives and rights groups blame on settlers. Four men of one family have 25 years for organised crime and weapons offences. Two have sentences that were never made public, and two are held with no word on their case.",
+      "since": null,
+      "weight": 1.5,
+      "arms": 0.5,
+      "size": {
+        "value": 12,
+        "unit": "forest guards in prison",
+        "year": 2026,
+        "source": 25
+      },
+      "sources": [
+        25,
+        24
+      ]
+    },
+    {
+      "id": "NIC:moskitia",
+      "name": "Community Nation of Moskitia",
+      "short": "Moskitia movement",
+      "kind": "movement",
+      "base": "A group of Miskito elders who claim the former kingdom of the Mosquito Coast",
+      "aim": "Independence of the Caribbean coast",
+      "status": "Declared independence in 2009. No state has recognised it and the government never answered.",
+      "since": 2009,
+      "weight": 0.5,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        30
+      ]
+    },
+    {
+      "id": "NIC:settlers",
+      "name": "Armed settler groups of Bosawás and the Mining Triangle",
+      "short": "Armed settlers",
+      "kind": "armed group",
+      "base": "Not one organisation: bands that accompany cattle farmers, gold diggers and land dealers onto indigenous land",
+      "aim": "Clear and hold land for pasture and gold",
+      "status": "Blamed by survivors for massacres in Bosawás. Indigenous groups say the authorities tolerate them; in the San Juan refuge, documents gathered by the environmental group Fundación del Río suggest that local FSLN politicians took money for plots.",
+      "since": null,
+      "weight": 2,
+      "arms": 1,
+      "size": null,
+      "sources": [
+        25,
+        28,
+        30,
+        27
+      ]
+    },
+    {
+      "id": "NIC:miners",
+      "name": "Chinese-owned mining companies",
+      "short": "Chinese miners",
+      "kind": "union or business",
+      "base": "Holders of concessions over 1.2 million hectares, some inside reserves and indigenous territory",
+      "aim": "Turn concessions granted quickly into mines",
+      "status": "Hold at least 84 of the 213 concessions granted since 1994; Canadian firms hold at least 54. A law of 2025 gave mining long tax breaks, and permits are now possible inside protected areas.",
+      "since": null,
+      "weight": 4,
+      "arms": 0,
+      "size": {
+        "value": 84,
+        "unit": "mining concessions of 213, at least",
+        "year": 2026,
+        "source": 26
+      },
+      "sources": [
+        26
+      ]
+    },
+    {
+      "id": "NIC:cosep",
+      "name": "Superior Council for Private Enterprise",
+      "short": "COSEP",
+      "kind": "union or business",
+      "base": "Spoke for the large employers of the Pacific cities, in trade, farming and banking, until it was dissolved; its former leaders are abroad",
+      "aim": "Legal existence again, and predictable rules for business",
+      "status": "Dissolved by the government in March 2023, together with eighteen other business chambers. It had worked with the government for eleven years and broken with it over the pension decree of 2018; its two leaders were arrested in 2021 and put on the aircraft of February 2023. The government now promotes an association of its own.",
+      "since": null,
+      "weight": 1,
+      "arms": 0,
+      "size": null,
+      "sources": [
+        60,
+        33,
+        32
+      ]
+    }
+  ],
+  "divides": [
+    {
+      "id": "NIC:succession",
+      "title": "The second chair and the old guard: who inherits the state",
+      "kind": "military",
+      "sides": [
+        {
+          "name": "The co-presidency and its police",
+          "actors": [
+            "NIC:co-presidency",
+            "NIC:police"
+          ]
+        },
+        {
+          "name": "The army command and the party’s veterans",
+          "actors": [
+            "NIC:army",
+            "NIC:fsln"
+          ]
+        }
+      ],
+      "about": "Power rests with a couple, and the constitution was rewritten so that one co-president can carry on alone. The men who made the party rich or led its guerrilla have been removed: the economic adviser sentenced and his house turned into a state hotel, the former treasurer and a retired major general jailed. In 2024 the co-president’s own brother, who had founded the army, doubted the succession in an interview; he was confined to his house and died four months later. The army has kept silent throughout. It was handed the licensing of ships and the supervision of ports in September 2026 and lost both in December. According to Confidencial, two sons of the couple also quarrelled over privileges at the customs. No open objection by anyone in office has been reported.",
+      "regions": [
+        "Managua"
+      ],
+      "since": 2023,
+      "rung": 1,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 1934,
+          "what": "National Guard soldiers killed Augusto Sandino after a peace dinner at the presidential house; their commander took power within three years",
+          "source": 2
+        },
+        {
+          "year": 1996,
+          "what": "Two Sandinista parties stood against each other, after prominent members had left the FSLN over the hold of its leader; both lost",
+          "source": 57
+        },
+        {
+          "year": 2024,
+          "what": "The founder of the army, brother of the president, said that nobody would be able to take over from his brother; he was placed under house arrest and died in the military hospital",
+          "source": 61
+        },
+        {
+          "year": 2026,
+          "what": "The FSLN’s former treasurer was arrested, two months after a retired major general who had run state oil and mining companies",
+          "source": 8
+        },
+        {
+          "year": 2026,
+          "what": "Parliament took water transport and the supervision of ports back from the army, which had received them in September",
+          "source": 7
+        }
+      ],
+      "triggers": [
+        "One of the two chairs falling vacant",
+        "The end of the army chief’s term, or a promotion refused",
+        "The arrest of a serving general",
+        "American sanctions on the army’s pension fund"
+      ],
+      "restraints": [
+        "An army command that has gained a budget, a reserve and longer careers under this government",
+        "A constitution that already says who carries on",
+        "A police force swollen by tens of thousands of volunteers",
+        "Officers and party cadres who would all lose if the state fell"
+      ],
+      "settlement": "A handover within the ruling party that the army accepts, followed by a law that says who may give it orders.",
+      "rupture": "The chair falls vacant, two offices issue orders the same night, and the barracks and the police stations obey different ones.",
+      "share": 0.36,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.15,
+            "campaign": 0.3,
+            "repress": 0.55
+          },
+          "high": {
+            "bargain": 0.1,
+            "campaign": 0.1,
+            "repress": 0.7,
+            "arm": 0.1
+          },
+          "because": "It has answered every doubt about the succession with dismissals, trials and confiscations, and swore in tens of thousands of volunteer police in 2025."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.7,
+            "campaign": 0.15,
+            "split": 0.15
+          },
+          "high": {
+            "bargain": 0.45,
+            "split": 0.35,
+            "arm": 0.1,
+            "fight": 0.1
+          },
+          "because": "The army has traded silence for budget and business since the 1990s; the party’s dissidents left or were expelled and did not take up arms."
+        }
+      ],
+      "sources": [
+        4,
+        8,
+        9,
+        7,
+        6,
+        10,
+        13,
+        12,
+        1,
+        5,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "NIC:state-and-exile",
+      "title": "The government and the opposition in exile",
+      "kind": "political",
+      "sides": [
+        {
+          "name": "The government and its party",
+          "actors": [
+            "NIC:co-presidency",
+            "NIC:fsln",
+            "NIC:police"
+          ]
+        },
+        {
+          "name": "The opposition in exile",
+          "actors": [
+            "NIC:ruta-cambio",
+            "NIC:cxl",
+            "NIC:unamos",
+            "NIC:aun",
+            "NIC:peasants",
+            "NIC:nunca-mas"
+          ]
+        }
+      ],
+      "about": "The protests of April 2018 began over pensions and became a demand that the president resign. Between 325 and 568 people were killed. The government calls it a coup attempt directed from the United States; a UN group of experts found grounds to speak of crimes against humanity by the authorities. Since then the candidates of 2021 have been jailed and banished, at least 452 people have lost their nationality, and some 5,500 associations have been closed. The street is silent and the quarrel has moved abroad: exiles are shot at in Costa Rica, whose police found a list of fifteen names, though no court has established who gives the orders. In October 2026, 72 people were in prison for political reasons, 33 of them with no word of where they were held. That month the Organization of American States demanded elections, and Nicaragua left the Central American Parliament the next day.",
+      "regions": [
+        "Managua",
+        "Masaya",
+        "León",
+        "Carazo",
+        "San José, Costa Rica"
+      ],
+      "since": 2018,
+      "rung": 3,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "United States government",
+          "iso3": "USA",
+          "side": 1,
+          "how": "Sanctions on more than 2,350 officials and an emergency order renewed in November 2026",
+          "source": 46
+        },
+        {
+          "who": "Organization of American States",
+          "iso3": null,
+          "side": 1,
+          "how": "A unanimous resolution in October 2026 that demands elections, and a group of ministers due to report in January 2027",
+          "source": 17
+        },
+        {
+          "who": "China",
+          "iso3": "CHN",
+          "side": 0,
+          "how": "An agreement against digital fraud signed in December 2026, which critics fear will help surveillance",
+          "source": 44
+        },
+        {
+          "who": "Russia",
+          "iso3": "RUS",
+          "side": 0,
+          "how": "Backed Nicaragua’s entry as an observer in the Eurasian Economic Union in December 2026, without a vote or tariff advantages",
+          "source": 48
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1979,
+          "what": "An insurrection led by the FSLN ended 43 years of rule by the Somoza family",
+          "source": 2
+        },
+        {
+          "year": 1981,
+          "what": "Rebels armed by the United States, the Contras, began a war against the Sandinista government from Honduras and Costa Rica; it ended with the election of 1990",
+          "source": 31
+        },
+        {
+          "year": 1990,
+          "what": "The FSLN lost an election it expected to win and handed over the presidency",
+          "source": 2
+        },
+        {
+          "year": 2018,
+          "what": "Police and armed supporters of the government put down months of protest; between 325 and 568 people were killed",
+          "source": 32
+        },
+        {
+          "year": 2021,
+          "what": "Seven people who wanted to stand for president were arrested before the vote",
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "what": "A retired major who had become a critic of the government was shot dead at his home in Costa Rica; five people are charged, and who ordered it is not known",
+          "source": 62
+        },
+        {
+          "year": 2026,
+          "what": "After American forces captured the president of Venezuela, an ally, Nicaragua arrested at least 73 people who had celebrated online and freed a group of political prisoners",
+          "source": 3
+        }
+      ],
+      "triggers": [
+        "A vacancy in the co-presidency",
+        "A sharp rise in prices, or a cut in pensions as in 2018",
+        "The death of another prisoner",
+        "The forced return of exiles from Costa Rica or the United States"
+      ],
+      "restraints": [
+        "Tens of thousands of volunteer police in the neighbourhoods",
+        "An opposition without arms, divided among many small organisations",
+        "Emigration, which has taken away many of those who marched",
+        "Memory of the war of the 1980s"
+      ],
+      "settlement": "Prisoners freed, passports returned and an election that exiles may enter, with a truth commission on 2018 agreed beforehand.",
+      "rupture": "Crowds return to the barricades of Masaya, the police fire, and this time weapons come over the borders as they did in the 1980s.",
+      "share": 0.28,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.05,
+            "campaign": 0.2,
+            "repress": 0.75
+          },
+          "high": {
+            "bargain": 0.05,
+            "campaign": 0.05,
+            "repress": 0.8,
+            "arm": 0.1
+          },
+          "because": "It cleared the barricades by force in 2018, jailed its rivals in 2021, and has released prisoners mostly by putting them on aircraft."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.15,
+            "campaign": 0.65,
+            "split": 0.2
+          },
+          "high": {
+            "bargain": 0.15,
+            "campaign": 0.35,
+            "protest": 0.4,
+            "split": 0.1
+          },
+          "because": "It marched and put up roadblocks in 2018, tried the ballot in 2021 and has since lobbied foreign governments, in several rival platforms."
+        }
+      ],
+      "sources": [
+        32,
+        14,
+        15,
+        18,
+        16,
+        19,
+        0,
+        3,
+        17,
+        46,
+        60,
+        62
+      ]
+    },
+    {
+      "id": "NIC:caribbean-land",
+      "title": "Settlers, gold and the titled lands of the Caribbean coast",
+      "kind": "ethnic",
+      "sides": [
+        {
+          "name": "Settler bands, mining companies and the state",
+          "actors": [
+            "NIC:settlers",
+            "NIC:miners",
+            "NIC:co-presidency"
+          ]
+        },
+        {
+          "name": "Indigenous territorial governments and YATAMA",
+          "actors": [
+            "NIC:sauni-as",
+            "NIC:yatama",
+            "NIC:moskitia"
+          ]
+        }
+      ],
+      "about": "Law 445 recognised the communal lands of the coast, and 23 territories were titled between 2005 and 2019. The last step, deciding which outsiders may stay, was never taken. The government has called the indigenous claims legitimate and arrested notaries who sold communal land, but it has not stopped the settlers. They clear forest for cattle, armed bands follow them, and mining concessions now reach into reserves. Forest guards who patrolled their own territory are serving long sentences. A law of 2025 made all land within 15 kilometres of the borders state property, and in December 2026 parliament dissolved the commissions that drew the boundaries, saying that their work was done.",
+      "regions": [
+        "North Caribbean Coast",
+        "South Caribbean Coast",
+        "Bosawás",
+        "Mining Triangle",
+        "Río San Juan"
+      ],
+      "since": 2003,
+      "rung": 3,
+      "trend": "rising",
+      "backers": [
+        {
+          "who": "United States government",
+          "iso3": "USA",
+          "side": 1,
+          "how": "Took visas from more than 100 officials and their relatives after the death of YATAMA’s leader in custody",
+          "source": 47
+        }
+      ],
+      "precedents": [
+        {
+          "year": 1894,
+          "what": "Nicaraguan troops occupied the self-governing Miskito reserve and ended it",
+          "source": 30
+        },
+        {
+          "year": 1981,
+          "what": "Sandinista forces executed 35 to 40 Miskito people during the war against the Contras, according to the Inter-American Commission",
+          "source": 2
+        },
+        {
+          "year": 1987,
+          "what": "A peace agreement gave the Miskito people an autonomy statute and large territories",
+          "source": 30
+        },
+        {
+          "year": 2021,
+          "what": "Between nine and eleven people were killed at Kiwakumbai; survivors blamed settlers, the courts convicted Mayangna men",
+          "source": 25
+        },
+        {
+          "year": 2026,
+          "what": "YATAMA’s leader died after more than two and a half years in detention",
+          "source": 3
+        }
+      ],
+      "triggers": [
+        "Another massacre in Bosawás",
+        "A mine opened inside a titled territory",
+        "A title issued to settlers under the new procedure",
+        "The death of an imprisoned forest guard"
+      ],
+      "restraints": [
+        "Communities that are few, far apart and mostly unarmed",
+        "Refuge across the Coco river in Honduras",
+        "Attention from the Inter-American Court and the United Nations",
+        "A land law that still recognises communal property"
+      ],
+      "settlement": "The review of settlers’ papers finished territory by territory, with those who bought in good faith compensated elsewhere, and the convictions of the forest guards reopened.",
+      "rupture": "Young men of the coast take up arms again along the Coco river, as in 1981, against settlers first and then against the army.",
+      "share": 0.2,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.1,
+            "campaign": 0.15,
+            "repress": 0.3,
+            "arm": 0.25,
+            "fight": 0.2
+          },
+          "high": {
+            "bargain": 0.05,
+            "repress": 0.35,
+            "arm": 0.25,
+            "fight": 0.35
+          },
+          "because": "Survivors blame settler bands for burned villages and killings; the state has put forest guards on trial and granted 113 mining concessions from 2022."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.35,
+            "protest": 0.25,
+            "split": 0.05
+          },
+          "high": {
+            "bargain": 0.2,
+            "campaign": 0.2,
+            "protest": 0.3,
+            "arm": 0.2,
+            "fight": 0.1
+          },
+          "because": "It went to law and to the United Nations and patrolled on foot; in the 1980s Miskito organisations did fight, then signed for autonomy."
+        }
+      ],
+      "sources": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        30,
+        29,
+        23
+      ]
+    },
+    {
+      "id": "NIC:altar-and-state",
+      "title": "The state and the Catholic bishops",
+      "kind": "religious",
+      "sides": [
+        {
+          "name": "The co-presidency and its police",
+          "actors": [
+            "NIC:co-presidency",
+            "NIC:police"
+          ]
+        },
+        {
+          "name": "The Catholic Church and its bishops",
+          "actors": [
+            "NIC:bishops"
+          ]
+        }
+      ],
+      "about": "The bishops mediated in 2018 and took the side of protesters under attack. They have paid for it since: four bishops are in exile, more than a hundred priests have been banished or refused re-entry, processions are mostly forbidden and some 1,300 religious bodies have been dissolved. The Church is itself divided. The five bishops who remain elected new leaders in November 2026 without consulting those abroad, whom the Vatican has kept in their posts.",
+      "regions": [
+        "Matagalpa",
+        "Estelí",
+        "Managua",
+        "Jinotega",
+        "Siuna"
+      ],
+      "since": 2018,
+      "rung": 1,
+      "trend": "steady",
+      "backers": [
+        {
+          "who": "Holy See",
+          "iso3": "VAT",
+          "side": 1,
+          "how": "Keeps the four exiled bishops in charge of their dioceses, which they run from abroad",
+          "source": 21
+        }
+      ],
+      "precedents": [
+        {
+          "year": 2006,
+          "what": "Reconciled with a cardinal who had opposed them, the Sandinistas backed a total ban on abortion before winning the election",
+          "source": 57
+        },
+        {
+          "year": 2022,
+          "what": "The bishop of Matagalpa was arrested; he was later sentenced to 26 years and banished",
+          "source": 21
+        },
+        {
+          "year": 2026,
+          "what": "The bishops still in the country chose a president to replace a colleague banished in 2024",
+          "source": 22
+        }
+      ],
+      "triggers": [
+        "The appointment of a new archbishop of Managua",
+        "A papal word on the prisoners",
+        "A Holy Week procession held without a permit"
+      ],
+      "restraints": [
+        "Bishops who fear losing the parishes that are left",
+        "A government that wants a tame Church more than none",
+        "A population divided between Catholics and evangelicals"
+      ],
+      "settlement": "An agreement with the Vatican on who appoints bishops, and the return of priests whose only fault was a sermon.",
+      "rupture": "The cathedral of Managua is closed and the faithful hold the procession anyway.",
+      "share": 0.05,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.25,
+            "campaign": 0.2,
+            "repress": 0.55
+          },
+          "high": {
+            "bargain": 0.1,
+            "campaign": 0.1,
+            "repress": 0.8
+          },
+          "because": "It alternates talks with Rome and expulsions, and has never let a banished bishop return."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.65,
+            "campaign": 0.15,
+            "split": 0.2
+          },
+          "high": {
+            "bargain": 0.45,
+            "campaign": 0.15,
+            "protest": 0.2,
+            "split": 0.2
+          },
+          "because": "It mediated in 2018 and spoke from the pulpit until its critics were banished; those who stayed have chosen caution."
+        }
+      ],
+      "sources": [
+        21,
+        22,
+        23,
+        14,
+        68
+      ]
+    },
+    {
+      "id": "NIC:pensions-and-pay",
+      "title": "Who pays for the state: pensions, factories and banks",
+      "kind": "class",
+      "sides": [
+        {
+          "name": "The co-presidency and its treasury",
+          "actors": [
+            "NIC:co-presidency"
+          ]
+        },
+        {
+          "name": "Employers and the generation of 2018",
+          "actors": [
+            "NIC:cosep",
+            "NIC:aun"
+          ]
+        }
+      ],
+      "about": "For eleven years big business and the government settled wages and taxes between them. The pact ended in April 2018 with a decree that raised contributions and cut pensions by 5%, which set off the protests. In 2023 the employers’ council was dissolved and its former leaders deported. The direct subsidy to the pension fund grows every year, from 3.8 billion córdobas in 2025 to 6.6 billion in 2027. The export factories lost about 27,000 jobs in fifteen months, and the central bank may now fine banks up to 5% of their capital. Nobody protests, since nobody may.",
+      "regions": [
+        "Managua",
+        "Masaya",
+        "León",
+        "Estelí"
+      ],
+      "since": 2018,
+      "rung": 0,
+      "trend": "rising",
+      "backers": [],
+      "precedents": [
+        {
+          "year": 2007,
+          "what": "The returning president and the employers’ council began eleven years of agreed economic policy",
+          "source": 33
+        },
+        {
+          "year": 2018,
+          "what": "A decree on pensions was withdrawn after five days of deaths, too late to stop the protests",
+          "source": 32
+        },
+        {
+          "year": 2021,
+          "what": "The president and vice-president of the employers’ council were arrested before the election",
+          "source": 33
+        },
+        {
+          "year": 2023,
+          "what": "The government dissolved the employers’ council and eighteen other business chambers, a month after deporting its former leaders",
+          "source": 60
+        }
+      ],
+      "triggers": [
+        "A pension reform forced by the fund’s deficit",
+        "Suspension from the free-trade agreement with the United States",
+        "A fall in remittances as deportations grow",
+        "A bank seized under the new law"
+      ],
+      "restraints": [
+        "Moderate debt, at 48% of the economy, and a budget in surplus",
+        "Remittances that keep households afloat",
+        "Inflation of about 2% and a stable exchange rate",
+        "Fear of the police"
+      ],
+      "settlement": "A pension reform negotiated with employers and unions, spread over twenty years and published before it is signed.",
+      "rupture": "The fund misses a payment, queues become crowds, and April begins again.",
+      "share": 0.11,
+      "playbook": [
+        {
+          "side": 0,
+          "low": {
+            "bargain": 0.35,
+            "campaign": 0.35,
+            "repress": 0.3
+          },
+          "high": {
+            "bargain": 0.25,
+            "campaign": 0.1,
+            "repress": 0.65
+          },
+          "because": "It withdrew the pension decree in 2018 and talked to the employers first, then arrested their leaders, dissolved their council and wrote the rules alone."
+        },
+        {
+          "side": 1,
+          "low": {
+            "bargain": 0.7,
+            "campaign": 0.2,
+            "split": 0.1
+          },
+          "high": {
+            "bargain": 0.4,
+            "campaign": 0.15,
+            "protest": 0.4,
+            "split": 0.05
+          },
+          "because": "The employers bargained for eleven years and joined the marches only once people had been killed; the students marched at once."
+        }
+      ],
+      "sources": [
+        33,
+        32,
+        35,
+        36,
+        34,
+        38,
+        60
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "iso3": "COL",
+      "about": "The maritime boundary around San Andrés, set by the world court in 2012. Colombia redrew its baselines by decree on 1 December 2026 and broke off relations on 14 December",
+      "rung": 1,
+      "trend": "rising",
+      "source": 43
+    },
+    {
+      "iso3": "CRI",
+      "about": "At least six armed attacks on Nicaraguan exiles on its soil since 2021, and a list of fifteen targets found by its police. In October 2026 its prosecutors stopped looking for who ordered the best-known killing, for lack of evidence. The San Juan river, in dispute until the world court ruled in 2015, is quiet",
+      "rung": 1,
+      "trend": "steady",
+      "source": 62
+    },
+    {
+      "iso3": "USA",
+      "about": "Sanctions on more than 2,350 officials, a refused ambassador and an emergency order renewed in November 2026. Washington also taxes Nicaragua’s exports, of which it remains the first buyer",
+      "rung": 1,
+      "trend": "rising",
+      "source": 46
+    },
+    {
+      "iso3": "HND",
+      "about": "Shared waters in the Gulf of Fonseca and the Caribbean, settled in court or left alone. Indigenous families from the Coco river have taken refuge on the Honduran side",
+      "rung": 0,
+      "trend": "steady",
+      "source": 59
+    }
+  ],
+  "tilt": {
+    "civilWar": 0.85,
+    "coup": 1.25,
+    "autocracy": 1.4,
+    "growth": 0.9,
+    "because": "No armed organisation challenges the state, and the police with its volunteers is dense enough to make one unlikely for now; the war of the 1980s and a disputed succession keep the risk from falling lower. Rule by a couple, with one co-president rarely seen in public, purged veterans and an army given new powers in September and relieved of them in December, makes a quarrel inside the palace likelier than in similar countries, although the army has not tried to take power since 1979. Elections, parties and associations have been abolished more thoroughly than in almost any other state of the region. Debt is moderate and the budget in surplus, but growth is slowing to a little over 3%, foreign loans are drying up and many of the young have left."
+  },
+  "economy": {
+    "engines": [
+      "Gold: 1.9 billion dollars exported in 2025",
+      "Remittances from emigrants",
+      "Beef, coffee, sugar, peanuts and tobacco",
+      "Clothing and other assembly in free zones, with about 95,000 jobs in March 2026",
+      "Public works, with Chinese lenders and contractors"
+    ],
+    "weakSpots": [
+      "Remittances that depend on another country’s deportation policy: 10,311 people were sent back from January to November 2026",
+      "American tariffs, and 27,000 jobs lost in the free zones since the end of 2024",
+      "Drought in the dry corridor and on the Pacific side",
+      "Rules that change by decree, and property that can be confiscated on political grounds",
+      "A pension fund that needs a larger subsidy each year",
+      "Electricity bought from the neighbours, and more than 30% of it lost"
+    ]
+  },
+  "threads": [
+    {
+      "id": "NIC:single-chair",
+      "title": "The second chair is abolished",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Nicaragua’s constitution went back to having one president",
+      "aside": "It was the shortest amendment in the country’s history, and the commission on style asked for more time.",
+      "earliest": 2029,
+      "latest": 2044,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "Since February 2025 the constitution has provided for two co-presidents, a man and a woman. It was amended five more times in 2026.",
+      "sources": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "NIC:classic-win",
+      "title": "A first win at the World Baseball Classic",
+      "kind": "sport",
+      "tone": "good",
+      "headline": "Nicaragua won its first game at the World Baseball Classic",
+      "aside": "Thirteen stadiums had been planned at home to bring the day closer; it came in Miami.",
+      "earliest": 2029,
+      "latest": 2043,
+      "chance": 0.6,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "cycle": "World Baseball Classic",
+      "today": "Nicaragua had never won a game at the World Baseball Classic by the end of 2026, in spite of a plan for thirteen new stadiums. Its senior team had just qualified for the Premier 12.",
+      "sources": [
+        53
+      ]
+    },
+    {
+      "id": "NIC:trade-pact",
+      "title": "Out of the free-trade agreement",
+      "kind": "economy",
+      "tone": "bad",
+      "headline": "Washington suspended Nicaragua from its free-trade agreement and sewing lines fell silent in Managua",
+      "aside": "The last container to leave the free zone held no shirts. It held the sewing machines.",
+      "earliest": 2027,
+      "latest": 2038,
+      "chance": 0.27,
+      "needs": [
+        "autocracy"
+      ],
+      "stops": [
+        "settlement"
+      ],
+      "today": "The United States put a 12.5% tariff on Nicaragua in July 2026 and some opponents ask for its suspension from the trade agreement, CAFTA. It still bought 41% of Nicaragua’s exports in the first quarter of the year. The export factories lost about 27,000 jobs between December 2024 and March 2026.",
+      "sources": [
+        47,
+        16,
+        36,
+        37
+      ]
+    },
+    {
+      "id": "NIC:full-conference",
+      "title": "The bishops sit together again",
+      "kind": "society",
+      "tone": "good",
+      "headline": "All the bishops of Nicaragua met on Nicaraguan soil for the first time in a generation",
+      "aside": "The minutes of the previous full meeting were read and approved, with corrections.",
+      "earliest": 2028,
+      "latest": 2046,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Five of the ten seats in the bishops’ conference are occupied inside the country, and four bishops run their dioceses from exile. The five at home elected a president of their own in November 2026.",
+      "sources": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "NIC:volunteer-police",
+      "title": "The volunteer police is dissolved",
+      "kind": "conflict",
+      "tone": "good",
+      "headline": "Nicaragua dissolved its volunteer police",
+      "aside": "The register listed 76,000 volunteers; the payroll offices recognised most of them as their own clerks.",
+      "earliest": 2028,
+      "latest": 2050,
+      "chance": 0.35,
+      "needs": [],
+      "stops": [
+        "war",
+        "coup"
+      ],
+      "today": "About 76,000 civilians by one economist’s count, many of them public employees, joined from early 2025 and were sworn in with covered faces. Several say that they had no choice.",
+      "sources": [
+        11,
+        13
+      ]
+    },
+    {
+      "id": "NIC:motastepe",
+      "title": "The four letters of Motastepe",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Managua took down the four letters on Motastepe hill for the second time",
+      "aside": "They were put in storage rather than melted, since the city had already paid for them twice.",
+      "earliest": 2029,
+      "latest": 2054,
+      "chance": 0.65,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "The letters FSLN stood on the hill in the 1980s, were removed after the defeat of 1990 and came back in 2021. In 2026 they were enlarged to 18 metres and lit at night.",
+      "sources": [
+        56
+      ]
+    },
+    {
+      "id": "NIC:thirsty-herd",
+      "title": "The drought reaches the herd",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "Two dry years cut Nicaragua’s cattle herd by a quarter",
+      "aside": "The exports of beef had broken a record the year before, which was the first sign.",
+      "earliest": 2029,
+      "latest": 2050,
+      "chance": 0.3,
+      "needs": [],
+      "stops": [],
+      "today": "The El Niño of 2026–27 is the strongest since records began in 1950. Ranchers sent more cattle to slaughter for want of water and pasture, and their spokesman expects a shortage of milk.",
+      "sources": [
+        41
+      ]
+    },
+    {
+      "id": "NIC:born-in-a-schoolyard",
+      "title": "A language invented at school joins Spanish",
+      "kind": "culture",
+      "tone": "good",
+      "headline": "Nicaraguan Sign Language became an official language of the republic",
+      "aside": "It was the only one on the list whose inventors could be asked what they had meant.",
+      "earliest": 2032,
+      "latest": 2056,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Deaf children brought together in Managua’s schools from 1977 made up a language of their own, which linguists have watched since 1986. A law of 2009 recognises it as the official means of communication of deaf people; the official language of the state is Spanish alone.",
+      "sources": [
+        54,
+        64,
+        2
+      ]
+    },
+    {
+      "id": "NIC:canal-office",
+      "title": "The canal closes its office",
+      "kind": "infrastructure",
+      "tone": "neutral",
+      "headline": "Nicaragua dissolved the authority of a canal it had never dug",
+      "aside": "Its last report showed the salaries paid in full and the excavation unchanged.",
+      "earliest": 2030,
+      "latest": 2058,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "The Chinese company behind the Grand Canal shut its offices in 2018 and lost its concession in 2024, but the canal authority was given 9.26 million córdobas for 2026, all of it for salaries and running costs. Months after the cancellation the government showed a new route to Chinese investors.",
+      "sources": [
+        51,
+        45
+      ]
+    },
+    {
+      "id": "NIC:san-andres-chart",
+      "title": "One sea chart for two capitals",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Bogotá and Managua filed the same chart of the sea around San Andrés",
+      "aside": "The court in The Hague had drawn the line decades earlier and was glad to hear that it had been found.",
+      "earliest": 2032,
+      "latest": 2060,
+      "chance": 0.42,
+      "needs": [
+        "peace"
+      ],
+      "stops": [],
+      "today": "The world court set the maritime boundary in 2012. On 1 December 2026 Colombia fixed new baselines around San Andrés by decree, and two weeks later it broke off diplomatic relations, though not consular ones.",
+      "sources": [
+        43,
+        20,
+        63
+      ]
+    },
+    {
+      "id": "NIC:half-of-bosawas",
+      "title": "Half of Bosawás is gone",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "Bosawás lost half of the old forest it had held at the start of the century",
+      "aside": "The forest guards who reported the first clearings appear in the archives as defendants.",
+      "earliest": 2033,
+      "latest": 2055,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "rich"
+      ],
+      "today": "The reserve has lost more than 30% of its primary forest since 2000, and a tenth of its area was cleared in 2024 alone. Twelve Mayangna forest guards are in prison.",
+      "sources": [
+        27,
+        25
+      ]
+    },
+    {
+      "id": "NIC:san-juan-commission",
+      "title": "Two banks, one river",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "Costa Rica and Nicaragua began to clean the San Juan river together",
+      "aside": "The commission’s first act was to choose a map, and not one found on the internet.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.33,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "war",
+        "neighbourWar"
+      ],
+      "today": "Mercury and cyanide from illegal gold mining at Crucitas reach the San Juan. In 2010 the same river was the scene of a border dispute nicknamed the Google Maps war.",
+      "sources": [
+        50,
+        49
+      ]
+    },
+    {
+      "id": "NIC:april-names",
+      "title": "The names of April",
+      "kind": "society",
+      "tone": "good",
+      "headline": "Nicaragua made 18 April a day of mourning and read out the names of the dead",
+      "aside": "The reading took all morning, and the list was marked provisional.",
+      "earliest": 2030,
+      "latest": 2062,
+      "chance": 0.6,
+      "needs": [
+        "democracy"
+      ],
+      "stops": [],
+      "today": "Between 325 and 568 people were killed in the protests that began on 18 April 2018. No official list has been agreed, and marches on the anniversary are not allowed.",
+      "sources": [
+        32,
+        14
+      ]
+    },
+    {
+      "id": "NIC:volcano-surplus",
+      "title": "The volcanoes pay the electricity bill",
+      "kind": "energy",
+      "tone": "good",
+      "headline": "Nicaragua sold its neighbours more electricity than it bought from them",
+      "aside": "It had managed this once before, in 2014, without anyone thinking to celebrate.",
+      "earliest": 2036,
+      "latest": 2064,
+      "chance": 0.45,
+      "needs": [
+        "cheapPower"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Nicaragua has bought more electricity from its neighbours than it has sold them every year since 2015: 1.47 million megawatt hours in 2025. More than 30% of its power is lost on the way to customers, according to an economist who cites the UN’s regional commission. Steam from its volcanoes makes about 16% of its electricity.",
+      "sources": [
+        52,
+        69
+      ]
+    },
+    {
+      "id": "NIC:coffee-machines",
+      "title": "Machines on the coffee slopes",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "Machines picked most of the coffee of Jinotega and Matagalpa",
+      "aside": "They asked neither for lunch nor for 320 córdobas a day, and were sent back for the green cherries.",
+      "earliest": 2042,
+      "latest": 2070,
+      "chance": 0.42,
+      "needs": [
+        "robots"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "Growers go from house to house looking for pickers, who prefer remittances or other work, and some plan to reduce their plantations.",
+      "sources": [
+        40
+      ]
+    },
+    {
+      "id": "NIC:return-flow",
+      "title": "More arrivals than departures",
+      "kind": "society",
+      "tone": "good",
+      "headline": "More Nicaraguans came home in a year than left the country",
+      "aside": "The migration service had to design a form for coming back.",
+      "earliest": 2033,
+      "latest": 2064,
+      "chance": 0.35,
+      "needs": [
+        "peace"
+      ],
+      "stops": [
+        "autocracy",
+        "war"
+      ],
+      "levels": [
+        {
+          "of": "arrivals",
+          "over": 0
+        }
+      ],
+      "today": "More than 342,000 Nicaraguans asked for asylum abroad between 2018 and mid-2025. The United States deported 10,311 between January and November 2026, already the most in any year.",
+      "sources": [
+        14,
+        39
+      ]
+    },
+    {
+      "id": "NIC:two-lives",
+      "title": "An exception for the mother’s life",
+      "kind": "health",
+      "tone": "good",
+      "headline": "Nicaragua allowed abortion when a woman’s life is in danger",
+      "aside": "The doctors’ association reprinted the clinical guidelines it had kept in a drawer.",
+      "earliest": 2031,
+      "latest": 2066,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [
+        "autocracy"
+      ],
+      "today": "Nicaragua is one of five countries where abortion is forbidden without exception. The ban dates from 2006, and in January 2025 a UN committee found that it had violated the rights of girls who had been raped.",
+      "sources": [
+        2,
+        14
+      ]
+    },
+    {
+      "id": "NIC:coast-council",
+      "title": "The coast elects its own government",
+      "kind": "politics",
+      "tone": "good",
+      "headline": "Bilwi swore in a coast government that the coast had chosen",
+      "aside": "The autonomy it exercised had been granted on paper in 1987, and the paper had kept well.",
+      "earliest": 2042,
+      "latest": 2080,
+      "chance": 0.42,
+      "needs": [
+        "democracy",
+        "peace"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "The indigenous party YATAMA was struck off in 2023 and its leader died in custody in 2026. The coast’s autonomy goes back to the peace agreement of 1987.",
+      "sources": [
+        29,
+        30,
+        58
+      ]
+    },
+    {
+      "id": "NIC:noon-ban",
+      "title": "No work at midday",
+      "kind": "health",
+      "tone": "neutral",
+      "headline": "Nicaragua forbade field and building work at midday in the hot months",
+      "aside": "Cane cutters observed that the sun had been enforcing the rule for some time.",
+      "earliest": 2044,
+      "latest": 2078,
+      "chance": 0.5,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Heat cost Nicaragua labour worth 5.78% of its economy in 2025, the largest share in Latin America, according to the Lancet Countdown.",
+      "sources": [
+        42
+      ]
+    },
+    {
+      "id": "NIC:retirement-age",
+      "title": "A pension reform, read out loud",
+      "kind": "politics",
+      "tone": "neutral",
+      "headline": "Nicaragua raised its retirement age after a year of public hearings",
+      "aside": "Every minister had been given the file on April 2018 to read first.",
+      "earliest": 2050,
+      "latest": 2084,
+      "chance": 0.45,
+      "needs": [
+        "ageing"
+      ],
+      "stops": [
+        "war"
+      ],
+      "today": "A pension decree set off the deadly protests of 2018 and was withdrawn after five days. The budget’s direct subsidy to the pension fund was 3.8 billion córdobas in 2025 and is to reach 6.6 billion in 2027.",
+      "sources": [
+        32,
+        35
+      ]
+    },
+    {
+      "id": "NIC:last-gold",
+      "title": "The last ore of Bonanza",
+      "kind": "economy",
+      "tone": "neutral",
+      "headline": "The gold mine of Bonanza sent up its last load of ore",
+      "aside": "The town considered a change of name and kept the old one for the visitors.",
+      "earliest": 2055,
+      "latest": 2090,
+      "chance": 0.5,
+      "needs": [],
+      "stops": [],
+      "today": "Gold brought in 1.9 billion dollars in 2025. Concessions cover a fifth of the country, and the mine of Bonanza, in the Mining Triangle, is still active.",
+      "sources": [
+        26,
+        2
+      ]
+    },
+    {
+      "id": "NIC:july-century",
+      "title": "A hundred years of July",
+      "kind": "culture",
+      "tone": "neutral",
+      "headline": "Nicaragua marked the centenary of the July revolution with two rival ceremonies",
+      "aside": "Both flew the red and black flag, and each had a ruling to say that the other could not.",
+      "earliest": 2079,
+      "latest": 2079,
+      "chance": 0.45,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "The Sandinistas took power on 19 July 1979. The FSLN and the dissidents who left it in the 1990s have long quarrelled over who may use the red and black flag.",
+      "sources": [
+        57,
+        2,
+        67
+      ]
+    },
+    {
+      "id": "NIC:shark-off-granada",
+      "title": "The shark returns to the lake",
+      "kind": "environment",
+      "tone": "good",
+      "headline": "A bull shark was filmed in Lake Nicaragua, where none had been seen for two generations",
+      "aside": "The tourist board, which had never taken it off the posters, declined to comment.",
+      "earliest": 2060,
+      "latest": 2098,
+      "chance": 0.22,
+      "needs": [],
+      "stops": [
+        "war"
+      ],
+      "today": "Bull sharks swim up the San Juan river into the lake. Their numbers have fallen, fishing for them is banned, and sewage has long been emptied into the water.",
+      "sources": [
+        55,
+        2
+      ]
+    },
+    {
+      "id": "NIC:coast-villages",
+      "title": "The villages behind the lagoon",
+      "kind": "climate",
+      "tone": "bad",
+      "headline": "The last families of three Miskito fishing villages moved inland",
+      "aside": "The church bell went first, by boat, and was hung before the roofs were on.",
+      "earliest": 2058,
+      "latest": 2096,
+      "chance": 0.42,
+      "needs": [
+        "warming2"
+      ],
+      "stops": [],
+      "today": "Hurricanes Eta and Iota both struck the Miskito coast at category 4 within two weeks in November 2020, after Felix in 2007.",
+      "sources": [
+        30
+      ]
+    },
+    {
+      "id": "NIC:managua-quake",
+      "title": "Managua shakes again",
+      "kind": "environment",
+      "tone": "bad",
+      "headline": "A strong earthquake struck Managua",
+      "aside": "The earthquake of 1972 had destroyed nearly nine tenths of the city; this time there had been drills, and they counted.",
+      "earliest": 2050,
+      "latest": 2100,
+      "chance": 0.4,
+      "needs": [],
+      "stops": [],
+      "today": "Managua was devastated by an earthquake in 1931 and again in 1972, when between 4,000 and 11,000 people died and nearly 90% of the city fell. At least one fault reaches the surface beneath it.",
+      "sources": [
+        2,
+        65,
+        66
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "2021 Nicaraguan general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2021_Nicaraguan_general_election",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "2026 Nicaraguan general election",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_Nicaraguan_general_election",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Nicaragua",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nicaragua",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "De la captura de Maduro al ocaso visible de Ortega y el fin de las elecciones: los 10 hechos que marcaron a Nicaragua en 2026",
+      "publisher": "Despacho 505",
+      "url": "https://despacho505.com/nacionales/72851-10-hechos-marcaron-nicaragua-2026-maduro-ortega-elecciones/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Ortega cierra un 2026 de crisis, purgas y hermetismo sobre su salud, valora Cetcam",
+      "publisher": "Confidencial (EFE)",
+      "url": "https://confidencial.digital/noticias/ortega-cierra-un-2026-de-crisis-purgas-y-hermetismo-sobre-su-salud-valora-cetcam/",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Eliminan Enabas, Parlacen borrado de la Constitución y crean nuevo ministerio",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/noticias/eliminan-enabas-parlacen-borrado-de-la-constitucion-y-crean-nuevo-ministerio/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Golpe al Ejército: Régimen destituye de tres cargos al coronel en retiro Walner Molina",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/noticias/golpe-al-ejercito-regimen-destituye-de-tres-cargos-al-coronel-en-retiro-walner-molina/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Asamblea quita al Ejército el control de los puertos y el transporte acuático",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/noticias/quitan-al-ejercito-el-control-de-los-puertos-y-el-transporte-acuatico/",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "La Policía captura al extesorero del FSLN, “Chico” López, por órdenes de Rosario Murillo",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/politica/la-policia-captura-al-extesorero-del-fsln-chico-lopez-por-ordenes-de-rosario-murillo/",
+      "date": "2026-05-16"
+    },
+    {
+      "title": "Inauguran hotel boutique en mansión confiscada a Bayardo Arce",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/noticias/inauguran-hotel-boutique-en-mansion-confiscada-a-bayardo-arce/",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Aduanas liberan el “cuello de botella”, tras pugna entre Laureano y “Payo” Ortega",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/noticias/aduanas-liberan-el-cuello-de-botella-tras-pugna-entre-laureano-y-payo-ortega/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "More Police Officers Than Doctors and Teachers: Nicaragua’s Public System’s Priorities",
+      "publisher": "Divergentes",
+      "url": "https://www.divergentes.com/more-police-officers-than-doctors-teachers-priorities/",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Dictadura recorta el presupuesto de principales represores: Policía y Procuraduría",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/noticias/dictadura-recorta-el-presupuesto-de-principales-represores-policia-y-procuraduria/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Patriotic Military Reserve Approved: Nicaraguan Army Will Have Own Paramilitaries",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/english/patriotic-military-reserve-approved-nicaraguan-army-will-have-own-paramilitaries/",
+      "date": "2025-03-29"
+    },
+    {
+      "title": "World Report 2026: Nicaragua",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/world-report/2026/country-chapters/nicaragua",
+      "date": "2026-01-12"
+    },
+    {
+      "title": "Sicarios, vigilancia y una lista de 15 objetivos a eliminar: la represión de Ortega y Murillo obliga a exiliados a huir de Costa Rica",
+      "publisher": "Despacho 505",
+      "url": "https://despacho505.com/politica/72529-vigilancia-lista-objetivos-represion-ortega-murillo-obliga-exiliados-huir-costa-rica/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Nicaragua’s Ortega-Murillo Regime Ignores OAS Offer of Dialogue: Is US Pressure Coming?",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/en/english/nicaraguas-ortega-murillo-regime-ignores-oas-offer-of-dialogue-is-us-pressure-coming/",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Grupo de trabajo de la OEA sobre Nicaragua presentará sus recomendaciones en enero de 2027",
+      "publisher": "Confidencial (EFE)",
+      "url": "https://confidencial.digital/noticias/grupo-de-trabajo-de-la-oea-sobre-nicaragua-presentara-sus-recomendaciones-en-enero-de-2027/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "CIDH otorga medidas cautelares a favor de cinco presos políticos",
+      "publisher": "Confidencial (EFE)",
+      "url": "https://confidencial.digital/noticias/cidh-otorga-medidas-cautelares-a-favor-de-cinco-presos-politicos/",
+      "date": "2026-11-22"
+    },
+    {
+      "title": "Oposición nicaragüense: “hay consenso en OEA sobre la brutal dictadura”",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/politica/oposicion-nicaraguense-hay-consenso-en-oea-sobre-la-brutal-dictadura/",
+      "date": "2026-06-24"
+    },
+    {
+      "title": "Maritime Dispute With Nicaragua: Colombia Takes Advantage of Ortega and Murillo’s “Lack of Legitimacy”",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/en/english/maritime-dispute-with-nicaragua-colombia-takes-advantage-of-ortega-and-murillos-lack-of-legitimacy/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Nicaragua’s Catholic Church Decimated by Exile of 117 Priests as Bishops Remain Divided",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/en/in-depth-reports/exile-of-117-clergy-members-decimates-the-church-as-bishops-remain-divided/",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Obispos nombran a monseñor Jorge Solorzano como presidente de la Conferencia Episcopal",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/noticias/obispos-nombran-a-monsenor-jorge-solorzano-como-presidente-de-la-conferencia-episcopal/",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "Freedom in the World 2026: Nicaragua",
+      "publisher": "Freedom House",
+      "url": "https://freedomhouse.org/country/nicaragua/freedom-world/2026",
+      "date": "2026-03-18"
+    },
+    {
+      "title": "Disuelven comisiones de demarcación y titulación de tierras comunales en Costa Caribe",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/noticias/disuelven-comisiones-de-demarcacion-y-titulacion-de-tierras-comunales-en-costa-caribe/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Guardianes del bosque en prisión: el precio por defender el territorio",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/reportajes/la-condena-contra-los-guardabosques-indigenas-en-nicaragua/",
+      "date": "2026-08-09"
+    },
+    {
+      "title": "Nicaragua’s gold boom is now encroaching on protected areas and Indigenous land",
+      "publisher": "Mongabay",
+      "url": "https://news.mongabay.com/2026/08/nicaraguas-gold-boom-is-now-encroaching-on-protected-areas-and-indigenous-land/",
+      "date": "2026-08-03"
+    },
+    {
+      "title": "Deforestation climbs in Central America’s largest biosphere reserve",
+      "publisher": "Mongabay",
+      "url": "https://news.mongabay.com/2025/12/deforestation-climbs-in-central-americas-largest-biosphere-reserve/",
+      "date": "2025-12-31"
+    },
+    {
+      "title": "Nicaragua government tied to illegal land invasions in wildlife refuge, documents suggest",
+      "publisher": "Mongabay",
+      "url": "https://news.mongabay.com/2025/06/nicaragua-government-tied-to-illegal-land-invasions-in-wildlife-refuge-documents-suggest/",
+      "date": "2025-06-26"
+    },
+    {
+      "title": "YATAMA",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/YATAMA",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Miskito people",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Miskito_people",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Contras",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Contras",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Protests against Daniel Ortega",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Protests_against_Daniel_Ortega",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "Superior Council for Private Enterprise",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Superior_Council_for_Private_Enterprise",
+      "date": "2026-02-20"
+    },
+    {
+      "title": "Ortega y Murillo amplían el control estatal sobre el sistema financiero en Nicaragua",
+      "publisher": "Despacho 505",
+      "url": "https://despacho505.com/nacionales/72875-ortega-murillo-control-estatal-sistema-financiero-nicaragua/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Régimen proyecta reducción de casi C$ 11 000 millones en cooperación externa para 2027",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/noticias/presupuesto-2027-caida-cooperacion-externa-nicaragua/",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "27 000 despidos en zonas francas: “Hay mucho miedo”, dicen trabajadores",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/economia/27-000-despidos-en-zonas-francas-hay-mucho-miedo-dicen-trabajadores/",
+      "date": "2026-06-15"
+    },
+    {
+      "title": "China se convierte en el principal vendedor para Nicaragua, mientras compras al país se derrumban",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/economia/china-se-convierte-en-el-principal-vendedor-para-nicaragua-mientras-compras-al-pais-se-derrumban/",
+      "date": "2026-06-02"
+    },
+    {
+      "title": "The World Bank in Nicaragua: overview",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/country/nicaragua/overview",
+      "date": null
+    },
+    {
+      "title": "Expulsión masiva: 95 vuelos con más de 10 300 nicas deportados de EE. UU. a Nicaragua",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/reportajes/expulsion-masiva-95-vuelos-con-mas-de-10-300-nicas-deportados-de-ee-uu-a-nicaragua/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Crisis en los cafetales: Buscan a los cortadores “casa a casa”",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/economia/crisis-en-los-cafetales-buscan-a-los-cortadores-casa-a-casa/",
+      "date": "2026-06-28"
+    },
+    {
+      "title": "De negar la covid-19 a minimizar El Niño: la obstinación del régimen Ortega-Murillo por disimular las crisis",
+      "publisher": "Divergentes",
+      "url": "https://www.divergentes.com/el-nino-nicaragua-2027-sequia-negacionismo-ortega-murillo/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Nicaragua es el país de América Latina que más pierde de su PIB por el calor extremo",
+      "publisher": "Divergentes",
+      "url": "https://www.divergentes.com/nicaragua-es-el-pais-de-america-latina-que-mas-pierde-de-su-pib-por-el-calor-extremo/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Nicaragua Demands Colombia Comply with ICJ Ruling Following Break in Diplomatic Relations",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/en/english/nicaragua-demands-colombia-comply-with-icj-ruling-following-break-in-diplomatic-relations/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Nicaragua-China Alliance to “Combat Cybercrime” Fuels Fears of Digital Surveillance",
+      "publisher": "Divergentes",
+      "url": "https://www.divergentes.com/nicaragua-china-alliance-cybercrime-digital-surveillance/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Nicaraguan Canal and Development Project",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nicaraguan_Canal_and_Development_Project",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Situación de Nicaragua sigue siendo una “amenaza” para EE. UU.",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/noticias/situacion-de-nicaragua-sigue-siendo-una-amenaza-para-ee-uu/",
+      "date": "2026-11-06"
+    },
+    {
+      "title": "2026 in Nicaragua",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2026_in_Nicaragua",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Nicaragua entra al bloque económico ruso, pero sin voto ni ventajas arancelarias",
+      "publisher": "Despacho 505",
+      "url": "https://despacho505.com/politica/72871-nicaragua-observador-bloque-economico-euroasiatico/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Costa Rica–Nicaragua San Juan River border dispute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Costa_Rica%E2%80%93Nicaragua_San_Juan_River_border_dispute",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Contaminación por mercurio y cianuro amenaza al río San Juan",
+      "publisher": "Confidencial (EFE)",
+      "url": "https://confidencial.digital/noticias/contaminacion-por-mercurio-y-cianuro-amenaza-al-rio-san-juan/",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Ortega y Murillo mantienen millonarios gastos para fallido proyecto canalero",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/politica/ortega-y-murillo-mantienen-millonarios-gastos-para-fallido-proyecto-canalero/",
+      "date": "2026-04-22"
+    },
+    {
+      "title": "Dependencia millonaria: Nicaragua compra más energía en la región",
+      "publisher": "Confidencial",
+      "url": "https://confidencial.digital/economia/dependencia-millonaria-nicaragua-compra-mas-energia-en-la-region/",
+      "date": "2026-07-03"
+    },
+    {
+      "title": "El béisbol de Nicaragua en el círculo de espera: ¿Qué pasa con el deporte rey?",
+      "publisher": "Divergentes",
+      "url": "https://www.divergentes.com/el-beisbol-de-nicaragua-en-el-circulo-de-espera-que-pasa-con-el-deporte-rey/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Nicaraguan Sign Language",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nicaraguan_Sign_Language",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Lake Nicaragua",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lake_Nicaragua",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "The Rise and Fall of Walter Luna: Union Leader, Businessman Betrayed by the Ortega-Murillo Regime",
+      "publisher": "Divergentes",
+      "url": "https://www.divergentes.com/walter-luna-union-leader-businessman-betrayed/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Sandinista National Liberation Front",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sandinista_National_Liberation_Front",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Brooklyn Rivera (politician)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brooklyn_Rivera_(politician)",
+      "date": "2026-10-05"
+    },
+    {
+      "title": "Territorial disputes of Nicaragua",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Territorial_disputes_of_Nicaragua",
+      "date": "2026-08-10"
+    },
+    {
+      "title": "BTI 2026 Country Report: Nicaragua",
+      "publisher": "Bertelsmann Stiftung",
+      "url": "https://bti-project.org/en/reports/country-report/NIC",
+      "date": null
+    },
+    {
+      "title": "Humberto Ortega",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Humberto_Ortega",
+      "date": "2026-07-25"
+    },
+    {
+      "title": "Costa Rica: Nicaraguans Left Unprotected",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/12/15/costa-rica-nicaraguans-left-unprotected",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Colombia Clarifies That It Will Maintain Consular Relations with Nicaragua and Cuba",
+      "publisher": "Confidencial (EFE)",
+      "url": "https://confidencial.digital/en/english/colombia-clarifies-that-it-will-maintain-consular-relations-with-nicaragua-and-cuba/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Lengua de señas nicaragüense",
+      "publisher": "Wikipedia (Spanish)",
+      "url": "https://es.wikipedia.org/wiki/Idioma_de_se%C3%B1as_de_Nicaragua",
+      "date": "2026-07-03"
+    },
+    {
+      "title": "1931 Nicaragua earthquake",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1931_Nicaragua_earthquake",
+      "date": "2026-07-26"
+    },
+    {
+      "title": "1972 Nicaragua earthquake",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1972_Nicaragua_earthquake",
+      "date": "2026-08-27"
+    },
+    {
+      "title": "UNAMOS",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/UNAMOS",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Medardo Mairena",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Medardo_Mairena",
+      "date": "2026-08-02"
+    },
+    {
+      "title": "Electricity sector in Nicaragua",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Electricity_sector_in_Nicaragua",
+      "date": "2026-10-10"
+    }
+  ],
+  "review": {
+    "date": "2026-12-23",
+    "changed": [
+      "Employers’ council (COSEP): shown as an existing body that the state ignores. The government dissolved it in March 2023 with eighteen other chambers, a month after deporting its former leaders. Actor, divide and precedent rewritten.",
+      "Succession: the best-known precedent was missing. In 2024 the founder of the army, brother of the co-president, doubted the succession in public, was put under house arrest and died. Added, with the army chief’s six extra years.",
+      "Army: it did not receive and lose “the ports” but the directorate that licenses ships and supervises ports.",
+      "Two actors were missing: the Sandinista dissidents of Unamos and the peasant movement against the canal.",
+      "Exile divide: the title said that the state “drove abroad” its opponents. It is now neutral, and the government’s own account of 2018, a coup attempt directed from abroad, is given beside the finding of the UN experts.",
+      "Exile divide: added the capture of Venezuela’s president and the arrests that followed in Nicaragua, the exit from the Central American Parliament, and that nobody has been found to have ordered the attacks in Costa Rica.",
+      "Russia was listed as backing one side of the succession quarrel, which its source does not say. Moved to the divide between government and opposition, where it backs the state.",
+      "Caribbean coast: one side was named in its opponents’ words; renamed. Added the government’s recognition of the claims, its arrests of notaries and the Border Territory Law of 2025.",
+      "Forest guards: only four of the eight known sentences concern the killings at Kiwakumbai. The other four are for organised crime and weapons.",
+      "Settlers: “documents show” became “documents gathered by an environmental group suggest”.",
+      "Pension fund: 6.6 and 8.1 billion córdobas were all transfers to the fund, not the subsidy, which goes from 3.8 billion in 2025 to 6.6 billion in 2027.",
+      "Police: 104,400 is an economist’s count, now said, beside the 17,299 posts of the budget.",
+      "Deportations: 11,300 was a newspaper’s estimate for the whole year; replaced by the 10,311 counted to the end of November.",
+      "Sign language: a law of 2009 already recognises it as the official means of communication of deaf people; added.",
+      "Bishops: added the house arrest of a retired bishop, which state media deny.",
+      "Pay: “low debt” is 48% of the economy, so moderate; bonuses for schools and assets frozen without a judge had no support in the sources and are gone.",
+      "Canal: added that the concession was cancelled in 2024. Colombia: consular relations remain. Exports: the share bought by the United States is now dated and sourced.",
+      "Managua earthquake: chance raised from 0.27 to 0.4, since the city was devastated twice in the last 95 years; the 1931 earthquake added.",
+      "Chances of ten other threads lowered, and the tilt towards autocracy from 1.45 to 1.4. One flat aside rewritten and one corrected."
+    ],
+    "unconfirmed": [
+      "No web search was possible during the check, only the cited pages, the front pages of three Nicaraguan outlets and Wikipedia. An event of late 2026 that none of them reports would be missing.",
+      "Most facts of 2026 rest on newsrooms in exile, chiefly Confidencial, Divergentes and Despacho 505; the government rarely gives its version.",
+      "The cancelled election was due in November 2027 according to Wikipedia and in November 2026 according to Despacho 505; the file keeps 2027, which fits the six-year term.",
+      "The quarrel between two sons of the couple over the customs is Confidencial’s account alone.",
+      "The dead at Kiwakumbai are nine or eleven depending on the source; the count of banished clergy runs from 117 to 261 with the definition used.",
+      "That the army is discontented is an inference; no officer in service has said so.",
+      "The two actors added have no short phrase yet in the file of sentences, so their short names are used.",
+      "All 70 sources answer when opened one at a time. Opened all at once on a busy machine, many time out, Wikipedia among them; Mongabay also refuses some download tools."
+    ]
+  }
+}
