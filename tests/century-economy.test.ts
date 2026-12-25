@@ -295,17 +295,19 @@ test('No shortage and no other blow comes in nearly every future at once', () =>
 test('AI that comes later to poor countries brings them all of its gains or part of them, as the century draws', () => {
   // By hand: the same future with AI’s part of growth and without it. A country that grows rich on the way kept its place in the queue only from this repair on: before, its delay shrank and the years between were lost.
   const readings = (setup.readings ?? []).map((reading) => ({ ...reading, remoteWork: { ...reading.remoteWork, explosive: 2032 } })), still = readings.map((reading) => ({ ...reading, growthBoost: { ...reading.growthBoost, explosive: 0 } }))
-  const seed = Array.from({ length: 200 }, (_, k) => k).find((k) => { const run = century({ setup: { ...setup, readings: readings }, seed: k, to: 2100, quiet: true }); return run.path === 'explosive' && run.stopped === null })!
-  const runsAt = (draw: number): Century[] => [readings, still].map((all) => century({ setup: { ...setup, readings: all }, seed: seed, to: 2100, held: { 'ai for the poor|0': draw }, quiet: true }))
+  // Five futures, and the middle one read: the wars and slumps of a single one move the poor by a tenth against the rich.
+  const seeds = Array.from({ length: 60 }, (_, k) => k).filter((k) => { const run = century({ setup: { ...setup, readings: readings }, seed: k, to: 2100, quiet: true }); return run.path === 'explosive' && run.stopped === null }).slice(0, 5)
+  const runsAt = (seed: number, draw: number): Century[] => [readings, still].map((all) => century({ setup: { ...setup, readings: all }, seed: seed, to: 2100, held: { 'ai for the poor|0': draw }, quiet: true }))
   const middle = (list: number[]): number => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)]
-  const gains = (draw: number): [number, number] => {
-    const [fast, none] = runsAt(draw), gained = (iso3: string): number => Math.log(income({ run: fast, place: iso3, year: 2100 }) / income({ run: none, place: iso3, year: 2100 }))
+  const gains = (seed: number, draw: number): [number, number] => {
+    const [fast, none] = runsAt(seed, draw), gained = (iso3: string): number => Math.log(income({ run: fast, place: iso3, year: 2100 }) / income({ run: none, place: iso3, year: 2100 }))
     return [middle(setup.start.countries.filter((c) => c.gdp > 3000 && c.gdp < 8000).map((c) => gained(c.iso3))), middle(setup.start.countries.filter((c) => c.gdp > 40000 && !gulf.includes(c.iso3)).map((c) => gained(c.iso3)))]
   }
-  const [[poor, rich], [less, kept]] = [gains(1), gains(0)]
-  assert.ok(rich > 0.3 && poor > 0.88 * rich, `future ${seed}: AI multiplies the income of poor countries by e to the ${poor.toFixed(2)}, of rich ones by e to the ${rich.toFixed(2)}`)
+  assert.equal(seeds.length, 5)
+  const all = seeds.map((seed) => [gains(seed, 1), gains(seed, 0)]), high = middle(all.map(([[poor, rich]]) => poor / rich)), low = middle(all.map(([, [less, kept]]) => less / kept)), moved = middle(all.map(([[, rich], [, kept]]) => Math.abs(kept / rich - 1)))
+  assert.ok(all.every(([[, rich]]) => rich > 0.3) && high > 0.88, `poor countries gain ${high.toFixed(2)} of what rich ones do`)
   // At the other end the poor gain about half, as in the IMF's paper, and the rich as much as before.
-  assert.ok(less < 0.75 * kept && less > 0.4 * kept && Math.abs(kept / rich - 1) < 0.15, `at the low end the poor gain ${less.toFixed(2)}, the rich ${kept.toFixed(2)}`)
+  assert.ok(low < 0.75 && low > 0.4 && moved < 0.15, `at the low end the poor gain ${low.toFixed(2)} of what the rich do, and the rich move by ${moved.toFixed(2)}`)
 })
 
 test('Luck that sets countries apart does not move the world', () => {

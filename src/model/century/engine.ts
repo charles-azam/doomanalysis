@@ -192,6 +192,8 @@ export const responses: readonly Response[] = ['mild', 'severe', 'extreme']
  * Extreme: beyond any estimate, judged. In the last two each degree above two costs half as much again (judged).
  */
 const harms: Record<Response, { low: number; value: number; high: number }> = { mild: { low: 2.2, value: 2.9, high: 3.5 }, severe: { low: 12, value: 16, high: 20 }, extreme: { low: 20, value: 25, high: 30 } }
+/** The share of people whose country has had a new conflict, a coup or a fall of output within three years, in a usual year of 1966 to 2025 (scripts/century/healing.ts). */
+const usualStress = 0.156
 /** How far the world's total of conflicts and coups follows the share of people whose country is in a crisis: not at all, by half, in full (judged). */
 const contagion: Record<Response, number> = { mild: 0, severe: 0.5, extreme: 1 }
 /** How much of what a country gains in income after the start still shields it from storms and floods (judged). */
@@ -207,8 +209,11 @@ export function timesAsOften({ kind, warming }: { kind: 'rain' | 'drought' | 'ho
 }
 /** What a new conflict and a coup go on to cost, in log points of income for a country of 20 million, over about ten years: set so that futures show what the record shows (research/century/tests.md, tests 1 and 2). */
 export const wounds = { start: 0.08, coup: 0.035 }
-/** What these cost the average country in a year of the record, 1966 to 2025: 145 conflicts and 191 coups in 10,620 country-years. The fitted averages already hold it, so it is given back to all. */
-const usualScar = 0.002
+/**
+ * What these cost a country of 20 million in a usual year of the record, 1966 to 2025: at the frontier, and more for each step of e below it, up to two and a half (scripts/century/healing.ts). The fitted averages already hold it,
+ * so a country gets back what countries of its income and size usually lose, and not what it loses itself: where crises come more often than on record, the world pays for them.
+ */
+const usualScar = { frontier: 0.0003, step: 0.0012 }
 /** What one crisis adds to the log-odds of another in the next three years, and the chance a year that a new conflict brings a bad year (tests 4 to 7). */
 export const links = { startToCoup: 0.7, fallToStart: 0.3, fallToCoup: 0.3, badYear: 0.03 }
 /**
@@ -217,7 +222,7 @@ export const links = { startToCoup: 0.7, fallToStart: 0.3, fallToCoup: 0.3, badY
  */
 const regained10 = 0.1
 /** How much more often a flood kills many where incomes grow, beside what rich and poor countries of the same year show: within countries since 1980 each doubling of income took a fifth of the deadly floods, against a third between countries. For storms the two agree (research/century/tests.md). */
-const shieldOf = { earthquake: 1, storm: 1, flood: 0.6 } as const
+const shieldOf = { storm: 1, flood: 0.6 } as const
 /** A fall of output that counts as one of the crises (tests 3 and 5 to 7). */
 const steep = 0.07
 /** Neighbours of Russia in NATO, whose danger the services of several states call rising in 2026. The chance of a fight is raised threefold now, half as much every five years (judged). */
@@ -446,10 +451,10 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
   const outlook = ahead ? draws.pick('growth source', 0, 0, tuned.outlooks ?? [], ({ weight }) => weight) : undefined
   /** Output the world loses for each degree, in per cent, and how it falls on hot and cool countries. */
   const harm = harms[response], worldDamage = setup.numbers['damage-world']?.value === 0 ? 0 : from >= 2025 ? clamp(fromQuantiles({ u: draws.uniform('number', 'damage-world', 0), p10: harm.low, p50: harm.value, p90: harm.high }), harm.low * 0.7, harm.high * 1.3) : drawn('damage-world', { low: 0.6, value: 2.9, high: 15 })
-  /** Whether poor countries gain on rich ones. They did from about 1980 to 2013, and neither before nor since: half of the years since 1960. So it stops and starts, for about 25 and 33 years on average. Off in 2025. */
+  /** Whether poor countries gain on rich ones. They did from about 1980 to 2013, and neither before nor since: half of the years since 1960. So it stops and starts, for about 25 and 33 years on average. Off until 2031, where the forecasts of the Monetary Fund hold. */
   let catching = from < 2025
-  /** The share of people whose country has had a new conflict, a coup or a fall of output within three years: usually, and now. */
-  let stress = 0, usualStress: number | null = null
+  /** The share of people whose country has had a new conflict, a coup or a fall of output within three years. */
+  let stress = 0
   /** How much the world's totals of new conflicts and coups rise with it. */
   let spreads = 1
   /** How much more often new epidemics come from 2050 on than today: more people, farms and roads where wild animals live. */
@@ -688,12 +693,11 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     }
 
     // 2. The world economy: one shared shock a year, and one for each region.
-    if (ahead && draws.uniform('catch-up switch', 0, year) < (catching ? 0.03 : 0.04)) catching = !catching
+    if (ahead && year > 2031 && draws.uniform('catch-up switch', 0, year) < (catching ? 0.03 : 0.04)) catching = !catching
     const g = { ...rates.growth, gap: catching ? pull : 0 }
     const near = (when: number): number => Number(year - when <= 3 && year > when)
     stress = countries.reduce((sum, c) => sum + c.pop * Math.max(near(c.lastStart), near(c.coupYear), near(c.lastFall)), 0) / countries.reduce((sum, c) => sum + c.pop, 0)
-    if (year === from + 4) usualStress = Math.max(0.1, stress)
-    spreads = ahead && usualStress !== null ? Math.min(3, Math.max(1, stress / Math.max(0.1, usualStress))) ** contagion[response] : 1
+    spreads = ahead ? Math.min(3, Math.max(1, stress / usualStress)) ** contagion[response] : 1
     shared = g.world.mean + longRun * Math.min(1, (year - from) / 15) + g.world.carry * (shared - g.world.mean - longRun * Math.min(1, (year - 1 - from) / 15)) + g.world.spread * tuned.jumps * Math.sqrt(1 - g.world.carry ** 2) * draws.normal('world growth', 0, year) * (year === known ? 0.3 : 1)
     let worldSlump = -1
     if (shared < -0.012) {
@@ -797,7 +801,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       // Where the ground or the sea does not make them, none comes.
       if (places[c.iso3] === undefined) continue
       const least = bound(c, setup.disasters.least), wanted = bound(c, setup.disasters.great), named = namedIn.get(`${kind} ${c.iso3}`), sort = { kind: setup.disasters.kinds[kind], top: topOf({ kind: setup.disasters.kinds[kind], worst: setup.disasters.worst, people: c.pop, least: least }) }
-      const shield = ahead ? start.countries[c.at].gdp * Math.max(0.2, c.gdp / start.countries[c.at].gdp) ** (shielding[response] * shieldOf[kind]) : c.gdp
+      const shield = ahead ? start.countries[c.at].gdp * Math.max(0.2, c.gdp / start.countries[c.at].gdp) ** (kind === 'earthquake' ? 1 : shielding[response] * shieldOf[kind]) : c.gdp
       const more3 = ahead && kind !== 'earthquake' ? timesAsOften({ kind: 'rain', warming: warming }) / timesAsOften({ kind: 'rain', warming: warmingAtStart }) : 1
       const often = more3 * logistic(base + income * (Math.log(shield) - 9) + more * (Math.log(c.pop) - 16) + places[c.iso3]) - (named === undefined ? 0 : named / Math.max(1e-3, shareOver({ ...sort, times: wanted / least })))
       if (draws.uniform(`great ${kind}`, c.at, year) >= often) continue
@@ -1106,7 +1110,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       // The trade that a great war broke comes back as the losses of a catastrophe do.
       const cut = -Math.log(1 - Math.min(0.6, broken.share[c.at])), reopened = 0.13 * c.trade
       c.trade += cut - reopened
-      change += dilution({ came: c.beyond, closing: c.closing, hosting: hosting }) + prices - scar - bad + usualScar - defaulted - rivalry - heatLoss - 0.05 * c.shock - c.warLoss - 0.02 * Number(c.coupYear === year) - cut + reopened + rebound - (c.hunger.last >= year ? (0.49 * c.hunger.yearly) / c.pop : 0) - owed
+      change += dilution({ came: c.beyond, closing: c.closing, hosting: hosting }) + prices - scar - bad + (usualScar.frontier + usualScar.step * clamp(Math.log(frontier / c.gdp), 0, 2.5)) * sized(c) - defaulted - rivalry - heatLoss - 0.05 * c.shock - c.warLoss - 0.02 * Number(c.coupYear === year) - cut + reopened + rebound - (c.hunger.last >= year ? (0.49 * c.hunger.yearly) / c.pop : 0) - owed
       // The news a file was written from was known to the Fund too, so its lean on growth counts once the forecast ends.
       const whole = change + (promised ? 0 : Math.log(c.cast?.tilt.growth ?? 1) * 0.012)
       // Nobody but sellers of oil and gas has stood above 2.3 times the middle of the 25 richest countries, where Luxembourg stood in 2001. Whoever comes that far grows only as they do, or gets back what a catastrophe took (below).

@@ -11,27 +11,27 @@ export const levels = [
 export type Level = 1 | 2 | 3 | 4 | 5
 export const levelOfShare = (share: number): Level => (share < 0.01 ? 1 : share < 0.1 ? 2 : share < 0.5 ? 3 : 4)
 
-/** The worst level a century reaches: by its dead over any ten years, by the people who have lost decent living conditions, and by both together. */
+/** The worst level a century reaches: by its dead over any ten years, by the people who have lost decent living conditions, and by the worse of the two. The two are counted apart and never added. */
 export function levelOf({ run }: { run: Pick<Century, 'world' | 'stopped' | 'ending'> }): { dead: Level; lost: Level; both: Level; deadMost: number; lostMost: number } {
   const lived = run.world.filter(({ year }) => run.stopped === null || year < run.stopped)
-  const deadMost = Math.max(...lived.map(({ killed10 }) => killed10)), lostMost = Math.max(...lived.map(({ lost }) => lost)), bothMost = Math.max(...lived.map(({ killed10, lost }) => killed10 + lost))
+  const deadMost = Math.max(...lived.map(({ killed10 }) => killed10)), lostMost = Math.max(...lived.map(({ lost }) => lost))
   // Nothing is simulated after more than half of all people died in a year. Whether such a world recovers is judged: it does unless nine in ten are dead. Machines that take over leave no way back.
   if (run.stopped !== null) {
     const before = lived[lived.length - 1]?.pop ?? 1, after = run.world.find(({ year }) => year === run.stopped)?.pop ?? 0
     const end: Level = run.ending === 'machines' || after < before * 0.1 ? 5 : 4
     return { dead: end, lost: levelOfShare(lostMost), both: end, deadMost: 1, lostMost: lostMost }
   }
-  return { dead: levelOfShare(deadMost), lost: levelOfShare(lostMost), both: levelOfShare(bothMost), deadMost: deadMost, lostMost: lostMost }
+  return { dead: levelOfShare(deadMost), lost: levelOfShare(lostMost), both: levelOfShare(Math.max(deadMost, lostMost)), deadMost: deadMost, lostMost: lostMost }
 }
 
 /** What brings a future to level 3 or worse. */
 export const causes = ['war', 'disease', 'machines', 'poverty', 'heat'] as const
 export type Cause = (typeof causes)[number]
-/** What did most: the deadliest event of the ten worst years where the dead come first, and otherwise what took decent living conditions from more people. */
+/** What did most: the deadliest event of the ten worst years where the dead alone reach the level, and otherwise what took decent living conditions from more people. */
 export function causeOf({ run }: { run: Pick<Century, 'world' | 'stopped' | 'ending' | 'events'> }): Cause {
   if (run.stopped !== null) return run.ending === 'machines' ? 'machines' : run.ending === 'war' ? 'war' : causeOfDead({ events: run.events, year: run.stopped })
-  const worst = run.world.reduce((a, b) => (b.killed10 + b.lost > a.killed10 + a.lost ? b : a))
-  if (worst.killed10 > worst.lost) return causeOfDead({ events: run.events, year: worst.year })
+  const { dead, lost } = levelOf({ run: run }), worst = run.world.reduce((a, b) => (dead >= lost ? b.killed10 > a.killed10 : b.lost > a.lost) ? b : a)
+  if (dead >= lost) return causeOfDead({ events: run.events, year: worst.year })
   return worst.inHeat > worst.lost / 2 ? 'heat' : 'poverty'
 }
 function causeOfDead({ events, year }: { events: Century['events']; year: number }): Cause {

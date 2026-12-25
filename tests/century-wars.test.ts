@@ -634,13 +634,15 @@ test('Peace breaks in its first year as often as on the record, and calm countri
 test('The five fight far from home where a reader sees why, a giant’s wars are short, and a side much stronger than its enemy calls nobody', () => {
   const five = new Set(['USA', 'RUS', 'CHN', 'GBR', 'FRA']), named = new Set(Object.entries(setup.casts).flatMap(([iso3, cast]) => cast.rivals.filter((rival) => rival.rung >= 1).map((rival) => [iso3, rival.iso3].sort().join('-'))))
   const past = setup.pairs.past['2025'], count = { far: 0, free: 0, bare: 0, wars: 0, years: 0, long: 0, called: 0, came: 0, met: 0, lost: 0, theirs: 0, strange: 0 }
-  for (let seed = 0; seed < 100; seed++) {
-    const free = new Map<string, number>(), giants = new Set<string>(), fought = new Set<string>()
+  // Two hundred futures: France and the United Kingdom fight a state new to them once in five, too seldom to count on fewer.
+  for (let seed = 0; seed < 200; seed++) {
+    const free = new Map<string, number>(), giants = new Set<string>(), fought = new Set<string>(), strength = new Map<string, number>()
     const run = century({ setup: setup, seed: 7000 + seed, to: 2090, quiet: true, watch: ({ year, when, countries, pairs }) => {
       if (when !== 'end' || year < 2026) return
       for (const c of countries) free.set(`${c.iso3} ${year}`, c.libdem)
       for (const pair of pairs) {
-        const force = [pair.a, pair.b].map((side) => side.pop * side.gdp ** 2), weak = force[0] < force[1] ? 0 : 1, times = force[1 - weak] / force[weak]
+        // As both stood when the war began: a year of nuclear war can make a giant of a small enemy.
+        const force = [pair.a, pair.b].map((side) => strength.get(side.iso3) ?? side.pop * side.gdp ** 2), weak = force[0] < force[1] ? 0 : 1, times = force[1 - weak] / force[weak]
         if (pair.level !== 2) { giants.delete(pair.id); continue }
         if (pair.started === year && !pair.ally && !pair.old && year >= 2027 && pair.beside) {
           const side = 1 - pair.attacker
@@ -649,6 +651,7 @@ test('The five fight far from home where a reader sees why, a giant’s wars are
         }
         if (giants.has(pair.id)) { count.years++; count.long += Number(year - pair.started >= 4) }
       }
+      for (const c of countries) strength.set(c.iso3, c.pop * c.gdp ** 2)
     } })
     for (const event of run.events) {
       const id = [...event.places.slice(0, 2)].sort().join('-'), powers = event.places.slice(0, 2).filter((place) => five.has(place)), target = event.places.find((place) => !five.has(place))

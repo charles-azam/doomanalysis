@@ -22,8 +22,9 @@ test('A future gets the worst level it reaches, and the levels add up under each
   const year = ({ at, dead, lost, people = 8e9 }: { at: number; dead: number; lost: number; people?: number }): Century['world'][number] => ({ year: at, killed10: dead, lost: lost, pop: people }) as Century['world'][number]
   const reached = (world: Century['world'], stopped: number | null = null, ending: Century['ending'] = 'muddle'): number[] => { const { dead, lost, both } = levelOf({ run: { world: world, stopped: stopped, ending: ending } }); return [dead, lost, both] }
   assert.deepEqual(reached([year({ at: 2030, dead: 0.001, lost: 0.002 }), year({ at: 2031, dead: 0, lost: 0 })]), [1, 1, 1])
-  // The dead and those who lost decent living conditions in the same year count together, and what came back later still counts.
-  assert.deepEqual(reached([year({ at: 2030, dead: 0.06, lost: 0.06 }), year({ at: 2060, dead: 0, lost: 0 })]), [2, 2, 3])
+  // The dead and those who lost decent living conditions are never added, and what came back later still counts.
+  assert.deepEqual(reached([year({ at: 2030, dead: 0.06, lost: 0.06 }), year({ at: 2060, dead: 0, lost: 0 })]), [2, 2, 2])
+  assert.deepEqual(reached([year({ at: 2030, dead: 0.12, lost: 0.06 }), year({ at: 2060, dead: 0, lost: 0.2 })]), [3, 3, 3])
   assert.deepEqual(reached([year({ at: 2030, dead: 0, lost: 0.6 })]), [1, 4, 4])
   // Where more than half die the record stops: level 4, and level 5 if nine in ten are dead or machines have taken over.
   assert.deepEqual(reached([year({ at: 2030, dead: 0, lost: 0 }), year({ at: 2031, dead: 1, lost: 1, people: 3e9 })], 2031, 'war'), [4, 1, 4])
