@@ -206,9 +206,13 @@ export function timesAsOften({ kind, warming }: { kind: 'rain' | 'drought' | 'ho
   return row[at - 1] + ((row[at] - row[at - 1]) * (Math.max(0, warming) - degrees[at - 1])) / (degrees[at] - degrees[at - 1])
 }
 /** What a new conflict and a coup go on to cost, in log points of income for a country of 20 million, over about ten years: set so that futures show what the record shows (research/century/tests.md, tests 1 and 2). */
-export const wounds = { start: 0.1, coup: 0.07 }
+export const wounds = { start: 0.08, coup: 0.035 }
 /** What one crisis adds to the log-odds of another in the next three years, and the chance a year that a new conflict brings a bad year (tests 4 to 7). */
 export const links = { startToCoup: 0.7, fallToStart: 0.3, fallToCoup: 0.3, badYear: 0.03 }
+/** What is left of the fitted pace at which a country grows back to its best years, so that a fall of output costs in futures what it costs on record after ten years (test 3). */
+const regained10 = 0.6
+/** How much more often a flood kills many where incomes grow, beside what rich and poor countries of the same year show: within countries since 1980 each doubling of income took a fifth of the deadly floods, against a third between countries. For storms the two agree (research/century/tests.md). */
+const shieldOf = { earthquake: 1, storm: 1, flood: 0.6 } as const
 /** Neighbours of Russia in NATO, whose danger the services of several states call rising in 2026. The chance of a fight is raised threefold now, half as much every five years (judged). */
 const facingRussia = new Set(['EST', 'LVA', 'LTU', 'POL', 'FIN', 'NOR'])
 export type Options = {
@@ -592,9 +596,9 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       lost += c.pop * (1 - (1 - pushed) * (1 - inHeat)); slain += c.killed; hotter += c.pop * inHeat
       cleanSum += c.pop * c.energy * c.plug * c.clean; cleanWeight += c.pop * c.energy * c.plug
     }
-    tolls.push(slain / pop)
     const last = world[world.length - 1]
-    world.push({ year: year, lost: lost / pop, inHeat: hotter / pop, killed10: Math.min(1, tolls.slice(-10).reduce((sum, value) => sum + value, 0)), pop: pop, gdp: gdp, warming: warming - chill, chill: chill, co2: co2 / 1e9, ships: last?.ships ?? shipsAtStart, net: last?.net ?? co2 / 1e9 + shipsAtStart + 4, slowed: false, oil: last?.oil ?? 1, ai: aiLevel(year, 0), robots: logistic((year - robotYear) / 2.5), cleanEnergy: cleanSum / cleanWeight, energy: last?.energy ?? 1, asked: last?.asked ?? 1, dead: deadTotal, livingLow: low / pop, livingHigh: high / pop, under10: poor / pop, living: average / pop, behind: behind / pop })
+    tolls.push(Math.min(1, slain / Math.max(pop, last?.pop ?? pop)))
+    world.push({ year: year, lost: lost / pop, inHeat: hotter / pop, killed10: 1 - tolls.slice(-10).reduce((left, value) => left * (1 - value), 1), pop: pop, gdp: gdp, warming: warming - chill, chill: chill, co2: co2 / 1e9, ships: last?.ships ?? shipsAtStart, net: last?.net ?? co2 / 1e9 + shipsAtStart + 4, slowed: false, oil: last?.oil ?? 1, ai: aiLevel(year, 0), robots: logistic((year - robotYear) / 2.5), cleanEnergy: cleanSum / cleanWeight, energy: last?.energy ?? 1, asked: last?.asked ?? 1, dead: deadTotal, livingLow: low / pop, livingHigh: high / pop, under10: poor / pop, living: average / pop, behind: behind / pop })
   }
   /** Stories that put an end to a danger. With those that end an armed group they are the only stories that move a number, and have draws of their own. */
   /** What a story has answered for good: the quarrel of a country file, or two states that became one. */
@@ -786,7 +790,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       // Where the ground or the sea does not make them, none comes.
       if (places[c.iso3] === undefined) continue
       const least = bound(c, setup.disasters.least), wanted = bound(c, setup.disasters.great), named = namedIn.get(`${kind} ${c.iso3}`), sort = { kind: setup.disasters.kinds[kind], top: topOf({ kind: setup.disasters.kinds[kind], worst: setup.disasters.worst, people: c.pop, least: least }) }
-      const shield = ahead ? start.countries[c.at].gdp * Math.max(0.2, c.gdp / start.countries[c.at].gdp) ** shielding[response] : c.gdp
+      const shield = ahead ? start.countries[c.at].gdp * Math.max(0.2, c.gdp / start.countries[c.at].gdp) ** (shielding[response] * shieldOf[kind]) : c.gdp
       const more3 = ahead && kind !== 'earthquake' ? timesAsOften({ kind: 'rain', warming: warming }) / timesAsOften({ kind: 'rain', warming: warmingAtStart }) : 1
       const often = more3 * logistic(base + income * (Math.log(shield) - 9) + more * (Math.log(c.pop) - 16) + places[c.iso3]) - (named === undefined ? 0 : named / Math.max(1e-3, shareOver({ ...sort, times: wanted / least })))
       if (draws.uniform(`great ${kind}`, c.at, year) >= often) continue
@@ -1006,7 +1010,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     // A country under its best income of the last twenty years grows faster: what it had learned and built is not all gone. What a catastrophe or a broken trade took has a way back of its own.
     const told = countries.map((c) => {
       const x = looks[c.at], gap = Math.log(c.gdp / frontier), fallen = Math.max(0, c.best[0].income - Math.log(c.gdp) - c.ruin - c.trade)
-      return g.gap * gap + (g.above - 0.035) * Math.max(0, gap) + g.regain * fallen + g.open * x.open + (gulf.has(c.iso3) ? 0 : g.work * (x.work - workHere)) + g.lives * ((c.life - 70) / 10)
+      return g.gap * gap + (g.above - 0.035) * Math.max(0, gap) + g.regain * (ahead ? regained10 : 1) * fallen + g.open * x.open + (gulf.has(c.iso3) ? 0 : g.work * (x.work - workHere)) + g.lives * ((c.life - 70) / 10)
     })
     /** What sets countries apart says who grows faster, not how fast the world grows: weighed by output it adds up to nothing. */
     const balance = weighed((c) => told[c.at])
@@ -1065,7 +1069,8 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       // From 2025 on every degree is charged in full: the level of growth comes from forecasts of economists, and is set with this cost in it. In past starts the fitted growth already bears what the pace of those years cost, at whatever a degree costs in this century's draw, so only warming beyond that pace takes more.
       // To 2031 the Fund's forecast already holds the usual pace.
       const promised = promisedTo(c, year), heatLoss = (harmOf(c) / usualHarm) * (worldDamage / 100) * (response !== 'mild' && ahead ? 1 + 0.5 * clamp((warming - 2) / 0.5, 0, 1) : 1) * (warming - (world.length > 1 ? world[world.length - 2].warming + world[world.length - 2].chill : warming - usualWarming) - (ahead && !promised ? 0 : usualWarming))
-      const usual = told[c.at] - balance + aged + leaning
+      // What published projections add to the record's growth rests on poor countries catching up. While they do not, a country keeps of it only as much as it is rich.
+      const usual = told[c.at] - balance + aged + leaning * (catching || leaning < 0 ? 1 : clamp(1 - Math.log(frontier / c.gdp) / Math.log(20), 0, 1))
       // What a new conflict or a coup goes on to cost is lost for good: the best years behind it, towards which a country grows back, come down with it.
       const scar = 0.2 * c.wound
       c.wound -= scar
