@@ -207,6 +207,8 @@ export function timesAsOften({ kind, warming }: { kind: 'rain' | 'drought' | 'ho
 }
 /** What a new conflict and a coup go on to cost, in log points of income for a country of 20 million, over about ten years: set so that futures show what the record shows (research/century/tests.md, tests 1 and 2). */
 export const wounds = { start: 0.08, coup: 0.035 }
+/** What these cost the average country in a year of the record, 1966 to 2025: 145 conflicts and 191 coups in 10,620 country-years. The fitted averages already hold it, so it is given back to all. */
+const usualScar = 0.002
 /** What one crisis adds to the log-odds of another in the next three years, and the chance a year that a new conflict brings a bad year (tests 4 to 7). */
 export const links = { startToCoup: 0.7, fallToStart: 0.3, fallToCoup: 0.3, badYear: 0.03 }
 /** What is left of the fitted pace at which a country grows back to its best years, so that a fall of output costs in futures what it costs on record after ten years (test 3). */
@@ -846,11 +848,11 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     const looks = countries.map((c) => look({ c: c, countries: countries, year: year }))
 
     // 6. Fighting inside countries. The fitted chance is moved by the country file, then the world total is put back.
-    const chance = looks.map((x, at) => (countries[at].civil === 0 && !territories.has(countries[at].iso3) ? logistic(rules.onset.base + tuned.lean.onset + era.fighting + links.fallToStart * near(countries[at].lastFall) + strainOf(countries[at]) + dot(rules.onset.weights, developed(x, at, brings.onset))) : 0))
+    const chance = looks.map((x, at) => (countries[at].civil === 0 && !territories.has(countries[at].iso3) ? logistic(rules.onset.base + tuned.lean.onset + era.fighting + strainOf(countries[at]) + dot(rules.onset.weights, developed(x, at, brings.onset))) : 0))
     // A shock moves where conflicts begin. When every country is shocked at once none stands out, so the mean comes off before the world's total is put back: else a replay without an epidemic would keep the epidemic's total.
     const usualShock = 1 + 0.8 * chance.reduce((sum, value, at) => sum + value * countries[at].shock, 0) / Math.max(1e-9, chance.reduce((sum, value) => sum + value, 0))
     // Where every quarrel is settled nobody is left to fight, and the chance goes to the other countries.
-    const lean = countries.map((c) => Number(c.divides.length === 0 || c.divides.some((divide) => likely(divide) > 0)) * c.stake * (c.cast ? c.cast.tilt.civilWar : 1) * clamp(Math.exp(0.5 * Math.max(-1, ...c.divides.map((divide) => (divide.away ? -1 : (divide.heat - divide.rung) * Math.min(1, divide.share * 3))))), 0.6, 1.8) * (1 + 0.8 * c.shock) / usualShock * (year <= c.mindful ? c.again : 1))
+    const lean = countries.map((c) => Number(c.divides.length === 0 || c.divides.some((divide) => likely(divide) > 0)) * c.stake * (c.cast ? c.cast.tilt.civilWar : 1) * clamp(Math.exp(0.5 * Math.max(-1, ...c.divides.map((divide) => (divide.away ? -1 : (divide.heat - divide.rung) * Math.min(1, divide.share * 3))))), 0.6, 1.8) * (1 + 0.8 * c.shock) / usualShock * (year <= c.mindful ? c.again : 1) * Math.exp(links.fallToStart * near(c.lastFall)))
     // The file says where, the record how many: among countries that never fought, among those in their first three years of peace and among the others. With one total for all, the files gave to old fighting what the record gives to peace, and nearly nothing was left for a country's first conflict.
     const stages = countries.map((c) => (c.past === 0 ? 0 : c.calm <= 3 ? 1 : 2))
     const put = [scale.onset, scale.fresh, scale.calm].map((which, stage) => total(year, which, putBack({ values: chance.map((value, at) => (stages[at] === stage ? value : 0)), leans: lean, cap: mostStarts })))
@@ -950,12 +952,14 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
 
     // 8. Coups, uprisings, elections and the slow drift of democracy. The files move the shares, the fitted totals stay.
     // No democracy richer than Spain in 1981 has faced an attempt, in 2,000 country-years above that income. Beyond it the chance is judged to fall with the square of income.
-    const plots = looks.map((x, at) => Number(!territories.has(countries[at].iso3)) * logistic(rules.coup.base + tuned.lean.coup + era.coups + links.startToCoup * near(countries[at].lastStart) + links.fallToCoup * near(countries[at].lastFall) + (rates.rates.coup.own?.[countries[at].iso3] ?? 0) + dot(rules.coup.weights, developed(x, at, brings.coup))) * (countries[at].libdem > 0.5 ? Math.min(1, (25_000 / countries[at].gdp) ** 2) : 1))
-    const putCoups = total(year, scale.coup, putBack({ values: plots, leans: countries.map((c) => c.cast?.tilt.coup ?? 1) }))
+    const plots = looks.map((x, at) => Number(!territories.has(countries[at].iso3)) * logistic(rules.coup.base + tuned.lean.coup + era.coups + (rates.rates.coup.own?.[countries[at].iso3] ?? 0) + dot(rules.coup.weights, developed(x, at, brings.coup))) * (countries[at].libdem > 0.5 ? Math.min(1, (25_000 / countries[at].gdp) ** 2) : 1))
+    // A crisis makes a coup likelier where it is, and the world's total stays that of the record.
+    const shaken = countries.map((c) => Math.exp(links.startToCoup * near(c.lastStart) + links.fallToCoup * near(c.lastFall)))
+    const putCoups = total(year, scale.coup, putBack({ values: plots, leans: countries.map((c) => (c.cast?.tilt.coup ?? 1) * shaken[c.at]) }))
     const open = countries.map((c) => loose(c.libdem) * stirred(c))
     const putLess = total(year, scale.less, putBack({ values: open, leans: countries.map((c) => downhill(c, year)) }))
     const putMore = total(year, scale.more, putBack({ values: open, leans: countries.map((c) => uphill(c, year)) }))
-    for (const c of countries) govern(c, year, looks[c.at], { plot: plots[c.at] * putCoups * spreads, less: putLess, more: putMore })
+    for (const c of countries) govern(c, year, looks[c.at], { plot: plots[c.at] * putCoups * shaken[c.at] * spreads, less: putLess, more: putMore })
 
     // 9. What the sides of each divide do short of war.
     if (!quiet) for (const c of countries) act(c, year)
@@ -1097,7 +1101,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       // The trade that a great war broke comes back as the losses of a catastrophe do.
       const cut = -Math.log(1 - Math.min(0.6, broken.share[c.at])), reopened = 0.13 * c.trade
       c.trade += cut - reopened
-      change += dilution({ came: c.beyond, closing: c.closing, hosting: hosting }) + prices - scar - bad - defaulted - rivalry - heatLoss - 0.05 * c.shock - c.warLoss - 0.02 * Number(c.coupYear === year) - cut + reopened + rebound - (c.hunger.last >= year ? (0.49 * c.hunger.yearly) / c.pop : 0) - owed
+      change += dilution({ came: c.beyond, closing: c.closing, hosting: hosting }) + prices - scar - bad + usualScar - defaulted - rivalry - heatLoss - 0.05 * c.shock - c.warLoss - 0.02 * Number(c.coupYear === year) - cut + reopened + rebound - (c.hunger.last >= year ? (0.49 * c.hunger.yearly) / c.pop : 0) - owed
       // The news a file was written from was known to the Fund too, so its lean on growth counts once the forecast ends.
       const whole = change + (promised ? 0 : Math.log(c.cast?.tilt.growth ?? 1) * 0.012)
       // Nobody but sellers of oil and gas has stood above 2.3 times the middle of the 25 richest countries, where Luxembourg stood in 2001. Whoever comes that far grows only as they do, or gets back what a catastrophe took (below).
