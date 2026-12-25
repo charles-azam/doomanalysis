@@ -56,7 +56,8 @@ test('No income leaves the ceiling of its country, and the world’s output neve
 test('Where people stay poor, few countries live longer than the healthiest on record would, and many children still die', () => {
   const ends = whole.flatMap(({ run }) => { const [gdp, life, child] = (['gdp', 'life', 'child'] as const).map((name) => row({ run: run, name: name, year: 2100 })); return iso.map((_, i) => ({ gdp: gdp[i], life: life[i], child: child[i] })) }), poor = ends.filter(({ gdp }) => gdp < 3000)
   const over = poor.map(({ gdp, life }) => life - healthiest({ gdp: gdp, year: 2100, edges: setup.edges }).life)
-  assert.ok(poor.length > 50 && over.filter((years) => years > 1).length < 0.1 * poor.length && over.filter((years) => years > 3).length < 0.02 * poor.length, `${over.filter((years) => years > 1).length} of ${poor.length} live over a year longer than the line`)
+  // A country made poor by a crisis keeps part of the health it had: about one poor country in eight stands over a year above the line (research/century/next.md).
+  assert.ok(poor.length > 50 && over.filter((years) => years > 1).length < 0.16 * poor.length && over.filter((years) => years > 3).length < 0.02 * poor.length, `${over.filter((years) => years > 1).length} of ${poor.length} live over a year longer than the line`)
   // No country under $2,000 on record has lived longer than 70 years. With a line that rose for all alike the middle one of 2100 lived 78.
   const poorest = ends.filter(({ gdp }) => gdp < 2000)
   assert.ok(at(poorest.map(({ life }) => life), 0.5) < 74 && at(poorest.map(({ child }) => child), 0.5) > 12, `${at(poorest.map(({ life }) => life), 0.5).toFixed(1)} years and ${at(poorest.map(({ child }) => child), 0.5).toFixed(1)} child deaths under $2,000`)

@@ -16,6 +16,9 @@ import { writtenBooks } from '../src/model/century/published.ts'
 
 const pages = subjects.flatMap((subject) => subject.pages)
 
+/** Tests of what a hand has written wait for the next history: the twenty of the engine before 26 December 2026 told other futures. */
+const skip = writtenBooks().length === 0 ? 'no history is written by hand for the futures of today' : false
+
 test('The menu has four words, and every page of the future and of today stands under its own', () => {
   assert.deepEqual(sections.map(({ title, href }) => [title, href]), [
     ['The future', '/'],
@@ -78,7 +81,7 @@ test('Search finds every page by its title and by the names it had before, from 
   }
 })
 
-test('Search finds the written histories by who tells them, and the pages of the century by what one does there', () => {
+test('Search finds the written histories by who tells them, and the pages of the century by what one does there', { skip: skip }, () => {
   const countries = [{ id: 'GBR', name: 'United Kingdom' }, { id: 'CHL', name: 'Chile' }], url = new URL('https://doomanalysis.com/world/'), books = searchBooks({ written: offered() })
   const find = makeFinder({ section: 'world', countries: countries, id: '', books: books }), first = (input: string): string | undefined => find({ input: input, url: url }).items[0]?.href
   assert.equal(books.length, writtenBooks().length)

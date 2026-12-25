@@ -8,7 +8,7 @@ Check the latest commit and the working tree first. This page says what the site
 
 It has two parts.
 
-- **Century** simulates 177 countries, a year at a time, from 2026 to 2100, 10,000 times. A percentage is the share of futures in which a thing happens. The record sets the chance of what it can count, such as wars and coups. What no record can count is judged by Claude and by panels of forecasters, half and half. [The engine guide](research/century/engine.md) gives every rule, its evidence and its test on the past.
+- **Century** simulates 177 countries, a year at a time, from 2026 to 2100, 10,000 times. A percentage is the share of futures in which a thing happens. The record sets the chance of what it can count, such as wars and coups. What no record can count is judged by Claude and by panels of forecasters, half and half. A future is read by the worst of five levels it reaches. How societies answer to crises cannot be measured, so the same futures are run under three assumptions and the site gives the range. [The engine guide](research/century/engine.md) gives every rule, its evidence and its test on the past.
 - **The atlas** shows the world today: statistics since 1960, trade, natural resources, societies and industries, each figure with its source.
 
 The country files in `src/data/century/countries/` serve both: the Divides pages show them and the engine reads them. Nothing else on an atlas page moves a future until the data of Century is rebuilt.
@@ -17,7 +17,7 @@ The country files in `src/data/century/countries/` serve both: the Divides pages
 
 | Word | Address | Pages under it |
 |---|---|---|
-| The future | `/` | Read a century, Twenty histories, One life, What if, Test your guess, all under `/century/` |
+| The future | `/` | Read a century, One life, What if, Test your guess, all under `/century/` |
 | Countries | `/countries/` | One page per simulated country |
 | Today | `/today/` | Every subject of the atlas, under seven headings |
 | Method | `/method/` | How Century works and what it leaves out |
@@ -30,7 +30,7 @@ Retired addresses are redirected in `worker/index.ts`, each straight to its last
 
 | Start | What to try | What to keep |
 |---|---|---|
-| [The front page](https://doomanalysis.com/) | Read how the futures end, then open one | The counts come from `src/model/century/end-parts.ts`, for the page and for the picture of a shared link |
+| [The front page](https://doomanalysis.com/) | Read how bad the futures get, then open one | The counts come from `src/data/century/levels.json`, for the page and for the picture of a shared link. The three assumptions stand together |
 | [A century](https://doomanalysis.com/century/) | Open an event, take it out, compare the two worlds | Every event leads to its causes in that future and to a source of today |
 | [One life](https://doomanalysis.com/century/you/) | Choose a year and a country, then share the link | The title of the shared link says whose life it is |
 | [Test your guess](https://doomanalysis.com/century/2000/) | Name five countries, then read the scores | The engine starts with what was known then |
@@ -55,7 +55,8 @@ Retired addresses are redirected in `worker/index.ts`, each straight to its last
 
 | Task | Read |
 |---|---|
-| Change the engine or a country file | [The engine guide](research/century/engine.md), then its section 18 for the order of a rebuild, about three hours |
+| Change the engine or a country file | [The engine guide](research/century/engine.md), then its section 18 for the order of a rebuild, about four hours |
+| Know what the forecast had to pass, and how it did | [The tests](research/century/tests.md), written before the engine they judge. Their limits do not move |
 | See what is wrong with the engine | [What to correct next](research/century/next.md) |
 | Write or repair a history | [The brief for written histories](research/century/books.md) and [the brief for told ones](research/century/telling-general.md) |
 | Add a country file | [How a country is researched](research/century/country-research.md) |
@@ -66,6 +67,8 @@ Retired addresses are redirected in `worker/index.ts`, each straight to its last
 After a change of the engine, `tests/century-stamps.test.ts` names every result that another engine made.
 
 ## What was retired
+
+The twenty histories written by hand told the futures of the engine before 26 December 2026. A future with the same number is another one today, so they were taken down. They are in the history of the repository, at commit `1d56278`.
 
 The forecast made from Wikipedia and the decision model Jev is under the tag [`v0.4`](https://github.com/charles-azam/doomanalysis/tree/v0.4), with its data, commands and research, and with the working papers for a successor. Nothing in the tree reads it.
 

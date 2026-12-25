@@ -1,21 +1,14 @@
 ---
 import file from '../../../data/century/tests.json'
-
-/** What each test of research/century/tests.md asks, by its number. */
-const asks: Record<string, string> = {
-  '1': 'Income ten years after a conflict begins', '2': 'Income ten years after a coup', '3': 'Income ten years after a sharp fall of output', '4': 'Coups after a new conflict', '5': 'Falls of output after a new conflict', '6': 'Conflicts after a fall of output', '7': 'Coups after a fall of output',
-  '8a': 'Countries poorer in 2070', '8b': 'Countries poorer in 2025, from 1980', '9': 'Wars from seven past starts', '10': 'World totals from seven past starts', '11': 'One degree warmer', '12': 'Deadly storms, floods and famines', '13': 'Damage from warming by 2050', '14': 'The three assumptions in order',
-}
-const rows = file.lines.map(({ name, says, good }) => { const [id, ...rest] = name.split(' '), text = rest.join(' '); return { id: id, ask: asks[id] ?? text, limit: text.includes(':') ? text.slice(text.indexOf(':') + 1).trim() : (/, (mild|severe|extreme)$/.exec(text)?.[1] ?? ''), says: says.split('\n')[0], good: good } })
 ---
 <div class="scroll"><table>
-  <thead><tr><th></th><th>Asked</th><th>Futures</th><th></th></tr></thead>
-  <tbody>{rows.map((row) => <tr class:list={[!row.good && 'failed']}><td>{row.id}</td><td>{row.ask}{row.limit && <small> {row.limit}</small>}</td><td>{row.says}</td><td>{row.good ? 'passed' : 'failed'}</td></tr>)}</tbody>
+  <thead><tr><th></th><th>Test</th><th>Asked</th><th>{file.futures} futures</th><th></th></tr></thead>
+  <tbody>{file.lines.map((row) => <tr class:list={[!row.good && 'failed']}><td>{row.id}</td><td>{row.asks}</td><td class="needs">{row.needs}</td><td>{row.says}</td><td>{row.good ? 'passed' : 'failed'}</td></tr>)}</tbody>
 </table></div>
 <style>
   .scroll { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; }
+  table { width: 100%; min-width: 46rem; border-collapse: collapse; }
   th, td { padding: 0.45rem 1rem 0.45rem 0; border-bottom: 1px solid #dcdcd6; text-align: left; vertical-align: baseline; font-weight: 400; }
-  th, small { color: #5f5f5a; }
+  th, .needs { color: #5f5f5a; }
   .failed td { color: #a8322c; font-weight: 700; }
 </style>

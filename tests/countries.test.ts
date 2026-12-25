@@ -6,21 +6,39 @@ import { goodsNames } from '../src/data/atlas/goods-names.ts'
 import productNames from '../src/data/atlas/product-names.json' with { type: 'json' }
 import futures from '../src/data/century/futures.json' with { type: 'json' }
 import { ahead, inSentence, lineOf, nationOf, nations } from '../src/data/century/nations.ts'
+import levelsFile from '../src/data/century/levels.json' with { type: 'json' }
 import openings from '../src/data/century/openings.json' with { type: 'json' }
 import { quarrelsOf, risksOf } from '../src/data/century/risks.ts'
 import { lands } from '../src/data/today-map.ts'
 import { aheadTracks, aheadYears } from '../src/model/century/ahead.ts'
-import { endParts, squaresOf } from '../src/model/century/end-parts.ts'
 import type { Dossier } from '../src/model/century/dossier.ts'
 import { century } from '../src/model/century/engine.ts'
+import { levelOf, type LevelsFile } from '../src/model/century/levels.ts'
 import { loadSetup } from '../src/model/century/load.ts'
+import type { Century } from '../src/model/century/setup.ts'
 import { anchorOf, headings, subjects } from '../src/model/subjects.ts'
 
-test('The ends of a few futures become parts and squares', () => {
-  const parts = endParts({ futures: { futures: 8, ending: ['abundance', 'abundance', 'muddle', 'muddle', 'decline', 'collapse', 'war', 'machines'], dead: [10_000, 10_001, 3, 20_000, 0, 50_000, 500_000, 0] } })
-  assert.deepEqual(parts.map((part) => [part.id, part.count]), [['great', 1], ['better', 1], ['after', 2], ['worse', 2], ['ended', 2]])
-  assert.deepEqual(squaresOf({ parts: parts, all: 16 }), [2, 2, 4, 4, 4])
-  assert.deepEqual(squaresOf({ parts: parts, all: 10 }), [1, 1, 3, 3, 2])
+test('A future gets the worst level it reaches, and the levels add up under each assumption', () => {
+  const year = ({ at, dead, lost, people = 8e9 }: { at: number; dead: number; lost: number; people?: number }): Century['world'][number] => ({ year: at, killed10: dead, lost: lost, pop: people }) as Century['world'][number]
+  const reached = (world: Century['world'], stopped: number | null = null, ending: Century['ending'] = 'muddle'): number[] => { const { dead, lost, both } = levelOf({ run: { world: world, stopped: stopped, ending: ending } }); return [dead, lost, both] }
+  assert.deepEqual(reached([year({ at: 2030, dead: 0.001, lost: 0.002 }), year({ at: 2031, dead: 0, lost: 0 })]), [1, 1, 1])
+  // The dead and those who lost decent living conditions in the same year count together, and what came back later still counts.
+  assert.deepEqual(reached([year({ at: 2030, dead: 0.06, lost: 0.06 }), year({ at: 2060, dead: 0, lost: 0 })]), [2, 2, 3])
+  assert.deepEqual(reached([year({ at: 2030, dead: 0, lost: 0.6 })]), [1, 4, 4])
+  // Where more than half die the record stops: level 4, and level 5 if nine in ten are dead or machines have taken over.
+  assert.deepEqual(reached([year({ at: 2030, dead: 0, lost: 0 }), year({ at: 2031, dead: 1, lost: 1, people: 3e9 })], 2031, 'war'), [4, 1, 4])
+  assert.deepEqual(reached([year({ at: 2030, dead: 0, lost: 0 }), year({ at: 2031, dead: 1, lost: 1, people: 3e8 })], 2031, 'war'), [5, 1, 5])
+  assert.deepEqual(reached([year({ at: 2030, dead: 0, lost: 0 }), year({ at: 2031, dead: 1, lost: 1, people: 7e9 })], 2031, 'machines'), [5, 1, 5])
+
+  const file = levelsFile as unknown as LevelsFile
+  for (const row of Object.values(file.rows)) {
+    for (const counts of [row.levels, row.dead, row.lost, ...row.reached]) assert.equal(counts.reduce((sum, value) => sum + value, 0), file.futures)
+    assert.deepEqual(row.reached.at(-1), row.levels)
+    assert.equal(Object.values(row.causes).reduce((sum, value) => sum + value, 0), row.levels.slice(2).reduce((sum, value) => sum + value, 0))
+    assert.deepEqual(row.boom.levels.map((value, at) => value + row.plain.levels[at]), row.levels)
+    // Nobody sees a level left behind.
+    row.reached.slice(1).forEach((counts, at) => assert.ok(counts.slice(2).reduce((sum, value) => sum + value, 0) >= row.reached[at].slice(2).reduce((sum, value) => sum + value, 0)))
+  }
 })
 
 test('Every country has a page: a name, an address, an opening, a past, a range of futures, dangers and divides', () => {

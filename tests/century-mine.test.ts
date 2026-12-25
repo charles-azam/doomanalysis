@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { minutesOf } from '../src/components/century/shelf.ts'
+import shelf from '../src/data/century/shelf.json' with { type: 'json' }
 import type { Cut } from '../src/components/century/taking.ts'
 import { changeOf, felt, heldBy, nameOf, type Change } from '../src/components/century/changed.ts'
 import { elsewhereOf } from '../src/components/century/elsewhere.ts'
@@ -41,7 +42,10 @@ function changed({ people, seeds, each }: { people: Person[]; seeds: number[]; e
   return taken
 }
 
-test('a life beside a history is told in order, and each event taken out is struck, is gone from the century and leaves room for the next', () => {
+/** Tests of what a hand has written wait for the next history: the twenty of the engine before 26 December 2026 told other futures. */
+const skip = writtenBooks().length === 0 ? 'no history is written by hand for the futures of today' : false
+
+test('a life beside a history is told in order, and each event taken out is struck, is gone from the century and leaves room for the next', { skip: skip }, () => {
   const people = [{ born: 1991, iso3: 'COL' }, { born: 1950, iso3: 'JPN' }, { born: 2030, iso3: 'NGA' }]
   // The history the front page opens on, and one that no hand has written.
   const [shortest] = writtenBooks().sort((a, b) => minutesOf({ book: a }) - minutesOf({ book: b }))
@@ -194,8 +198,8 @@ test('the button takes out what cost the reader most, and the life then says wha
   assert.ok(killed >= 1 && rewritten >= 1 && replaced >= 3, `${killed} killed, ${rewritten} endings and ${replaced} entries written again`)
 })
 
-test('the first life is told in a history written in full, and breaks off as rarely as the futures do', () => {
-  const setup = loadSetup({ from: 2025 }), { ids } = century({ setup: setup, seed: 1, to: 2025 }), written = new Map(writtenBooks().map((book) => [book.seed, century({ setup: setup, seed: book.seed, to: 2100 }).stopped]))
+test('the first life is told in a future of the shelf, and breaks off as rarely as the futures do', () => {
+  const setup = loadSetup({ from: 2025 }), { ids } = century({ setup: setup, seed: 1, to: 2025 }), written = new Map(shelf.spines.map((spine) => [spine.seed, spine.stops]))
   const futures = JSON.parse(readFileSync('src/data/century/futures.json', 'utf8')) as { futures: number; living: number[] }
   let stops = 0, all = 0
   for (const iso3 of ids) for (const born of [bornFrom, 1950, 1965, 1991, 2012, bornTo]) {

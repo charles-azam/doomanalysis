@@ -5,7 +5,12 @@ A change of the engine moves every future: rebuild all results once, in the orde
 
 ## Corrected
 
-Results from before 24 December 2026 differ from today’s in these points.
+Results from before 26 December 2026 differ from today’s in these points.
+
+- **Growth is no longer given.** A conflict, a coup and a fall of output cost income for ten years as they have on record, and one crisis makes the next more likely.
+- **Warming costs more**: 2.9, 16 or 25% of output in the end for a degree, by the assumption, and great storms, floods and droughts come more often.
+- **State debt, dear energy and the exports of China** can break or slow a country.
+- **Three assumptions** on how societies answer stand beside each other, and a future is read by the worst level it reaches and not by its end.
 
 - **Growth.** Each century takes one of five published sources, <!--=sources.whole-->1.73<!--/-->% a year on average, and AI that explodes comes on top. To 2031 the Monetary Fund’s forecasts count for what such forecasts were worth.
 - **AI, the bomb and made epidemics** follow published panels in half of the futures, and readings by Claude in the other half.
@@ -26,9 +31,16 @@ Results from before 24 December 2026 differ from today’s in these points.
 
 Of two numbers set against each other, the first is the middle of the engine’s runs from a past start and the second what came. Section 15 of the guide has every total.
 
+Two faults come from the engine of 26 December 2026 and stand before the others.
+
+- **Some countries are ruined further than any has been.** As many futures as past decades see a country lose half of its income: <!--=healing.half-->4.4% of countries in 65 years where societies adapt, and 4.0% on record<!--/--> (`scripts/century/healing.ts`). But <!--=healing.fifth-->0.8%<!--/--> lose four fifths, which none has, and in about one future in five a country goes from over $8,000 a person to under $1,000. <!--=healing.past-->From 1990 the middle run has nine countries lose half, and three did.<!--/-->
+- **Deadly weather grows rarer if societies adapt.** Great storms and floods come more often with warming, and richer people are better sheltered from them; under the mildest assumption the second wins, and test 12 fails.
+
+The rules that spread one crisis into the next, debt crises, the pressure on industry and the damage above 2 °C act from 2025 on. No past start runs them.
+
 1. **What no past start can test.** Growth from AI, nuclear weapons and made epidemics rest on <!--=count.readings-->five<!--/--> readings by Claude and <!--=count.panels-->five<!--/--> panels, half and half, and the half is a judgment. The country files know what came after every past start, so no start can use them. The forecasts for 2027 to 2029 give the chance with and without the files.
 2. **The level of growth comes from outside**, and so does its shape: five published sources, <!--=sources.first-->1.95<!--/-->% a year to 2050 and <!--=sources.second-->1.61<!--/-->% after on average, where AI does not explode. That each weighs the same is a judgment. With nothing added the rule gives less (section 15).
-3. **Harms that nothing carries yet.** Warming acts on output, on the share of people in extreme heat, on the swings of the world’s harvest and on new conflicts, and on nothing else: great floods and storms come as often as on the record. The rise of the sea, water drawn faster than it comes back, local harvests and ores that grow poorer are missing. Too few futures may therefore end worse than today.
+3. **Harms that nothing carries yet.** Warming acts on output, on the share of people in extreme heat, on harvests, on new conflicts, and on how often great storms, floods and droughts come. The rise of the sea, water drawn faster than it comes back, ores that grow poorer and drugs that no longer work are missing. Too few futures may therefore end worse than today.
 4. **Too many wars between states from old starts**: <!--=past.stateWars-->28 against 10 from 1980 and 24 against 10 from 1985<!--/-->. Fights of any size come too often as well: <!--=past.fights-->58 against 37 from 1985<!--/-->. Today’s level is taken in the same way, from the 25 years before the start.
 5. **How many countries are in conflict.** <!--=past.kept-->From 7 starts the record lay inside the range in 68% of the years. That is too seldom: 80% would be right. The middle beat “nothing changes” by 3% or more from 1 of them. It lay below the range in 23 of 35 years from 1990, and above it in 13 of 15 from 2010.<!--/--> The slow walks that all countries share do not cover such swings. From 2005 and 2010 it also gave too few years of civil war, so from today it may as well.
 6. **Which countries.** <!--=past.names-->Over all starts the engine named 189 of the 273 countries where conflict came, and a formula with four facts, in the better of two ways to fit it, 176: a lead beyond luck from no start.<!--/--> <!--=past.chances-->The engine’s chances lay closer to what came than the formula’s from all seven starts, but beyond luck only from 1980, 1985 and 2005; from 1980 and 1985, where only the weaker way could be fitted.<!--/--> Small chances are too high. <!--=past.small-->Of the 286 countries given a chance under 15%, 7% on average, 3 saw a conflict: 1.0%. Of the 187 given 70% or more, 84% on average, 76% did.<!--/-->

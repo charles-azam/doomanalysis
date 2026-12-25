@@ -6,7 +6,7 @@ export const pictureSize = { width: 1200, height: 630 }
  * shows.
  */
 export const pictures = {
-  site: { path: '/share/site.png', alt: '1,000 squares, one for each 10 of 10,000 simulated futures, coloured by how the century ends.' },
+  site: { path: '/share/site.png', alt: 'Three bars of 10,000 simulated futures, one for each assumption on how societies answer, coloured by the worst of five levels each future reaches.' },
   century: {
     path: '/share/century.png',
     alt: 'Two globes coloured by the life score of each country, from great to harsh: in 2025, and in 2100 in the middle of all simulated futures.',

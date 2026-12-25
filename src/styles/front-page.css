@@ -17,6 +17,18 @@
 .front .stack { display: flex; height: 2.5rem; margin-top: 0.3rem; }
 .front .stack i { display: flex; align-items: center; min-width: 2px; padding-left: 0.5rem; font-style: normal; font-size: 1.08rem; overflow: hidden; }
 .front .stack i:empty { padding: 0; }
+.front .two > div > h2:not(:first-child) { margin-top: 3.4rem; }
+.front .pairs .pair { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; margin-top: 0.25rem; }
+.front .pairs .pair small { font-size: 1.04rem; color: #5f5f5a; }
+.front .pairs .stack { height: 1.25rem; margin: 0; align-items: center; }
+.front .pairs .stack i { height: 100%; padding: 0; }
+.front .pairs .stack b { padding-left: 0.6rem; font-weight: 400; font-size: 1.12rem; }
+.front .when { display: block; width: 100%; margin-top: 1rem; overflow: visible; }
+.front .when text { font-size: 15px; fill: #5f5f5a; }
+.front .when .end { text-anchor: end; }
+.front .when .middle { text-anchor: middle; }
+.front .when .rule { stroke: #e4e4de; }
+.front .when polyline { fill: none; stroke-width: 2.4; }
 .front .ends.key { gap: 0.3rem; margin-top: 1.5rem; }
 .front .ends.key li { grid-template-columns: 0.85rem 0.8rem minmax(0, 1fr); }
 .front .often { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: 1.12rem; }
@@ -64,4 +76,9 @@
 }
 @media (max-width: 420px) {
   .front-future figcaption b { min-width: 5.2rem; font-size: 2.35rem; }
+  .front .levels li > span:first-child { font-size: 1.1rem; gap: 0.5rem; }
+  .front .levels li > span:first-child b { white-space: nowrap; }
+  .front .levels b small { font-size: 0.95rem; }
+  .front .opening .stack i { padding-left: 0.2rem; }
+  .front .opening .stack i:empty { padding: 0; }
 }

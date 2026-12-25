@@ -1,8 +1,8 @@
 import { writeFileSync } from 'node:fs'
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads'
-import type { Ahead, AheadFile, Track } from '../../src/model/century/ahead.ts'
+import type { Ahead, AheadFile, Danger, Track } from '../../src/model/century/ahead.ts'
 import { aheadTracks, aheadYears, lifeParts } from '../../src/model/century/ahead.ts'
-import { century } from '../../src/model/century/engine.ts'
+import { century, type Response } from '../../src/model/century/engine.ts'
 import { loadSetup } from '../../src/model/century/load.ts'
 import type { Century } from '../../src/model/century/setup.ts'
 import { stamped } from './stamp.ts'
@@ -10,12 +10,13 @@ import { stamped } from './stamp.ts'
 /**
  * What the futures hold for each country: the middle and the 80% range of its income, life expectancy and people, and how often each danger comes. Writes src/data/century/ahead.json for the pages of the countries.
  * nice node --experimental-strip-types scripts/century/countries.ts [futures, 10000] [workers, 5]
- * About twenty-five minutes for 10,000 futures on eight workers. The numbers of one track in one year are counted in a thousand steps, so a range is right to about half a percent.
+ * Everything is counted under the middle assumption on how societies answer. The first 3,000 futures are then run under the two others, for the range of each danger.
+ * About forty minutes for 10,000 futures on eight workers. The numbers of one track in one year are counted in a thousand steps, so a range is right to about half a percent.
  */
 const steps = 1000
 /** The futures one worker runs: from the first, every `by`th, up to the last. */
-type Task = { from: number; by: number; futures: number }
-type Counted = { counts: Uint32Array<ArrayBuffer>; odds: Map<string, number>; still: number[]; /** How far each part of the life score of each country moves by 2100, summed over the futures where the whole gets worse. */ falls: Float64Array<ArrayBuffer> }
+type Task = { from: number; by: number; futures: number; others: number }
+type Counted = { counts: Uint32Array<ArrayBuffer>; odds: Map<string, number>; /** The same dangers under the two other assumptions. */ sides: Map<string, number>[]; still: number[]; /** How far each part of the life score of each country moves by 2100, summed over the futures where the whole gets worse. */ falls: Float64Array<ArrayBuffer> }
 
 /** The ends of the steps of each track. Income is counted by its logarithm, and people by the logarithm of their number against the start. */
 const spans: Record<Track, [number, number]> = { income: [Math.log(50), Math.log(5e7)], life: [15, 115], people: [-7, 3], score: [0, 1] }
@@ -50,7 +51,8 @@ function dangersOf({ run, score }: { run: Century; score: Float32Array }): Set<s
   return said
 }
 
-function count({ from, by, futures }: Task): Counted {
+const sides: Response[] = ['mild', 'extreme']
+function count({ from, by, futures, others }: Task): Counted {
   const setup = loadSetup({ from: 2025 }), odds = new Map<string, number>(), still = aheadYears.map(() => 0)
   let counts = new Uint32Array(0), falls = new Float64Array(0)
   for (let seed = from; seed <= futures; seed += by) {
@@ -70,7 +72,15 @@ function count({ from, by, futures }: Task): Counted {
     if (run.stopped === null) for (let at = 0; at < wide; at++) if (score[75 * wide + at] < score[at]) lifeParts.forEach((part, k) => { falls[at * lifeParts.length + k] += run.series[part][75 * wide + at] - run.series[part][at] })
     for (const danger of dangersOf({ run: run, score: score })) odds.set(danger, (odds.get(danger) ?? 0) + 1)
   }
-  return { counts: counts, odds: odds, still: still, falls: falls }
+  const beside = sides.map((response) => {
+    const found = new Map<string, number>()
+    for (let seed = from; seed <= others; seed += by) {
+      const run = century({ setup: setup, seed: seed, to: 2100, response: response })
+      for (const danger of dangersOf({ run: run, score: scoresOf({ run: run }) })) found.set(danger, (found.get(danger) ?? 0) + 1)
+    }
+    return found
+  })
+  return { counts: counts, odds: odds, sides: beside, still: still, falls: falls }
 }
 
 /** The value under which a share of the counted futures lies, along a straight line inside its step. */
@@ -85,9 +95,9 @@ function under({ row, all, share }: { row: Uint32Array; all: number; share: numb
 
 if (!isMainThread) parentPort!.postMessage(count(workerData as Task))
 else {
-  const futures = Number(process.argv[2] ?? 10_000), crew = Number(process.argv[3] ?? 5), began = Date.now()
+  const futures = Number(process.argv[2] ?? 10_000), crew = Number(process.argv[3] ?? 5), others = Math.min(3000, futures), began = Date.now()
   const parts = await Promise.all(Array.from({ length: crew }, (_, at) => new Promise<Counted>((resolve, reject) => {
-    const worker = new Worker(new URL(import.meta.url), { workerData: { from: at + 1, by: crew, futures: futures } satisfies Task })
+    const worker = new Worker(new URL(import.meta.url), { workerData: { from: at + 1, by: crew, futures: futures, others: others } satisfies Task })
     worker.on('message', resolve)
     worker.on('error', reject)
   })))
@@ -95,6 +105,7 @@ else {
   for (const part of parts.slice(1)) for (let at = 0; at < counts.length; at++) counts[at] += part.counts[at]
   const odds = new Map<string, number>(), falls = parts[0].falls.map((_, at) => parts.reduce((sum, part) => sum + part.falls[at], 0))
   for (const part of parts) for (const [danger, times] of part.odds) odds.set(danger, (odds.get(danger) ?? 0) + times)
+  const besides = sides.map((_, side) => { const all = new Map<string, number>(); for (const part of parts) for (const [danger, times] of part.sides[side]) all.set(danger, (all.get(danger) ?? 0) + times); return all })
   const still = aheadYears.map((_, when) => parts.reduce((sum, part) => sum + part.still[when], 0)), round = (value: number): number => Number(value.toPrecision(4))
   const startOf: Record<Track, Float32Array> = { income: first.series.gdp, life: first.series.life, people: first.series.pop, score: scoresOf({ run: first }) }
   const countries = Object.fromEntries(first.ids.map((iso3, at): [string, Ahead] => {
@@ -105,10 +116,11 @@ else {
       return [0.1, 0.5, 0.9].map((share) => round(back({ track: track, scaled: low + (high - low) * under({ row: row, all: still[when], share: share }), start: start }))) as [number, number, number]
     })])) as Record<Track, [number, number, number][]>
     const of = (danger: string): number => round((odds.get(`${iso3}|${danger}`) ?? 0) / futures)
+    const acrossOf = (danger: string): [number, number] => { const all = [of(danger), ...besides.map((side) => round((side.get(`${iso3}|${danger}`) ?? 0) / others))]; return [Math.min(...all), Math.max(...all)] }
     const named = (kind: string): [string, number][] => [...odds.keys()].filter((key) => key.startsWith(`${iso3}|${kind}:`)).map((key): [string, number] => [key.slice(key.indexOf(':') + 1), of(key.slice(4))]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    return [iso3, { ...tracks, dangers: { fighting: of('fighting'), civil: of('civil'), coup: of('coup'), bomb: of('bomb'), famine: of('famine'), takeover: of('takeover'), war: of('war'), toll: of('toll'), worse: of('worse'), poorer: of('poorer') }, wars: named('war').slice(0, 5), divides: Object.fromEntries(named('divide')), falls: lifeParts.map((_, k) => Number((falls[at * lifeParts.length + k] / Math.max(1, odds.get(`${iso3}|worse`) ?? 0)).toFixed(3))) }]
+    return [iso3, { ...tracks, dangers: { fighting: of('fighting'), civil: of('civil'), coup: of('coup'), bomb: of('bomb'), famine: of('famine'), takeover: of('takeover'), war: of('war'), toll: of('toll'), worse: of('worse'), poorer: of('poorer') }, across: Object.fromEntries((['fighting', 'civil', 'coup', 'bomb', 'famine', 'takeover', 'war', 'toll', 'worse', 'poorer'] as Danger[]).map((danger) => [danger, acrossOf(danger)])) as Ahead['across'], wars: named('war').slice(0, 5).map(([other, share]): [string, number, number, number] => [other, share, ...acrossOf(`war:${other}`)]), divides: Object.fromEntries(named('divide')), falls: lifeParts.map((_, k) => Number((falls[at * lifeParts.length + k] / Math.max(1, odds.get(`${iso3}|worse`) ?? 0)).toFixed(3))) }]
   }))
-  const file: AheadFile = { futures: futures, still: still, countries: countries }
+  const file: AheadFile = { futures: futures, others: others, still: still, countries: countries }
   writeFileSync('src/data/century/ahead.json', JSON.stringify(file) + '\n')
   if (futures === 10_000) stamped({ results: ['ahead.json'] })
   console.log(`${futures} futures, ${Math.round((Date.now() - began) / 1000)} s`)

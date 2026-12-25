@@ -11,8 +11,7 @@ import { stamped } from './stamp.ts'
 
 /**
  * The shelf above the book: some of all the futures from the worst to the best, with the title of each book and one line on what sets it apart.
- * On it stand forty-two evenly spaced futures of those that reach 2100, the worst and the best among them, and the books written by hand. A record that stops is on it only as a written
- * book: whoever takes the first spines reads the best there is, and not a chronicle told by the program.
+ * On it stand forty-two evenly spaced futures, the worst and the best among them, with as many records that stop as there are among all the futures, and the books written by hand.
  * The program tells a future from one of forty-two tellers. Each of them stands on the shelf once, so that no two books there have the same narrator.
  * Run it after scripts/century/ensemble.ts, or after the words of the books have changed. Writes src/data/century/shelf.json in about a minute.
  * nice node --experimental-strip-types scripts/century/shelf.ts
@@ -67,7 +66,9 @@ function spread({ of, count }: { of: { seed: number }[]; count: number }): numbe
     return [found.seed]
   })
 }
-const even = new Set(spread({ of: goes, count: frames })), worths = new Map(goes.map(({ seed, worth }) => [seed, worth]))
+/** Records that stop, one at least, spaced by the year in which they do. */
+const ends = Math.max(1, Math.round((frames * stopped.length) / all.futures))
+const even = new Set([...spread({ of: goes, count: frames - ends }), ...spread({ of: stopped.map((seed) => ({ seed: seed, stops: play({ seed: seed }).stopped ?? 2100 })).sort((a, b) => a.stops - b.stops), count: ends })]), worths = new Map(goes.map(({ seed, worth }) => [seed, worth]))
 const kept = new Set([...even, ...written.keys()])
 console.log(`${stopped.length} of ${all.futures} records stop; ${kept.size} futures stand on the shelf`)
 

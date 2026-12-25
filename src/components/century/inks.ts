@@ -4,7 +4,8 @@
  * The list of the sale in Back to You Thursday has three. Tama's words on the lots are typed and have no ink; Frankie wrote the rest on her copy, and Mack a few words in pencil ("(M.: …)").
  */
 export type Ink = 'blue' | 'green' | 'black' | 'red' | 'pencil' | 'violet'
-export const nightBook = 1968, saleList = 379
+/** The futures told by these two books. Neither book is on the shelf today, and no future has these numbers. */
+export const nightBook = 0, saleList = -1
 export const inHands = ({ seed }: { seed: number }): boolean => seed === nightBook || seed === saleList
 
 /** Who keeps the book from which night on, unless the entry is numbered: only the black ink writes in points. */

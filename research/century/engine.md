@@ -7,7 +7,9 @@ The data and their licences are in [data.md](data.md), the full scores on the pa
 
 **What it is.** A simulation of the world, run <!--=middle.futures-->10,000<!--/--> times. Rates fitted on the record since 1950 decide how often things happen. Accounts of people, energy and carbon decide what is possible. The result is a range for each quantity, and a history for each run that can be replayed with one event taken out (section 14).
 
-**What it is not.** It does not foretell one country or one year. It is no theory of why economies grow or states fight: few causes act on each other (section 17). It has no prices but those of <!--=count.goods-->nine<!--/--> goods, no budgets, no water. Do not use it to invest or to choose a policy.
+**Three assumptions.** Nobody can measure how societies will answer to warming and to each other’s crises. So the same futures are run three times: societies adapt, they adapt badly, or crises set each other off. The site gives the range and does not say which is right. What is shown for one numbered future follows the middle one. [What a crisis leaves behind](#what-a-crisis-leaves-behind-and-the-three-assumptions) has the rules, and [tests.md](tests.md) the tests written before them, with their results.
+
+**What it is not.** It does not foretell one country or one year. It is no theory of why economies grow or states fight: many causes that act on each other are missing (section 17). It has no prices but those of <!--=count.goods-->nine<!--/--> goods, no government that chooses to save or spend, no water. Do not use it to invest or to choose a policy.
 
 **Where each kind of number comes from**
 
@@ -220,7 +222,7 @@ On average the five have <!--=sources.first-->1.95<!--/-->% a year to 2050 and <
 
 ## 5. Disasters and epidemics (block 4)
 
-Each of the <!--=count.hazards-->40<!--/--> hazards has a yearly chance and three sizes of toll, taken by Claude from published studies. The damage to output is judged. The chances do not change with the state of the world, except for epidemics. A fault, a volcano or a slope that has broken stays quiet for the rest of the century; Nyiragongo alone rests for 19 years. An eruption as large as Tambora’s has no place: it takes its dead and its damage from every country, the poor before the rich.
+Each of the <!--=count.hazards-->40<!--/--> hazards has a yearly chance and three sizes of toll, taken by Claude from published studies. The damage to output is judged. Floods and storms come more often as the world warms, and epidemics by their own rule. The other chances do not change with the state of the world. A fault, a volcano or a slope that has broken stays quiet for the rest of the century; Nyiragongo alone rests for 19 years. An eruption as large as Tambora’s has no place: it takes its dead and its damage from every country, the poor before the rich.
 
 **Every other great earthquake, flood and storm** comes from the record (`disasters.py`: EM-DAT through Our World in Data, 1965 to 2024). A disaster is great where it kills one person in 2,000, or <!--=disasters.great.2-->10,000<!--/-->, and <!--=disasters.great.1-->100<!--/--> at least (judged).
 
@@ -834,7 +836,7 @@ All but the world’s growth and the last two lines are fitted on the country-ye
 - **No country falls under the poorest on record.** The lowest income of a country since 1960 is <!--=poorest.record-->$285 a person (China in 1961)<!--/-->. Below <!--=code.floor.1:$-->$900<!--/--> each fall counts for less, and none leads under <!--=code.floor.0:$-->$300<!--/-->.
 - **An attempted coup** costs <!--=code.coupCost.0:p-->2<!--/--> points in its year. On the panel a won one costs 2.1 (standard error 0.4) and a failed one 1.7 (0.4).
 - **The richest fall back.** Beyond the fitted rule each step of e above the frontier costs <!--=code.above.0:p-->3.5<!--/--> points a year. Over ten years the countries richer than the United States have lost 2.6 to 3.9 points a year for each such step since 1960, and all of that comes from the sellers of oil: the eleven others show no pull. It is taken for all by judgment: else the richest would pull ever further ahead of the world.
-- **Heat** costs output each time the planet warms: <!--=published.damage-hot-country.value-->3<!--/-->% for each degree where the year averages 25 °C, <!--=published.damage-cool-country.value-->0.5<!--/-->% where it averages 10 °C (`damage-hot-country`, `damage-cool-country`), scaled so that the world loses the century’s draw of `damage-world` (<!--=published.damage-world.low-->0.6<!--/-->% to <!--=published.damage-world.high-->15<!--/-->% for each degree). Each year is charged the cost of the warming it adds, in full from 2025 on. In past starts the fitted growth already bore the cost of those years, so only warming beyond their pace takes more. The dearer a degree, the more alike the countries: the highest estimates come from shocks to the whole planet, in which no group of countries gained. The first table gives the charge on the output of today’s world, beyond what today’s warming already costs, beside [DICE-2023](https://cowles.yale.edu/sites/default/files/2023-06/d2363.pdf) (Barrage and Nordhaus: 0.3467% times the square of the warming). [Bilal and Känzig](https://academic.oup.com/qje/article/141/2/889/8490467) find over 20% for a single degree; one future in ten is about as harsh.
+- **Heat** costs output each time the planet warms: <!--=published.damage-hot-country.value-->3<!--/-->% for each degree where the year averages 25 °C, <!--=published.damage-cool-country.value-->0.5<!--/-->% where it averages 10 °C (`damage-hot-country`, `damage-cool-country`), scaled so that the world loses what the assumption on how societies answer gives for each degree (end of this section). Each year is charged the cost of the warming it adds, in full from 2025 on. In past starts the fitted growth already bore the cost of those years, so only warming beyond their pace takes more. The dearer a degree, the more alike the countries: the highest estimates come from shocks to the whole planet, in which no group of countries gained. The first table gives the charge on the output of today’s world, beyond what today’s warming already costs, beside [DICE-2023](https://cowles.yale.edu/sites/default/files/2023-06/d2363.pdf) (Barrage and Nordhaus: 0.3467% times the square of the warming). [Bilal and Känzig](https://academic.oup.com/qje/article/141/2/889/8490467) find over 20% for a single degree; one future in ten is about as harsh.
 
 <!--=table.damage-->
 
@@ -1069,6 +1071,32 @@ In <!--=arrivals.futures-->197<!--/--> futures, each run with these effects and 
 | World | – | – | +0.1 (−0.1 to +0.3) | – |
 
 <!--/-->
+
+### What a crisis leaves behind, and the three assumptions
+
+Until 26 December 2026 a war, a coup or a slump cost a country little after its year, and nothing led from one to the next. The record says otherwise ([tests.md](tests.md), tests 1 to 7). These rules act from 2025 on and in past starts, unless said.
+
+- **Scars.** A new conflict goes on to take <!--=code.wounds.0:%-->8%<!--/--> of income and a coup <!--=code.wounds.1:%-->3.5%<!--/-->, spread over about ten years. Large countries lose less, as most conflicts there are far from most people. The averages fitted on the record already hold these costs, so the usual one is given back to every country.
+- **Slumps heal late.** Ten years after a fall of output a country stands as far behind the others as it ever will: <!--=healing.record-->27% on the record, then 21% after twenty years and 24% after thirty<!--/-->. So a tenth of the fitted pull back to its best year counts for the first ten years, and the whole of it after. The futures give <!--=healing.futures-->24%, 26% and 27%<!--/--> (`healing.ts`).
+- **One crisis brings another.** For three years after a conflict a coup is likelier, and after a fall of output both are. This moves crises towards countries already in trouble. It adds none to the total of the world, which stays that of the record, unless crises are assumed to spread.
+- **Catching up stops and starts.** Poor countries gained on rich ones from the 1980s to about 2013, and not before nor since. From 2025 on the pull is off, and it comes and goes, off for about twenty-five years and on for about thirty-three on average. While it is off, a poor country does not get the growth that published projections add for it.
+- **Debt.** A state that owes much can fail ([debt.md](debt.md)).
+- **Industry in Europe.** Dear energy and Chinese exports take growth from the countries whose factories face China most, until 2045 (`industry.json`). The share exposed is published for Germany, Italy and France, and set at half for the others. What it costs is judged: <!--=industry.cost.mild-->0.1<!--/-->, <!--=industry.cost.severe-->0.4<!--/--> or <!--=industry.cost.extreme-->0.8<!--/--> points a year times that share.
+- **Russia and its neighbours in NATO.** The country files give each pair a chance to fight. For Estonia, Latvia, Lithuania, Poland, Finland and Norway it is raised threefold in 2026, on the warnings of their services, and what is added halves every five years (judged).
+- **Great floods, storms and droughts** come more often as the world warms, by the count of the Intergovernmental Panel on Climate Change for a rain and a drought of one year in ten ([figure SPM.6](https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-6/)). How many they kill falls as countries grow rich.
+
+What differs between the three:
+
+| | Societies adapt | They adapt badly | Crises set each other off |
+|---|---|---|---|
+| Output lost for each degree | <!--=code.harms.0:y-->2.2<!--/--> to <!--=code.harms.2:y-->3.5<!--/-->% | <!--=code.harms.3:y-->12<!--/--> to <!--=code.harms.5:y-->20<!--/-->%, half as much again above 2 °C | <!--=code.harms.6:y-->20<!--/--> to <!--=code.harms.8:y-->30<!--/-->%, half as much again above 2 °C |
+| Where it comes from | [Nath, Ramey and Klenow 2024](https://www.nber.org/papers/w32761) | [Bilal and Känzig](https://www.nber.org/papers/w32450) | judged, beyond any estimate |
+| World total of conflicts and coups | that of the record | follows the share of people in a crisis by half | follows it in full |
+| A failed state | brings no other | brings others by half | brings others in full |
+| Riches gained after 2025 shield from floods and storms | in full | by half | not at all |
+| Income under which people cannot escape great heat | $10,000 | $25,000 | nobody can |
+
+**The five levels** (`levels.ts`) are those of [tests.md](tests.md). The dead are those of ten years in a row from wars, hunger, epidemics, disasters and AI, as a share of the people alive before. Lost living conditions are counted on two groups: people pushed under $10 a day for ten years beyond the fewest their country ever had, and people in a heat that few have ever lived in ([Xu and others 2020](https://www.pnas.org/doi/10.1073/pnas.1910114117)) whose country is too poor to shelter them. Held against the record since 1960 the rule never leaves level 2: its worst year is 2002, after the collapse of the Soviet Union and the slumps of Africa.
 
 ## 12. Stories, dates and the record (block 12)
 
@@ -1580,15 +1608,15 @@ Every constant in the code that carries meaning, written from the code itself by
 - How far the world’s total of conflicts and coups follows the share of people in a crisis: 0, 0.5 and 1 for the three assumptions, up to 3 times the usual.
 - The usual share of people in a crisis is that of the 4th year, and 10% at least.
 - How much of what a country gains in income still shields it from storms and floods: 1, 0.5 and 0. For floods 0.6 of that. Income counts as 0.2 of the start at least.
-- The income under which people cannot escape a heat above 0.84 °C: $10,000, $25,000, and nobody can under the last assumption.
+- The income under which people cannot escape a heat above 29 °C: $10,000, $25,000, and nobody can under the last assumption.
 - A new conflict goes on to cost 8% of income and a coup 3.5%, in a country of 20,000,000 people, a fifth of what is left each year. They weigh with the fourth root of the people, between 0.35 and 1.25.
 - What these cost the average country in a year of the record, 0.2%, is given back to all.
 - The wandering of a country’s growth is 0.85 of the fitted one, and the pace at which it grows back to its best years 0.1 of it.
-- For 3 years a new conflict adds 0.7 to the log-odds of a coup, and a fall of output over 7% adds 0.3 to those of a conflict and 0.3 to those of a coup. A year after a new conflict is bad with a chance of 3%, and then costs 8% to 6% more.
+- For 3 years a new conflict adds 0.7 to the log-odds of a coup, and a fall of output over 7% adds 0.3 to those of a conflict and 0.3 to those of a coup. A year after a new conflict is bad with a chance of 3%, and then costs 8% more, with up to 6% on top.
 - A fall of output counts anew after 5 years.
 - Poor countries stop catching up in 3% of the years in which they do, and begin again in 4% of the others.
 - While they do not, a country keeps of what published projections add only as much as it is rich: nothing at a 20th of the income of the frontier.
-- A state that owes over 75% of output falls more often, and most over 30%: up to 0.4 and 105 of 400% a year. A failure costs 6% to 6% of output more, takes a quarter off the debt and spares the state for 5 years. Failures of the last 30 years raise the others by up to 3 times their share of the world’s output.
+- A state that owes over 75% of output fails more often: 4.5% a year times 0.4 of the way from there to 30 points more, and 0.5 of the way from 105% to 30 points more. A failure costs 6% of output, with up to 6% on top, leaves 0.75 of the debt and spares the state for 5 years. Failures of the last 3 years raise the chance of the others by up to 4 times their share of the world’s output.
 - A fight between Russia and a neighbour in NATO is 2 times likelier than the files make it, on top of them, and that addition halves every 5 years.
 - Lost living conditions are those that last 10 years, and the dead those of 10 years in a row.
 
@@ -1750,10 +1778,11 @@ Every constant in the code that carries meaning, written from the code itself by
 - **Causes that move together.** Few are linked. A failed harvest makes grain dear and famine a little likelier, but starts no war, as on the record ([Buhaug and others 2015](https://iopscience.iop.org/article/10.1088/1748-9326/10/12/125015)). How AI, climate and conflict act on each other is mostly missing. Countries touch each other through neighbours at war, refugees, <!--=count.goods-->nine<!--/--> goods, trade broken by a war, allies, epidemics and world slumps, and nothing else.
 - **Fighting without a state in it.** Conflicts between armed groups and violence against civilians only show through the country files.
 - **Inequality within a country, and who is shut out of power,** never change.
-- **Trade, finance and debt** beyond those goods and one shock shared by all.
+- **Trade and finance** beyond those goods, what states owe and one shock shared by all. A bank that fails, a currency that falls and a government that saves have no place.
+- **Minerals, soil and species.** Nothing runs out here but land. The limits of the planet other than warming act on nobody.
 - **The electricity of robots, and that of data centres where AI does not explode.** It is inside the energy that output needs, and is not told apart. <!--=datacentres.sentence-->Data centres took 1.5% of the world’s power in 2024. The International Energy Agency [expects](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai) nearly 3% in 2030, and up to 4.4% in 2035 in its highest case.<!--/--> Nobody has published such a figure for robots.
 - **The mix of energy.** Each country has one share of clean power. Coal, oil and gas are told apart for the world only; power lines, cars and heating are not modelled.
-- **The sea, water and cities.** Warming acts on output, on the share of people in extreme heat, on the swings of the world’s harvest and on new conflicts, nothing else. The harvest is one number for the world, so a local drought makes no famine by itself. Seasons are missing.
+- **The sea, water and cities.** Warming acts on output, on the share of people in extreme heat, on floods, storms and droughts, on the swings of the world’s harvest and on new conflicts. The rise of the sea and water drawn faster than it comes back do nothing here. The harvest is one number for the world, so a local drought makes no famine by itself. Seasons are missing.
 - **Hunger short of famine** is inside child deaths. A famine kills 100,000, or 2% of the people where that is less, or is not told.
 - **New states and moved borders.** The map of 2025 stays. A war can have a winner, and a government can fall to an invader, but no land changes hands, and nobody occupies a country for years. Taiwan alone can come under another state.
 - **What happens after a bomb falls.** Any use of a nuclear weapon ends that war at once, without a winner. After more than a few weapons the two lose the chance of a fight that is their own, and the rest falls with the output both have lost, and comes back with it (judged).
@@ -1778,6 +1807,7 @@ uv run scripts/century/energy_income.py --raw <raw> --panel <work>/panel.csv --o
 uv run scripts/century/disasters.py --deaths <raw>/emdat/deaths.csv --exposure <raw>/inform/risk.csv --panel <work>/panel.csv --out src/data/century/disasters.json
 uv run scripts/century/fit.py --panel <work>/panel.csv --out src/data/century/rates.json --report research/century/fit.md
 uv run scripts/century/start.py --raw <raw> --panel <work>/panel.csv --out src/data/century
+uv run scripts/century/debt.py --debt <raw>/imf-GGXWDG_NGDP/debt.json --history src/data/century/history.json --out research/century/debt.md  # a report
 uv run scripts/century/fund.py --raw <raw> --panel <work>/panel.csv --out src/data/century/fund.json
 uv run scripts/century/pairs.py --raw <raw> --panel <work>/panel.csv --out src/data/century/pairs.json --report research/century/pairs.md
 # then fit.py, start.py and pairs.py once more, each with --starts 1985,1995,2005,2010: without it they take these years out of rates.json and pairs.json
@@ -1796,6 +1826,9 @@ node --experimental-strip-types scripts/century/published.ts 1000
 node --experimental-strip-types scripts/century/recalibrate.ts 400 2  # recalibrated.json
 node --experimental-strip-types scripts/century/nested.ts --version <number> --name "<what changed>" --runs 200  # nested.json, once for each new version: the last is the one in use
 node --experimental-strip-types scripts/century/ensemble.ts 10000 6  # futures.json, spread.json, middle.json
+node --experimental-strip-types scripts/century/levels.ts 10000 7  # levels.json, the same futures under each of the three assumptions
+node --experimental-strip-types scripts/century/tests.ts 240 9 --write  # tests.json, the tests of tests.md, after replay.ts
+node --experimental-strip-types scripts/century/healing.ts  # healing.json, what a fall of output leaves after ten, twenty and thirty years
 node --experimental-strip-types scripts/century/behind.ts 1000 2
 node --experimental-strip-types scripts/century/choose.ts  # only to choose anew the futures to write out
 node --experimental-strip-types scripts/century/slope.ts 300 3  # slope.json
@@ -1814,6 +1847,7 @@ node --experimental-strip-types scripts/century/ifs.ts
 node --experimental-strip-types scripts/century/marks.ts  # telling/shares.json: how often each claim under a title holds
 node --experimental-strip-types scripts/century/titles.ts  # reads it. Also after any change of the words
 node --experimental-strip-types scripts/century/shelf.ts  # after any change of the futures or of the words
+node --experimental-strip-types scripts/century/countries.ts 10000 7  # ahead.json, for the pages of the countries
 node --experimental-strip-types scripts/century/lucks.ts  # after ifs.ts: whether it was luck, for the events that the written histories offer to take out
 node --experimental-strip-types scripts/century/guide.ts  # the numbers of this guide, of the method page and of limits.ts. --check only compares them
 node --experimental-strip-types scripts/century/replay.ts --words  # last: prints the limits in replay.md and fresh.md, and runs nothing

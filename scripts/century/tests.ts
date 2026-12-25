@@ -3,6 +3,7 @@ import { isMainThread, parentPort, Worker, workerData } from 'node:worker_thread
 import { century, responses, type Response } from '../../src/model/century/engine.ts'
 import { levelOf } from '../../src/model/century/levels.ts'
 import { loadSetup } from '../../src/model/century/load.ts'
+import { stamped } from './stamp.ts'
 
 /** The tests of research/century/tests.md that futures can answer: 1 to 9 and 11 to 14. `node tests.ts [futures] [workers] [--write]`. */
 type Place = { gdp: number[]; civil: number[]; coups: number[] }
@@ -26,7 +27,8 @@ function row(task: Task): Row {
   const last = run.world[years - 1], at2050 = run.world.find(({ year }) => year === 2050)
   return { ...task, places: places, poorer: years > after ? run.ids.filter((_, k) => s.gdp[after * n + k] < s.gdp[k]).length : null, atWar: war / Math.max(1, years - 1), stateWars: run.events.filter((event) => (event.type === 'interstate-war' || event.type === 'interstate-rise') && event.detail !== 'known' && event.detail !== 'ally' && event.detail !== 'alarm').length, income: last.gdp / last.pop, living: last.living, warming: last.warming, both: level.both, dead: level.dead, lost: level.lost, deadMost: level.deadMost, lostMost: level.lostMost, storms: [wild(2026, 2050), run.stopped === null ? wild(2075, 2100) : NaN], droughts: [hungry(2026, 2050), run.stopped === null ? hungry(2075, 2100) : NaN], hotter: (at2050 ? at2050.warming + at2050.chill : 0) > run.world[0].warming + run.world[0].chill, stopped: run.stopped, path: run.path, low: run.world.find(({ year }) => year === 2050)?.inHeat ?? 0, lostAt: [2025, 2050, 2075, 2100].map((year) => (run.stopped === null || year < run.stopped ? run.world[year - run.from]?.lost ?? NaN : NaN)) }
 }
-type Scored = { totals: { id: string; truth: number; cloud?: number; rate?: number; start?: number }[] }
+const called: Record<Response, string> = { mild: 'if societies adapt', severe: 'if they adapt badly', extreme: 'if crises set each other off' }
+type Scored = { totals: { id: string; name: string; truth: number; cloud?: number; rate?: number; start?: number }[] }
 const setups = new Map<number, ReturnType<typeof loadSetup>>()
 function setupOf(from: number): ReturnType<typeof loadSetup> { const known = setups.get(from); if (known) return known; const made = loadSetup({ from: from }); setups.set(from, made); return made }
 
@@ -73,10 +75,14 @@ else {
   const limits: Record<string, [number, number]> = { 'after conflict': [-18.2, -7.6], 'after coup': [-13.8, -4.7], 'after fall': [-30.3, -22.3], 'conflict to coup': [1.64, 3.4], 'conflict to fall': [1.1, 2.18], 'fall to conflict': [0.93, 2.1], 'fall to coup': [0.96, 1.95] }
   const of = (response: Response, warmer = 0): Row[] => rows.filter((entry) => entry.from === 2025 && entry.response === response && entry.warmer === warmer).sort((a, b) => a.seed - b.seed)
   const studies = Object.fromEntries(responses.map((response) => [response, study(of(response).flatMap(({ places }) => (places ? [places] : [])))]))
-  const lines: [string, string, boolean][] = Object.entries(limits).map(([name, [low, high]], at) => [`${at + 1} ${name}: record ${record[name].toFixed(2)}, ${low} to ${high}`, responses.map((response) => studies[response][name].toFixed(2)).join(' / '), studies.mild[name] >= low && studies.mild[name] <= high])
+  /** One line of the table of the method page. `needs` holds what the record shows or what is asked, `says` what the futures give, for each assumption in turn. */
+  const lines: { id: string; asks: string; needs: string; says: string; good: boolean }[] = []
+  const signed = (value: number): string => `${value < 0 ? '−' : ''}${Math.abs(value).toFixed(1)}%`, times = (value: number): string => `× ${value.toFixed(2)}`
+  const asked: Record<string, string> = { 'after conflict': 'Income ten years after a conflict begins, beside the other countries', 'after coup': 'Income ten years after a coup', 'after fall': 'Income ten years after a fall of output over 7%', 'conflict to coup': 'A coup within three years of a new conflict, beside countries without a crisis', 'conflict to fall': 'A fall of output within three years of a new conflict', 'fall to conflict': 'A conflict within three years of a fall of output', 'fall to coup': 'A coup within three years of a fall of output' }
+  Object.entries(limits).forEach(([name, [low, high]], at) => { const say = name.startsWith('after') ? signed : times; lines.push({ id: `${at + 1}`, asks: asked[name], needs: `${say(record[name])} on record, ${say(low)} to ${say(high)}`, says: responses.map((response) => say(studies[response][name])).join(', '), good: studies.mild[name] >= low && studies.mild[name] <= high }) })
   const poorer = of('mild').flatMap((entry) => (entry.poorer === null ? [] : [entry.poorer])), from1980 = rows.filter((entry) => entry.from === 1980).flatMap((entry) => (entry.poorer === null ? [] : [entry.poorer]))
-  lines.push(['8a countries poorer in 2070: 20 to 40', responses.map((response) => quantile(of(response).flatMap((entry) => (entry.poorer === null ? [] : [entry.poorer])), 0.5)).join(' / '), quantile(poorer, 0.5) >= 20 && quantile(poorer, 0.5) <= 40])
-  lines.push(['8b from 1980 to 2025: 30 inside', `${quantile(from1980, 0.1)} to ${quantile(from1980, 0.9)}, middle ${quantile(from1980, 0.5)}`, quantile(from1980, 0.1) <= 30 && quantile(from1980, 0.9) >= 30])
+  lines.push({ id: '8a', asks: 'Countries poorer in 2070 than in 2025, in the middle future', needs: '20 to 40 of 177 if societies adapt', says: responses.map((response) => quantile(of(response).flatMap((entry) => (entry.poorer === null ? [] : [entry.poorer])), 0.5)).join(', '), good: quantile(poorer, 0.5) >= 20 && quantile(poorer, 0.5) <= 40 })
+  lines.push({ id: '8b', asks: 'Countries poorer in 2025 than in 1980, simulated from 1980', needs: '30 on record', says: `${quantile(from1980, 0.1)} to ${quantile(from1980, 0.9)}, middle ${quantile(from1980, 0.5)}`, good: quantile(from1980, 0.1) <= 30 && quantile(from1980, 0.9) >= 30 })
   let kept = 0
   const told: string[] = []
   for (const from of starts) {
@@ -85,33 +91,38 @@ else {
     const inside = (values: number[], truth: number): boolean => quantile(values, 0.1) <= truth && truth <= quantile(values, 0.9)
     const [a, b] = [inside(mine.map((entry) => entry.atWar), war), inside(mine.map((entry) => entry.stateWars), pairs)]
     kept += Number(a) + Number(b)
-    told.push(`${from}: at war ${quantile(mine.map((entry) => entry.atWar), 0.1).toFixed(1)}-${quantile(mine.map((entry) => entry.atWar), 0.9).toFixed(1)} came ${war.toFixed(1)}${a ? '' : ' OUT'}; wars between states ${quantile(mine.map((entry) => entry.stateWars), 0.1)}-${quantile(mine.map((entry) => entry.stateWars), 0.9)}, came ${pairs}${b ? '' : ' OUT'}`)
+    const ends = (values: number[], digits: number): string => `${quantile(values, 0.1).toFixed(digits)} to ${quantile(values, 0.9).toFixed(digits)}`
+    if (!a) told.push(`countries at war from ${from}, ${ends(mine.map((entry) => entry.atWar), 1)}, and ${war.toFixed(1)} came`)
+    if (!b) told.push(`wars between states from ${from}, ${ends(mine.map((entry) => entry.stateWars), 0)}, and ${pairs} came`)
   }
-  lines.push([`9 wars from past starts, inside in ${kept} of 14, 10 needed`, told.join('\n     '), kept >= 10])
+  lines.push({ id: '9', asks: 'Countries at war and wars between states, from seven past starts', needs: 'inside the 80% range in 10 of 14', says: `inside in ${kept} of 14${told.length === 0 ? '' : `. Outside: ${told.join('; ')}`}`, good: kept >= 10 })
   for (const response of responses) {
     const plain = of(response).filter((entry) => entry.seed <= futures / 2), hot = of(response, 1), pairs = plain.map((entry, at) => [entry, hot[at]] as const).filter(([a, b]) => a.stopped === null && b.stopped === null)
     const share = mean(pairs.map(([a, b]) => Number(b.income < a.income))), change = mean(pairs.map(([a, b]) => b.living - a.living))
-    lines.push([`11 one degree warmer, ${response}`, `poorer in ${(100 * share).toFixed(0)}% of ${pairs.length}, life score ${(100 * change).toFixed(1)}, income ${(100 * (Math.exp(mean(pairs.map(([a, b]) => Math.log(b.income / a.income)))) - 1)).toFixed(0)}%`, share >= 0.9 && change < 0])
+    lines.push({ id: '11', asks: `One degree warmer, ${called[response]}`, needs: 'poorer in 90% of pairs, and a lower life score', says: `poorer in ${(100 * share).toFixed(0)}% of ${pairs.length}, income ${signed(100 * (Math.exp(mean(pairs.map(([a, b]) => Math.log(b.income / a.income)))) - 1))}, life score −${Math.abs(100 * change).toFixed(1)}`, good: share >= 0.9 && change < 0 })
     const pair = (name: 'storms' | 'droughts'): [number, number] => [mean(of(response).map((entry) => entry[name][0])), mean(of(response).flatMap((entry) => (Number.isNaN(entry[name][1]) ? [] : [entry[name][1]])))]
     const [wild, hungry] = [pair('storms'), pair('droughts')]
-    lines.push([`12 deadly storms, floods and famines a year, ${response}`, `${(wild[0] + hungry[0]).toFixed(2)} then ${(wild[1] + hungry[1]).toFixed(2)}; storms and floods ${wild.map((value) => value.toFixed(3)).join(' then ')}; famines ${hungry.map((value) => value.toFixed(2)).join(' then ')}`, wild[1] + hungry[1] > wild[0] + hungry[0]])
+    lines.push({ id: '12', asks: `Deadly storms, floods and famines, ${called[response]}`, needs: 'more a year in 2075 to 2100 than in 2026 to 2050', says: `${(wild[0] + hungry[0]).toFixed(2)} a year, then ${(wild[1] + hungry[1]).toFixed(2)}`, good: wild[1] + hungry[1] > wild[0] + hungry[0] })
   }
-  lines.push(['13 warmer than 2025 by 2050, so damage above zero', `${(100 * mean(rows.filter((entry) => entry.from === 2025 && entry.stopped === null).map((entry) => Number(entry.hotter)))).toFixed(1)}% of futures`, rows.every((entry) => entry.from !== 2025 || entry.stopped !== null || entry.hotter)])
+  lines.push({ id: '13', asks: 'Damage from warming by 2050', needs: 'in every future', says: `in ${(100 * mean(rows.filter((entry) => entry.from === 2025 && entry.stopped === null).map((entry) => Number(entry.hotter)))).toFixed(1)}%`, good: rows.every((entry) => entry.from !== 2025 || entry.stopped !== null || entry.hotter) })
   const share = (response: Response, least: number, by: 'both' | 'dead' | 'lost'): number => mean(of(response).map((entry) => Number(entry[by] >= least)))
-  lines.push(['14 level 3 or worse', responses.map((response) => `${(100 * share(response, 3, 'both')).toFixed(1)}%`).join(' / '), share('mild', 3, 'both') <= share('severe', 3, 'both') && share('severe', 3, 'both') <= share('extreme', 3, 'both')])
+  lines.push({ id: '14', asks: 'Level 3 or worse', needs: 'no rarer from one assumption to the next', says: responses.map((response) => `${(100 * share(response, 3, 'both')).toFixed(1)}%`).join(', '), good: share('mild', 3, 'both') <= share('severe', 3, 'both') && share('severe', 3, 'both') <= share('extreme', 3, 'both') })
   // 10. The world totals of replay.json and fresh.json, against the engine before this one and against "nothing changes": the level of the start, or the pace of the twenty years before it.
   const read = <T>(name: string): T => JSON.parse(readFileSync(`src/data/century/${name}.json`, 'utf8')) as T, before = read<{ starts: Record<string, Record<string, number>> }>('before').starts
   const scored = Object.entries({ ...read<{ starts: Record<string, Scored> }>('replay').starts, ...read<{ starts: Record<string, Scored> }>('fresh').starts }), ids = scored[0][1].totals.map(({ id }) => id)
   const sums = ids.map((id) => scored.reduce((sum, [from, { totals }]) => { const total = totals.find((entry) => entry.id === id)!, still = total.rate ?? total.start; return { now: sum.now + (total.cloud ?? NaN), was: sum.was + before[from][id], still: sum.still + (still === undefined ? NaN : Math.abs(still - total.truth)) } }, { now: 0, was: 0, still: 0 }))
   const ratio = (which: 'was' | 'still'): number[] => sums.map((sum) => sum.now / sum[which]).filter((value) => !Number.isNaN(value)), level = (values: number[]): number => Math.exp(mean(values.map(Math.log)))
-  const worse = ids.filter((_, at) => sums[at].now / sums[at].was > 1.05), idle = ids.filter((_, at) => sums[at].now / sums[at].still > 1)
-  lines.push(['10 world totals from past starts', `${(100 * (level(ratio('was')) - 1)).toFixed(0)}% beside the engine before, on average over ${ids.length} totals; ${(100 * (level(ratio('still')) - 1)).toFixed(0)}% beside "nothing changes"; over 5% worse: ${worse.join(', ') || 'none'}; behind "nothing changes": ${idle.join(', ') || 'none'}`, level(ratio('was')) <= 1.05 && level(ratio('still')) < 1])
-  lines.sort((a, b) => parseInt(a[0]) - parseInt(b[0]))
-  for (const [name, says, good] of lines) console.log(good ? 'pass' : 'FAIL', name, '|', says)
+  const named = (id: string): string => scored[0][1].totals.find((total) => total.id === id)!.name.toLowerCase(), worse = ids.filter((_, at) => sums[at].now / sums[at].was > 1.05).map(named), idle = ids.filter((_, at) => sums[at].now / sums[at].still > 1).map(named), beside = (value: number): string => `${Math.abs(100 * (value - 1)).toFixed(0)}% ${value > 1 ? 'further off' : 'closer'} than`
+  lines.push({ id: '10', asks: 'Totals of the world from seven past starts, by the miss of the whole range', needs: 'at most 5% further off than the engine before, and closer than “nothing changes”', says: `${beside(level(ratio('was')))} the engine before on average over ${ids.length} totals, and closer than “nothing changes” on ${ratio('still').filter((value) => value < 1).length} of the ${ratio('still').length} that have it${idle.length === 0 ? '' : `, not on ${idle.join(', ')}`}. Over 5% further off than before: ${worse.join(', ') || 'none'}`, good: level(ratio('was')) <= 1.05 && level(ratio('still')) < 1 })
+  lines.sort((a, b) => parseInt(a.id) - parseInt(b.id))
+  for (const { id, asks, needs, says, good } of lines) console.log(good ? 'pass' : 'FAIL', id, asks, '|', needs, '|', says)
   for (const response of responses) {
     const mine = of(response), alive = mine.filter((entry) => entry.stopped === null)
     for (const [name, those] of [['no AI boom', ['stall', 'steady']], ['AI boom', ['fast', 'explosive']]] as const) { const part = mine.filter(({ path }) => (those as readonly string[]).includes(path)); console.log(response, name, `${((100 * part.length) / mine.length).toFixed(0)}% of futures`, 'levels', [1, 2, 3, 4, 5].map((level) => (100 * mean(part.map((entry) => Number(entry.both === level)))).toFixed(1)).join(' '), '| poorer in 2070', quantile(part.flatMap(({ poorer }) => (poorer === null ? [] : [poorer])), 0.5), '| income', Math.round(quantile(part.map(({ income }) => income), 0.5))) }
     console.log(response, 'levels', [1, 2, 3, 4, 5].map((level) => (100 * mean(mine.map((entry) => Number(entry.both === level)))).toFixed(1)).join(' '), '| by dead', [1, 2, 3, 4, 5].map((level) => (100 * mean(mine.map((entry) => Number(entry.dead === level)))).toFixed(1)).join(' '), '| lost', [0, 1, 2, 3].map((at) => (100 * quantile(alive.map((entry) => entry.lostAt[at]), 0.5)).toFixed(1)).join(' '), '| income', Math.round(quantile(alive.map((entry) => entry.income), 0.5)), Math.round(quantile(alive.map((entry) => entry.income), 0.1)), '| warming', quantile(alive.map((entry) => entry.warming), 0.5).toFixed(2), '| score', (100 * quantile(alive.map((entry) => entry.living), 0.5)).toFixed(0))
   }
-  if (process.argv.includes('--write')) writeFileSync('src/data/century/tests.json', `${JSON.stringify({ futures: futures, lines: lines.map(([name, says, good]) => ({ name: name, says: says, good: good })) }, null, 1)}\n`)
+  if (process.argv.includes('--write')) {
+    writeFileSync('src/data/century/tests.json', `${JSON.stringify({ futures: futures, lines: lines }, null, 1)}\n`)
+    stamped({ results: ['tests.json'] })
+  }
 }

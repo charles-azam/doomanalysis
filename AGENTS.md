@@ -12,6 +12,10 @@ its evidence, diagrams and tests. [The engine guide](research/century/engine.md)
 - **Century is the only forecast of the site.** It simulates 177 countries to 2100, 10,000 times. A percentage is the share of
   futures in which a thing happens. Statistics fitted on the record decide how often things happen, and accounting decides what is
   possible. What no record holds follows Claude’s readings in half of the futures and panels of forecasters in the other half.
+- **A range, never one number.** A future is read by the worst of five levels it reaches at any time, deaths and lost living conditions
+  apart. The same futures are run under three assumptions on how societies answer to crises. Nobody knows which is right, and the site says so.
+- **The tests come first.** [Their limits](research/century/tests.md) were written before the engine and do not move. A test that fails is
+  shown as failed on the method page.
 - The forecast made from Wikipedia and the decision model Jev was retired on 25 December 2026. It is under the tag `v0.4` with its
   data, commands, research and rules. Nothing in the tree reads it. Its addresses redirect in `worker/index.ts`.
 - What it found on who controls each step of a supply chain stays, on the industry pages (`src/data/chains/`, `Holders.astro`).
@@ -46,8 +50,9 @@ and delivery times. Make the evidence, assumptions, calculations and judgments i
   The forecasters’ figures are typed in `scripts/century/panels.ts`.
 - A change of the engine or of a country file changes every future. Rebuild in the order of section 18 of the engine guide.
   `tests/century-stamps.test.ts` names every result that another engine made.
-- `futures.json` (the front page) and `ahead.json` (the country pages) count the same 10,000 futures. A run with `quiet` gives
-  other futures under the same numbers: use it for counting only, never beside a numbered future.
+- `levels.json` (the front page), `futures.json` and `ahead.json` (the country pages) count the same 10,000 futures. A numbered
+  future follows the middle assumption. A run with `quiet` gives other futures under the same numbers: use it for counting only,
+  never beside a numbered future.
 - Sides of a conflict are named organisations with sources, never a people or a faith. No jokes about victims, no living
   person in a future. What a language model wrote or judged is said to be so.
 
@@ -101,8 +106,9 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 
 ## Open threads
 
-- **The harms may be too mild.** Few futures end with people living worse than today. Warming does not yet make disasters
-  more frequent, and sea level, water, local harvests and minerals are missing. See [what to correct next](research/century/next.md).
+- **What still fails.** Some countries are ruined further than any has been on record, and deadly weather grows rarer where societies
+  adapt. Sea level, water, minerals and slow epidemics are missing. See
+  [what to correct next](research/century/next.md).
 - **What the ranking of the chains misses.** A supply chain is ranked by how few hands hold a box, not by how much rests on it.
 - **Cloudflare branch previews** fail on branches other than `main`. Verify locally.
 - Visitors: Cloudflare Web Analytics, automatic setup, on doomanalysis.com. It may be set to exclude EU visitors.

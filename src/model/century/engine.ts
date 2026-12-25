@@ -209,11 +209,12 @@ export function timesAsOften({ kind, warming }: { kind: 'rain' | 'drought' | 'ho
 export const wounds = { start: 0.08, coup: 0.035 }
 /** What these cost the average country in a year of the record, 1966 to 2025: 145 conflicts and 191 coups in 10,620 country-years. The fitted averages already hold it, so it is given back to all. */
 const usualScar = 0.002
-/** What is left of the fitted wandering of countries once the scars are counted on their own: with all of it countries end up to a fifth further apart than on record, and with less a fall of output heals faster than it has. The two are set together (scripts/century/tests.ts). */
-const unscarred = 0.85
 /** What one crisis adds to the log-odds of another in the next three years, and the chance a year that a new conflict brings a bad year (tests 4 to 7). */
 export const links = { startToCoup: 0.7, fallToStart: 0.3, fallToCoup: 0.3, badYear: 0.03 }
-/** What is left of the fitted pace at which a country grows back to its best years, so that a fall of output costs in futures what it costs on record after ten years (test 3). */
+/**
+ * What is left of the fitted pace at which a country grows back, in the first ten years after its best one, so that a fall of output costs in futures what it costs on record after ten years (test 3).
+ * After them the whole pace holds. On record countries a fifth or more under their best year lost 3.3 points a year on the others in years five to nine, and 0.7 to 0.8 in years ten to nineteen (scripts/century/healing.ts).
+ */
 const regained10 = 0.1
 /** How much more often a flood kills many where incomes grow, beside what rich and poor countries of the same year show: within countries since 1980 each doubling of income took a fifth of the deadly floods, against a third between countries. For storms the two agree (research/century/tests.md). */
 const shieldOf = { earthquake: 1, storm: 1, flood: 0.6 } as const
@@ -225,11 +226,11 @@ export type Options = {
   setup: Setup; seed: number; to: number; removed?: Pick<ReadonlySet<string>, 'has'>; held?: Held; swap?: Swap; quiet?: boolean
   /** The world totals of an earlier run. A replay without one event uses them, so that countries the event never touched keep their own history. */
   scales?: Float32Array
-  /** Looks at every country and at every pair of states before anyone moves, once people have moved, and at the end of the year. For tests. */
   /** How societies answer to warming and to one another's crises. Nobody can measure it, so the same futures are run under each of the three. */
   response?: Response
   /** Degrees added to the warming from 2030 on. For tests. */
   warmer?: number
+  /** Looks at every country and at every pair of states before anyone moves, once people have moved, and at the end of the year. For tests. */
   watch?: (moment: { year: number; when: 'before moves' | 'after moves' | 'end'; countries: readonly Readonly<Country>[]; pairs: readonly Readonly<Pair>[] }) => void
 }
 /** Places in `scales`, for each year. */
@@ -1018,7 +1019,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     // A country under its best income of the last twenty years grows faster: what it had learned and built is not all gone. What a catastrophe or a broken trade took has a way back of its own.
     const told = countries.map((c) => {
       const x = looks[c.at], gap = Math.log(c.gdp / frontier), fallen = Math.max(0, c.best[0].income - Math.log(c.gdp) - c.ruin - c.trade)
-      return g.gap * gap + (g.above - 0.035) * Math.max(0, gap) + g.regain * (ahead ? regained10 : 1) * fallen + g.open * x.open + (gulf.has(c.iso3) ? 0 : g.work * (x.work - workHere)) + g.lives * ((c.life - 70) / 10)
+      return g.gap * gap + (g.above - 0.035) * Math.max(0, gap) + g.regain * (year - c.best[0].year >= 10 ? 1 : regained10) * fallen + g.open * x.open + (gulf.has(c.iso3) ? 0 : g.work * (x.work - workHere)) + g.lives * ((c.life - 70) / 10)
     })
     /** What sets countries apart says who grows faster, not how fast the world grows: weighed by output it adds up to nothing. */
     const balance = weighed((c) => told[c.at])
@@ -1048,7 +1049,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     /** The whole slow part of a country: its own, its area's and the world's, and in growth the pace that is its own for good. To 2031 the Fund's forecast holds that. */
     const slowOf = (name: SlowName, c: Country): number => c.slow[name] + areaOf[c.at].slow[name] * (name === 'growth' ? swing(c) : 1) + everywhere[name] + (name === 'growth' && !promisedTo(c, year) ? ownPace[c.at] : 0)
     // To 2031 the ranges are those of the misses of the Fund's forecasts, so there the slow part is not stretched yet, and it and the yearly luck are scaled by `reined`.
-    for (const c of countries) c.slow.growth = drift(g.slow, c.slow.growth, 'slow growth', c, (promisedTo(c, year) ? reined : unscarred * tuned.widen.growth) * swing(c))
+    for (const c of countries) c.slow.growth = drift(g.slow, c.slow.growth, 'slow growth', c, (promisedTo(c, year) ? reined : tuned.widen.growth) * swing(c))
     /** What is left of the lead of the Fund's forecast after 2031, which fades as countries' own paces have. */
     const leftOf = (c: Country): number => {
       const past = (year - 2031) / 10, common = areaOf[c.at].lead

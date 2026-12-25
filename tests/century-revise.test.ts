@@ -14,6 +14,9 @@ import type { Century } from '../src/model/century/setup.ts'
 const setup = loadSetup({ from: 2025 }), words = loadWords()
 const textsOf = (book: Book): string[] => [book.opening, ...book.chapters.flatMap((chapter) => [chapter.title, chapter.inWhich, ...chapter.paragraphs]), ...book.closing]
 
+/** Tests of what a hand has written wait for the next history: the twenty of the engine before 26 December 2026 told other futures. */
+const skip = writtenBooks().length === 0 ? 'no history is written by hand for the futures of today' : false
+
 test('a passage that joins a changed century takes its years and its counts from it', () => {
   const was = century({ setup: setup, seed: 1, to: 2060 }), sick = { ...was.events[0], n: 1, year: 2044, type: 'pandemic' as const, key: 'p', places: [], size: 5e6 }, war = { ...sick, n: 2, year: 2057, type: 'war-start' as const, key: 'w', places: ['TCD'] }
   const now: Century = { ...was, events: [was.events[0], sick, war], world: was.world.map((row, k) => ({ ...row, pop: (8 + k / 10) * 1e9, warming: 1.4 + k / 50 })) }
@@ -65,7 +68,7 @@ test('a written book without one of its events strikes what rests on it, keeps t
   }
 })
 
-test('a struck line goes with its place, and of a subtitle only the clause that falls', () => {
+test('a struck line goes with its place, and of a subtitle only the clause that falls', { skip: skip }, () => {
   assert.equal(settled('Dear Hanne,\n[-The war is on.-]\nYours'), 'Dear Hanne,\nYours')
   assert.equal(settled('[-Old.-] [+New.+]\n\t[-No.-]'), ' New.')
   const book = writtenBooks().find((entry) => entry.seed === 887)!, was = century({ setup: setup, seed: 887, to: 2100 })
@@ -78,7 +81,7 @@ test('a struck line goes with its place, and of a subtitle only the clause that 
   assert.match(headed(2894, 2030), /^In which a hat .+, \[-and a card from Melbourne .+-\]$/)
 })
 
-test('an ending says what the century without its event says', () => {
+test('an ending says what the century without its event says', { skip: skip }, () => {
   const checked: { seed: number; key: string; said: [string, (now: Century) => boolean][] }[] = [
     { seed: 1226, key: 'conflict:YEM:2046', said: [
       ['some twenty-nine million', (now) => Math.round(now.world.at(-1)!.dead / 1e6) === 29],

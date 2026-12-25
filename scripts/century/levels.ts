@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs'
 import { isMainThread, parentPort, Worker } from 'node:worker_threads'
 import { century, responses, type Response } from '../../src/model/century/engine.ts'
-import { causes, levelOf, causeOf, type Cause, type LevelsFile, type Row } from '../../src/model/century/levels.ts'
+import { causes, europeInNato, levelOf, causeOf, type Cause, type LevelsFile, type Row } from '../../src/model/century/levels.ts'
 import { loadSetup } from '../../src/model/century/load.ts'
 import type { Setup } from '../../src/model/century/setup.ts'
 import { share } from './pool.ts'
@@ -19,8 +19,8 @@ function one({ setup, seed, response }: { setup: Setup; seed: number; response: 
   const run = century({ setup: setup, seed: seed, to: 2100, response: response }), n = run.ids.length, level = levelOf({ run: run }), wars = new Map<string, number>()
   for (const event of run.events) {
     if ((event.type !== 'interstate-war' && event.type !== 'interstate-rise') || event.detail === 'known' || event.places.length < 2) continue
-    const pair = [...event.places.slice(0, 2)].sort().join('-')
-    if (!wars.has(pair)) wars.set(pair, event.year)
+    const sides = [...event.places.slice(0, 2)].sort(), eastern = sides.includes('RUS') && sides.some((iso3) => europeInNato.includes(iso3))
+    for (const pair of [sides.join('-'), ...(eastern ? ['NATO-RUS'] : [])]) if (!wars.has(pair)) wars.set(pair, event.year)
   }
   const lived = (year: number): boolean => run.stopped === null || year < run.stopped
   return {

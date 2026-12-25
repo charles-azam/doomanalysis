@@ -23,6 +23,7 @@ import { rests, type Weights } from '../../src/model/century/weights-file.ts'
 import { acting, effectsRead, effectsTold, type Hazard, type Parameter, type Scheduled, type Technology } from '../../src/model/century/world-files.ts'
 import type { Apart, Told } from './apart.ts'
 import type { Hosts } from '../../src/model/century/hosts.ts'
+import type { Healing } from './healing.ts'
 import type { Heat } from './heat.ts'
 import { besideIpcc } from './ipcc.ts'
 import type { Marks, Published } from './published.ts'
@@ -63,7 +64,8 @@ const heard = byVoice({ futures: read<Futures>('futures'), voices: inTurn<{ pane
 const others = byId(projections), published = byId(parameters)
 
 /** Where a key such as `rates.growth.world.mean:p2` starts. */
-const roots: Record<string, unknown> = { fund: fund, apart: apart, rates: rates, energy: setup.energy, edges: setup.edges, tuned: tuned, set: set, ends: ends, pairs: pairs, middle: middle, others: others, published: published, hazard: byId(hazards), disasters: setup.disasters }
+const healing = read<Healing>('healing'), leftBehind = (whose: 'record' | 'futures', years: number): string => Math.abs(healing.after[whose][healing.after.years.indexOf(years)]).toFixed(0), percentOf = (share: number): string => `${(100 * share).toFixed(1)}%`
+const roots: Record<string, unknown> = { industry: read<Record<string, unknown>>('industry'), fund: fund, apart: apart, rates: rates, energy: setup.energy, edges: setup.edges, tuned: tuned, set: set, ends: ends, pairs: pairs, middle: middle, others: others, published: published, hazard: byId(hazards), disasters: setup.disasters }
 
 const minus = (text: string): string => text.replace('-', '−')
 /** Adding zero turns a minus zero into a plain one. */
@@ -641,6 +643,11 @@ export const figures: Record<string, () => string | null> = {
   /** What of the saving happens inside countries, on the record and here. */
   'thrift.inside': () => { const { since, whole, inside } = read<{ record: EnergyRecord }>('energy').record.inside; return later(apart.thrift.inside, ({ all }) => { const long = apart.pace.parts.findIndex(([from, to]) => to - from === 75), world = apart.thrift.all[long][1]; return `Since ${since} the world saved ${fixed(whole, 2)}% a year, but countries ${fixed(inside, 2)}%: output moved to those that use more energy for it, China first. Here countries save ${fixed(all[1], 2)}% a year in the middle, and output moves the other way, which brings the world to ${fixed(world, 2)}%.` }) },
   /** The energy of 2100 with the pace of saving held at the record's quickest. */
+  'healing.record': () => `${leftBehind('record', 10)}% on the record, then ${leftBehind('record', 20)}% after twenty years and ${leftBehind('record', 30)}% after thirty`,
+  'healing.futures': () => `${leftBehind('futures', 10)}%, ${leftBehind('futures', 20)}% and ${leftBehind('futures', 30)}%`,
+  'healing.half': () => `${percentOf(healing.far.futures[0])} of countries in ${healing.far.years} years where societies adapt, and ${percentOf(healing.far.record[0])} on record`,
+  'healing.fifth': () => percentOf(healing.far.futures[1]),
+  'healing.past': () => { const [most] = [...healing.half.starts].sort((a, b) => b.made[1] - b.came - (a.made[1] - a.came)); return `From ${most.from} the middle run has ${inWords(most.made[1])} countries lose half, and ${inWords(most.came)} did.` },
   'thrift.held': () => later(apart.held, ({ pace, own, slower }) => `Where every country saves less, so that the world keeps to the pace of its quickest 25 years, ${fixed(pace, 2)}% a year, the middle future uses ${fixed(slower.energy[1], 2)} times the energy of 2025 in 2100, not ${fixed(own.energy[1], 2)}. It gives off ${fixed(slower.carbon[1], 1)} billion tonnes of carbon dioxide that year, land included, not ${fixed(own.carbon[1], 1)}, and is ${fixed(slower.warming[1], 2)} °C warmer than before industry, not ${fixed(own.warming[1], 2)}.`),
   /** The rule of each past start given the incomes that came after it: the test of the pace of saving alone. */
   'thrift.fed': () => later(read<{ record: EnergyRecord }>('energy').record.fed, (all) => { const made = all.map((entry) => mean2(entry.made)), short = all.map((entry, k) => entry.came - made[k]); const fewer = short.filter((value) => value > 0).length; return `Given the incomes that came, the rule saves less energy than the world did from ${fewer === all.length ? 'all' : `${inWords(fewer)} of`} ${inWords(all.length)} past starts: ${fixed(mean2(made), 2)}% a year on average, where ${fixed(mean2(all.map((entry) => entry.came)), 2)}% came.` }),

@@ -19,7 +19,7 @@ import shelfFile from '../data/century/shelf.json'
 import type { Hinges } from '../model/century/hinges-file.ts'
 import { capital, inWords } from '../model/century/measure.ts'
 import { responses, timesAsOften } from '../model/century/engine.ts'
-import { answersSaid, causeNames, causes, levels, type LevelsFile } from '../model/century/levels.ts'
+import { answersSaid, causeNames, causes, europeInNato, levels, type LevelsFile } from '../model/century/levels.ts'
 import type { Replay } from '../model/century/replay.ts'
 import { against } from '../model/century/replay-words.ts'
 
@@ -34,8 +34,11 @@ const percent = (share: number): string => (share > 0 && share < 0.01 ? `${(100 
 const over = (counts: number[], least: number): number => counts.slice(least - 1).reduce((sum, count) => sum + count, 0) / counts.reduce((sum, count) => sum + count, 0)
 const middle = file.rows.severe
 const causesSaid = [...causes].map((cause) => ({ name: causeNames[cause], share: middle.causes[cause] / all })).sort((a, b) => b.share - a.share)
-/** The wars of states that come most often, by 2050 and by 2100. */
-const wars = middle.wars.slice(0, 8).map(([pair, , soon, late]) => ({ name: pair.split('-').map((iso3) => nationOf({ iso3: iso3 }).name).join(' and '), soon: soon, late: late }))
+/** The wars of states that come most often, and that of Russia with NATO wherever it stands. */
+const wars = middle.wars.filter(([pair]) => !(pair.includes('RUS') && pair.split('-').some((iso3) => europeInNato.includes(iso3)))).filter(([pair], at) => at < 11 || pair === 'NATO-RUS').map(([pair, near, soon, late]) => ({ name: pair === 'NATO-RUS' ? 'Russia and a European member of NATO' : pair.split('-').map((iso3) => nationOf({ iso3: iso3 }).name).join(' and '), near: near, soon: soon, late: late }))
+/** The chart of when level 3 comes: the years across, the share of futures up. */
+const across = (year: number): number => 40 + (290 * (year - 2030)) / 70, high = (share: number): number => Number((220 - (210 * share) / 0.8).toFixed(1))
+const lines = answers.map(({ name, row }, at) => ({ name: name, color: ['#8a8a84', '#55554f', '#111111'][at], row: row.reached.map((counts) => over(counts, 3)) }))
 const at2100 = file.years.length - 1, warm = middle.world.warming[at2100]
 const weather = ([['hot', 'A day so hot that it came once in ten years'], ['drought', 'A drought that came once in ten years, where the land is drying'], ['rain', 'A rain that came once in ten years']] as const).map(([kind, name]) => ({ name: name, now: timesAsOften({ kind: kind, warming: 1.4 }), then: warm.map((degrees) => timesAsOften({ kind: kind, warming: degrees })) }))
 
@@ -56,9 +59,9 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
     <div class="opening">
       <div>
         <h1>What could the world look like in 2100?</h1>
-        <p class="lead">177 countries, simulated year by year, {all.toLocaleString('en-US')} times, under three assumptions about how societies answer to crises.</p>
+        <p class="lead">177 countries, simulated year by year, {all.toLocaleString('en-US')} times.</p>
         <h2 class="small">How bad it gets on the way</h2>
-        <p class="grey">The worst that each future reaches, by the share of humanity killed or left without decent living conditions</p>
+        <p class="grey">The worst each future reaches: the share of humanity killed or left without decent living conditions · under <a href="/method/#levels">three assumptions</a></p>
         <ul class="levels">
           {answers.map(({ name, row }) => (
             <li>
@@ -77,43 +80,52 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
     <section class="two">
       <div>
         <h2>With and without an AI boom</h2>
-        <p class="grey">Futures that reach level 3 or worse</p>
-        <ul class="bars" style="--color:#a8322c">
-          {answers.flatMap(({ name, row }) => ([['no AI boom', row.plain], ['AI boom', row.boom]] as const).map(([kind, part]) => { const share = over(part.levels, 3); return <li><span>{name}<small>{kind}</small></span><span class="bar"><i style={`--share:${share.toFixed(4)}`} />{percent(share)}</span></li> }))}
+        <p class="grey">Futures that reach level 3 or worse · in {percent(middle.boom.futures / all)} of futures AI brings a boom, which is <a href="/method/">judged</a></p>
+        <ul class="levels pairs">
+          {answers.map(({ name, row }) => (
+            <li>
+              <span>{name}</span>
+              {([['no boom', row.plain], ['boom', row.boom]] as const).map(([kind, part]) => (
+                <span class="pair"><small>{kind}</small><span class="stack">{levels.slice(2).map(({ color }, at) => part.levels[at + 2] > 0 && <i style={`flex:0 0 ${((100 * part.levels[at + 2]) / part.futures).toFixed(2)}%;background:${color}`} />)}<b>{percent(over(part.levels, 3))}</b></span></span>
+              ))}
+            </li>
+          ))}
         </ul>
+
+        <h2>When it gets there</h2>
+        <p class="grey">Futures that have reached level 3 or worse by each year</p>
+        <svg class="when" viewBox="0 0 520 250" role="img" aria-label={lines.map(({ name, row }) => `${name}: ${percent(row[0])} by ${file.years[0]}, ${percent(row[row.length - 1])} by 2100`).join('. ')}>
+          {[0, 0.25, 0.5, 0.75].map((share) => <><line x1="40" x2="330" y1={high(share)} y2={high(share)} class="rule" /><text x="34" y={high(share) + 5} class="end">{percent(share)}</text></>)}
+          {[2030, 2050, 2070, 2100].map((year) => <text x={across(year)} y="244" class="middle">{year}</text>)}
+          {lines.map(({ name, row, color }) => <><polyline points={row.map((share, at) => `${across(file.years[at])},${high(share)}`).join(' ')} style={`stroke:${color}`} /><text x="338" y={high(row[row.length - 1]) + 5} style={`fill:${color}`}>{percent(row[row.length - 1])} {name}</text></>)}
+        </svg>
+
+        <h2>Warming, in every future</h2>
+        <p class="grey">{warm[0].toFixed(1)} to {warm[2].toFixed(1)} °C by 2100 in eight futures of ten · times as often as before 1900 · <a href="https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-6/">IPCC</a></p>
+        <table class="often">
+          <thead><tr><th></th><th>today</th><th>2100</th></tr></thead>
+          <tbody>{weather.map(({ name, now, then }) => <tr><td>{name}</td><td>× {now.toFixed(1)}</td><td>× {then[0].toFixed(1)} to {then[2].toFixed(1)}</td></tr>)}</tbody>
+        </table>
       </div>
       <div>
         <h2>What brings it to level 3</h2>
-        <p class="grey">{capital(answersSaid.severe.name)} · share of all futures</p>
-        <ul class="bars" style="--color:#a8322c">
+        <p class="grey">Share of futures, if societies adapt badly</p>
+        <ul class="bars" style={`--color:${levels[2].color}`}>
           {causesSaid.map((cause) => <li><span>{cause.name}</span><span class="bar"><i style={`--share:${(cause.share / causesSaid[0].share).toFixed(4)}`} />{percent(cause.share)}</span></li>)}
         </ul>
-      </div>
-    </section>
 
-    <section class="two">
-      <div>
-        <h2>Warming, in every future</h2>
-        <p class="grey">{warm[0].toFixed(1)} to {warm[2].toFixed(1)} °C by 2100 in eight futures of ten · times as often as before 1900</p>
-        <table class="often">
-          <thead><tr><th></th><th>today</th><th>2100</th></tr></thead>
-          <tbody>{weather.map(({ name, now, then }) => <tr><td>{name}</td><td>{now.toFixed(1)}</td><td>{then[0].toFixed(1)} to {then[2].toFixed(1)}</td></tr>)}</tbody>
-        </table>
-        <p class="grey"><a href="https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-6/">IPCC 2021, figure SPM.6</a></p>
-      </div>
-      <div>
         <h2>The likeliest wars between states</h2>
-        <p class="grey">1,000 or more killed in a year · {answersSaid.severe.name} · which states, is judged</p>
+        <p class="grey">1,000 or more killed in a year · which states quarrel is <a href="/method/">judged</a></p>
         <table class="often">
-          <thead><tr><th></th><th>by 2050</th><th>by 2100</th></tr></thead>
-          <tbody>{wars.map(({ name, soon, late }) => <tr><td>{name}</td><td>{percent(soon)}</td><td>{percent(late)}</td></tr>)}</tbody>
+          <thead><tr><th></th><th>by 2035</th><th>by 2050</th><th>by 2100</th></tr></thead>
+          <tbody>{wars.map(({ name, near, soon, late }) => <tr><td>{name}</td><td>{percent(near)}</td><td>{percent(soon)}</td><td>{percent(late)}</td></tr>)}</tbody>
         </table>
       </div>
     </section>
 
     <section>
       <h2>Every country, from 1960 to 2100</h2>
-      <p class="grey">Income per person · 2021 dollars · each line up is ten times more</p>
+      <p class="grey">Income per person · 2021 dollars · each line up is ten times more · if societies adapt badly</p>
       <ChartKey />
       <ul class="charts">
         {largest.map((nation) => <li><a href={nation.path}><span>{nation.name}</span><CountryChart iso3={nation.iso3} track="income" /></a></li>)}
@@ -146,7 +158,7 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
 
     <section>
       <h2>Would it have worked before?</h2>
-      <p class="grey">The simulation started again in {inWords(starts.length)} past years, from {starts[0]} to {starts[starts.length - 1]}, knowing nothing later · {results.length} comparisons</p>
+      <p class="grey">The simulation started again in {inWords(starts.length)} past years, from {starts[0]} to {starts[starts.length - 1]}, knowing nothing later · {results.length} comparisons · the rules by which one crisis feeds the next act only from 2025, so no past start tests them</p>
       <div class="verdict" role="img" aria-label={`Closer than the best simple forecast in ${score.wins} comparisons, level in ${score.level}, further off in ${score.loses}`}>
         <span style={`flex:${score.wins};background:#1f569f;color:#fff`}>{score.wins}</span><span style={`flex:${score.level};background:#dcdcd6`}>{score.level}</span><span style={`flex:${score.loses};background:#e39a6a`}>{score.loses}</span>
       </div>

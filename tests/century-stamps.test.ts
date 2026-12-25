@@ -7,7 +7,7 @@ const read = <T>(name: string): T => JSON.parse(readFileSync(`src/data/century/$
 
 test('Every published result was made by the engine and the data of today', () => {
   const now = stamp(), made = stamps()
-  const results = ['africa.md', 'ahead.json', 'apart.json', 'behind.json', 'bets.json', 'first-lives.json', 'fresh.json', 'futures.json', 'heat.json', 'hinges-average', 'hinges.json', 'ifs.json', 'lucks.json', 'middle.json', 'published.json', 'recalibrated.json', 'replay.json', 'shares.json', 'shelf.json', 'slope.json', 'spread.json', 'titles.json', 'weights.json']
+  const results = ['africa.md', 'ahead.json', 'apart.json', 'behind.json', 'bets.json', 'first-lives.json', 'fresh.json', 'futures.json', 'healing.json', 'heat.json', 'hinges-average', 'hinges.json', 'ifs.json', 'levels.json', 'lucks.json', 'middle.json', 'published.json', 'recalibrated.json', 'replay.json', 'shares.json', 'shelf.json', 'slope.json', 'spread.json', 'tests.json', 'titles.json', 'weights.json']
   assert.deepEqual(results.filter((name) => made[name] !== now), [], `made by another engine than ${now}`)
 })
 

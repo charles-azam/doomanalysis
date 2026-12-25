@@ -12,7 +12,7 @@ import observations from '../../data/atlas/observations.json'
 import { ahead, inSentence, nations, type Nation } from '../../data/century/nations.ts'
 import { dossiers } from '../../data/century/files.ts'
 import openings from '../../data/century/openings.json'
-import { percentOf, quarrelsOf, risksOf } from '../../data/century/risks.ts'
+import { percentOf, quarrelsOf, rangeOf, risksOf } from '../../data/century/risks.ts'
 import { slugOf } from '../../model/country-path.ts'
 import { dividesPath } from '../../model/century/divides.ts'
 import { subjects } from '../../model/subjects.ts'
@@ -29,7 +29,7 @@ type Props = { nation: Nation; sold: { code: string; value: number; client: stri
 const { nation, sold } = Astro.props
 const { iso3, name } = nation, here = inSentence({ name: name })
 const dossier = dossiers.find((entry) => entry.iso3 === iso3)!, opening = (openings as Record<string, string>)[iso3]
-const risks = risksOf({ dossier: dossier }), top = Math.max(...risks.map((risk) => risk.share)), quarrels = quarrelsOf({ dossier: dossier, most: 5 })
+const risks = risksOf({ dossier: dossier }), top = Math.max(...risks.map((risk) => risk.high)), quarrels = quarrelsOf({ dossier: dossier, most: 5 })
 const names = new Map(observations.rows.map((row) => [row.id, row.name])), titles = officialNames as Record<string, string>
 const goods = sold.map((good) => ({ name: goodsNames[good.code] ?? titles[good.code] ?? good.code, value: good.value, client: names.get(good.client) ?? '' }))
 /** Millions for a country whose first good sells for less than a billion. */
@@ -59,9 +59,9 @@ const parts: [string, string][] = [['Past and future', '#past'], ['What could ha
 
     <section id="risks">
       <h2>What could happen to it by 2100</h2>
-      <p class="grey">Share of {ahead.futures.toLocaleString('en-US')} futures in which it happens at least once, from 2027</p>
-      <ul class="bars">
-        {risks.map((risk) => <li><span>{risk.name}{risk.gloss !== undefined && <small>{risk.gloss}</small>}</span><span class="bar"><i style={`--share:${(risk.share / top).toFixed(4)}${risk.all ? ';--color:#161513' : ''}`} />{percentOf({ share: risk.share })}</span></li>)}
+      <p class="grey">Share of {ahead.futures.toLocaleString('en-US')} futures in which it happens at least once, from 2027 · lowest and highest of <a href="/method/">three assumptions</a></p>
+      <ul class="bars ranges">
+        {risks.map((risk) => <li><span>{risk.name}{risk.gloss !== undefined && <small>{risk.gloss}</small>}</span><span class="bar"><i style={`--share:${(risk.low / top).toFixed(4)}${risk.all ? ';--color:#161513' : ''}`} /><i class="to" style={`--share:${((risk.high - risk.low) / top).toFixed(4)}${risk.all ? ';--color:#161513' : ''}`} />{rangeOf(risk)}</span></li>)}
       </ul>
     </section>
 

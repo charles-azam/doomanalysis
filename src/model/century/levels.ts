@@ -49,6 +49,8 @@ export type Row = {
 }
 export type LevelsFile = { futures: number; years: number[]; until: number[]; rows: Record<'mild' | 'severe' | 'extreme', Row> }
 
+/** The members of NATO in Europe. A war of Russia with any of them is counted once more under `NATO-RUS`, since it is spread over many pairs. */
+export const europeInNato = ['ALB', 'BEL', 'BGR', 'CZE', 'DEU', 'DNK', 'ESP', 'EST', 'FIN', 'FRA', 'GBR', 'GRC', 'HRV', 'HUN', 'ISL', 'ITA', 'LTU', 'LUX', 'LVA', 'MKD', 'MNE', 'NLD', 'NOR', 'POL', 'PRT', 'ROU', 'SVK', 'SVN', 'SWE']
 /** The three assumptions, in the words of the pages. */
 export const answersSaid = {
   mild: { name: 'Societies adapt', says: 'Warming costs what economists find for losses that do not last. A crisis in one country leaves the others alone.' },

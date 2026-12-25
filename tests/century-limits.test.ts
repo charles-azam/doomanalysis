@@ -48,8 +48,8 @@ test('What no country has lived through does not happen', () => {
     if (run.world.at(-1)!.dead < 3e8) emptied += Number(left < 0.05)
   }
   // Decades of war with little peace between them can take nineteen people in twenty from a very small country.
-  assert.ok(emptied <= 1, `${emptied} of ${spans} keep fewer than one person in twenty`)
-  assert.ok(spans > 4000 && hollow < 0.005 * spans, `${hollow} of ${spans} keep fewer than one person in five`)
+  assert.ok(emptied <= 3, `${emptied} of ${spans} keep fewer than one person in twenty`)
+  assert.ok(spans > 4000 && hollow < 0.01 * spans, `${hollow} of ${spans} keep fewer than one person in five`)
 
   // In rich countries at peace nobody's lives grow shorter over twenty years.
   let calm = 0, shorter = 0

@@ -38,6 +38,9 @@ import type { Fact, Words } from '../src/model/century/words.ts'
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T
 
+/** Tests of what a hand has written wait for the next history: the twenty of the engine before 26 December 2026 told other futures. */
+const skip = writtenBooks().length === 0 ? 'no history is written by hand for the futures of today' : false
+
 test('every written book has a home: the town its author names, in the country it lies in, and a line on who speaks', () => {
   const world = read<Topology<{ countries: GeometryCollection<{ name: string }> }>>('node_modules/world-atlas/countries-10m.json')
   const shapes = feature(world, world.objects.countries).features, books = writtenBooks()
@@ -133,7 +136,8 @@ test('the replay page tells how long fighting lasts where the file holds it, and
 })
 
 test('the first page: one future a day for everybody, and then another one that this browser has not opened', () => {
-  const written = Object.keys(homes).map(Number), register = (seed: number): boolean => homes[seed].register
+  // Twenty futures with a history written by hand, as there were once.
+  const written = [152, 194, 242, 366, 377, 379, 486, 585, 757, 887, 1051, 1093, 1226, 1256, 1270, 1424, 1483, 1968, 6873, 9694], register = (seed: number): boolean => homes[seed]?.register ?? false
   const spines = written.map((seed, k) => ({ seed: seed, worth: k, stops: seed === 1968 || seed === 1093 ? 2064 : null, title: '', line: '' }))
   const turns = turnsOf({ spines: spines })
   assert.deepEqual([...turns].sort((a, b) => a - b), written.filter((seed) => seed !== 1968 && seed !== 1093).sort((a, b) => a - b), 'every history that reaches 2100 has its day')
@@ -222,7 +226,7 @@ test('a plain line opens every written history, and what is behind an event begi
   assert.deepEqual(opened({ text: 'It cost 3.5 billion dollars. Then it closed. Nobody asked why.', most: 45 }), { first: 'It cost 3.5 billion dollars. Then it closed.', rest: 'Nobody asked why.' })
 })
 
-test('two books are set in the ink of each hand, and the people of a book are named under its title', () => {
+test('two books are set in the ink of each hand, and the people of a book are named under its title', { skip: skip }, () => {
   const book = writtenBooks().find((entry) => entry.seed === nightBook)!
   const cut = (content: string): string[] => handsIn({ seed: nightBook, content: content }).map(({ ink, text }) => `${ink}: ${text}`)
   assert.deepEqual(cut('2 May 2050. Lights correct. In red: No. It was west. 3 May. Rain. In pencil, by post: Yes.'), ['null: 2 May 2050. Lights correct. ', 'red: In red: No. It was west. ', 'null: 3 May. Rain. ', 'pencil: In pencil, by post: Yes.'])
@@ -260,7 +264,7 @@ test('lives are counted for an event only where it took them, and what a change 
   assert.deepEqual(all.map((passage) => passage.id), set.map(({ id }) => id))
 })
 
-test('every history opens with its own words, on the reading that its length asks for', () => {
+test('every history opens with its own words, on the reading that its length asks for', { skip: skip }, () => {
   assert.ok(foughtIn2000().length > 20 && foughtIn2000().every((iso3) => /^[A-Z]{3}$/.test(iso3)), 'the game starts from the wars of its first day')
   const histories = offered()
   assert.equal(histories.length, writtenBooks().length)
@@ -334,7 +338,7 @@ test('what taking an event out changed is said of the book, of countries and of 
   }
 })
 
-test('in a book where more than one person answers, each reply has its name, and the page prints it where a voice comes in', () => {
+test('in a book where more than one person answers, each reply has its name, and the page prints it where a voice comes in', { skip: skip }, () => {
   for (const book of writtenBooks()) assert.deepEqual(speakerFaults({ book: book }), [], book.title)
   const match = writtenBooks().find((book) => book.seed === 366)!, speakers = speakersOf({ book: match }), passages = passagesIn({ book: match })
   const names = (content: string): (string | null)[] => namedIn({ lines: linesOf({ content: content }).filter(({ voice }) => voice === 'other'), speakers: speakers })
@@ -354,7 +358,7 @@ test('letters are set as letters: the head apart, a line to each point, and noth
   }
 })
 
-test('the film says each stop in a short line of its own, and the text answers only where it tells that event', () => {
+test('the film says each stop in a short line of its own, and the text answers only where it tells that event', { skip: skip }, () => {
   const words = loadWords()
   for (const book of writtenBooks()) {
     const { volume } = openedOf({ seed: book.seed }), run = century({ setup: loadSetup({ from: 2025 }), seed: book.seed, to: 2100 }), beats = filmOf({ run: run, data: volume.data, words: words }), text = [...passagesIn({ book: book }).values()].join(' ').replace(/\{~?\d+\}/g, '').replace(/\s+/g, ' ')

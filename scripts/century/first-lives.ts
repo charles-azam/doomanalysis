@@ -4,19 +4,21 @@ import { bornFrom, lifeOf } from '../../src/model/century/life.ts'
 import type { FirstLives } from '../../src/model/century/lives-first.ts'
 import { loadOdds } from '../../src/model/century/load-odds.ts'
 import { loadSetup, loadWords } from '../../src/model/century/load.ts'
-import { writtenBooks } from '../../src/model/century/published.ts'
+import type { ShelfFile } from '../../src/components/century/shelf.ts'
 import { stamped } from './stamp.ts'
 
 /**
- * The first life a reader gets, by country and year of birth: in the one of the histories written in full where most different things happen in that country. A thing
+ * The first life a reader gets, by country and year of birth: in the one of the futures on the shelf where most different things happen in that country. A thing
  * that fewer than one future in twenty holds there counts against it, and a record that breaks off is dealt as rarely as records break off in all the futures.
- * Run it after scripts/century/ensemble.ts, or after a history has been written. Writes src/data/century/first-lives.json in less than a minute.
+ * Run it after scripts/century/shelf.ts. Writes src/data/century/first-lives.json in less than a minute.
  * nice node --experimental-strip-types scripts/century/first-lives.ts
  */
 const setup = loadSetup({ from: 2025 }), words = loadWords()
 const all = JSON.parse(readFileSync('src/data/century/futures.json', 'utf8')) as { futures: number; living: number[] }
 const stopped = all.living.filter((living) => living === 0).length
-const runs = writtenBooks().map((book) => century({ setup: setup, seed: book.seed, to: 2100 })).sort((a, b) => a.seed - b.seed)
+/** One letter names a future, so thirty-six of the shelf at most: every record that stops, and the others by their numbers. */
+const { spines } = JSON.parse(readFileSync('src/data/century/shelf.json', 'utf8')) as ShelfFile, bySeed = [...spines].sort((a, b) => Number(b.stops !== null) - Number(a.stops !== null) || a.seed - b.seed).slice(0, 36)
+const runs = bySeed.map((spine) => century({ setup: setup, seed: spine.seed, to: 2100 })).sort((a, b) => a.seed - b.seed)
 /** The first year of each stretch of births, and a year within it to try. */
 const from = [bornFrom, 1965, 1990, 2012], births = [1950, 1978, 2001, 2030]
 const rare = 0.05, tried = 5
@@ -25,7 +27,7 @@ type Found = { k: number; score: number }
 const none: Found = { k: -1, score: -Infinity }
 const choices = setup.start.countries.flatMap(({ iso3 }) => {
   const odds = loadOdds({ iso3: iso3 })
-  // Lives are told only in the histories with the most kinds of events in this country, and in all of those that break off.
+  // Lives are told only in the futures with the most kinds of events in this country, and in all of those that break off.
   const kinds = runs.map((run) => new Set(run.events.filter((event) => event.places.includes(iso3)).map((event) => event.type)).size)
   const looked = runs.map((_, k) => k).filter((k) => runs[k].stopped === null).sort((a, b) => kinds[b] - kinds[a] || a - b).slice(0, tried)
   const scoreOf = ({ k, born }: { k: number; born: number }): Found => {

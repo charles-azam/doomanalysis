@@ -5,7 +5,7 @@ import { geoGraticule10, geoNaturalEarth1, geoOrthographic, geoPath } from 'd3-g
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import geography from 'world-atlas/countries-110m.json' with { type: 'json' }
-import futures from '../src/data/century/futures.json' with { type: 'json' }
+import levelsFile from '../src/data/century/levels.json' with { type: 'json' }
 import spread from '../src/data/century/spread.json' with { type: 'json' }
 import start from '../src/data/century/starts/2025.json' with { type: 'json' }
 import observations from '../src/data/atlas/observations.json' with { type: 'json' }
@@ -15,15 +15,15 @@ import { illustrations } from '../src/data/production/figures.ts'
 import { routes } from '../src/data/production/index.ts'
 import { pictures, pictureSize } from '../src/data/share.ts'
 import { ranked, referenceYear } from '../src/model/atlas-present.ts'
-import { endParts, squaresOf } from '../src/model/century/end-parts.ts'
 import { century } from '../src/model/century/engine.ts'
 import { gradeOf, grades as scoreGrades } from '../src/model/century/grades.ts'
+import { answersSaid, levels, type LevelsFile } from '../src/model/century/levels.ts'
 import { loadSetup } from '../src/model/century/load.ts'
 import { mapScale, missingColor } from '../src/model/map-scale.ts'
 
 /**
  * Draws the pictures social networks show beside a shared link (`src/data/share.ts`) from the data of the pages:
- * how the futures end, the opening map of World, two supply chains of Industries, the globes of Century. Run `npm run pictures`
+ * how bad the futures get, the opening map of World, two supply chains of Industries, the globes of Century. Run `npm run pictures`
  * after a change of that data, look at the files in `public/share/`, and correct the alt texts if they changed.
  *
  * sharp comes with Astro. Its text engine has to be told to read Computer Modern from node_modules.
@@ -132,6 +132,7 @@ function globe({ x, y, radius, turn, fills }: { x: number; y: number; radius: nu
   )
 }
 
+const file = levelsFile as unknown as LevelsFile
 /** The life score of every country in 2025, and in the middle of all futures in 2100, in the colours of the book. */
 function centuryPicture(): string {
   const run = century({ setup: loadSetup({ from: 2025 }), seed: 1, to: 2025 })
@@ -154,36 +155,25 @@ function centuryPicture(): string {
   })
 }
 
-/** The names of the five ends, broken over two lines where they are long. */
-const legendLines = Object.fromEntries(
-  endParts({ futures: futures }).map(({ id, name }) => {
-    const words = name.split(' '), cut = words.findIndex((_, at) => words.slice(0, at + 1).join(' ').length > 20)
-    return [id, cut < 0 ? [name] : [words.slice(0, cut).join(' '), words.slice(cut).join(' ')]]
-  }),
-)
-
-/** How the futures of Century end, as on the front page: a field of 1,000 squares in the colours of its five parts. */
+/** The worst level the futures of Century reach, as on the front page: one bar for each of the three assumptions. */
 function sitePicture(): string {
-  const parts = endParts({ futures: futures }), all = 1000, rows = 20
-  const squares = squaresOf({ parts: parts, all: all })
-  const field = { left: 56, top: 236, step: 16, side: 13 }
-  const colored = parts.flatMap((part, at) => Array.from({ length: squares[at] }, () => part))
-  const square = ({ x, y, side, color, marked }: { x: number; y: number; side: number; color: string; marked: boolean }): string =>
-    `<rect x="${x}" y="${y}" width="${side}" height="${side}" fill="${color}"/>` + (marked ? `<circle cx="${x + side / 2}" cy="${y + side / 2}" r="${side * 0.23}" fill="#8b1f1a"/>` : '')
-  const drawn = colored.map((part, at) => square({ x: field.left + field.step * Math.floor(at / rows), y: field.top + field.step * (at % rows), side: field.side, color: part.color, marked: part.marked }))
-  const count = (value: number): string => value.toLocaleString('en-US')
-  const legend = parts.map((part, at) => {
-    const top = field.top + 65 * at, [first, second] = legendLines[part.id]
-    return square({ x: 886, y: top, side: 22, color: part.color, marked: part.marked }) + text({ x: 920, y: top + 19, size: 23, words: first }) + (second === undefined ? '' : text({ x: 920, y: top + 45, size: 23, words: second }))
+  const bar = { left: 56, wide: 1088, high: 62 }, count = (value: number): string => value.toLocaleString('en-US')
+  const rows = (['mild', 'severe', 'extreme'] as const).map((answer, at) => {
+    const top = 262 + 100 * at, counts = file.rows[answer].levels, wide = counts.map((value) => (bar.wide * value) / file.futures)
+    const drawn = levels.map(({ color, dark }, k) => {
+      const left = bar.left + wide.slice(0, k).reduce((sum, value) => sum + value, 0), share = counts[k] / file.futures
+      return `<rect x="${left.toFixed(1)}" y="${top}" width="${wide[k].toFixed(1)}" height="${bar.high}" fill="${color}"/>` + (share < 0.06 ? '' : text({ x: left + 12, y: top + 41, size: 29, words: `${Math.round(100 * share)}%`, color: dark ? '#ffffff' : '#161513' }))
+    })
+    return text({ x: 56, y: top - 10, size: 24, words: `If ${answersSaid[answer].name.charAt(0).toLowerCase()}${answersSaid[answer].name.slice(1)}`, color: soft }) + drawn.join('')
   })
+  const short = ['1 Limited', '2 Serious', '3 Severe', '4 Catastrophe', '5 Doom']
   return picture({
     body:
       head +
-      text({ x: 54, y: 162, size: 55, words: 'What could the world look like in 2100?' }) +
-      text({ x: 56, y: 205, size: 27, words: `${start.countries.length} countries, simulated year by year, ${count(futures.futures)} times`, color: soft }) +
-      drawn.join('') +
-      legend.join('') +
-      text({ x: 56, y: 592, size: 23, words: `How the futures end · one square is ${count(futures.futures / all)} futures`, color: soft }),
+      text({ x: 54, y: 150, size: 55, words: 'How bad will this century get?' }) +
+      text({ x: 56, y: 193, size: 27, words: `${start.countries.length} countries, simulated to 2100, ${count(file.futures)} times under each of three assumptions`, color: soft }) +
+      rows.join('') +
+      levels.map(({ color }, at) => `<rect x="${56 + 218 * at}" y="566" width="22" height="22" fill="${color}"/>` + text({ x: 88 + 218 * at, y: 586, size: 24, words: short[at] })).join(''),
   })
 }
 

@@ -8,6 +8,8 @@ import Held from '../components/century/method/Held.astro'
 import Incomes from '../components/century/method/Incomes.astro'
 import Levels from '../components/century/method/Levels.astro'
 import Tests from '../components/century/method/Tests.astro'
+import healing from '../data/century/healing.json'
+import reached from '../data/century/levels.json'
 import Likeliest from '../components/century/method/Likeliest.astro'
 import Named from '../components/century/method/Named.astro'
 import Nations from '../components/century/method/Nations.astro'
@@ -70,6 +72,8 @@ const past = [...Object.values(starts), ...Object.values((freshFile as unknown a
 const income = onIncome({ scores: past })
 const factors = Object.fromEntries(rows.map((row) => [row.id, row.factor]))
 
+/** What the tests do not ask, since they look ten years ahead (scripts/century/healing.ts). */
+const later = `over ${healing.far.years} years ${(100 * healing.far.futures[0]).toFixed(1)}% of countries lose half of their income if societies adapt, and ${(100 * healing.far.record[0]).toFixed(1)}% did on record. ${(100 * healing.far.futures[1]).toFixed(1)}% lose four fifths, and none did.`
 /** The same futures with energy saved no faster than in the world's best 25 years, and the rule of energy given the incomes that came after each past start. */
 type Ends = Record<'pace' | 'energy' | 'warming', number[]>
 const { held } = apartFile as unknown as { held?: { pace: number; own: Ends; slower: Ends } }, fed = energyFile.record.fed, thrifty = fed.filter((entry) => (entry.made[0] + entry.made[1]) / 2 < entry.came).length
@@ -126,16 +130,17 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
       {minute.map((sentence) => <p class="minute">{sentence}</p>)}
     </header>
 
-    <section>
+    <section id="levels">
       <h2>How bad it gets, under three assumptions</h2>
-      <p class="small grey">The share of humanity killed in ten years, or left without decent living conditions · {shelf.futures.toLocaleString('en-US')} futures under each · the rest of the site shows the middle one</p>
+      <p class="small grey">The share of humanity killed in ten years, or left without decent living conditions · {reached.futures.toLocaleString('en-US')} futures under each · the rest of the site shows the middle one</p>
       <Levels />
     </section>
 
-    <section>
+    <section id="tests">
       <h2>The tests it had to pass</h2>
       <p class="small grey">Written down before the engine was changed · three figures: one for each assumption · 1 to 8 were also used to set it</p>
       <Tests />
+      <p class="small">Checked afterwards: {later}</p>
     </section>
 
     <section>
