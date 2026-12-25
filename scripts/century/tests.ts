@@ -26,6 +26,7 @@ function row(task: Task): Row {
   const last = run.world[years - 1], at2050 = run.world.find(({ year }) => year === 2050)
   return { ...task, places: places, poorer: years > after ? run.ids.filter((_, k) => s.gdp[after * n + k] < s.gdp[k]).length : null, atWar: war / Math.max(1, years - 1), stateWars: run.events.filter((event) => (event.type === 'interstate-war' || event.type === 'interstate-rise') && event.detail !== 'known' && event.detail !== 'ally' && event.detail !== 'alarm').length, income: last.gdp / last.pop, living: last.living, warming: last.warming, both: level.both, dead: level.dead, lost: level.lost, deadMost: level.deadMost, lostMost: level.lostMost, storms: [wild(2026, 2050), run.stopped === null ? wild(2075, 2100) : NaN], droughts: [hungry(2026, 2050), run.stopped === null ? hungry(2075, 2100) : NaN], hotter: (at2050 ? at2050.warming + at2050.chill : 0) > run.world[0].warming + run.world[0].chill, stopped: run.stopped, path: run.path, low: run.world.find(({ year }) => year === 2050)?.inHeat ?? 0, lostAt: [2025, 2050, 2075, 2100].map((year) => (run.stopped === null || year < run.stopped ? run.world[year - run.from]?.lost ?? NaN : NaN)) }
 }
+type Scored = { totals: { id: string; truth: number; cloud?: number; rate?: number; start?: number }[] }
 const setups = new Map<number, ReturnType<typeof loadSetup>>()
 function setupOf(from: number): ReturnType<typeof loadSetup> { const known = setups.get(from); if (known) return known; const made = loadSetup({ from: from }); setups.set(from, made); return made }
 
@@ -98,6 +99,14 @@ else {
   lines.push(['13 warmer than 2025 by 2050, so damage above zero', `${(100 * mean(rows.filter((entry) => entry.from === 2025 && entry.stopped === null).map((entry) => Number(entry.hotter)))).toFixed(1)}% of futures`, rows.every((entry) => entry.from !== 2025 || entry.stopped !== null || entry.hotter)])
   const share = (response: Response, least: number, by: 'both' | 'dead' | 'lost'): number => mean(of(response).map((entry) => Number(entry[by] >= least)))
   lines.push(['14 level 3 or worse', responses.map((response) => `${(100 * share(response, 3, 'both')).toFixed(1)}%`).join(' / '), share('mild', 3, 'both') <= share('severe', 3, 'both') && share('severe', 3, 'both') <= share('extreme', 3, 'both')])
+  // 10. The world totals of replay.json and fresh.json, against the engine before this one and against "nothing changes": the level of the start, or the pace of the twenty years before it.
+  const read = <T>(name: string): T => JSON.parse(readFileSync(`src/data/century/${name}.json`, 'utf8')) as T, before = read<{ starts: Record<string, Record<string, number>> }>('before').starts
+  const scored = Object.entries({ ...read<{ starts: Record<string, Scored> }>('replay').starts, ...read<{ starts: Record<string, Scored> }>('fresh').starts }), ids = scored[0][1].totals.map(({ id }) => id)
+  const sums = ids.map((id) => scored.reduce((sum, [from, { totals }]) => { const total = totals.find((entry) => entry.id === id)!, still = total.rate ?? total.start; return { now: sum.now + (total.cloud ?? NaN), was: sum.was + before[from][id], still: sum.still + (still === undefined ? NaN : Math.abs(still - total.truth)) } }, { now: 0, was: 0, still: 0 }))
+  const ratio = (which: 'was' | 'still'): number[] => sums.map((sum) => sum.now / sum[which]).filter((value) => !Number.isNaN(value)), level = (values: number[]): number => Math.exp(mean(values.map(Math.log)))
+  const worse = ids.filter((_, at) => sums[at].now / sums[at].was > 1.05), idle = ids.filter((_, at) => sums[at].now / sums[at].still > 1)
+  lines.push(['10 world totals from past starts', `${(100 * (level(ratio('was')) - 1)).toFixed(0)}% beside the engine before, on average over ${ids.length} totals; ${(100 * (level(ratio('still')) - 1)).toFixed(0)}% beside "nothing changes"; over 5% worse: ${worse.join(', ') || 'none'}; behind "nothing changes": ${idle.join(', ') || 'none'}`, level(ratio('was')) <= 1.05 && level(ratio('still')) < 1])
+  lines.sort((a, b) => parseInt(a[0]) - parseInt(b[0]))
   for (const [name, says, good] of lines) console.log(good ? 'pass' : 'FAIL', name, '|', says)
   for (const response of responses) {
     const mine = of(response), alive = mine.filter((entry) => entry.stopped === null)

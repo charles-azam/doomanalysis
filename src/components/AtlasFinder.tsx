@@ -7,7 +7,6 @@ import '../styles/atlas-finder.css'
 type SearchLibrary = typeof import('../model/atlas-directory.ts')
 const library = () => import('../model/atlas-directory.ts')
 const countryPages = () => fetch('/atlas/divides.json').then((reply): Promise<SearchPage[]> => reply.json())
-const written = () => fetch('/century/books.json').then((reply): Promise<SearchBook[]> => reply.json())
 function Lens() {
   return (
     <svg
@@ -48,7 +47,6 @@ function Finder({ context, close }: { context: SearchContext; close: () => void 
     library().then(load, () => load(null))
     // Without the lists of country pages and of books the topics still answer.
     countryPages().then(setPages, () => setPages([]))
-    written().then(setBooks, () => setBooks([]))
     return () => {
       node.close()
     }

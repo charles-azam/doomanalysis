@@ -1,0 +1,29 @@
+---
+import file from '../../../data/century/levels.json'
+import { responses } from '../../../model/century/engine.ts'
+import { answersSaid, levels, type LevelsFile } from '../../../model/century/levels.ts'
+
+const { futures, rows } = file as unknown as LevelsFile
+const cent = (count: number, all = futures): string => `${((100 * count) / all).toFixed(1)}%`
+---
+<table class="levels-table">
+  <thead><tr><th>Worst level a future reaches</th>{responses.map((response) => <th>{answersSaid[response].name}</th>)}</tr></thead>
+  <tbody>
+    {levels.map(({ level, name, says }, at) => <tr><td>{level} {name} <small>{says}</small></td>{responses.map((response) => <td>{cent(rows[response].levels[at])}</td>)}</tr>)}
+    <tr class="sum"><td>3 or worse</td>{responses.map((response) => <td>{cent(rows[response].levels.slice(2).reduce((a, b) => a + b, 0))}</td>)}</tr>
+    <tr><td>by its dead alone</td>{responses.map((response) => <td>{cent(rows[response].dead.slice(2).reduce((a, b) => a + b, 0))}</td>)}</tr>
+    <tr><td>without an AI boom</td>{responses.map((response) => <td>{cent(rows[response].plain.levels.slice(2).reduce((a, b) => a + b, 0), rows[response].plain.futures)}</td>)}</tr>
+    <tr><td>with one</td>{responses.map((response) => <td>{cent(rows[response].boom.levels.slice(2).reduce((a, b) => a + b, 0), rows[response].boom.futures)}</td>)}</tr>
+    <tr><td>Countries poorer in 2070 than today <small>of 177, middle future</small></td>{responses.map((response) => <td>{rows[response].poorer[1]}</td>)}</tr>
+    <tr><td>Warming in 2100 <small>middle future</small></td>{responses.map((response) => <td>{rows[response].world.warming.at(-1)![1].toFixed(1)} °C</td>)}</tr>
+  </tbody>
+</table>
+<p class="small grey">{responses.map((response) => `${answersSaid[response].name}: ${answersSaid[response].says}`).join(' ')}</p>
+<style>
+  .levels-table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.45rem 0 0.45rem 1rem; border-bottom: 1px solid #dcdcd6; text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; vertical-align: baseline; }
+  th { color: #5f5f5a; }
+  th:first-child, td:first-child { padding-left: 0; text-align: left; }
+  td small { color: #5f5f5a; }
+  .sum td { font-weight: 700; }
+</style>

@@ -81,8 +81,7 @@ export function Shelf({ shelf, book: asked, changed: altered, written, onOpen }:
             ? <><a href={readingsOf(hand)[0].href} onClick={(event) => go(event, hand.seed)}><b>{hand.title}</b></a> <span className="hook">{hand.promise}</span></>
             : <><a href={`/century/?future=${spine.seed}`} onClick={(event) => go(event, spine.seed)}><b>Future {spine.seed.toLocaleString('en-US')}</b></a> <span className="town">Told by the program</span> <span className="hook">{spine.line}.</span></>}</p>
         ) : changed ? <p role="status">Without what you took out, this future stands here.</p>
-          : <p>The wide ones are written in full.{read.size > 0 && ' A green foot: opened.'}</p>}
-        {book !== null && <a className="act" href="/century/books/">All {inWords(written.length)} histories</a>}
+          : <p>{read.size > 0 && 'A green foot: opened.'}</p>}
       </div>
     </div>
   )

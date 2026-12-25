@@ -11,6 +11,19 @@
 .front .ends b { text-align: right; }
 .front .ends small { font-size: 1.04rem; color: #5f5f5a; }
 
+.front .levels { display: grid; gap: 1.15rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.front .levels li > span:first-child { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 1.22rem; }
+.front .levels b small { font-weight: 400; font-size: 1.04rem; color: #5f5f5a; }
+.front .stack { display: flex; height: 2.5rem; margin-top: 0.3rem; }
+.front .stack i { display: flex; align-items: center; min-width: 2px; padding-left: 0.5rem; font-style: normal; font-size: 1.08rem; overflow: hidden; }
+.front .stack i:empty { padding: 0; }
+.front .ends.key { gap: 0.3rem; margin-top: 1.5rem; }
+.front .ends.key li { grid-template-columns: 0.85rem 0.8rem minmax(0, 1fr); }
+.front .often { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: 1.12rem; }
+.front .often th { font-weight: 400; color: #5f5f5a; }
+.front .often th, .front .often td { padding: 0.5rem 0 0.5rem 1rem; border-bottom: 1px solid #dcdcd6; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.front .often td:first-child, .front .often th:first-child { padding-left: 0; text-align: left; white-space: normal; }
+
 .front-future { min-width: 0; max-width: 32rem; margin: 2.4rem auto 0; width: 100%; }
 .front-future .head { display: flex; justify-content: space-between; align-items: center; }
 .front-future button { font: inherit; color: #025f56; background: none; border: 0; padding: 0; cursor: pointer; }

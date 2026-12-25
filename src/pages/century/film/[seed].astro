@@ -1,7 +1,0 @@
----
-import FilmPage from '../../../components/century/cinema/FilmPage.astro'
-import { writtenBooks } from '../../../model/century/published.ts'
-
-export const getStaticPaths = () => writtenBooks().map((book) => ({ params: { seed: String(book.seed) } }))
----
-<FilmPage seed={Number(Astro.params.seed)}/>

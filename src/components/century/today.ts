@@ -3,18 +3,13 @@ import { homes } from './homes.ts'
 import type { Spine } from './shelf.ts'
 
 /**
- * Which future comes first, and which next. The first one dealt on a day is the same for everybody: the histories written in full that reach 2100 take turns, one a day.
+ * Which future comes first, and which next. The first one dealt on a day is the same for everybody: the futures of the shelf that reach 2100 take turns, one a day.
  * After it a future is dealt at random, never with a frame story that this browser has already opened, nor in the wording of one of the last five.
  */
 const register = (seed: number): boolean => homes[seed]?.register ?? false
 
-/** The futures that take turns: written in full, and long enough to hold a whole life. The books of an office with a register stand as far apart as their number lets them. */
-export function turnsOf({ spines }: { spines: Spine[] }): number[] {
-  const whole = spines.filter((spine) => spine.stops === null && homes[spine.seed] !== undefined).map((spine) => spine.seed).reverse()
-  const voices = whole.filter((seed) => !register(seed)), logs = whole.filter(register)
-  const place = (list: number[], from: number): { seed: number; at: number }[] => list.map((seed, k) => ({ seed: seed, at: (k + from) / list.length }))
-  return [...place(voices, 0.25), ...place(logs, 0.75)].sort((a, b) => a.at - b.at).map((entry) => entry.seed)
-}
+/** The futures that take turns: those of the shelf that reach 2100, from the worst to the best, evenly spaced. Their numbers say nothing of what they hold, so in the order of the numbers good days and bad ones mix. */
+export const turnsOf = ({ spines }: { spines: Spine[] }): number[] => spines.filter((spine) => spine.stops === null).map((spine) => spine.seed).sort((a, b) => a - b)
 
 /** The first of them came on 24 December 2026. The day is the one on the reader's own calendar, the date that the page prints. */
 const first = Date.UTC(2026, 11, 24)

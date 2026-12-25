@@ -6,6 +6,8 @@ import Emitters from '../components/century/method/Emitters.astro'
 import EventCosts from '../components/century/method/EventCosts.astro'
 import Held from '../components/century/method/Held.astro'
 import Incomes from '../components/century/method/Incomes.astro'
+import Levels from '../components/century/method/Levels.astro'
+import Tests from '../components/century/method/Tests.astro'
 import Likeliest from '../components/century/method/Likeliest.astro'
 import Named from '../components/century/method/Named.astro'
 import Nations from '../components/century/method/Nations.astro'
@@ -111,7 +113,7 @@ const open = 3
 const minute = [
   `${countries.length} countries go from ${start.year} to 2100 a year at a time. People are born, earn, vote, move and fight, and the carbon they burn warms the world.`,
   'The past sets the chance of what it can count, such as wars and coups. What no past can count, such as an AI that escapes, is judged by Claude, a language model, and by panels of forecasters, half and half.',
-  `The dice were thrown for ${shelf.futures.toLocaleString('en-US')} futures. A percentage is the share of them where a thing happens. A book is one of them, in sentences that Claude wrote.`,
+  `The dice were thrown for ${shelf.futures.toLocaleString('en-US')} futures. A percentage is the share of them where a thing happens. A future you read is one of them, in sentences that Claude wrote.`,
 ]
 /** The full note, kept in one place, without the marks that scripts/century/guide.ts finds its numbers by. Its links to other notes of the repository lead to the parts of this page. */
 const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[^>]*>.*?<\/h1>/s, '').replaceAll('href="data.md"', 'href="#data"').replaceAll('href="replay.md"', 'href="/century/2000/"').replace(/<a href="[a-z-]+\.md">(.*?)<\/a>/g, '$1').replaceAll('fertilizer', 'fertiliser')
@@ -123,6 +125,18 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
       <h1>How a century is simulated</h1>
       {minute.map((sentence) => <p class="minute">{sentence}</p>)}
     </header>
+
+    <section>
+      <h2>How bad it gets, under three assumptions</h2>
+      <p class="small grey">The share of humanity killed in ten years, or left without decent living conditions · {shelf.futures.toLocaleString('en-US')} futures under each · the rest of the site shows the middle one</p>
+      <Levels />
+    </section>
+
+    <section>
+      <h2>The tests it had to pass</h2>
+      <p class="small grey">Written down before the engine was changed · three figures: one for each assumption · 1 to 8 were also used to set it</p>
+      <Tests />
+    </section>
 
     <section>
       <h2>How it did on the past</h2>

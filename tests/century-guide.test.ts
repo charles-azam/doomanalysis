@@ -70,6 +70,13 @@ const shown: Record<string, Evidence> = {
 }
 /** What the code must hold (`has`), or must not name anywhere (`lacks`), for a sentence of the page to be true. */
 const held: Record<string, { has?: string[]; lacks?: RegExp }> = {
+  'How societies answer': { has: ['const harm = harms[response]', '** contagion[response]'] },
+  'Crises that feed each other': { has: ['links.startToCoup * near(c.lastStart)', 'entry.income -= scar', '* put[stages[c.at]] * spreads'] },
+  'Catching up': { has: ['let catching = from < 2025'] },
+  Debt: { has: ["draws.uniform('debt', c.at, year)", '* failing)'] },
+  'Russia and its neighbours in NATO': { has: ['facingRussia.has(pair.b.iso3)'] },
+  'The industry of Europe': { has: ['year <= industry.until'] },
+  'Lost living conditions': { has: ['Math.log(10) - c.mu) / c.spread', 'sheltered[response] + c.gdp'] },
   'Clean power': { has: ["cleanYear = 2043 + 6 * draws.normal('clean year'", 'CHN: cleanOf(year + 8)'] },
   'Long-run growth': { has: ["draws.pick('growth source', 0, 0, tuned.outlooks", 'past = (year - 2031) / 10'] },
   Births: { has: ['settle: number'] },
@@ -82,7 +89,7 @@ const held: Record<string, { has?: string[]; lacks?: RegExp }> = {
   'A survey of who feels safe': { has: ['free = clamp(entry.libdem / 0.2, 0, 1)'] },
   Immigration: { has: ["drawn('conflict-per-arrivals'", 'dilution({ came: c.beyond', 'share * hosting.homicides[k]'] },
   'Whose view of AI is right': { has: ["readings[Math.floor(draws.uniform('reading', 0, 0) * readings.length)]"] },
-  'The country files': { has: ['leans: lean, cap: mostStarts })', 'putBackOn({ values: chances.map((chance, at) => own(chance * tilts[at], at))', 'leans: countries.map((c) => c.cast?.tilt.coup', 'Math.log(c.cast?.tilt.growth ?? 1) * 0.012'] },
+  'The country files': { has: ['leans: lean, cap: mostStarts })', 'putBackOn({ values: chances.map((chance, at) => own(chance * tilts[at], at))', 'leans: countries.map((c) => (c.cast?.tilt.coup ?? 1) * shaken[c.at])', 'Math.log(c.cast?.tilt.growth ?? 1) * 0.012'] },
   'Armed groups fighting each other, and violence against civilians': { lacks: /non-state|one-sided/i },
   'Far allies': { has: ['countries.filter((c) => c.nuclear && c.iso3 !== against && reach.has(c.iso3)', 'if (away(friend, pair) || safe(pair, side)) return', 'strength[side] >= 5 * strength[1 - side]'] },
   'Causes that move together': { has: ["drawn('conflict-per-degree'", "number('harvest-spread'"] },
@@ -91,7 +98,7 @@ const held: Record<string, { has?: string[]; lacks?: RegExp }> = {
   'Sellers of oil': { has: ['What that money paid for at home is left out.'] },
   Inequality: { lacks: /\bgini\b|inequality/i },
   'People shut out of power': { lacks: /\.shut (?:[-+*/]?=) / },
-  'Trade, debt and finance': { has: ['setup.goods.goods', "drawn('trade-lost-to-great-war'"], lacks: /interest rate|creditor/i },
+  'Trade and finance': { has: ['setup.goods.goods', "drawn('trade-lost-to-great-war'"], lacks: /interest rate|creditor/i },
   'The sea, water and cities': { has: ["draws.tails('harvest', 0, year, 5)"], lacks: /sea level|groundwater/i },
   'Net zero': { has: ['const land = ', 'const landEnds = '] },
   Borders: { has: ["pairOf.get('CHN-TWN')"], lacks: /countries\.(?:push|splice)\(/ },

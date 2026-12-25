@@ -2,11 +2,11 @@ import type { Century } from './setup.ts'
 
 /** The five levels of research/century/tests.md. */
 export const levels = [
-  { level: 1, name: 'Limited', from: 0, says: 'under 1% of humanity' },
-  { level: 2, name: 'Serious', from: 0.01, says: '1 to 10%' },
-  { level: 3, name: 'Severe', from: 0.1, says: '10 to 50%' },
-  { level: 4, name: 'Global catastrophe', from: 0.5, says: 'over 50%, and the world recovers' },
-  { level: 5, name: 'Doom', from: 0.9, says: 'no recovery, or the end of human control' },
+  { level: 1, name: 'Limited', from: 0, says: 'under 1% of humanity', color: '#dfe7ec', dark: false },
+  { level: 2, name: 'Serious', from: 0.01, says: '1 to 10%', color: '#f3cf9b', dark: false },
+  { level: 3, name: 'Severe', from: 0.1, says: '10 to 50%', color: '#e08a4f', dark: false },
+  { level: 4, name: 'Global catastrophe', from: 0.5, says: 'over 50%, and the world recovers', color: '#a8322c', dark: true },
+  { level: 5, name: 'Doom', from: 0.9, says: 'no recovery, or the end of human control', color: '#161513', dark: true },
 ] as const
 export type Level = 1 | 2 | 3 | 4 | 5
 export const levelOfShare = (share: number): Level => (share < 0.01 ? 1 : share < 0.1 ? 2 : share < 0.5 ? 3 : 4)
@@ -48,3 +48,11 @@ export type Row = {
   world: Record<'lost' | 'inHeat' | 'warming' | 'income', Range[]>; wars: [pair: string, first: number, second: number, third: number][]
 }
 export type LevelsFile = { futures: number; years: number[]; until: number[]; rows: Record<'mild' | 'severe' | 'extreme', Row> }
+
+/** The three assumptions, in the words of the pages. */
+export const answersSaid = {
+  mild: { name: 'Societies adapt', says: 'Warming costs what economists find for losses that do not last. A crisis in one country leaves the others alone.' },
+  severe: { name: 'They adapt badly', says: 'A degree costs about five times as much. Crises spread by half.' },
+  extreme: { name: 'Crises set each other off', says: 'A degree costs a quarter of output. Crises spread in full, and income shields nobody from storms.' },
+} as const
+export const causeNames: Record<Cause, string> = { war: 'Nuclear war', disease: 'Disease', machines: 'AI out of control', poverty: 'People pushed back into poverty', heat: 'Heat that people cannot escape' }

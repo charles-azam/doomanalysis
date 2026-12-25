@@ -1573,6 +1573,25 @@ Every constant in the code that carries meaning, written from the code itself by
 - The draw of the harvest is divided by its own spread, 1.29.
 - A famine kills 8% of a people in a year at most. A draw under its least toll is mirrored above it.
 
+**Crises, warming and debt**
+
+- Per cent of output lost for each degree, in eight centuries of ten: 2.2 to 3.5 where societies adapt, 12 to 20 where they adapt badly, 20 to 30 where crises set each other off. No draw goes under 0.7 of the low end or over 1.3 times the high one.
+- Under the last two assumptions each degree above 2 costs 50% more, reached over 0.5 of a degree.
+- How far the world’s total of conflicts and coups follows the share of people in a crisis: 0, 0.5 and 1 for the three assumptions, up to 3 times the usual.
+- The usual share of people in a crisis is that of the 4th year, and 10% at least.
+- How much of what a country gains in income still shields it from storms and floods: 1, 0.5 and 0. For floods 0.6 of that. Income counts as 0.2 of the start at least.
+- The income under which people cannot escape a heat above 0.84 °C: $10,000, $25,000, and nobody can under the last assumption.
+- A new conflict goes on to cost 8% of income and a coup 3.5%, in a country of 20,000,000 people, a fifth of what is left each year. They weigh with the fourth root of the people, between 0.35 and 1.25.
+- What these cost the average country in a year of the record, 0.2%, is given back to all.
+- The wandering of a country’s growth is 0.85 of the fitted one, and the pace at which it grows back to its best years 0.1 of it.
+- For 3 years a new conflict adds 0.7 to the log-odds of a coup, and a fall of output over 7% adds 0.3 to those of a conflict and 0.3 to those of a coup. A year after a new conflict is bad with a chance of 3%, and then costs 8% to 6% more.
+- A fall of output counts anew after 5 years.
+- Poor countries stop catching up in 3% of the years in which they do, and begin again in 4% of the others.
+- While they do not, a country keeps of what published projections add only as much as it is rich: nothing at a 20th of the income of the frontier.
+- A state that owes over 75% of output falls more often, and most over 30%: up to 0.4 and 105 of 400% a year. A failure costs 6% to 6% of output more, takes a quarter off the debt and spares the state for 5 years. Failures of the last 30 years raise the others by up to 3 times their share of the world’s output.
+- A fight between Russia and a neighbour in NATO is 2 times likelier than the files make it, on top of them, and that addition halves every 5 years.
+- Lost living conditions are those that last 10 years, and the dead those of 10 years in a row.
+
 **Eras**
 
 - The walk of fighting counts for 0.4 in how often a conflict becomes a war, that of wars for 0.5 in how a war lasts.

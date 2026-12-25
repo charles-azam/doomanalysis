@@ -217,6 +217,8 @@ export const links = { startToCoup: 0.7, fallToStart: 0.3, fallToCoup: 0.3, badY
 const regained10 = 0.1
 /** How much more often a flood kills many where incomes grow, beside what rich and poor countries of the same year show: within countries since 1980 each doubling of income took a fifth of the deadly floods, against a third between countries. For storms the two agree (research/century/tests.md). */
 const shieldOf = { earthquake: 1, storm: 1, flood: 0.6 } as const
+/** A fall of output that counts as one of the crises (tests 3 and 5 to 7). */
+const steep = 0.07
 /** Neighbours of Russia in NATO, whose danger the services of several states call rising in 2026. The chance of a fight is raised threefold now, half as much every five years (judged). */
 const facingRussia = new Set(['EST', 'LVA', 'LTU', 'POL', 'FIN', 'NOR'])
 export type Options = {
@@ -1128,7 +1130,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       change += clamp(Math.max(Math.log(2.3 * frontier / c.gdp), c.best[0].income - Math.log(c.gdp)) - change, 0, regained)
       // Rebels, voters and officers see the whole fall of the year, with what a catastrophe took at once.
       c.change = change - c.fell
-      if (c.change < -0.07 && year - c.lastFall > 5) c.lastFall = year
+      if (year - c.lastFall > 5 && -c.change > steep) c.lastFall = year
       c.past3 = [c.past3[1], c.past3[2], c.change]
       c.fell = 0
       c.gdp *= Math.exp(change)
