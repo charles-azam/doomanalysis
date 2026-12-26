@@ -43,6 +43,7 @@ Two sources are read from the repository itself:
 | File | Dataset and version | Taken | Years |
 |---|---|---|---|
 | `node_modules/world-atlas/countries-50m.json` | Natural Earth, 1:50 million, through the package world-atlas 2.0.2 | `near.ts` measures which countries touch (`borders` in `starts/*.json`) and which lie within 240 kilometres of each other (`near` in `pairs.json`, 521 pairs) | The map of today. The borders that are gone, such as those of the Soviet Union, are typed in `panel.py` with their last year, from Correlates of War, [Direct Contiguity 3.2](https://correlatesofwar.org/data-sets/direct-contiguity/) |
+| `public/atlas/society/density.bin`, `public/atlas/earth/elevation.bin`, `public/atlas/earth/weather/tmp-91.bin` | GHS-POP R2023A (people in 2020), ETOPO 2022 and CRU TS 4.10, as maps of the atlas, with the outlines of Natural Earth, 1:10 million | `where.ts` weighs the yearly temperature of each country by where its people live, and counts those under five metres (`where.json`) |
 | `src/data/world/alliances.json` | Wikipedia, [List of military alliances](https://en.wikipedia.org/w/index.php?oldid=1384731810), as it stood on 9 November 2026 | The 713 pairs bound by a defence pact today (`pacts` in `pairs.json`). Which alliances promise defence is typed in `pairs.py` | 2025 |
 
 **The coup file.** The copy used has other column names than the authors' file, and where it was downloaded from is not recorded. Its 497 coups were compared with the authors' file:
@@ -135,6 +136,10 @@ The Our World in Data addresses always serve the latest version. They will not r
 | SSP database (`ssp.json`) | Not checked. Ratios worked out from it are kept | International Institute for Applied Systems Analysis (2025), SSP database 3.2 beta |
 | VIEWS, in `bets-rivals.json` and `bets.json` | [States CC BY-SA 4.0](https://viewsforecasting.org/data/): anything derived carries the same licence | VIEWS Conflict Forecasts v. 2026_11_t01, and Hegre and others (2021), ViEWS2020, Journal of Peace Research 58(3), 599–611 |
 | Natural Earth | [States](https://www.naturalearthdata.com/about/terms-of-use/) that its maps are in the public domain | Made with Natural Earth |
+| GHS-POP R2023A | CC BY 4.0, as the atlas gives it | © European Union |
+| CRU TS 4.10 | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): a table derived from it carries the same licence, as the temperatures of `where.json` do | Harris and others (2020), University of East Anglia |
+| ETOPO 2022 | Public domain | NOAA |
+| AQUASTAT | Not checked. The figures of ten countries are cited in `dangers.json` | FAO |
 | Wikipedia | [States CC BY-SA 4.0](https://en.wikipedia.org/wiki/Wikipedia:Copyrights) | The article and the revision read |
 | V-Dem | [States CC BY-SA 4.0](https://www.v-dem.net/data/the-v-dem-dataset/) | Coppedge and others (2026), V-Dem Country-Year Dataset v16, Varieties of Democracy Project, [doi](https://doi.org/10.23696/vdemds26), processed by Our World in Data |
 | World Population Prospects | [The results report](https://population.un.org/wpp/assets/Files/WPP2024_Summary-of-Results.pdf) puts its figures and tables under CC BY 3.0 IGO. The terms on the data site itself could not be read | United Nations, Department of Economic and Social Affairs, Population Division (2024), World Population Prospects 2024 |

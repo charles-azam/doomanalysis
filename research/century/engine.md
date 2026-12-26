@@ -269,10 +269,10 @@ fitted by `fit.py` for each start.
 
 Five dangers act from 2025 on, in `dangers.ts` and `dangers.json`: heat, epidemics that take decades, the sea, groundwater that does not come back, and the services of nature. [The missing dangers](dangers.md) ranks them, with the source of each number and what was left out. From a past start none of them acts, since the record holds what they did then.
 
-- **Heat** kills more where the year is hot and people are poor, and fewer die of cold where it is cool. A straight line through the published averages of poor and of rich countries says how many.
+- **Heat** kills more where the year is hot and people are poor, and fewer die of cold where it is cool. A straight line through the published averages of poor and of rich countries says how many, at the temperature where people live and not that of the empty land.
 - **A slow epidemic** comes as often as HIV did, once in the 105 years to 2025, and takes its dead over decades. Its size and the countries it strikes hardest are judged on that single case.
 - **Nature and wells** take a share of income for good. The share is published. The years in which it goes are judged, one set for each of the three assumptions.
-- **The sea** moves people in the ten countries that the source names, and in no other.
+- **The sea** moves people in the ten countries that the source names. What they leave of its total for the world is shared among the others by the people who live under five metres (judged).
 
 The dead of heat and of slow epidemics count in the levels. The yearly record of each country leaves them out, because the texts read it as the dead of wars, hunger and disasters.
 

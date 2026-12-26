@@ -104,4 +104,8 @@ export const data: { name: string; url: string; used: string; terms: string }[] 
   { name: 'BACI, CEPII', url: 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37', used: 'Who sells and buys the nine goods', terms: 'Etalab 2.0' },
   { name: 'Federation of American Scientists', url: 'https://fas.org/initiative/status-world-nuclear-forces/', used: 'Nuclear warheads of each country, 2026', terms: 'Not checked; nine figures are cited' },
   { name: 'Natural Earth', url: 'https://www.naturalearthdata.com/', used: 'Which countries touch or lie near', terms: 'Public domain' },
+  { name: 'GHS-POP R2023A, European Commission', url: 'https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE', used: 'Where the people of a country live, for the heat and the sea they meet', terms: 'CC BY 4.0' },
+  { name: 'CRU TS 4.10, University of East Anglia', url: 'https://crudata.uea.ac.uk/cru/data/hrg/', used: 'The yearly temperature where people live', terms: 'ODbL 1.0' },
+  { name: 'ETOPO 2022, NOAA', url: 'https://www.ncei.noaa.gov/products/etopo-global-relief-model', used: 'Ground under five metres', terms: 'Public domain' },
+  { name: 'AQUASTAT, FAO', url: 'https://data.apps.fao.org/aquastat/', used: 'Water that farms use and land under irrigation, in ten countries', terms: 'Not checked; the figures of ten countries are cited' },
 ]

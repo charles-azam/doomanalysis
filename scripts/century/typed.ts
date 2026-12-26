@@ -6,9 +6,9 @@ import { readFileSync } from 'node:fs'
  * `code` holds pieces of the source: `#` stands for a number, `…` for anything on the same line. `{0}` in `does` is the number at the first `#`.
  * So the guide says what the code says, and a piece that is no longer in the source stops the check.
  */
-type Source = 'hosts' | 'engine' | 'cast' | 'incomes' | 'climate' | 'energy' | 'tune'
+type Source = 'hosts' | 'engine' | 'cast' | 'incomes' | 'climate' | 'energy' | 'dangers' | 'tune'
 type Row = { id?: string; told?: true; does: string; code: string[]; in?: Source }
-const sources: Record<Source, string> = { hosts: 'src/model/century/hosts.ts', engine: 'src/model/century/engine.ts', cast: 'src/model/century/cast.ts', incomes: 'src/model/century/incomes.ts', climate: 'src/model/century/climate.ts', energy: 'src/model/century/energy.ts', tune: 'scripts/century/tune.ts' }
+const sources: Record<Source, string> = { hosts: 'src/model/century/hosts.ts', engine: 'src/model/century/engine.ts', cast: 'src/model/century/cast.ts', incomes: 'src/model/century/incomes.ts', climate: 'src/model/century/climate.ts', energy: 'src/model/century/energy.ts', dangers: 'src/model/century/dangers.ts', tune: 'scripts/century/tune.ts' }
 
 export const typed: { subject: string; rows: Row[] }[] = [
   { subject: 'The start', rows: [
@@ -269,6 +269,14 @@ export const typed: { subject: string; rows: Row[] }[] = [
     { does: 'A protest counts for 2 years, a coup for {0}, a settlement for {1}, a truce for 1', code: ["case 'coup': return year - c.coupYear <= #", 'year - c.settlementYear <= #'] },
     { does: 'A shortage names last year’s blow to the whole world where the seller still feels over {0} of it, a slump over {2}. A slump names a disaster that cost {1:%} of output or more', code: ['place.shock > # && year - jolt.year <= 1', 'if (hazard.damage >= #) c.blow', 'c.shock > # && year - jolt.year <= 1'] },
     { id: 'plans', does: '{0:%} of goals and building sites are late with nothing to stop them', code: ["draws.uniform('plan', date.id, year) < #"] },
+  ] },
+  { subject: 'Slow dangers (`dangers.ts`)', rows: [
+    { does: 'Heat is counted from {0} °C of warming, that of 2001 to 2010. What it kills falls as a country grows rich and rises as it grows poor, between {1} and {2} times', code: ['export const heatFrom = #', 'clamp(heat.incomes / richer, #, #)'], in: 'dangers' },
+    { does: 'A slow epidemic kills in the middle the share that HIV killed of the {0} million people alive half-way', code: ['slowEpidemic.dead / #'], in: 'dangers' },
+    { does: 'The size of a slow epidemic has a spread of {0} in logarithms. It strikes in step with ${1} over income, to the power {2}, between {3} and {4} times, with a luck of {5} for each country, and kills {6:%1} of a country a year at most', code: ["slowToll * Math.exp(# * draws.normal('slow epidemic size'", "clamp((# / c.gdp) ** #, #, #) * Math.exp(# * draws.normal('slow epidemic luck'", 'Math.min(# * c.pop, last.pop * toll'] },
+    { does: 'Lost nature costs most under ${0} a person and least from ${1}. It and the wells begin to give out in {2}', code: ['poorAt: #, richAt: #', 'clamp((year - #) / (by - '], in: 'dangers' },
+    { does: 'Those whom the sea has moved count as without a home for {0} years, up to {1:%} of a country', code: ['c.moved.slice(-#)', 'risky ? Math.min(#, (c.moved[', '(c.moved.length > # ?'] },
+    { does: 'The deaths that cold no longer causes leave {0:%} of the usual risk of each age at least', code: ['rate * Math.max(#, 1 + (c.elders - c.eased)'] },
   ] },
   { subject: 'Learned from the past (`tune.ts`)', rows: [
     { id: 'half', does: '{0} of a steady error of past starts is tried as a shift and left out. Ranges are stretched by {1} at most. Each earlier start runs {2} times', code: ['round(# * average((set) => set.lean[name]))', 'Math.min(#, Math.max(1, average(', "runs: { type: 'string', default: '#' }"], in: 'tune' },
