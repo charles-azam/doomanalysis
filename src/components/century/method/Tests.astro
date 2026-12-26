@@ -11,4 +11,11 @@ import file from '../../../data/century/tests.json'
   th, td { padding: 0.45rem 1rem 0.45rem 0; border-bottom: 1px solid #dcdcd6; text-align: left; vertical-align: baseline; font-weight: 400; }
   th, .needs { color: #5f5f5a; }
   .failed td { color: #a8322c; font-weight: 700; }
+  /* On a phone each test stands as a block of lines (century-method.css), and the asked and the found say which they are. */
+  @media (max-width: 700px) {
+    table { min-width: 0; }
+    td { padding-right: 0; }
+    td:nth-child(3)::before { content: 'asked: '; }
+    td:nth-child(4)::before { content: 'found: '; }
+  }
 </style>
