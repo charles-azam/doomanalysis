@@ -23,6 +23,22 @@ The record is `src/data/century/history.json`: 177 countries, 1960 to 2025. "Bes
 
 Tests 1 to 7 are counted on futures from 2025 to 2100. By chance alone about one range in ten would miss. Tests 1, 2, 4 and 5 are those the engine before this one failed: it gave −2%, +1%, × 1.3 and × 1.0.
 
+## The tests of the missing dangers
+
+Written on 26 December 2026, before the engine knew these dangers ([the ranking and its sources](dangers.md)). The limits do not move afterwards. “Pairs” are the same draws with and without the five new dangers.
+
+| | Test | Asked | Must |
+|---|---|---|---|
+| 15 | Deaths from heat less those from cold, at 4 °C above 2001 to 2010, today’s people | 60 to 86 more a year per 100,000; above zero in the poorest quarter of humanity, below in the richest | yes |
+| 16 | The same in 2100, middle future | 2 to 12 per 100,000 | |
+| 17 | A slow epidemic by 2100 | in 40 to 60% of futures; the middle one kills 0.3 to 1.2% of the people alive | yes |
+| 18 | Nature, pairs, 2100, where societies adapt badly | world output 1.5 to 3.0% lower; the poorest tenth of humanity 7 to 13%, the richest 0.3 to 1.5% | |
+| 19 | Groundwater, 2075 | India’s farm output 3 to 12% lower; world food at most 3% lower | |
+| 20 | People moved by the sea by 2100, in the ten countries of the source | 7 to 54 million in every future, more where it is warmer | yes |
+| 21 | Never better: pairs under each assumption | more dead in 90% or more; life score lower on average; level 3 or worse no rarer | yes |
+| 22 | The past | a run from a past start is the same to the last digit | yes |
+| 23 | Tests 1 to 14 | each that passed still passes | yes |
+
 ## The five levels
 
 A future gets the worst level it reaches in any year. The share is that of the people alive.
