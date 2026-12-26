@@ -62,7 +62,7 @@ export const missing: Line[] = unmarked([
   { head: 'People shut out of power', text: 'stay as many as when they were last counted, even after a coup or a change of rulers.' },
   { head: 'Trade and finance', text: 'are missing, beyond what states owe, the prices of <!--=count.goods-->nine<!--/--> goods, one shock shared by the world, and the trade that a war breaks.' },
   { head: 'The sea, water and cities', text: 'are not modelled. The harvest is one number for the whole world: a local drought alone makes no famine.' },
-  { head: 'Net zero', text: 'is reached by <!--=goals.net-->5%<!--/--> of futures, those where land and machines come to take up much carbon. Clean power stops at <!--=clean.most-->98%<!--/--> of all power, and the fuel that cars, heating and factories burn themselves gives way slowly.' },
+  { head: 'Net zero', text: 'is reached by <!--=goals.net-->6%<!--/--> of futures, those where land and machines come to take up much carbon. Clean power stops at <!--=clean.most-->98%<!--/--> of all power, and the fuel that cars, heating and factories burn themselves gives way slowly.' },
   { head: 'Borders', text: 'stay those of today. No state is born or disappears. Taiwan alone can come under Beijing.' },
   { head: 'Policies', text: 'cannot be tried. The engine does not say what a carbon tax or a treaty would change.' },
 ])

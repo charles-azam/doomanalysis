@@ -73,7 +73,7 @@ What the effect of lost land would mean for the odds of a new conflict in Sub-Sa
 |---|---|---|---|---|---|
 | 1990 to 2023, as it was | 12% | ×1.09 | 0.99 to 1.21 | – | – |
 | Arable land stays as it is | 17% | ×1.14 | 0.98 to 1.32 | ×1.04 | 0.99 to 1.09 |
-| Arable land goes on growing in each country as since 1990 | 7% | ×1.05 | 0.99 to 1.11 | ×0.96 | 0.91 to 1.01 |
+| Arable land goes on growing in each country as since 1990 | 7% | ×1.05 | 0.99 to 1.10 | ×0.96 | 0.91 to 1.01 |
 
 Since 1990 the region’s people grew by 28% in ten years and its arable land by 13%, in the average country. The engine’s people grow by 20%. On today’s land, each person’s share is then lost faster than in the past: the odds of a new conflict would be ×1.04 those of 1990 to 2023. If clearing goes on at its old pace, it is lost more slowly: ×0.96.
 
