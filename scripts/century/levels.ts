@@ -10,13 +10,15 @@ import { stamped } from './stamp.ts'
 /**
  * The same futures under each of the three answers of societies: the level each one reaches, what brings it there, and the wars between states. Writes src/data/century/levels.json for the front page and the method.
  * nice node --experimental-strip-types scripts/century/levels.ts [futures, 10000] [workers, 7]
+ * With --without after them it runs the same futures without the slow dangers of dangers.ts, and writes only their levels, in levels-without.json. dangers.ts reads both.
  */
+const spared = process.argv.includes('--without')
 const years = [2030, 2040, 2050, 2060, 2070, 2080, 2090, 2100], until = [2035, 2050, 2100]
 type Task = { response: Response; from: number; to: number }
 type One = { both: number; dead: number; lost: number; cause: Cause; boom: boolean; reached: number[]; world: { lost: number; inHeat: number; warming: number; income: number }[]; poorer: number | null; score: number; atWar: number[]; wars: [string, number][] }
 
 function one({ setup, seed, response }: { setup: Setup; seed: number; response: Response }): One {
-  const run = century({ setup: setup, seed: seed, to: 2100, response: response }), n = run.ids.length, level = levelOf({ run: run }), wars = new Map<string, number>()
+  const run = century({ setup: setup, seed: seed, to: 2100, response: response, spared: spared }), n = run.ids.length, level = levelOf({ run: run }), wars = new Map<string, number>()
   for (const event of run.events) {
     if ((event.type !== 'interstate-war' && event.type !== 'interstate-rise') || event.detail === 'known' || event.places.length < 2) continue
     const sides = [...event.places.slice(0, 2)].sort(), eastern = sides.includes('RUS') && sides.some((iso3) => europeInNato.includes(iso3))
@@ -55,13 +57,14 @@ if (!isMainThread) {
   const setup = loadSetup({ from: 2025 })
   parentPort!.on('message', ({ response, from, to }: Task) => parentPort!.postMessage(Array.from({ length: to - from + 1 }, (_, at) => one({ setup: setup, seed: from + at, response: response }))))
 } else {
-  const futures = Number(process.argv[2] ?? 10000), crew = Number(process.argv[3] ?? 7), folder = process.argv[4] ?? 'src/data/century', step = 50
+  const futures = Number(process.argv[2] ?? 10000), crew = Number(process.argv[3] ?? 7), folder = spared ? 'src/data/century' : (process.argv[4] ?? 'src/data/century'), step = 50
   const pool = Array.from({ length: crew }, () => new Worker(new URL(import.meta.url), { argv: process.argv.slice(2) }))
   const tasks = responses.flatMap((response) => Array.from({ length: Math.ceil(futures / step) }, (_, at): Task => ({ response: response, from: at * step + 1, to: Math.min(futures, (at + 1) * step) })))
   const answers = await share<Task, One[]>({ pool: pool, tasks: tasks, name: 'levels', began: Date.now() })
   await Promise.all(pool.map((worker) => worker.terminate()))
   const file: LevelsFile = { futures: futures, years: years, until: until, rows: Object.fromEntries(responses.map((response) => [response, rowOf({ all: answers.flatMap((answer, at) => (tasks[at].response === response ? answer : [])) })])) as LevelsFile['rows'] }
-  writeFileSync(`${folder}/levels.json`, `${JSON.stringify(file)}\n`)
-  if (folder === 'src/data/century') stamped({ results: ['levels.json'] })
+  const name = spared ? 'levels-without.json' : 'levels.json'
+  writeFileSync(`${folder}/${name}`, `${JSON.stringify(spared ? { futures: futures, levels: Object.fromEntries(responses.map((response) => [response, file.rows[response].levels])) } : file)}\n`)
+  if (folder === 'src/data/century') stamped({ results: [name] })
   for (const response of responses) { const row = file.rows[response]; console.log(response, 'levels %', row.levels.map((count) => near((100 * count) / futures, 3)).join(' '), 'by dead', row.dead.map((count) => near((100 * count) / futures, 3)).join(' '), JSON.stringify(row.causes), 'poorer', row.poorer.join(' '), row.wars.slice(0, 12).map((war) => war.join(' ')).join(', ')) }
 }

@@ -1840,6 +1840,7 @@ node --experimental-strip-types scripts/century/recalibrate.ts 400 2  # recalibr
 node --experimental-strip-types scripts/century/nested.ts --version <number> --name "<what changed>" --runs 200  # nested.json, once for each new version: the last is the one in use
 node --experimental-strip-types scripts/century/ensemble.ts 10000 6  # futures.json, spread.json, middle.json
 node --experimental-strip-types scripts/century/levels.ts 10000 7  # levels.json, the same futures under each of the three assumptions
+node --experimental-strip-types scripts/century/levels.ts 10000 7 --without  # levels-without.json, only after a change of what is not a slow danger
 node --experimental-strip-types scripts/century/tests.ts 240 9 --write  # tests.json, the tests of tests.md, after replay.ts
 node --experimental-strip-types scripts/century/dangers.ts 300 9 --write  # dangers-tests.json, tests 15 to 22 of tests.md, with and without the slow dangers
 node --experimental-strip-types scripts/century/healing.ts  # healing.json, what a fall of output leaves after ten, twenty and thirty years

@@ -42,15 +42,15 @@ Country-years with fighting in Sub-Saharan Africa up to 2025: 356 (273 to 443) i
 
 | Middle (80% range) | 2025 | 2050 | 2075 | 2100 |
 | --- | --- | --- | --- | --- |
-| Income a person, $ | 5,151 | 7,041 (4,312 to 10,649) | 12,723 (4,902 to 31,560) | 22,274 (5,946 to 77,090) |
-| Life expectancy, years | 62.8 | 70.5 (68.1 to 72.4) | 75.6 (73.1 to 77.5) | 79.3 (75.8 to 81.8) |
-| Child deaths per 1,000 births | 65 | 31 (23 to 43) | 16 (9 to 25) | 9 (5 to 18) |
-| Births per woman | 4.24 | 3.07 (2.56 to 3.56) | 2.29 (1.92 to 2.83) | 1.84 (1.57 to 2.12) |
-| People, millions | 1,272 | 2,113 (1,970 to 2,242) | 2,886 (2,490 to 3,394) | 3,345 (2,508 to 4,429) |
-| Income against the world’s | 0.24 | 0.19 (0.13 to 0.26) | 0.22 (0.12 to 0.39) | 0.30 (0.14 to 0.58) |
+| Income a person, $ | 5,151 | 6,763 (4,150 to 10,267) | 11,695 (4,502 to 28,988) | 20,690 (5,419 to 69,988) |
+| Life expectancy, years | 62.8 | 70.2 (67.9 to 72.1) | 75.2 (72.5 to 77.2) | 78.8 (74.7 to 81.5) |
+| Child deaths per 1,000 births | 65 | 32 (24 to 44) | 17 (10 to 26) | 10 (5 to 20) |
+| Births per woman | 4.24 | 3.07 (2.56 to 3.56) | 2.29 (1.92 to 2.82) | 1.84 (1.57 to 2.11) |
+| People, millions | 1,272 | 2,111 (1,966 to 2,241) | 2,877 (2,459 to 3,378) | 3,315 (2,504 to 4,341) |
+| Income against the world’s | 0.24 | 0.19 (0.12 to 0.25) | 0.21 (0.11 to 0.37) | 0.28 (0.13 to 0.55) |
 | Countries with fighting, in 100 | 35 | 37 (26 to 50) | 37 (20 to 57) | 30 (13 to 57) |
 
-In 19 of 100 futures the region’s income a person is under $10,000 in 2100, about twice today’s. In 47 of 100 it is under $20,000.
+In 23 of 100 futures the region’s income a person is under $10,000 in 2100, about twice today’s. In 49 of 100 it is under $20,000.
 Futures that end before 2100 are left out. What AI adds to growth is in these figures. The harvest is one number for the world: no country has its own, nor its own land or water.
 
 ## Its income beside the record and other outlooks
@@ -62,8 +62,8 @@ Futures that end before 2100 are left out. What AI adds to growth is in these fi
 
 | Outlook | Dollars of | 2025 | 2050 | Growth a year | 2100 | Growth a year |
 | --- | --- | --- | --- | --- | --- | --- |
-| **The engine**, middle (80% range) | 2021 | 5,151 | 7,041 | 1.3% (-0.7 to 2.9) | 22,274 | 2.0% (0.2 to 3.7) |
-| The engine, the 30 futures where AI stalls | 2021 | 5,151 | 6,493 | 0.9% (-0.7 to 2.7) | 13,280 | 1.3% (-0.9 to 3.0) |
+| **The engine**, middle (80% range) | 2021 | 5,151 | 6,763 | 1.1% (-0.9 to 2.8) | 20,690 | 1.9% (0.1 to 3.5) |
+| The engine, the 30 futures where AI stalls | 2021 | 5,151 | 6,229 | 0.8% (-0.8 to 2.5) | 12,072 | 1.1% (-1.0 to 2.9) |
 | SSP1, a sustainable world | 2017 | 3,965 | 9,447 | 3.5% | 48,983 | 3.4% |
 | SSP2, the middle of the road | 2017 | 3,965 | 7,806 | 2.7% | 34,761 | 2.9% |
 | SSP3, rivalry between regions | 2017 | 3,965 | 6,073 | 1.7% | 10,493 | 1.3% |
@@ -74,8 +74,8 @@ Futures that end before 2100 are left out. What AI adds to growth is in these fi
 | World Bank, 2027 to 2028 | – | – | – | 2.0% | – | – |
 | Africa 2050, business as usual, to 2050, all of Africa, written in 2013 | – | – | – | 1.9% | – | – |
 
-**The engine is no more hopeful than the record.** Its middle future grows by 1.3% a year to 2050 and 2.0% to 2100. The region grew by 0.4% a year over the last 60 years, 1.5% over the last 25 and 1.6% in its best 25.
-In 40 of 100 futures it grows faster to 2050 than in those best 25 years. At the pace of the last 25 years its income would be $7,424 in 2050 and $15,423 in 2100.
+**The engine is no more hopeful than the record.** Its middle future grows by 1.1% a year to 2050 and 1.9% to 2100. The region grew by 0.4% a year over the last 60 years, 1.5% over the last 25 and 1.6% in its best 25.
+In 36 of 100 futures it grows faster to 2050 than in those best 25 years. At the pace of the last 25 years its income would be $7,424 in 2050 and $15,423 in 2100.
 Of the five scenarios of the climate studies, SSP4 lies nearest (2.0% and 1.9%). In 2019 Buhaug and Vestby judged an earlier edition of these five scenarios: their steady catching up breaks with the history of poor countries, and even the lowest is too hopeful ([study](https://econpapers.repec.org/RePEc:tpr:glenvp:v:19:y:2019:i:4:p:118-132)).
 From past starts, the engine’s middle income for 2023 was 1.3 times the record from 1980, 0.9 times the record from 1990, 0.7 times the record from 2000.
 
