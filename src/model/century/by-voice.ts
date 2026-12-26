@@ -4,7 +4,7 @@ import type { Middle } from './middle-file.ts'
 /** What the futures hold, by whose view of AI, the bomb and made epidemics each one follows: read off futures.json, one line for each future (scripts/century/ensemble.ts). */
 export type Futures = { futures: number; first: number; living: number[]; income: number[]; dead: number[]; people: number[] }
 type Voice = { panel?: string }
-/** `ends`: civilisation ends before 2100. `tenth`: over 900 million killed by 2100, about one person in ten. `half`: over four billion. `income`: the middle of those that reach 2100, dollars a person. */
+/** `ends`: over half of humanity dies within a year, or machines take over, and the record stops. `tenth`: over 900 million killed by 2100, about one person in ten. `half`: over four billion. `income`: the middle of those that reach 2100, dollars a person. */
 export type Held = { futures: number; ends: number; tenth: number; half: number; income: number }
 export const deaths = { tenth: 9e8, half: 4e9 } as const
 
@@ -45,7 +45,7 @@ export function voiceRows({ held, middle }: { held: Record<Side, Held>; middle: 
   ]
   const row = (name: string, of: (side: Side) => string): Row => ({ name: name, all: of('all'), readings: of('readings'), panels: of('panels') })
   return [
-    row('Civilisation ends before 2100', (side) => percent(held[side].ends)),
+    row('Over half of humanity dies within a year', (side) => percent(held[side].ends)),
     row('Over 900 million killed by 2100', (side) => percent(held[side].tenth)),
     row('Over 4 billion killed by 2100', (side) => percent(held[side].half)),
     row('A nuclear weapon is used', (side) => percent(bombs[side])),

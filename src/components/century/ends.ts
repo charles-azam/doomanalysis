@@ -12,7 +12,7 @@ type World = { volume: { data: BookData; struck: Struck[] }; shades: Uint8Array 
 export function alikeOf({ was, now }: { was: World; now: World }): string | null {
   const { data } = was.volume, other = now.volume.data
   if (data.stops !== other.stops) return null
-  if (data.stops !== null) return `Civilisation still ends in ${data.stops}.`
+  if (data.stops !== null) return `Over half of humanity still dies in ${data.stops}.`
   const [here, there] = [was, now].map(({ volume, shades }) => coloursIn({ shades: shades, struck: volume.struck, count: data.ids.length, year: 2100, stops: null }))
   if (here.filter(({ color }, i) => color !== there[i].color).length >= few) return null
   const figures = ({ world }: BookData): string[][] => [[world.people[75].toFixed(1), ' billion people'], [`$${Math.round(world.income[75] / 365).toLocaleString('en-US')}`, ' a day each'], [String(Math.round(world.life[75])), ' for the life score']]

@@ -9,7 +9,7 @@ import Incomes from '../components/century/method/Incomes.astro'
 import Levels from '../components/century/method/Levels.astro'
 import Tests from '../components/century/method/Tests.astro'
 import healing from '../data/century/healing.json'
-import reached from '../data/century/levels.json'
+import levelled from '../data/century/levels.json'
 import Likeliest from '../components/century/method/Likeliest.astro'
 import Named from '../components/century/method/Named.astro'
 import Nations from '../components/century/method/Nations.astro'
@@ -132,7 +132,7 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
 
     <section id="levels">
       <h2>How bad it gets, under three assumptions</h2>
-      <p class="small grey">The share of humanity killed in ten years, or left without decent living conditions · {reached.futures.toLocaleString('en-US')} futures under each · the rest of the site shows the middle one</p>
+      <p class="small grey">The share of humanity killed in ten years, or left without decent living conditions · {levelled.futures.toLocaleString('en-US')} futures under each · the rest of the site shows the middle one</p>
       <Levels />
     </section>
 

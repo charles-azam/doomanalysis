@@ -16,6 +16,7 @@ import { nationOf, nations } from '../data/century/nations.ts'
 import levelsFile from '../data/century/levels.json'
 import replay from '../data/century/replay.json'
 import shelfFile from '../data/century/shelf.json'
+import testsFile from '../data/century/tests.json'
 import type { Hinges } from '../model/century/hinges-file.ts'
 import { capital, inWords } from '../model/century/measure.ts'
 import { responses, timesAsOften } from '../model/century/engine.ts'
@@ -28,6 +29,8 @@ const turns = turnsOf({ spines: (shelfFile as ShelfFile).spines }), first = fron
 const spots = Object.fromEntries(nations.map(({ iso3, numeric, name, point }) => [iso3, { numeric: numeric, name: name, point: point }]))
 
 const file = levelsFile as unknown as LevelsFile, all = file.futures
+/** The tests of research/century/tests.md, some of them in several lines: one fails with any of its lines. */
+const asked = new Set(testsFile.lines.map(({ id }) => parseInt(id))).size, failed = new Set(testsFile.lines.filter(({ good }) => !good).map(({ id }) => parseInt(id))).size
 /** One colour for each level, on this page and in the picture of a shared link. */
 const answers = responses.map((response) => ({ response: response, ...answersSaid[response], row: file.rows[response] }))
 const percent = (share: number): string => (share > 0 && share < 0.01 ? `${(100 * share).toFixed(1)}%` : `${Math.round(100 * share)}%`)
@@ -163,6 +166,7 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
         <span style={`flex:${score.wins};background:#1f569f;color:#fff`}>{score.wins}</span><span style={`flex:${score.level};background:#dcdcd6`}>{score.level}</span><span style={`flex:${score.loses};background:#e39a6a`}>{score.loses}</span>
       </div>
       <ul class="legend"><li><i style="background:#1f569f" />closer than the best simple forecast</li><li><i style="background:#dcdcd6" />level</li><li><i style="background:#e39a6a" />further off</li></ul>
+      <a class="more" href="/method/#tests">It failed {failed} of the {asked} tests written before it</a>
       <a class="more" href="/method/">How it works, and where it fails</a>
     </section>
   </div>

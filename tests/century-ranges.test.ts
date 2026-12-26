@@ -110,9 +110,9 @@ test('The method page and the guide give one value for each quantity', { todo: o
   assert.deepEqual(disagreements({ middle: moved, futures: futures, guide: guide }).map((entry) => entry.split(':')[0]), ['income, stall, guide and page', 'income in 2100, stall, page and futures.json'])
   assert.ok(disagreements({ middle: middle, futures: futures, guide: guide.replace(/(\| Warming in 2100, °C \| )[\d.]+(?= \|)/, '$19.99') }).some((entry) => entry.startsWith('warming in 2100')))
 
-  // The level of growth is that of published sources where AI does not explode. A file written before it was so lacks these futures.
+  // Where AI does not explode the world grows as published sources have it, less what warming and crises cost: these futures are those where societies adapt badly, and the sources leave both out. A file written before it was so lacks these futures.
   const published = growthSources.reduce((sum, { whole, weight }) => sum + whole * weight, 0)
-  if (middle.tame?.growth) assert.ok(Math.abs(middle.tame.growth[1] - published) < 0.12, `they grow by ${middle.tame.growth[1]}% a year, the sources have ${published.toFixed(2)}% on average: run tune.ts --growth, then ensemble.ts`)
+  if (middle.tame?.growth) assert.ok(published - middle.tame.growth[1] > 0 && published - middle.tame.growth[1] < 0.35, `they grow by ${middle.tame.growth[1]}% a year, the sources have ${published.toFixed(2)}% on average: run tune.ts --growth, then ensemble.ts`)
   assert.ok(middle.plain!.growth![1] < middle.growth[1] - 0.1)
 
   // Every range rests on enough futures.

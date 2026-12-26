@@ -74,7 +74,7 @@ export function Shelf({ shelf, book: asked, changed: altered, written, onOpen }:
           )
         })}
       </nav>
-      <p className="century-shelf-ends"><span>The worst century. Black and short: civilisation ends.</span><span>The best</span></p>
+      <p className="century-shelf-ends"><span>The worst century. Black and short: over half of humanity dies within a year.</span><span>The best</span></p>
       <div className="century-shelf-note">
         {spine ? (
           <p className="says" role="status">{hand

@@ -55,7 +55,7 @@ export function FrontFuture({ first, turns, spots, futures, written }: { first: 
 
   const { year, beat, places } = scene, over = film.data.stops !== null && year >= film.data.stops, world = film.life[year - 2025], stop = reel.findLastIndex((entry) => entry.at <= clock.current)
   const at = picked === null ? -1 : film.data.ids.indexOf(picked), byte = at < 0 || over ? 127 : shades[(year - 2025) * film.data.ids.length + at], spot = picked === null ? undefined : spots[picked]
-  const said = over ? 'Civilisation ends.' : year === 2100 && beat === null ? `The end of the record. The average life scores ${world} of 100.` : year === 2025 ? `Today. The average life scores ${world} of 100.` : beat?.line ?? `The average life scores ${world} of 100.`
+  const said = over ? 'Over half of humanity dies within the year. The record stops.' : year === 2100 && beat === null ? `The end of the record. The average life scores ${world} of 100.` : year === 2025 ? `Today. The average life scores ${world} of 100.` : beat?.line ?? `The average life scores ${world} of 100.`
   const page = written.includes(film.seed) ? `/century/future/${film.seed}/` : `/century/?future=${film.seed}`
   return (
     <figure className="front-future" aria-label={`Future ${film.seed}, year by year`}>

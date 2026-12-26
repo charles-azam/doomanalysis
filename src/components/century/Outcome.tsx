@@ -104,9 +104,9 @@ export function Outcome({ seed, speakers, lucks, cuts, ledger, nearby, base, oth
         </div>
       )}
       {alike !== null && !total && !stopped && <p className="still">{alike}</p>}
-      {goesOn && <p className="lives good"><b>Civilisation goes on</b> after {base.stops}</p>}
-      {ends && <p className="lives bad"><b>Civilisation ends</b> in {other.stops}</p>}
-      {base.stops !== null && other.stops !== null && <p className="lives"><b>Civilisation {base.stops === other.stops ? 'still ends' : 'ends'}</b> in {other.stops}{base.stops !== other.stops && `, not ${base.stops}`}</p>}
+      {goesOn && <p className="lives good"><b>The world goes on</b> after {base.stops}</p>}
+      {ends && <p className="lives bad"><b>Over half of humanity dies</b> in {other.stops}</p>}
+      {base.stops !== null && other.stops !== null && <p className="lives"><b>Over half of humanity {base.stops === other.stops ? 'still dies' : 'dies'}</b> in {other.stops}{base.stops !== other.stops && `, not ${base.stops}`}</p>}
       {saved !== null && <p className="alive"><b>{saved}</b> <span>fewer killed</span></p>}
       {quiet && <p className="still">{first === null ? 'Nothing else in this century changes.' : 'The world hardly moves. The story does.'}</p>}
       {returns !== null && <p className="returns">{returns}</p>}

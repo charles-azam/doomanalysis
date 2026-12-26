@@ -305,7 +305,7 @@ test('every history promises what its record holds, and its other endings open o
   assert.equal(alikeOf({ was: was, now: { volume: { ...volume, data: richer }, shades: shades } }), `In 2100 the world has hardly moved: $${income + 10} a day each, not $${income}.`)
   assert.equal(alikeOf({ was: was, now: { volume: volume, shades: shades.map((byte, at) => (at >= 75 * volume.data.ids.length ? 10 : byte)) } }), null)
   const stopped = { volume: { ...volume, data: { ...volume.data, stops: 2044 } }, shades: shades }
-  assert.deepEqual([alikeOf({ was: stopped, now: stopped }), alikeOf({ was: stopped, now: was })], ['Civilisation still ends in 2044.', null])
+  assert.deepEqual([alikeOf({ was: stopped, now: stopped }), alikeOf({ was: stopped, now: was })], ['Over half of humanity still dies in 2044.', null])
 })
 
 test('what taking an event out changed is said of the book, of countries and of what comes back, and the events that change most are offered first', () => {
