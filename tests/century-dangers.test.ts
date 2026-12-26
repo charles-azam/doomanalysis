@@ -34,7 +34,7 @@ test('the missing dangers follow their sources, make a future worse and leave th
   const setup = loadSetup({ from: 2025 }), [run, spared] = [false, true].map((without) => century({ setup: setup, seed: 3, to: 2060, spared: without }))
   assert.ok(run.world[35].dead > spared.world[35].dead)
   assert.equal(run.world[1].dead, spared.world[1].dead, '2026 is known and holds them already')
-  assert.ok(spared.events.every((event) => event.about !== 'slow'))
+  assert.ok(spared.events.every((event) => event.type !== 'epidemic'))
 
   // From a past start they do not act: the record holds HIV, the heat and the wells of its time.
   const past = loadSetup({ from: 1990 }), [then, thenSpared] = [false, true].map((without) => century({ setup: past, seed: 3, to: 2010, spared: without }))

@@ -71,6 +71,7 @@ export function labelOf({ event, words }: { event: Happening; words: Words }): s
     case 'technology': return words.technologies[event.about ?? '']?.title ?? 'A technology arrives'
     case 'hazard': return `${words.hazards[event.about ?? '']?.title ?? 'A disaster'}${/^great-/.test(event.about ?? '') ? ` in ${place[0]}` : ''}`
     case 'pandemic': return event.about === 'engineered' ? 'A pandemic made by people' : (words.hazards[event.about ?? '']?.title ?? 'A pandemic')
+    case 'epidemic': return 'A disease begins that will kill for decades'
     case 'scheduled': return words.scheduled[event.about ?? '']?.title ?? 'A date in the calendar'
     case 'scheduled-off': return `${event.detail === 'late' ? 'Not on time' : `Called off${offFor[event.detail ?? ''] ?? ''}`}: ${words.scheduled[event.about ?? '']?.title ?? 'a date in the calendar'}`
     case 'ai': return event.about === 'remote-work' ? 'AI can do nine tenths of desk work' : event.about === 'robots' ? 'A billion general-purpose robots' : 'An AI system escapes control'
@@ -102,6 +103,7 @@ function groundsOf({ event, century, words }: { event: Happening; century: Centu
   switch (event.type) {
     case 'ai': case 'ruin': case 'takeover': return century.path === 'none' ? [] : [entry(from, `${capital(century.path)} progress of AI, drawn at the start of this future`)]
     case 'pandemic': return [event.about === 'engineered' ? entry(from, 'Tools that grow easier to use: its chance rises with the years, whatever else happens') : entry(event.year, 'A disease from nature, as likely in one year as in another')]
+    case 'epidemic': return [entry(event.year, 'A disease from nature that spreads slowly. One like it, HIV, came in the 105 years to 2025')]
     // A war that was under way before the record begins is no entry of it.
     case 'nuclear-use': return event.because.some((n) => century.events[n]) ? [] : [entry(from, `The war between ${event.places.map((iso3) => words.names[iso3] ?? iso3).join(' and ')}, under way when this future begins`)]
     // Fighting inside one of the two that was under way before the record begins is no entry of it either.

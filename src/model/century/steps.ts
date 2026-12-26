@@ -40,6 +40,7 @@ export function clauseOf({ event, words }: { event: Happening; words: Words }): 
     case 'shortage': return event.detail === 'harvest' ? 'harvests failed around the world' : `the world ran short of ${goods[event.about ?? ''] ?? 'goods'}`
     case 'slump': return event.places.length === 0 ? 'the world economy shrank' : `the economy of ${a} shrank`
     case 'pandemic': return event.about === 'engineered' ? 'a disease that somebody had made went round the world' : 'an epidemic went round the world'
+    case 'epidemic': return 'a disease began that would kill for decades'
     case 'ai': return event.about === 'robots' ? 'the billionth robot went to work' : event.about === 'escape' ? 'a machine got out of the hands of its makers' : 'machines learned the work of a desk'
     case 'ruin': return 'machines got out of the hands of their makers, and civilisation ended'
     case 'warming': return `the world was ${degrees[event.size ?? 2] ?? 'two'} degrees warmer than before industry`

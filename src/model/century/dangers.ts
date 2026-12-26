@@ -1,4 +1,5 @@
 import data from '../../data/century/dangers.json' with { type: 'json' }
+import where from '../../data/century/where.json' with { type: 'json' }
 import { clamp } from './draws.ts'
 import type { Response } from './engine.ts'
 
@@ -9,7 +10,9 @@ const richness = ({ gdp, poorAt, richAt }: { gdp: number; poorAt: number; richAt
 export const heatFrom = 0.9
 const { heat, slowEpidemic, nature, wells, sea } = data
 const power = Math.log(heat.milder.left) / Math.log(heat.milder.at / heat.at)
-/** More deaths a year per person from heat, less those that cold no longer causes. `over`: degrees above 2001 to 2010; `temperature`: the country's yearly average. */
+/** The yearly temperature where the people of each country live. An average over land has China at 8 °C, for Tibet, and not at 15. */
+export const warmthOf = (iso3: string): number => (where.countries as Record<string, { heat: number }>)[iso3].heat
+/** More deaths a year per person from heat, less those that cold no longer causes. `over`: degrees above 2001 to 2010; `temperature`: that of `warmthOf`. */
 export const heatDeaths = ({ temperature, richer, over }: { temperature: number; /** Income against that of 2025. */ richer: number; over: number }): number => {
   const rate = heat.low + ((heat.high - heat.low) * (heat.lowAt - Math.max(heat.coldest, temperature))) / (heat.lowAt - heat.highAt)
   return ((rate > 0 ? rate * clamp(heat.incomes / richer, 0.25, 1.5) : rate) / 1e5) * (Math.max(0, over) / heat.at) ** power
@@ -39,8 +42,12 @@ export const wellLoss = ({ iso3, gdp, gdpAtStart, year, response }: { iso3: stri
 }
 /** Metres by which the sea rises in a year. */
 export const seaRise = ({ warming, warmingAtStart }: { warming: number; warmingAtStart: number }): number => sea.mmToday / 1000 + (sea.perDegree / 100) * Math.max(0, warming - warmingAtStart)
+const named = sea.countries as Record<string, number[]>, lowOf = ({ low, people }: { low: number; people: number }): number => low * people
+const others = Object.entries(where.countries).reduce((sum, [iso3, entry]) => sum + (named[iso3] ? 0 : lowOf(entry)), 0), left = [0, 1].map((at) => sea.world[at] - Object.values(named).reduce((sum, range) => sum + range[2 * at], 0))
+/** Lowest, middle and highest of the scenarios for a country, in millions of people. */
+const scenariosOf = (iso3: string): number[] => named[iso3] ?? [left[0], (left[0] + left[1]) / 2, left[1]].map((value) => (value * lowOf((where.countries as Record<string, { low: number; people: number }>)[iso3])) / others)
 /** People who have had to move by the time the sea has risen by `risen` metres since 2025. */
 export const movedBySea = ({ iso3, risen, response }: { iso3: string; risen: number; response: Response }): number => {
-  const range = (sea.countries as Record<string, number[]>)[iso3]
-  return range === undefined ? 0 : 1e6 * Math.min(range[2], range[1] * (risen / sea.middleRise) * sea.times[response])
+  const [, middle, most] = scenariosOf(iso3)
+  return 1e6 * Math.min(most, middle * (risen / sea.middleRise) * sea.times[response])
 }

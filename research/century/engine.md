@@ -265,6 +265,17 @@ fitted by `fit.py` for each start.
 - The dead are drawn from the same list, <!--=code.famineSize.0-->100,000<!--/--> at least and <!--=code.famineSize.2:%-->12%<!--/--> of the people at most, over one to <!--=code.famineYears.0-->6<!--/--> years. In a country of a few million the least is <!--=code.famineSize.1:%-->2%<!--/--> of the people. The living lose <!--=code.famineRich.2-->0.49<!--/--> of the share killed in a year from that year’s growth, an effect that the panel shows only weakly (standard error 0.46).
 - Fitted before 2000 the rule <!--=famine.pairs-->expects 5.1 famines from 2000 to 2023, where 9 came, and gives a country in the year its famine begins a higher chance than another in 97 pairs of 100<!--/--> ([fit.md](fit.md)). Named as a list from the past starts it is hardly better than the poorest first: <!--=past.hungry-->Over the seven starts it named 67 countries, as many as saw a famine, and 21 of them did. Of as many countries taken from the poorest up, 18 did.<!--/--> <!--=famine.futures-->The futures hold 28 famines on average from 2027 to 2100.<!--/-->
 
+### What kills slowly, and what stops coming
+
+Five dangers act from 2025 on, in `dangers.ts` and `dangers.json`: heat, epidemics that take decades, the sea, groundwater that does not come back, and the services of nature. [The missing dangers](dangers.md) ranks them, with the source of each number and what was left out. From a past start none of them acts, since the record holds what they did then.
+
+- **Heat** kills more where the year is hot and people are poor, and fewer die of cold where it is cool. A straight line through the published averages of poor and of rich countries says how many.
+- **A slow epidemic** comes as often as HIV did, once in the 105 years to 2025, and takes its dead over decades. Its size and the countries it strikes hardest are judged on that single case.
+- **Nature and wells** take a share of income for good. The share is published. The years in which it goes are judged, one set for each of the three assumptions.
+- **The sea** moves people in the ten countries that the source names, and in no other.
+
+The dead of heat and of slow epidemics count in the levels. The yearly record of each country leaves them out, because the texts read it as the dead of wars, hunger and disasters.
+
 ## 6. Fighting inside countries (blocks 5 and 6)
 
 Every rate is a logistic model with a ridge penalty, fitted on what was known the year before, 1950 to 2024, on state-years only:
@@ -1778,14 +1789,14 @@ Every constant in the code that carries meaning, written from the code itself by
 - **Fighting without a state in it.** Conflicts between armed groups and violence against civilians only show through the country files.
 - **Inequality within a country, and who is shut out of power,** never change.
 - **Trade and finance** beyond those goods, what states owe and one shock shared by all. A bank that fails, a currency that falls and a government that saves have no place.
-- **Minerals, soil and species.** Nothing runs out here but land. The limits of the planet other than warming act on nobody.
+- **Minerals and soil.** Nothing runs out here but land, groundwater and some services of nature.
 - **The electricity of robots, and that of data centres where AI does not explode.** It is inside the energy that output needs, and is not told apart. <!--=datacentres.sentence-->Data centres took 1.5% of the world’s power in 2024. The International Energy Agency [expects](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai) nearly 3% in 2030, and up to 4.4% in 2035 in its highest case.<!--/--> Nobody has published such a figure for robots.
 - **The mix of energy.** Each country has one share of clean power. Coal, oil and gas are told apart for the world only; power lines, cars and heating are not modelled.
-- **The sea, water and cities.** Warming acts on output, on the share of people in extreme heat, on floods, storms and droughts, on the swings of the world’s harvest and on new conflicts. The rise of the sea and water drawn faster than it comes back do nothing here. The harvest is one number for the world, so a local drought makes no famine by itself. Seasons are missing.
+- **The sea, water and cities.** Warming acts on output, on the share of people in extreme heat, on floods, storms and droughts, on the swings of the world’s harvest and on new conflicts. The rise of the sea moves people but floods no city and costs no output, and wells that give out raise no price of grain. The harvest is one number for the world, so a local drought makes no famine by itself. Seasons are missing.
 - **Hunger short of famine** is inside child deaths. A famine kills 100,000, or 2% of the people where that is less, or is not told.
 - **New states and moved borders.** The map of 2025 stays. A war can have a winner, and a government can fall to an invader, but no land changes hands, and nobody occupies a country for years. Taiwan alone can come under another state.
 - **What happens after a bomb falls.** Any use of a nuclear weapon ends that war at once, without a winner. After more than a few weapons the two lose the chance of a fight that is their own, and the rest falls with the output both have lost, and comes back with it (judged).
-- **Slow epidemics.** Every epidemic here kills in a single year. Nothing like HIV can happen in a run. Its chance rises with the calendar, not with the travel, farms or health care of the future at hand.
+- **What epidemics depend on.** The chance of a fast one rises with the calendar, not with the travel, farms or health care of the future at hand.
 - **What oil money pays for.** A seller of oil loses its exports as the world stops burning it, and not the salaries, buildings and imports that they pay for. Foreign workers go on coming to the Gulf at the pace of today, however little the oil earns.
 - **What leaving does to a country**, the refugees of 2025, and those of conflicts below 1,000 deaths a year.
 - **Far allies.** A pact with a country that is neither one of the five nor beside the enemy changes how often a fight starts, not who fights.

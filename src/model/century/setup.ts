@@ -287,7 +287,7 @@ export type Happening = {
 export type Reason = { kind: 'quarrel' | 'again' | 'ally' | 'coup' | 'civil war' | 'uprising' | 'its own war' | 'alarm' | 'crisis' | 'border'; of?: number }
 export const eventTypes = [
   'conflict-start', 'war-start', 'conflict-rise', 'conflict-cool', 'conflict-end', 'coup', 'coup-failed', 'move', 'election', 'power-changes', 'democracy-falls', 'democracy-rises', 'uprising',
-  'clash', 'interstate-war', 'interstate-rise', 'interstate-end', 'nuclear-use', 'shortage', 'slump', 'recovery', 'milestone', 'thread', 'technology', 'hazard', 'pandemic', 'scheduled', 'scheduled-off', 'ai', 'warming', 'takeover', 'ruin', 'famine',
+  'clash', 'interstate-war', 'interstate-rise', 'interstate-end', 'nuclear-use', 'shortage', 'slump', 'recovery', 'milestone', 'thread', 'technology', 'hazard', 'pandemic', 'scheduled', 'scheduled-off', 'ai', 'warming', 'takeover', 'ruin', 'famine', 'epidemic',
 ] as const
 export type EventType = (typeof eventTypes)[number]
 

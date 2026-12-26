@@ -1,11 +1,11 @@
 {
  "note": "Five dangers the forecast lacked until 26 December 2026. The ranking and what was left out: research/century/dangers.md. Published numbers stand beside their source; what is judged says so.",
  "heat": {
-  "note": "More deaths a year per 100,000 in 2100, less those that cold no longer causes, at 4 °C above 2001 to 2010. A straight line through the published averages of low-income and of high-income countries, set at the mean yearly temperature of each group; the paper has 160 in Accra and 230 fewer in Oslo. The fall of 84% is that of the cost and is taken to hold for deaths. The source counts incomes 1.5 times those of 2025; heat kills fewer as a country grows richer than that, in proportion (judged; in the source, income growth alone halves the toll).",
+  "note": "More deaths a year per 100,000 in 2100, less those that cold no longer causes, at 4 °C above 2001 to 2010. A straight line through the published averages of low-income and of high-income countries, each set at the yearly temperature where their people live (where.json). The line then gives 72 for the world of today, where the paper has 73, and 167 in the climate of Accra, where it has 160. The fall of 84% is that of the cost and is taken to hold for deaths. The source counts incomes 1.5 times those of 2025; heat kills fewer as a country grows richer than that, in proportion (judged; in the source, income growth alone halves the toll).",
   "low": 106.7,
-  "lowAt": 24.0,
+  "lowAt": 22.94,
   "high": -25.2,
-  "highAt": 11.2,
+  "highAt": 13.33,
   "coldest": 1,
   "at": 4,
   "milder": {
@@ -154,7 +154,7 @@
   ]
  },
  "sea": {
-  "note": "Millions of people who move by 2100 with the protection that pays for itself: lowest, middle and highest of the scenarios, for the ten countries that lose most. The source gives no other country here. The middle is taken to go with a rise of 0.55 m from 2025.",
+  "note": "Millions of people who move by 2100 with the protection that pays for itself: lowest, middle and highest of the scenarios, for the ten countries that lose most, and the lowest and highest for the world. What the ten leave of it is shared among the others by the people who live under five metres (where.json; judged). The middle is taken to go with a rise of 0.55 m from 2025.",
   "middleRise": 0.55,
   "mmToday": 3.84,
   "perDegree": 0.4,
@@ -219,6 +219,10 @@
    "title": "Coastal migration due to 21st century sea-level rise",
    "publisher": "Lincke and Hinkel, Earth’s Future, 2021",
    "url": "https://doi.org/10.1029/2020EF001965"
-  }
+  },
+  "world": [
+   17,
+   72
+  ]
  }
 }
