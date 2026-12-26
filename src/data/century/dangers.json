@@ -56,7 +56,7 @@
   }
  },
  "wells": {
-  "note": "Groundwater that does not come back, in km³ a year (2010), beside all water farms use (2023) and farming in output, in per cent. The date by which the wells give out is judged. Where canals take over, 7 of the 20 points lost in India stay lost.",
+  "note": "Groundwater that does not come back, in km³ a year (2010), beside all water farms use (2023); farming in output, in per cent; and the part of the crops that grows on irrigated land, from its area at the world’s ratio: 48% of crop value on 23% of cropland. The date by which the wells give out is judged. Where canals take over, 7 of the 20 points lost in India stay lost.",
   "canals": 0.35,
   "by": {
    "mild": 2075,
@@ -67,52 +67,62 @@
    "IND": {
     "drawn": 73.5,
     "used": 688.0,
-    "farms": 16.54
+    "farms": 16.54,
+    "crops": 0.75
    },
    "IRN": {
     "drawn": 33.3,
     "used": 86.0,
-    "farms": 10.8
+    "farms": 10.8,
+    "crops": 0.752
    },
    "PAK": {
     "drawn": 27.5,
     "used": 172.4,
-    "farms": 22.91
+    "farms": 22.91,
+    "crops": 0.844
    },
    "CHN": {
     "drawn": 24.0,
     "used": 378.31,
-    "farms": 6.66
+    "farms": 6.66,
+    "crops": 0.815
    },
    "USA": {
     "drawn": 16.2,
     "used": 176.2,
-    "farms": 0.94
+    "farms": 0.94,
+    "crops": 0.355
    },
    "SAU": {
     "drawn": 12.5,
     "used": 21.2,
-    "farms": 2.6
+    "farms": 2.6,
+    "crops": 0.885
    },
    "MEX": {
     "drawn": 11.1,
     "used": 68.521,
-    "farms": 3.82
+    "farms": 3.82,
+    "crops": 0.569
    },
    "LBY": {
     "drawn": 2.5,
     "used": 4.85,
-    "farms": 2.28
+    "farms": 2.28,
+    "crops": 0.428
    },
    "TUR": {
     "drawn": 2.0,
     "used": 56.12672,
-    "farms": 5.23
+    "farms": 5.23,
+    "crops": 0.215
    },
    "ITA": {
     "drawn": 2.0,
     "used": 17.0,
-    "farms": 2.06
+    "farms": 2.06,
+    "crops": 0.657
    }
   },
   "sources": [
@@ -135,6 +145,11 @@
     "title": "Agriculture, value added",
     "publisher": "World Bank",
     "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+   },
+   {
+    "title": "Irrigation",
+    "publisher": "FAO, Land & Water",
+    "url": "https://www.fao.org/land-water/water/water-management/irrigation/en"
    }
   ]
  },

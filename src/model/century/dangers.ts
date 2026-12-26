@@ -29,8 +29,8 @@ export const natureLoss = ({ gdp, region, year, response }: { gdp: number; regio
 
 /** The share of farm output gone by `year` as wells give out. */
 export const farmLoss = ({ iso3, year, response }: { iso3: string; year: number; response: Response }): number => {
-  const well = (wells.countries as Record<string, { drawn: number; used: number; farms: number }>)[iso3]
-  return well === undefined ? 0 : (well.drawn / well.used) * (response === 'mild' ? wells.canals : 1) * done({ year: year, by: wells.by[response] })
+  const well = (wells.countries as Record<string, { drawn: number; used: number; crops: number }>)[iso3]
+  return well === undefined ? 0 : (well.drawn / well.used) * well.crops * (response === 'mild' ? wells.canals : 1) * done({ year: year, by: wells.by[response] })
 }
 /** The same as a share of income: farming weighs less as a country grows richer. */
 export const wellLoss = ({ iso3, gdp, gdpAtStart, year, response }: { iso3: string; gdp: number; gdpAtStart: number; year: number; response: Response }): number => {
