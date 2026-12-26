@@ -274,6 +274,8 @@ Five dangers act from 2025 on, in `dangers.ts` and `dangers.json`: heat, epidemi
 - **Nature and wells** take a share of income for good. The share is published. The years in which it goes are judged, one set for each of the three assumptions.
 - **The sea** moves people in the ten countries that the source names. What they leave of its total for the world is shared among the others by the people who live under five metres (judged).
 
+Growth is not tuned again after a change of these five. The published projections it is held to leave such damage out, and tuning would hand back what the dangers take. That is a choice, and it makes the futures poorer than those projections.
+
 The dead of heat and of slow epidemics count in the levels. The yearly record of each country leaves them out, because the texts read it as the dead of wars, hunger and disasters.
 
 ## 6. Fighting inside countries (blocks 5 and 6)
@@ -1839,7 +1841,7 @@ node --experimental-strip-types scripts/century/nested.ts --version <number> --n
 node --experimental-strip-types scripts/century/ensemble.ts 10000 6  # futures.json, spread.json, middle.json
 node --experimental-strip-types scripts/century/levels.ts 10000 7  # levels.json, the same futures under each of the three assumptions
 node --experimental-strip-types scripts/century/tests.ts 240 9 --write  # tests.json, the tests of tests.md, after replay.ts
-node --experimental-strip-types scripts/century/dangers.ts 300 9  # prints tests 15 to 21 of tests.md, with and without the missing dangers
+node --experimental-strip-types scripts/century/dangers.ts 300 9 --write  # dangers-tests.json, tests 15 to 22 of tests.md, with and without the slow dangers
 node --experimental-strip-types scripts/century/healing.ts  # healing.json, what a fall of output leaves after ten, twenty and thirty years
 node --experimental-strip-types scripts/century/behind.ts 1000 2
 node --experimental-strip-types scripts/century/choose.ts  # only to choose anew the futures to write out
