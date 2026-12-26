@@ -9,7 +9,7 @@ import type { LevelsFile } from '../../model/century/levels.ts'
 /** What could happen to one country by 2100, and what divides it today, in the words of its page. Read only while the site is built. */
 export type Risk = { name: string; gloss?: string; share: number; /** The lowest and the highest under the three assumptions. */ low: number; high: number; /** What strikes the whole world is the same for every country. */ all?: boolean }
 const said: Record<Danger, { name: string; gloss?: string }> = {
-  worse: { name: 'Life there is worse in 2100 than today' },
+  worse: { name: 'Its life score is lower in 2100 than today' },
   poorer: { name: 'Its people are poorer in 2100 than today' },
   fighting: { name: 'Fighting inside the country', gloss: '25 or more killed in battle in a year' },
   civil: { name: 'A civil war', gloss: '1,000 or more killed in battle in a year' },
@@ -20,14 +20,14 @@ const said: Record<Danger, { name: string; gloss?: string }> = {
   toll: { name: 'One in a hundred of its people killed in a year', gloss: 'by war, disease, disaster or hunger' },
   takeover: { name: 'A small group seizes power with the help of AI' },
 }
-/** What takes life down where it gets worse: the part of its score that falls furthest, where one falls by more than a point of a hundred. */
+/** What the score is, for it can rise while incomes fall, and what takes it down where it falls: the part of its score that falls furthest, where one falls by more than a point of a hundred. */
 const because: Record<(typeof lifeParts)[number], string> = { health: 'most of all, shorter lives', comfort: 'most of all, lower incomes', safety: 'most of all, less safety', surroundings: 'most of all, hotter or dirtier air' }
 function reasonOf({ falls }: { falls: number[] }): string {
   const lowest = falls.indexOf(Math.min(...falls))
-  return falls[lowest] < -0.01 ? because[lifeParts[lowest]] : 'long life, safety, income and bearable air, in one score'
+  return `the average of health, income, safety and air${falls[lowest] < -0.01 ? ` · ${because[lifeParts[lowest]]}` : ''}`
 }
-/** Rarer things are left out, but for the two that everybody asks about. */
-const least = 0.01, always: Danger[] = ['civil', 'worse']
+/** Rarer things are left out, but for the one that everybody asks about. */
+const least = 0.01, always: Danger[] = ['civil']
 /** Levels 4 and 5 under each assumption. */
 const levels = levelsFile as unknown as LevelsFile, worst = Object.values(levels.rows).map((row) => (row.levels[3] + row.levels[4]) / levels.futures)
 export function risksOf({ dossier }: { dossier: Dossier }): Risk[] {
