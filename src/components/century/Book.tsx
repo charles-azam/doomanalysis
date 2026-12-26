@@ -636,7 +636,7 @@ export function Book({ daily, first, spots, countries, shelf, written, turns }: 
             </dl>
             </div>
             <Course volume={other ?? base} before={other?.before ?? null} year={year} onDrag={(asked) => { const spoken = scenesIn(asked); drag({ year: asked, places: spoken.length > 0 && picked === null ? spoken : undefined }) }} onRead={readYear} />
-            <ul className="scale" aria-label="The life score">{shown.stops !== null && year >= shown.stops ? <li><i style={{ background: blank }} />Civilisation has ended</li> : grades.map((grade) => <li key={grade.name}><i style={{ background: grade.color }} />{grade.name}</li>)}<li title="Over 1,000 killed in battle that year"><i className="war" />At war</li><li title="The larger the ring, the more an event killed. A small black circle: nobody"><i className="ring" />10 million killed</li><li className={darkIn({ struck: struck, year: year, stops: shown.stops }) ? 'dark' : 'dark not'}><i />Darker: many die</li></ul>
+            <ul className="scale" aria-label="The life score">{shown.stops !== null && year >= shown.stops ? <li><i style={{ background: blank }} />The record has stopped</li> : grades.map((grade) => <li key={grade.name}><i style={{ background: grade.color }} />{grade.name}</li>)}<li title="Over 1,000 killed in battle that year"><i className="war" />At war</li><li title="The larger the ring, the more an event killed. A small black circle: nobody"><i className="ring" />10 million killed</li><li className={darkIn({ struck: struck, year: year, stops: shown.stops }) ? 'dark' : 'dark not'}><i />Darker: many die</li></ul>
             <nav className="chapters" aria-label="Chapters">{contents}</nav>
           </aside>
         </div>

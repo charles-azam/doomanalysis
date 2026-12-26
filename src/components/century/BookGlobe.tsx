@@ -79,7 +79,7 @@ export function BookGlobe({ data, shades, struck, cores, told = null, year, spot
   const at = over === null ? -1 : data.ids.indexOf(over), byte = at < 0 || ended ? 127 : shades[row * n + at]
   const grade = byte === 127 ? null : grades[gradeOf({ share: scoreIn(byte) / 100 })]
   // On a phone the country that is touched opens below, with its name.
-  const tip = small || over === null || !spots[over] ? null : { text: spots[over].name, note: grade ? `${byte >= 128 ? 'at war, ' : ''}${grade.name.toLowerCase()} ${scoreIn(byte)}\u00a0of\u00a0100` : ended ? 'civilisation has ended' : 'no record', color: grade?.color ?? blank }
+  const tip = small || over === null || !spots[over] ? null : { text: spots[over].name, note: grade ? `${byte >= 128 ? 'at war, ' : ''}${grade.name.toLowerCase()} ${scoreIn(byte)}\u00a0of\u00a0100` : ended ? 'the record has stopped' : 'no record', color: grade?.color ?? blank }
   const outline = over ?? picked
   return (
     <div className="ball" ref={frame}>

@@ -77,7 +77,7 @@ export function TwinGlobes({ spots, here, there, ended, turn, place, one, outlin
           onPointerDown={(event) => { drag.current = { x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId) }} onPointerMove={move} onPointerUp={() => { drag.current = null }} onPointerCancel={() => { drag.current = null }}>
           <circle className="sea" cx={size / 2} cy={size / 2} r={size / 2 - 3} />
           <path className="net" d={net} />
-          {drawn.map(({ k, i }) => <use key={k} href={`#land-${k}`} className="land" style={{ fill: i === undefined ? '#e4e4de' : over ? blank : grades[Number(own[i])].color }}>{i === undefined ? null : <title>{`${spots[i].name}: ${over ? 'civilisation has ended' : grades[Number(own[i])].name.toLowerCase()}`}</title>}</use>)}
+          {drawn.map(({ k, i }) => <use key={k} href={`#land-${k}`} className="land" style={{ fill: i === undefined ? '#e4e4de' : over ? blank : grades[Number(own[i])].color }}>{i === undefined ? null : <title>{`${spots[i].name}: ${over ? 'the record has stopped' : grades[Number(own[i])].name.toLowerCase()}`}</title>}</use>)}
           {(outline === 'both' ? !many : outline === 'second' && side === 'without') && !ended.here && !ended.there && drawn.map(({ k, i }) => (i === undefined || own[i] === other[i] ? null : <use key={k} href={`#land-${k}`} className="other" />))}
           {!over && marksOf(gone).map(({ i, r, at }) => (r === null
             ? <circle key={i} className="few" cx={at[0].toFixed(1)} cy={at[1].toFixed(1)} />

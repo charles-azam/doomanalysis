@@ -15,11 +15,11 @@ function Side({ end, spots }: { end: End; spots: Record<string, Spot> }) {
     const all = coloursIn({ shades: shades, struck: struck, count: data.ids.length, year: year, stops: data.stops })
     return Object.fromEntries(data.ids.flatMap((iso3, i) => (spots[iso3] ? [[spots[iso3].numeric, all[i].color]] : [])))
   }, [data, struck, shades, year, spots])
-  const figures = over ? `Civilisation ended in ${data.stops}. ${crowd({ count: data.world.people[data.stops! - 2025] * 1e9 }).replace(/^./, (letter) => letter.toUpperCase())} people were left.` : `${data.world.people[at].toFixed(1)} billion people, $${Math.round(data.world.income[at] / 365).toLocaleString('en-US')} a day each, life score ${Math.round(data.world.life[at])}`
+  const figures = over ? `Over half of humanity died in ${data.stops}. ${crowd({ count: data.world.people[data.stops! - 2025] * 1e9 }).replace(/^./, (letter) => letter.toUpperCase())} people were left.` : `${data.world.people[at].toFixed(1)} billion people, $${Math.round(data.world.income[at] / 365).toLocaleString('en-US')} a day each, life score ${Math.round(data.world.life[at])}`
   return (
     <figure>
       <figcaption><h3>{end.head}</h3><p>{figures}</p></figcaption>
-      <World colours={colours} label={over ? `The world in ${year}, black: civilisation has ended` : `The world in ${year}, each country in the colour of its life score`} />
+      <World colours={colours} label={over ? `The world in ${year}, black: the record has stopped` : `The world in ${year}, each country in the colour of its life score`} />
     </figure>
   )
 }
