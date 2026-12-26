@@ -147,7 +147,8 @@ const endings: Record<string, ((what: string, place: string) => string)[]> = {
 /** How likely somebody of this country was to live through it, in plain figures. */
 export function chance({ place, lived, last, what, came = true }: { place: string; lived: number; last: boolean; what: string; /** Whether the reader is among them. Where they are not, the share is given alone, and the death has its own line. */ came?: boolean }): string[] {
   const lost = 1 - lived
-  if (!came && !last) { const [first] = chance({ place: place, lived: lived, last: false, what: what }); return [first.replace(/, and so did you\.$| You did\.$| You did not\.$|, and you were one of them\.$/, '').replace(/([^.])$/, '$1.')] }
+  // Where the reader is not among them, every way of saying it stays, less its words on the reader.
+  if (!came && !last) return chance({ place: place, lived: lived, last: false, what: what }).map((text) => text.replace(/(, and so did you|,? and you (were|did|lived)[^.]*|\. (So did you|You (lived|did|were)[^.]*))\.$/, '').replace(/([^.])$/, '$1.')).filter((text) => /lived through|of living|died of/.test(text) && !/\byou\b/i.test(text.replace(what, '')))
   if (lost < 0.00005 && !last) return [`Nearly everyone in ${place} lived through ${what}, and so did you.`, `In ${place} nearly everyone lived through ${what}. So did you.`, `You lived through ${what}, as nearly everyone did in ${place}.`, `It passed ${place} by almost entirely, and you lived through ${what} with the rest.`]
   if (lived < 0.0005) return [`Almost nobody in ${place} lived through ${what}.${last ? ' The history stops before it says whether you did.' : ' You did.'}`]
   const of = lived < 0.01 ? 1000 : lost >= 0.015 || Math.round(lost * 1000) === 10 ? 100 : lost >= 0.0015 || Math.round(lost * 1e4) === 10 ? 1000 : 10000
@@ -268,7 +269,7 @@ export function fallWords({ figure, reason, iso3, place, words, year, after }: {
         return reason.event.year === year ? [`It was also the year of the ${name}`] : [`The ${name} of ${reason.event.year} ${name === 'bombs' ? 'were' : 'was'} still in the figures`]
       }
       case 'heat': return [`${winter.has(iso3) ? 'Summers' : 'The hot months'} in ${place} had grown longer and harder`, `More of ${place} had become too hot to live in well`]
-      case 'poorer': return [`${Place} had been growing poorer`, `There was less to go round in ${place} than there had been`]
+      case 'poorer': return [`${Place} had been growing poorer`, `${Place} was a poorer country than it had been`]
       case 'slowly': return []
     }
   })()
@@ -422,7 +423,7 @@ export function sayings(scene: Scene): Said {
       return said({ told: [where === 'here' ? [...plain(...tell_.coupFailedNews(place)), ...wry(...tell_.coupFailedWry(place))] : plain(`${next}some officers tried to take power and could not find the switch.`)], you: [where === 'here' ? say(lines.coupFailed) : none] })
     case 'democracy-falls': {
       const now = event.size ?? 0, tier = now > 0.5 ? 'free' : now > 0.22 ? 'half' : 'little', written = (own.falls ?? []).map(dated)
-      if (where !== 'here') return said({ told: [now > 0.5 ? [] : plainly({ leads: [`${next}people became less free.`, `${next}elections no longer decided who governed.`], then: written }), plain(`${next}${now > 0.5 ? 'people became less free, by law and in small steps' : 'elections became a ceremony'}.`)], you: [age < 4 ? say(lines.babies) : none] })
+      if (where !== 'here') return said({ told: [now > 0.5 ? [] : plainly({ leads: [`${next}people became less free.`, `${next}elections no longer decided who governed.`], then: written }), plain(...(now > 0.5 ? [`${next}people became less free, by law and in small steps.`, `In ${there}, over the border, people lost some of their freedom, one law at a time.`, `${next}people could do and say a little less than the year before.`] : [`${next}elections became a ceremony.`, `In ${there}, over the border, people went on voting, and it stopped deciding anything.`]))], you: [age < 4 ? say(lines.babies) : none] })
       const leads = tell_.fallLeads({ place: place, crossed: crossed, tier: tier }), general = plainly({ leads: leads, then: held(tell_.fallsFrom({ place: place, wry: calm })[tier]) })
       return said({ mixed: tier === 'half', told: [...(tier === 'half' ? [plainly({ leads: leads, then: written })] : []), general, plain(...leads)], you: [say(tier === 'free' ? lines.fallsFree : tier === 'half' ? lines.fallsHalf : lines.fallsLittle)] })
     }
@@ -490,7 +491,7 @@ export function sayings(scene: Scene): Said {
       const many = `${number} nuclear ${single ? 'weapon' : 'weapons'}`, some = single ? 'a nuclear weapon' : 'nuclear weapons', were = single ? 'was' : 'were'
       // Where only one side has them, that side used them. Where both have them the record does not say who began.
       const sent = one ? [`${capital(one)} fired ${many}.`, `${capital(many)} ${single ? 'was' : 'were'} fired, ${single ? '' : 'all of them '}by ${one}.`] : few ? [`${capital(many)} ${single ? 'was' : 'were'} fired${brought === 'war' ? ' in it' : ''}.`, `It was ${many}, and then both sides stopped.`, `They fired ${many} and no more.`, `After ${many} it stopped.`, `There ${single ? 'was' : 'were'} ${many}, and then silence.`] : [`The two sides fired ${many} between them.`, `${capital(many)} were fired${brought === 'war' ? ' in it' : ''}.`]
-      const cost = starved ? [`${capital(dead)} died, most of them of the hunger that followed.`, `The harvests failed under the smoke, and ${dead} died.`] : [`${capital(dead)} died.`, `${single ? 'The bomb' : 'The bombs'} killed ${dead}.`, `The dead were ${dead.replace(' people', '')}.`, `By the end of that week ${dead} were dead.`, `${capital(dead)} did not live to the end of the month.`]
+      const cost = starved ? [`${capital(dead)} died, most of them of the hunger that followed.`, `The harvests failed under the smoke, and ${dead} died.`, `The smoke hid the sun, nothing ripened, and ${dead} died.`, `${capital(dead)} died, fewer of them under the bombs than for want of food.`, `It grew cold and dark, the harvests failed, and ${dead} died.`] : [`${capital(dead)} died.`, `${single ? 'The bomb' : 'The bombs'} killed ${dead}.`, `The dead were ${dead.replace(' people', '')}.`, `By the end of that week ${dead} were dead.`, `${capital(dead)} did not live to the end of the month.`]
       const living = grave || !here ? lived('that year') : chance({ place: place, lived: spared, last: false, what: 'that year', came: came })
       // It ended the war only where the record has the end of the war in the same year.
       const over = !(here && ends && fight?.over === event.year) ? [] : brought !== 'war' ? ['That was the whole of the war, and it was over.', 'The war that followed was over before the year was.', 'The two sides stopped within the year.', 'The same year the two made an end of it.'] : still ? ['The war was over before the year was.', 'It ended the war within days.', 'With that the war was over, and nobody spoke of who had won.'] : [`The war with ${foe} was over before the year was.`, `It ended the war with ${foe} within days.`, `With that the war with ${foe} was over, and nobody spoke of who had won.`]
