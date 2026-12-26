@@ -47,6 +47,7 @@ export function questionOf({ event, words }: { event: Happening; words: Words })
   if (goingOn(event)) return `What if ${goingOnNamed({ event: event, words: words })} had ended in ${year}?`
   switch (event.type) {
     case 'pandemic': return event.about === 'engineered' ? `What if nobody had made the disease of ${year}?` : `What if the pandemic of ${year} had never come?`
+    case 'epidemic': return `What if the slow epidemic of ${year} had never begun?`
     case 'nuclear-use': return `What if no nuclear weapon had been used in ${year}?`
     case 'ruin': case 'ai': return event.about === 'remote-work' ? 'What if no machine had learned the work of an office?' : event.about === 'robots' ? 'What if there had never been a billion robots?' : `What if no AI had escaped control in ${year}?`
     case 'interstate-war': case 'interstate-rise': return event.detail === 'ally' ? `What if ${place[0]} had stayed out of the war with ${place[1]}?` : `What if ${place[0]} and ${place[1]} had not gone to war in ${year}?`
@@ -90,6 +91,7 @@ export function missingOf({ event, words }: { event: Happening; words: Words }):
   if (goingOn(event)) return goingOnNamed({ event: event, words: words })
   switch (event.type) {
     case 'pandemic': return event.about === 'engineered' ? 'the epidemic that people made' : 'the pandemic'
+    case 'epidemic': return 'the slow epidemic'
     case 'nuclear-use': return `the nuclear weapons used between ${place.join(' and ')}`
     case 'ruin': case 'ai': return event.about === 'remote-work' ? 'machines that do the work of an office' : event.about === 'robots' ? 'the billion robots' : 'the escape of an AI'
     case 'interstate-war': case 'interstate-rise': return event.detail === 'ally' ? `${place[0]} in the war with ${place[1]}` : `the war between ${place.join(' and ')}`
@@ -121,6 +123,7 @@ export function insteadOf({ event, iso3, words }: { event: Happening; /** Where 
   if (goingOn(event)) return `${event.detail === 'war' ? 'the war' : 'the fighting'} ended in ${event.year}`
   switch (event.type) {
     case 'pandemic': return ['the schools and the ports stayed open', 'the masks stayed in their boxes', 'the airports had an ordinary year'][event.year % 3]
+    case 'epidemic': return 'the new disease never spread'
     case 'nuclear-use': return 'the weapons stayed where they were'
     case 'ruin': case 'ai': return event.about === 'remote-work' ? 'the offices kept their people' : event.about === 'robots' ? 'the work was left to people' : 'the machines went on obeying'
     case 'interstate-war': case 'interstate-rise': return here ? 'the army stayed home' : event.detail === 'ally' ? `${place[0]} stayed out of it` : `${place.join(' and ')} stayed at peace`
