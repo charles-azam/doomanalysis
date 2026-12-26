@@ -116,6 +116,7 @@ function called({ event, words }: { event: Happening; words: Words }): string {
     case 'war': return `The war between ${event.places.slice(0, 2).map((iso3) => words.names[iso3] ?? iso3).join(' and ')} in ${event.year}`
     case 'nuclear': return `The nuclear attack between ${event.places.slice(0, 2).map((iso3) => words.names[iso3] ?? iso3).join(' and ')} in ${event.year}`
     case 'pandemic': return `The pandemic of ${event.year}`
+    case 'epidemic': return `The slow epidemic of ${event.year}`
     case 'machines': return `The machine that escapes in ${event.year}`
     default: return /^The /.test(label) ? `${label} in ${event.year}` : `The ${lower} in ${event.year}`
   }

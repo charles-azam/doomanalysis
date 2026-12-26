@@ -24,7 +24,7 @@ export type Consequences = {
 
 /** The kind of news an event is, or nothing where it is none. */
 export const kindOf = (event: Happening): string => {
-  const kinds: Partial<Record<EventType, string>> = { 'war-start': 'civil war', 'conflict-rise': 'civil war', 'conflict-start': 'fighting', 'interstate-war': 'war', 'interstate-rise': 'war', 'nuclear-use': 'nuclear', pandemic: 'pandemic', ruin: 'machines', ai: 'machines', takeover: 'takeover', coup: 'coup', uprising: 'uprising', 'democracy-falls': 'falls', slump: 'slump', shortage: 'shortage', warming: 'warming', famine: 'famine' }
+  const kinds: Partial<Record<EventType, string>> = { 'war-start': 'civil war', 'conflict-rise': 'civil war', 'conflict-start': 'fighting', 'interstate-war': 'war', 'interstate-rise': 'war', 'nuclear-use': 'nuclear', pandemic: 'pandemic', epidemic: 'epidemic', ruin: 'machines', ai: 'machines', takeover: 'takeover', coup: 'coup', uprising: 'uprising', 'democracy-falls': 'falls', slump: 'slump', shortage: 'shortage', warming: 'warming', famine: 'famine' }
   const ending = endingOf({ event: event })
   // A war that ends with no winner is no news of its own.
   if (ending !== null) return ending.winner === null ? '' : ending.how
@@ -45,6 +45,7 @@ export function never({ event, words }: { event: Happening; words: Words }): str
     case 'war': return `${capital(a)} and ${b} never go to war in ${year}.`
     case 'nuclear': return `No nuclear weapons are used between ${a} and ${b} in ${year}.`
     case 'pandemic': return `The pandemic of ${year} never comes.`
+    case 'epidemic': return `The slow epidemic of ${year} never comes.`
     case 'machines': return `No machine escapes control in ${year}.`
     case 'takeover': return `Nobody seizes ${a} with the help of AI in ${year}.`
     case 'coup': return `The coup in ${a} in ${year} never comes.`
@@ -65,6 +66,7 @@ export function instead({ event, run, words }: { event: Happening; run: Century;
     case 'war': return `${capital(a)} and ${b} go to war in ${year}${dead >= 1e5 ? killed : ''}.`
     case 'nuclear': return `${capital(a)} and ${b} use nuclear weapons in ${year}${killed}.`
     case 'pandemic': return `A pandemic comes in ${year}${killed}.`
+    case 'epidemic': return `A slow epidemic begins in ${year}.`
     case 'machines': return `A machine escapes control in ${year}${killed}.`
     case 'takeover': return `A small group seizes ${a} with the help of AI in ${year}.`
     case 'coup': return `${capital(a)} has a coup in ${year}.`
@@ -176,6 +178,7 @@ export function whatIf({ type, year, label }: { type: EventType; year: number; l
   const place = label.replace(/^.*? in /, ''), who = label.replace(/^The /, 'the ')
   switch (type) {
     case 'pandemic': return `What if the pandemic of ${year} had never come?`
+    case 'epidemic': return `What if the slow epidemic of ${year} had never come?`
     case 'nuclear-use': return `What if no nuclear weapon had been used in ${year}?`
     case 'ruin': case 'ai': return `What if no machine had escaped control in ${year}?`
     case 'interstate-war': case 'interstate-rise': return `What if there had been no war in ${year}?`

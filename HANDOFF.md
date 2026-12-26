@@ -58,6 +58,7 @@ Retired addresses are redirected in `worker/index.ts`, each straight to its last
 | Change the engine or a country file | [The engine guide](research/century/engine.md), then its section 18 for the order of a rebuild, about four hours |
 | Know what the forecast had to pass, and how it did | [The tests](research/century/tests.md), written before the engine they judge. Their limits do not move |
 | See what is wrong with the engine | [What to correct next](research/century/next.md) |
+| Know which slow dangers it holds, and which were left out | [The ranking and its sources](research/century/dangers.md) |
 | Write or repair a history | [The brief for written histories](research/century/books.md) and [the brief for told ones](research/century/telling-general.md) |
 | Add a country file | [How a country is researched](research/century/country-research.md) |
 | Refresh an observation or add a production route | [Methods and contributor guide](research/methodology.md) and [the commands](README.md#world-atlas-and-industries) |

@@ -7,6 +7,7 @@ import EventCosts from '../components/century/method/EventCosts.astro'
 import Held from '../components/century/method/Held.astro'
 import Incomes from '../components/century/method/Incomes.astro'
 import Levels from '../components/century/method/Levels.astro'
+import Slow from '../components/century/method/Slow.astro'
 import Tests from '../components/century/method/Tests.astro'
 import healing from '../data/century/healing.json'
 import levelled from '../data/century/levels.json'
@@ -22,6 +23,7 @@ import Year from '../components/century/method/Year.astro'
 import Weights from '../components/century/Weights.astro'
 import judgement from '../data/century/judgement.json'
 import { assumed, data, earlier, missing, perhapsNew } from '../data/century/method.ts'
+import slowly from '../data/century/dangers-tests.json'
 import { onIncome, onNames, onRanges, onWorld } from '../data/century/replay-verdict.ts'
 import bets from '../data/century/bets.json'
 import apartFile from '../data/century/apart.json'
@@ -141,6 +143,12 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
       <p class="small grey">Written down before the engine was changed · three figures: one for each assumption · 1 to 8 were also used to set it</p>
       <Tests />
       <p class="small">Checked afterwards: {later}</p>
+    </section>
+
+    <section id="slow">
+      <h2>What kills slowly, and what stops coming</h2>
+      <p class="small grey">The middle and the 80% range of {slowly.found.futures} futures, if societies adapt badly · the same futures were also run without these five</p>
+      <Slow />
     </section>
 
     <section>

@@ -1,9 +1,12 @@
 ---
 import file from '../../../data/century/tests.json'
+import added from '../../../data/century/dangers-tests.json'
+
+const lines = [...file.lines, ...added.lines]
 ---
 <div class="scroll"><table>
-  <thead><tr><th></th><th>Test</th><th>Asked</th><th>{file.futures} futures</th><th></th></tr></thead>
-  <tbody>{file.lines.map((row) => <tr class:list={[!row.good && 'failed']}><td>{row.id}</td><td>{row.asks}</td><td class="needs">{row.needs}</td><td>{row.says}</td><td>{row.good ? 'passed' : 'failed'}</td></tr>)}</tbody>
+  <thead><tr><th></th><th>Test</th><th>Asked</th><th>{file.futures} futures, {added.futures} from 15 on</th><th></th></tr></thead>
+  <tbody>{lines.map((row) => <tr class:list={[!row.good && 'failed']}><td>{row.id}</td><td>{row.asks}</td><td class="needs">{row.needs}</td><td>{row.says}</td><td>{row.good ? 'passed' : 'failed'}</td></tr>)}</tbody>
 </table></div>
 <style>
   .scroll { overflow-x: auto; }

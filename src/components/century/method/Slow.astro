@@ -1,0 +1,35 @@
+---
+import dangers from '../../../data/century/dangers.json'
+import file from '../../../data/century/dangers-tests.json'
+
+/** What the five slow dangers do by 2100, as counted by scripts/century/dangers.ts, beside what was published and what is judged. */
+const { found } = file, { heat, slowEpidemic, nature, wells, sea } = dangers
+const minus = (value: number): string => `${value < 0 ? '−' : ''}${Math.abs(value).toFixed(1)}`, whole = (row: number[]): string => `${row[0].toFixed(0)} to ${row[2].toFixed(0)}`
+const lowest = Object.values(sea.countries).reduce((sum, [low]) => sum + low, 0), highest = Object.values(sea.countries).reduce((sum, [, , high]) => sum + high, 0)
+const rows = [
+  { name: 'Slow epidemics', does: `${found.slow.dead[1].toFixed(0)} million dead`, span: `${whole(found.slow.dead)}, in the ${found.slow.share}% of futures that have one`, known: `HIV: ${slowEpidemic.dead} million dead`, judged: 'how often and how large, from this single case', source: slowEpidemic.source },
+  { name: 'Heat', does: `${found.heat[1].toFixed(0)} million dead`, span: `${whole(found.heat)}, less those whom cold no longer kills`, known: `at ${heat.at} °C more, ${heat.low} more dead a year per 100,000 where people are poor, ${Math.abs(heat.high)} fewer where they are rich`, judged: 'how fast riches protect', source: heat.source },
+  { name: 'Lost nature', does: `${minus(found.poorest[1])}% of income`, span: `for the poorest tenth of humanity, ${minus(found.income[1])}% for the world, wells included`, known: `${(100 * nature.africa).toFixed(1)}% of income in Africa south of the Sahara if pollination, fisheries and timber fail`, judged: `the date, ${nature.by.severe}`, source: nature.source },
+  { name: 'Wells that run dry', does: `−${found.india.toFixed(1)}% of what farms make`, span: `in India, −${found.food.toFixed(1)}% in the world`, known: `${wells.countries.IND.drawn} km³ a year taken in India that does not come back`, judged: `the date, ${wells.by.severe}`, source: wells.sources[0] },
+  { name: 'The sea', does: `${found.moved[1].toFixed(0)} million people move`, span: `${whole(found.moved)}, in the ten countries that lose most`, known: `${lowest.toFixed(0)} to ${highest.toFixed(0)} million in those ten`, judged: 'how it grows with warming', source: sea.source },
+]
+---
+<div class="scroll"><table>
+  <thead><tr><th></th><th>By 2100</th><th>Published</th><th>Judged</th></tr></thead>
+  <tbody>{rows.map((row) => <tr><td class="name">{row.name}</td><td><b>{row.does}</b> <span>{row.span}</span></td><td>{row.known} <a class="source" href={row.source.url}>{row.source.publisher}</a></td><td>{row.judged}</td></tr>)}</tbody>
+</table></div>
+<p class="small">With all five, {found.more[1].toFixed(0)} million more people die in the middle future ({whole(found.more)}), and level 3 or worse goes from {found.level[0]}% to {found.level[1]}% of futures.</p>
+<style>
+  .scroll { overflow-x: auto; }
+  table { width: 100%; min-width: 46rem; border-collapse: collapse; }
+  th, td { padding: 0.45rem 1rem 0.45rem 0; border-bottom: 1px solid #dcdcd6; text-align: left; vertical-align: baseline; font-weight: 400; }
+  th, td span { color: #5f5f5a; }
+  .name { white-space: nowrap; }
+  @media (max-width: 700px) {
+    table { min-width: 0; }
+    td { padding-right: 0; }
+    td:nth-child(3)::before { content: 'published: '; }
+    .name { font-weight: 700; }
+    td:nth-child(4)::before { content: 'judged: '; }
+  }
+</style>

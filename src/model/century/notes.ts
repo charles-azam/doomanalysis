@@ -71,7 +71,7 @@ export function labelOf({ event, words }: { event: Happening; words: Words }): s
     case 'technology': return words.technologies[event.about ?? '']?.title ?? 'A technology arrives'
     case 'hazard': return `${words.hazards[event.about ?? '']?.title ?? 'A disaster'}${/^great-/.test(event.about ?? '') ? ` in ${place[0]}` : ''}`
     case 'pandemic': return event.about === 'engineered' ? 'A pandemic made by people' : (words.hazards[event.about ?? '']?.title ?? 'A pandemic')
-    case 'epidemic': return 'A disease begins that will kill for decades'
+    case 'epidemic': return 'A slow epidemic begins'
     case 'scheduled': return words.scheduled[event.about ?? '']?.title ?? 'A date in the calendar'
     case 'scheduled-off': return `${event.detail === 'late' ? 'Not on time' : `Called off${offFor[event.detail ?? ''] ?? ''}`}: ${words.scheduled[event.about ?? '']?.title ?? 'a date in the calendar'}`
     case 'ai': return event.about === 'remote-work' ? 'AI can do nine tenths of desk work' : event.about === 'robots' ? 'A billion general-purpose robots' : 'An AI system escapes control'

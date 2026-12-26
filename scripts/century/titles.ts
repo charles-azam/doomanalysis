@@ -11,7 +11,7 @@ import { stamped } from './stamp.ts'
  * Keeps the ten thousand told futures apart: no two of them have the same title, nor the same line under it. A future has the titles that go with what its office said, and its event can be put in
  * several ways. Each future takes the first that no other has, those with the fewest first. The list holds which one, a character for each future.
  * Run it after the engine, its data or the sentences of the telling have changed. Writes src/data/century/telling/titles.json in about half an hour.
- * nice node --experimental-strip-types scripts/century/titles.ts [futures]
+ * nice node --experimental-strip-types scripts/century/titles.ts [futures] [workers, 3]
  */
 const step = 25, most = 36
 type Choices = { titles: string[]; subjects: string[]; further: string[] }
@@ -24,7 +24,7 @@ if (!isMainThread) {
   })
 } else {
   const futures = Math.ceil(Number(process.argv[2] ?? 10000) / step) * step
-  const pool = Array.from({ length: 3 }, () => new Worker(fileURLToPath(import.meta.url)))
+  const pool = Array.from({ length: Number(process.argv[3] ?? 3) }, () => new Worker(fileURLToPath(import.meta.url)))
   const found = (await share<number, Choices[]>({ pool: pool, tasks: Array.from({ length: futures / step }, (_, k) => 1 + k * step), name: 'titles', began: Date.now() })).flat()
   await Promise.all(pool.map((worker) => worker.terminate()))
   /** Each takes the first that is free. One that finds none asks the holder of one of its own to take another, and then takes the first free one of its `further` ones, which stand behind its own. */

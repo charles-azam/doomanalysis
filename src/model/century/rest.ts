@@ -1,3 +1,4 @@
+import { slowPart } from './dangers.ts'
 import { beganIn, capital, hungerOf, inWords, list, lossOf, people } from './measure.ts'
 import { broughtDown, type Arc, type Item, type Plan } from './plan.ts'
 import { endingOf } from './notes.ts'
@@ -80,6 +81,13 @@ export function restOf({ century, words, plan, items }: { century: Century; word
     const say = (text: string, { more = 0, count = toll }: { more?: number; count?: number } = {}): void => add({ year: event.year, text: `${event.year}: ${text}.${mark([event])}${['nuclear-use', 'interstate-end'].includes(event.type) ? reason(event) : ''}`, dead: count, more: more + here(event.places) })
     switch (event.type) {
       case 'pandemic': say(`an epidemic${event.about === 'engineered' ? ' made by people' : ''}${dead(toll)}`, { more: weighs.epidemic }); break
+      case 'epidemic': {
+        // It kills for decades: its dead are those of every year up to the end of the record.
+        const { world, from } = century, share = (event.size ?? 0) / world[event.year - 1 - from].pop
+        const count = Array.from({ length: until - event.year + 1 }, (_, age) => share * slowPart({ age: age }) * world[event.year + age - 1 - from].pop).reduce((sum, value) => sum + value, 0)
+        say(`a slow epidemic begins${dead(count)}${count >= 1e4 ? ` by ${until}` : ''}`, { count: count })
+        break
+      }
       case 'hazard': {
         if (toll < listed) { pass(1, toll); break }
         // It is called by the place where it began, and its dead can lie elsewhere.

@@ -124,6 +124,8 @@ export function voiceOf({ century, spans, events, arcs, graves, told, hushed, st
     { moment: 'poorer', id: 'poor', holds: (year) => made(year) <= 0.75 * made(peak(year)), gapsIn: (year) => ({ output: daily(made(year)), was: daily(made(peak(year))), then: String(peak(year)) }) },
   ]
   const turned = new Set<string>()
+  /** Whether a change has yet to be told before the book ends: the first of all, and later in the century one for the better where only a loss was told. */
+  const owed = ({ turn, from }: { turn: (typeof turns)[number]; from: number }): boolean => turned.size === 0 || (from >= 2060 && turn.moment !== 'poorer' && turns.every(({ id, moment }) => moment === 'poorer' || !turned.has(id)))
   /** The scenes so far in which the office saw something that did not happen at home. */
   let abroad = 0
   const touched = told.filter((item) => item.events[0].places.includes(seat.iso3)).length
@@ -249,13 +251,13 @@ export function voiceOf({ century, spans, events, arcs, graves, told, hushed, st
     const past = graves.filter((grave) => (dark(grave) || (grave.dead >= 1e8 && grave.tier !== 'end')) && grave.event.year < from && from - grave.event.year <= 20).at(-1)
     if (past && found.length === 0) add({ moment: 'after', years: [from + 1 + Math.floor(4 * voice.uniform('office after', from, 0))].map((year) => Math.min(year, last)), gapsIn: (year) => ({ then: String(past.event.year), long: long(year - past.event.year), n: said(value(year)), ...(past.dead >= 0.12 * (century.world[past.event.year - 1 - century.from]?.pop ?? 0) ? { thin: 'yes' } : {}) }) })
     // Some change for the better is told late in a century at war that has left no room for one.
-    const still = Array.from({ length: Math.max(0, last - from + 1) }, (_, k) => from + k).filter((year) => !open(year) && !hushed(year)), due = found.length === 0 || turned.size > 0 || from < 2070 ? undefined : turns.find(({ holds }) => still.some(holds))
+    const still = Array.from({ length: Math.max(0, last - from + 1) }, (_, k) => from + k).filter((year) => !open(year) && !hushed(year)), due = found.length === 0 || from < 2070 ? undefined : turns.find((turn) => owed({ turn: turn, from: from }) && still.some(turn.holds))
     if (due && add({ moment: due.moment, years: still.filter(due.holds), gapsIn: due.gapsIn })) turned.add(due.id)
     if (found.length > 0) { echo(); return found }
 
     // What happened at home is the scene of its decade, and leaves room for another only on the first pages, and late in the century for a better life that nobody has spoken of.
     echo()
-    const better = turned.size === 0 && from >= 2060 && still.some((year) => turns.some(({ holds }) => holds(year)))
+    const better = from >= 2060 && turns.some((turn) => owed({ turn: turn, from: from }) && still.some(turn.holds))
     if (found.some(({ cause }) => cause?.places.includes(seat.iso3)) && from !== spans[0][0] && !better) return found
 
     // An ordinary decade: the next step of what it follows, or what happened at home or to everybody. The years of a famine hold no such day.
@@ -280,10 +282,11 @@ export function voiceOf({ century, spans, events, arcs, graves, told, hushed, st
         choices.push({ weight: (Math.abs(change(year)) > 0.25 * was ? 2.3 : 1.5) * luck('count'), add: () => add({ moment: change(year) > 0 ? 'more' : 'fewer', years: [year], gapsIn: () => ({ n: said(now), was: said(was) }) }) && ((noted = now), true) })
       }
     }
-    for (const { moment, id, holds, gapsIn } of turns) {
+    for (const turn of turns) {
+      const { moment, id, holds, gapsIn } = turn
       if (turned.has(id)) continue
       const now = calm.filter(holds)
-      if (now.length > 0) choices.push({ weight: (turned.size === 0 ? 30 : moment === 'poorer' ? 8 : 5) * luck(id), add: () => add({ moment: moment, years: now.slice(0, 5), gapsIn: gapsIn }) && (turned.add(id), true) })
+      if (now.length > 0) choices.push({ weight: (owed({ turn: turn, from: from }) ? 30 : moment === 'poorer' ? 8 : 5) * luck(id), add: () => add({ moment: moment, years: now.slice(0, 5), gapsIn: gapsIn }) && (turned.add(id), true) })
     }
     // The first pages begin what it follows.
     if (calm.length > 0) choices.push({ weight: (from === spans[0][0] ? 40 : 7) * luck('thread'), add: () => add({ moment: 'thread', years: calm.slice(0, 6) }) || add({ moment: 'plain', years: calm }) })

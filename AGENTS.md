@@ -107,7 +107,7 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
 ## Open threads
 
 - **What still fails.** Some countries are ruined further than any has been on record, and deadly weather grows rarer where societies
-  adapt. Sea level, water, minerals and slow epidemics are missing. See
+  adapt. Metals, tipping points and drug resistance [were weighed and left out](research/century/dangers.md). See
   [what to correct next](research/century/next.md).
 - **What the ranking of the chains misses.** A supply chain is ranked by how few hands hold a box, not by how much rests on it.
 - **Cloudflare branch previews** fail on branches other than `main`. Verify locally.
