@@ -39,6 +39,22 @@ Written on 26 December 2026, before the engine knew these dangers ([the ranking 
 | 22 | The past | a run from a past start is the same to the last digit | yes |
 | 23 | Tests 1 to 14 | each that passed still passes | yes |
 
+### What they gave
+
+Run on 26 December 2026 (`scripts/century/dangers.ts`): 1,000 pairs of futures where societies adapt, 300 under each of the two others, without those that stop before 2100. The figures follow the order of the three assumptions. The first runs failed tests 15 and 19 and showed two mistakes in the new rules, told in [dangers.md](dangers.md). The rules were corrected and the limits were not.
+
+| | Found | |
+|---|---|---|
+| 15 | 72 per 100,000; 120 in the poorest quarter, −12 in the richest | passed |
+| 16 | 4.2, 4.6, 4.7 | passed |
+| 17 | in 48 to 51% of futures; the middle one kills 0.65% | passed |
+| 18 | the world −2.3%, the poorest tenth −7.5%, the richest −0.9% | passed |
+| 19 | India −2.8, −8.0, −8.0%; the world about −4% by value | **failed**: under 3% in India where canals take over, over 3% for the world |
+| 20 | 7 to 35 million, more in the warmer half | passed |
+| 21 | more dead in 100, 100 and 99.7% of pairs; life score −0.1, −0.7, −0.7%; level 3 or worse 31.4 → 31.4%, 47.9 → 50.0%, 64.0 → 64.7% | passed |
+| 22 | the same, on 18 runs from 1980, 1995 and 2010 | passed |
+| 23 | each that passed still passes. Test 12 also passes where societies adapt badly, by a hair: 0.60 then 0.61 a year. Tests 8a and 14 are read on the 10,000 futures of the site, which have to be made again | passed so far |
+
 ## The five levels
 
 A future gets the worst level it reaches in any year. The share is that of the people alive.

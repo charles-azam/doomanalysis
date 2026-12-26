@@ -1825,6 +1825,7 @@ uv run scripts/century/arrivals.py --panel <work>/panel.csv --migrants src/data/
 uv run scripts/century/hosts.py --panel <work>/panel.csv --work src/data/century/origins-work.json --crime src/data/century/origins-crime.json --migrants src/data/atlas/society/migration.json.gz --out src/data/century/hosts.json  # after origins_work.py and origins_crime.py
 uv run scripts/century/workers.py --raw <raw> --migrants src/data/atlas/society/migration.json.gz --out src/data/century/workers.json
 node --experimental-strip-types scripts/century/goods.ts <raw>/avgtemp/t.csv <raw>/gdp-usd
+node --experimental-strip-types scripts/century/where.ts --write  # where.json, from the maps of the atlas
 node --experimental-strip-types scripts/century/judgement.ts <readings.json>  # without a file it only writes the panels again
 uv run --with pandas==2.3.3 --with country-converter==1.3.1 python scripts/century/ssp.py <raw>/ssp/SSP_database_2025.csv.gz
 node --experimental-strip-types scripts/century/tune.ts  # also after any change of a country file or of the engine
@@ -1838,6 +1839,7 @@ node --experimental-strip-types scripts/century/nested.ts --version <number> --n
 node --experimental-strip-types scripts/century/ensemble.ts 10000 6  # futures.json, spread.json, middle.json
 node --experimental-strip-types scripts/century/levels.ts 10000 7  # levels.json, the same futures under each of the three assumptions
 node --experimental-strip-types scripts/century/tests.ts 240 9 --write  # tests.json, the tests of tests.md, after replay.ts
+node --experimental-strip-types scripts/century/dangers.ts 300 9  # prints tests 15 to 21 of tests.md, with and without the missing dangers
 node --experimental-strip-types scripts/century/healing.ts  # healing.json, what a fall of output leaves after ten, twenty and thirty years
 node --experimental-strip-types scripts/century/behind.ts 1000 2
 node --experimental-strip-types scripts/century/choose.ts  # only to choose anew the futures to write out
