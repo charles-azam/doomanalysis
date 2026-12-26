@@ -1,0 +1,209 @@
+{
+ "note": "Five dangers the forecast lacked until 26 December 2026. The ranking and what was left out: research/century/dangers.md. Published numbers stand beside their source; what is judged says so.",
+ "heat": {
+  "note": "More deaths a year per 100,000 in 2100, less those that cold no longer causes, at 4 °C above 2001 to 2010. A straight line through the published averages of low-income and of high-income countries, set at the mean yearly temperature of each group; the paper has 160 in Accra and 230 fewer in Oslo. The fall of 84% is that of the cost and is taken to hold for deaths. The source counts incomes 1.5 times those of 2025; heat kills fewer as a country grows richer than that, in proportion (judged; in the source, income growth alone halves the toll).",
+  "low": 106.7,
+  "lowAt": 24.0,
+  "high": -25.2,
+  "highAt": 11.2,
+  "coldest": 1,
+  "at": 4,
+  "milder": {
+   "at": 1.9,
+   "left": 0.16
+  },
+  "incomes": 1.513,
+  "source": {
+   "title": "Valuing the global mortality consequences of climate change",
+   "publisher": "Climate Impact Lab; Carleton and others, 2022",
+   "url": "https://impactlab.org/research/valuing-the-global-mortality-consequences-of-climate-change-accounting-for-adaptation-costs-and-benefits/"
+  },
+  "incomeSource": {
+   "title": "SSP database 3.2 beta, SSP3",
+   "publisher": "International Institute for Applied Systems Analysis",
+   "url": "https://data.ece.iiasa.ac.at/ssp/"
+  }
+ },
+ "slowEpidemic": {
+  "note": "One such epidemic in the 105 years to 2025. How far the next one differs in size, and that it strikes poor countries hardest, are judged on a single case.",
+  "yearly": 0.009523809523809525,
+  "dead": 44.2,
+  "low": 36.7,
+  "high": 55.0,
+  "peakAfter": 23,
+  "spread": 8.4,
+  "source": {
+   "title": "Global HIV & AIDS statistics, fact sheet",
+   "publisher": "UNAIDS, November 2026",
+   "url": "https://www.unaids.org/en/resources/fact-sheet"
+  }
+ },
+ "nature": {
+  "note": "Income lost if wild pollination, sea fisheries and timber partly collapse. The report has it by 2030. When it comes is judged: never where societies adapt, by 2080 where they adapt badly, by 2050 where crises set each other off.",
+  "low": 0.1,
+  "high": 0.007,
+  "africa": 0.097,
+  "southAsia": 0.065,
+  "by": {
+   "mild": null,
+   "severe": 2080,
+   "extreme": 2050
+  },
+  "source": {
+   "title": "The Economic Case for Nature",
+   "publisher": "World Bank, 2021",
+   "url": "https://www.worldbank.org/en/news/press-release/2021/07/01/protecting-nature-could-avert-global-economic-losses-of-usd2-7-trillion-per-year"
+  }
+ },
+ "wells": {
+  "note": "Groundwater that does not come back, in km³ a year (2010), beside all water farms use (2023) and farming in output, in per cent. The date by which the wells give out is judged. Where canals take over, 7 of the 20 points lost in India stay lost.",
+  "canals": 0.35,
+  "by": {
+   "mild": 2075,
+   "severe": 2075,
+   "extreme": 2050
+  },
+  "countries": {
+   "IND": {
+    "drawn": 73.5,
+    "used": 688.0,
+    "farms": 16.54
+   },
+   "IRN": {
+    "drawn": 33.3,
+    "used": 86.0,
+    "farms": 10.8
+   },
+   "PAK": {
+    "drawn": 27.5,
+    "used": 172.4,
+    "farms": 22.91
+   },
+   "CHN": {
+    "drawn": 24.0,
+    "used": 378.31,
+    "farms": 6.66
+   },
+   "USA": {
+    "drawn": 16.2,
+    "used": 176.2,
+    "farms": 0.94
+   },
+   "SAU": {
+    "drawn": 12.5,
+    "used": 21.2,
+    "farms": 2.6
+   },
+   "MEX": {
+    "drawn": 11.1,
+    "used": 68.521,
+    "farms": 3.82
+   },
+   "LBY": {
+    "drawn": 2.5,
+    "used": 4.85,
+    "farms": 2.28
+   },
+   "TUR": {
+    "drawn": 2.0,
+    "used": 56.12672,
+    "farms": 5.23
+   },
+   "ITA": {
+    "drawn": 2.0,
+    "used": 17.0,
+    "farms": 2.06
+   }
+  },
+  "sources": [
+   {
+    "title": "Groundwater depletion embedded in international food trade",
+    "publisher": "Dalin and others, Nature, 2017",
+    "url": "https://doi.org/10.1038/nature21403"
+   },
+   {
+    "title": "AQUASTAT",
+    "publisher": "FAO",
+    "url": "https://data.apps.fao.org/aquastat/"
+   },
+   {
+    "title": "Groundwater depletion will reduce cropping intensity in India",
+    "publisher": "Jain and others, Science Advances, 2021",
+    "url": "https://www.uvm.edu/gund/news/groundwater-depletion-could-hurt-indias-crops-and-farmers"
+   },
+   {
+    "title": "Agriculture, value added",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS"
+   }
+  ]
+ },
+ "sea": {
+  "note": "Millions of people who move by 2100 with the protection that pays for itself: lowest, middle and highest of the scenarios, for the ten countries that lose most. The source gives no other country here. The middle is taken to go with a rise of 0.55 m from 2025.",
+  "middleRise": 0.55,
+  "mmToday": 3.84,
+  "perDegree": 0.4,
+  "times": {
+   "mild": 0.7,
+   "severe": 1,
+   "extreme": 1.4
+  },
+  "countries": {
+   "VNM": [
+    1.2,
+    5.7,
+    12.0
+   ],
+   "IND": [
+    3.0,
+    5.4,
+    14.5
+   ],
+   "IDN": [
+    0.8,
+    1.4,
+    4.5
+   ],
+   "BGD": [
+    0.2,
+    1.2,
+    8.0
+   ],
+   "PHL": [
+    0.6,
+    1.0,
+    2.5
+   ],
+   "BRA": [
+    0.5,
+    0.9,
+    1.8
+   ],
+   "MMR": [
+    0.4,
+    0.9,
+    3.0
+   ],
+   "CHN": [
+    0.2,
+    0.8,
+    3.3
+   ],
+   "KOR": [
+    0.5,
+    0.7,
+    1.3
+   ],
+   "JPN": [
+    0.2,
+    0.6,
+    2.3
+   ]
+  },
+  "source": {
+   "title": "Coastal migration due to 21st century sea-level rise",
+   "publisher": "Lincke and Hinkel, Earth’s Future, 2021",
+   "url": "https://doi.org/10.1029/2020EF001965"
+  }
+ }
+}
