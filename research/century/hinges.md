@@ -80,6 +80,37 @@ Ordered by how often times how much, with the life score and the people killed f
 | A shortage of copper | 82.4% | 2.12 | 50 | 0 ± 0 (0 to 0) | 0 ± 0 (0 to 0) | 0 ± 0 (0 to 0) | 0 | 0 | 0 ± 0.001 (0 to +0.01) | 78% | 0 | Chile (48%), 2020s (41%) |
 | A shortage of rare earths and magnets | 84.2% | 3.04 | 50 | 0 ± 0 (0 to 0) | 0 ± 0 (0 to 0) | 0 ± 0 (0 to 0) | 0 | 0 | 0 ± 0 (0 to 0) | 88% | 0 | China (94%), 2070s (56%) |
 
+## The strongest single events, on average
+
+One history of one event says little about the event: luck long after it can decide the end. So each future below was run again up to the year of its event as it was, with other luck after it, 200 times with the event and as often without, each pair with the same new luck. What is drawn once for a whole century stays as it was. Figures are with the event less without it: the average, and the range that holds the true average nine times in ten (bootstrap). “Own history” is the one future as it came.
+
+| Event | Future | People, millions | Own history | Pairs with fewer people | Dead, millions | Income, % | Life score, points | Its own |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AI escapes human control and civilisation ends, 2066 | 570 | −6,620.0 (−6,700.0 to −6,520.0) | −6,830.0 | 99% | +8,410.0 (+8,300.0 to +8,500.0) | −86.0 (−86.2 to −85.8) | −77.00 (−77.80 to −75.90) | −75.20 |
+| Nuclear weapons used between North Korea and the United States, 2077 | 337 | +5,570.0 (+5,410.0 to +5,710.0) | +5,950.0 | 2% | −6,710.0 (−6,860.0 to −6,540.0) | +229.0 (+222.0 to +235.0) | +68.80 (+67.40 to +70.00) | +69.90 |
+| A pandemic made by people, 2075 | 460 | −5,400.0 (−5,650.0 to −5,140.0) | −5,940.0 | 95% | +5,440.0 (+5,180.0 to +5,690.0) | −68.1 (−68.7 to −67.3) | −78.60 (−80.60 to −76.50) | −83.10 |
+| Nuclear alarm between Russia and the United States, 2070 | 387 | −5,300.0 (−5,400.0 to −5,180.0) | −5,450.0 | 99% | +6,740.0 (+6,620.0 to +6,840.0) | −69.5 (−69.9 to −69.1) | −74.40 (−75.10 to −73.30) | −76.80 |
+| The United States goes to war with Russia to defend Latvia, 2031 | 98 | −5,160.0 (−5,390.0 to −4,920.0) | −6,530.0 | 97% | +3,910.0 (+3,670.0 to +4,120.0) | +6.4 (+3.6 to +9.4) | +4.91 (+2.54 to +7.41) | +2.30 |
+| An AI system escapes control, 2092 | 822 | −4,020.0 (−4,070.0 to −3,940.0) | −4,070.0 | 99% | +4,340.0 (+4,260.0 to +4,390.0) | −69.8 (−70.0 to −69.5) | −77.30 (−77.80 to −76.60) | −78.60 |
+| Pandemic ten times as intense as the Spanish influenza, 2077 | 241 | −1,160.0 (−1,190.0 to −1,130.0) | −1,220.0 | 100% | +1,150.0 (+1,120.0 to +1,180.0) | −7.4 (−8.2 to −6.8) | −0.14 (−0.27 to −0.03) | −0.04 |
+| Rejuvenation of old cells, 2057 | 66 | +276.0 (+268.0 to +282.0) | +161.0 | 0% | +11.1 (+6.6 to +16.4) | −3.3 (−3.3 to −3.3) | +0.32 (+0.30 to +0.34) | +0.61 |
+| First medicine against ageing itself, 2051 | 35 | +203.0 (+196.0 to +208.0) | +228.0 | 0% | +1.5 (+1.0 to +2.0) | −0.4 (−0.5 to −0.4) | +0.89 (+0.86 to +0.92) | +1.06 |
+| War between China and North Korea, 2076 | 51 | −60.3 (−121.0 to −19.8) | −1,740.0 | 87% | +65.8 (+21.2 to +132.0) | −0.4 (−0.7 to −0.2) | −0.06 (−0.09 to −0.03) | −0.92 |
+| India becomes less free, 2052 | 72 | −23.2 (−70.1 to +0.3), may be nothing | −1.3 | 26% | +23.0 (0 to +69.0) | −0.2 (−0.4 to 0) | −0.02 (−0.03 to 0) | −0.19 |
+| Humanoid robots that do the housework alone, 2047 | 51 | +2.8 (+2.6 to +3.0) | +3.3 | 1% | −0.1 (−0.2 to +0.1) | +1.6 (+1.5 to +1.7) | +0.10 (+0.09 to +0.10) | +0.19 |
+| World slump, 2082 | 228 | −2.0 (−2.1 to −1.9) | −2.6 | 99% | +0.3 (+0.3 to +0.4) | −6.5 (−6.6 to −6.4) | −0.73 (−0.75 to −0.71) | −0.81 |
+| A hundred thousand trucks without drivers, 2036 | 42 | +1.3 (+1.2 to +1.4) | +3.1 | 1% | −0.2 (−0.2 to −0.2) | +1.2 (+1.2 to +1.2) | +0.09 (+0.09 to +0.10) | +0.30 |
+| Iron and steel without coal’s emissions, 2050 | 62 | +1.1 (+1.1 to +1.2) | +1.2 | 1% | −1.5 (−1.6 to −1.5) | +0.5 (+0.5 to +0.5) | +0.10 (+0.10 to +0.11) | +0.11 |
+| Homes built mostly by machines, 2060 | 51 | +1.0 (+0.9 to +1.0) | +2.0 | 1% | −0.1 (−0.1 to −0.1) | +0.9 (+0.9 to +1.0) | +0.06 (+0.06 to +0.07) | +0.14 |
+| Fighting starts in China, 2041 | 162 | −0.9 (−1.2 to −0.7) | −2.1 | 73% | +0.1 (0 to +0.1) | −0.8 (−0.9 to −0.7) | −0.08 (−0.09 to −0.06) | −0.29 |
+| Pakistan becomes freer, 2031 | 30 | +0.7 (+0.5 to +0.9) | +3.6 | 11% | −0.1 (−0.2 to −0.1) | +0.1 (+0.1 to +0.1) | +0.03 (+0.02 to +0.05) | +0.25 |
+| Crushed rock on farmland to remove carbon, 2037 | 51 | +0.7 (+0.6 to +0.7) | +2.2 | 1% | −0.4 (−0.4 to −0.4) | +0.3 (+0.2 to +0.3) | +0.04 (+0.03 to +0.04) | +0.13 |
+| Machine translation for 3,000 languages, 2043 | 51 | +0.6 (+0.5 to +0.6) | +1.6 | 1% | 0 (0 to 0) | +0.3 (+0.3 to +0.3) | +0.02 (+0.02 to +0.02) | +0.12 |
+| Slump in India, 2069 | 30 | −0.5 (−0.7 to −0.4) | −0.6 | 80% | 0 (0 to +0.1) | −2.2 (−2.2 to −2.1) | −0.22 (−0.24 to −0.20) | −0.51 |
+| War between China and Taiwan, 2030 | 51 | −0.3 (−0.6 to +0.1), may be nothing | +5.1 | 60% | −0.5 (−0.5 to −0.4) | +0.1 (0 to +0.2) | +0.03 (+0.02 to +0.04) | +0.19 |
+| A material designed on a quantum computer, 2061 | 51 | +0.3 (+0.2 to +0.3) | +2.1 | 1% | 0 (0 to 0) | +0.3 (+0.3 to +0.3) | +0.02 (+0.02 to +0.02) | +0.12 |
+| Fighting ends in India, 2052 | 4 | +0.1 (−0.1 to +0.3), may be nothing | +2.9 | 47% | 0 (−0.1 to 0) | −0.1 (−0.3 to 0) | +0.02 (−0.01 to +0.05) | +0.25 |
+
 ## Every event of a kind at once
 
 | Events | Replays | Life score, points | On the way, points | Dead | Income | People |
