@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
 import { countryPath } from '../src/model/country-path.ts'
 import { sectionAt } from '../src/model/site-navigation.ts'
 import worker from '../worker/index.ts'
@@ -84,4 +85,18 @@ test('a link to a life carries its birth in the title, and any other page is ser
   assert.equal(life.match(/Born in 1996 in the United States: a life in the 21st century/g)?.length, 2)
   assert.ok(life.endsWith('<p>text</p>'))
   for (const path of ['/century/you/', '/century/you/?born=1996', '/century/you/?born=1829&in=USA', '/century/you/?born=1996&in=XYZ', '/century/you/?born=1996&in=<b>', '/world/?born=1996&in=USA']) assert.equal(await served(path), page, path)
+})
+
+test('files are served without running the Worker, and every page and retired address still reaches it', () => {
+  const config = JSON.parse(readFileSync('wrangler.jsonc', 'utf8').replace(/^\s*\/\/.*$/gm, '')) as { assets: { run_worker_first: string[] } }
+  const rules = config.assets.run_worker_first
+  // Cloudflare's rule: a star stands for any text, slashes included, and an exception wins over any other pattern.
+  const matches = ({ rule, path }: { rule: string; path: string }): boolean => new RegExp(`^${rule.split('*').map((text) => text.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*')}$`).test(path)
+  const runs = (path: string): boolean => rules.some((rule) => !rule.startsWith('!') && matches({ rule: rule, path: path })) && !rules.some((rule) => rule.startsWith('!') && matches({ rule: rule.slice(1), path: path }))
+
+  const files = readdirSync('public', { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile()).map((entry) => `${entry.parentPath}/${entry.name}`.replace(/^public/, ''))
+  assert.ok(files.length > 0)
+  assert.deepEqual(files.filter(runs), [])
+  for (const path of ['/_astro/index.DLkBFFtG.js', '/_astro/energy.CiRfYswt.css', '/century/engine.json', '/century/front/12.json', '/sitemap.xml']) assert.equal(runs(path), false, path)
+  for (const path of ['/', '/economy/', '/countries/france/', '/century/', '/century/you/', '/century/books/', '/century/future/12/', '/war/', '/factors/energy/', '/methodology', '/technologies/robotics/data/', '/nowhere/']) assert.equal(runs(path), true, path)
 })

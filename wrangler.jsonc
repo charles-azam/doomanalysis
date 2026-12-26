@@ -11,7 +11,19 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": true
+    // The Worker runs first on pages only, for the redirects and the titles of shared lives. A file served without it is
+    // free; each run counts towards the 100,000 a day of the free plan, and a page brings a dozen files.
+    "run_worker_first": [
+      "/*",
+      "!/_astro/*",
+      "!/atlas/*",
+      "!/fonts/*",
+      "!/share/*",
+      "!/*.json",
+      "!/favicon.svg",
+      "!/robots.txt",
+      "!/sitemap.xml"
+    ]
   },
   "routes": [
     { "pattern": "doomanalysis.com", "custom_domain": true },
