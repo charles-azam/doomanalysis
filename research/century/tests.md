@@ -41,19 +41,21 @@ Written on 26 December 2026, before the engine knew these dangers ([the ranking 
 
 ### What they gave
 
-Run on 26 December 2026 (`scripts/century/dangers.ts`): 1,000 pairs of futures where societies adapt, 300 under each of the two others, without those that stop before 2100. The figures follow the order of the three assumptions. The first runs failed tests 15 and 19 and showed two mistakes in the new rules, told in [dangers.md](dangers.md). The rules were corrected and the limits were not.
+Run on 26 December 2026 (`scripts/century/dangers.ts 300 4 --write`): 300 pairs of futures under each assumption, without those that stop before 2100. The levels of test 21 are read on all 10,000 futures of the site, with the dangers (`levels.json`) and without (`levels-without.json`). The figures follow the order of the three assumptions. The first runs failed tests 15 and 19 and showed two mistakes in the new rules, told in [dangers.md](dangers.md). The rules were corrected and the limits were not.
 
 | | Found | |
 |---|---|---|
 | 15 | 72 per 100,000; 120 in the poorest quarter, −12 in the richest | passed |
 | 16 | 4.2, 4.6, 4.7 | passed |
-| 17 | in 48 to 51% of futures; the middle one kills 0.65% | passed |
+| 17 | in 48% of futures; the middle one kills 0.65% | passed |
 | 18 | the world −2.3%, the poorest tenth −7.5%, the richest −0.9% | passed |
-| 19 | India −2.8, −8.0, −8.0%; the world about −4% by value | **failed**: under 3% in India where canals take over, over 3% for the world |
+| 19 | India −2.8, −8.0, −8.0%; the world −1.4, −3.9, −3.9% | **failed**: under 3% in India where canals take over, over 3% for the world |
 | 20 | 7 to 35 million, more in the warmer half | passed |
-| 21 | more dead in 100, 100 and 99.7% of pairs; life score −0.1, −0.7, −0.7%; level 3 or worse 31.4 → 31.4%, 47.9 → 50.0%, 64.0 → 64.7% | passed |
-| 22 | the same, on 18 runs from 1980, 1995 and 2010 | passed |
-| 23 | each that passed still passes. Test 12 also passes where societies adapt badly, by a hair: 0.60 then 0.61 a year. Tests 8a and 14 are read on the 10,000 futures of the site, which have to be made again | passed so far |
+| 21 | more dead in 100, 100 and 99.7% of pairs; life score −0.1, −0.7, −0.7%; level 3 or worse 32.2 → 32.3%, 48.4 → 50.3%, 67.3 → 67.3% | passed |
+| 22 | the same, on 6 runs from 1980, 1995 and 2010, and on the 7,000 of `replay.ts` | passed |
+| 23 | each that passed still passes. Test 12 now passes where societies adapt badly, by a hair: 0.60 then 0.61 a year | passed |
+
+**Test 21 depends on how many futures are read.** On 286 pairs where societies adapt, one future fewer reached level 3 with the dangers than without, and the test would fail. On 946 pairs the two shares were equal. So few cannot decide it, and all 10,000 were counted: 11 more reach it. What a danger changes early in a future changes all that follows, and now and then for the better.
 
 ## The five levels
 
@@ -67,7 +69,7 @@ A future gets the worst level it reaches in any year. The share is that of the p
 | 4 Global catastrophe | over 50%, and the world recovers | none |
 | 5 Doom | over 50% or extinction, with no recovery within a century, or the end of human control | none |
 
-Deaths and lost living conditions are counted apart. A future takes the worse of the two. **Deaths** are those of ten years in a row from wars, hunger, epidemics, disasters and AI. Deaths from heat were to be counted here and are not: the engine has no count of them. **Lost living conditions** are counted on people and not on averages of countries; the rule is set so that the record since 1960 never leaves level 2.
+Deaths and lost living conditions are counted apart. A future takes the worse of the two. **Deaths** are those of ten years in a row from wars, hunger, epidemics, disasters and AI. Those of heat, less those that cold no longer causes, and of slow epidemics are counted too since the slow dangers were added. **Lost living conditions** are counted on people and not on averages of countries; the rule is set so that the record since 1960 never leaves level 2.
 
 ## The results
 
@@ -75,20 +77,20 @@ Run on 26 December 2026 with the engine that made the site’s futures (`scripts
 
 | | Asked | Found | |
 |---|---|---|---|
-| 1 | −18.2 to −7.6% | −13.7, −14.0, −14.3% | passed |
-| 2 | −13.8 to −4.7% | −9.7, −9.9, −10.6% | passed |
-| 3 | −30.3 to −22.3% | −23.2, −22.8, −22.4% | passed |
-| 4 | × 1.64 to 3.40 | × 2.24, 2.32, 2.44 | passed |
-| 5 | × 1.10 to 2.18 | × 1.39, 1.28, 1.18 | passed |
-| 6 | × 0.93 to 2.10 | × 1.60, 1.81, 2.00 | passed |
-| 7 | × 0.96 to 1.95 | × 1.44, 1.70, 1.80 | passed |
+| 1 | −18.2 to −7.6% | −13.8, −14.6, −14.5% | passed |
+| 2 | −13.8 to −4.7% | −9.7, −10.6, −11.3% | passed |
+| 3 | −30.3 to −22.3% | −23.2, −23.0, −22.5% | passed |
+| 4 | × 1.64 to 3.40 | × 2.24, 2.34, 2.40 | passed |
+| 5 | × 1.10 to 2.18 | × 1.39, 1.29, 1.14 | passed |
+| 6 | × 0.93 to 2.10 | × 1.60, 1.84, 1.93 | passed |
+| 7 | × 0.96 to 1.95 | × 1.44, 1.68, 1.72 | passed |
 | 8 | 20 to 40 in the middle future under the mildest; 30 inside the range from 1980 | 19; 16 to 74 | **failed** by one country on the first half |
 | 9 | inside in 70% or more | 11 of 14 | passed |
 | 10 | at most 5% worse than before, better than “nothing changes” | level on average, better on all 16 totals that have it | passed on average, not on four of 18 totals |
 | 11 | poorer in 90% of pairs | 100% under each | passed |
-| 12 | more often after 2075 | 0.57 then 0.48 a year; 0.59 then 0.58; 0.61 then 0.68 | **failed** under the first two |
+| 12 | more often after 2075 | 0.57 then 0.48 a year; 0.60 then 0.61; 0.62 then 0.71 | **failed** under the first |
 | 13 | in every future | 100% | passed |
-| 14 | never rarer | 32.2, 48.4, 67.3% | passed |
+| 14 | never rarer | 32.3, 50.3, 67.3% | passed |
 
 The rule above says that the site shows no forecast if a test fails. Two failed, and Charles decided on 26 December 2026 to publish it all the same, with both shown as failed on the method page.
 
