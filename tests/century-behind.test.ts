@@ -10,6 +10,7 @@ import { pairOf, type Counted } from '../src/model/century/behind-file.ts'
 import { century } from '../src/model/century/engine.ts'
 import { weightiest } from '../src/model/century/hinge.ts'
 import { loadSetup, loadWords } from '../src/model/century/load.ts'
+import { slowDeadOf } from '../src/model/century/measure.ts'
 import { noteOf, type Note } from '../src/model/century/notes.ts'
 import type { Century, Happening } from '../src/model/century/setup.ts'
 import { slim } from '../src/model/century/slim.ts'
@@ -20,7 +21,7 @@ const setup = slim({ setup: loadSetup({ from: 2025 }) }), words = loadWords(), c
 /** A made-up century of five states in which nothing happens but what `events` says, and in which fighting inside a country kills whom `inside` says each year. */
 function made({ events, dead, inside = [] }: { events: Partial<Happening>[]; dead: number; inside?: { iso3: string; from: number; to: number; yearly: number }[] }): Century {
   const ids = ['CHN', 'KAZ', 'TWN', 'UGA', 'UZB'], years = 76, flat = (value: number): Float64Array => new Float64Array(years * ids.length).fill(value)
-  const series = Object.fromEntries(['pop', 'gdp', 'civil', 'interstate', 'killed'].map((name) => [name, flat(name === 'pop' ? 5e7 : name === 'gdp' ? 1e4 : 0)]))
+  const series = Object.fromEntries(['pop', 'gdp', 'civil', 'interstate', 'killed', 'slow'].map((name) => [name, flat(name === 'pop' ? 5e7 : name === 'gdp' ? 1e4 : 0)]))
   for (const { iso3, from, to, yearly } of inside) for (let year = from; year <= to; year++) { const row = (year - 2025) * ids.length + ids.indexOf(iso3); series.civil[row] = 2; series.killed[row] = yearly }
   return {
     seed: 7, from: 2025, to: 2100, ids: ids, stopped: null, series: series,
@@ -43,6 +44,13 @@ test('the result of taking an event out: the sum of who is killed, the event its
   assert.equal(unnamed(ledger), 50_500)
   const alone = ledgerOf({ was: was, now: made({ events: war({ places: ['KAZ', 'UZB'], year: 2084, dead: 2_400_000, n: 0 }), dead: 2_400_000 }), cut: was.events[0], words: words })
   assert.deepEqual(alone.largest.map(({ text, fewer }) => [text, fewer]), [['The war between Kazakhstan and Uzbekistan in 2084 kills 2.4 million, not 1.2 million.', -1_200_000]], 'the same war two years later is the same war')
+
+  // A slow epidemic is counted with its dead of all its years, and what heat kills has a line of its own.
+  const ill = made({ events: [{ type: 'epidemic', year: 2040, places: [], size: 1e6 }], dead: 0 }), healthy = made({ events: [], dead: 0 }), killed = slowDeadOf({ century: ill, event: ill.events[0] })
+  assert.ok(killed > 8e5 && killed < 1e6, 'most of its dead come within sixty years')
+  ill.series.slow[5 * 20] = killed + 3e5; ill.world[75].dead = killed + 3e5
+  const cured = ledgerOf({ was: ill, now: healthy, cut: ill.events[0], words: words })
+  assert.deepEqual([cured.itself, cured.own, cured.largest.map(({ text, fewer }) => [text, fewer]), Math.abs(unnamed(cured)) <= 1], ['The slow epidemic of 2040 never comes.', Math.round(killed), [['Heat kills fewer.', 300_000]], true])
 
   // With other luck.
   assert.equal(luckOf({ fewer: 1_063_000, year: 2052, again: [9_500, 28_000, -1_800_000, 18_000, 6_000, 510_000, 366_000, -38_000, 35_000, 11_000] }), 'Most of this is luck. Played ten more times from 2052 with other luck, this century kills fewer people in eight of them: 15,000 fewer in a typical one.')
@@ -69,8 +77,11 @@ test('the result of taking an event out: the sum of who is killed, the event its
 
   // The dead of an eruption fall in every country, and are not taken for the dead of the fighting there.
   const eruption = century({ setup: setup, seed: 366, to: 2100 }), cut = eruption.events.find((event) => event.type === 'hazard' && event.places.length === 0 && (event.size ?? 0) >= 1e6)!
-  const calm = ledgerOf({ was: eruption, now: century({ setup: setup, seed: 366, to: 2100, removed: new Set([cut.key]), scales: eruption.scales }), cut: cut, words: words })
-  assert.deepEqual([calm.largest, Math.abs(unnamed(calm)) < 0.02 * cut.size!], [[], true])
+  const quieter = century({ setup: setup, seed: 366, to: 2100, removed: new Set([cut.key]), scales: eruption.scales }), calm = ledgerOf({ was: eruption, now: quieter, cut: cut, words: words })
+  // No slow epidemic comes in either: what the record keeps apart is what heat kills, too little here for a line.
+  const heat = [eruption, quieter].map((run) => run.series.slow.reduce((sum, dead) => sum + dead, 0)).reduce((before, after) => before - after)
+  assert.ok(![eruption, quieter].some((run) => run.events.some((event) => event.type === 'epidemic')) && Math.abs(heat) < 0.05 * cut.size!)
+  assert.deepEqual([calm.largest, Math.abs(unnamed(calm) - heat) < 0.02 * cut.size!], [[], true])
   // What the file knows beforehand is what the page would find.
   const known = JSON.parse(readFileSync('src/data/century/lucks.json', 'utf8')) as LucksFile
   if (Object.keys(known).length === 0) return

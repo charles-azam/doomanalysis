@@ -276,7 +276,7 @@ Five dangers act from 2025 on, in `dangers.ts` and `dangers.json`: heat, epidemi
 
 Growth is not tuned again after a change of these five. The published projections it is held to leave such damage out, and tuning would hand back what the dangers take. That is a choice, and it makes the futures poorer than those projections.
 
-The dead of heat and of slow epidemics count in the levels. The yearly record of each country leaves them out, because the texts read it as the dead of wars, hunger and disasters.
+The dead of heat and of slow epidemics count in the levels. The yearly record of each country keeps them apart (`slow` beside `killed`), because the texts read `killed` as the dead of wars, hunger and disasters.
 
 ## 6. Fighting inside countries (blocks 5 and 6)
 

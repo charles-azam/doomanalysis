@@ -17,7 +17,7 @@ export type Ledger = { fewer: number; /** The event as something that never come
 /** How many have died since the record began, at its end. */
 const deadIn = (run: Century): number => run.world[run.world.length - 1].dead
 /** The dead of an event that the record counts one by one. */
-const counts = (event: Happening): boolean => ['nuclear-use', 'pandemic', 'hazard', 'famine', 'ruin', 'interstate-war', 'interstate-rise'].includes(event.type) || (event.type === 'ai' && event.about === 'escape')
+const counts = (event: Happening): boolean => ['nuclear-use', 'pandemic', 'epidemic', 'hazard', 'famine', 'ruin', 'interstate-war', 'interstate-rise'].includes(event.type) || (event.type === 'ai' && event.about === 'escape')
 const worldwide = new Set<string>(['nuclear-use', 'pandemic', 'ruin', 'ai'])
 
 /**
@@ -84,6 +84,9 @@ export function ledgerOf({ was, now, cut, words, told }: { was: Century; now: Ce
       year: started?.year ?? cut.year, places: [iso3], fewer: change, at: started === undefined ? null : passage({ event: started, comes: change < 0 }),
     })
   }
+  // Heat kills as many as live in it, so it changes whenever the number of people or their riches do. The record holds its dead beside those of slow epidemics, which have lines of their own.
+  const slowly = (run: Century): number => run.series.slow.reduce((sum, dead) => sum + dead, 0) - summed(run.events.filter((event) => event.type === 'epidemic').map((event) => deadOf({ event: event, run: run }))), heat = slowly(was) - slowly(now)
+  if (heat !== 0) entries.push({ text: `Heat kills ${heat > 0 ? 'fewer' : 'more'}.`, year: cut.year, places: [], fewer: heat, at: null })
   const sorted = entries.sort((a, b) => Math.abs(b.fewer) - Math.abs(a.fewer)), top = Math.max(own, Math.abs(sorted[0]?.fewer ?? 0))
   const fewer = Math.round(deadIn(was) - deadIn(now)), worth = sorted.filter((entry) => Math.abs(entry.fewer) >= Math.max(least, part * top)).slice(0, most).map((entry) => ({ ...entry, fewer: Math.round(entry.fewer) }))
   const left = (count: number): number => Math.abs(worth.slice(0, count).reduce((sum, entry) => sum - entry.fewer, fewer - Math.round(own)))

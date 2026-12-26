@@ -1,3 +1,4 @@
+import { slowPart } from './dangers.ts'
 import type { Century, Happening } from './setup.ts'
 
 /** The decades a history is told in, and how much each event of a record weighs. */
@@ -49,6 +50,11 @@ export function lossOf({ century, event }: { century: Century; event: Happening 
   const size = event.size ?? 0, all = killedIn({ century: century, year: event.year })
   if (event.type === 'hazard' && all >= size) return size
   return all >= size * 1.5 ? size : all >= size * 0.5 || event.places.length > 0 || event.type !== 'hazard' ? all : 0
+}
+/** How many a slow epidemic has killed by the end of the record. It kills for decades, and the engine takes the same share of the people alive at each age of it. */
+export function slowDeadOf({ century, event }: { century: Century; event: Happening }): number {
+  const { world, from, to, stopped } = century, until = stopped ?? to, share = (event.size ?? 0) / world[event.year - 1 - from].pop
+  return Array.from({ length: Math.max(0, until - event.year + 1) }, (_, age) => share * slowPart({ age: age }) * world[event.year + age - 1 - from].pop).reduce((sum, value) => sum + value, 0)
 }
 /** Where a disaster began. The record names the countries in which it killed people, those with the most dead first, and the fissure is in Iceland all the same. */
 export const beganIn = ({ event }: { event: Happening }): string | undefined => ({ 'laki-fissure': 'ISL', 'crete-tsunami': 'GRC' })[event.about ?? ''] ?? event.places[0]

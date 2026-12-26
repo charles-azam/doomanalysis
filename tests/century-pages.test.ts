@@ -59,9 +59,9 @@ test('every written book has a home: the town its author names, in the country i
 /** A made-up century of four states, in which nothing changes but what `events` says. */
 function made({ events }: { events: Partial<Happening>[] }): Century {
   const ids = ['CHN', 'TWN', 'USA', 'IRN'], years = 76, flat = (value: number): Float64Array => new Float64Array(years * ids.length).fill(value)
-  const names = ['pop', 'gdp', 'life', 'child', 'fertility', 'libdem', 'civil', 'interstate', 'co2', 'killed', 'health', 'safety', 'comfort', 'surroundings', 'living']
+  const names = ['pop', 'gdp', 'life', 'child', 'fertility', 'libdem', 'civil', 'interstate', 'co2', 'killed', 'slow', 'health', 'safety', 'comfort', 'surroundings', 'living']
   return {
-    seed: 7, from: 2025, to: 2100, ids: ids, stopped: null, scales: {}, series: Object.fromEntries(names.map((name) => [name, flat(name === 'pop' ? 5e7 : ['killed', 'civil', 'interstate'].includes(name) ? 0 : 0.5)])),
+    seed: 7, from: 2025, to: 2100, ids: ids, stopped: null, scales: {}, series: Object.fromEntries(names.map((name) => [name, flat(name === 'pop' ? 5e7 : ['killed', 'slow', 'civil', 'interstate'].includes(name) ? 0 : 0.5)])),
     world: Array.from({ length: years }, (_, k) => ({ year: 2025 + k, pop: 2e8, dead: 0, gdp: 2e4, life: 70, warming: 1.4, living: 50 })),
     events: events.map((event, n) => ({ n: n, key: `${event.type}:${event.places?.join('-')}:${event.year}`, because: [], ...event })),
   } as unknown as Century
@@ -327,6 +327,10 @@ test('what taking an event out changed is said of the book, of countries and of 
   assert.deepEqual(nearbyOf(asked).map(({ iso3, name }) => [iso3, name]), [['IRN', 'Iran']])
   assert.match(nearbyOf(asked)[0].says, /2 million fewer people are killed\./i)
   assert.deepEqual(nearbyOf({ ...asked, was: { ...was, stopped: 2060 } }), [], 'where one record stops there is nothing to compare')
+  // Without a slow epidemic: its dead are kept apart in the record of a country, and are counted all the same.
+  const ill = made({ events: [] })
+  for (let year = 2050; year <= 2089; year++) ill.series.slow[at(year)] = 1e5
+  assert.match(nearbyOf({ ...asked, was: ill, places: [], tied: [] })[0].says, /^4 million fewer people are killed\./)
 
   // Every written book offers three events at most before the others, each told in its text, and those with a last page of their own come first.
   for (const { seed, title } of writtenBooks()) {

@@ -297,6 +297,8 @@ export type Series = {
   health: Float32Array; safety: Float32Array; comfort: Float32Array; surroundings: Float32Array; co2: Float32Array; fertility: Float32Array
   /** People killed during the year by war, disaster, disease or hunger after a war. */
   killed: Float32Array
+  /** Those whom heat and slow epidemics killed during the year, which `killed` leaves out: the texts read it as the dead of wars, hunger and disasters. */
+  slow: Float32Array
 }
 /**
  * `energy` is what the world is supplied with and `oil` what it burns, both against the start; `co2` what the countries emit, `ships` what ships and aircraft between them do and `land` what land gives off less what is taken from the air, in billion tonnes.

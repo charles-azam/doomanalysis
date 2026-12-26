@@ -29,7 +29,8 @@ export function nearbyOf({ was, now, cut, places, own, names, tied, home }: {
     const row = (year: number): number => (year - was.from) * n + i, sum = (of: (year: number) => number): number => span.reduce((total, year) => total + of(year), 0)
     const living = ({ run, year }: { run: Century; year: number }): number => { const { health, safety, comfort, surroundings } = run.series, at = row(year); return 25 * (health[at] + safety[at] + comfort[at] + surroundings[at]) }
     const gained = sum((year) => living({ run: now, year: year }) - living({ run: was, year: year })) / span.length
-    const spared = sum((year) => was.series.killed[row(year)] - now.series.killed[row(year)]), lost = (100 * spared) / Math.max(1, was.series.pop[row(cut.year - 1)])
+    const dead = ({ run, year }: { run: Century; year: number }): number => run.series.killed[row(year)] + run.series.slow[row(year)]
+    const spared = sum((year) => dead({ run: was, year: year }) - dead({ run: now, year: year })), lost = (100 * spared) / Math.max(1, was.series.pop[row(cut.year - 1)])
     const wars = { was: sum((year) => Number(atWar({ run: was, row: row(year) }))), now: sum((year) => Number(atWar({ run: now, row: row(year) }))) }
     const pay = { was: was.series.gdp[row(last)] / 365, now: now.series.gdp[row(last)] / 365 }, life = { was: was.series.life[row(last)], now: now.series.life[row(last)] }
     const facts = [

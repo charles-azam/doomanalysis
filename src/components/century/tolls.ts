@@ -1,5 +1,5 @@
 import { owedTo, type Book } from '../../model/century/book.ts'
-import { hungerOf, inWords, lossOf, people } from '../../model/century/measure.ts'
+import { hungerOf, inWords, lossOf, people, slowDeadOf } from '../../model/century/measure.ts'
 import type { Century, Happening } from '../../model/century/setup.ts'
 import { blank, gradeOf, grades } from '../../model/century/grades.ts'
 
@@ -22,7 +22,7 @@ export function tollsOf({ run, book }: { run: Century; book?: Book }): Toll[] {
     const dead = run.ids.reduce((sum, _, i) => sum + killed[k * n + i], 0)
     if (k === 0 || dead <= many) return []
     // Where one event killed nearly all of them, the year goes by its figure, so that the chart, the film and the text give the same one.
-    const own = run.events.filter((event) => event.year === now.year).map((event) => deadOf({ event: event, run: run, book: book })).find((count) => count > 0.9 * dead && count < 1.1 * dead)
+    const own = run.events.filter((event) => event.year === now.year && event.type !== 'epidemic').map((event) => deadOf({ event: event, run: run, book: book })).find((count) => count > 0.9 * dead && count < 1.1 * dead)
     return [{ year: now.year, dead: Math.round(own ?? dead), share: Math.min(1, dead / run.world[k - 1].pop), lost: run.ids.map((_, i) => Math.round((1000 * killed[k * n + i]) / Math.max(1, pop[k * n + i] + killed[k * n + i]))) }]
   })
 }
@@ -62,7 +62,7 @@ function written({ count }: { count: number }): RegExp {
   return new RegExp(`(?<![\\w.,-])(${[said.replace('.', '\\.'), ...(whole === undefined ? [] : [`${inWords(Number(whole))} ${unit}`])].join('|')})(?![\\w-])`, 'i')
 }
 /**
- * The people an event killed, where the record counts them: for a war between states and for a famine, in all its years. For the rest it is the figure of the text:
+ * The people an event killed, where the record counts them: for a war between states, a famine and a slow epidemic, in all its years. For the rest it is the figure of the text:
  * the dead of the whole year (lossOf) where the text gives that one, as the program does, and else the event's own count, by which the written histories go. The globe, the chart and the text then never differ.
  */
 export function deadOf({ event, run, book }: { event: Happening; run: Century; book?: Book }): number {
@@ -73,6 +73,7 @@ export function deadOf({ event, run, book }: { event: Happening; run: Century; b
     return telling === '' || written({ count: year }).test(telling) ? year : own
   }
   if (event.type === 'famine') return hungerOf({ century: run, event: event }).dead
+  if (event.type === 'epidemic') return slowDeadOf({ century: run, event: event })
   if (event.type !== 'interstate-war' && event.type !== 'interstate-rise') return 0
   const end = endOf({ run: run, war: event })
   return end?.type === 'interstate-end' ? (end.size ?? 0) : 0

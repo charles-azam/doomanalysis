@@ -60,7 +60,7 @@ export const beginnings = new Set<EventType>(['war-start', 'conflict-rise', 'con
 /** Kinds with a sentence for what never comes and what comes instead (consequences.ts). A disaster of nature answers to nobody. */
 const told = new Set<EventType>(['war-start', 'conflict-rise', 'conflict-start', 'interstate-war', 'interstate-rise', 'coup', 'takeover', 'uprising', 'famine', 'nuclear-use', 'pandemic', 'slump', 'democracy-falls'])
 /** The people of one country killed from one year to another, whatever killed them. */
-const killedAt = ({ century, iso3, from, to }: { century: Century; iso3: string; from: number; to: number }): number => Array.from({ length: Math.max(0, to - from + 1) }, (_, k) => century.series.killed[(from + k - century.from) * century.ids.length + century.ids.indexOf(iso3)]).reduce((sum, count) => sum + count, 0)
+const killedAt = ({ century, iso3, from, to }: { century: Century; iso3: string; from: number; to: number }): number => Array.from({ length: Math.max(0, to - from + 1) }, (_, k) => (from + k - century.from) * century.ids.length + century.ids.indexOf(iso3)).reduce((sum, at) => sum + century.series.killed[at] + century.series.slow[at], 0)
 /** The ages at which something is so, for the head of a sentence: "At 48 and 49", "From 48 to 56", "For nine years between 48 and 71". */
 function agesSaid(ages: number[]): string {
   const [first, last] = [ages[0], ages.at(-1)!]

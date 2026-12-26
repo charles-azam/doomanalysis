@@ -315,7 +315,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     return scales[at]
   }
   const make = (): Float32Array => new Float32Array(count * years)
-  const series: Series = { pop: make(), gdp: make(), life: make(), child: make(), libdem: make(), civil: new Uint8Array(count * years), interstate: new Uint8Array(count * years), health: make(), safety: make(), comfort: make(), surroundings: make(), co2: make(), fertility: make(), killed: make() }
+  const series: Series = { pop: make(), gdp: make(), life: make(), child: make(), libdem: make(), civil: new Uint8Array(count * years), interstate: new Uint8Array(count * years), health: make(), safety: make(), comfort: make(), surroundings: make(), co2: make(), fertility: make(), killed: make(), slow: make() }
   const world: World[] = []
   /** What the stories of the countries count. */
   const counts = Object.fromEntries(measures.map((measure) => [measure, make()])) as Record<Measure, Float32Array>
@@ -598,7 +598,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       const alive = c.pop / (c.pop + c.killed)
       // The health share already counts the dead of the year, through the years of life they take.
       for (const part of ['safety', 'comfort', 'surroundings'] as const) wellbeing[part] *= alive
-      series.pop[at] = c.pop; series.killed[at] = c.killed - c.slowly; series.gdp[at] = c.gdp; series.life[at] = c.life - c.dip; series.child[at] = Math.exp(c.child + c.toll); series.libdem[at] = c.libdem
+      series.pop[at] = c.pop; series.killed[at] = c.killed - c.slowly; series.slow[at] = c.slowly; series.gdp[at] = c.gdp; series.life[at] = c.life - c.dip; series.child[at] = Math.exp(c.child + c.toll); series.libdem[at] = c.libdem
       series.civil[at] = c.civil; series.interstate[at] = c.interstate; series.co2[at] = c.co2; series.fertility[at] = c.fertility
       series.health[at] = wellbeing.health; series.safety[at] = wellbeing.safety; series.comfort[at] = wellbeing.comfort; series.surroundings[at] = wellbeing.surroundings
       pop += c.pop; gdp += c.pop * c.gdp; co2 += c.pop * c.co2
