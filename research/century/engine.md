@@ -68,7 +68,7 @@ Results of the record or of the test, and not of an assumption. The last three a
 7. **Half of a recent pace is worth keeping.** On 1870 to 1979 the average of the pace just seen and the long one misses the next 45 years by <!--=long.half-->1.25<!--/--> points a year, the pace alone by <!--=long.pace-->1.35<!--/--> and the long average alone by <!--=long.usual-->1.28<!--/--> (section 4). The gain is small and holds in all four tests.
 8. **Simple rules are hard to beat** (section 13). On child deaths “every country at the typical pace” is closer from <!--=duels.child-->five<!--/--> of seven starts. <!--=past.names-->Over all starts the engine named 191 of the 273 countries where conflict came, and a formula with four facts, in the better of two ways to fit it, 176: a lead beyond luck from no start.<!--/-->
 9. **No past start saw poor countries catch up.** From 1980 to 1990 the engine has the poor falling further behind, and they gained <!--=caught.came-->0.29 to 0.39<!--/--> points a year for each step of e in income. The change came after about 1990, and no earlier year holds it (section 15).
-10. **What matters most depends on which futures count.** <!--=weights.rests-->Over all futures, the life score in 2100 rests most on wars between states and the bomb (44%). Among the futures that reach 2100, it rests most on wars between states and the bomb (36%) and votes, coups and democracy (23%).<!--/--> Of the differences in income the growth of the world makes <!--=weights.income-->63% over all futures and 75% among those that reach 2100<!--/--> (section 14).
+10. **What matters most depends on which futures count.** <!--=weights.rests-->Over all futures, the life score in 2100 rests most on wars between states and the bomb (43%) and whether an AI escapes control (28%). Among the futures that reach 2100, it rests most on wars between states and the bomb (33%) and votes, coups and democracy (24%).<!--/--> Of the differences in income the growth of the world makes <!--=weights.income-->57% over all futures and 68% among those that reach 2100<!--/--> (section 14).
 
 ## 1. What a run starts from
 
@@ -1351,12 +1351,12 @@ Events that change nothing after them (elections, stories, dates, the marks of w
 
 <!--=table.weights-->
 
-| What the differences between futures in 2100 rest on most | Over all futures (400) | Among those that reach 2100 |
+| What the differences between futures in 2100 rest on most | Over all futures (1,000) | Among those that reach 2100 |
 |---|---|---|
-| Life score | wars between states and the bomb 44%; whether an AI escapes control 20%; who is right about AI and the bomb 19% | wars between states and the bomb 36%; votes, coups and democracy 23%; growth of the world 20% |
-| Income per person | growth of the world 63%; how fast AI and robots come 19%; who is right about AI and the bomb 15% | growth of the world 75%; how fast AI and robots come 21%; who is right about AI and the bomb 11% |
-| People | wars between states and the bomb 34%; whether an AI escapes control 25%; who is right about AI and the bomb 21% | wars between states and the bomb 48%; health, births and migration 32%; who is right about AI and the bomb 9% |
-| Warming | wars between states and the bomb 55%; climate and energy 32%; who is right about AI and the bomb 22% | wars between states and the bomb 48%; climate and energy 35%; who is right about AI and the bomb 20% |
+| Life score | wars between states and the bomb 43%; whether an AI escapes control 28%; who is right about AI and the bomb 18% | wars between states and the bomb 33%; votes, coups and democracy 24%; growth of the world 19% |
+| Income per person | growth of the world 57%; how fast AI and robots come 18%; who is right about AI and the bomb 10% | growth of the world 68%; how fast AI and robots come 19%; who is right about AI and the bomb 8% |
+| People | wars between states and the bomb 39%; whether an AI escapes control 37%; who is right about AI and the bomb 19% | wars between states and the bomb 51%; health, births and migration 38%; who is right about AI and the bomb 11% |
+| Warming | climate and energy 46%; wars between states and the bomb 45%; who is right about AI and the bomb 17% | climate and energy 51%; wars between states and the bomb 34%; who is right about AI and the bomb 13% |
 
 <!--/-->
 
