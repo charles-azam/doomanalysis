@@ -6,15 +6,15 @@ import { readFileSync } from 'node:fs'
  * `code` holds pieces of the source: `#` stands for a number, `…` for anything on the same line. `{0}` in `does` is the number at the first `#`.
  * So the guide says what the code says, and a piece that is no longer in the source stops the check.
  */
-type Source = 'hosts' | 'engine' | 'cast' | 'incomes' | 'climate' | 'energy' | 'dangers' | 'tune'
+type Source = 'hosts' | 'engine' | 'cast' | 'incomes' | 'climate' | 'energy' | 'dangers' | 'tune' | 'score'
 type Row = { id?: string; told?: true; does: string; code: string[]; in?: Source }
-const sources: Record<Source, string> = { hosts: 'src/model/century/hosts.ts', engine: 'src/model/century/engine.ts', cast: 'src/model/century/cast.ts', incomes: 'src/model/century/incomes.ts', climate: 'src/model/century/climate.ts', energy: 'src/model/century/energy.ts', dangers: 'src/model/century/dangers.ts', tune: 'scripts/century/tune.ts' }
+const sources: Record<Source, string> = { hosts: 'src/model/century/hosts.ts', engine: 'src/model/century/engine.ts', cast: 'src/model/century/cast.ts', incomes: 'src/model/century/incomes.ts', climate: 'src/model/century/climate.ts', score: 'src/model/century/score.ts', energy: 'src/model/century/energy.ts', dangers: 'src/model/century/dangers.ts', tune: 'scripts/century/tune.ts' }
 
 export const typed: { subject: string; rows: Row[] }[] = [
   { subject: 'The start', rows: [
     { id: 'warheads', told: true, does: 'Warheads each nuclear state could use in 2026 (Federation of American Scientists): Russia {0}, United States {1}, China {2}, France {3}, United Kingdom {4}, India {5}, Pakistan {6}, Israel {7}, North Korea {8}', code: ['{ RUS: #, USA: #, CHN: #, FRA: #, GBR: #, IND: #, PAK: #, ISR: #, PRK: # }'] },
     { id: 'homicides', does: 'Homicides count as {2} per 100,000 at least, and as {3} where none are counted', code: ['clamp(# - # * Math.log(Math.max(#, entry.homicide ?? #)), #, #)'] },
-    { does: 'The fear of fighting is taken out of a survey made during it, up to a share of {0} who feel safe', code: ['Math.min(#, entry.feelSafe / fear)'] },
+    { does: 'The fear of fighting is taken out of a survey made during it, up to a share of {0} who feel safe', code: ['Math.min(#, entry.feelSafe / (older ? 1 : fear))'] },
     { does: 'Where nothing is measured: a yearly average of {0} °C, 1 tonne of carbon dioxide a person, {1:%} clean power, a debt of {2}% of output, growth of {3:%} a year, a usual jump of {4:%}', code: ['setup.goods.temperature[entry.borders[0]] ?? #', 'entry.co2 ?? 1', 'entry.cleanPower ?? #', 'entry.debt ?? #', 'entry.change ?? #', 'setup.rates.growth.spread[entry.iso3] ?? #'] },
     { does: 'A country’s usual jump in growth is held between {0:%} and {1:%}, its place in the record of battle deaths between {2} and {3}, its own pace within {4} spreads', code: ['?? 0.04, #, #)', 'value: dead }), #, #)', 'clamp(part.trend[entry.iso3] ?? 0, -# * part.spread, 2.5 * part.spread)'] },
     { does: 'Child deaths count as {0} per 1,000 at least, the starting pace of growth as ±{1:%} a year at most', code: ['child: Math.log(Math.max(#, entry.child))', 'clamp(entry.change ?? 0.02, -0.1, #)'] },
@@ -262,6 +262,7 @@ export const typed: { subject: string; rows: Row[] }[] = [
     { id: 'free', does: 'What people told a survey counts in full from a score of democracy of {0}, and in step with the score under it. What homicides say makes up the rest', code: ['clamp(entry.libdem / #, 0, 1)'] },
     { id: 'comfort', does: 'Comfort is counted from ${0} a day', code: ['const comfort = 1 - bell((Math.log(#) - c.mu) / c.spread)'] },
     { id: 'hot', does: 'Local warming is {1} °C at the start plus {2} for each degree of the world’s', code: ['bell(# - (c.heat + # + # * (warming - chill - warmingAtStart)))'] },
+    { id: 'score', does: 'A part of the score under {0} counts as {0}', code: ['leastPart = #'], in: 'score' },
     { id: 'endings', does: 'A century ends in ruin with {0} of the people of the start or fewer, in collapse under {1} of the income', code: ['last.pop < first.pop * #', '(# * first.gdp)', 'last.behind > #', 'last.living > #', 'if (mean < #) behind'] },
   ] },
   { subject: 'Stories and dates', rows: [

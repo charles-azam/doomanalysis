@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import marks from '../src/data/century/book-marks.json' with { type: 'json' }
 import futures from '../src/data/century/futures.json' with { type: 'json' }
 import shelf from '../src/data/century/shelf.json' with { type: 'json' }
-import { again, decadesOf, owedTo, retell, sharesIn, write, type Book } from '../src/model/century/book.ts'
+import { again, decadesOf, owedTo, retell, write, type Book } from '../src/model/century/book.ts'
 import { bookFaults, type Kept } from '../src/model/century/book-check.ts'
 import { century } from '../src/model/century/engine.ts'
 import { generalFaults } from '../src/model/century/local.ts'
@@ -45,8 +45,9 @@ test('a history tells only what is in its record, and the page can draw it', () 
 
     const data = tell({ century: record, words: words }), shades = unpack({ text: data.shades })
     assert.equal(shades.length, 76 * record.ids.length)
-    const shares = sharesIn({ century: record, year: 2050 })
-    if (record.stopped === null) assert.ok(Math.abs(data.world.life[25] - 25 * (shares.health + shares.safety + shares.comfort + shares.surroundings)) < 0.1)
+    // The life score of the world is that of the average person.
+    const row = 25 * record.ids.length, everyone = record.ids.map((_, i) => [record.series.pop[row + i], record.series.score[row + i]])
+    if (record.stopped === null) assert.ok(Math.abs(data.world.life[25] - (100 * everyone.reduce((sum, [pop, score]) => sum + pop * score, 0)) / everyone.reduce((sum, [pop]) => sum + pop, 0)) < 0.1)
     else assert.ok(data.world.life[75] === 0 && shades[75 * record.ids.length] === 127 && data.stops === record.stopped)
     // Every note opens on a record entry, and what was already so, or moves nothing, cannot be taken out.
     for (const note of Object.values(data.notes)) assert.equal(note.cut, canCut({ event: record.events[note.n] }))

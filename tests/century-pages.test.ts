@@ -59,7 +59,7 @@ test('every written book has a home: the town its author names, in the country i
 /** A made-up century of four states, in which nothing changes but what `events` says. */
 function made({ events }: { events: Partial<Happening>[] }): Century {
   const ids = ['CHN', 'TWN', 'USA', 'IRN'], years = 76, flat = (value: number): Float64Array => new Float64Array(years * ids.length).fill(value)
-  const names = ['pop', 'gdp', 'life', 'child', 'fertility', 'libdem', 'civil', 'interstate', 'co2', 'killed', 'slow', 'health', 'safety', 'comfort', 'surroundings', 'living']
+  const names = ['pop', 'gdp', 'life', 'child', 'fertility', 'libdem', 'civil', 'interstate', 'co2', 'killed', 'slow', 'health', 'safety', 'comfort', 'surroundings', 'law', 'liberty', 'score', 'living']
   return {
     seed: 7, from: 2025, to: 2100, ids: ids, stopped: null, scales: {}, series: Object.fromEntries(names.map((name) => [name, flat(name === 'pop' ? 5e7 : ['killed', 'slow', 'civil', 'interstate'].includes(name) ? 0 : 0.5)])),
     world: Array.from({ length: years }, (_, k) => ({ year: 2025 + k, pop: 2e8, dead: 0, gdp: 2e4, life: 70, warming: 1.4, living: 50 })),
