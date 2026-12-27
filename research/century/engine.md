@@ -818,7 +818,7 @@ The rules and their tests were written first: [ai-work.md](ai-work.md). In every
 - **Output** falls too in the years when pay disappears, because less is bought. By how much is drawn for each future.
 - **The state** loses the taxes on that work. Its debt carries them.
 - **Coups, falls of democracy and new fighting** answer to the income of the middle person.
-- **Graduates out of work** make unrest likelier by the odds of the record, which prove nothing: each margin holds no effect. Each future draws its strength from the margin. How far they can grow stops at the highest share on record.
+- **Graduates out of work** act only on the page about AI and jobs, in a column of their own. There they make unrest likelier by the odds of the record, which prove nothing: each margin holds no effect. Each future draws its strength from the margin. How far they can grow stops at the highest share on record. No other page counts them.
 
 Judged: how fast jobs go, who finds work again, what states give back, how much less is bought.
 

@@ -22,7 +22,7 @@ function one({ setup, seed, response }: { setup: Setup; seed: number; response: 
   const result: One = { workers: [], out: [], counts: { kept: [], lost: [], angry: [] }, seen: { kept: new Set(), lost: new Set(), angry: new Set() }, places: { out: [], untaxed: [], income: { kept: [], lost: [] } } }
   for (const arm of arms) {
     const failed = new Map<string, number>()
-    const run = century({ setup: setup, seed: seed, to: last, response: response, work: arm === 'kept' ? 'kept' : 'assumed', calm: arm !== 'angry', watch: ({ year, when, countries }) => {
+    const run = century({ setup: setup, seed: seed, to: last, response: response, work: arm === 'kept' ? 'kept' : 'assumed', graduates: arm === 'angry', watch: ({ year, when, countries }) => {
       if (when !== 'end') return
       for (const c of countries) if (c.debtYear === year && !failed.has(c.iso3)) failed.set(c.iso3, year)
       if (!years.includes(year) || arm === 'angry') return
