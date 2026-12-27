@@ -1,0 +1,42 @@
+# When AI does the work: the rules and their tests, written before the engine
+
+Written on 27 December 2026. Until then the engine dated the year in which machines can do all office work and did nothing with it: nobody lost a job, no state lost its taxes, and AI only made countries richer.
+
+## The assumption of the site
+
+- **By the end of 2027 AI can do the work of most employees.** This is the site’s assumption, not a finding.
+- **By the end of 2028 more than half of the office jobs of the richest countries are gone.** Also assumed. Being able to do a job and having taken it are kept apart: unrest starts with the second.
+- Poorer countries follow by the lag that the engine already gives them.
+- The page shows the same 10,000 futures with this assumption and without the lost jobs, at the end of 2028, 2031 and 2036. The front page keeps its range of dates for AI. In both, lost jobs now follow whenever AI takes office work.
+
+## What is known, with its date. AI moves fast: a figure older than three months is replaced before publishing
+
+| What | Figure | Date | Source |
+|---|---|---|---|
+| Length of task AI finishes half of the time | about 40 hours, doubling every 3.6 months (2.1 to 4.9) | 20 November 2026 | [METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) |
+| Skydive, an agent that uses a computer | about 2 minutes a task on OSWorld 2.1, against 11 before. OpenAI’s own test | 14 December 2026 | [ITPro](https://www.itpro.com/artificial-intelligence/agentic-ai/everything-you-need-to-know-about-skydive-openais-new-computer-agent) |
+| Unemployment in the United States | 4.0% | November 2026 | Bureau of Labor Statistics, to be read at the source |
+| Share of jobs that are office jobs (managers, professionals, technicians, clerks: groups 1 to 4 of ISCO-08) | United States 61%, Germany 60%, Brazil 34%, India 14%, Nigeria 9% | 2024 or 2025 | [ILOSTAT](https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OCU_NB_A) |
+
+144 of the 177 countries have a survey since 2015. For the others the share is read off income, and the page says so.
+
+## The rules
+
+1. **Jobs gone.** In each country: office jobs × the share of them that AI has taken. The share follows an S-curve after the year AI can do the work. Other jobs wait for robots.
+2. **Who finds work again.** Judged, and drawn for each future.
+3. **Household income.** Output still grows as before. What the jobs paid goes to the owners of the machines unless the state moves it: the median income falls, the average does not. How much the state gives back depends on the assumption on how societies answer.
+4. **The state.** It loses the taxes on the work that is gone. The debt of the engine carries it, and its debt crises follow.
+5. **Lost income and power.** Falls of democracy and coups answer to the income of households, no longer to output, by the odds already fitted.
+6. **Too many graduates.** On 1975 to 2020, graduates out of work go with 1.18 times the odds of a coup (0.86 to 1.62), 1.32 of new fighting (0.90 to 1.93) and 1.17 of a fall of democracy (0.90 to 1.52), for each standard deviation, at equal income, growth, size, age and democracy. **None is proven: each margin holds no effect.** Enrolment and its rise show nothing either. So each future draws the strength of this effect from its margin, and in some it is nothing. Schooling and lost prospects are tied to protest in [Campante and Chor](https://www.hks.harvard.edu/publications/people-want-fall-regime-schooling-political-protest-and-economy-0); the wider theory of too many elites is Turchin’s and is [disputed](https://writing.yaschamounk.com/p/there-is-no-surplus-elite-in-america).
+
+## The tests, with limits that do not move
+
+| Test | What | Limit |
+|---|---|---|
+| 23 | Futures in which AI never takes office work | the same as before, year by year |
+| 24 | Under the assumption, office jobs gone in the United States at the end of 2028 | 50 to 70% |
+| 25 | Jobs gone in the world at the end of 2028, by hand from the shares of ILOSTAT | the engine within one point |
+| 26 | Futures in which too many graduates have no effect or a calming one | the share that the fitted margin gives, within 5 points |
+| 27 | Taxes lost by a state | never more than what it raised on work |
+| 28 | A loss of work of the size of 1929 to 1933 in the rich democracies | 5 to 50% of them fall within ten years, as some did in the 1930s |
+| 29 | Level 3 or worse, all futures, each assumption | not lower than before |
