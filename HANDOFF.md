@@ -17,7 +17,7 @@ The country files in `src/data/century/countries/` serve both: the Divides pages
 
 | Word | Address | Pages under it |
 |---|---|---|
-| The future | `/` | Read a century, One life, What if, Test your guess, all under `/century/` |
+| The future | `/` | Read a century, One life, What if, Test your guess, AI and jobs, all under `/century/` |
 | Countries | `/countries/` | One page per simulated country |
 | Today | `/today/` | Every subject of the atlas, under seven headings |
 | Method | `/method/` | How Century works and what it leaves out |

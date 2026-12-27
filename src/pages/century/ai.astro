@@ -24,7 +24,7 @@ const names: Record<Turmoil, { name: string; says: string }> = {
   coup: { name: 'Coups', says: 'tried, won or lost' }, fight: { name: 'New conflicts inside a country', says: '25 or more killed in battle in a year' }, fall: { name: 'Democracies and half-democracies that fall', says: 'by 0.12 or more on V-Dem’s scale of 1' },
   uprising: { name: 'Uprisings that bring freedom', says: 'after protests, in countries that were not free' }, default: { name: 'States that fail to pay their debt', says: '' },
 }
-const said: Record<Arm, string> = { kept: 'every job kept', lost: 'jobs lost', angry: 'jobs lost, and graduates out of work rise up' }
+const said: Record<Arm, string> = { kept: 'every job kept', lost: 'jobs lost', angry: 'jobs lost, and graduates out of work rise up: not proven' }
 const turmoil = turmoils.map((kind) => ({ ...names[kind], counts: middle.counts[kind], most: Math.max(...arms.flatMap((arm) => middle.counts[kind][arm])) }))
 const number = (value: number): string => (value < 10 ? value.toFixed(1) : String(Math.round(value)))
 /** Where the lost jobs add most to a danger, among countries of over five million people. */
@@ -76,7 +76,7 @@ const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
 
     <section>
       <h2>What follows</h2>
-      <p class="grey">In the whole world, from 2028 to the end of each year, on average</p>
+      <p class="grey">In the whole world, from 2028 to the end of each year, on average · the odds come from 1975 to 2020, which hold almost no loss of work of this size</p>
       <ul class="ends key">{arms.map((arm) => <li><i class={`dot ${arm}`} /><span>{said[arm]}</span></li>)}</ul>
       <ul class="turmoil">
         {turmoil.map(({ name, says, counts, most }) => (

@@ -1902,6 +1902,7 @@ node --experimental-strip-types scripts/century/marks.ts  # telling/shares.json:
 node --experimental-strip-types scripts/century/titles.ts  # reads it. Also after any change of the words
 node --experimental-strip-types scripts/century/shelf.ts  # after any change of the futures or of the words
 node --experimental-strip-types scripts/century/countries.ts 10000 7  # ahead.json, for the pages of the countries
+node --experimental-strip-types scripts/century/ai.ts 10000 7  # ai.json, for the page on AI and jobs
 node --experimental-strip-types scripts/century/lucks.ts  # after ifs.ts: whether it was luck, for the events that the written histories offer to take out
 node --experimental-strip-types scripts/century/guide.ts  # the numbers of this guide, of the method page and of limits.ts. --check only compares them
 node --experimental-strip-types scripts/century/replay.ts --words  # last: prints the limits in replay.md and fresh.md, and runs nothing
