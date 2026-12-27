@@ -24,7 +24,7 @@ No other model is used.
 
 **The test.** The engine starts in 1980, 1985, 1990, 1995, 2000, 2005 and 2010, knowing only the years before, and runs to 2025. Its typical miss for a country is set against the best of the simple forecasts, such as “nothing changes” or “every country at the typical pace”. A number that the engine reads from outside the record goes to one of them too. <!--=past.blind-->Chosen blind, each start takes the one of twelve versions of the engine that did best from starts at least ten years older. From five starts it then came closer than the best simple forecast in 17 of 35 comparisons, was level in 4 and further off in 14. Its miss was 6% smaller on average. The version in use was picked after the scores were seen. On the same 35 it is closer in 16, level in 3 and further off in 16.<!--/--> The versions were written by people and a language model who knew how those years went, and no choice can undo that (section 13).
 
-**What no test reaches.** <!--=past.untested-->No start in the past can test the country files, the forecasts of the International Monetary Fund, AI, the views of Claude and of the panels, or the level of growth that is set by hand. They have no past to be tried on.<!--/--> <!--=past.oneblind-->One test is blind: the forecast for 2027 to 2029, written on 26 December 2026 by the engine with the fingerprint 1ae05f533ad9. Its rule of scoring is written with it and names five ways to fail. An engine rebuilt before 2027 begins writes it anew. After that the script refuses to.<!--/--> It is in [next-test.md](next-test.md).
+**What no test reaches.** <!--=past.untested-->No start in the past can test the country files, the forecasts of the International Monetary Fund, AI, the views of Claude and of the panels, or the level of growth that is set by hand. They have no past to be tried on.<!--/--> <!--=past.oneblind-->One test is blind: the forecast for 2027 to 2029, written on 26 December 2026 by the engine with the fingerprint bd54a7b955b4. Its rule of scoring is written with it and names five ways to fail. An engine rebuilt before 2027 begins writes it anew. After that the script refuses to.<!--/--> It is in [next-test.md](next-test.md).
 
 **The engine in use, after the scores were seen**, on what each start is asked:
 
@@ -50,7 +50,7 @@ No other model is used.
 **The five limits that matter most**
 
 1. **Judgment carries what differs most between futures.** AI, nuclear weapons and made epidemics follow readings by Claude in half of the futures and five published panels in the other half. The half is a judgment, and no past start tests any of it. What each side alone gives is in section 10.
-2. **The level of growth is set from outside.** Each century takes one of five published sources, which adds <!--=lean.moved-->+0.43 points a year from 2032 to 2040, +0.73 from 2041 to 2050, +0.50 and +0.26 in the next two decades and +0.15 from 2071 on, on average over the sources<!--/-->. <!--=lean.effect-->Without that the middle income of 2100 where AI does not explode would be $54,000, not $66,000.<!--/-->
+2. **The level of growth is set from outside.** Each century takes one of five published sources, which adds <!--=lean.moved-->+0.43 points a year from 2032 to 2040, +0.73 from 2041 to 2050, +0.50 and +0.26 in the next two decades and +0.15 from 2071 on, on average over the sources<!--/-->. <!--=lean.effect-->Without that the middle income of 2100 where AI does not explode would be $55,000, not $66,000.<!--/-->
 3. **Conflict is counted wrong for the world.** The number of countries in conflict lies outside its 80% range in <!--=past.years-->30%<!--/--> of the years, where 20% would be right, and old starts expect too many wars between states: <!--=past.wars-->28 against 10 from 1980<!--/-->.
 4. **Warming is no independent forecast.** The clean power behind it was set on the scenarios of the International Energy Agency, and the last starts expected too little of it: <!--=past.clean-->30% of the world’s power in 2025 against 43% from 2005, outside its range from two starts<!--/-->.
 5. **It did not see the one great turn.** <!--=democracy.missed-->From 1980 and 1985 the engine expected the average country at 0.23 and 0.24 in 2025, on a scale of liberal democracy from 0 to 1, and 0.37 came. From 1985 it expected 5 of the 140 countries under 0.5 to pass that mark, and 54 did.<!--/--> No rule of those years could know the wave of 1990, and the ranges missed it too.
@@ -68,7 +68,7 @@ Results of the record or of the test, and not of an assumption. The last three a
 7. **Half of a recent pace is worth keeping.** On 1870 to 1979 the average of the pace just seen and the long one misses the next 45 years by <!--=long.half-->1.25<!--/--> points a year, the pace alone by <!--=long.pace-->1.35<!--/--> and the long average alone by <!--=long.usual-->1.28<!--/--> (section 4). The gain is small and holds in all four tests.
 8. **Simple rules are hard to beat** (section 13). On child deaths “every country at the typical pace” is closer from <!--=duels.child-->five<!--/--> of seven starts. <!--=past.names-->Over all starts the engine named 191 of the 273 countries where conflict came, and a formula with four facts, in the better of two ways to fit it, 176: a lead beyond luck from no start.<!--/-->
 9. **No past start saw poor countries catch up.** From 1980 to 1990 the engine has the poor falling further behind, and they gained <!--=caught.came-->0.29 to 0.39<!--/--> points a year for each step of e in income. The change came after about 1990, and no earlier year holds it (section 15).
-10. **What matters most depends on which futures count.** <!--=weights.rests-->Over all futures, the life score in 2100 rests most on wars between states and the bomb (47%) and whether an AI escapes control (32%). Among the futures that reach 2100, it rests most on wars between states and the bomb (48%).<!--/--> Of the differences in income the growth of the world makes <!--=weights.income-->57% over all futures and 68% among those that reach 2100<!--/--> (section 14).
+10. **What matters most depends on which futures count.** <!--=weights.rests-->Over all futures, the life score in 2100 rests most on wars between states and the bomb (44%). Among the futures that reach 2100, it rests most on wars between states and the bomb (36%) and votes, coups and democracy (23%).<!--/--> Of the differences in income the growth of the world makes <!--=weights.income-->63% over all futures and 75% among those that reach 2100<!--/--> (section 14).
 
 ## 1. What a run starts from
 
@@ -651,7 +651,7 @@ Land that changes hands is not modelled. <!--=outcomes.futures-->In the futures 
 **What the living lose.** When a share `d` of a people is killed by a bomb, by the famine that follows it or by machines, output per person falls by <!--=collapse.law-->`1.1 · (1 − exp(−d / 0.07))`<!--/--> in log points: <!--=collapse.three-->32%<!--/--> for 3% dead, <!--=collapse.ten-->57%<!--/--> for 10%. That is set by eye on the Maddison Project: incomes fell by 64% in Germany from 1944 to 1946, 58% in Greece from 1939 to 1944, 49% in Rwanda from 1990 to 1994 and 21% in China from 1958 to 1962.
 Life expectancy falls by <!--=collapse.life-->5<!--/--> years for half of output and people feel less safe. <!--=regained.ten-->75%<!--/--> comes back in ten years, as in most of those countries, and far more slowly when the whole world was struck. Coups and new conflicts see that fall as the growth of the year. The influenza of 1918 killed 2% of the world and cost 6% of output ([Barro, Ursúa and Weng 2020](https://doi.org/10.3386/w26866)). So beyond <!--=code.plagueCost.4:%-->2%<!--/--> dead, an epidemic costs <!--=code.plagueCost.3-->0.25<!--/--> of what the same deaths cost by war.
 
-**The dead count.** Three of the four parts of the life score are multiplied by the share of people still alive at the end of the year; the fourth, health, holds the dead through life expectancy. That is the score of the living. Where centuries are ranked or compared, on the shelf and in section 14, everyone killed in the century counts as 0. <!--=score.dead-->Future 3491 has 5.5 billion killed and 3.6 billion alive in 2100. The living stand at 89 of 100, the century at 35.<!--/-->
+**The dead count.** Three of the four parts of the life score are multiplied by the share of people still alive at the end of the year; the fourth, health, holds the dead through life expectancy. That is the score of the living. Where centuries are ranked or compared, on the shelf and in section 14, everyone killed in the century counts as 0. <!--=score.dead-->Future 3491 has 5.5 billion killed and 3.6 billion alive in 2100. The living stand at 77 of 100, the century at 31.<!--/-->
 
 ## 8. Rule (block 8)
 
@@ -1131,7 +1131,7 @@ What differs between the three:
 | Liberties | The average of V-Dem’s indices of women’s civil liberties, freedom from forced labour included, and of everyone’s. It moves by <!--=rights.liberty-->0.86<!--/--> of the change in democracy |
 
 - **Where nobody asked.** In <!--=rights.unasked-->35<!--/--> countries neither a survey nor a count of murders of the last ten years says how safe people are. Their score leaves safety out. War weighs on every score: it is multiplied by the square root of what the war leaves of safety (judged).
-- **What a survey is worth.** <!--=safe.asked-->55<!--/--> countries have a survey of who feels safe walking alone at night (United Nations, indicator 16.1.4). In Russia 92% said so in 2024, in a year of war and with more murders for each person than in the United States. Where people cannot speak freely their answer counts for less: in full from a liberal democracy score of <!--=code.free-->0.2<!--/-->, and in step with the score under it. What murders say makes up the rest (judged). <!--=safe.sentence-->Russia starts at 39% and 72 points of 100, the United States at 60% and 83 points of 100, North Korea at 87% and 64 points of 100 and China at 87% and 67 points of 100.<!--/-->
+- **What a survey is worth.** <!--=safe.asked-->55<!--/--> countries have a survey of who feels safe walking alone at night (United Nations, indicator 16.1.4). In Russia 92% said so in 2024, in a year of war and with more murders for each person than in the United States. Where people cannot speak freely their answer counts for less: in full from a liberal democracy score of <!--=code.free-->0.2<!--/-->, and in step with the score under it. What murders say makes up the rest (judged). <!--=safe.sentence-->Russia starts at 39% and 38 points of 100, the United States at 60% and 83 points of 100, North Korea at 87% and 23 points of 100 and China at 87% and 46 points of 100.<!--/-->
 - **Extreme heat** comes from the average of a whole country, plus a spread of 1 °C. It misses the hot plains of India. It is set so that the people of today would have about 5% above <!--=code.hot.0-->29<!--/--> °C at 1.5 °C of warming and 20% at 2.7 °C, as [Lenton and others 2023](https://doi.org/10.1038/s41893-023-01132-6) find.
 - **Endings** are cut from the score: more than <!--=code.endings.2:%-->20%<!--/--> of people in countries graded Harsh, under <!--=code.endings.4-->0.35<!--/-->, is “uneven”, a score over <!--=code.endings.3-->0.65<!--/--> is “abundance”, one below today’s is “decline” (judged).
 
@@ -1351,12 +1351,12 @@ Events that change nothing after them (elections, stories, dates, the marks of w
 
 <!--=table.weights-->
 
-| What the differences between futures in 2100 rest on most | Over all futures (1,000) | Among those that reach 2100 |
+| What the differences between futures in 2100 rest on most | Over all futures (400) | Among those that reach 2100 |
 |---|---|---|
-| Life score | wars between states and the bomb 47%; whether an AI escapes control 32%; who is right about AI and the bomb 20% | wars between states and the bomb 48%; growth of the world 23%; who is right about AI and the bomb 14% |
-| Income per person | growth of the world 57%; how fast AI and robots come 18%; who is right about AI and the bomb 10% | growth of the world 68%; how fast AI and robots come 19%; who is right about AI and the bomb 8% |
-| People | wars between states and the bomb 39%; whether an AI escapes control 37%; who is right about AI and the bomb 19% | wars between states and the bomb 51%; health, births and migration 38%; who is right about AI and the bomb 11% |
-| Warming | climate and energy 46%; wars between states and the bomb 45%; who is right about AI and the bomb 17% | climate and energy 51%; wars between states and the bomb 34%; who is right about AI and the bomb 13% |
+| Life score | wars between states and the bomb 44%; whether an AI escapes control 20%; who is right about AI and the bomb 19% | wars between states and the bomb 36%; votes, coups and democracy 23%; growth of the world 20% |
+| Income per person | growth of the world 63%; how fast AI and robots come 19%; who is right about AI and the bomb 15% | growth of the world 75%; how fast AI and robots come 21%; who is right about AI and the bomb 11% |
+| People | wars between states and the bomb 34%; whether an AI escapes control 25%; who is right about AI and the bomb 21% | wars between states and the bomb 48%; health, births and migration 32%; who is right about AI and the bomb 9% |
+| Warming | wars between states and the bomb 55%; climate and energy 32%; who is right about AI and the bomb 22% | wars between states and the bomb 48%; climate and energy 35%; who is right about AI and the bomb 20% |
 
 <!--/-->
 
@@ -1499,9 +1499,9 @@ Every total of the world, in bold where outside the 80% range:
 | **Engine, all futures** | 1.68 | 0.3–3.1 | $35,000 | $77,000 |
 | **Engine, where AI stalls or is steady** | 1.32 | 0.0–2.5 | $32,000 | $59,000 |
 | **Engine, where AI does not explode** | 1.47 | 0.1–2.8 | $33,000 | $66,000 |
-| Engine, nothing added, all futures | 1.34 | 0.1–2.8 | $32,000 | $60,000 |
-| Engine, nothing added, where AI stalls or is steady | 1.01 | −0.2–2.2 | $29,000 | $47,000 |
-| Engine, nothing added, where AI does not explode | 1.21 | −0.1–2.5 | $30,000 | $54,000 |
+| Engine, nothing added, all futures | 1.36 | 0.0–2.8 | $32,000 | $61,000 |
+| Engine, nothing added, where AI stalls or is steady | 1.03 | −0.3–2.3 | $29,000 | $48,000 |
+| Engine, nothing added, where AI does not explode | 1.22 | −0.1–2.5 | $30,000 | $55,000 |
 | Economists, Christensen and others 2018, 2010–2100 | 2.03 | 0.60–3.47 |  | $100,000 |
 | Müller, Stock and Watson, 100 years from 2017 | 2.04 | 1.06–2.96 (67%) |  | $101,000 |
 | Rennert and others, 2030–2100 | 1.60 |  |  | $73,000 |
@@ -1530,7 +1530,7 @@ Every total of the world, in bold where outside the 80% range:
 
 The figures of one row do not add up: each is the middle of its own years.
 
-**What the rule gives alone.** The lines marked “nothing added” leave out what the sources add. <!--=bare.sentence-->They stand on 1,002 futures of their own.<!--/--> <!--=bare.parts-->With nothing added the middle income where AI does not explode grows by 1.25% a year to 2050 and by 1.18% after.<!--/--> So the level and the shape of the century come from outside, and not from the record.
+**What the rule gives alone.** The lines marked “nothing added” leave out what the sources add. <!--=bare.sentence-->They stand on 1,000 futures of their own.<!--/--> <!--=bare.parts-->With nothing added the middle income where AI does not explode grows by 1.30% a year to 2050 and by 1.18% after.<!--/--> So the level and the shape of the century come from outside, and not from the record.
 
 **AI is counted once.** What it adds where it stalls, is steady or is fast lies inside the sources (section 4), so those without unusual AI lie below them and those with fast AI above. Only an explosion comes on top. <!--=level.below-->Where AI adds nothing unusual growth is 0.36 points a year less than in all futures together. The world has grown by 1.94% a year since 1960, and by 1.54% in its slowest 45 years, from 1975.<!--/--> By the path of AI, income per person in 2100: <!--=roads.sentence-->stall $53,000, steady $61,000, fast $78,000, explosive $133,000. The richest country reaches $0.75 million in the middle future and $2.3 million in one in ten.<!--/--> No country has ever been near these incomes: they follow from adding up yearly growth under two ceilings (section 4), not from an account of what people would buy.
 
