@@ -21,10 +21,10 @@ const said: Record<Danger, { name: string; gloss?: string }> = {
   takeover: { name: 'A small group seizes power with the help of AI' },
 }
 /** What the score is, for it can rise while incomes fall, and what takes it down where it falls: the part of its score that falls furthest, where one falls by more than a point of a hundred. */
-const because: Record<(typeof lifeParts)[number], string> = { health: 'most of all, shorter lives', comfort: 'most of all, lower incomes', safety: 'most of all, less safety', surroundings: 'most of all, hotter or dirtier air' }
+const because: Record<(typeof lifeParts)[number], string> = { health: 'most of all, shorter lives', comfort: 'most of all, lower incomes', safety: 'most of all, less safety', surroundings: 'most of all, hotter or dirtier air', law: 'most of all, weaker law', liberty: 'most of all, fewer liberties' }
 function reasonOf({ falls }: { falls: number[] }): string {
   const lowest = falls.indexOf(Math.min(...falls))
-  return `the average of health, income, safety and air${falls[lowest] < -0.01 ? ` · ${because[lifeParts[lowest]]}` : ''}`
+  return `from health, income, safety, air, law and liberties${falls[lowest] < -0.01 ? ` · ${because[lifeParts[lowest]]}` : ''}`
 }
 /** Rarer things are left out, but for the one that everybody asks about. */
 const least = 0.01, always: Danger[] = ['civil']

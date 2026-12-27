@@ -1,4 +1,4 @@
-/** How life is in a country: the average of four shares, the people who have health, safety, comfort and decent surroundings. */
+/** How life is in a country: the grades of its life score (score.ts). */
 export const grades = [
   { from: 0.8, name: 'Great', color: '#2f6fbf' },
   { from: 0.65, name: 'Good', color: '#8db8ea' },
@@ -11,6 +11,8 @@ export const measures = [
   { key: 'safety', name: 'Safety', text: 'People who feel safe walking alone after dark, fewer in war. A survey counts for less where people cannot speak freely' },
   { key: 'comfort', name: 'Comfort', text: 'People with more than $20 a day, 2021 prices' },
   { key: 'surroundings', name: 'Surroundings', text: 'People breathing air under 35 µg/m³ of fine dust, where the year averages below 29 °C' },
+  { key: 'law', name: 'Law', text: 'V-Dem’s index of the rule of law' },
+  { key: 'liberty', name: 'Liberties', text: 'V-Dem’s indices of the civil liberties of women, freedom from forced labour included, and of everyone' },
 ] as const
 /** The colour of a country whose record has broken off, on every picture and on the spine of the book: civilisation has ended. */
 export const blank = '#161513'

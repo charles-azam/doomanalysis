@@ -137,7 +137,7 @@ const file = levelsFile as unknown as LevelsFile
 function centuryPicture(): string {
   const run = century({ setup: loadSetup({ from: 2025 }), seed: 1, to: 2025 })
   const colored = (score: (iso3: string, at: number) => number): Map<string, string> => new Map(run.ids.flatMap((iso3, at) => { const place = placeOf({ iso3: iso3 }); return place ? [[place.numeric, scoreGrades[gradeOf({ share: score(iso3, at) })].color]] : [] }))
-  const now = colored((_, at) => (run.series.health[at] + run.series.safety[at] + run.series.comfort[at] + run.series.surroundings[at]) / 4)
+  const now = colored((_, at) => run.series.score[at])
   const later = colored((iso3) => (spread.countries as unknown as Record<string, { share: number[][] }>)[iso3].share.at(-1)![1])
   const turn: [number, number] = [-20, -15]
   const step = 36

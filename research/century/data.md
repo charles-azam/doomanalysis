@@ -9,7 +9,7 @@ There are three exceptions, each marked where it is listed: the coups, the surve
 1. **Correlates of War.** Its terms forbid commercial use, and forbid passing the data to anyone else without written permission. No list of theirs is in the data files of this repository. Two of their files are still read:
    the alliances, to fit one weight in `pairs.json`, and the list of states, to know which years count. Borders come from Natural Earth and today's pacts from Wikipedia.
 2. **Ethnic Power Relations.** Its licence is CC BY-NC-SA 4.0: no commercial use, and anything derived carries the same licence. `shut` and `groups` in `starts/*.json` are derived from it.
-3. **V-Dem.** Its licence is CC BY-SA 4.0: anything derived carries the same licence. `libdem` in `starts/*.json` and `history.json` is V-Dem's own index.
+3. **V-Dem.** Its licence is CC BY-SA 4.0: anything derived carries the same licence. `libdem` in `starts/*.json` and `history.json` is V-Dem's own index, and `rights.json` holds three more.
 4. **Wikipedia.** Its text is under CC BY-SA 4.0. `pacts` in `pairs.json` is taken from its list of military alliances.
 5. **EM-DAT.** It is free for non-commercial use only, and a substantial part of it may not be passed on. `disasters.json` holds weights fitted on it and the sizes of its disasters as multiples of a threshold, no table.
 6. **This repository has no licence file.** One licence cannot cover these and the rest. State the terms of the data apart from those of the code.
@@ -36,6 +36,9 @@ Put each file in the raw folder under the name in the first column. "Years" are 
 | `libdem/d.csv` | V-Dem 16, liberal democracy index, through Our World in Data | The index, 0 to 1. Palestine is the average of the West Bank and Gaza, weighted three to two by people | 1950–2025 | [csv](https://ourworldindata.org/grapher/liberal-democracy-index.csv?v=1&csvType=full&useColumnShortNames=true) |
 | `ucdp26/GEDEvent_v26_*.csv` | UCDP Candidate Events 26.01.26.09, 26.0.10 and 26.0.11, provisional | Deaths of January to November 2026 in fighting between a government and an armed group (`scripts/century/seen.py`) | 2026 | [csv, by month](https://ucdp.uu.se/downloads/) |
 | `nsa/nsa_v3.4_21November2013.asc` | Cunningham, Gleditsch and Salehyan, Non-State Actor data 3.4 | How strong the rebels of each conflict were against the army, matched to 148 of the endings of UCDP by name and to 79 more through `rebels.json` | 1946–2011 | [text](http://ksgleditsch.com/data/nsa_v3.4_21November2013.asc) |
+| `rule/d.csv` | V-Dem 16, rule of law index, through Our World in Data | The index, 0 to 1: law in the life score | to 2025, read on 27 December 2026 | [csv](https://ourworldindata.org/grapher/rule-of-law-index.csv?v=1&csvType=full&useColumnShortNames=true) |
+| `women/d.csv` | V-Dem 16, women’s civil liberties index, through Our World in Data | 0 to 1: movement, property, freedom from forced labour, access to justice. Half of liberties in the life score | to 2025, read on 27 December 2026 | [csv](https://ourworldindata.org/grapher/women-civil-liberties-index.csv?v=1&csvType=full&useColumnShortNames=true) |
+| `rights/d.csv` | V-Dem 16, civil liberties index, through Our World in Data | 0 to 1. The other half | to 2025, read on 27 December 2026 | [csv](https://ourworldindata.org/grapher/human-rights-index-vdem.csv?v=1&csvType=full&useColumnShortNames=true) |
 | `eldem/d.csv` | V-Dem 16, electoral democracy index, through Our World in Data | Joined to the panel. No rate and no start file uses it | 1950–2025 | [csv](https://ourworldindata.org/grapher/electoral-democracy-index.csv?v=1&csvType=full&useColumnShortNames=true) |
 
 Two sources are read from the repository itself:

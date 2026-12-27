@@ -22,7 +22,7 @@ const bareFutures = 1000
 const kinds = ['civil war', 'war with a state', 'coup', 'stops being a democracy', 'becomes a democracy', 'peace treaty'] as const
 
 const cellOf = ({ run, measure, at }: { run: Century; measure: (typeof measures)[number]; at: number }): number =>
-  measure === 'share' ? (run.series.health[at] + run.series.safety[at] + run.series.comfort[at] + run.series.surroundings[at]) / 4 : run.series[measure][at]
+  measure === 'share' ? run.series.score[at] : run.series[measure][at]
 
 if (!isMainThread) {
   const { first, count, again } = workerData as { first: number; count: number; again: number }

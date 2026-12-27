@@ -27,7 +27,7 @@ export function nearbyOf({ was, now, cut, places, own, names, tied, home }: {
     const i = was.ids.indexOf(iso3)
     if (i < 0 || span.length === 0) return []
     const row = (year: number): number => (year - was.from) * n + i, sum = (of: (year: number) => number): number => span.reduce((total, year) => total + of(year), 0)
-    const living = ({ run, year }: { run: Century; year: number }): number => { const { health, safety, comfort, surroundings } = run.series, at = row(year); return 25 * (health[at] + safety[at] + comfort[at] + surroundings[at]) }
+    const living = ({ run, year }: { run: Century; year: number }): number => 100 * run.series.score[row(year)]
     const gained = sum((year) => living({ run: now, year: year }) - living({ run: was, year: year })) / span.length
     const dead = ({ run, year }: { run: Century; year: number }): number => run.series.killed[row(year)] + run.series.slow[row(year)]
     const spared = sum((year) => dead({ run: was, year: year }) - dead({ run: now, year: year })), lost = (100 * spared) / Math.max(1, was.series.pop[row(cut.year - 1)])

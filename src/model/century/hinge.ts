@@ -10,7 +10,7 @@ import { acting } from './world-files.ts'
  * replay keeps the world totals of the whole run (`scales`), so the difference holds the event's consequences and nothing else.
  */
 
-/** What a century leaves behind. `living` is the life score over 100: the average over all people of four shares, health, safety, comfort and surroundings. */
+/** What a century leaves behind. `living` is the life score over 100: the average over all people of the score of their country, from six parts: health, safety, income, air, law and liberties. */
 export type Outcome = { living: number; dead: number; income: number; people: number }
 /** The century with the event, less the century without it. Shares run from -1 to 1, `income` is a ratio less one. */
 export type Difference = {
@@ -36,9 +36,9 @@ export function outcomeOf({ run, year = run.to }: { run: Century; year?: number 
 }
 /** The life score of each country in a year, from 0 to 1. The five grades are cut from it. Like the world's, it is 0 from the year in which a century stops. That year itself was still lived: with `closing` it keeps its score, in which those killed count as zero. */
 export function sharesIn({ run, year, closing = false }: { run: Century; year: number; closing?: boolean }): number[] {
-  const { health, safety, comfort, surroundings } = run.series
+  const { score } = run.series
   const first = (year - run.from) * run.ids.length
-  return run.ids.map((_, i) => (run.stopped !== null && (closing ? year > run.stopped : year >= run.stopped) ? 0 : (health[first + i] + safety[first + i] + comfort[first + i] + surroundings[first + i]) / 4))
+  return run.ids.map((_, i) => (run.stopped !== null && (closing ? year > run.stopped : year >= run.stopped) ? 0 : score[first + i]))
 }
 
 export function differenceOf({ run, without, places }: { run: Century; without: Century; places: string[] }): Difference {

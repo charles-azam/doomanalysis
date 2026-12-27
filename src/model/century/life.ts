@@ -100,10 +100,10 @@ export function figuresOf({ century, setup, iso3, year }: { century: Century; se
   const at = (year - century.from) * century.ids.length + i
   return { income: middleIncome({ entry: setup.start.countries[i], gdp: century.series.gdp[at] }), life: century.series.life[at], safe: century.series.safety[at], air: century.series.surroundings[at] }
 }
-/** How life is in a country, from 0 to 1: the average of the four shares in grades.ts, to the hundredth that a page shows, so that one figure never stands beside two grades. */
+/** How life is in a country, from 0 to 1: its life score (score.ts), to the hundredth that a page shows, so that one figure never stands beside two grades. */
 export function wellOf({ century, iso3, year }: { century: Century; iso3: string; year: number }): number {
   const at = (year - century.from) * century.ids.length + century.ids.indexOf(iso3)
-  return Math.round(25 * (century.series.health[at] + century.series.safety[at] + century.series.comfort[at] + century.series.surroundings[at])) / 100
+  return Math.round(100 * century.series.score[at]) / 100
 }
 
 /** The people of a life with their deaths, for a page that tells no life: what they are to the reader, and how each of them dies in this century. */

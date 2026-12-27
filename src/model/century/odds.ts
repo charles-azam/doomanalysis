@@ -6,7 +6,7 @@ export type Odds = {
   futures: number
   /** The years at which the ranges are read, today first. */
   years: number[]
-  /** The 10th, 50th and 90th hundredths of the middle income in dollars a day, of life expectancy, and of how life is, from 0 to 1 (the average of the four shares in grades.ts). */
+  /** The 10th, 50th and 90th hundredths of the middle income in dollars a day, of life expectancy, and of how life is, from 0 to 1 (score.ts). */
   income: Range[]; life: Range[]; well: Range[]
   /** The share of futures in which each thing has happened by each of those years. */
   ever: Record<string, number[]>

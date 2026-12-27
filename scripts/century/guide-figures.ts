@@ -1,3 +1,4 @@
+import type { Rights } from '../../src/model/century/score.ts'
 import { existsSync, readFileSync } from 'node:fs'
 import { energyGrowth } from '../../src/model/century/energy.ts'
 import { broughtBy, century, healthiest, unfought } from '../../src/model/century/engine.ts'
@@ -33,6 +34,7 @@ import { numbersOf, typed, typedNumber } from './typed.ts'
 /** Every number and table that research/century/engine.md shows, by the key of its mark. scripts/century/guide.ts writes them in. */
 
 const read = <T>(name: string): T => JSON.parse(readFileSync(`src/data/century/${name}.json`, 'utf8')) as T
+const rights = read<Rights>('rights')
 const setup = loadSetup({ from: 2025 })
 const { rates, tuned, start } = setup, { countries } = start
 const pairs = setup.pairs, set = pairs.sets['2025'], ends = pairs.ends['2025']
@@ -346,10 +348,14 @@ export const figures: Record<string, () => string | null> = {
 
   countries: () => n(countries.length),
   'panel.rows': () => n(countries.length * (years + 1)),
+  'rights.law': () => String(rights.moves.law.democracy),
+  'rights.liberty': () => String(rights.moves.liberty.democracy),
+  'rights.decades': () => n(rights.moves.law.decades),
+  'rights.unasked': () => n(rights.unasked.length),
   'safe.asked': () => n(countries.filter((c) => c.feelSafe != null).length),
   'safe.unasked': () => n(countries.filter((c) => c.feelSafe == null).length),
   'safe.sentence': () => {
-    const now = century({ setup: setup, seed: 1, to: 2025, quiet: true }), said = (iso3: string): string => { const at = now.ids.indexOf(iso3); return `${percent(now.series.safety[at])} and ${fixed(25 * (now.series.health[at] + now.series.safety[at] + now.series.comfort[at] + now.series.surroundings[at]), 0)} points of 100` }
+    const now = century({ setup: setup, seed: 1, to: 2025, quiet: true }), said = (iso3: string): string => { const at = now.ids.indexOf(iso3); return `${percent(now.series.safety[at])} and ${fixed(100 * now.series.score[at], 0)} points of 100` }
     return `Russia starts at ${said('RUS')}, the United States at ${said('USA')}, North Korea at ${said('PRK')} and China at ${said('CHN')}.`
   },
   'safe.line': () => `\`${n(code('homicides'))} − ${n(code('homicides', 1))} · ln(homicides per 100,000)\`, held between ${n(code('homicides', 4))} and ${n(code('homicides', 5))}`,

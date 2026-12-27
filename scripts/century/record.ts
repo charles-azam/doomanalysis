@@ -87,7 +87,7 @@ console.log(`FUTURE ${seed}. AI path: ${run.path}. ${people(first.pop)} to ${peo
 const share = (iso3: string, year: number): number => {
   const at = (year - 2025) * n + run.ids.indexOf(iso3)
   const s = run.series
-  return (s.health[at] + s.safety[at] + s.comfort[at] + s.surroundings[at]) / 4
+  return s.score[at]
 }
 const moved = [...run.ids].sort((a, b) => share(b, 2100) - share(b, 2025) - share(a, 2100) + share(a, 2025))
 const change = (iso3: string): string => `${name(iso3)} ${share(iso3, 2025).toFixed(2)} to ${share(iso3, 2100).toFixed(2)}`

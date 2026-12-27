@@ -39,7 +39,7 @@ export function tell({ century, words, book }: { century: Century; words: Words;
   const n = century.ids.length, s = century.series
   const bytes = new Uint8Array(s.pop.length)
   const until = century.stopped === null ? bytes.length : (century.stopped - century.from) * n
-  for (let at = 0; at < bytes.length; at++) bytes[at] = at >= until ? 127 : Math.round(25 * (s.health[at] + s.safety[at] + s.comfort[at] + s.surroundings[at])) + (s.civil[at] === 2 || s.interstate[at] === 2 ? 128 : 0)
+  for (let at = 0; at < bytes.length; at++) bytes[at] = at >= until ? 127 : Math.round(100 * s.score[at]) + (s.civil[at] === 2 || s.interstate[at] === 2 ? 128 : 0)
   const marks = cited({ book: told })
   const notes: Record<string, Note> = {}
   // The causes of what the text cites are kept too, three steps back, so that a reader can follow a chain.

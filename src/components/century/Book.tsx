@@ -628,7 +628,7 @@ export function Book({ daily, first, spots, countries, shelf, written, turns }: 
             <dl>
               <div><dt>people</dt><dd>{shown.world.people[at].toFixed(1)} billion</dd></div>
               {running && <>
-                <div title="Out of 100: the people who reach seventy, feel safe, have over $20 a day, and breathe bearable air"><dt>life score</dt><dd>{Math.round(shown.world.life[at])}</dd></div>
+                <div title="Out of 100: reaching seventy, feeling safe, over $20 a day, bearable air, law and liberties"><dt>life score</dt><dd>{Math.round(shown.world.life[at])}</dd></div>
                 <div><dt>warming</dt><dd>{shown.world.warming[at].toFixed(1)} °C</dd></div>
                 {toll ? <div className="killed" title="Killed that year"><dt>killed</dt><dd>{crowd({ count: toll.dead })}</dd></div> : <div title="Countries at war with themselves, with over 1,000 killed in battle that year"><dt>civil wars</dt><dd>{shown.world.wars[at]}</dd></div>}
                 <div><dt>output each</dt><dd>${Math.round((shown.world.income[at] / 365)).toLocaleString('en-US')} a day</dd></div>
@@ -751,7 +751,7 @@ function Aged({ you, until, run, name, chapter }: { you: Reader; until: { year: 
   if (until !== null && until.year < chapter.from) return null
   if (run === null) return said === '' ? null : <p className="reader">{said}</p>
   const at = (chapter.to - 2025) * run.ids.length + run.ids.indexOf(you.iso3), s = run.series
-  const grade = grades[gradeOf({ share: Math.round(25 * (s.health[at] + s.safety[at] + s.comfort[at] + s.surroundings[at])) / 100 })]
+  const grade = grades[gradeOf({ share: Math.round(100 * s.score[at]) / 100 })]
   if (run.stopped !== null && chapter.to >= run.stopped) return <p className="reader">{said}</p>
   return <p className="reader">{said} <i style={{ background: grade.color }} /> {name[0].toUpperCase() + name.slice(1)} in {chapter.to}: {s.civil[at] === 2 ? 'at war, ' : ''}{grade.name.toLowerCase()}. People live {Math.round(s.life[at])} years, on ${Math.round(s.gdp[at] / 365).toLocaleString('en-US')} a day each.</p>
 }

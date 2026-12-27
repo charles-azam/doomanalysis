@@ -1,3 +1,4 @@
+import type { Rights } from './score.ts'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { inTurn } from './by-voice.ts'
@@ -39,7 +40,7 @@ export function loadSetup({ from }: { from: number }): Setup {
     energy: read<{ starts: Record<string, Energy> }>('energy.json').starts[String(from)], edges: read<Record<string, Edges>>('edges.json')[String(from)], pairs: read<Pairs>('pairs.json'), people: start.people ?? read<People>('people.json'), goods: start.temperature ? { year: from, goods: [], temperature: start.temperature, dollars: {} } : read<Goods>('goods.json'),
     disasters: { least: least, great: great, ...sets[String(from)] },
     workers: workers.origins, home: workers.home,
-    casts: casts, ...(ahead ? { seen: read<Seen>('seen-2026.json') } : {}),
+    casts: casts, ...(ahead ? { seen: read<Seen>('seen-2026.json'), rights: read<Rights>('rights.json') } : {}),
     technologies: ahead ? worldFile<Technology>({ kind: 'technology' }) : [], hazards: ahead ? worldFile<Hazard>({ kind: 'hazards' }) : [], scheduled: ahead ? worldFile<Scheduled>({ kind: 'scheduled' }) : [],
     ...(ahead && existsSync(new URL('judgement.json', root)) ? voicesOf({ judgement: read<Judgements>('judgement.json') }) : { judgement: null }),
     numbers: Object.fromEntries(worldFile<Parameter>({ kind: 'parameters' }).map((entry) => [entry.id, { value: entry.value, low: entry.low, high: entry.high }])),

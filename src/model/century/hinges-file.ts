@@ -1,4 +1,4 @@
-/** What scripts/century/hinges.ts writes and the hinges page reads. Points are of the life score, out of 100: the average over all people of four shares, health, safety, comfort and surroundings. Dead and people are in millions; income is in per cent. */
+/** What scripts/century/hinges.ts writes and the hinges page reads. Points are of the life score, out of 100: the average over all people of the score of their country, from six parts: health, safety, income, air, law and liberties. Dead and people are in millions; income is in per cent. */
 
 /** An average over futures, its standard error, and the range that holds eight futures in ten. */
 export type Middle = { mean: number; error: number; low: number; high: number }

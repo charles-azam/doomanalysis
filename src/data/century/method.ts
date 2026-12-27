@@ -89,7 +89,7 @@ export const perhapsNew = [
 export const data: { name: string; url: string; used: string; terms: string }[] = [
   { name: 'UCDP: armed conflicts, battle deaths, endings', url: 'https://ucdp.uu.se/downloads/', used: 'Fighting inside countries and between states', terms: 'CC BY 4.0' },
   { name: 'Powell and Thyne: coups', url: 'https://jonathanmpowell.com/coups/', used: 'Coups', terms: 'None stated; asks for a citation' },
-  { name: 'V-Dem 16, through Our World in Data', url: 'https://www.v-dem.net/data/the-v-dem-dataset/', used: 'Democracy', terms: 'CC BY-SA 4.0' },
+  { name: 'V-Dem 16, through Our World in Data', url: 'https://www.v-dem.net/data/the-v-dem-dataset/', used: 'Democracy, the rule of law and civil liberties', terms: 'CC BY-SA 4.0' },
   { name: 'Ethnic Power Relations 2021', url: 'https://icr.ethz.ch/data/epr/core/', used: 'People shut out of power', terms: 'CC BY-NC-SA 4.0, no commercial use' },
   { name: 'Correlates of War: alliances and list of states', url: 'https://correlatesofwar.org/data-sets/', used: 'The weight of defence pacts, the years of each state', terms: 'No commercial use, not to be passed on. Only the fitted weight is kept' },
   { name: 'Wikipedia: list of military alliances', url: 'https://en.wikipedia.org/wiki/List_of_military_alliances', used: 'The defence pacts of today', terms: 'CC BY-SA 4.0' },

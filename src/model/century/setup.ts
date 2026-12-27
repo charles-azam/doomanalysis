@@ -1,3 +1,4 @@
+import type { Rights } from './score.ts'
 import type { Condition, Measure, Move, Rules } from './dossier.ts'
 import type { Answers, Power } from './energy.ts'
 import type { Hosts } from './hosts.ts'
@@ -250,6 +251,8 @@ export type Setup = {
   /** For each of the six, the share of those aged 35 to 69 who go home in a year. */
   home: Record<string, number>
   casts: Record<string, Cast>
+  /** Law and liberties today. A start in the past has none: its life score counts the other four parts. */
+  rights?: Rights
   /** What UCDP has counted in 2026 so far, provisional: deaths in fighting between a government and an armed group, and those of the deadliest conflict; and deaths in fighting between two states, with the share of the first for wars (scripts/century/seen.py). */
   seen?: Seen
   technologies: Technology[]; hazards: Hazard[]; disasters: Disasters; scheduled: Scheduled[]
@@ -294,7 +297,12 @@ export type EventType = (typeof eventTypes)[number]
 /** How each country stood at the end of a year. Kept small: a century holds 177 countries for 75 years. */
 export type Series = {
   pop: Float32Array; gdp: Float32Array; life: Float32Array; child: Float32Array; libdem: Float32Array; civil: Uint8Array; interstate: Uint8Array
-  health: Float32Array; safety: Float32Array; comfort: Float32Array; surroundings: Float32Array; co2: Float32Array; fertility: Float32Array
+  health: Float32Array; safety: Float32Array; comfort: Float32Array; surroundings: Float32Array
+  /** The rule of law and the liberties of its people, women’s first, as V-Dem scores them. Zero in a run that starts in the past. */
+  law: Float32Array; liberty: Float32Array
+  /** The life score, 0 to 1 (score.ts). Every page reads this one. */
+  score: Float32Array
+  co2: Float32Array; fertility: Float32Array
   /** People killed during the year by war, disaster, disease or hunger after a war. */
   killed: Float32Array
   /** Those whom heat and slow epidemics killed during the year, which `killed` leaves out: the texts read it as the dead of wars, hunger and disasters. */
@@ -307,7 +315,7 @@ export type Series = {
  */
 /** `co2` is that of the countries, `ships` that of ships and aircraft between them, and `net` both with land use, less what is taken back from the air. */
 export type World = { year: number; pop: number; gdp: number; warming: number; chill: number; co2: number; ships: number; net: number; slowed: boolean; asked: number; oil: number; ai: number; robots: number; cleanEnergy: number; energy: number; dead: number; livingLow: number; livingHigh: number; under10: number
-  /** The average of the four shares over all people, and the share of people whose country stands below the middle of the scale. */
+  /** The life score of the average person, and the share of people whose country is graded Harsh. */
   living: number; behind: number
   /** The share of people who have lost decent living conditions, those of them in a heat they cannot escape, and the share of people killed over the last ten years. */
   lost: number; inHeat: number; killed10: number

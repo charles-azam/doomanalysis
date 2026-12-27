@@ -35,7 +35,7 @@ function sayingsOf({ run }: { run: Century }): Said[] {
     first((entry) => entry.under10 < 0.02) !== undefined && { kind: 'no poor', line: `almost nobody poor by ${first((entry) => entry.under10 < 0.02)}` },
     poor <= 5 && { kind: 'few poor', line: `${poor} in a hundred still poor in 2100` },
     poor >= 45 && { kind: 'many poor', line: `${poor} in a hundred still poor in 2100` },
-    first((entry) => entry.living >= 0.8) !== undefined && { kind: 'great', line: `a life score of 80 by ${first((entry) => entry.living >= 0.8)}` },
+    first((entry) => entry.living >= 0.65) !== undefined && { kind: 'great', line: `a life score of 65 by ${first((entry) => entry.living >= 0.65)}` },
     end.warming >= 4 && { kind: 'four degrees', line: `${end.warming.toFixed(1)} °C of warming` },
     end.warming >= 3 && { kind: 'three degrees', line: `${end.warming.toFixed(1)} °C of warming` },
     end.warming < 1.8 && end.chill < 0.2 && { kind: 'cool', line: `warming held at ${end.warming.toFixed(1)} °C` },

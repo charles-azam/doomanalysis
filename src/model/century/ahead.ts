@@ -1,8 +1,8 @@
 /** What the 10,000 futures hold for one country, as scripts/century/countries.ts counts it. */
 export const aheadYears = Array.from({ length: 16 }, (_, at) => 2025 + 5 * at)
 export const aheadTracks = ['income', 'life', 'people', 'score'] as const
-/** The four parts of a life score, by the names of the engine: people who reach seventy, who have over $20 a day, who feel safe, and who breathe bearable air. */
-export const lifeParts = ['health', 'comfort', 'safety', 'surroundings'] as const
+/** The parts of a life score, by the names of the engine: people who reach seventy, who have over $20 a day, who feel safe and who breathe bearable air, then the rule of law and the liberties of its people. */
+export const lifeParts = ['health', 'comfort', 'safety', 'surroundings', 'law', 'liberty'] as const
 export type Track = (typeof aheadTracks)[number]
 /** Of ten futures one lies under the first number, and one over the last. Futures whose record has ended by then are left out. */
 export type Range = [low: number, middle: number, high: number]
@@ -16,7 +16,7 @@ export type Ahead = Record<Track, Range[]> & {
   wars: [iso3: string, share: number, low: number, high: number][]
   /** The share of the futures in which each of its divides turns into fighting. */
   divides: Record<string, number>
-  /** Where life gets worse: how far each of its four parts moves by 2100, on average over those futures. */
+  /** Where life gets worse: how far each of its parts moves by 2100, on average over those futures. */
   falls: number[]
 }
 export type AheadFile = { futures: number; /** Futures run under each of the two other assumptions, for the ranges alone. */ others: number; /** How many futures still have a record in each of the years. */ still: number[]; countries: Record<string, Ahead> }

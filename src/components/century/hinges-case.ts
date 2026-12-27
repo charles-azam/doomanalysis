@@ -88,7 +88,7 @@ export function people({ millions, digits = 1 }: { millions: number; digits?: nu
 export const spared = ({ here, there, digits }: { here: number; there: number; digits: number }): number => printed({ millions: there, digits: digits }) - printed({ millions: here, digits: digits })
 
 /** What the score of the page is, said wherever a reader first meets it. */
-export const lifeScore = 'Life score: how the living live, from 0 to 100, the average of health, safety, comfort and surroundings over everyone alive. The dead are not counted.'
+export const lifeScore = 'Life score: how the living live, from 0 to 100, from health, safety, income, air, law and liberties, over everyone alive. The dead are not counted.'
 
 /** An average effect and the range that holds the true one nine times in ten. */
 export type Effect = { mean: number; low: number; high: number }

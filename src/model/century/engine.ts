@@ -1,3 +1,4 @@
+import { scoreOf } from './score.ts'
 import industry from '../../data/century/industry.json' with { type: 'json' }
 import { warmingFrom, warmingIn } from './climate.ts'
 import { crises } from './crises.ts'
@@ -315,7 +316,8 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     return scales[at]
   }
   const make = (): Float32Array => new Float32Array(count * years)
-  const series: Series = { pop: make(), gdp: make(), life: make(), child: make(), libdem: make(), civil: new Uint8Array(count * years), interstate: new Uint8Array(count * years), health: make(), safety: make(), comfort: make(), surroundings: make(), co2: make(), fertility: make(), killed: make(), slow: make() }
+  const rights = setup.rights, unasked = new Set(rights?.unasked), startCountry = setup.start.countries
+  const series: Series = { pop: make(), gdp: make(), life: make(), child: make(), libdem: make(), civil: new Uint8Array(count * years), interstate: new Uint8Array(count * years), health: make(), safety: make(), comfort: make(), surroundings: make(), law: make(), liberty: make(), score: make(), co2: make(), fertility: make(), killed: make(), slow: make() }
   const world: World[] = []
   /** What the stories of the countries count. */
   const counts = Object.fromEntries(measures.map((measure) => [measure, make()])) as Record<Measure, Float32Array>
@@ -601,13 +603,19 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       series.pop[at] = c.pop; series.killed[at] = c.killed - c.slowly; series.slow[at] = c.slowly; series.gdp[at] = c.gdp; series.life[at] = c.life - c.dip; series.child[at] = Math.exp(c.child + c.toll); series.libdem[at] = c.libdem
       series.civil[at] = c.civil; series.interstate[at] = c.interstate; series.co2[at] = c.co2; series.fertility[at] = c.fertility
       series.health[at] = wellbeing.health; series.safety[at] = wellbeing.safety; series.comfort[at] = wellbeing.comfort; series.surroundings[at] = wellbeing.surroundings
+      // Law and liberties follow democracy, by the slope of the last fifty years. What sets a country apart from others as free as it is stays with it.
+      const held = rights?.places[c.iso3], freer = c.libdem - startCountry[c.at].libdem
+      if (rights && held) { series.law[at] = clamp(held.law + rights.moves.law.democracy * freer, 0, 1); series.liberty[at] = clamp(held.liberty + rights.moves.liberty.democracy * freer, 0, 1) }
+      // Where nobody has asked how safe people are, safety is left out. A war weighs on the whole.
+      const parts = [wellbeing.health, unasked.has(c.iso3) ? null : Math.min(1, c.safe) * alive, wellbeing.comfort, wellbeing.surroundings, ...(held ? [series.law[at] * alive, series.liberty[at] * alive] : [])]
+      series.score[at] = Math.min(scoreOf({ parts: parts, calm: c.fear }), alive)
       pop += c.pop; gdp += c.pop * c.gdp; co2 += c.pop * c.co2
       const shares = [wellbeing.health, wellbeing.safety, wellbeing.comfort, wellbeing.surroundings]
       low += c.pop * Math.max(0, 1 - shares.reduce((sum, share) => sum + 1 - share, 0))
       high += c.pop * Math.min(...shares)
-      const mean = shares.reduce((sum, share) => sum + share, 0) / 4
+      const mean = series.score[at]
       average += c.pop * mean
-      if (mean < 0.5) behind += c.pop
+      if (mean < 0.35) behind += c.pop
       poor += c.pop * bell((Math.log(10) - c.mu) / c.spread)
       // People pushed under $10 a day for ten years in a row, against the lowest share before, and people in a heat above 29 °C, new since the start, whose country is too poor to shelter them.
       const poor10 = bell((Math.log(10) - c.mu) / c.spread)
@@ -2185,11 +2193,12 @@ function begin({ entry, at, setup, draws, index }: { entry: StartCountry; at: nu
   const ages = byAge({ entry: entry })
   const pop = ages.reduce((sum, value) => sum + value, 0)
   const { mu, spread } = incomesOf({ entry: entry })
-  // People surveyed during the fighting already say how afraid they are.
+  // People surveyed during the fighting already say how afraid they are. Those asked before it said how safe peace was.
+  const older = setup.rights?.before.includes(entry.iso3) ?? false
   const fear = fearOf({ dead: killedIn(entry) / pop, home: false })
   // Where few can speak freely, what people tell a survey is worth less: under a liberal democracy of 0.2 their word counts for as much of the way, and what homicides say for the rest. Judged.
   const counted = clamp(0.8 - 0.09 * Math.log(Math.max(0.3, entry.homicide ?? 4)), 0.3, 0.92), free = clamp(entry.libdem / 0.2, 0, 1)
-  const safe = entry.feelSafe != null ? free * Math.min(0.95, entry.feelSafe / fear) + (1 - free) * counted : counted
+  const safe = entry.feelSafe != null ? free * Math.min(0.95, entry.feelSafe / (older ? 1 : fear)) + (1 - free) * counted : counted
   const { settle } = setup.rates.health.births
   const steady = settle.middle + 0.25 * (Math.min(entry.fertility, 2.1) - 1.6), settles = clamp(steady + settle.century * draws.normal('settled births', 'world', 0) + settle.country * draws.normal('settled births', at, 0), 0.7, 2.05)
   const x = (entry.life - 70) / 10
@@ -2206,7 +2215,7 @@ function begin({ entry, at, setup, draws, index }: { entry: StartCountry; at: nu
     ages: ages, prime: movable(ages), pop: pop, gdp: entry.gdp, outlook: entry.outlook ?? null, pace: entry.pace ?? entry.outlook ?? 0, lead: null as number | null, lasting: 0, behind: null as number | null, gains: 1, wound: 0, lastStart: -99, lastFall: -99, debtYear: -99, fewest: 1, pushed: [], moved: [] as number[], most: pop * entry.gdp, sold: 0, best: [...(setup.rates.growth.best[entry.iso3] ?? []).map(([year, above]) => ({ year: year, income: Math.log(entry.gdp) + above })), { year: setup.start.year, income: Math.log(entry.gdp) }], level: 0, slow: { growth: entry.outlook == null ? stands(setup.rates.growth.slow) : 0, child: 0, births: stands(health.births.slow), life: 0, carbon: stands(health.carbon.slow) }, surprise: 0, change: change, outgrown: 0, past3: [change, change, change] as [number, number, number],
     libdem: entry.libdem, reference: entry.libdem, civil: entry.civil, interstate: entry.interstate, warYear: entry.lastWar ?? -99, calm: entry.civil > 0 ? 0 : Math.max(1, -5 * Math.log(Math.max(1e-6, entry.quiet))), past: entry.past, sinceCoup: -6 * Math.log(Math.max(1e-6, entry.coupLately)),
     shut: entry.shut ?? 0, noEpr: entry.noEpr ?? 0, fertility: entry.fertility, birthPath: entry.fertility, settle: settles, apart: settles - steady, life: entry.life, child: Math.log(Math.max(1.5, entry.child)), infantGap: entry.infant - Math.log(Math.max(1.5, entry.child)), migration: (entry.migration ?? 0) / 1000, women: entry.women, mothers: entry.mothers, dip: entry.dip?.life ?? 0, toll: entry.dip?.child ?? 0, starved: 0, elders: 0, eased: 0, slowly: 0, bore: 0, buried: 0, bred: entry.fertility,
-    spread: spread, mu: mu, safe: safe, fear: fear, struck: false, surveyed: entry.feelSafe != null, cleanAir: clamp(entry.cleanAir, 0.02, 1), to70Gap: entry.to70 != null ? Math.log(entry.to70 / (1 - entry.to70)) - Math.log(reach70 / (1 - reach70)) : 0,
+    spread: spread, mu: mu, safe: safe, fear: fear, struck: false, surveyed: entry.feelSafe != null && !older, cleanAir: clamp(entry.cleanAir, 0.02, 1), to70Gap: entry.to70 != null ? Math.log(entry.to70 / (1 - entry.to70)) - Math.log(reach70 / (1 - reach70)) : 0,
     heat: setup.goods.temperature[entry.iso3] ?? setup.goods.temperature[entry.borders[0]] ?? 27, co2: Math.max(0.03, entry.co2 ?? 1), clean: clamp(entry.cleanPower ?? 0.3, 0.02, 0.97), energy: entry.energy ?? 6400 * Math.exp(1.35 * (Math.log(entry.gdp) - 9)), plug: setup.start.countries.some(({ electricity }) => electricity) ? (entry.energy ? (entry.electricity ?? 0) / entry.energy : 0) : 1, debt: entry.debt ?? 55,
     fury: furyOf({ sizes: setup.pairs.fallen[String(setup.start.year)][entry.civil === 2 ? 'war' : 'small'].sizes, dead: entry.battle ?? 0 }), home: false, fled: 0, abroad: 0, guests: 0, refuge: 0, came: [0, 0, 0], beyond: [0, 0, 0], closing: Array.from({ length: 20 }, () => 0), natural: 0, arrivals: (entry.migration ?? 0) / 1000,
     recent: [], army: cast?.army ?? null, ruler: null as string | null, blocs: (cast?.blocs ?? []).map((bloc) => ({ ...bloc })),
@@ -2637,5 +2646,5 @@ function endingOf({ world }: { world: World[] }): string {
   if (last.gdp / last.pop < (0.75 * first.gdp) / first.pop) return 'collapse'
   if (last.living < first.living) return 'decline'
   if (last.behind > 0.2) return 'uneven'
-  return last.living > 0.8 ? 'abundance' : 'better'
+  return last.living > 0.65 ? 'abundance' : 'better'
 }

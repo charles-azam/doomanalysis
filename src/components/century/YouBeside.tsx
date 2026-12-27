@@ -36,8 +36,8 @@ export function useYear({ line, first, last, of }: { line: RefObject<HTMLElement
 
 /** The colour of every country in one year. In the year in which the record stops the last colours stay, and after it there are none. */
 export function fillsIn({ run, year, places }: { run: Century; year: number; places: Places }): Record<string, string> {
-  const over = run.stopped !== null && year > run.stopped, row = ((run.stopped === year ? year - 1 : year) - run.from) * run.ids.length, { health, safety, comfort, surroundings } = run.series
-  return Object.fromEntries(run.ids.flatMap((iso3, i) => (places[iso3] ? [[places[iso3].numeric, over ? blank : grades[gradeOf({ share: Math.round(25 * (health[row + i] + safety[row + i] + comfort[row + i] + surroundings[row + i])) / 100 })].color]] : [])))
+  const over = run.stopped !== null && year > run.stopped, row = ((run.stopped === year ? year - 1 : year) - run.from) * run.ids.length, { score } = run.series
+  return Object.fromEntries(run.ids.flatMap((iso3, i) => (places[iso3] ? [[places[iso3].numeric, over ? blank : grades[gradeOf({ share: Math.round(100 * score[row + i]) / 100 })].color]] : [])))
 }
 
 /** What stands beside the line of ages and follows it: the world of that year with the reader's country in the middle, and how the country was doing. On a phone it is a strip over the text. */

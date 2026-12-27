@@ -23,8 +23,8 @@ const spans: Record<Track, [number, number]> = { income: [Math.log(50), Math.log
 const scaled = ({ track, value, start }: { track: Track; value: number; start: number }): number => track === 'life' || track === 'score' ? value : Math.log(track === 'people' ? value / start : value)
 const back = ({ track, scaled: value, start }: { track: Track; scaled: number; start: number }): number => track === 'life' || track === 'score' ? value : Math.exp(value) * (track === 'people' ? start : 1)
 
-/** The life score of every country in every year: the average of its four parts, as a country is graded everywhere on the site. */
-const scoresOf = ({ run }: { run: Century }): Float32Array => run.series.health.map((health, at) => (health + run.series.comfort[at] + run.series.safety[at] + run.series.surroundings[at]) / 4)
+/** The life score of every country in every year, as a country is graded everywhere on the site. */
+const scoresOf = ({ run }: { run: Century }): Float32Array => run.series.score
 
 /** The dangers of one future, each said once: `USA|war:CHN`, `USA|fighting`. What is known to have begun before the futures part is left out. */
 function dangersOf({ run, score }: { run: Century; score: Float32Array }): Set<string> {
