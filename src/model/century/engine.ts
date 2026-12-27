@@ -1158,8 +1158,8 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       for (const entry of c.best) entry.income -= scar + withered
       // A new conflict brings a bad year more often than chance would.
       const bad = near(c.lastStart) && draws.uniform('bad year', c.at, year) < links.badYear ? 0.08 + 0.06 * draws.uniform('bad year size', c.at, year) : 0
-      // A state that owes much falls more often: within three years 13% of those under 90% of output, 20% of those above, 25% above 120% (IMF, 1983 to 2019, research/century/debt.md). Where many owe, one failure brings others (judged).
-      const owes = 0.4 * clamp((c.debt - 75) / 30, 0, 1) + 0.5 * clamp((c.debt - 105) / 30, 0, 1), broke3 = ahead && draws.uniform('debt', c.at, year) < 0.045 * owes * (1 + contagion[response] * 4 * failing)
+      // A state that owes much falls more often: within three years 13% of those under 90% of output, 20% of those above, 25% above 120% (IMF, 1983 to 2019, research/century/debt.md). Where people earn over $25,000 debt adds three tenths as much. Where many owe, one failure brings others (judged).
+      const owes = (0.4 * clamp((c.debt - 75) / 30, 0, 1) + 0.5 * clamp((c.debt - 105) / 30, 0, 1)) * (25_000 < c.gdp ? 0.3 : 1), broke3 = ahead && draws.uniform('debt', c.at, year) < 0.045 * owes * (1 + contagion[response] * 4 * failing)
       const defaulted = broke3 && year - c.debtYear > 5 ? 0.06 + 0.06 * draws.uniform('debt size', c.at, year) : 0
       if (defaulted > 0) { c.debtYear = year; c.debt *= 0.75 }
       // Dear energy and Chinese exports weigh on the industry of Europe (industry.json, judged).

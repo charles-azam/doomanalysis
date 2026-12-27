@@ -1106,7 +1106,7 @@ Until 26 December 2026 a war, a coup or a slump cost a country little after its 
 - **Slumps heal late.** Ten years after a fall of output a country stands as far behind the others as it ever will: <!--=healing.record-->27% on the record, then 21% after twenty years and 24% after thirty<!--/-->. So a tenth of the fitted pull back to its best year counts for the first ten years, and the whole of it after. The futures give <!--=healing.futures-->24%, 26% and 27%<!--/--> (`healing.ts`).
 - **One crisis brings another.** For three years after a conflict a coup is likelier, and after a fall of output both are. This moves crises towards countries already in trouble. It adds none to the total of the world, which stays that of the record, unless crises are assumed to spread.
 - **Catching up stops and starts.** Poor countries gained on rich ones from the 1980s to about 2013, and not before nor since. To 2031 the pull is off and the Fund’s forecasts hold. Then it comes and goes, off for about twenty-five years and on for about thirty-three on average. While it is off, a poor country does not get the growth that published projections add for it.
-- **Debt.** A state that owes much can fail ([debt.md](debt.md)).
+- **Debt.** A state that owes much can fail, and a rich one less easily than a poor one ([debt.md](debt.md)).
 - **Industry in Europe.** Dear energy and Chinese exports take growth from the countries whose factories face China most, until 2045 (`industry.json`). The share exposed is published for Germany, Italy and France, and set at half for the others. What it costs is judged: <!--=industry.cost.mild-->0.1<!--/-->, <!--=industry.cost.severe-->0.4<!--/--> or <!--=industry.cost.extreme-->0.8<!--/--> points a year times that share.
 - **Russia and its neighbours in NATO.** The country files give each pair a chance to fight. For Estonia, Latvia, Lithuania, Poland, Finland and Norway it is raised threefold in 2026, on the warnings of their services, and what is added halves every five years (judged).
 - **Great floods, storms and droughts** come more often as the world warms, by the count of the Intergovernmental Panel on Climate Change for a rain and a drought of one year in ten ([figure SPM.6](https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-6/)). How many they kill falls as countries grow rich.
@@ -1644,7 +1644,7 @@ Every constant in the code that carries meaning, written from the code itself by
 - A fall of output counts anew after 5 years.
 - After 2031, poor countries stop catching up in 3% of the years in which they do, and begin again in 4% of the others.
 - While they do not, a country keeps of what published projections add only as much as it is rich: nothing at a 20th of the income of the frontier.
-- A state that owes over 75% of output fails more often: 4.5% a year times 0.4 of the way from there to 30 points more, and 0.5 of the way from 105% to 30 points more. A failure costs 6% of output, with up to 6% on top, leaves 0.75 of the debt and spares the state for 5 years. Failures of the last 3 years raise the chance of the others by up to 4 times their share of the world’s output.
+- A state that owes over 75% of output fails more often: 4.5% a year times 0.4 of the way from there to 30 points more, and 0.5 of the way from 105% to 30 points more. Where people earn over $25,000 a year the chance is 0.3 of that. A failure costs 6% of output, with up to 6% on top, leaves 0.75 of the debt and spares the state for 5 years. Failures of the last 3 years raise the chance of the others by up to 4 times their share of the world’s output.
 - A fight between Russia and a neighbour in NATO is 2 times likelier than the files make it, on top of them, and that addition halves every 5 years.
 - Lost living conditions are those that last 10 years, and the dead those of 10 years in a row.
 
@@ -1663,10 +1663,24 @@ Every constant in the code that carries meaning, written from the code itself by
 - An escape or a takeover can come from 2 years before remote work. Its chance is spread over the years left, 5 at least.
 - A takeover strikes a democracy scored over 0.5, by the weight (1.1 − score) · √people.
 
+**Lost jobs (`jobs.ts`)**
+
+- AI takes in the end between 60% and 60% plus 35% of office jobs, under the assumption of the site between 75% and 75% plus 20%. Half of them are gone 0.2 years after it could do the work under the assumption, along an S-curve 0.8 years wide, 2 otherwise.
+- Without the assumption, the years to half of the jobs gone: 3 in the middle, 1 to 8 in eight futures of ten.
+- Of those out of work, 8% find other work each year in the middle, 3% to 18% in eight futures of ten, held between 1% and 30%.
+- Output falls by 0.3 of the household income newly lost in the middle, 0.05 to 0.8 in eight futures of ten.
+- Under the assumption jobs go in a country after a 3th of the years it is behind the United States, past the first 2.
+- Jobs outside offices go along an S-curve 2.5 years wide, from the billionth robot on. Nothing goes in a future where AI never learns office work, written as the year 2200.
+- The odds that graduates out of work add to a move of democracy, counted over five years on the record, are divided by 1.6 in the logarithm.
+- An office worker earns 1.5 times what another worker does.
+- States raise on work between 2% of output, at an income of $2,500 and under, and 2% plus 14%, from $45,000 on.
+- The state gives back 65% of lost pay where societies adapt, 45% where they adapt badly, 25% where crises set each other off, and less where it is poor.
+- Work brings 65% of what households live on. The owners of the machines pay 30% of the taxes lost.
+
 **World economy**
 
 - The share of people of working age counts up to 72%.
-- Broken trade or a shortage is named as the cause of a slump from 1.5% of output on.
+- Broken trade, a shortage or lost pay is named as the cause of a slump from 1.5% of output on.
 - Of a country’s usual surprise, 0.45 goes to a shock shared by its region and 0.89 to its own.
 - What echoes into the next year is 15 points at most. Income a person changes by −35% to +30% a year.
 - Debt, in % of output: +1.6 a year, −0.02 for each point above 60, +40 for each 1 (100%) of income lost beyond 1%, between 5 and 260. It only opens and closes stories.
