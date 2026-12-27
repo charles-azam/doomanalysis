@@ -1,0 +1,18 @@
+.ai .years { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem 2rem; margin-top: 1.4rem; }
+.ai figure { margin: 0; }
+.ai figure svg { display: block; width: 100%; height: auto; }
+.ai figcaption { margin-top: 0.5rem; font-size: 1.22rem; }
+.ai figcaption b { margin-right: 0.5rem; font-size: 1.6rem; }
+.ai figcaption small { font-size: 1.04rem; color: #5f5f5a; }
+.ai .note { margin-top: 0.6rem; }
+.ai .dot.kept, .ai .turmoil i.kept { background: #8a8a84; }
+.ai .dot.lost, .ai .turmoil i.lost { background: #9e7fc0; }
+.ai .dot.angry, .ai .turmoil i.angry { background: #3f1d66; }
+.ai .turmoil { display: grid; gap: 1.5rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.ai .turmoil li { display: grid; grid-template-columns: minmax(0, 17rem) repeat(3, minmax(0, 1fr)); gap: 0.4rem 1.6rem; align-items: center; line-height: 1.25; }
+.ai .turmoil small { display: block; font-size: 1rem; color: #5f5f5a; }
+.ai .turmoil .bar { display: flex; align-items: center; gap: 0.6rem; font-variant-numeric: tabular-nums; }
+.ai .turmoil .bar i { flex: none; width: calc((100% - 3.2rem) * var(--share)); min-width: 3px; height: 1.05rem; background: #8a8a84; }
+.ai .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 2.6rem 3rem; }
+.ai .known td { text-align: left; white-space: normal; }
+@media (max-width: 720px) { .ai .turmoil li { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 0.8rem; } .ai .turmoil li > span:first-child { grid-column: 1 / -1; } }

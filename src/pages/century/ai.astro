@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro'
+import '../../styles/plain.css'
+import '../../styles/front-page.css'
+import '../../styles/ai.css'
+import { World } from '../../components/century/pictures/World.tsx'
+import aiFile from '../../data/century/ai.json'
+import jobsFile from '../../data/century/jobs.json'
+import { nationOf, nations } from '../../data/century/nations.ts'
+import { known } from '../../data/century/ai-known.ts'
+import { arms, turmoils, type AiFile, type Arm, type Turmoil } from '../../model/century/ai-file.ts'
+import type { Jobs } from '../../model/century/jobs.ts'
+
+const file = aiFile as unknown as AiFile, jobs = jobsFile as Jobs, middle = file.world.severe, last = file.years.length - 1
+const percent = (share: number): string => (share > 0 && share < 0.01 ? `${(100 * share).toFixed(1)}%` : `${Math.round(100 * share)}%`)
+const people = (millions: number): string => (millions >= 1000 ? `${(millions / 1000).toFixed(1)} billion` : `${Math.round(millions / 10) * 10} million`)
+/** The share of workers out of work, in five steps of one colour. */
+const steps = [{ from: 0.3, name: 'over 30%', color: '#3f1d66' }, { from: 0.2, name: '20 to 30%', color: '#71479f' }, { from: 0.1, name: '10 to 20%', color: '#9e7fc0' }, { from: 0.03, name: '3 to 10%', color: '#c9b8dc' }, { from: -1, name: 'under 3%', color: '#ece7f2' }]
+const colorOf = (share: number): string => steps.find((step) => share >= step.from)!.color
+const maps = file.years.map((year, at) => ({ year: year, colours: Object.fromEntries(nations.map(({ iso3, numeric }) => [numeric, colorOf(file.countries[iso3].out[at])])), out: middle.out[at], share: middle.share[at] }))
+
+const largest = ['USA', 'CHN', 'IND', 'DEU', 'JPN', 'BRA', 'NGA', 'IDN', 'RUS', 'MEX', 'FRA', 'GBR'].map((iso3) => ({ ...nationOf({ iso3: iso3 }), ...file.countries[iso3] })).sort((a, b) => b.out[last] - a.out[last])
+const names: Record<Turmoil, { name: string; says: string }> = {
+  coup: { name: 'Coups', says: 'tried, won or lost' }, fight: { name: 'New conflicts inside a country', says: '25 or more killed in battle in a year' }, fall: { name: 'Democracies and half-democracies that fall', says: 'by 0.12 or more on V-Dem’s scale of 1' },
+  uprising: { name: 'Uprisings that bring freedom', says: 'after protests, in countries that were not free' }, default: { name: 'States that fail to pay their debt', says: '' },
+}
+const said: Record<Arm, string> = { kept: 'every job kept', lost: 'jobs lost', angry: 'jobs lost, and graduates out of work rise up' }
+const turmoil = turmoils.map((kind) => ({ ...names[kind], counts: middle.counts[kind], most: Math.max(...arms.flatMap((arm) => middle.counts[kind][arm])) }))
+const number = (value: number): string => (value < 10 ? value.toFixed(1) : String(Math.round(value)))
+/** Where the lost jobs add most to a danger, among countries of over five million people. */
+const rises = (['coup', 'fight', 'fall'] as const).map((kind) => ({
+  ...names[kind], kind: kind,
+  places: nations.filter(({ iso3 }) => jobs.places[iso3] !== undefined).map((nation) => ({ ...nation, ...file.countries[nation.iso3].by[kind] })).sort((a, b) => b.angry - b.kept - (a.angry - a.kept)).slice(0, 8),
+}))
+const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
+---
+
+<Base title="AI and jobs: the world in 2028, 2031 and 2036" description="If AI can do most people’s work by the end of 2027: who loses their job, what states lose, and where unrest follows, in 10,000 futures." wide>
+  <div class="plain front ai">
+    <h1>If AI takes the jobs</h1>
+    <p class="lead">The site’s assumption: AI can do most people’s work by the end of 2027, and most office jobs of the richest countries are gone a year later. {file.futures.toLocaleString('en-US')} futures, each run with every job kept and with the jobs lost.</p>
+
+    <section>
+      <h2>Out of work because of AI</h2>
+      <p class="grey">Share of workers whose job AI took and who have found no other · the middle of all futures · <a href="https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OCU_NB_A">jobs by occupation, ILO</a></p>
+      <div class="years">
+        {maps.map(({ year, colours, out, share }) => (
+          <figure>
+            <World colours={colours} label={`The world in ${year}: ${people(out[1])} out of work because of AI`} client:visible />
+            <figcaption><b>{year}</b> {people(out[1])}<small> · {percent(share[1])} of all workers</small></figcaption>
+          </figure>
+        ))}
+      </div>
+      <ul class="ends key">{[...steps].reverse().map(({ name, color }) => <li><i style={`background-color:${color}`} /><span>{name}</span></li>)}</ul>
+    </section>
+
+    <section class="two">
+      <div>
+        <h2>Who loses work</h2>
+        <p class="grey">Share of workers out of work because of AI</p>
+        <table class="often">
+          <thead><tr><th></th><th>office jobs</th>{file.years.map((year) => <th>{year}</th>)}</tr></thead>
+          <tbody>{largest.map((row) => <tr><td><a href={row.path}>{row.name}</a></td><td>{percent(row.office)}{row.surveyed === null && '*'}</td>{row.out.map((share) => <td>{percent(share)}</td>)}</tr>)}</tbody>
+        </table>
+        <p class="grey note">* read off its income: no survey since 2015</p>
+      </div>
+      <div>
+        <h2>What states no longer raise</h2>
+        <p class="grey">Taxes on the work that is gone, less what the owners of the machines pay · share of output, each year</p>
+        <table class="often">
+          <thead><tr><th></th>{file.years.map((year) => <th>{year}</th>)}</tr></thead>
+          <tbody>{taxes.map((row) => <tr><td><a href={row.path}>{row.name}</a></td>{row.untaxed.map((share) => <td>{(100 * share).toFixed(1)}%</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>What follows</h2>
+      <p class="grey">In the whole world, from 2028 to the end of each year, on average</p>
+      <ul class="ends key">{arms.map((arm) => <li><i class={`dot ${arm}`} /><span>{said[arm]}</span></li>)}</ul>
+      <ul class="turmoil">
+        {turmoil.map(({ name, says, counts, most }) => (
+          <li>
+            <span>{name}{says && <small>{says}</small>}</span>
+            {file.years.map((year, at) => (
+              <span class="when"><small>{year}</small>
+                {arms.map((arm) => <span class="bar"><i class={arm} style={`--share:${(counts[arm][at] / most).toFixed(4)}`} />{number(counts[arm][at])}</span>)}
+              </span>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="three">
+      {rises.map(({ name, places }) => (
+        <div>
+          <h2>{name}: where it rises most</h2>
+          <p class="grey">Share of futures in which it happens by {file.years[last]}</p>
+          <table class="often">
+            <thead><tr><th></th><th>jobs kept</th><th>lost</th><th>and graduates rise up</th></tr></thead>
+            <tbody>{places.map((place) => <tr><td><a href={place.path}>{place.name}</a></td><td>{percent(place.kept)}</td><td>{percent(place.lost)}</td><td>{percent(place.angry)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      ))}
+    </section>
+
+    <section>
+      <h2>Household income</h2>
+      <p class="grey">What the middle person lives on, in 2021 dollars a day · jobs kept → jobs lost</p>
+      <table class="often">
+        <thead><tr><th></th>{file.years.map((year) => <th>{year}</th>)}</tr></thead>
+        <tbody>{largest.map((row) => <tr><td><a href={row.path}>{row.name}</a></td>{file.years.map((_, at) => <td>${Math.round(row.income.kept[at])} → ${Math.round(row.income.lost[at])}</td>)}</tr>)}</tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Too many graduates</h2>
+      <p class="grey">How much likelier each becomes in five years when graduates out of work rise by {(100 * jobs.graduates.spread).toFixed(0)} points, 1975 to 2020 · the range of all four holds 1, which is no effect: nothing is proven, and each future draws its own strength</p>
+      <table class="often">
+        <thead><tr><th></th><th>times as likely</th><th>95% range</th></tr></thead>
+        <tbody>{Object.values(jobs.graduates.odds).map(({ said, odds, error }) => <tr><td>{said}</td><td>× {Math.exp(odds).toFixed(2)}</td><td>{Math.exp(odds - 1.96 * error).toFixed(2)} to {Math.exp(odds + 1.96 * error).toFixed(2)}</td></tr>)}</tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>What is known today</h2>
+      <p class="grey">AI moves fast: each figure carries its date</p>
+      <table class="often known">
+        <tbody>{known.map(({ what, figure, date, source, url }) => <tr><td>{what}</td><td>{figure}</td><td>{date}</td><td><a href={url}>{source}</a></td></tr>)}</tbody>
+      </table>
+    </section>
+
+    <p><a class="more" href="https://github.com/charles-azam/doomanalysis/blob/main/research/century/ai-work.md">The rules and their tests</a></p>
+  </div>
+</Base>

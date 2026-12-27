@@ -25,7 +25,7 @@ test('jobs, pay and taxes on numbers made up for the test', () => {
   assert.ok(Math.abs(poor.tax - 0.02 * 0.3 * 0.7) < 1e-9)
   const rich = (response: 'mild' | 'extreme'): number => lossOf({ office: 0.5, desks: 0.5, hands: 0, gdp: 60_000, response: response }).household
   assert.ok(rich('mild') < rich('extreme') && rich('extreme') < poor.household, 'a rich state gives more back, most of all where societies adapt')
-  const made: Jobs = { ...jobs, graduates: { ...jobs.graduates, spread: 0.05, middle: 0.05, most: 0.25 }, places: { AAA: { office: 0.5, year: 2024, idle: 0.05 } } }
+  const made: Jobs = { ...jobs, graduates: { ...jobs.graduates, spread: 0.05, middle: 0.05, most: 0.25 }, places: { AAA: { office: 0.5, year: 2024, idle: 0.05, workers: 0.4 } } }
   assert.ok(Math.abs(surplusOf({ jobs: made, iso3: 'AAA', desks: 0.1 }) - 1.9) < 1e-9)
   assert.ok(Math.abs(surplusOf({ jobs: made, iso3: 'AAA', desks: 0.9 }) - 4) < 1e-9, 'it stops at the most on record')
 })

@@ -250,6 +250,8 @@ export type Options = {
   spared?: boolean
   /** When AI takes the work of offices, and whether jobs go with it (jobs.ts). */
   work?: Work
+  /** Graduates out of work stir up nothing: what lost jobs do without them. */
+  calm?: boolean
   /** Looks at every country and at every pair of states before anyone moves, once people have moved, and at the end of the year. For tests. */
   watch?: (moment: { year: number; when: 'before moves' | 'after moves' | 'end'; countries: readonly Readonly<Country>[]; pairs: readonly Readonly<Pair>[] }) => void
 }
@@ -290,7 +292,7 @@ const ableOf = (c: { pop: number; gdp: number; most: number }): number => clamp(
 /** Warheads each country could use, from the military stockpiles of 2026 (Federation of American Scientists, https://fas.org/initiative/status-world-nuclear-forces/). */
 const warheads: Record<string, number> = { RUS: 4400, USA: 3700, CHN: 620, FRA: 290, GBR: 225, IND: 190, PAK: 170, ISR: 90, PRK: 60 }
 
-export function century({ setup, seed, to, removed = new Set(), held, swap, quiet = false, scales: given, watch, response = 'severe', warmer = 0, spared = false, work = 'drawn' }: Options): Century {
+export function century({ setup, seed, to, removed = new Set(), held, swap, quiet = false, scales: given, watch, response = 'severe', warmer = 0, spared = false, work = 'drawn', calm = false }: Options): Century {
   const draws = drawsOf({ seed: seed, swap: swap, held: held, years: [setup.start.year + 1, to] })
   const { rates, people, start, tuned } = setup
   const from = start.year
@@ -446,7 +448,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
   }
   const surplus = Object.fromEntries(unrests.map((name) => { const { odds, error } = jobs?.graduates.odds[name] ?? { odds: 0, error: 0 }; return [name, odds + error * draws.normal('graduates', name, 0)] })) as Record<Unrest, number>
   /** How much likelier graduates out of work make one kind of unrest here. The record counts five years for a move of democracy: its shocks have tails so heavy that a chance goes by the power 1.6 of their size. */
-  const angrier = (c: Country, name: Unrest): number => (jobs && c.surplus > 0 ? Math.exp((surplus[name] * c.surplus) / (name === 'fall' || name === 'rise' ? 1.6 : 1)) : 1)
+  const angrier = (c: Country, name: Unrest): number => (jobs && !calm && c.surplus > 0 ? Math.exp((surplus[name] * c.surplus) / (name === 'fall' || name === 'rise' ? 1.6 : 1)) : 1)
   // The range is the IPCC's "likely" one, two chances in three. Four in five reach a third further.
   const heating = setup.numbers['warming-per-1000-gtco2'] ?? { low: 0.27, value: 0.45, high: 0.63 }
   const sensitivity = Math.max(0.12, heating.value + ((heating.high - heating.low) / 1.935) * draws.normal('number', 'warming-per-1000-gtco2', 0))

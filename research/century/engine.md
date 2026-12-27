@@ -809,6 +809,19 @@ How their answers became these numbers, and what was judged on the way:
 
 **One wrong figure.** <!--=voices.wrong-->Reading 5 quotes a source wrongly. The superforecasters of 2022 gave 4% by 2030, not by 2050. Without this reading, over 900 million people are killed by 2100 in 14.0% of centuries, against 14.0%, and the middle income of 2100 is $76,000, against $77,000.<!--/-->
 
+### When the work goes (`jobs.ts`)
+
+The rules and their tests were written first: [ai-work.md](ai-work.md). In every future, jobs follow once AI can do office work. The page on [AI and jobs](https://doomanalysis.com/century/ai/) starts from an assumption instead: it can by the end of 2027.
+
+- **Jobs gone** = office jobs × the share AI has taken, along an S-curve. Office jobs are managers, professionals, technicians and clerks. <!--=jobs.surveyed-->144<!--/--> of <!--=countries-->177<!--/--> countries have a survey since 2015. For the others the share is read off income. Other jobs wait for robots.
+- **Household income** loses what the jobs paid, less what the state gives back. Output does not lose it: the pay goes to the owners of the machines. So the income of the middle person falls while the average holds.
+- **Output** falls too in the years when pay disappears, because less is bought. By how much is drawn for each future.
+- **The state** loses the taxes on that work. Its debt carries them.
+- **Coups, falls of democracy and new fighting** answer to the income of the middle person.
+- **Graduates out of work** make unrest likelier by the odds of the record, which prove nothing: each margin holds no effect. Each future draws its strength from the margin. How far they can grow stops at the highest share on record.
+
+Judged: how fast jobs go, who finds work again, what states give back, how much less is bought.
+
 ## 11. Growth, health, births, moves, carbon (block 11)
 
 **Growth of income per person** in a country is the sum of:

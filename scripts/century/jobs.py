@@ -31,7 +31,7 @@ def office_shares(*, raw: Path) -> pd.DataFrame:
     table = pd.read_csv(raw / "occupation" / "o.csv.gz", low_memory=False, usecols=["ref_area", "sex", "classif1", "time", "obs_value"])
     table = table[(table["sex"] == "SEX_T") & table["classif1"].isin([*OFFICE, ALL])]
     wide = table.pivot_table(index=["ref_area", "time"], columns="classif1", values="obs_value", aggfunc="mean").dropna()
-    shares = pd.DataFrame(data={"office": wide[OFFICE].sum(axis=1) / wide[ALL]}).reset_index()
+    shares = pd.DataFrame(data={"office": wide[OFFICE].sum(axis=1) / wide[ALL], "workers": 1000 * wide[ALL]}).reset_index()
     shares = shares[shares["time"] >= OLDEST].sort_values(by="time")
     return shares.groupby("ref_area").last()
 
@@ -85,10 +85,16 @@ def main() -> None:
     options = parser.parse_args()
     start = json.loads((options.out.parent / "starts" / "2025.json").read_text())
     income = {str(entry["iso3"]): float(np.log(entry["gdp"])) for entry in start["countries"]}
+    people = {str(entry["iso3"]): 1000 * sum(float(group) for group in entry["ages"]) for entry in start["countries"]}
     shares = office_shares(raw=options.raw)
     known = [iso3 for iso3 in income if iso3 in shares.index]
     line = np.polyfit(x=[income[iso3] for iso3 in known], y=[float(shares.loc[iso3, "office"]) for iso3 in known], deg=1)
     places = {iso3: {"office": round(float(shares.loc[iso3, "office"]), 3), "year": int(shares.loc[iso3, "time"])} if iso3 in shares.index else {"office": round(float(np.clip(np.polyval(p=line, x=level), 0.03, 0.7)), 3), "year": None} for iso3, level in income.items()}
+
+    # People in work for each person alive: where no survey counts them, that of all the surveyed countries together.
+    usual = sum(float(shares.loc[iso3, "workers"]) for iso3 in known) / sum(people[iso3] for iso3 in known)
+    for iso3, place in places.items():
+        place["workers"] = round(float(shares.loc[iso3, "workers"]) / people[iso3] if iso3 in known else usual, 3)
 
     panel = pd.read_csv(options.panel, low_memory=False).set_index(["iso3", "year"]).sort_index()
     measured = bank(raw=options.raw, folder="graduates")

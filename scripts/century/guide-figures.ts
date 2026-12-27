@@ -1,3 +1,4 @@
+import type { Jobs } from '../../src/model/century/jobs.ts'
 import type { Rights } from '../../src/model/century/score.ts'
 import { existsSync, readFileSync } from 'node:fs'
 import { energyGrowth } from '../../src/model/century/energy.ts'
@@ -34,7 +35,7 @@ import { numbersOf, typed, typedNumber } from './typed.ts'
 /** Every number and table that research/century/engine.md shows, by the key of its mark. scripts/century/guide.ts writes them in. */
 
 const read = <T>(name: string): T => JSON.parse(readFileSync(`src/data/century/${name}.json`, 'utf8')) as T
-const rights = read<Rights>('rights')
+const rights = read<Rights>('rights'), jobs = read<Jobs>('jobs')
 const setup = loadSetup({ from: 2025 })
 const { rates, tuned, start } = setup, { countries } = start
 const pairs = setup.pairs, set = pairs.sets['2025'], ends = pairs.ends['2025']
@@ -348,6 +349,7 @@ export const figures: Record<string, () => string | null> = {
 
   countries: () => n(countries.length),
   'panel.rows': () => n(countries.length * (years + 1)),
+  'jobs.surveyed': () => n(jobs.line.surveyed),
   'rights.law': () => String(rights.moves.law.democracy),
   'rights.liberty': () => String(rights.moves.liberty.democracy),
   'rights.decades': () => n(rights.moves.law.decades),

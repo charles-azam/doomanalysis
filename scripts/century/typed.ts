@@ -6,9 +6,9 @@ import { readFileSync } from 'node:fs'
  * `code` holds pieces of the source: `#` stands for a number, `…` for anything on the same line. `{0}` in `does` is the number at the first `#`.
  * So the guide says what the code says, and a piece that is no longer in the source stops the check.
  */
-type Source = 'hosts' | 'engine' | 'cast' | 'incomes' | 'climate' | 'energy' | 'dangers' | 'tune' | 'score'
+type Source = 'hosts' | 'engine' | 'cast' | 'incomes' | 'climate' | 'energy' | 'dangers' | 'tune' | 'score' | 'jobs'
 type Row = { id?: string; told?: true; does: string; code: string[]; in?: Source }
-const sources: Record<Source, string> = { hosts: 'src/model/century/hosts.ts', engine: 'src/model/century/engine.ts', cast: 'src/model/century/cast.ts', incomes: 'src/model/century/incomes.ts', climate: 'src/model/century/climate.ts', score: 'src/model/century/score.ts', energy: 'src/model/century/energy.ts', dangers: 'src/model/century/dangers.ts', tune: 'scripts/century/tune.ts' }
+const sources: Record<Source, string> = { hosts: 'src/model/century/hosts.ts', engine: 'src/model/century/engine.ts', cast: 'src/model/century/cast.ts', incomes: 'src/model/century/incomes.ts', climate: 'src/model/century/climate.ts', score: 'src/model/century/score.ts', energy: 'src/model/century/energy.ts', jobs: 'src/model/century/jobs.ts', dangers: 'src/model/century/dangers.ts', tune: 'scripts/century/tune.ts' }
 
 export const typed: { subject: string; rows: Row[] }[] = [
   { subject: 'The start', rows: [
@@ -69,11 +69,24 @@ export const typed: { subject: string; rows: Row[] }[] = [
     { id: 'escape', does: 'An escape or a takeover can come from {0} years before remote work. Its chance is spread over the years left, {1} at least', code: ['year > remote - #)', 'Math.max(#, 2100 - remote + 2)', "terminal ? # : Math.min(#, (judged.lossOfControl.least ?? #) * Math.pow(draws.uniform('escape size', 0, year), -1 / #))"] },
     { id: 'takeover', does: 'A takeover strikes a democracy scored over {0}, by the weight ({1} − score) · √people', code: ['c.libdem > #), (c) => (# - c.libdem) * Math.sqrt(c.pop)', 'target.libdem = #; target.reference = 0.12'] },
   ] },
+  { subject: 'Lost jobs (`jobs.ts`)', rows: [
+    { id: 'jobsGone', does: 'AI takes in the end between {1:%} and {1:%} plus {3:%} of office jobs, under the assumption of the site between {0:%} and {0:%} plus {2:%}. Half of them are gone {4} years after it could do the work under the assumption, along an S-curve {5} years wide, {6} otherwise', code: ["most: (work === 'assumed' ? # : #) + (work === 'assumed' ? # : #) *", "delay: work === 'assumed' ? # :", "width: work === 'assumed' ? # : #"] },
+    { id: 'jobsDelay', does: 'Without the assumption, the years to half of the jobs gone: {1} in the middle, {0} to {2} in eight futures of ten', code: ["draws.uniform('jobs delay', 0, 0), p10: #, p50: #, p90: # })"] },
+    { id: 'jobsBack', does: 'Of those out of work, {1:%} find other work each year in the middle, {0:%} to {2:%} in eight futures of ten, held between {3:%} and {4:%}', code: ["draws.uniform('jobs back', 0, 0), p10: #, p50: #, p90: # }), #, #)"] },
+    { id: 'jobsSlump', does: 'Output falls by {1} of the household income newly lost in the middle, {0} to {2} in eight futures of ten', code: ["draws.uniform('jobs slump', 0, 0), p10: #, p50: #, p90: # })"] },
+    { id: 'jobsLate', does: 'Under the assumption jobs go in a country after a {1}th of the years it is behind the United States, past the first {0}', code: ['Math.max(0, lagOf(c) - #) / #'] },
+    { id: 'jobsHands', does: 'Jobs outside offices go along an S-curve {0} years wide, from the billionth robot on. Nothing goes in a future where AI never learns office work, written as the year {1:y}', code: ['pace: { ...jobPace, width: # }', 'if (jobs && remote < #)'] },
+    { id: 'jobsAngry', does: 'The odds that graduates out of work add to a move of democracy, counted over five years on the record, are divided by {0} in the logarithm', code: ["(name === 'fall' || name === 'rise' ? # : 1)"] },
+    { id: 'jobsPay', does: 'An office worker earns {0} times what another worker does', code: ['(# * office) / (1.5 * office + 1 - office)'], in: 'jobs' },
+    { id: 'jobsTax', does: 'States raise on work between {0:%} of output, at an income of ${2} and under, and {0:%} plus {1:%}, from ${3} on', code: ['=> # + # * clamp(Math.log(gdp / #) / Math.log(# / 2500), 0, 1)'], in: 'jobs' },
+    { id: 'jobsGiven', does: 'The state gives back {0:%} of lost pay where societies adapt, {1:%} where they adapt badly, {2:%} where crises set each other off, and less where it is poor', code: ['givenBack = { mild: #, severe: #, extreme: # }'], in: 'jobs' },
+    { id: 'jobsFrom', does: 'Work brings {0:%} of what households live on. The owners of the machines pay {1:%} of the taxes lost', code: ['fromWork = #, taxedAgain = #'], in: 'jobs' },
+  ] },
   { subject: 'World economy', rows: [
     { id: 'longRun', does: 'The long-run draw has {0} of the published spread, and comes in over {1} years', code: ["((# * number('growth-long-run-spread', 1.1)) / 100) * draws.normal('long-run growth', 0, 0)", 'Math.min(1, (year - from) / #)', 'Math.min(1, (year - 1 - from) / #)'] },
     { id: 'memory', does: 'The share of people of working age counts up to {1:%}', code: ['best[0].year <= year - #', '(Math.min(c.work, #) - 0.6) * 10'] },
     { id: 'lid', does: 'No country rises above {0} times the middle income of the 25 richest: only sellers of oil and gas have', code: ['Math.log(# * frontier / c.gdp)'] },
-    { id: 'slump', does: 'Broken trade or a shortage is named as the cause of a slump from {3:%} of output on', code: ['if (shared < -#)', 'change < -# && year - c.slumpYear > #', 'prices < -#', 'cut > #'] },
+    { id: 'slump', does: 'Broken trade, a shortage or lost pay is named as the cause of a slump from {3:%} of output on', code: ['if (shared < -#)', 'change < -# && year - c.slumpYear > #', 'prices < -#', 'cut > #', 'unsold > #'] },
     { id: 'shocks', does: 'Of a country’s usual surprise, {0} goes to a shock shared by its region and {1} to its own', code: ["# * draws.normal('region growth', region, year)", "(# * draws.tails('growth', c.at, year, g.tails)"] },
     { does: 'What echoes into the next year is {0:p} points at most. Income a person changes by −{1:%} to +{2:%} a year', code: ['clamp(wobble, -#, 0.15)', 'clamp(whole, -#, #)'] },
     { id: 'tilt', does: 'The country file’s tilt on growth moves it by {0:p} points a year · ln(tilt), after the years of the Fund’s forecast', code: ['Math.log(c.cast?.tilt.growth ?? 1) * #'] },
@@ -83,7 +96,7 @@ export const typed: { subject: string; rows: Row[] }[] = [
     { id: 'floor', does: 'No income falls under ${0}. Under ${1} each fall counts for less', code: ['const poorest = #, thin = #'] },
     { id: 'swing', does: 'A country’s slow part is multiplied by its yearly jump over {0:p} points, between {1} and {2}', code: ['clamp(c.yearly / #, #, #)'] },
     { id: 'middle', does: 'The middle income follows {0} of growth', code: ['c.mu += change * #', 'c.mu -= 0.92 * lost', 'c.mu -= 0.92 * over'] },
-    { id: 'debt', does: 'Debt, in % of output: +{0} a year, −{1} for each point above {2}, +{3} for each 1 (100%) of income lost beyond {4:%}, between {5} and {6}. It only opens and closes stories', code: ['c.debt * (1 - change) + # - # * (c.debt - #) + # * Math.max(0, -change - #), #, #)'] },
+    { id: 'debt', does: 'Debt, in % of output: +{0} a year, −{1} for each point above {2}, +{3} for each 1 (100%) of income lost beyond {4:%}, between {5} and {6}. It only opens and closes stories', code: ['c.debt * (1 - change) + # - # * (c.debt - #) + # * Math.max(0, -change - #) + 100 * c.untaxed, #, #)'] },
     { id: 'shock', does: 'A shock lowers growth by up to {0:p} points', code: ['- # * c.shock - c.warLoss'] },
     { id: 'coupCost', does: 'An attempted coup, won or lost, costs {0:p} points of growth. On the panel a won one costs 2.1 (standard error 0.4) and a failed one 1.7 (0.4)', code: ['- # * Number(c.coupYear === year)'] },
     { id: 'above', does: 'Beyond the fitted rule, each step of e above the frontier costs {0:p} points of growth a year. Over ten years the oil sellers among the record’s richest lost 2.6 to 3.9, the others nothing', code: ['(g.above - #) * Math.max(0, gap)'] },

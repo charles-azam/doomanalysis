@@ -13,7 +13,7 @@ export type Jobs = {
   line: { slope: number; base: number; surveyed: number }
   /** Graduates out of work, as a share of graduates: the spread and the middle of the record, its highest hundredth, and the logarithm of the odds of each kind of unrest that one spread more goes with. */
   graduates: { spread: number; middle: number; most: number; odds: Record<Unrest, { said: string; years: number; events: number; odds: number; error: number }> }
-  places: Record<string, { /** Managers, professionals, technicians and clerks, as a share of all jobs. */ office: number; /** The year of the survey. */ year: number | null; /** Graduates out of work. */ idle: number | null }>
+  places: Record<string, { /** Managers, professionals, technicians and clerks, as a share of all jobs. */ office: number; /** The year of the survey. */ year: number | null; /** Graduates out of work. */ idle: number | null; /** People in work for each person alive. */ workers: number }>
 }
 /**
  * `drawn`: AI learns office work in the year this future draws, and the jobs follow. `assumed`: it has by the end of 2027, the assumption of the site, and the jobs of the richest countries are gone a year later.
