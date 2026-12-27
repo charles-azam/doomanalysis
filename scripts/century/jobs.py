@@ -6,7 +6,7 @@
 
 uv run scripts/century/jobs.py --raw <raw> --panel <panel.csv> --out src/data/century/jobs.json
 
-The raw folder holds occupation/o.csv.gz (ILOSTAT, EMP_TEMP_SEX_OCU_NB_A), tertiary/w.zip and graduates/w.zip (World Bank, SE.TER.ENRR and SL.UEM.ADVN.ZS).
+The raw folder holds occupation/o.csv.gz and modelled/m.csv.gz (ILOSTAT, EMP_TEMP_SEX_OCU_NB_A and EMP_2EMP_SEX_OCU_NB_A), and graduates/w.zip (World Bank, SL.UEM.ADVN.ZS).
 Office jobs are groups 1 to 4 of ISCO-08: managers, professionals, technicians and clerks. The rules are in research/century/ai-work.md.
 """
 
@@ -31,9 +31,17 @@ def office_shares(*, raw: Path) -> pd.DataFrame:
     table = pd.read_csv(raw / "occupation" / "o.csv.gz", low_memory=False, usecols=["ref_area", "sex", "classif1", "time", "obs_value"])
     table = table[(table["sex"] == "SEX_T") & table["classif1"].isin([*OFFICE, ALL])]
     wide = table.pivot_table(index=["ref_area", "time"], columns="classif1", values="obs_value", aggfunc="mean").dropna()
-    shares = pd.DataFrame(data={"office": wide[OFFICE].sum(axis=1) / wide[ALL], "workers": 1000 * wide[ALL]}).reset_index()
+    shares = pd.DataFrame(data={"office": wide[OFFICE].sum(axis=1) / wide[ALL]}).reset_index()
     shares = shares[shares["time"] >= OLDEST].sort_values(by="time")
     return shares.groupby("ref_area").last()
+
+
+def office_modelled(*, raw: Path) -> pd.DataFrame:
+    """The ILO's own estimates, to 2025 at most: what comes after is a projection."""
+    table = pd.read_csv(raw / "modelled" / "m.csv.gz", low_memory=False, usecols=["ref_area", "sex", "classif1", "time", "obs_value"])
+    table = table[(table["sex"] == "SEX_T") & table["classif1"].isin([*OFFICE, ALL]) & table["time"].between(OLDEST, 2025)]
+    wide = table.pivot_table(index=["ref_area", "time"], columns="classif1", values="obs_value", aggfunc="mean").dropna()
+    return pd.DataFrame(data={"office": wide[OFFICE].sum(axis=1) / wide[ALL], "workers": 1000 * wide[ALL]}).reset_index().sort_values(by="time").groupby("ref_area").last()
 
 
 def bank(*, raw: Path, folder: str) -> pd.Series:
@@ -87,14 +95,20 @@ def main() -> None:
     income = {str(entry["iso3"]): float(np.log(entry["gdp"])) for entry in start["countries"]}
     people = {str(entry["iso3"]): 1000 * sum(float(group) for group in entry["ages"]) for entry in start["countries"]}
     shares = office_shares(raw=options.raw)
-    known = [iso3 for iso3 in income if iso3 in shares.index]
-    line = np.polyfit(x=[income[iso3] for iso3 in known], y=[float(shares.loc[iso3, "office"]) for iso3 in known], deg=1)
-    places = {iso3: {"office": round(float(shares.loc[iso3, "office"]), 3), "year": int(shares.loc[iso3, "time"])} if iso3 in shares.index else {"office": round(float(np.clip(np.polyval(p=line, x=level), 0.03, 0.7)), 3), "year": None} for iso3, level in income.items()}
-
-    # People in work for each person alive: where no survey counts them, that of all the surveyed countries together.
-    usual = sum(float(shares.loc[iso3, "workers"]) for iso3 in known) / sum(people[iso3] for iso3 in known)
+    modelled = office_modelled(raw=options.raw)
+    offices: dict[str, dict[str, object]] = {}
+    for iso3 in income:
+        for how, table in (("survey", shares), ("modelled", modelled)):
+            if iso3 in table.index and iso3 not in offices:
+                offices[iso3] = {"office": round(float(table.loc[iso3, "office"]), 3), "year": int(table.loc[iso3, "time"]), "how": how}
+    known = list(offices)
+    line = np.polyfit(x=[income[iso3] for iso3 in known], y=[float(str(offices[iso3]["office"])) for iso3 in known], deg=1)
+    places: dict[str, dict[str, object]] = {iso3: offices.get(iso3, {"office": round(float(np.clip(np.polyval(p=line, x=level), 0.03, 0.7)), 3), "year": None, "how": "income"}) for iso3, level in income.items()}
+    # People in work for each person alive: where nobody counts them, that of all the counted countries together.
+    counted = [iso3 for iso3 in income if iso3 in modelled.index]
+    usual = sum(float(modelled.loc[iso3, "workers"]) for iso3 in counted) / sum(people[iso3] for iso3 in counted)
     for iso3, place in places.items():
-        place["workers"] = round(float(shares.loc[iso3, "workers"]) / people[iso3] if iso3 in known else usual, 3)
+        place["workers"] = round(float(modelled.loc[iso3, "workers"]) / people[iso3] if iso3 in counted else usual, 3)
 
     panel = pd.read_csv(options.panel, low_memory=False).set_index(["iso3", "year"]).sort_index()
     measured = bank(raw=options.raw, folder="graduates")
@@ -112,9 +126,10 @@ def main() -> None:
     result = {
         "sources": [
             {"title": "Employment by sex and occupation (EMP_TEMP_SEX_OCU_NB_A)", "publisher": "ILOSTAT, International Labour Organization", "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OCU_NB_A", "licence": "CC BY 4.0", "read": "2026-12-27"},
+            {"title": "Employment by sex and occupation, ILO modelled estimates (EMP_2EMP_SEX_OCU_NB_A)", "publisher": "ILOSTAT, International Labour Organization", "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_OCU_NB_A", "licence": "CC BY 4.0", "read": "2026-12-27"},
             {"title": "Unemployment with advanced education (SL.UEM.ADVN.ZS)", "publisher": "World Bank", "url": "https://data.worldbank.org/indicator/SL.UEM.ADVN.ZS", "licence": "CC BY 4.0", "read": "2026-12-27"},
         ],
-        "line": {"slope": round(float(line[0]), 4), "base": round(float(line[1]), 4), "surveyed": len(known)},
+        "line": {"slope": round(float(line[0]), 4), "base": round(float(line[1]), 4), "surveyed": sum(place["how"] == "survey" for place in places.values()), "modelled": sum(place["how"] == "modelled" for place in places.values())},
         "graduates": {"spread": round(float(seen.std()) / 100, 4), "middle": round(float(seen.median()) / 100, 4), "most": round(float(seen.quantile(q=0.99)) / 100, 4), "odds": {name: {"said": said, **odds(rows=rows, outcome=name)} for name, said in OUTCOMES.items()}},
         "places": places,
     }

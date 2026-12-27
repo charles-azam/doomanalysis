@@ -9,11 +9,11 @@ export type Unrest = 'coup' | 'fighting' | 'fall' | 'rise'
 export const unrests: readonly Unrest[] = ['coup', 'fighting', 'fall', 'rise']
 export type Jobs = {
   sources: { title: string; publisher: string; url: string; licence: string; read: string }[]
-  /** The share of office jobs by the logarithm of income, for countries with no survey since 2015. */
-  line: { slope: number; base: number; surveyed: number }
+  /** The share of office jobs by the logarithm of income, for countries with neither a survey since 2015 nor an estimate of the ILO, and how many have each. */
+  line: { slope: number; base: number; surveyed: number; modelled: number }
   /** Graduates out of work, as a share of graduates: the spread and the middle of the record, its highest hundredth, and the logarithm of the odds of each kind of unrest that one spread more goes with. */
   graduates: { spread: number; middle: number; most: number; odds: Record<Unrest, { said: string; years: number; events: number; odds: number; error: number }> }
-  places: Record<string, { /** Managers, professionals, technicians and clerks, as a share of all jobs. */ office: number; /** The year of the survey. */ year: number | null; /** Graduates out of work. */ idle: number | null; /** People in work for each person alive. */ workers: number }>
+  places: Record<string, { /** Managers, professionals, technicians and clerks, as a share of all jobs. */ office: number; /** The year it is of, and where it comes from. */ year: number | null; how: 'survey' | 'modelled' | 'income'; /** Graduates out of work. */ idle: number | null; /** People in work for each person alive. */ workers: number }>
 }
 /**
  * `drawn`: AI learns office work in the year this future draws, and the jobs follow. `assumed`: it has by the end of 2027, the assumption of the site, and the jobs of the richest countries are gone a year later.

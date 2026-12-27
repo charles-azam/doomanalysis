@@ -60,9 +60,9 @@ const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
         <p class="grey">Share of workers out of work because of AI</p>
         <table class="often">
           <thead><tr><th></th><th>office jobs</th>{file.years.map((year) => <th>{year}</th>)}</tr></thead>
-          <tbody>{largest.map((row) => <tr><td><a href={row.path}>{row.name}</a></td><td>{percent(row.office)}{row.surveyed === null && '*'}</td>{row.out.map((share) => <td>{percent(share)}</td>)}</tr>)}</tbody>
+          <tbody>{largest.map((row) => <tr><td><a href={row.path}>{row.name}</a></td><td>{percent(row.office)}{row.how !== 'survey' && '*'}</td>{row.out.map((share) => <td>{percent(share)}</td>)}</tr>)}</tbody>
         </table>
-        <p class="grey note">* read off its income: no survey since 2015</p>
+        <p class="grey note">* the ILO’s estimate: no survey since 2015</p>
       </div>
       <div>
         <h2>What states no longer raise</h2>

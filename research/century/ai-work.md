@@ -18,7 +18,7 @@ Written on 27 December 2026. Until then the engine dated the year in which machi
 | Unemployment in the United States | 4.0% | November 2026 | Bureau of Labor Statistics, to be read at the source |
 | Share of jobs that are office jobs (managers, professionals, technicians, clerks: groups 1 to 4 of ISCO-08) | United States 61%, Germany 60%, Brazil 34%, India 14%, Nigeria 9% | 2024 or 2025 | [ILOSTAT](https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OCU_NB_A) |
 
-144 of the 177 countries have a survey since 2015. For the others the share is read off income, and the page says so.
+144 of the 177 countries have a survey since 2015. 27 others have an [estimate of the ILO](https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_OCU_NB_A), China and Japan among them. Where both exist, half of them are within 0.2 points of one another. For the last 6 the share is read off income. A first draft read China’s share off its income too and got 37%; the ILO says 18%.
 
 ## The rules
 

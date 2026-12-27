@@ -813,7 +813,7 @@ How their answers became these numbers, and what was judged on the way:
 
 The rules and their tests were written first: [ai-work.md](ai-work.md). In every future, jobs follow once AI can do office work. The page on [AI and jobs](https://doomanalysis.com/century/ai/) starts from an assumption instead: it can by the end of 2027.
 
-- **Jobs gone** = office jobs × the share AI has taken, along an S-curve. Office jobs are managers, professionals, technicians and clerks. <!--=jobs.surveyed-->144<!--/--> of <!--=countries-->177<!--/--> countries have a survey since 2015. For the others the share is read off income. Other jobs wait for robots.
+- **Jobs gone** = office jobs × the share AI has taken, along an S-curve. Office jobs are managers, professionals, technicians and clerks. <!--=jobs.surveyed-->144<!--/--> of <!--=countries-->177<!--/--> countries have a survey since 2015, <!--=jobs.modelled-->27<!--/--> others an estimate of the ILO. For the rest the share is read off income. Other jobs wait for robots.
 - **Household income** loses what the jobs paid, less what the state gives back. Output does not lose it: the pay goes to the owners of the machines. So the income of the middle person falls while the average holds.
 - **Output** falls too in the years when pay disappears, because less is bought. By how much is drawn for each future.
 - **The state** loses the taxes on that work. Its debt carries them.

@@ -63,7 +63,7 @@ if (!isMainThread) {
     if (response === 'severe') for (const [i, { iso3 }] of setup.start.countries.entries()) {
       const middle = (rows: (entry: One) => number[][]): number[] => years.map((_, at) => spread(all.flatMap((entry) => (rows(entry)[at] ? [rows(entry)[at][i]] : [])))[1])
       countries[iso3] = {
-        office: setup.jobs!.places[iso3].office, surveyed: setup.jobs!.places[iso3].year, out: middle((entry) => entry.places.out), untaxed: middle((entry) => entry.places.untaxed),
+        office: setup.jobs!.places[iso3].office, how: setup.jobs!.places[iso3].how, out: middle((entry) => entry.places.out), untaxed: middle((entry) => entry.places.untaxed),
         income: { kept: middle((entry) => entry.places.income.kept), lost: middle((entry) => entry.places.income.lost) },
         by: Object.fromEntries(turmoils.map((kind) => [kind, Object.fromEntries(arms.map((arm) => [arm, near(mean(all.map((entry) => Number(entry.seen[arm].has(`${iso3}|${kind}`)))))]))])) as AiCountry['by'],
       }

@@ -1,4 +1,5 @@
 import type { Response } from './engine.ts'
+import type { Jobs } from './jobs.ts'
 
 /** What scripts/century/ai.ts counts: the same futures three times. Everyone keeps their job, AI takes the jobs under the assumption of the site (jobs.ts), and it takes them while graduates out of work stir up unrest as the record leaves open. */
 export const arms = ['kept', 'lost', 'angry'] as const
@@ -9,8 +10,8 @@ export const turmoils: readonly Turmoil[] = ['coup', 'fight', 'fall', 'uprising'
 /** The middle, and the ends of eight futures in ten. */
 export type Spread = [low: number, middle: number, high: number]
 export type AiCountry = {
-  /** The share of office jobs, and the year of its survey: none where it is read off income. */
-  office: number; surveyed: number | null
+  /** The share of office jobs, and where it comes from. */
+  office: number; how: Jobs['places'][string]['how']
   /** By year: the share of workers whose job AI took and who have found no other, the taxes the state no longer raises as a share of output, and the middle income in dollars a day. The middle of all futures. */
   out: number[]; untaxed: number[]; income: { kept: number[]; lost: number[] }
   /** The share of futures in which each comes by the last year. */

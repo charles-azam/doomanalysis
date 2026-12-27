@@ -350,6 +350,7 @@ export const figures: Record<string, () => string | null> = {
   countries: () => n(countries.length),
   'panel.rows': () => n(countries.length * (years + 1)),
   'jobs.surveyed': () => n(jobs.line.surveyed),
+  'jobs.modelled': () => n(jobs.line.modelled),
   'rights.law': () => String(rights.moves.law.democracy),
   'rights.liberty': () => String(rights.moves.liberty.democracy),
   'rights.decades': () => n(rights.moves.law.decades),
