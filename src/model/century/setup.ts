@@ -1,3 +1,4 @@
+import type { Jobs } from './jobs.ts'
 import type { Rights } from './score.ts'
 import type { Condition, Measure, Move, Rules } from './dossier.ts'
 import type { Answers, Power } from './energy.ts'
@@ -253,6 +254,8 @@ export type Setup = {
   casts: Record<string, Cast>
   /** Law and liberties today. A start in the past has none: its life score counts the other four parts. */
   rights?: Rights
+  /** The jobs of offices, and what graduates out of work go with. */
+  jobs?: Jobs
   /** What UCDP has counted in 2026 so far, provisional: deaths in fighting between a government and an armed group, and those of the deadliest conflict; and deaths in fighting between two states, with the share of the first for wars (scripts/century/seen.py). */
   seen?: Seen
   technologies: Technology[]; hazards: Hazard[]; disasters: Disasters; scheduled: Scheduled[]
