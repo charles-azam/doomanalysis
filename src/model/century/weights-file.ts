@@ -4,7 +4,7 @@ const climate = /^(warming|damage|energy|harvest|ai-power)/
 /** The groups that the chances of a century are sorted into: every process the engine draws from belongs to exactly one, or to `idle`. */
 export const groups: { id: string; name: string; takes: (process: string, place: string | number) => boolean }[] = [
   { id: 'escape', name: 'Whether an AI escapes control', takes: (process) => process.startsWith('escape') },
-  { id: 'ai', name: 'How fast AI and robots come', takes: (process) => /^(ai |robot )/.test(process) },
+  { id: 'ai', name: 'How fast AI and robots come and take jobs', takes: (process) => /^(ai |robot |jobs )/.test(process) || process === 'graduates' },
   { id: 'misuse', name: 'Whether someone takes power with AI', takes: (process) => process.startsWith('misuse') },
   { id: 'reading', name: 'Who is right about AI and the bomb', takes: (process) => process === 'reading' },
   { id: 'record', name: 'Which past sets the rates', takes: (process) => process === 'fitted again' },

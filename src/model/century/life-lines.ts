@@ -330,6 +330,16 @@ export const risesFree: Line[] = [
   [18, 130, 'You were asked by an office what you thought of the office.', 'calm'],
   [18, 130, 'You rang to complain, and were asked whether you would like it written in the book.', 'calm'], [18, 130, 'The mayor was seen in the queue at the post office.', 'calm'], [18, 130, 'A law was taken back because people had written in, and you had been one of them.'], [18, 130, 'You sat in at the council, on a hard bench, and were nodded to.'],
   [18, 130, 'There were two newspapers at the barber’s again, and they did not agree.'],
+  [18, 130, 'The man who used to listen at the next table came over and introduced himself.'],
+  [18, 130, 'You said the name of the street as it had been before, and nobody corrected you.'],
+  [18, 130, 'The window at the office had a chair in front of it now, and you were asked to sit down.'],
+  [18, 130, 'You read a list of what the town had spent, and there was a bridge on it that did not exist.'],
+  [18, 130, 'Somebody had written on the wall by the well, and nobody painted over it.'],
+  [18, 130, 'You found your cousin’s poem in a real book, with his real name.'],
+  [18, 130, 'A soldier asked to see your papers, and said please.'],
+  [18, 130, 'The radio had two people on it who did not agree, and neither of them was gone the next week.'],
+  [18, 130, 'You gave your opinion in the queue for bread, and got another one back.'],
+  [18, 130, 'The new schoolbooks were late, because somebody was checking whether they were true.'],
   [12, 17, 'You were {age}, and wrote to a minister for homework. She answered.'], [6, 11, 'You were {age}, and your class was shown round a court, where a judge let you sit in the chair.'], [12, 17, 'You were {age}, and were allowed to say in class that the book was wrong.'],
 ]
 export const risesHalf: Line[] = [
