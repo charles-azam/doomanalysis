@@ -20,8 +20,8 @@ const colorOf = (share: number): string => steps.find((step) => share >= step.fr
 const maps = file.years.map((year, at) => ({ year: year, colours: Object.fromEntries(nations.map(({ iso3, numeric }) => [numeric, colorOf(file.countries[iso3].out[at])])), out: middle.out[at], share: middle.share[at] }))
 
 const largest = ['USA', 'CHN', 'IND', 'DEU', 'JPN', 'BRA', 'NGA', 'IDN', 'RUS', 'MEX', 'FRA', 'GBR'].map((iso3) => ({ ...nationOf({ iso3: iso3 }), ...file.countries[iso3] })).sort((a, b) => b.out[last] - a.out[last])
-const names: Record<Turmoil, { name: string; says: string }> = {
-  coup: { name: 'Coups', says: 'tried, won or lost' }, fight: { name: 'New conflicts inside a country', says: '25 or more killed in battle in a year' }, fall: { name: 'Democracies and half-democracies that fall', says: 'by 0.12 or more on V-Dem’s scale of 1' },
+const names: Record<Turmoil, { name: string; rise?: string; says: string }> = {
+  coup: { name: 'Coups', rise: 'Where coups rise most', says: 'tried, won or lost' }, fight: { name: 'New conflicts inside a country', rise: 'Where new conflicts rise most', says: '25 or more killed in battle in a year' }, fall: { name: 'Democracies and half-democracies that fall', rise: 'Where falls of democracy rise most', says: 'by 0.12 or more on V-Dem’s scale of 1' },
   uprising: { name: 'Uprisings that bring freedom', says: 'after protests, in countries that were not free' }, default: { name: 'States that fail to pay their debt', says: '' },
 }
 const said: Record<Arm, string> = { kept: 'every job kept', lost: 'jobs lost', angry: 'jobs lost, and graduates out of work rise up: not proven' }
@@ -46,12 +46,12 @@ const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
       <div class="years">
         {maps.map(({ year, colours, out, share }) => (
           <figure>
-            <World colours={colours} label={`The world in ${year}: ${people(out[1])} out of work because of AI`} client:visible />
+            <World colours={colours} label={`The world in ${year}: ${people(out[1])} out of work because of AI`} client:load />
             <figcaption><b>{year}</b> {people(out[1])}<small> · {percent(share[1])} of all workers</small></figcaption>
           </figure>
         ))}
       </div>
-      <ul class="ends key">{[...steps].reverse().map(({ name, color }) => <li><i style={`background-color:${color}`} /><span>{name}</span></li>)}</ul>
+      <ul class="shades">{[...steps].reverse().map(({ name, color }) => <li><i style={`background-color:${color}`} /><span>{name}</span></li>)}</ul>
     </section>
 
     <section class="two">
@@ -77,7 +77,7 @@ const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
     <section>
       <h2>What follows</h2>
       <p class="grey">In the whole world, from 2028 to the end of each year, on average · the odds come from 1975 to 2020, which hold almost no loss of work of this size</p>
-      <ul class="ends key">{arms.map((arm) => <li><i class={`dot ${arm}`} /><span>{said[arm]}</span></li>)}</ul>
+      <ul class="shades">{arms.map((arm) => <li><i class={`dot ${arm}`} /><span>{said[arm]}</span></li>)}</ul>
       <ul class="turmoil">
         {turmoil.map(({ name, says, counts, most }) => (
           <li>
@@ -93,12 +93,12 @@ const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
     </section>
 
     <section class="three">
-      {rises.map(({ name, places }) => (
+      {rises.map(({ rise, places }) => (
         <div>
-          <h2>{name}: where it rises most</h2>
-          <p class="grey">Share of futures in which it happens by {file.years[last]}</p>
+          <h2>{rise}</h2>
+          <p class="grey">Share of futures in which it happens by {file.years[last]} · countries where the third case adds most</p>
           <table class="often">
-            <thead><tr><th></th><th>jobs kept</th><th>lost</th><th>and graduates rise up</th></tr></thead>
+            <thead><tr><th></th><th>kept</th><th>lost</th><th>+ graduates</th></tr></thead>
             <tbody>{places.map((place) => <tr><td><a href={place.path}>{place.name}</a></td><td>{percent(place.kept)}</td><td>{percent(place.lost)}</td><td>{percent(place.angry)}</td></tr>)}</tbody>
           </table>
         </div>
