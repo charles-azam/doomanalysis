@@ -1367,7 +1367,7 @@ Events that change nothing after them (elections, stories, dates, the marks of w
 | What the differences between futures in 2100 rest on most | Over all futures (1,000) | Among those that reach 2100 |
 |---|---|---|
 | Life score | wars between states and the bomb 43%; whether an AI escapes control 29%; who is right about AI and the bomb 17% | wars between states and the bomb 33%; votes, coups and democracy 24%; growth of the world 19% |
-| Income per person | growth of the world 57%; how fast AI and robots come 18%; who is right about AI and the bomb 10% | growth of the world 68%; how fast AI and robots come 18%; who is right about AI and the bomb 8% |
+| Income per person | growth of the world 57%; how fast AI and robots come and take jobs 18%; who is right about AI and the bomb 10% | growth of the world 68%; how fast AI and robots come and take jobs 19%; who is right about AI and the bomb 8% |
 | People | wars between states and the bomb 39%; whether an AI escapes control 38%; who is right about AI and the bomb 20% | wars between states and the bomb 51%; health, births and migration 38%; who is right about AI and the bomb 11% |
 | Warming | climate and energy 47%; wars between states and the bomb 45%; who is right about AI and the bomb 17% | climate and energy 53%; wars between states and the bomb 32%; who is right about AI and the bomb 13% |
 
