@@ -43,6 +43,6 @@ Written on 27 December 2026. Until then the engine dated the year in which machi
 
 ## What the tests say
 
-Run on 28 December 2026 (`tests/century-jobs.test.ts`). Tests 23 to 28 pass. Test 29 is read on the full run.
+Run on 28 December 2026 (`tests/century-jobs.test.ts`). All seven pass. Test 29 is read on the 10,000 futures of the site (`levels.json`): level 3 or worse goes from 32.3 to 34.0% where societies adapt, from 50.3 to 53.4% where they adapt badly and from 67.3 to 70.7% where crises set each other off. The debt rule corrected on the same day is in these figures too.
 
 **Test 28 passes for a poor reason.** With a loss of work of the size of 1929 to 1933, 12.5% of the rich democracies fall by 0.12 or more within ten years. With every job kept, 12.2% do. The limit was 5 to 50%, and what meets it is the usual rate, not the lost work. The odds come from 1975 to 2020, which hold few such losses in rich countries: in Greece and Spain [over a quarter of workers were unemployed in 2013](https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=GR-ES). With graduates out of work who stir up unrest, 19.8% fall. What mass unemployment does to a rich democracy is not known here, and the page says so.
