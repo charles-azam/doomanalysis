@@ -380,6 +380,8 @@ export const takeoverAway: Line[] = [
   ...more.takeoverAway,
   [12, 130, 'The word coup was looked up often that week, and then could not be found.'], [18, 130, 'Your own government announced that it could not happen at home, in a statement that read unusually well.', 'calm'], [18, 130, 'You looked at your telephone for a while, and put it in a drawer, and took it out again.', 'able'], [12, 130, 'You asked how many soldiers it had taken, and the answer was none.'],
   [18, 130, 'You read that nobody had been hurt, and read it again for what it did not say.'], [18, 130, 'You watched the new government speak. It did not cough once.'], [18, 130, 'Its embassy kept the flag, the gate and the opening hours, and the letters from it were better written.'], [18, 130, 'A friend rang to ask whether your government was still there. You looked out of the window.', 'calm'],
+  [18, 130, 'You looked for a picture of somebody in charge there, and found a very good emblem.'], [12, 130, 'You listened for shooting on the news from there, and heard a fountain.'], [18, 130, 'Nobody you asked could say what one ought to call such a government.'], [18, 130, 'You expected it to be undone by the weekend, and then by the weekend after.'],
+  [12, 130, 'You saw their parliament on the news, with the lights on and nobody in it.'], [18, 130, 'You tried to be angry at somebody for it, and there was nobody in the photograph.'], [18, 130, 'You knew somebody from there, who went on writing to the town hall at home, and was answered each time.'], [12, 130, 'You found the country on the map, and it had the same colour as the week before.'],
 ]
 export const poll: Line[] = only('calm', [
   ...more.poll,
