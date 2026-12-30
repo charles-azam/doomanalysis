@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import type { Book } from './book.ts'
 import { century } from './engine.ts'
+import { idleOf, type Idle } from './idle.ts'
 import { loadSetup, loadWords } from './load.ts'
 import type { Century, Setup } from './setup.ts'
 import { tell, type BookData } from './telling.ts'
@@ -14,8 +15,8 @@ export function writtenBooks(): Book[] {
 }
 let known: { setup: Setup; words: Words } | null = null
 /** Plays the future a book tells, from the committed data, and joins the two. */
-export function published({ seed }: { seed: number }): { data: BookData; run: Century } {
+export function published({ seed }: { seed: number }): { data: BookData; run: Century; idle: Idle[] } {
   known ??= { setup: loadSetup({ from: 2025 }), words: loadWords() }
-  const run = century({ setup: known.setup, seed: seed, to: 2100 })
-  return { data: tell({ century: run, words: known.words, book: writtenBooks().find((book) => book.seed === seed) }), run: run }
+  const { idle, watch } = idleOf({ setup: known.setup }), run = century({ setup: known.setup, seed: seed, to: 2100, watch: watch })
+  return { data: tell({ century: run, words: known.words, book: writtenBooks().find((book) => book.seed === seed) }), run: run, idle: idle }
 }
