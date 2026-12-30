@@ -46,8 +46,8 @@ const fine = ({ grades: counts }: typeof severe): string => number(counts[0] + c
 /** The catastrophes come about as often under the three assumptions. */
 const often = [mild, severe, extreme].map((row) => Math.round((100 * catastrophesOf({ row: row })) / life.futures)), oftenSaid = Math.min(...often) === Math.max(...often) ? `${often[0]}%` : `${Math.min(...often)} to ${Math.max(...often)}%`
 const causesSaid = killers.map((cause) => ({ name: causeNames[cause], share: severe.causes[cause] / life.futures })).sort((a, b) => b.share - a.share)
-/** The same futures with the year of AI drawn from the forecasters, all other rules alike. */
-const dated = [{ name: 'By the end of 2027', row: severe }, { name: 'When forecasters expect it', row: life.later }].map(({ name, row }) => ({ name: name, share: catastrophesOf({ row: row }) / life.futures })), most = Math.max(...dated.map(({ share }) => share))
+/** The same futures with the year of AI drawn from Claude's readings and the panels of forecasters, all other rules alike. */
+const dated = [{ name: 'By the end of 2027', row: severe }, { name: 'At the forecast dates', row: life.later }].map(({ name, row }) => ({ name: name, share: catastrophesOf({ row: row }) / life.futures })), most = Math.max(...dated.map(({ share }) => share))
 /** The wars of states that come most often, and that of Russia with NATO wherever it stands. */
 const wars = middle.wars.filter(([pair]) => !(pair.includes('RUS') && pair.split('-').some((iso3) => europeInNato.includes(iso3)))).filter(([pair], at) => at < 11 || pair === 'NATO-RUS').map(([pair, near, soon, late]) => ({ name: pair === 'NATO-RUS' ? 'Russia and a European member of NATO' : pair.split('-').map((iso3) => nationOf({ iso3: iso3 }).name).join(' and '), near: near, soon: soon, late: late }))
 /** The chart of when the catastrophes have come: the years across, the share of futures up. */
@@ -106,7 +106,7 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
             {causesSaid.map((cause) => <li><span>{cause.name}</span><span class="bar"><i style={`--share:${(cause.share / causesSaid[0].share).toFixed(4)}`} />{(100 * cause.share).toFixed(1)}%</span></li>)}
           </ul>
           <h3>If AI can do most office work</h3>
-          <p class="grey">Share of {number(life.futures)} futures each · all other rules alike</p>
+          <p class="grey">A catastrophe, share of {number(life.futures)} futures each · all other rules alike · the forecasts are half forecasters’, half Claude’s</p>
           <ul class="bars" style={`--color:${blank}`}>
             {dated.map(({ name, share }) => <li><span>{name}</span><span class="bar"><i style={`--share:${(share / most).toFixed(4)}`} />{percent(share)}</span></li>)}
           </ul>
