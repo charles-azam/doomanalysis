@@ -809,6 +809,10 @@ How their answers became these numbers, and what was judged on the way:
 
 **One wrong figure.** <!--=voices.wrong-->Reading 5 quotes a source wrongly. The superforecasters of 2022 gave 4% by 2030, not by 2050. Without this reading, over 900 million people are killed by 2100 in 14.0% of centuries, against 14.0%, and the middle income of 2100 is $75,000, against $77,000.<!--/-->
 
+### If AGI has come (`agi.ts`)
+
+A run with `work: 'agi'` assumes that AI can do most work done at a computer by the end of 2027 and draws how fast it spreads. Trials, building, robots, medicine, pay, man-made epidemics and the danger of losing control then have rules of their own, with tests: [agi.md](agi.md). The results of the site draw the date.
+
 ### When the work goes (`jobs.ts`)
 
 The rules and their tests were written first: [ai-work.md](ai-work.md). In every future, jobs follow once AI can do office work. The page on [AI and jobs](https://doomanalysis.com/century/ai/) starts from an assumption instead: it can by the end of 2027.
@@ -1662,6 +1666,18 @@ Every constant in the code that carries meaning, written from the code itself by
 - What a technology adds to life expectancy counts for 0.4 + 0.3 · ln(income / $8,100), 0.2 at least, 1 at most.
 - An escape or a takeover can come from 2 years before remote work. Its chance is spread over the years left, 5 at least.
 - A takeover strikes a democracy scored over 0.5, by the weight (1.1 − score) · √people.
+
+**If AGI has come (`agi.ts`)**
+
+- AI has taken half of the office work it will ever take 3 to 20 years after the arrival in eight futures of ten, 7 in the middle, and never in less than 1 or more than 60. The width of the curve is that time over 3.
+- Growth peaks 8 years after it begins at the earliest.
+- Trials and building go 1.05 to 2.5 times faster in eight futures of ten, 1.4 in the middle.
+- Medicine nobody can name adds 0 to 0.15 years of life a year in eight futures of ten, 0.04 in the middle.
+- Those who find other work never get back 10% to 60% of their pay in eight futures of ten, 25% in the middle, and 90% at most.
+- The dangers of AI fall by a factor e every 25 years.
+- Of what the record says of graduates out of work, 0, 0.5 and 1 hold under the three assumptions.
+- AI adds 0.1%, 0.65% and 1.2% a year to the chance of a man-made epidemic of 100,000 deaths under the three assumptions. The step to ten million deaths follows the power −0.6.
+- Robots add 0.5 of its pace to building once they are many, and medicine nobody can name begins 5 years after the arrival.
 
 **Lost jobs (`jobs.ts`)**
 

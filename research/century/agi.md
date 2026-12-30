@@ -36,6 +36,11 @@ Anthropic makes Claude, which wrote these rules.
 8. **Danger.** Each voice’s chances for the century, if progress is that fast, that AI escapes control and that somebody takes a country with it. **New:** they weigh most on the first decades, when the systems are new and rules are missing: the yearly chance falls by a factor e every 25 years (judged). The chance for the century stays the voice’s own.
 9. **Unrest.** Graduates out of work go with more coups, fighting and falls of democracy on record, and no margin excludes nothing at all. Where societies adapt they stir up nothing; where they adapt badly half of the drawn effect holds; where crises set each other off, all of it (judged).
 
+**Added on the same day, after a trial of 48 futures.** The trial showed two things that no rule had said: households got back their whole share of the growth once their members had found other work, and AI had no part in man-made epidemics. No limit below was moved.
+
+10. **Pay that does not come back.** Those who lose their job to AI and find another earn less than they did, beside what the economy has grown: 10% less in the lowest tenth, 25% in the middle, 60% in the highest (judged). In the United States from 1980 to 2003, men who lost a steady job in a mass layoff lost 11% of their earnings over the next 25 years, and 20% where unemployment stood at 8% or more ([Davis and von Wachter 2011](https://www.brookings.edu/wp-content/uploads/2016/07/2011_fall_bpea_conference_davis.pdf), table 1 of the conference draft). Here far more people look for work at once. The owners of the machines keep the difference, less what the state takes and gives back.
+11. **Man-made epidemics.** The middle expert of a study of 2025 put an epidemic made by people, of 100,000 deaths or more, at 0.3% a year, and at 1.5% once AI matches a top team of virologists at solving their problems. That had already happened, though most had expected it after 2030. In a second case, where AI lets half of all laymen make a virus, safeguards bring 1.25% down to 0.4% ([Forecasting Research Institute](https://forecastingresearch.substack.com/p/forecasting-biosecurity-risks-from)). So AI adds 0.1 point a year where societies adapt, 0.65 where they adapt badly and 1.2 where crises set each other off (judged from these). One such epidemic in sixteen reaches ten million deaths, by the tail the engine already uses.
+
 ## The tests, with limits that do not move
 
 | Test | What | Limit |
@@ -51,3 +56,56 @@ Anthropic makes Claude, which wrote these rules.
 | 38 | Losing the jobs, against the same futures with every job kept: falls of democracy in the rich democracies within ten years | at least a tenth more where societies adapt badly. The 1930s saw many; the engine must show some |
 
 Test 38 is the one most likely to fail. Until now the engine made almost nothing of lost work, and [the notes on test 28](ai-work.md#what-the-tests-say) say so.
+
+## What the tests say
+
+Run on 30 December 2026: 31, 32, 36 and 37 in `tests/century-agi.test.ts`, the others on futures 1 to 600, to 2100, where societies adapt badly (`agi-runs.ts`, counted by `agi-read.ts`). **Eight pass and test 38 fails.**
+
+| Test | Result | |
+|---|---|---|
+| 30 | the stamp of the engine is the one of 28 December | passes |
+| 31 | 0.6 points in the middle; 0.16 in the lowest tenth, 1.95 in the highest | passes |
+| 32 | none at the end of 2026, 1.2% at the end of 2027 | passes |
+| 33 | 9.4% a year or less in nine futures in ten. The record is 17% (Libya from 1960, on oil), and China’s best is 9.6% | passes |
+| 34 | 0.26 years a year or less in nine futures in ten, against a limit of 0.52 | passes |
+| 35 | 13.0%, and 12.0% by the voices | passes |
+| 36 | 63% of them | passes |
+| 37 | 3, 7 and 20 years | passes |
+| 38 | 9.7% of the rich democracies fall by 2037 with the jobs lost, 9.0% with every job kept: 7.7% more, where at least 10% was asked | **fails** |
+
+**What the failure means.** The engine still says that losing one job in eight by 2035 hardly shakes a rich democracy. The record it learned from holds no such loss in a rich country with a welfare state. Read the politics of these futures as a floor.
+
+## What the futures hold
+
+600 futures, where societies adapt badly. A share can be off by about three points. Ranges hold eight futures in ten.
+
+| | The date of AI drawn | AGI by 2027 | AGI by 2027, every job kept |
+|---|---|---|---|
+| Average life in 2100: good or great | 15.0% | 15.8% | 22.2% |
+| Fair | 60.5% | 62.3% | 60.0% |
+| Hard or harsh | 18.7% | 15.0% | 11.0% |
+| Ended: machines in control, or more than half of all people killed within a year | 5.8% | 6.8% | 6.8% |
+| One person in ten killed within ten years, or ended | 14.0% | 17.7% | 17.7% |
+| World output in 2050, trillion dollars | 340 | 483 (281 to 952) | 494 |
+| Life expectancy in 2100 | 83.4 | 86.2 (82.6 to 89.3) | 86.1 |
+| Coups in the century | 43 | 52 | 41 |
+
+Pair by pair, AGI by 2027 takes 3.7 points (give or take 2.1) from the hard or harsh futures and adds 3.7 (1.9) to those that hold a catastrophe. The good ones stay as many, 0.8 more give or take 2.3. Losing the jobs costs 6.3 points of good futures (2.0).
+
+| With AGI by 2027 | 2030 | 2035 | 2040 | 2050 | 2075 | 2100 |
+|---|---|---|---|---|---|---|
+| Out of work in the rich democracies, beyond today’s | 2.5% (1 to 9) | 13% (3 to 31) | 21% (8 to 38) | 28% (13 to 47) | 6% (0 to 27) | 1% (0 to 12) |
+| Income that their households miss | 1% | 6% | 10% | 14% | 10% | 8% |
+| World output beside the drawn date | +3% | +9% | +20% | +42% | +59% | +46% |
+
+The advances the engine names come sooner. Median years, with the date drawn and with AGI by 2027: a cancer vaccine made for one patient 2045 and 2040, new antibiotics 2050 and 2040, prevention of Alzheimer’s 2054 and 2045, a first medicine against ageing 2061 and 2050, fusion on the grid 2052 and 2042, a household robot 2045 and 2037.
+
+**The answer of societies weighs more than the pace of the machines.** Good or great futures are 27% where societies adapt, 16% where they adapt badly and 12% where crises set each other off. Between the futures where AI spreads in under five years and those where it takes over ten, they go from 14 to 16%.
+
+## What is not in it
+
+- **Who loses first.** People aged 22 to 25 already lose ground in the jobs most exposed. The engine has no ages at work, so the loss falls on all.
+- **The worth of a job.** The life score counts health, safety, heat and whether people can live on what they have. Being without work counts by the income it takes and the unrest it brings, not in itself.
+- **The pay of those who keep their job**, up or down.
+- **Machines in war.** AI makes no war likelier, shorter or deadlier here.
+- **Machines far beyond people.** The voices were asked about work that people do.

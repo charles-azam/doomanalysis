@@ -18,8 +18,9 @@ export type Jobs = {
 /**
  * `drawn`: AI learns office work in the year this future draws, and the jobs follow. `assumed`: it has by the end of 2027, the assumption of the site, and the jobs of the richest countries are gone a year later.
  * `kept`: the same AI, and everyone keeps their job.
+ * `agi`: it can by the end of 2027 and spreads at a pace each future draws (agi.ts). `agi-kept`: the same, and everyone keeps their job.
  */
-export type Work = 'drawn' | 'assumed' | 'kept'
+export type Work = 'drawn' | 'assumed' | 'kept' | 'agi' | 'agi-kept'
 export const assumedYear = 2027
 
 /** How this future loses its jobs. All but the assumption is judged. */
