@@ -5,8 +5,6 @@ import { edges as chosen, pastAndFuture, senses } from '../src/data/atlas/measur
 import { metrics } from '../src/data/atlas/metrics.ts'
 import { aheadFileOf, mapPlaces } from '../src/data/atlas/world-map.ts'
 import { nations } from '../src/data/century/nations.ts'
-import levelsFile from '../src/data/century/levels.json' with { type: 'json' }
-import { levels, outcomes, type LevelsFile } from '../src/model/century/levels.ts'
 import { colorIn, edgesOf, noFigure, round, stepsOf } from '../src/model/map-steps.ts'
 import { linesOf, openingYear, pointIn, rankedIn, sheetOfAhead, sheetOfSeries, type AheadFile } from '../src/model/world-map.ts'
 
@@ -55,12 +53,4 @@ test('The three figures that run to 2100 hold every simulated country, and every
   assert.equal(new Set(mapPlaces.map(({ id }) => id)).size, mapPlaces.length)
   assert.equal(mapPlaces.filter(({ path }) => path !== undefined).length, nations.length, 'each simulated country leads to its page')
   for (const { id, name, numeric } of mapPlaces) assert.ok(name.length > 0 && numeric.length > 0, id)
-})
-
-test('The front page says the five levels in words, each once and with its colour', () => {
-  assert.deepEqual(outcomes.flatMap(({ from, to }) => Array.from({ length: to - from + 1 }, (_, at) => from + at)), levels.map(({ level }) => level))
-  for (const { to, color } of outcomes) assert.equal(color, levels[to - 1].color)
-  // The first two are told together because hardly a future stays under the first.
-  const { rows, futures } = levelsFile as unknown as LevelsFile
-  for (const row of Object.values(rows)) assert.ok(row.levels[0] < 0.01 * futures)
 })

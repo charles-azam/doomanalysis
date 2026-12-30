@@ -26,6 +26,8 @@
 .method .key .line { width: 22px; height: 2px; background: #111; }
 .method .key .band { width: 22px; height: 11px; background: linear-gradient(var(--engine), var(--engine)) center / 100% 2px no-repeat var(--pale); }
 
+.method .six { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: .8rem 2.3rem; max-width: 66rem; margin: 1.2rem 0; padding: 0; list-style: none; line-height: 1.35; }
+
 /* Where a number comes from: a shape and a colour. */
 .method .o { display: inline-block; flex: none; width: 10px; height: 10px; }
 .method .o.counted { border-radius: 50%; background: #111; }

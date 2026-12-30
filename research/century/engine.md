@@ -1879,6 +1879,8 @@ node --experimental-strip-types scripts/century/recalibrate.ts 400 2  # recalibr
 node --experimental-strip-types scripts/century/nested.ts --version <number> --name "<what changed>" --runs 200  # nested.json, once for each new version: the last is the one in use
 node --experimental-strip-types scripts/century/ensemble.ts 10000 6  # futures.json, spread.json, middle.json
 node --experimental-strip-types scripts/century/levels.ts 10000 7  # levels.json, the same futures under each of the three assumptions
+node --experimental-strip-types scripts/century/ends.ts 10000 13  # ends.json, how people live in 2100 under each of the three assumptions, for the front page
+node --experimental-strip-types scripts/century/parts.ts 10000 13  # parts.json, the parts of today's life score, and the same futures with law and liberties as one part
 node --experimental-strip-types scripts/century/levels.ts 10000 7 --without  # levels-without.json, only after a change of what is not a slow danger
 node --experimental-strip-types scripts/century/tests.ts 240 9 --write  # tests.json, the tests of tests.md, after replay.ts
 node --experimental-strip-types scripts/century/dangers.ts 300 9 --write  # dangers-tests.json, tests 15 to 22 of tests.md, with and without the slow dangers

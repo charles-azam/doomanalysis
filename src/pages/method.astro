@@ -24,7 +24,7 @@ import Weights from '../components/century/Weights.astro'
 import judgement from '../data/century/judgement.json'
 import { assumed, data, earlier, missing, perhapsNew } from '../data/century/method.ts'
 import slowly from '../data/century/dangers-tests.json'
-import { onIncome, onNames, onRanges, onWorld } from '../data/century/replay-verdict.ts'
+import { onIncome, onNames, onRanges, onRises, onWorld } from '../data/century/replay-verdict.ts'
 import bets from '../data/century/bets.json'
 import apartFile from '../data/century/apart.json'
 import energyFile from '../data/century/energy.json'
@@ -39,6 +39,9 @@ import stamps from '../data/century/stamps.json'
 import freshFile from '../data/century/fresh.json'
 import replayFile from '../data/century/replay.json'
 import start from '../data/century/starts/2025.json'
+import partsFile from '../data/century/parts.json'
+import { gradeOf, grades, measures } from '../model/century/grades.ts'
+import type { PartsFile } from '../model/century/parts-file.ts'
 import { missedTurn, oneBlind, unreached } from '../model/century/limits.ts'
 import { countryFiles, worldFile } from '../model/century/load.ts'
 import { blindly, chosenBlind, type Nested } from '../model/century/nested.ts'
@@ -66,6 +69,10 @@ const filled = (what: string): string => {
   const places = new Set(start.filled.filter((entry) => entry.what === what && !entry.how.startsWith('V-Dem')).flatMap((entry) => entry.places))
   return new Intl.ListFormat('en-GB').format(countries.filter((country) => places.has(country.iso3)).map((country) => country.name))
 }
+
+/** The life score with law and liberties as one part instead of two, beside the one in use. */
+const parts = partsFile as unknown as PartsFile, gradeName = (share: number): string => grades[gradeOf({ share: share })].name.toLowerCase(), fineIn = (counts: number[]): string => (counts[0] + counts[1]).toLocaleString('en-US')
+const regraded = Object.values(parts.places).filter(({ score, once }) => gradeOf({ share: score }) !== gradeOf({ share: once })).length
 
 const { starts } = replayFile as unknown as Replay
 const score = starts['2000']
@@ -132,6 +139,14 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
       {minute.map((sentence) => <p class="minute">{sentence}</p>)}
     </header>
 
+    <section id="score">
+      <h2>How the life of a country is scored</h2>
+      <p class="small grey">Six parts of equal weight, each from 0 to 100 · the score is their geometric mean, so that no strong part makes up for a terrible one · fighting takes a share off the whole</p>
+      <ul class="six">{measures.map(({ name, text }) => <li><b>{name}</b> {text}.</li>)}</ul>
+      <p class="trust">{grades.map(({ name, from }) => `${name} from ${Math.max(0, Math.round(100 * from))}`).join(', ')}. The dead are not in the average, so the catastrophes that killed them are marked beside it.</p>
+      <p class="trust"><b>The weights are a choice.</b> They come from <a href="https://github.com/charles-azam/doomanalysis/blob/main/research/century/life-score.md">checks written before the formula</a>. Were law and liberties one part instead of two, {regraded} of the {countries.length} countries would change grade today: China would be {gradeName(parts.places.CHN.once)}, not {gradeName(parts.places.CHN.score)}. Of {parts.futures.toLocaleString('en-US')} futures {fineIn(parts.once)} would end good or great, not {fineIn(parts.used)}. The {parts.ended} that end before 2100 would be the same.</p>
+    </section>
+
     <section id="levels">
       <h2>How bad it gets, under three assumptions</h2>
       <p class="small grey">The share of humanity killed in ten years, or left without decent living conditions · {levelled.futures.toLocaleString('en-US')} futures under each · the rest of the site shows the middle one</p>
@@ -164,6 +179,7 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
         {income !== '' && <p class="trust">{income}</p>}
         <p class="trust">{onWorld({ score: score })}</p>
         <p class="trust">{onRanges({ scores: past })}</p>
+        <p class="trust">{onRises({ scores: past })}</p>
         <Held rows={rows} />
       </details>
     </section>

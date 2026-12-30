@@ -9,13 +9,6 @@ export const levels = [
   { level: 5, name: 'Doom', from: 0.9, says: 'no recovery, or the end of human control', color: '#161513', dark: true },
 ] as const
 export type Level = 1 | 2 | 3 | 4 | 5
-/** The same levels in the words of the front page, which shows no numbers for them: the first two together, since hardly a future stays under the first. `from` and `to` are levels. */
-export const outcomes = [
-  { from: 1, to: 2, name: 'Fewer than 1 person in 10', like: 'as in the Second World War, or less', color: levels[1].color },
-  { from: 3, to: 3, name: '1 to 5 people in 10', like: 'as in Europe during the Black Death', color: levels[2].color },
-  { from: 4, to: 4, name: 'More than half of humanity', like: 'and the world recovers', color: levels[3].color },
-  { from: 5, to: 5, name: 'Humanity never recovers', like: 'or machines take control', color: levels[4].color },
-] as const
 export const levelOfShare = (share: number): Level => (share < 0.01 ? 1 : share < 0.1 ? 2 : share < 0.5 ? 3 : 4)
 
 /** The worst level a century reaches: by its dead over any ten years, by the people who have lost decent living conditions, and by the worse of the two. The two are counted apart and never added. */
@@ -41,7 +34,8 @@ export function causeOf({ run }: { run: Pick<Century, 'world' | 'stopped' | 'end
   if (dead >= lost) return causeOfDead({ events: run.events, year: worst.year })
   return worst.inHeat > worst.lost / 2 ? 'heat' : 'poverty'
 }
-function causeOfDead({ events, year }: { events: Century['events']; year: number }): Cause {
+/** What killed most people in the ten years up to one. */
+export function causeOfDead({ events, year }: { events: Century['events']; year: number }): Cause {
   const near = events.filter((event) => event.year > year - 10 && event.year <= year && (event.type === 'nuclear-use' || event.type === 'pandemic' || event.type === 'ai' || event.type === 'ruin'))
   const largest = near.reduce<(typeof near)[number] | null>((a, b) => (a === null || (b.size ?? 0) > (a.size ?? 0) ? b : a), null)
   return largest === null || largest.type === 'nuclear-use' ? 'war' : largest.type === 'pandemic' ? 'disease' : 'machines'
