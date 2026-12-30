@@ -31,10 +31,11 @@ Results from before 26 December 2026 differ from today’s in these points.
 
 Of two numbers set against each other, the first is the middle of the engine’s runs from a past start and the second what came. Section 15 of the guide has every total.
 
-Two faults come from the engine of 26 December 2026 and stand before the others.
+Three faults stand before the others.
 
 - **Too many countries are ruined, and some further than any has been.** Countries lose half of their income more often than on record: <!--=healing.half-->5.1% of countries in 65 years where societies adapt, and 4.0% on record<!--/--> (`scripts/century/healing.ts`). But <!--=healing.fifth-->0.9%<!--/--> lose four fifths, which none has, and in about one future in four a country goes from over $8,000 a person to under $1,000 (23, 28 and 31% of 113 futures under the three assumptions). <!--=healing.past-->From 1990 the middle run has nine countries lose half, and three did.<!--/-->
-- **Deadly weather grows rarer if societies adapt.** Great storms and floods come more often with warming, and richer people are better sheltered from them; where societies adapt the second wins, and test 12 fails.
+- **Deadly weather grows rarer if societies adapt.** Great storms and floods come more often with warming, and richer people are better sheltered from them; where societies adapt the second wins, where they adapt badly the two are about equal, and test 12 fails.
+- **Few countries grow poorer.** In the middle future 9 of 177 are poorer in 2070 than in 2025 if societies adapt, where test 8 asks for 20 to 40. With the date of AI drawn it was 19. No record says how much of the growth from AI reaches the poorest countries.
 
 The rules that spread one crisis into the next, debt crises, the pressure on industry and the damage above 2 °C act from 2025 on. No past start runs them.
 
