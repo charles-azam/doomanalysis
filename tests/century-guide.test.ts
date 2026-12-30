@@ -70,6 +70,7 @@ const shown: Record<string, Evidence> = {
 }
 /** What the code must hold (`has`), or must not name anywhere (`lacks`), for a sentence of the page to be true. */
 const held: Record<string, { has?: string[]; lacks?: RegExp }> = {
+  'AI by the end of 2027': { has: ['judged && !dated ? assumedYear'] },
   'How societies answer': { has: ['const harm = harms[response]', '** contagion[response]'] },
   'Crises that feed each other': { has: ['links.startToCoup * near(c.lastStart)', 'entry.income -= scar', '* put[stages[c.at]] * spreads'] },
   'Catching up': { has: ['let catching = from < 2025'] },
