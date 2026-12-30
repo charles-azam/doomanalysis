@@ -6,7 +6,7 @@ import type { Century, Happening } from './setup.ts'
  * The bad side of the futures: every kind of catastrophe with its dead, the wars of each pair of states by how far they go, the shortages, and the life of each country in its
  * bad futures. A future that ends counts here as the worst there is: leaving it out makes a bad future look better than it is.
  */
-type Kind = { id: string; group: 'war' | 'disease' | 'machines' | 'nature'; name: string; says: string; /** The dead from which an event of the kind is counted. */ least: number; /** Years over which it kills. */ years: number; is: (event: Happening) => boolean }
+type Kind = { id: string; group: 'war' | 'disease' | 'machines' | 'nature'; name: string; says: string; /** The dead from which an event of the kind is counted. */ least: number; /** Years over which it kills. */ years: number; /** Whether a history names it in the list of what else happened, and not in its text. */ listed?: boolean; is: (event: Happening) => boolean }
 export const kinds: Kind[] = [
   { id: 'general', group: 'war', name: 'A nuclear war of great powers', says: '1,000 weapons or more', least: 0, years: 10, is: (event) => event.type === 'nuclear-use' && event.detail === 'general' },
   { id: 'regional', group: 'war', name: 'A regional nuclear war', says: '4 to 250 weapons', least: 0, years: 10, is: (event) => event.type === 'nuclear-use' && event.detail === 'regional' },
@@ -17,7 +17,7 @@ export const kinds: Kind[] = [
   { id: 'made', group: 'disease', name: 'A pandemic made by people', says: 'released on purpose or by accident', least: 0, years: 10, is: (event) => event.type === 'pandemic' && event.about === 'engineered' },
   { id: 'great', group: 'disease', name: 'A pandemic as deadly as that of 1918', says: 'or deadlier, from nature', least: 0, years: 10, is: (event) => event.type === 'pandemic' && (event.about === 'pandemic-1918-size' || event.about === 'pandemic-ten-times-1918') },
   { id: 'covid', group: 'disease', name: 'A pandemic like Covid-19', says: 'from nature', least: 0, years: 10, is: (event) => event.type === 'pandemic' && event.about === 'pandemic-covid-size' },
-  { id: 'slow', group: 'disease', name: 'An epidemic that kills for decades', says: 'as HIV does', least: 0, years: 45, is: (event) => event.type === 'epidemic' },
+  { id: 'slow', group: 'disease', name: 'An epidemic that kills for decades', says: 'as HIV does', least: 0, years: 45, listed: true, is: (event) => event.type === 'epidemic' },
   { id: 'famine', group: 'nature', name: 'A famine that kills a million', says: 'or more, in one country', least: 1_000_000, years: 10, is: (event) => event.type === 'famine' },
   { id: 'disaster', group: 'nature', name: 'A natural disaster that kills 500,000', says: 'or more: an earthquake, a flood, a storm or a volcano', least: 500_000, years: 10, is: (event) => event.type === 'hazard' },
 ]
@@ -74,12 +74,11 @@ const near = (value: number, digits = 3): number => Number(value.toPrecision(dig
 /** The value under which a share of the futures lies. */
 export const quantile = ({ values, at }: { values: number[]; at: number }): number => { const row = [...values].sort((a, b) => a - b); return row[Math.min(row.length - 1, Math.floor(at * row.length))] }
 
-/** The future that shows a kind: its dead are the nearest to the middle, among those in which nothing else killed as many around it and all its years are lived. */
-export function exampleOf({ seen, id, to = 2100 }: { seen: Seen[]; id: string; to?: number }): { seed: number; struck: Struck } | null {
-  const all = seen.flatMap(({ seed, struck }) => (struck[id] === undefined ? [] : [{ seed: seed, struck: struck[id] }]))
-  if (all.length === 0) return null
-  const middle = Math.log(quantile({ values: all.map(({ struck }) => struck.size), at: 0.5 })), { years } = kinds.find((kind) => kind.id === id)!, clear = all.filter(({ struck }) => struck.alone && struck.year + years - 1 <= to), off = (one: (typeof all)[number]): number => Math.abs(Math.log(one.struck.size) - middle)
-  return (clear.length > 0 ? clear : all).reduce((a, b) => (off(b) < off(a) ? b : a))
+/** The futures that can show a kind, the best first: their dead are the nearest to the middle, nothing else killed as many around it, and all its years are lived. */
+export function examplesOf({ seen, id, middle, to = 2100 }: { seen: Seen[]; id: string; middle: number; to?: number }): { seed: number; struck: Struck }[] {
+  const { years } = kinds.find((kind) => kind.id === id)!, all = seen.flatMap(({ seed, struck }) => (struck[id] === undefined ? [] : [{ seed: seed, struck: struck[id] }]))
+  const off = ({ struck }: (typeof all)[number]): number => Math.abs(Math.log(struck.size / middle))
+  return all.filter(({ struck }) => struck.alone && struck.year + years - 1 <= to).sort((a, b) => off(a) - off(b))
 }
 /** Per thousand of the people of each country whom one event killed: the dead of the future less those of the same future without it. Over the decades of a slow epidemic the two futures drift apart, so only its own kind of death is compared. */
 export function killedBy({ run, without, year, years }: { run: Century; without: Century; year: number; years: number }): Record<string, number> {
@@ -110,5 +109,3 @@ export function worstOf({ seen, ids, examples }: { seen: Seen[]; ids: string[]; 
     places: Object.fromEntries(ids.map((iso3, at) => { const last = seen.map((one) => one.last[at]), worst = seen.map((one) => one.worst[at]); return [iso3, [...[0.1, 0.5, 0.9].map((q) => near(quantile({ values: last, at: q }))), ...[0.5, 0.1].map((q) => near(quantile({ values: worst, at: q })))] as WorstFile['places'][string]] })),
   }
 }
-/** Countries of each grade, best first. */
-export const countedBy = ({ scores }: { scores: number[] }): number[] => [0, 1, 2, 3, 4].map((grade) => scores.filter((score) => gradeOf({ share: score }) === grade).length)

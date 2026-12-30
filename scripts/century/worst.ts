@@ -2,7 +2,9 @@ import { writeFileSync } from 'node:fs'
 import { isMainThread, parentPort, Worker } from 'node:worker_threads'
 import { century } from '../../src/model/century/engine.ts'
 import { loadSetup } from '../../src/model/century/load.ts'
-import { exampleOf, killedBy, kinds, seenIn, worstOf, type Seen, type Told } from '../../src/model/century/worst.ts'
+import { examplesOf, killedBy, kinds, seenIn, worstOf, type Seen, type Told } from '../../src/model/century/worst.ts'
+import { marksIn, openedAt } from '../../src/components/century/passages.ts'
+import { published } from '../../src/model/century/published.ts'
 import { share } from './pool.ts'
 import { stamped } from './stamp.ts'
 
@@ -12,6 +14,8 @@ import { stamped } from './stamp.ts'
  * nice node --experimental-strip-types scripts/century/worst.ts [futures, 10000] [workers, 7] [folder]
  * The futures are those of levels.json and ends.json. About fifteen minutes on thirteen workers.
  */
+/** How many futures the maps are taken from: the first of the ten thousand. */
+const shown = 1000
 type Task = { from: number; to: number }
 if (!isMainThread) {
   const setup = loadSetup({ from: 2025 })
@@ -22,17 +26,20 @@ if (!isMainThread) {
   const tasks = Array.from({ length: Math.ceil(futures / step) }, (_, at): Task => ({ from: at * step + 1, to: Math.min(futures, (at + 1) * step) }))
   const seen = (await share<Task, Seen[]>({ pool: pool, tasks: tasks, name: 'worst', began: Date.now() })).flat()
   await Promise.all(pool.map((worker) => worker.terminate()))
-  const setup = loadSetup({ from: 2025 }), examples: Record<string, NonNullable<Told['example']>> = {}
+  const setup = loadSetup({ from: 2025 }), examples: Record<string, NonNullable<Told['example']>> = {}, counted = worstOf({ seen: seen, ids: [], examples: {} })
   let ids: string[] = []
-  for (const { id, years } of kinds) {
-    const chosen = exampleOf({ seen: seen, id: id })
-    if (chosen === null) continue
-    const { seed, struck } = chosen, run = century({ setup: setup, seed: seed, to: 2100, response: 'severe' })
-    // A war is told from the year it began, and taken out by its beginning.
-    const end = run.events.find(({ key }) => key === struck.key)!, cause = id === 'war' ? run.events.find(({ n }) => n === end.because.find((from) => run.events.some((event) => event.n === from)))! : end
-    const without = century({ setup: setup, seed: seed, to: 2100, response: 'severe', removed: new Set([cause.key]), scales: run.scales })
-    examples[id] = { seed: seed, year: cause.year, dead: Number(struck.size.toPrecision(3)), killed: killedBy({ run: run, without: without, year: cause.year, years: years }) }
-    ids = run.ids
+  for (const { id, years, listed = false } of kinds) {
+    // A map is taken from the first futures, and only from one whose text, opened at the year of the event, tells it.
+    for (const { seed, struck } of examplesOf({ seen: seen.slice(0, shown), id: id, middle: counted.kinds[id]?.dead[1] ?? 1 })) {
+      const { data, run } = published({ seed: seed })
+      // A war is told from the year it began, and taken out by its beginning.
+      const end = run.events.find(({ key }) => key === struck.key)!, cause = id === 'war' ? run.events.find(({ n }) => n === end.because.find((from) => run.events.some((event) => event.n === from)))! : end
+      if (!marksIn(openedAt({ chapters: data.book.chapters, notes: data.notes, year: cause.year, also: listed })?.content ?? '').includes(cause.n)) continue
+      const without = century({ setup: setup, seed: seed, to: 2100, response: 'severe', removed: new Set([cause.key]), scales: run.scales })
+      examples[id] = { seed: seed, year: cause.year, dead: Number(struck.size.toPrecision(3)), killed: killedBy({ run: run, without: without, year: cause.year, years: years }) }
+      ids = run.ids
+      break
+    }
   }
   const file = worstOf({ seen: seen, ids: ids, examples: examples })
   writeFileSync(`${folder}/worst.json`, `${JSON.stringify(file)}\n`)

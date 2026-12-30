@@ -9,11 +9,11 @@ import middleFile from '../src/data/century/middle.json' with { type: 'json' }
 import { ahead, nations } from '../src/data/century/nations.ts'
 import { metrics, type Economy } from '../src/data/atlas/metrics.ts'
 import { amountOf, amountSaid, withTotals, type Supplement } from '../src/model/atlas-units.ts'
-import { century } from '../src/model/century/engine.ts'
-import { loadSetup } from '../src/model/century/load.ts'
+import { marksIn, openedAt } from '../src/components/century/passages.ts'
+import { published } from '../src/model/century/published.ts'
 import type { LevelsFile } from '../src/model/century/levels.ts'
 import type { Happening } from '../src/model/century/setup.ts'
-import { exampleOf, killedBy, kinds, seenIn, worstOf, type Seen, type WorstFile } from '../src/model/century/worst.ts'
+import { examplesOf, killedBy, kinds, seenIn, worstOf, type Seen, type WorstFile } from '../src/model/century/worst.ts'
 
 type Run = Parameters<typeof seenIn>[0]['run']
 const event = (part: Partial<Happening> & Pick<Happening, 'n' | 'year' | 'type'>): Happening => ({ key: `e${part.n}`, places: [], because: [], ...part })
@@ -36,8 +36,8 @@ test('mock futures: a war of today is not a new one, a future that ends is the w
   assert.deepEqual([file.futures, file.ended, file.anyDear, file.dear], [2, 1, 1, { grain: 1 }])
   assert.deepEqual([file.kinds.general.futures, file.kinds.general.mean, file.places.IND], [1, 2.5e9, [0, 0.6, 0.6, 0.3, 0]])
   assert.deepEqual(file.wars.find(([pair]) => pair === 'NATO-RUS'), ['NATO-RUS', 1, 1, 1, 1, 1])
-  assert.equal(exampleOf({ seen: seen, id: 'general' })!.seed, 2)
-  assert.equal(exampleOf({ seen: seen, id: 'ruin' }), null)
+  assert.deepEqual(examplesOf({ seen: seen, id: 'war', middle: 200_000 }).map(({ seed }) => seed), [1])
+  assert.deepEqual(examplesOf({ seen: seen, id: 'ruin', middle: 1e9 }), [])
 })
 
 test('mock replay: whom an event kills is what the same future without it spares', () => {
@@ -78,12 +78,14 @@ test('every kind of catastrophe has a future that shows it, with the dead that t
   }
 })
 
-test('the future named beside a map holds that catastrophe in that year, and the map holds its dead', () => {
-  const setup = loadSetup({ from: 2025 })
-  for (const { id, years, is } of kinds) {
-    const example = file.kinds[id].example!, run = century({ setup: setup, seed: example.seed, to: 2100, response: 'severe' })
+test('the future named beside a map holds that catastrophe, its text opens on it, and the map holds its dead', () => {
+  for (const { id, years, listed = false, is } of kinds) {
+    const example = file.kinds[id].example!, { data, run } = published({ seed: example.seed })
     const told = run.events.find((event) => is(event) && (id === 'war' ? event.year >= example.year : event.year === example.year) && Number(event.size?.toPrecision(3)) === example.dead)
     assert.ok(told !== undefined, `${id}: not in future ${example.seed}`)
+    const opened = openedAt({ chapters: data.book.chapters, notes: data.notes, year: example.year, also: listed }), cited = marksIn(opened?.content ?? '')
+    assert.equal(opened?.year, example.year, `${id}: the text of future ${example.seed} opens elsewhere`)
+    assert.ok(cited.includes(told.n) || told.because.some((n) => cited.includes(n)), `${id}: the text of future ${example.seed} does not tell it`)
     const before = (example.year - 2026) * run.ids.length, dead = run.ids.reduce((sum, iso3, at) => sum + (example.killed[iso3] / 1000) * run.series.pop[before + at], 0)
     // What a war sets off, and what heat adds over the decades of an epidemic, can add to its own dead.
     if (id !== 'war') assert.ok(Math.abs(dead / example.dead - 1) < (years > 10 ? 0.15 : 0.05), `${id}: ${dead.toPrecision(3)} on the map, ${example.dead} told`)
