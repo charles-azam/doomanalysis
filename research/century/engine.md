@@ -106,7 +106,7 @@ Every random number is a hash of four things: the number of the century, the pro
 |---|---|---|
 | Which fit of the rates holds | One of <!--=count.fits-->24<!--/-->, each fitted again on countries drawn with replacement | Fitted |
 | Which voice holds | One of the <!--=count.readings-->five<!--/--> readings or of the <!--=count.panels-->five<!--/--> panels, each as likely | Read by Claude, or published |
-| The path of AI | Stall, steady, fast or explosive, by the voice’s chances | Read by Claude, or published |
+| The path of AI | The fastest in every future of the site, whose AI comes by the end of 2027 (section 10). Where the year of AI is drawn: stall, steady, fast or explosive, by the voice’s chances | Assumed; read by Claude, or published |
 | The year of remote work, of the billionth robot, and the size of the boost | The voice’s middle, times e to the power <!--=code.spreads.0-->0.3<!--/--> z, <!--=code.spreads.1-->0.25<!--/--> z and <!--=code.spreads.2-->0.35<!--/--> z. The robots come at least a year after remote work | Middle as above, spread judged |
 | The power that explosive AI takes | <!--=datacentres.explosive-->4.4% to 20% of the world’s power, 9% in the middle<!--/--> (section 11) | Published range `ai-power-share`, its high end judged |
 | How much of AI’s gains reaches the poorest | <!--=code.aiPoor.0:%-->45%<!--/--> to all of it, each as likely (section 10) | Judged |
@@ -190,7 +190,7 @@ Half and half misses least in all four, and every start takes it. Before 1950 th
 
 On average the five have <!--=sources.first-->1.95<!--/-->% a year to 2050 and <!--=sources.second-->1.61<!--/-->% after, <!--=sources.whole-->1.73<!--/-->% over the 75 years. Some of them are kin: Rennert and others build on the method of Müller, Stock and Watson, and SSP2 and the OECD’s baseline are both scenarios without chances. With each of these pairs counted once the average is <!--=sources.paired-->1.76<!--/-->%.
 
-- **AI that explodes comes on top.** None of the five foresees it. The economists named AI among what could most lift growth, so what AI adds where it stalls, is steady or is fast lies inside their figure, and is not added to it.
+- **AI that explodes comes on top**, and so does AI by the end of 2027. None of the five foresees it. The economists named AI among what could most lift growth, so what AI adds where it stalls, is steady or is fast lies inside their figure, and is not added to it.
 - **Beside the record.** <!--=level.best-->The world’s best 25 years on record had 2.20% a year, from 1994 to 2019. The middle of all futures has 1.92% to 2050, and that of the futures where AI does not explode 1.67%.<!--/-->
 - **To 2031 the Monetary Fund’s forecasts set the pace** (section 11). What the source adds comes in evenly over the <!--=code.slide.1-->10<!--/--> years after <!--=code.slide.0:y-->2031<!--/-->, the same for every country, the ten for which the Fund forecasts nothing among them. It goes to its later level over the <!--=code.slide.3-->30<!--/--> years to <!--=code.slide.2:y-->2070<!--/--> (judged). <!--=pace.soon-->The middle of all futures has 1.9% in 2030, 2.0% in 2031, 1.5% in 2032, 1.6% in 2033, 2.0% in 2035 and 2.5% in 2040.<!--/-->
 - **What is added** is <!--=lean.moved-->+0.43 points a year from 2032 to 2040, +0.73 from 2041 to 2050, +0.50 and +0.26 in the next two decades and +0.15 from 2071 on, on average over the sources<!--/-->. `tune.ts --growth` finds it, on futures of each source. Section 15 gives the level with nothing added.
@@ -811,18 +811,25 @@ How their answers became these numbers, and what was judged on the way:
 
 ### If AGI has come (`agi.ts`)
 
-A run with `work: 'agi'` assumes that AI can do most work done at a computer by the end of 2027 and draws how fast it spreads. Trials, building, robots, medicine, pay, man-made epidemics and the danger of losing control then have rules of their own, with tests: [agi.md](agi.md). The results of the site draw the date.
+A run with `work: 'agi'` assumes that AI can do most work done at a computer by the end of 2027 and draws how fast it spreads. Trials, building, robots, medicine, pay, man-made epidemics and the danger of losing control then have rules of their own, with tests: [agi.md](agi.md). **Every result of the site assumes it.** Three others stand beside it:
+
+- `work: 'later'` draws the year of AI from the voices and keeps every other rule. The front page and the page on AI and jobs set it beside the assumption (`later` in `ends.json`).
+- `work: 'kept'` keeps every job.
+- `work: 'drawn'` draws the year too, with the rules of 28 December 2026. The level of growth was set on it, published forecasts are read beside it (`middle-drawn.json`), and no run of it has changed since: published forecasters do not take AI by 2027 for granted, so the assumption cannot be held against them.
+
+Runs that start in the past know nothing of this.
 
 ### When the work goes (`jobs.ts`)
 
-The rules and their tests were written first: [ai-work.md](ai-work.md). In every future, jobs follow once AI can do office work. The page on [AI and jobs](https://doomanalysis.com/century/ai/) starts from an assumption instead: it can by the end of 2027.
+The rules and their tests were written first: [ai-work.md](ai-work.md). Jobs go as AI spreads, at a pace drawn for each future ([agi.md](agi.md)). The page on [AI and jobs](https://doomanalysis.com/century/ai/) sets the same futures beside themselves with every job kept.
 
 - **Jobs gone** = office jobs × the share AI has taken, along an S-curve. Office jobs are managers, professionals, technicians and clerks. <!--=jobs.surveyed-->144<!--/--> of <!--=countries-->177<!--/--> countries have a survey since 2015, <!--=jobs.modelled-->27<!--/--> others an estimate of the ILO. For the rest the share is read off income. Other jobs wait for robots.
 - **Household income** loses what the jobs paid, less what the state gives back. Output does not lose it: the pay goes to the owners of the machines. So the income of the middle person falls while the average holds.
 - **Output** falls too in the years when pay disappears, because less is bought. By how much is drawn for each future.
 - **The state** loses the taxes on that work. Its debt carries them.
 - **Coups, falls of democracy and new fighting** answer to the income of the middle person.
-- **Graduates out of work** act only on the page about AI and jobs, in a column of their own. There they make unrest likelier by the odds of the record, which prove nothing: each margin holds no effect. Each future draws its strength from the margin. How far they can grow stops at the highest share on record. No other page counts them.
+- **Graduates out of work** make coups and new fighting likelier by the odds of the record, which prove nothing: each margin holds no effect. Each future draws its strength from the margin. None of it acts where societies adapt, half where they adapt badly, all of it where crises set each other off (judged). How far they can grow stops at the highest share on record.
+- **Falls of democracy** follow all the work that is lost and the income that households have lost, by the record since 1929 (rules 12 and 13 of [agi.md](agi.md)).
 
 Judged: how fast jobs go, who finds work again, what states give back, how much less is bought.
 
@@ -1444,7 +1451,7 @@ Every total of the world, in bold where outside the 80% range:
 
 **Counted.** <!--=rules.sentence-->On the world’s totals the simple forecasts are added up over countries and set against the engine’s middle, 77 times. Closer than the engine: “the pace of its peers” in 20 of 49, “the trend goes on” in 18, “the typical pace” in 18 of 49, “nothing changes” in 10, “the average since 1870” in 5 of 7, “its people grow older” in 0 of 7 and “as much carbon as at the start” in 0 of 7. The engine is closer than each of them in 32. “The typical pace” is closer on child deaths from all seven starts.<!--/--> <!--=rates.sentence-->Conflicts and wars are set against a count that goes on as over the 20 years before the start, and countries in conflict against the number at the start. The engine is closer 17 times out of 35, the simple count 14. Coups are left out: the rule that sets their level was kept after seeing these totals.<!--/-->
 
-**The middle and the 80% range** of <!--=middle.futures-->10,000<!--/--> futures (`ensemble.ts`), beside published projections (`projections.json`, `parameters.json`, where each has its source). <!--=reached.sentence-->A future that stops counts up to the year before: 9,471 of 10,000 reach 2100.<!--/-->
+**The middle and the 80% range** of <!--=middle.futures-->10,000<!--/--> futures (`pass.ts`), beside published projections (`projections.json`, `parameters.json`, where each has its source). <!--=reached.sentence-->A future that stops counts up to the year before: 9,471 of 10,000 reach 2100.<!--/-->
 
 <!--=table.beside-->
 
@@ -1895,15 +1902,12 @@ node --experimental-strip-types scripts/century/replay.ts --runs 1000 --write
 node --experimental-strip-types scripts/century/published.ts 1000
 node --experimental-strip-types scripts/century/recalibrate.ts 400 2  # recalibrated.json
 node --experimental-strip-types scripts/century/nested.ts --version <number> --name "<what changed>" --runs 200  # nested.json, once for each new version: the last is the one in use
-node --experimental-strip-types scripts/century/ensemble.ts 10000 6  # futures.json, spread.json, middle.json
-node --experimental-strip-types scripts/century/levels.ts 10000 7  # levels.json, the same futures under each of the three assumptions
-node --experimental-strip-types scripts/century/ends.ts 10000 13  # ends.json, how people live in 2100 under each of the three assumptions, for the front page
-node --experimental-strip-types scripts/century/parts.ts 10000 13  # parts.json, the parts of today's life score, and the same futures with law and liberties as one part
-node --experimental-strip-types scripts/century/levels.ts 10000 7 --without  # levels-without.json, only after a change of what is not a slow danger
+node --experimental-strip-types scripts/century/pass.ts --workers 13  # every future once, for futures.json, spread.json, middle.json, ahead.json, levels.json, ends.json, parts.json, behind.json and telling/shares.json: an hour and a half. --only levels,ends counts some of them
+node --experimental-strip-types scripts/century/pass.ts --workers 13 --only spared  # levels-without.json, only after a change of what is not a slow danger
+node --experimental-strip-types scripts/century/pass.ts --workers 13 --only drawn  # middle-drawn.json, the futures that draw the year of AI, after tune.ts
 node --experimental-strip-types scripts/century/tests.ts 240 9 --write  # tests.json, the tests of tests.md, after replay.ts
 node --experimental-strip-types scripts/century/dangers.ts 300 9 --write  # dangers-tests.json, tests 15 to 22 of tests.md, with and without the slow dangers
 node --experimental-strip-types scripts/century/healing.ts  # healing.json, what a fall of output leaves after ten, twenty and thirty years
-node --experimental-strip-types scripts/century/behind.ts 1000 2
 node --experimental-strip-types scripts/century/choose.ts  # only to choose anew the futures to write out
 node --experimental-strip-types scripts/century/slope.ts 300 3  # slope.json
 node --experimental-strip-types scripts/century/apart.ts 200  # apart.json
@@ -1918,10 +1922,8 @@ node --experimental-strip-types scripts/century/hinges-average.ts 200 4  # added
 uv run scripts/century/bets.py --panel <work>/panel.csv --views <raw>/views/views.json --seen <raw>/views/seen.json --out src/data/century/bets-rivals.json
 node --experimental-strip-types scripts/century/bets.ts  # after replay.ts. Refuses to write once 2027 has begun
 node --experimental-strip-types scripts/century/ifs.ts
-node --experimental-strip-types scripts/century/marks.ts  # telling/shares.json: how often each claim under a title holds
-node --experimental-strip-types scripts/century/titles.ts  # reads it. Also after any change of the words
+node --experimental-strip-types scripts/century/titles.ts  # reads telling/shares.json. Also after any change of the words
 node --experimental-strip-types scripts/century/shelf.ts  # after any change of the futures or of the words
-node --experimental-strip-types scripts/century/countries.ts 10000 7  # ahead.json, for the pages of the countries
 node --experimental-strip-types scripts/century/ai.ts 10000 7  # ai.json, for the page on AI and jobs
 node --experimental-strip-types scripts/century/lucks.ts  # after ifs.ts: whether it was luck, for the events that the written histories offer to take out
 node --experimental-strip-types scripts/century/guide.ts  # the numbers of this guide, of the method page and of limits.ts. --check only compares them

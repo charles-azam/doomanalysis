@@ -8,8 +8,8 @@ import { scaleOf, widen, type Scale } from '../../../model/century/widen.ts'
  * The engine's middle and 80% range beside the record and what others have published. `factors` is how many times as wide the starts in the past ask the range of each line to be, by its id.
  * A line that needs it is drawn and written both ways. A line that is not there was never held against the past, and says so.
  */
-type Props = { middle: Middle; factors: Record<string, number>; /** The panels to draw. */ lines: Line[]; /** With the growth of income, and with income by the path of AI. */ growth?: boolean; roads?: boolean }
-const { middle, factors, lines, growth: grown = false, roads: parted = false } = Astro.props
+type Props = { middle: Middle; /** The same engine with the year of AI drawn from the forecasters. */ dated: Middle; factors: Record<string, number>; /** The panels to draw. */ lines: Line[]; /** With the growth of income, and with income by how soon AI comes. */ growth?: boolean; roads?: boolean }
+const { middle, dated, factors, lines, growth: grown = false, roads: parted = false } = Astro.props
 const factorOf = (line: string): number => factors[line] ?? 1
 /** Null where the range stays as it is. */
 const wider = ({ range, scale, line }: { range: Range; scale: Scale; line: string }): Range | null => (factorOf(line) === 1 ? null : widen({ range: range, factor: factorOf(line), scale: scale }))
@@ -78,18 +78,21 @@ const drawn = panels.filter((asked) => lines.includes(asked.line) && middle.line
 })
 /** The five published scenarios of growth, which share a line. */
 const scenarios = published.filter((entry) => entry.line === 'growth' && entry.who.startsWith('SSP'))
-/** Ranges on one line each: growth of income, and income by the path of AI on a scale of ratios. */
+/** Ranges on one line each: growth of income, and income by how soon AI comes on a scale of ratios. */
 const growth: { name: string; url?: string; note?: string; held?: string; single?: boolean; /** Several scenarios on one line. */ points?: { name: string; value: number }[]; range: Range; wider?: Range | null; kind: 'engine' | 'published' }[] = [
-  { name: 'Engine, 2025–2100', range: middle.growth, wider: wider({ range: middle.growth, scale: 'plain', line: 'income' }), kind: 'engine' },
-  ...(middle.plain?.growth ? [{ name: 'Engine, where AI adds nothing unusual', range: middle.plain.growth, wider: wider({ range: middle.plain.growth, scale: 'plain', line: 'income' }), kind: 'engine' as const }] : []),
-  ...(middle.tame?.growth ? [{ name: 'Engine, where AI does not explode', range: middle.tame.growth, wider: wider({ range: middle.tame.growth, scale: 'plain', line: 'income' }), kind: 'engine' as const }] : []),
+  { name: 'Engine, 2025–2100, AI by the end of 2027', range: middle.growth, wider: wider({ range: middle.growth, scale: 'plain', line: 'income' }), kind: 'engine' },
+  { name: 'Engine, the year of AI drawn', range: dated.growth, wider: wider({ range: dated.growth, scale: 'plain', line: 'income' }), kind: 'engine' },
+  ...(dated.plain?.growth ? [{ name: 'Engine, where AI adds nothing unusual', range: dated.plain.growth, wider: wider({ range: dated.plain.growth, scale: 'plain', line: 'income' }), kind: 'engine' as const }] : []),
   ...published.filter((entry) => entry.line === 'growth' && !scenarios.includes(entry)).map((entry) => ({ name: `${entry.who.charAt(0).toUpperCase()}${entry.who.slice(1)}, ${entry.span}`, url: entry.source.url, note: entry.note, held: entry.held, single: entry.low === null, range: [entry.low ?? entry.value, entry.value, entry.high ?? entry.value] as Range, kind: 'published' as const })),
   ...(scenarios.length === 0 ? [] : [{ name: `Five scenarios (SSP), ${scenarios[0].span}`, url: scenarios[0].source.url, points: scenarios.map((entry) => ({ name: entry.who, value: entry.value })), range: [Math.min(...scenarios.map((entry) => entry.value)), scenarios[0].value, Math.max(...scenarios.map((entry) => entry.value))] as Range, kind: 'published' as const }]),
 ]
 const widest = Math.ceil(Math.max(...growth.map((entry) => (entry.wider ?? entry.range)[2])))
 const slowest = Math.min(0, ...growth.map((entry) => (entry.wider ?? entry.range)[0]))
 const growthAt = (value: number): string => `${((100 * (value - slowest)) / (widest - slowest)).toFixed(1)}%`
-const all = (['stall', 'steady', 'fast', 'explosive'] as const).flatMap((road) => (middle.roads[road] === undefined ? [] : [{ name: `AI ${road === 'stall' ? 'stalls' : `is ${road}`}`, ...middle.roads[road], behind: middle.roads[road].reached ?? middle.roads[road].futures }]))
+const all = [
+  ...(middle.all === undefined ? [] : [{ name: 'AI by the end of 2027', ...middle.all, behind: middle.all.reached ?? middle.all.futures }]),
+  ...(['explosive', 'fast', 'steady', 'stall'] as const).flatMap((road) => { const held = dated.roads?.[road]; return held === undefined ? [] : [{ name: `The year drawn, AI ${road === 'stall' ? 'stalls' : `is ${road}`}`, ...held, behind: held.reached ?? held.futures }] }),
+]
 const roads = all.filter((road) => road.behind >= fewest).map((road) => ({ ...road, wider: wider({ range: road.income, scale: 'log', line: 'income' }) })), few = all.filter((road) => road.behind < fewest)
 const many = (value: number): string => value.toLocaleString('en-US')
 const least = Math.min(16000, ...roads.map((road) => 0.95 * (road.wider ?? road.income)[0])), most = Math.max(640000, ...roads.map((road) => 1.05 * (road.wider ?? road.income)[2]))
@@ -143,7 +146,7 @@ const thousand = (value: number): string => `$${Math.round(value / 1000).toLocal
     </ul>
   </figure>}
   {parted && <figure>
-    <figcaption><h3>Income in 2100, by path of AI</h3><small class="grey">$ a year for each person, scale of ratios · black: {thousand(today)} today{few.length > 0 && ` · not drawn, under ${fewest} futures: ${few.map((road) => `${road.name} (${road.behind})`).join(', ')}`}</small></figcaption>
+    <figcaption><h3>Income in 2100, by how soon AI comes</h3><small class="grey">$ a year for each person, scale of ratios · black: {thousand(today)} today{few.length > 0 && ` · not drawn, under ${fewest} futures: ${few.map((road) => `${road.name} (${road.behind})`).join(', ')}`}</small></figcaption>
     <ul class="ranges">
       {roads.map((entry) => (
         <li>

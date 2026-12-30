@@ -70,7 +70,7 @@ export const typed: { subject: string; rows: Row[] }[] = [
     { id: 'takeover', does: 'A takeover strikes a democracy scored over {0}, by the weight ({1} − score) · √people', code: ['c.libdem > #), (c) => (# - c.libdem) * Math.sqrt(c.pop)', 'target.libdem = #; target.reference = 0.12'] },
   ] },
   { subject: 'If AGI has come (`agi.ts`)', rows: [
-    { does: 'AI has taken half of the office work it will ever take {1} to {2} years after the arrival in eight futures of ten, {0} in the middle, and never in less than {3} or more than {4}. The width of the curve is that time over {5}', code: ['export const usualSpread = #', "uniform('agi spread'), p10: #, p50: usualSpread, p90: # }), #, #)", 'const width = spread / #'], in: 'agi' },
+    { id: 'agiSpread', does: 'AI has taken half of the office work it will ever take {1} to {2} years after the arrival in eight futures of ten, {0} in the middle, and never in less than {3} or more than {4}. The width of the curve is that time over {5}', code: ['export const usualSpread = #', "uniform('agi spread'), p10: #, p50: usualSpread, p90: # }), #, #)", 'const width = spread / #'], in: 'agi' },
     { does: 'Growth peaks {0} years after it begins at the earliest', code: ['yearsToPeak: Math.max(#, yearsToPeak'], in: 'agi' },
     { does: 'Trials and building go {0} to {2} times faster in eight futures of ten, {1} in the middle', code: ["uniform('agi builds'), p10: #, p50: #, p90: # })"], in: 'agi' },
     { does: 'Medicine nobody can name adds {0} to {2} years of life a year in eight futures of ten, {1} in the middle', code: ["uniform('agi finds'), p10: #, p50: #, p90: # })"], in: 'agi' },

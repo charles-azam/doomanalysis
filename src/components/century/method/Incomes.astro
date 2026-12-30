@@ -4,8 +4,8 @@ import start from '../../../data/century/starts/2025.json'
 import type { Middle } from '../../../model/century/middle-file.ts'
 
 /** Income per person in 2100 in the twenty largest countries, beside the published scenarios. */
-type Props = { largest: Middle['nations']['largest'] }
-const { largest } = Astro.props
+type Props = { largest: Middle['nations']['largest']; /** The same with the year of AI drawn. */ dated: Middle['nations']['largest'] }
+const { largest, dated } = Astro.props
 type Scenario = 'SSP1' | 'SSP2' | 'SSP3' | 'SSP4' | 'SSP5'
 const times = scenarios.times as unknown as Record<string, Record<Scenario, [number, number]>>
 const thousand = (value: number): string => `$${Math.round(value / 1000).toLocaleString('en-US')}k`
@@ -13,7 +13,7 @@ const rows = largest.flatMap(({ name, income }) => {
   const iso3 = start.countries.find((country) => country.name === name)?.iso3 ?? '', own = times[iso3]
   if (income === undefined || own === undefined) return []
   const ends = (Object.keys(own) as Scenario[]).map((scenario) => own[scenario][1] * income.today)
-  return [{ name: name, today: thousand(income.today), engine: `${thousand(income.engine[1])} (${thousand(income.engine[0])}–${thousand(income.engine[2])})`, usual: thousand(income.usual), middle: thousand(own.SSP2[1] * income.today), all: `${thousand(Math.min(...ends))}–${thousand(Math.max(...ends))}` }]
+  return [{ name: name, today: thousand(income.today), engine: `${thousand(income.engine[1])} (${thousand(income.engine[0])}–${thousand(income.engine[2])})`, usual: thousand(dated.find((nation) => nation.name === name)?.income?.usual ?? NaN), middle: thousand(own.SSP2[1] * income.today), all: `${thousand(Math.min(...ends))}–${thousand(Math.max(...ends))}` }]
 })
 ---
 

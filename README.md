@@ -12,7 +12,7 @@ It is an Astro site at [doomanalysis.com](https://doomanalysis.com/), served as 
 
 | Menu | Addresses | What they show |
 |---|---|---|
-| The future | `/`, `/century/`, `/century/you/`, `/century/hinges/`, `/century/2000/`, `/century/ai/` | How bad the simulated futures get under three assumptions, one century read as a history, one life, what an event changes, a guess tested on the past, and 2028, 2031 and 2036 if AI takes the jobs |
+| The future | `/`, `/century/`, `/century/you/`, `/century/hinges/`, `/century/2000/`, `/century/ai/` | How bad the simulated futures get under three assumptions, one century read as a history, one life, what an event changes, a guess tested on the past, and the years 2028 to 2050 as AI takes the jobs |
 | The world today | `/today/`, `/countries/<name>/`, `/world/?country=`, `/economy/`, `/industries/`, `/technologies/robotics/`, `/planet/`, `/societies/` | One map of every country with 75 statistics since 1960, three of them simulated to 2100. It leads to a page per country, then to the subjects of the atlas under seven headings |
 | Method | `/method/` | How a century is simulated, how it did on the past, what is judged and what is left out |
 
@@ -53,13 +53,9 @@ in `public/share/`, with their alt texts in `src/data/share.ts`. `npm run pictur
 |---|---|
 | `npm run century:check` | Checks every country file, every telling and every written history, if there is one, against its rules |
 | `node --experimental-strip-types scripts/century/record.ts 7 2030` | Prints what happens in one decade of future 7, with causes |
-| `node --experimental-strip-types scripts/century/ensemble.ts 10000` | Runs all the futures and writes the figures of the shelf and of Your life |
-| `node --experimental-strip-types scripts/century/levels.ts 10000` | Runs all the futures under each of the three assumptions and counts the worst level each reaches, for the method page |
-| `node --experimental-strip-types scripts/century/ends.ts 10000 13` | Runs all the futures under each of the three assumptions and counts how people live in 2100, for the front page |
-| `node --experimental-strip-types scripts/century/parts.ts 10000 13` | Writes what the life score of each country is made of, and how the futures would end under another choice of weights |
+| `node --experimental-strip-types scripts/century/pass.ts --workers 13` | Plays every future once, under each of the three assumptions, and writes what the front page, the method page, the country pages and the shelf count on them. `--only ends,levels` counts some of it |
 | `node --experimental-strip-types scripts/century/tests.ts 240 9 --write` | Runs the tests of [tests.md](research/century/tests.md) and writes the table of the method page |
-| `node --experimental-strip-types scripts/century/ai.ts` | Runs 2028 to 2036 with every job kept and with the jobs lost to AI, for `/century/ai/` |
-| `node --experimental-strip-types scripts/century/countries.ts` | Runs all the futures again and writes the ranges and dangers of the country pages, `ahead.json` |
+| `node --experimental-strip-types scripts/century/ai.ts` | Runs 2028 to 2050 with every job kept and with the jobs lost to AI, for `/century/ai/` |
 | `node --experimental-strip-types scripts/century/replay.ts --runs 1000 --write` | Starts the engine in 1980, 1985 and every fifth year to 2010 and scores it against what happened and simple rules |
 | `node --experimental-strip-types scripts/century/bets.ts` | Writes the forecasts for 2027 to 2029, to be checked in 2030. It refuses once 2027 has begun |
 | `node --experimental-strip-types scripts/century/guide.ts` | Writes the numbers of the engine guide from the data files and the code. To run last; `--check` only compares |

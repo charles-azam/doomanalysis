@@ -63,7 +63,7 @@ export function handedOn({ each, panels }: { each: readonly ({ panel: string | n
 export function handedSaid({ rows }: { rows: readonly Handed[] }): string {
   if (rows.length === 0) return ''
   const said = rows.map(({ panel, engine, own }) => `in ${engine} of the centuries that follow the ${/^[A-Z][a-z]/.test(panel) ? panel.charAt(0).toLowerCase() + panel.slice(1) : panel}, who said ${own}`).join(', and ')
-  return `Two of the panels were asked in 2022 for the chance of a catastrophe that kills a tenth of humanity by 2100. The engine has over 900 million killed ${said}. It was given only their answers on AI, the bomb and made epidemics. So it hands their view on. That does not show they are right.`
+  return `Two of the panels were asked in 2022 for the chance of a catastrophe that kills a tenth of humanity by 2100. The engine has over 900 million killed ${said}. It follows their answers on what AI, the bomb and made epidemics may do, and assumes AI that can do most office work by the end of 2027, which they did not. So the two can differ, and neither shows the other right.`
 }
 /** What the futures hold without the reading that quotes a wrong figure, beside all of them. `reading` counts from 0. */
 export function withoutReading({ held, reading }: { held: Pick<ReturnType<typeof byVoice>, 'all' | 'without'>; reading: number }): string {

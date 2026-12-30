@@ -46,11 +46,13 @@ const fine = ({ grades: counts }: typeof severe): string => number(counts[0] + c
 /** The catastrophes come about as often under the three assumptions. */
 const often = [mild, severe, extreme].map((row) => Math.round((100 * catastrophesOf({ row: row })) / life.futures)), oftenSaid = Math.min(...often) === Math.max(...often) ? `${often[0]}%` : `${Math.min(...often)} to ${Math.max(...often)}%`
 const causesSaid = killers.map((cause) => ({ name: causeNames[cause], share: severe.causes[cause] / life.futures })).sort((a, b) => b.share - a.share)
-const booms = [{ name: 'No boom', ...severe.plain }, { name: 'A boom', ...severe.boom }].map((part) => ({ name: part.name, share: part.catastrophes / part.futures })), most = Math.max(...booms.map(({ share }) => share))
+/** The same futures with the year of AI drawn from the forecasters, all other rules alike. */
+const dated = [{ name: 'By the end of 2027', row: severe }, { name: 'When forecasters expect it', row: life.later }].map(({ name, row }) => ({ name: name, share: catastrophesOf({ row: row }) / life.futures })), most = Math.max(...dated.map(({ share }) => share))
 /** The wars of states that come most often, and that of Russia with NATO wherever it stands. */
 const wars = middle.wars.filter(([pair]) => !(pair.includes('RUS') && pair.split('-').some((iso3) => europeInNato.includes(iso3)))).filter(([pair], at) => at < 11 || pair === 'NATO-RUS').map(([pair, near, soon, late]) => ({ name: pair === 'NATO-RUS' ? 'Russia and a European member of NATO' : pair.split('-').map((iso3) => nationOf({ iso3: iso3 }).name).join(' and '), near: near, soon: soon, late: late }))
 /** The chart of when the catastrophes have come: the years across, the share of futures up. */
-const across = (year: number): number => 40 + (400 * (year - 2030)) / 70, high = (share: number): number => Number((220 - (210 * share) / 0.15).toFixed(1)), come = severe.by.map((count) => count / life.futures)
+const come = severe.by.map((count) => count / life.futures), top = Math.ceil(20 * Math.max(...come)) / 20, rules = Array.from({ length: Math.round(20 * top) + 1 }, (_, k) => k / 20)
+const across = (year: number): number => 40 + (400 * (year - 2030)) / 70, high = (share: number): number => Number((220 - (210 * share) / top).toFixed(1))
 const at2100 = file.years.length - 1, warm = middle.world.warming[at2100]
 const weather = ([['hot', 'A day so hot that it came once in ten years'], ['drought', 'A drought that came once in ten years, where the land is drying'], ['rain', 'A rain that came once in ten years']] as const).map(([kind, name]) => ({ name: name, now: timesAsOften({ kind: kind, warming: 1.4 }), then: warm.map((degrees) => timesAsOften({ kind: kind, warming: degrees })) }))
 
@@ -71,7 +73,7 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
     <div class="opening">
       <div>
         <h1>What could the world look like in 2100?</h1>
-        <p class="lead">A computer plays out the century for {nations.length} countries, year by year, {all.toLocaleString('en-US')} times. Each time is one possible future.</p>
+        <p class="lead">A computer plays out the century for {nations.length} countries, year by year, {all.toLocaleString('en-US')} times. Each time is one possible future. All of them assume <a href="/century/ai/">AI that can do most office work by the end of 2027</a>. Most forecasters expect it later.</p>
         <h2 class="small">How will people live in 2100?</h2>
         <p class="grey">Each square is {life.futures / 100} futures, by the life of the average person in 2100 · today: {grades[gradeOf({ share: life.now })].name.toLowerCase()}</p>
         <div class="squares" role="img" aria-label={groups.map(({ name, count }) => `${name}: ${number(count)}`).join(', ')}>
@@ -103,17 +105,17 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
           <ul class="bars" style={`--color:${blank}`}>
             {causesSaid.map((cause) => <li><span>{cause.name}</span><span class="bar"><i style={`--share:${(cause.share / causesSaid[0].share).toFixed(4)}`} />{(100 * cause.share).toFixed(1)}%</span></li>)}
           </ul>
-          <h3>With and without an AI boom</h3>
-          <p class="grey">Share of the futures of each kind · a boom comes in {percent(severe.boom.futures / life.futures)} of them, which is <a href="/method/">judged</a></p>
+          <h3>If AI can do most office work</h3>
+          <p class="grey">Share of {number(life.futures)} futures each · all other rules alike</p>
           <ul class="bars" style={`--color:${blank}`}>
-            {booms.map(({ name, share }) => <li><span>{name}</span><span class="bar"><i style={`--share:${(share / most).toFixed(4)}`} />{percent(share)}</span></li>)}
+            {dated.map(({ name, share }) => <li><span>{name}</span><span class="bar"><i style={`--share:${(share / most).toFixed(4)}`} />{percent(share)}</span></li>)}
           </ul>
         </div>
         <div>
           <h3>When they come</h3>
           <p class="grey">Share of futures in which one has come by each year</p>
           <svg class="when" viewBox="0 0 520 250" role="img" aria-label={`${percent(come[0])} by ${endsYears[0]}, ${percent(come[come.length - 1])} by 2100`}>
-            {[0, 0.05, 0.1, 0.15].map((share) => <><line x1="40" x2="440" y1={high(share)} y2={high(share)} class="rule" /><text x="34" y={high(share) + 5} class="end">{percent(share)}</text></>)}
+            {rules.map((share) => <><line x1="40" x2="440" y1={high(share)} y2={high(share)} class="rule" /><text x="34" y={high(share) + 5} class="end">{percent(share)}</text></>)}
             {[2030, 2050, 2070, 2100].map((year) => <text x={across(year)} y="244" class="middle">{year}</text>)}
             <polyline points={come.map((share, at) => `${across(endsYears[at])},${high(share)}`).join(' ')} style="stroke:#111" /><text x="448" y={high(come[come.length - 1]) + 5} style="fill:#111">{percent(come[come.length - 1])}</text>
           </svg>

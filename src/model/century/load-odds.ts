@@ -69,10 +69,10 @@ export function loadWorldOdds(): Facts {
   // What no record holds was read five times by Claude and put to five panels of forecasters. The page gives the lowest and the highest of these voices.
   const readings = setup.readings ?? [], between = (value: (reading: (typeof readings)[number]) => number): [number, number] => [Math.min(...readings.map(value)), Math.max(...readings.map(value))]
   const read = { title: 'Five readings by Claude and five panels of forecasters, on the method page', url: '/method/' }, cent = (share: number): number => Math.round(share * 100)
-  const desk = between((entry) => entry.remoteWork.fast), lost = between((entry) => entry.lossOfControl.fast), warm = figure('warming-today'), natural = figure('pandemic-covid-size-yearly')
+  const desk = between((entry) => entry.remoteWork.fast), lost = between((entry) => entry.lossOfControl.explosive), warm = figure('warming-today'), natural = figure('pandemic-covid-size-yearly')
   return Object.fromEntries([...shortages,
     ['warming', { today: `In 2025 people had warmed the world by ${warm.value} °C.`, source: from(warm) }],
-    ['pace', { today: `Nobody can count this. On the fast path, the readings and the panels put machines that do most desk work between ${desk[0]} and ${desk[1]}.`, source: read }],
-    ['escape', { today: `Nobody can count this. On the fast path, the readings and the panels give AI a chance of ${cent(lost[0])} to ${cent(lost[1])} per cent to escape human control by 2100.`, source: read }],
+    ['pace', { today: `Every future here assumes AI that can do most office work by the end of 2027. The readings and the panels put it later: between ${desk[0]} and ${desk[1]} if progress is fast.`, source: read }],
+    ['escape', { today: `Nobody can count this. If AI comes as soon as is assumed here, the readings and the panels give it a chance of ${cent(lost[0])} to ${cent(lost[1])} per cent to escape human control by 2100.`, source: read }],
     ['engineered', { today: `A natural pandemic as harsh as COVID-19 came about once in ${Math.round(1 / natural.value)} years at the pace of 2000 to 2019.`, source: from(natural) }]] as [string, Fact][])
 }

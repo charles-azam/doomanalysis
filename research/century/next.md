@@ -12,7 +12,7 @@ Results from before 26 December 2026 differ from today’s in these points.
 - **State debt, dear energy and the exports of China** can break or slow a country.
 - **Three assumptions** on how societies answer stand beside each other, and a future is read by the worst level it reaches and not by its end.
 
-- **Growth.** Each century takes one of five published sources, <!--=sources.whole-->1.73<!--/-->% a year on average, and AI that explodes comes on top. To 2031 the Monetary Fund’s forecasts count for what such forecasts were worth.
+- **Growth.** Each century takes one of five published sources, <!--=sources.whole-->1.73<!--/-->% a year on average, and what AI by the end of 2027 adds comes on top. To 2031 the Monetary Fund’s forecasts count for what such forecasts were worth.
 - **AI, the bomb and made epidemics** follow published panels in half of the futures, and readings by Claude in the other half.
 - **Poor countries** gain from AI later and less, by a share drawn for each century, and catch up by a pull drawn between two fits.
 - **Energy, oil and carbon** come from one account, which also runs from the past starts.
@@ -38,7 +38,7 @@ Two faults come from the engine of 26 December 2026 and stand before the others.
 
 The rules that spread one crisis into the next, debt crises, the pressure on industry and the damage above 2 °C act from 2025 on. No past start runs them.
 
-1. **What no past start can test.** Growth from AI, nuclear weapons and made epidemics rest on <!--=count.readings-->five<!--/--> readings by Claude and <!--=count.panels-->five<!--/--> panels, half and half, and the half is a judgment. The country files know what came after every past start, so no start can use them. The forecasts for 2027 to 2029 give the chance with and without the files.
+1. **What no past start can test.** That AI can do most office work by the end of 2027 is assumed in every future, and most published forecasts put it later ([agi.md](agi.md)). Growth from AI, nuclear weapons and made epidemics rest on <!--=count.readings-->five<!--/--> readings by Claude and <!--=count.panels-->five<!--/--> panels, half and half, and the half is a judgment. The country files know what came after every past start, so no start can use them. The forecasts for 2027 to 2029 give the chance with and without the files.
 2. **The level of growth comes from outside**, and so does its shape: five published sources, <!--=sources.first-->1.95<!--/-->% a year to 2050 and <!--=sources.second-->1.61<!--/-->% after on average, where AI does not explode. That each weighs the same is a judgment. With nothing added the rule gives less (section 15).
 3. **Harms that nothing carries yet.** Heat deaths, slow epidemics, the sea, groundwater and lost nature are in the engine since 26 December 2026 and [change little](dangers.md): their published size is some tens of millions of dead in 75 years. Metals have no published figure, and a tipping point of the climate no agreed chance before 2100. If the forecast is still too mild, the cause is how crises feed one another, not a danger missing from the list.
 4. **Too many wars between states from old starts**: <!--=past.stateWars-->28 against 10 from 1980 and 24 against 10 from 1985<!--/-->. Fights of any size come too often as well: <!--=past.fights-->58 against 37 from 1985<!--/-->. Today’s level is taken in the same way, from the 25 years before the start.

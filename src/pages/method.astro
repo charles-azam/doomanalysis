@@ -29,6 +29,7 @@ import bets from '../data/century/bets.json'
 import apartFile from '../data/century/apart.json'
 import energyFile from '../data/century/energy.json'
 import history from '../data/century/history.json'
+import drawnFile from '../data/century/middle-drawn.json'
 import middleFile from '../data/century/middle.json'
 import nestedFile from '../data/century/nested.json'
 import pairs from '../data/century/pairs.json'
@@ -47,7 +48,7 @@ import { countryFiles, worldFile } from '../model/century/load.ts'
 import { blindly, chosenBlind, type Nested } from '../model/century/nested.ts'
 import { growthSet } from '../model/century/growth-words.ts'
 import { inWords } from '../model/century/measure.ts'
-import { behind, fewest, type Middle } from '../model/century/middle-file.ts'
+import { behind, type Middle } from '../model/century/middle-file.ts'
 import type { Replay } from '../model/century/replay.ts'
 import { percent } from '../model/century/replay-words.ts'
 import { ready, stretches } from '../model/century/widen.ts'
@@ -56,7 +57,8 @@ import { compiledContent } from '../../research/century/engine.md'
 import '../styles/century.css'
 import '../styles/century-method.css'
 
-const middle = middleFile as unknown as Middle, nested = nestedFile as unknown as Nested
+/** `dated` holds the same engine with the year of AI drawn from the forecasters, beside which published growth is read. */
+const middle = middleFile as unknown as Middle, dated = drawnFile as unknown as Middle, nested = nestedFile as unknown as Nested
 const files = countryFiles()
 const hazards = worldFile<Hazard>({ kind: 'hazards' }).filter((entry) => !entry.general), technologies = worldFile<Technology>({ kind: 'technology' }), dates = worldFile<Scheduled>({ kind: 'scheduled' })
 const acting = technologies.filter((entry) => effectsRead.some((effect) => actingOn({ technology: entry })[effect])).length
@@ -87,7 +89,7 @@ const later = `over ${healing.far.years} years ${(100 * healing.far.futures[0]).
 type Ends = Record<'pace' | 'energy' | 'warming', number[]>
 const { held } = apartFile as unknown as { held?: { pace: number; own: Ends; slower: Ends } }, fed = energyFile.record.fed, thrifty = fed.filter((entry) => (entry.made[0] + entry.made[1]) / 2 < entry.came).length
 const million = (value: number): string => `$${(value / 1e6).toFixed(1)} million`
-const futures = middle.futures.toLocaleString('en-US'), reached = behind({ middle: middle, year: 2100 }), explosive = middle.roads.explosive
+const futures = middle.futures.toLocaleString('en-US'), reached = behind({ middle: middle, year: 2100 })
 /** Said where some futures stop before the end. */
 const cut = reached === middle.futures ? '' : `, ${reached.toLocaleString('en-US')} by 2100: one that stops counts up to then`
 /** Countries with a conflict inside, and what the world makes a person, in a year of the record. */
@@ -97,7 +99,7 @@ const recorded = (year: number): { fighting: number; income: number } => {
 }
 const then = recorded(history.from), today = recorded(start.year)
 /** What sets the chances. A record stops when more than half of humanity dies within a year. */
-const basis = `Here the record since ${start.year - pairs.sets['2025'].years} sets the chance of a war or a coup, lower where people are richer and freer, so both grow rarer. Growth and clean power follow outside forecasts, and what neither holds is judged: in ${((100 * shelf.stopped) / shelf.futures).toFixed(1)}% of ${shelf.futures.toLocaleString('en-US')} futures more than half of humanity dies within a year, and the record stops.`
+const basis = `Here the record since ${start.year - pairs.sets['2025'].years} sets the chance of a war or a coup, lower where people are richer and freer, so both grow rarer. Growth and clean power follow outside forecasts, and AI that can do most office work by the end of 2027 is assumed. What none of these holds is judged: in ${((100 * shelf.stopped) / shelf.futures).toFixed(1)}% of ${shelf.futures.toLocaleString('en-US')} futures more than half of humanity dies within a year, and the record stops.`
 /** Growth of income a person in the world's best 25 years on record, and in the middle future from the start to 2050, in per cent a year. */
 const spans = Array.from({ length: start.year - 25 - history.from + 1 }, (_, k) => history.from + k).map((year) => ({ year: year, pace: 4 * Math.log(recorded(year + 25).income / recorded(year).income) }))
 const best = spans.reduce((top, entry) => (entry.pace > top.pace ? entry : top)), halfway = middle.all?.halfway ? 4 * Math.log(middle.all.halfway[1] / today.income) : null
@@ -112,10 +114,10 @@ const left = [
   { head: 'Not measured today', text: `Income is the last one known in ${filled('gdp')}. Democracy is taken from similar places in ${filled('libdem')}. What households have is set from countries of like income in ${filled('median')}.` },
   ...missing.filter((entry) => !leading.includes(entry.head)),
   { head: 'Technologies', text: `change a number in ${acting} cases out of ${technologies.length}: child deaths, length of life, growth, clean power or carbon taken from the air. The others are only told. None makes energy or food cheaper.` },
-  { head: 'Explosive AI', text: `reaches incomes far above any ever seen${(explosive.reached ?? explosive.futures) < fewest ? '' : `: in its middle future the richest country makes ${million(explosive.richest[1])} a person a year`}. Yearly growth is added up, and nobody knows what such a sum would buy.` },
+  { head: 'Incomes never seen', text: `come with such AI: in the middle future of 2100 the richest country makes ${million(middle.richest[1])} a person a year. Yearly growth is added up, and nobody knows what such a sum would buy.` },
 ]
 /** The judgments that move the result most. */
-const first = ['Whose view of AI is right', 'Long-run growth', 'Clean power']
+const first = ['AI by the end of 2027', 'Long-run growth', 'Clean power']
 /** The judgments of the data, and one whose figures come from the record. */
 const judged = [...first.map((head) => assumed.find((entry) => entry.head === head)!).map((entry) => (entry.head === 'Long-run growth' ? { ...entry, text: entry.text.replace('is set by hand.', `is set by hand. ${growthSet}`) } : entry)),
   { head: 'Riches and peace', text: `did not come together on the record: the share of states with a conflict inside went from ${fought(history.from)} in ${history.from} to ${fought(1990)} in 1990 and ${fought(start.year)} in ${start.year}, while the world’s income per person became ${(today.income / then.income).toFixed(1)} times as large. The fit cannot tell whether a country calms as it grows rich, so each century draws a share between none and all.` },
@@ -196,7 +198,7 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
         <p class="small grey">Each square is one reading of the evidence of December 2026 · tick and figure: their middle · each ring is what a panel says · half of the centuries follow a reading, half a panel: that weight is judged</p>
         <Readings />
       </details>
-      {middle.desk && middle.window && middle.voices && <details class="fold"><summary>When AI does most desk work and what it adds to growth, beside the panels</summary><Timing desk={middle.desk} window={middle.window} voices={middle.voices} futures={middle.futures} /></details>}
+      {dated.desk && dated.window && dated.voices && middle.window && <details class="fold"><summary>When forecasters expect such AI, and what it adds to growth</summary><Timing assumed={middle.window.all} desk={dated.desk} window={dated.window} voices={dated.voices} futures={dated.futures} /></details>}
       {middle.checks?.nuclearBy && middle.checks.rebels && <details class="fold"><summary>Which quarrels carry the bomb, and where rebels win most often</summary><Likeliest nuclear={middle.checks.nuclearBy} rebels={middle.checks.rebels} futures={middle.futures} /></details>}
     </section>
 
@@ -218,11 +220,11 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
     <section>
       <h2>What it expects, beside what others publish</h2>
       <p class="key small"><span><i class="line" />the record</span><span><i class="band" />the engine: middle and 80% range of {futures} futures{cut}</span><span><i class="band wider" />the same range, as wide as the past asks for</span><span><i class="o published" />published, with its 80% range where there is one</span></p>
-      <Beside middle={middle} factors={factors} lines={['people', 'warming']} growth />
+      <Beside middle={middle} dated={dated} factors={factors} lines={['people', 'warming']} growth />
       {halfway !== null && <p class="small grey">Income a person in the middle future grows {halfway.toFixed(2)}% a year from {start.year} to 2050. The world’s best 25 years on record, {best.year} to {best.year + 25}, had {best.pace.toFixed(2)}%.</p>}
       <details class="fold">
-        <summary>Eight more: births, length of life, child deaths, energy, oil, clean power, carbon and conflicts, and income by the path of AI</summary>
-        <Beside middle={middle} factors={factors} lines={['births', 'life', 'child', 'energy', 'oil', 'clean', 'carbon', 'conflict']} roads />
+        <summary>Eight more: births, length of life, child deaths, energy, oil, clean power, carbon and conflicts, and income by how soon AI comes</summary>
+        <Beside middle={middle} factors={factors} lines={['births', 'life', 'child', 'energy', 'oil', 'clean', 'carbon', 'conflict']} dated={dated} roads />
         {middle.energies && <p class="small grey">Energy in 2100: {percent(middle.energies.above)} of futures use more than the highest of the five published scenarios, {percent(middle.energies.below)} less than the lowest. Those scenarios have no climate policy and burn mostly fuel, where a unit of power takes nearly three of energy.{middle.energies.counted && ` Counted that way, the middle future uses ${middle.energies.counted[1].toFixed(2)} times the energy of 2025, not ${middle.lines.energy.at(-1)![1].toFixed(2)}.`}
           {held && ` The rest is saving: in the middle the world here needs ${held.own.pace[1].toFixed(1)}% less energy a year for the same output, where its best 25 years had ${held.pace.toFixed(1)}%. Kept to that pace, it would use ${held.slower.energy[1].toFixed(2)} times the energy of 2025, and the warming of 2100 would be ${held.slower.warming[1].toFixed(2)} °C, not ${held.own.warming[1].toFixed(2)} °C.`}
           {thrifty > 0 && ` We kept the faster pace. Given the incomes that came, the same rule asked for more energy than the world used from ${thrifty === fed.length ? 'all' : `${inWords(thrifty)} of`} ${inWords(fed.length)} past starts.`}</p>}
@@ -230,7 +232,7 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
       <details class="fold"><summary>Why conflicts fall, and how far to trust it</summary><Slopes now={today.fighting} scores={past} /></details>
       {middle.emitters && middle.goals && <details class="fold"><summary>Carbon dioxide, by the largest emitters</summary><Emitters middle={middle} emitters={middle.emitters} goals={middle.goals} /></details>}
       <details class="fold"><summary>2100, by income today and in the 20 largest countries</summary><Nations nations={middle.nations} futures={reached} /></details>
-      {middle.nations.largest[0].income && <details class="fold"><summary>Income in 2100 in the 20 largest countries, beside the published scenarios</summary><Incomes largest={middle.nations.largest} /></details>}
+      {middle.nations.largest[0].income && <details class="fold"><summary>Income in 2100 in the 20 largest countries, beside the published scenarios</summary><Incomes largest={middle.nations.largest} dated={dated.nations.largest} /></details>}
     </section>
 
     <Weights />

@@ -1,4 +1,4 @@
-import middleFile from '../../data/century/middle.json' with { type: 'json' }
+import middleFile from '../../data/century/middle-drawn.json' with { type: 'json' }
 import projections from '../../data/century/projections.json' with { type: 'json' }
 import { inWords } from './measure.ts'
 import type { Middle } from './middle-file.ts'

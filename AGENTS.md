@@ -19,6 +19,9 @@ its evidence, diagrams and tests. [The engine guide](research/century/engine.md)
 - **Century is the only forecast of the site.** It simulates 177 countries to 2100, 10,000 times. A percentage is the share of
   futures in which a thing happens. Statistics fitted on the record decide how often things happen, and accounting decides what is
   possible. What no record holds follows Claude’s readings in half of the futures and panels of forecasters in the other half.
+- **AGI by the end of 2027 is assumed in every future** (Charles, 30 December 2026: "it has to be our main hypothesis now"). AI can then do most office work, and how fast it
+  spreads is drawn. [The rules and their tests](research/century/agi.md). It is an assumption and no finding: most forecasters put it later, and a page that rests on it says so. The same futures
+  with the forecasters’ years stand beside it (`work: 'later'`, and `'drawn'` for what is held against published forecasts).
 - **A range, never one number.** A future is read by the worst of five levels it reaches at any time, deaths and lost living conditions
   apart. The same futures are run under three assumptions on how societies answer to crises. Nobody knows which is right, and the site says so.
 - **The tests come first.** [Their limits](research/century/tests.md) were written before the engine and do not move. A test that fails is
