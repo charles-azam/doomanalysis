@@ -26,7 +26,7 @@ const book = Object.fromEntries(lands.map(({ iso3 }) => {
   <div class="reading">
     <ul class="scale">{grades.map(({ name, color }) => <li><i style={`background:${color}`} />{name}</li>)}<li><i class="none" />Not simulated</li></ul>
     <div class="card">
-      <p class="who" aria-live="polite"><b>What the scale counts</b><span>Six parts of equal weight. Pass over a country, or press it.</span></p>
+      <p class="who" aria-live="polite"><b>Six parts, one score</b><span>Pass over a country, or press it.</span></p>
       <ul>{measures.map(({ name, short }) => <li><span>{name}<small>{short}</small></span><i /><b></b></li>)}</ul>
       <p class="more-of" />
     </div>

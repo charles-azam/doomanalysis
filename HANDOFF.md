@@ -19,7 +19,7 @@ The country files in `src/data/century/countries/` serve both: the Divides pages
 |---|---|---|
 | The future | `/` | Read a century, One life, What if, Test your guess, AI and jobs, all under `/century/` |
 | The world today | `/today/` | One map of every country, year by year, then every subject of the atlas under seven headings. A country opens its own page, `/countries/<name>/` |
-| Method | `/method/` | How Century works and what it leaves out |
+| Method | `/method/` | How Century works and what it leaves out, in two minutes. Every test, judgment, source and equation is under `/method/details/` |
 
 The menu is in `src/model/site-navigation.ts`. The list of subjects is in `src/model/subjects.ts`: a page of the atlas belongs to one subject, and the line under the menu is made from that list. A new page needs a place in it.
 
@@ -29,7 +29,7 @@ Retired addresses are redirected in `worker/index.ts`, each straight to its last
 
 | Start | What to try | What to keep |
 |---|---|---|
-| [The front page](https://doomanalysis.com/) | Read how people live in 2100, pass over a country on the six maps, then press a catastrophe. Under the globe, press a mark of the timeline | The counts come from `src/data/century/ends.json`, for the page and for the picture of a shared link. The timeline holds the 250 to 450 events that matter in the future being played, with what led to each (`src/model/century/chronicle.ts`); the film stops at the heaviest of them. The bad futures, the catastrophes and the wars come from `worst.json`, where a future that ends counts as the worst. The squares, the globe and the maps share one scale. The three assumptions stand together |
+| [The front page](https://doomanalysis.com/) | Read how people live in 2100, pass over a country on the six maps, then press a catastrophe. Under the globe, press a mark of the timeline | The counts come from `src/data/century/ends.json`, for the page and for the picture of a shared link. The timeline holds the 250 to 450 events that matter in the future being played, with what led to each (`src/model/century/chronicle.ts`); the film stops at the heaviest of them. The bad futures, the catastrophes, the wars of today, the civil wars and the wars between states come from `worst.json`, where a future that ends counts as the worst. All-out means deadlier than the war in Ukraine so far, by the same count (`src/model/century/fights.ts`). The squares, the globe and the maps share one scale. The three assumptions stand together |
 | [A century](https://doomanalysis.com/century/) | Open an event, take it out, compare the two worlds | Every event leads to its causes in that future and to a source of today |
 | [One life](https://doomanalysis.com/century/you/) | Choose a year and a country, then share the link | The title of the shared link says whose life it is |
 | [Test your guess](https://doomanalysis.com/century/2000/) | Name five countries, then read the scores | The engine starts with what was known then |

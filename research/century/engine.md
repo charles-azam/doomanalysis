@@ -1903,6 +1903,7 @@ node --experimental-strip-types scripts/century/published.ts 1000
 node --experimental-strip-types scripts/century/recalibrate.ts 400 2  # recalibrated.json
 node --experimental-strip-types scripts/century/nested.ts --version <number> --name "<what changed>" --runs 200  # nested.json, once for each new version: the last is the one in use
 node --experimental-strip-types scripts/century/pass.ts --workers 13  # every future once, for futures.json, spread.json, middle.json, ahead.json, levels.json, ends.json, parts.json, behind.json, worst.json and telling/shares.json: an hour and a half. --only levels,ends counts some of them
+node --experimental-strip-types scripts/century/pass.ts --workers 13 --only worst  # worst.json alone, some half an hour: every kind of catastrophe with its dead, how the wars of today end, the civil wars of each country, the wars of each pair, the shortages, and each country in its bad futures
 node --experimental-strip-types scripts/century/pass.ts --workers 13 --only spared  # levels-without.json, only after a change of what is not a slow danger
 node --experimental-strip-types scripts/century/pass.ts --workers 13 --only drawn  # middle-drawn.json, the futures that draw the year of AI, after tune.ts
 node --experimental-strip-types scripts/century/tests.ts 240 9 --write  # tests.json, the tests of tests.md, after replay.ts

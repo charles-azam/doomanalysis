@@ -2,9 +2,12 @@
 import Base from '../layouts/Base.astro'
 import ChartKey from '../components/ChartKey.astro'
 import Catastrophes from '../components/Catastrophes.astro'
+import CivilWars from '../components/CivilWars.astro'
 import CountryChart from '../components/CountryChart.astro'
 import FindCountry from '../components/FindCountry.astro'
 import LifeMaps from '../components/LifeMaps.astro'
+import ScoreParts from '../components/ScoreParts.astro'
+import WarsOfToday from '../components/WarsOfToday.astro'
 import '../styles/plain.css'
 import '../styles/front-page.css'
 import { FrontFuture } from '../components/century/FrontFuture.tsx'
@@ -12,33 +15,25 @@ import { frontOf } from '../components/century/opened.ts'
 import type { ShelfFile } from '../components/century/shelf.ts'
 import { futureOf, turnsOf } from '../components/century/today.ts'
 import endsFile from '../data/century/ends.json'
-import fresh from '../data/century/fresh.json'
-import hingesFile from '../data/century/hinges.json'
 import { inSentence, nationOf, nations } from '../data/century/nations.ts'
 import pairsFile from '../data/century/pairs.json'
 import seenFile from '../data/century/seen-2026.json'
 import worstFile from '../data/century/worst.json'
+import historyFile from '../data/century/history.json'
 import levelsFile from '../data/century/levels.json'
-import replay from '../data/century/replay.json'
 import shelfFile from '../data/century/shelf.json'
-import testsFile from '../data/century/tests.json'
 import { catastrophesOf, endsYears, groupsOf, squaresOf, type EndsFile } from '../model/century/ends.ts'
 import { blank, gradeOf, grades } from '../model/century/grades.ts'
+import { beginningsOf } from '../model/century/fights.ts'
 import type { WorstFile } from '../model/century/worst.ts'
-import type { Hinges } from '../model/century/hinges-file.ts'
-import { inWords } from '../model/century/measure.ts'
 import { timesAsOften } from '../model/century/engine.ts'
 import { europeInNato, type LevelsFile } from '../model/century/levels.ts'
-import type { Replay } from '../model/century/replay.ts'
-import { against } from '../model/century/replay-words.ts'
 
 /** The future of the day on which the site is built. The reader's browser changes it for the future of their own day. */
 const turns = turnsOf({ spines: (shelfFile as ShelfFile).spines }), first = frontOf({ seed: futureOf({ turns: turns, date: new Date() }) })
 const spots = Object.fromEntries(nations.map(({ iso3, numeric, name, point }) => [iso3, { numeric: numeric, name: name, point: point }]))
 
 const file = levelsFile as unknown as LevelsFile, all = file.futures
-/** The tests of research/century/tests.md, some of them in several lines: one fails with any of its lines. */
-const asked = new Set(testsFile.lines.map(({ id }) => parseInt(id))).size, failed = new Set(testsFile.lines.filter(({ good }) => !good).map(({ id }) => parseInt(id))).size
 const percent = (share: number): string => (share > 0 && share < 0.01 ? `${(100 * share).toFixed(1)}%` : `${Math.round(100 * share)}%`)
 const middle = file.rows.severe
 /** How the average person lives in 2100, on the scale of the countries. The middle assumption is drawn, and the two others are told under it. */
@@ -52,6 +47,8 @@ const often = [mild, severe, extreme].map((row) => Math.round((100 * catastrophe
 /** The same futures with the year of AI drawn from Claude's readings and the panels of forecasters, all other rules alike. */
 const dated = [{ name: 'By the end of 2027', row: severe }, { name: 'At the forecast dates', row: life.later }].map(({ name, row }) => ({ name: name, share: catastrophesOf({ row: row }) / life.futures })), most = Math.max(...dated.map(({ share }) => share))
 const worst = worstFile as unknown as WorstFile
+/** Civil wars that began on the record, by the rule that counts them in the futures. */
+const recorded = Object.values(historyFile.countries).reduce((sum, { civil }) => sum + beginningsOf({ levels: civil }), 0)
 /** The goods whose price a shortage doubles, and the futures in which people lose decent living conditions under each assumption. */
 const goodNames: Record<string, string> = { batteries: 'Batteries', chips: 'Chips', magnets: 'Rare earths and magnets', grain: 'Grain', oil: 'Oil', copper: 'Copper', medicine: 'Medicines', fertilizer: 'Fertilizer', gas: 'Natural gas' }
 const scarce = Object.entries(worst.dear).map(([good, count]) => ({ name: goodNames[good], share: count / worst.futures }))
@@ -70,23 +67,14 @@ const at2100 = file.years.length - 1, warm = middle.world.warming[at2100]
 const weather = ([['hot', 'A day so hot that it came once in ten years'], ['drought', 'A drought that came once in ten years, where the land is drying'], ['rain', 'A rain that came once in ten years']] as const).map(([kind, name]) => ({ name: name, now: timesAsOften({ kind: kind, warming: 1.4 }), then: warm.map((degrees) => timesAsOften({ kind: kind, warming: degrees })) }))
 
 const largest = ['USA', 'CHN', 'IND', 'NGA', 'BRA', 'DEU'].map((iso3) => nationOf({ iso3: iso3 }))
-
-/** What costs the world most where it happens: the points of life score it takes off 2100 on average, over replays of the same futures without it. */
-const said: Record<string, string> = { ruin: 'Machines end human civilisation', escape: 'An AI escapes and is stopped', alarm: 'A nuclear alarm or crisis between powers at peace', nuclear: 'A nuclear weapon is used', 'made pandemic': 'A pandemic made by people' }
-const harms = (hingesFile as Hinges).lines.filter((line) => said[line.id] !== undefined && line.change !== null).map((line) => ({ name: said[line.id], often: line.often, lost: -(line.change?.living.mean ?? 0) })).sort((a, b) => b.lost - a.lost)
-
-/** The engine against the best simple forecast of each quantity, from every start in the past. */
-const past = [replay, fresh].flatMap((file) => Object.values((file as unknown as Replay).starts)), results = past.flatMap((score) => score.quantities.map((miss) => against({ miss: miss })))
-const score = { wins: results.filter((result) => result === 'wins').length, level: results.filter((result) => result === 'level').length, loses: results.filter((result) => result === 'loses').length }
-const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
 ---
 
-<Base title="the world to 2100" description="177 countries, simulated year by year to 2100, 10,000 times: how people could live in 2100, what could happen to each country, and what would do the most harm." wide>
+<Base title="the world to 2100" description="177 countries, simulated year by year to 2100, 10,000 times: how people could live, the wars and disasters on the way, and what could happen to each country." wide>
   <div class="plain front">
     <div class="opening">
       <div>
         <h1>What could the world look like in 2100?</h1>
-        <p class="lead">A computer plays out the century for {nations.length} countries, year by year, {all.toLocaleString('en-US')} times. Each time is one possible future. All of them assume <a href="/century/ai/">AI that can do most office work by the end of 2027</a>. Most forecasters expect it later.</p>
+        <p class="lead">A Monte Carlo simulation of {nations.length} countries, year by year to 2100, run {all.toLocaleString('en-US')} times. Statistical models fitted on the historical record set how often wars, coups and slumps strike. Accounts of population, income, energy and climate set what follows. What has no precedent, such as AI beyond control, is judged by panels of forecasters and by an AI model, half each. Every run assumes <a href="/century/ai/">AI that can do most office work by the end of 2027</a>, which most forecasters expect later. Each run is one possible future. <a href="/method/">The method</a></p>
         <h2 class="small">How will people live in 2100?</h2>
         <p class="grey">Each square is {life.futures / 100} futures, by the life of the average person in 2100 · today: {grades[gradeOf({ share: life.now })].name.toLowerCase()}</p>
         <div class="squares" role="img" aria-label={groups.map(({ name, count }) => `${name}: ${number(count)}`).join(', ')}>
@@ -105,7 +93,9 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
       <h2>How will people live, country by country?</h2>
       <p class="grey">The same scale · each country in its own good, middle and bad future · a future that ends counts as the worst</p>
       <LifeMaps />
-      <a class="more" href="/method/#score">How the scale is made, and what it rests on</a>
+      <h3 class="under" id="scale">What the scale counts</h3>
+      <p class="grey">Six parts of equal weight, each from 0 to 100 · the score is their geometric mean, so no strong part makes up for a terrible one · <a href="/method/#score">why these six</a></p>
+      <ScoreParts />
     </section>
 
     <section>
@@ -144,15 +134,28 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
           <ul class="bars" style="--color:#a8322c">
             {ruined.map(({ name, share }) => <li><span>{name}</span><span class="bar"><i style={`--share:${(share / ruined[ruined.length - 1].share).toFixed(4)}`} />{percent(share)}</span></li>)}
           </ul>
-          <a class="more" href="/method/#levels">How it is counted</a>
+          <a class="more" href="/method/details/#levels">How it is counted</a>
         </div>
       </div>
+    </section>
+
+    <section>
+      <h2>The wars of today, and how they end</h2>
+      <p class="grey">Those that killed 1,000 or more in battle from January to November 2026, by the count of <a href="https://ucdp.uu.se/downloads/">Uppsala</a> · share of futures still at war at the end of each year · a war is over once it kills under 1,000 a year</p>
+      <WarsOfToday />
+      <p class="grey note">These are deaths in battle that Uppsala can document. The real toll is higher: <a href="https://en.zona.media/article/2026/12/18/russian_losses_2026">about 720,000 Russian soldiers alone</a> since 2022, by one estimate. In Sudan at least <a href="https://www.prio.org/comments/1941">60,000 civilians were killed in attacks</a> in 2025, and the simulation does not count such massacres.</p>
+    </section>
+
+    <section>
+      <h2>Civil wars</h2>
+      <p class="grey">Share of futures with a new civil war by 2100: 1,000 or more killed in battle in a year, even in one region · the average future holds {Math.round(worst.fights.each[0])}, and {recorded} began from {historyFile.from} to 2025</p>
+      <CivilWars />
     </section>
 
     <section class="two wars">
       <div>
         <h2>Wars between states</h2>
-        <p class="grey">Share of futures with a new war: 1,000 or more killed in a year, the fighting of today left out · all-out: 100,000 or more killed, or a nuclear weapon used · which states quarrel is <a href="/method/">judged</a></p>
+        <p class="grey">Share of futures with a new war: 1,000 or more killed in a year, the fighting of today left out · all-out: more killed than in Ukraine so far, 450,000 by the same count, or a nuclear weapon used · which states quarrel is <a href="/method/details/#judged">judged</a></p>
         <table class="often">
           <thead><tr><th></th><th>killed <a href="https://ucdp.uu.se/downloads/">since 2025</a></th><th>new war by 2035</th><th>by 2100</th><th>all-out by 2100</th><th>nuclear by 2100</th></tr></thead>
           <tbody>{wars.map(({ name, killed, near, late, far, nuclear }) => <tr><td>{name}</td><td>{killed}</td><td>{percent(near)}</td><td>{percent(late)}</td><td>{orNone(far)}</td><td>{orNone(nuclear)}</td></tr>)}</tbody>
@@ -179,17 +182,6 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
     </section>
 
     <section>
-      <h2>What would do the most harm</h2>
-      <p class="grey">How much worse the average life is in 2100 where it happens, in points out of 100</p>
-      <ul class="bars" style="--color:#a8322c">
-        {harms.map((harm) => (
-          <li><span>{harm.name}<small>happens in {Math.round(100 * harm.often)}% of futures</small></span><span class="bar"><i style={`--share:${(harm.lost / harms[0].lost).toFixed(4)}`} />{harm.lost >= 20 ? Math.round(harm.lost) : harm.lost.toFixed(1)}</span></li>
-        ))}
-      </ul>
-      <p class="act"><a class="button" href="/century/hinges/">Remove one, and see what happens instead</a></p>
-    </section>
-
-    <section>
       <div>
         <h2>One life in one future</h2>
         <p class="grey">What a person would live through, from birth to old age</p>
@@ -199,17 +191,6 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
           <button class="button">Follow this life</button>
         </form>
       </div>
-    </section>
-
-    <section>
-      <h2>Would it have worked before?</h2>
-      <p class="grey">The simulation started again in {inWords(starts.length)} past years, from {starts[0]} to {starts[starts.length - 1]}, knowing nothing later · {results.length} comparisons · the rules by which one crisis feeds the next act only from 2025, so no past start tests them</p>
-      <div class="verdict" role="img" aria-label={`Closer than the best simple forecast in ${score.wins} comparisons, level in ${score.level}, further off in ${score.loses}`}>
-        <span style={`flex:${score.wins};background:#1f569f;color:#fff`}>{score.wins}</span><span style={`flex:${score.level};background:#dcdcd6`}>{score.level}</span><span style={`flex:${score.loses};background:#e39a6a`}>{score.loses}</span>
-      </div>
-      <ul class="legend"><li><i style="background:#1f569f" />closer than the best simple forecast</li><li><i style="background:#dcdcd6" />level</li><li><i style="background:#e39a6a" />further off</li></ul>
-      <a class="more" href="/method/#tests">It failed {failed} of the {asked} tests written before it</a>
-      <a class="more" href="/method/">How it works, and where it fails</a>
     </section>
   </div>
 </Base>

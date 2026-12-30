@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro'
+import Named from '../../components/century/method/Named.astro'
+import dangersTests from '../../data/century/dangers-tests.json'
+import endsFile from '../../data/century/ends.json'
+import judgement from '../../data/century/judgement.json'
+import pairs from '../../data/century/pairs.json'
+import partsFile from '../../data/century/parts.json'
+import replayFile from '../../data/century/replay.json'
+import rightsFile from '../../data/century/rights.json'
+import start from '../../data/century/starts/2025.json'
+import testsFile from '../../data/century/tests.json'
+import { responses } from '../../model/century/engine.ts'
+import { groupsOf, type EndsFile } from '../../model/century/ends.ts'
+import { gradeOf, grades, measures } from '../../model/century/grades.ts'
+import { inWords } from '../../model/century/measure.ts'
+import { answersSaid } from '../../model/century/levels.ts'
+import type { PartsFile } from '../../model/century/parts-file.ts'
+import type { Replay } from '../../model/century/replay.ts'
+import '../../styles/plain.css'
+import '../../styles/method.css'
+
+/** The method in two minutes. Everything else is on the page of details. */
+const { rows, futures } = endsFile as unknown as EndsFile, parts = partsFile as unknown as PartsFile
+const count = (value: number): string => value.toLocaleString('en-US'), states = start.countries.length, record = start.year - pairs.sets['2025'].years
+const past = (replayFile as unknown as Replay).starts['2000'], named = past.conflict.happened, { top, countries: asked } = past.conflict
+/** A test has a line for each assumption it is asked under, and fails when one of them does. */
+/* tests/century-ends.test.ts holds the words about those that failed against the results. */
+const lines = [...testsFile.lines, ...dangersTests.lines], numbered = (some: typeof lines): number => new Set(some.map(({ id }) => id)).size, tests = numbered(lines), failed = numbered(lines.filter(({ good }) => !good))
+const gradeName = (share: number): string => grades[gradeOf({ share: share })].name.toLowerCase(), fine = (counts: number[]): string => count(counts[0] + counts[1])
+const { places: rights } = rightsFile as unknown as { places: Record<string, { law: number; liberty: number }> }, hundred = (share: number): number => Math.round(100 * share)
+const steps = [
+  { name: 'Start from today', does: `${states} countries as they are: people by age, income, rulers, weapons, quarrels, and the wars under way.` },
+  { name: 'Draw what happens', does: 'Each year, each country has a chance of a war, a coup, a slump or a disaster. It depends on its income, its freedom, its neighbours and its past.' },
+  { name: 'Work out what follows', does: 'A war kills, cuts income, sends people away and weakens the law. Carbon warms the world. The next year starts from there.' },
+  { name: `Repeat ${count(futures)} times`, does: 'Each run to 2100 draws other events. A percentage on this site is the share of runs in which a thing happens.' },
+]
+const sources: { kind: string; from: string; sets: string; link?: string }[] = [
+  { kind: 'Counted', from: `the record, since ${record} for conflicts`, sets: 'How often wars, coups and slumps come, what they cost, how they end' },
+  { kind: 'Published', from: 'the United Nations, the International Monetary Fund, the climate panel of the United Nations and others', sets: 'Births and deaths, growth in the next years, warming, epidemics and earthquakes' },
+  { kind: 'Judged', from: `${inWords(judgement.panels.length)} panels of forecasters and ${inWords(judgement.readings.length)} readings by Claude, an AI model, half each`, sets: 'What never happened: an AI beyond control, a pandemic made by people, a nuclear war' },
+  { kind: 'Judged', from: 'Claude, from the sources listed on each country’s page', sets: `Who quarrels with whom, and over what, in ${states} countries` },
+  { kind: 'Assumed', from: 'this site. Most forecasters expect it later', sets: 'In every future, AI can do most office work by the end of 2027', link: '/century/ai/' },
+]
+const missing: { head: string; text: string; link?: { name: string; url: string } }[] = [
+  { head: 'Massacres.', text: 'Only deaths in battle are counted. In Sudan most of those killed in 2025 were civilians under attack, and they are missing.', link: { name: 'PRIO', url: 'https://www.prio.org/comments/1941' } },
+  { head: 'The dead nobody could document.', text: 'War deaths follow the count of Uppsala. Real tolls are higher, in Ukraine by a wide margin.', link: { name: 'Mediazona', url: 'https://en.zona.media/article/2026/12/18/russian_losses_2026' } },
+  { head: 'New borders.', text: 'No state is born and none disappears, but Taiwan can come under Beijing.' },
+  { head: 'Inequality.', text: 'Inside each country it stays as it is today.' },
+  { head: 'Most of trade and finance.', text: 'Only debt, the prices of a few goods and the trade that a war breaks are followed.' },
+  { head: 'Great turns.', text: 'Started in the 1980s, it does not see democracy spread. From nearly every past start, it does not see how rich China becomes.' },
+]
+---
+
+<Base title="Method" description="How the simulation works, how it did on the past, and what it leaves out, in two minutes.">
+  <div class="plain how">
+    <h1>How it works</h1>
+    <ol class="steps">{steps.map(({ name, does }) => <li><h2>{name}</h2><p>{does}</p></li>)}</ol>
+
+    <section>
+      <h2>Where the numbers come from</h2>
+      <table class="origins"><tbody>{sources.map(({ kind, from, sets, link }) => <tr><th>{kind}</th><td>{link ? <a href={link}>{sets}</a> : sets}</td><td class="from">{from}</td></tr>)}</tbody></table>
+    </section>
+
+    <section id="tests">
+      <h2>Would it have worked before?</h2>
+      <p class="say">We started it in 2000, with what was known then. It named the {named} countries where fighting was most likely to begin. By 2025 it had begun in {top.engine} of them. A formula that knows four facts about each country gets {past.conflict.rival.top}, and names drawn from a hat about {Math.round((named * named) / asked)}. A lead that small over the formula could be luck.</p>
+      <Named score={past} />
+      <p class="say">It also had to pass {tests} tests, each written before the part of the simulation that it checks. The first eight then helped to set it. It failed {inWords(failed)}. In a warmer world deadly storms and famines grow rarer, unless crises set each other off. If societies adapt, far too few countries grow poorer. As wells run dry, the farms of the world lose a little more than studies expect. And slow dangers such as heat should always make things worse, but in two of the comparisons they make no difference.</p>
+      <p><a class="more" href="/method/details/#tests">Every test</a> <a class="more" href="/century/2000/">Every past start</a></p>
+    </section>
+
+    <section id="levels">
+      <h2>Three assumptions, because nobody knows</h2>
+      <p class="say">No record tells how societies will answer to a hotter world and to each other’s crises. So all the futures are run three times. This site shows the middle one.</p>
+      <table class="origins answers">
+        <thead><tr><th></th><th>What is assumed</th><th>Futures that end good or great</th></tr></thead>
+        <tbody>{responses.map((response) => <tr><th>{answersSaid[response].name}</th><td>{answersSaid[response].says}</td><td class="figure">{count(groupsOf({ row: rows[response] })[0].count)}</td></tr>)}</tbody>
+      </table>
+    </section>
+
+    <section id="score">
+      <h2>What makes a good life here</h2>
+      <p class="say">Six parts count the same, each from 0 to 100: {new Intl.ListFormat('en-GB').format(measures.map(({ name }) => name.toLowerCase()))}. <a href="/#scale">What each one measures</a>. A life is {grades.slice(0, -1).map(({ name, from }) => `${name.toLowerCase()} from ${Math.round(100 * from)}`).join(', ')}, and {grades[grades.length - 1].name.toLowerCase()} below.</p>
+      <p class="say"><b>A harsh law, well applied, does not make a good life.</b> Law says whether rules hold for everyone. Liberties say whether people may speak, believe, move and choose. The parts are multiplied, so a strong one cannot hide a weak one. Saudi Arabia has {hundred(rights.SAU.law)} for law and {hundred(rights.SAU.liberty)} for liberties, and its score is {hundred(parts.places.SAU.score)}: {gradeName(parts.places.SAU.score)}. A rule written before the formula asks for this: where people have few rights, life is hard at best, however rich they are.</p>
+      <p class="say"><b>The weights are a choice.</b> With law and liberties as one part instead of two, China would be {gradeName(parts.places.CHN.once)} today, not {gradeName(parts.places.CHN.score)}, and {fine(parts.once)} futures would end good or great, not {fine(parts.used)}.</p>
+    </section>
+
+    <section>
+      <h2>What it leaves out</h2>
+      <ul class="gaps">{missing.map(({ head, text, link }) => <li><b>{head}</b> {text}{link && <> <a href={link.url}>{link.name}</a></>}</li>)}</ul>
+    </section>
+
+    <section>
+      <h2>Who made it</h2>
+      <p class="say">One person, with Claude, an AI model that wrote the code, the country files and the texts. No journal has reviewed it. The code, the data and the tests are public, so anyone can check them.</p>
+      <p><a class="more" href="/method/details/">The method in detail</a> <a class="more" href="/method/details/#data">Data and licences</a> <a class="more" href="https://github.com/charles-azam/doomanalysis">The code</a></p>
+    </section>
+  </div>
+</Base>

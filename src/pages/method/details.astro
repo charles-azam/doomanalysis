@@ -1,61 +1,58 @@
 ---
-import Base from '../layouts/Base.astro'
-import Beside from '../components/century/method/Beside.astro'
-import Chances from '../components/century/method/Chances.astro'
-import Emitters from '../components/century/method/Emitters.astro'
-import EventCosts from '../components/century/method/EventCosts.astro'
-import Held from '../components/century/method/Held.astro'
-import Incomes from '../components/century/method/Incomes.astro'
-import Levels from '../components/century/method/Levels.astro'
-import Slow from '../components/century/method/Slow.astro'
-import Tests from '../components/century/method/Tests.astro'
-import healing from '../data/century/healing.json'
-import levelled from '../data/century/levels.json'
-import Likeliest from '../components/century/method/Likeliest.astro'
-import Named from '../components/century/method/Named.astro'
-import Nations from '../components/century/method/Nations.astro'
-import Readings from '../components/century/method/Readings.astro'
-import Slopes from '../components/century/method/Slopes.astro'
-import SlowEnds from '../components/century/method/SlowEnds.astro'
-import Voices from '../components/century/method/Voices.astro'
-import Timing from '../components/century/method/Timing.astro'
-import Year from '../components/century/method/Year.astro'
-import Weights from '../components/century/Weights.astro'
-import judgement from '../data/century/judgement.json'
-import { assumed, data, earlier, missing, perhapsNew } from '../data/century/method.ts'
-import slowly from '../data/century/dangers-tests.json'
-import { onIncome, onNames, onRanges, onRises, onWorld } from '../data/century/replay-verdict.ts'
-import bets from '../data/century/bets.json'
-import apartFile from '../data/century/apart.json'
-import energyFile from '../data/century/energy.json'
-import history from '../data/century/history.json'
-import drawnFile from '../data/century/middle-drawn.json'
-import middleFile from '../data/century/middle.json'
-import nestedFile from '../data/century/nested.json'
-import pairs from '../data/century/pairs.json'
-import projections from '../data/century/projections.json'
-import rates from '../data/century/rates.json'
-import shelf from '../data/century/shelf.json'
-import stamps from '../data/century/stamps.json'
-import freshFile from '../data/century/fresh.json'
-import replayFile from '../data/century/replay.json'
-import start from '../data/century/starts/2025.json'
-import partsFile from '../data/century/parts.json'
-import { gradeOf, grades, measures } from '../model/century/grades.ts'
-import type { PartsFile } from '../model/century/parts-file.ts'
-import { missedTurn, oneBlind, unreached } from '../model/century/limits.ts'
-import { countryFiles, worldFile } from '../model/century/load.ts'
-import { blindly, chosenBlind, type Nested } from '../model/century/nested.ts'
-import { growthSet } from '../model/century/growth-words.ts'
-import { inWords } from '../model/century/measure.ts'
-import { behind, type Middle } from '../model/century/middle-file.ts'
-import type { Replay } from '../model/century/replay.ts'
-import { percent } from '../model/century/replay-words.ts'
-import { ready, stretches } from '../model/century/widen.ts'
-import { acting as actingOn, effectsRead, type Hazard, type Scheduled, type Technology } from '../model/century/world-files.ts'
-import { compiledContent } from '../../research/century/engine.md'
-import '../styles/century.css'
-import '../styles/century-method.css'
+import Base from '../../layouts/Base.astro'
+import Beside from '../../components/century/method/Beside.astro'
+import Chances from '../../components/century/method/Chances.astro'
+import Emitters from '../../components/century/method/Emitters.astro'
+import EventCosts from '../../components/century/method/EventCosts.astro'
+import Held from '../../components/century/method/Held.astro'
+import Incomes from '../../components/century/method/Incomes.astro'
+import Levels from '../../components/century/method/Levels.astro'
+import Slow from '../../components/century/method/Slow.astro'
+import Tests from '../../components/century/method/Tests.astro'
+import healing from '../../data/century/healing.json'
+import levelled from '../../data/century/levels.json'
+import Likeliest from '../../components/century/method/Likeliest.astro'
+import Named from '../../components/century/method/Named.astro'
+import Nations from '../../components/century/method/Nations.astro'
+import Readings from '../../components/century/method/Readings.astro'
+import Slopes from '../../components/century/method/Slopes.astro'
+import SlowEnds from '../../components/century/method/SlowEnds.astro'
+import Voices from '../../components/century/method/Voices.astro'
+import Timing from '../../components/century/method/Timing.astro'
+import Year from '../../components/century/method/Year.astro'
+import Weights from '../../components/century/Weights.astro'
+import judgement from '../../data/century/judgement.json'
+import { assumed, data, earlier, missing, perhapsNew } from '../../data/century/method.ts'
+import slowly from '../../data/century/dangers-tests.json'
+import { onIncome, onNames, onRanges, onRises, onWorld } from '../../data/century/replay-verdict.ts'
+import bets from '../../data/century/bets.json'
+import apartFile from '../../data/century/apart.json'
+import energyFile from '../../data/century/energy.json'
+import history from '../../data/century/history.json'
+import drawnFile from '../../data/century/middle-drawn.json'
+import middleFile from '../../data/century/middle.json'
+import nestedFile from '../../data/century/nested.json'
+import pairs from '../../data/century/pairs.json'
+import projections from '../../data/century/projections.json'
+import rates from '../../data/century/rates.json'
+import shelf from '../../data/century/shelf.json'
+import stamps from '../../data/century/stamps.json'
+import freshFile from '../../data/century/fresh.json'
+import replayFile from '../../data/century/replay.json'
+import start from '../../data/century/starts/2025.json'
+import { missedTurn, oneBlind, unreached } from '../../model/century/limits.ts'
+import { countryFiles, worldFile } from '../../model/century/load.ts'
+import { blindly, chosenBlind, type Nested } from '../../model/century/nested.ts'
+import { growthSet } from '../../model/century/growth-words.ts'
+import { inWords } from '../../model/century/measure.ts'
+import { behind, type Middle } from '../../model/century/middle-file.ts'
+import type { Replay } from '../../model/century/replay.ts'
+import { percent } from '../../model/century/replay-words.ts'
+import { ready, stretches } from '../../model/century/widen.ts'
+import { acting as actingOn, effectsRead, type Hazard, type Scheduled, type Technology } from '../../model/century/world-files.ts'
+import { compiledContent } from '../../../research/century/engine.md'
+import '../../styles/century.css'
+import '../../styles/century-method.css'
 
 /** `dated` holds the same engine with the year of AI drawn from the forecasters, beside which published growth is read. */
 const middle = middleFile as unknown as Middle, dated = drawnFile as unknown as Middle, nested = nestedFile as unknown as Nested
@@ -71,10 +68,6 @@ const filled = (what: string): string => {
   const places = new Set(start.filled.filter((entry) => entry.what === what && !entry.how.startsWith('V-Dem')).flatMap((entry) => entry.places))
   return new Intl.ListFormat('en-GB').format(countries.filter((country) => places.has(country.iso3)).map((country) => country.name))
 }
-
-/** The life score with law and liberties as one part instead of two, beside the one in use. */
-const parts = partsFile as unknown as PartsFile, gradeName = (share: number): string => grades[gradeOf({ share: share })].name.toLowerCase(), fineIn = (counts: number[]): string => (counts[0] + counts[1]).toLocaleString('en-US')
-const regraded = Object.values(parts.places).filter(({ score, once }) => gradeOf({ share: score }) !== gradeOf({ share: once })).length
 
 const { starts } = replayFile as unknown as Replay
 const score = starts['2000']
@@ -124,30 +117,16 @@ const judged = [...first.map((head) => assumed.find((entry) => entry.head === he
   ...assumed.filter((entry) => !first.includes(entry.head))]
 /** How many of a long list stand open. */
 const open = 3
-/** The whole method in three sentences. */
-const minute = [
-  `${countries.length} countries go from ${start.year} to 2100 a year at a time. People are born, earn, vote, move and fight, and the carbon they burn warms the world.`,
-  'The past sets the chance of what it can count, such as wars and coups. What no past can count, such as an AI that escapes, is judged by Claude, a language model, and by panels of forecasters, half and half.',
-  `The dice were thrown for ${shelf.futures.toLocaleString('en-US')} futures. A percentage is the share of them where a thing happens. A future you read is one of them, in sentences that Claude wrote.`,
-]
 /** The full note, kept in one place, without the marks that scripts/century/guide.ts finds its numbers by. Its links to other notes of the repository lead to the parts of this page. */
 const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[^>]*>.*?<\/h1>/s, '').replaceAll('href="data.md"', 'href="#data"').replaceAll('href="replay.md"', 'href="/century/2000/"').replace(/<a href="[a-z-]+\.md">(.*?)<\/a>/g, '$1').replaceAll('fertilizer', 'fertiliser')
 ---
 
-<Base title="Method" description="How the century engine works: what it counts, what is judged, how it did when started in 2000, and what it leaves out.">
+<Base title="The method in detail" description="Every test, judgment, source and equation of the simulation.">
   <div class="century-main"><div class="method">
     <header>
-      <h1>How a century is simulated</h1>
-      {minute.map((sentence) => <p class="minute">{sentence}</p>)}
+      <h1>The method in detail</h1>
+      <p class="minute">Every test, judgment, source and equation. <a class="act" href="/method/">The short version</a> takes two minutes.</p>
     </header>
-
-    <section id="score">
-      <h2>How the life of a country is scored</h2>
-      <p class="small grey">Six parts of equal weight, each from 0 to 100 · the score is their geometric mean, so that no strong part makes up for a terrible one · fighting takes a share off the whole</p>
-      <ul class="six">{measures.map(({ name, text }) => <li><b>{name}</b> {text}.</li>)}</ul>
-      <p class="trust">{grades.map(({ name, from }) => `${name} from ${Math.max(0, Math.round(100 * from))}`).join(', ')}. The dead are not in the average, so the catastrophes that killed them are marked beside it. In the bad future of a country, one in ten is worse, and one that ends counts as the worst.</p>
-      <p class="trust"><b>The weights are a choice.</b> They come from <a href="https://github.com/charles-azam/doomanalysis/blob/main/research/century/life-score.md">checks written before the formula</a>. Were law and liberties one part instead of two, {regraded} of the {countries.length} countries would change grade today: China would be {gradeName(parts.places.CHN.once)}, not {gradeName(parts.places.CHN.score)}. Of {parts.futures.toLocaleString('en-US')} futures {fineIn(parts.once)} would end good or great, not {fineIn(parts.used)}. The {parts.ended} that end before 2100 would be the same.</p>
-    </section>
 
     <section id="levels">
       <h2>How bad it gets, under three assumptions</h2>
@@ -186,7 +165,7 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
       </details>
     </section>
 
-    <section>
+    <section id="judged">
       <h2>What is judged, and by whom</h2>
       <p class="basis">{basis}</p>
       <p class="small grey">Right: how often in an average century, or the share of futures that see one by 2100 · {futures} futures</p>

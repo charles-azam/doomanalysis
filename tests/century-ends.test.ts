@@ -58,6 +58,10 @@ test('a grade is told by countries that live so today, and the maps start from t
   // The other choice of weights moves lives between grades, and no future past its end.
   assert.deepEqual([futures, ended, used], [10000, rows.severe.ended, rows.severe.grades])
   assert.equal(sum(once) + ended, futures)
-  const page = readFileSync('src/pages/method.astro', 'utf8')
+  const page = readFileSync('src/pages/method/index.astro', 'utf8')
   assert.match(page, /id="score"/)
+  // The method page tells in words which tests failed: storms and famines (12), poorer countries (8a), farms without wells (19) and slow dangers that change nothing (21).
+  const failed = ['tests', 'dangers-tests'].flatMap((name) => (JSON.parse(readFileSync(`src/data/century/${name}.json`, 'utf8')) as { lines: { id: string; good: boolean }[] }).lines).filter(({ good }) => !good).map(({ id }) => id)
+  assert.deepEqual([...new Set(failed)].sort(), ['12', '19', '21', '8a'])
+  for (const words of ['deadly storms and famines grow rarer', 'too few countries grow poorer', 'As wells run dry', 'slow dangers such as heat', 'AI can do most office work by the end of 2027']) assert.ok(page.includes(words), words)
 })
