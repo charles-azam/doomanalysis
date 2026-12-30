@@ -5,26 +5,25 @@ import { geoGraticule10, geoNaturalEarth1, geoOrthographic, geoPath } from 'd3-g
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import geography from 'world-atlas/countries-110m.json' with { type: 'json' }
-import levelsFile from '../src/data/century/levels.json' with { type: 'json' }
+import endsFile from '../src/data/century/ends.json' with { type: 'json' }
 import spread from '../src/data/century/spread.json' with { type: 'json' }
 import start from '../src/data/century/starts/2025.json' with { type: 'json' }
 import observations from '../src/data/atlas/observations.json' with { type: 'json' }
 import type { Economy } from '../src/data/atlas/metrics.ts'
-import { rangeOf } from '../src/data/century/risks.ts'
 import { placeOf } from '../src/data/places.ts'
 import { illustrations } from '../src/data/production/figures.ts'
 import { routes } from '../src/data/production/index.ts'
 import { pictures, pictureSize } from '../src/data/share.ts'
 import { ranked, referenceYear } from '../src/model/atlas-present.ts'
 import { century } from '../src/model/century/engine.ts'
+import { groupsOf, squaresOf, type EndsFile } from '../src/model/century/ends.ts'
 import { gradeOf, grades as scoreGrades } from '../src/model/century/grades.ts'
-import { outcomes, type LevelsFile } from '../src/model/century/levels.ts'
 import { loadSetup } from '../src/model/century/load.ts'
 import { mapScale, missingColor } from '../src/model/map-scale.ts'
 
 /**
  * Draws the pictures social networks show beside a shared link (`src/data/share.ts`) from the data of the pages:
- * how bad the futures get, the opening map of World, two supply chains of Industries, the globes of Century. Run `npm run pictures`
+ * how people live in 2100, the opening map of World, two supply chains of Industries, the globes of Century. Run `npm run pictures`
  * after a change of that data, look at the files in `public/share/`, and correct the alt texts if they changed.
  *
  * sharp comes with Astro. Its text engine has to be told to read Computer Modern from node_modules.
@@ -133,7 +132,6 @@ function globe({ x, y, radius, turn, fills }: { x: number; y: number; radius: nu
   )
 }
 
-const file = levelsFile as unknown as LevelsFile
 /** The life score of every country in 2025, and in the middle of all futures in 2100, in the colours of the book. */
 function centuryPicture(): string {
   const run = century({ setup: loadSetup({ from: 2025 }), seed: 1, to: 2025 })
@@ -156,22 +154,19 @@ function centuryPicture(): string {
   })
 }
 
-/** How bad the futures get, in the words of the front page: the lowest and the highest share of futures under the three assumptions. */
+/** How people live in 2100 in a hundred squares, in the words of the front page. */
 function sitePicture(): string {
-  const left = 56, wide = 760, rows = Object.values(file.rows)
-  const drawn = outcomes.map(({ from, to, name, like, color }, at) => {
-    const shares = rows.map((row) => row.levels.slice(from - 1, to).reduce((sum, count) => sum + count, 0) / file.futures), range = { low: Math.min(...shares), high: Math.max(...shares) }, top = 262 + 91 * at
-    const [near, far] = [range.low, range.high].map((share) => Math.max(5, (wide * share) / 0.7))
-    return text({ x: left, y: top, size: 28, words: name }) + text({ x: left + 13.6 * name.length + 26, y: top, size: 23, words: like, color: soft }) +
-      `<rect x="${left}" y="${top + 12}" width="${far.toFixed(1)}" height="34" fill="${color}" fill-opacity="0.42"/><rect x="${left}" y="${top + 12}" width="${near.toFixed(1)}" height="34" fill="${color}"/>` +
-      text({ x: left + far + 16, y: top + 39, size: 30, words: rangeOf(range) + (at === 0 ? ' of futures' : ''), bold: true })
-  })
+  const ends = endsFile as unknown as EndsFile, number = (value: number): string => value.toLocaleString('en-US')
+  // The end is told shorter here, where a line has less room.
+  const groups = groupsOf({ row: ends.rows.severe }).map((group): [string, string, string, number] => [group.name, group.name === 'It ends' ? 'half of humanity dies, or machines rule' : group.like.replace(' today, or worse', ''), group.color, group.count])
+  const colors = squaresOf({ counts: groups.map(([, , , count]) => count) }).flatMap((many, at) => Array.from({ length: many }, () => groups[at][2])), side = 45, step = 51
   return picture({
     body:
       head +
-      text({ x: 54, y: 150, size: 55, words: 'How bad will this century get?' }) +
-      text({ x: 56, y: 195, size: 26, words: `People killed, or ruined by poverty, heat or the sea · ${start.countries.length} countries, simulated ${file.futures.toLocaleString('en-US')} times`, color: soft }) +
-      drawn.join(''),
+      text({ x: 54, y: 156, size: 55, words: 'How will people live in 2100?' }) +
+      text({ x: 56, y: 200, size: 26, words: `${start.countries.length} countries, simulated ${number(ends.futures)} times · each square is ${ends.futures / 100} futures`, color: soft }) +
+      colors.map((color, at) => `<rect x="${56 + step * (at % 10)}" y="${230 + 38 * Math.floor(at / 10)}" width="${side}" height="32" rx="2" fill="${color}"/>`).join('') +
+      groups.map(([name, like, color, count], at) => { const top = 268 + 92 * at; return `<rect x="604" y="${top - 21}" width="24" height="24" fill="${color}"/>` + text({ x: 736, y: top, size: 31, words: number(count), anchor: 'end' }) + text({ x: 756, y: top, size: 31, words: name }) + text({ x: 756, y: top + 32, size: 22, words: like, color: soft }) }).join(''),
   })
 }
 

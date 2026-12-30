@@ -7,12 +7,12 @@ export const grades = [
   { from: -1, name: 'Harsh', color: '#a8322c' },
 ] as const
 export const measures = [
-  { key: 'health', name: 'Health', text: 'Newborns who would reach 70' },
-  { key: 'safety', name: 'Safety', text: 'People who feel safe walking alone after dark, fewer in war. A survey counts for less where people cannot speak freely' },
-  { key: 'comfort', name: 'Comfort', text: 'People with more than $20 a day, 2021 prices' },
-  { key: 'surroundings', name: 'Surroundings', text: 'People breathing air under 35 µg/m³ of fine dust, where the year averages below 29 °C' },
-  { key: 'law', name: 'Law', text: 'V-Dem’s index of the rule of law' },
-  { key: 'liberty', name: 'Liberties', text: 'V-Dem’s indices of the civil liberties of women, freedom from forced labour included, and of everyone' },
+  { key: 'health', name: 'Health', short: 'would live to 70', text: 'Newborns who would reach 70' },
+  { key: 'safety', name: 'Safety', short: 'feel safe at night', text: 'People who feel safe walking alone after dark, fewer in war. A survey counts for less where people cannot speak freely' },
+  { key: 'comfort', name: 'Comfort', short: 'live on over $20 a day', text: 'People with more than $20 a day, 2021 prices' },
+  { key: 'surroundings', name: 'Surroundings', short: 'clean air, no extreme heat', text: 'People breathing air under 35 µg/m³ of fine dust, where the year averages below 29 °C' },
+  { key: 'law', name: 'Law', short: 'rule of law, an index', text: 'V-Dem’s index of the rule of law' },
+  { key: 'liberty', name: 'Liberties', short: 'freedoms, an index', text: 'V-Dem’s indices of the civil liberties of women, freedom from forced labour included, and of everyone' },
 ] as const
 /** The colour of a country whose record has broken off, on every picture and on the spine of the book: civilisation has ended. */
 export const blank = '#161513'

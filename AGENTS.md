@@ -12,8 +12,10 @@ its evidence, diagrams and tests. [The engine guide](research/century/engine.md)
 - **One map leads to every country.** `/today/` holds the only world map of national statistics (`WorldMap.tsx`): pass over a country for its figure
   and its history since 1960, press it to keep it, open its page. Three figures run on to 2100. There is no separate list of countries
   (Charles: a tab for them "seems like a small subset" of the page of today). What a page can show it shows there: never behind a link to a second map.
-- **No code without its words.** A reader does not know what level 3 is. Outside the method page the five levels are said in words
-  (`outcomes` in `src/model/century/levels.ts`): how many people in ten are killed or ruined.
+- **One scale for how people live.** The front page reads the 10,000 futures, the globe and the maps in the same five grades, from great to harsh
+  (`src/model/century/grades.ts`), today first: a country that has collapsed is shown collapsed. The dead are not in an average life, so the catastrophes
+  are marked beside it (`src/model/century/ends.ts`). The weights of the score are a choice, the method page shows what another choice gives, and they are not changed to please one country.
+- **No code without its words.** A reader does not know what level 3 is. The five levels of killed and ruined stay on the method page.
 - **Century is the only forecast of the site.** It simulates 177 countries to 2100, 10,000 times. A percentage is the share of
   futures in which a thing happens. Statistics fitted on the record decide how often things happen, and accounting decides what is
   possible. What no record holds follows Claude’s readings in half of the futures and panels of forecasters in the other half.
@@ -55,7 +57,7 @@ and delivery times. Make the evidence, assumptions, calculations and judgments i
   The forecasters’ figures are typed in `scripts/century/panels.ts`.
 - A change of the engine or of a country file changes every future. Rebuild in the order of section 18 of the engine guide.
   `tests/century-stamps.test.ts` names every result that another engine made.
-- `levels.json` (the front page), `futures.json` and `ahead.json` (the country pages) count the same 10,000 futures. A numbered
+- `ends.json` (the front page), `levels.json` (the method page), `futures.json` and `ahead.json` (the country pages) count the same 10,000 futures. A numbered
   future follows the middle assumption. A run with `quiet` gives other futures under the same numbers: use it for counting only,
   never beside a numbered future.
 - Sides of a conflict are named organisations with sources, never a people or a faith. No jokes about victims, no living

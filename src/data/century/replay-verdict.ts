@@ -196,6 +196,15 @@ export function onRanges({ scores }: { scores: readonly Score[] }): string {
   const said = ({ out, of, due }: { out: number; of: number; due: number }): string => (out > 1.25 * due ? 'too sure of itself' : out < 0.75 * due ? 'more careful than it had to be' : 'about right')
   return `For each number the engine gives a range that should hold what comes eight times in ten. We started it in ${word(scores.length)} ${scores.length === 1 ? 'year' : 'years'} of the past and looked in ${scores[0].to}. On conflicts, wars and coups the range held ${violence.of - violence.out} times in ${violence.of}, so it was ${said(violence)}. On people, income, health, democracy, energy and warming it held ${rest.of - rest.out} times in ${rest.of}: ${said(rest)}.`
 }
+/** The large countries that grew richer than their range from most starts of the past. The others stayed inside it, so there is nothing to say of them. */
+export function onRises({ scores }: { scores: readonly Score[] }): string {
+  const above = new Map<string, number>()
+  for (const { fans } of scores) for (const { name, lines } of fans) {
+    const income = lines.find(({ id }) => id === 'gdp'), last = income === undefined ? 0 : income.high.length - 1
+    if (income !== undefined && (income.truth[last] ?? 0) > income.high[last]) above.set(name, (above.get(name) ?? 0) + 1)
+  }
+  return [...above].filter(([, count]) => 2 * count > scores.length).map(([name, count]) => `It did not see ${name} rise: from ${word(count)} of ${word(scores.length)} starts, its people are richer in ${scores[0].to} than the range allowed.`).join(' ')
+}
 /** The totals of the world against the United Nations, and against the simple rule that came closer than the engine most often. */
 export function onWorld({ score }: { score: Score }): string {
   const { engine, un, level } = closer({ rows: worldwide({ score: score }) })

@@ -54,7 +54,9 @@ in `public/share/`, with their alt texts in `src/data/share.ts`. `npm run pictur
 | `npm run century:check` | Checks every country file, every telling and every written history, if there is one, against its rules |
 | `node --experimental-strip-types scripts/century/record.ts 7 2030` | Prints what happens in one decade of future 7, with causes |
 | `node --experimental-strip-types scripts/century/ensemble.ts 10000` | Runs all the futures and writes the figures of the shelf and of Your life |
-| `node --experimental-strip-types scripts/century/levels.ts 10000` | Runs all the futures under each of the three assumptions and counts the worst level each reaches, for the front page |
+| `node --experimental-strip-types scripts/century/levels.ts 10000` | Runs all the futures under each of the three assumptions and counts the worst level each reaches, for the method page |
+| `node --experimental-strip-types scripts/century/ends.ts 10000 13` | Runs all the futures under each of the three assumptions and counts how people live in 2100, for the front page |
+| `node --experimental-strip-types scripts/century/parts.ts 10000 13` | Writes what the life score of each country is made of, and how the futures would end under another choice of weights |
 | `node --experimental-strip-types scripts/century/tests.ts 240 9 --write` | Runs the tests of [tests.md](research/century/tests.md) and writes the table of the method page |
 | `node --experimental-strip-types scripts/century/ai.ts` | Runs 2028 to 2036 with every job kept and with the jobs lost to AI, for `/century/ai/` |
 | `node --experimental-strip-types scripts/century/countries.ts` | Runs all the futures again and writes the ranges and dangers of the country pages, `ahead.json` |

@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import historyFile from '../src/data/century/history.json' with { type: 'json' }
 import replayFile from '../src/data/century/replay.json' with { type: 'json' }
 import rivalFile from '../src/data/century/rival.json' with { type: 'json' }
-import { bestRule, onIncome, onNames, onNumber, onRanges, onStill, onTotals, onWorld, ruled, stood, stories } from '../src/data/century/replay-verdict.ts'
+import { bestRule, onIncome, onNames, onNumber, onRanges, onRises, onStill, onTotals, onWorld, ruled, stood, stories } from '../src/data/century/replay-verdict.ts'
 import { assumed } from '../src/data/century/method.ts'
 import { growthSet, growthWords } from '../src/model/century/growth-words.ts'
 import { remaining } from '../src/model/century/limits.ts'
@@ -94,6 +94,9 @@ test('Where the engine loses to the simplest rule, and where its ranges are too 
 
   // The share its ranges held, in words anybody can check: violence and the rest, never together.
   const ranged = (truths: Record<string, number>): Score => ({ ...score, to: 2025, totals: Object.entries(truths).map(([id, truth]) => ({ id: id, name: id, unit: '', truth: truth, low: 1, middle: 2, high: 3 }) as Total) })
+  const rising = (truth: number): Score => ({ to: 2025, fans: [{ iso3: 'AAA', name: 'Aland', continent: 'Asia', lines: [{ id: 'gdp', low: [1], quarter: [2], middle: [3], threeQuarters: [4], high: [5], truth: [truth] }] }] }) as unknown as Score
+  assert.equal(onRises({ scores: [rising(6), rising(7), rising(4)] }), 'It did not see Aland rise: from two of three starts, its people are richer in 2025 than the range allowed.')
+  assert.equal(onRises({ scores: [rising(6), rising(4), rising(4)] }), '')
   assert.equal(onRanges({ scores: [ranged({ war: 9, coups: 9, conflicts: 2, states: 2, stateWars: 2, people: 2, income: 2, oil: 2, life: 2, births: 2 })] }), 'For each number the engine gives a range that should hold what comes eight times in ten. We started it in one year of the past and looked in 2025. On conflicts, wars and coups the range held 3 times in 5, so it was too sure of itself. On people, income, health, democracy, energy and warming it held 5 times in 5: more careful than it had to be.')
 })
 
