@@ -104,12 +104,16 @@ export function chronicleOf({ run, words, idle = [] }: { run: Century; words: Wo
   }
   entries.sort((a, b) => a.year - b.year || b.weight - a.weight)
   // The third war of two countries comes from the second, and only through it from the epidemic behind the first: what already led to another of its causes is left out.
-  const roots = new Map<number, Set<number>>()
-  for (const one of entries) {
-    const older = new Set(one.from.flatMap((n) => [...(roots.get(n) ?? [])]))
-    roots.set(one.n, new Set([...one.from, ...older]))
-    one.from = one.from.filter((n) => !older.has(n)).slice(0, mostFrom)
+  // The whole chain is read first: a war and the coup it led to can fall in one year, in either order.
+  const own = new Map(entries.map(({ n, from }) => [n, from])), roots = new Map<number, Set<number>>()
+  const behind = (n: number): Set<number> => {
+    const known = roots.get(n), all = known ?? new Set<number>(), next = known ? [] : [...(own.get(n) ?? [])]
+    for (let cause = next.pop(); cause !== undefined; cause = next.pop()) if (!all.has(cause)) { all.add(cause); next.push(...(own.get(cause) ?? [])) }
+    roots.set(n, all)
+    return all
   }
+  // A year of shortages can stand on both sides of a thing. Of two that led to each other the first is kept.
+  for (const one of entries) one.from = one.from.filter((n) => !one.from.some((other) => other !== n && behind(other).has(n) && (other < n || !behind(n).has(other)))).slice(0, mostFrom)
   return entries
 }
 /** The entries that stand for a stretch of years where not all fit: the heaviest of each lane first, `each` of them, then the heaviest of what is left, in the order of the years. */
