@@ -6,7 +6,7 @@ Written on 30 December 2026, before a line of the engine was changed. The limits
 
 **By the end of 2027 AI can do most work done at a computer, in every future.** This is the site’s assumption, not a finding. Published forecasters put such an AI later: those of 2026 give 14 to 23 chances in 100 to rapid progress by 2030, and the middle of their dates lies between 2047 and 2052 ([LEAP, wave 8](https://leap.forecastingresearch.org/reports/wave8), [Karger and others 2026](https://doi.org/10.21033/wp-2026-07)). The futures in which the date is drawn stay beside these.
 
-**Since 30 December 2026 every page of the site rests on this hypothesis.** The figures of this note come from trials of 600 futures, before the 10,000 of the site were made.
+**Since 30 December 2026 every page of the site rests on this hypothesis.** The tests below were run on trials of 600 futures, before the 10,000 of the site were made.
 
 **The unknown is how fast it spreads**, and what people do with it. Being able to do a job, being used for it and having taken it are three things.
 
@@ -79,7 +79,24 @@ Test 38 is the one most likely to fail. Until now the engine made almost nothing
 
 ## What the futures hold
 
-600 futures with all thirteen rules, where societies adapt badly. A share can be off by about three points. Ranges hold eight futures in ten. The futures with a drawn date were played with the rules on lost work and lost income too, for a fair comparison (`work: 'later'`).
+The 10,000 futures of the site, with all thirteen rules, where societies adapt badly (`ends.json`). The futures with a drawn date were played with the rules on lost work and lost income too, for a fair comparison (`work: 'later'`).
+
+| | The date of AI drawn | AGI by 2027 |
+|---|---|---|
+| Average life in 2100: good or great | 11.3% | 15.9% |
+| Fair | 60.9% | 61.3% |
+| Hard or harsh | 22.5% | 15.3% |
+| Ended: machines in control, or more than half of all people killed within a year | 5.3% | 7.6% |
+| One person in ten killed within ten years, or ended | 13.3% | 17.4% |
+| of them, machines in control as the main cause | 3.9% | 8.1% |
+
+**AGI by 2027 makes both ends likelier.** More futures end well, and more end in a catastrophe. Nearly all of the added catastrophes come from machines. Claude’s three readings give an escape in the century 12 to 14 chances in 100 if progress is that fast, against 1 to 5 if it is slower (rule 8). This is a judgment: no record holds such an event.
+
+**The answer of societies weighs as much as the date.** Good or great futures are 23.7% where societies adapt, 15.9% where they adapt badly and 12.6% where crises set each other off.
+
+### What the trials add
+
+600 futures. A share can be off by about three points. Ranges hold eight futures in ten.
 
 | | The date of AI drawn | AGI by 2027 | AGI by 2027, every job kept |
 |---|---|---|---|
@@ -103,7 +120,7 @@ Pair by pair, AGI by 2027 adds 3.8 points (give or take 2.1) of good futures, ta
 
 The advances the engine names come sooner. Median years, with the date drawn and with AGI by 2027: a cancer vaccine made for one patient 2045 and 2040, new antibiotics 2050 and 2040, prevention of Alzheimer’s 2054 and 2045, a first medicine against ageing 2061 and 2050, fusion on the grid 2052 and 2042, a household robot 2045 and 2037.
 
-**The answer of societies weighs more than the pace of the machines.** Good or great futures are 26% where societies adapt, 17% where they adapt badly and 13% where crises set each other off. They are 16% both where AI spreads in under five years and where it takes over ten.
+**The pace of the spread changes little.** Good or great futures are 16% both where AI spreads in under five years and where it takes over ten.
 
 ## What is not in it
 
