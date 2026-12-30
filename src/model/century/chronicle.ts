@@ -1,4 +1,5 @@
 import { arcsOf, type Arc } from './arcs.ts'
+import { waySaid, type Ended } from './fights.ts'
 import type { Idle } from './idle.ts'
 import { deadIn, hungerOf, list, lossOf, people, slowDeadOf, weigh } from './measure.ts'
 import { endingSaid, labelOf, noteOf } from './notes.ts'
@@ -35,7 +36,7 @@ const back = 3, mostFrom = 3, mostWhy = 2
 const without = [{ people: 1e8, weight: 110 }, { people: 5e8, weight: 140 }, { people: 1e9, weight: 170 }, { people: 2e9, weight: 200 }]
 const near = (value: number): number => (value === 0 ? 0 : Number(value.toPrecision(3)))
 
-export function chronicleOf({ run, words, idle = [] }: { run: Century; words: Words; /** What machines do to work, by year (idle.ts). */ idle?: Idle[] }): Entry[] {
+export function chronicleOf({ run, words, idle = [], ended = [] }: { run: Century; words: Words; /** What machines do to work, by year (idle.ts). */ idle?: Idle[]; /** How the wars of today end in it (fights.ts). */ ended?: Ended[] }): Entry[] {
   const count = run.ids.length, last = run.stopped ?? run.to, name = (iso3: string): string => words.names[iso3] ?? iso3, byNumber = new Map(run.events.map((event) => [event.n, event]))
   const arcs = arcsOf({ events: run.events, stopped: run.stopped }).flatMap((arc) => [arc, ...arc.allies])
   /** The share of the output of the world made in the countries of an event, the year before. */
@@ -102,6 +103,11 @@ export function chronicleOf({ run, words, idle = [] }: { run: Century; words: Wo
     one.from = [...from]
     one.why = noteOf({ event: event, century: run, words: words }).because.filter(({ n }) => !home.has(n)).slice(0, mostWhy).map(({ n, year, label }) => (n >= 0 ? `${year}: ${label}` : label))
   }
+  // The wars that were under way before the first year are told by their end. Its weight is judged: from that of a war of two small states up, with those the war killed in 2026.
+  entries.push(...ended.flatMap(({ places, killed, over, way, again, dead }, at): Entry[] => over === null ? [] : [{
+    n: -100 - at, year: over, to: over, lane: places.length === 2 ? 'war' : 'civil', says: `The war ${places.length === 2 ? `between ${list(places.map(name))}` : `in ${name(places[0])}`} ends: ${waySaid({ way: way, places: places, name: name })}`, places: places, dead: 0,
+    weight: near(45 + 25 * Math.log10(killed / 1000)), more: [(dead ?? 0) >= 1000 ? `${people(dead!)} more killed from 2027 on` : '', again === null ? '' : `war again in ${again}`].filter(Boolean).join(' · ') || undefined, from: [], why: [],
+  }]))
   entries.sort((a, b) => a.year - b.year || b.weight - a.weight)
   // The third war of two countries comes from the second, and only through it from the epidemic behind the first: what already led to another of its causes is left out.
   // The whole chain is read first: a war and the coup it led to can fall in one year, in either order.
@@ -123,7 +129,7 @@ export function chiefOf({ entries, most, each }: { entries: Entry[]; most: numbe
 }
 /** The name of an entry on its own lane, which already says that it is a famine or a civil war. */
 export const nameOn = ({ entry }: { entry: Pick<Entry, 'says' | 'lane'> }): string => {
-  const short = entry.says.replace(/^(?:Civil war|Famine) in (?:the )?/, '').replace(/^War between (.+) and (.+)$/, '$1 and $2').replace(/^A pandemic made by people$/, 'Made by people').replace(/ because of machines$/, '')
+  const short = entry.says.replace(/^(?:Civil war|Famine) in (?:the )?/, '').replace(/^War between (.+) and (.+)$/, '$1 and $2').replace(/^A pandemic made by people$/, 'Made by people').replace(/ because of machines$/, '').replace(/^The war (?:in|between) (?:the )?(.+) ends: .+$/, '$1: over')
   return `${short[0].toUpperCase()}${short.slice(1)}`
 }
 /** "310,000 killed", or nothing where the record counts nobody. */

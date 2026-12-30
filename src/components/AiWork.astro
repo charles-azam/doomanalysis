@@ -1,0 +1,53 @@
+---
+import aiFile from '../data/century/ai.json'
+import worstFile from '../data/century/worst.json'
+import { lands, viewBox } from '../data/century/lands.ts'
+import { nations } from '../data/century/nations.ts'
+import type { AiFile } from '../model/century/ai-file.ts'
+import type { WorstFile } from '../model/century/worst.ts'
+
+/** What AI does to work over all the futures: a map for each year of the file but the first, when almost nobody has lost work yet, with the figures of the country under the mouse, and how often AI escapes. The outlines are those of LifeMaps, on the same page. */
+const file = aiFile as unknown as AiFile, from = 1, { futures, kinds } = worstFile as unknown as WorstFile
+const steps = [{ from: -1, name: 'under 3%', color: '#ece7f2' }, { from: 0.03, name: '3 to 10%', color: '#c9b8dc' }, { from: 0.1, name: '10 to 20%', color: '#9e7fc0' }, { from: 0.2, name: '20 to 30%', color: '#71479f' }, { from: 0.3, name: 'over 30%', color: '#3f1d66' }]
+const colorOf = (share: number): string => steps.findLast(({ from }) => share >= from)!.color
+const people = (millions: number): string => (millions >= 1000 ? `${(millions / 1000).toFixed(1)} billion` : `${Number(millions.toPrecision(2))} million`), percent = (share: number): string => (share < 0.01 ? 'under 1%' : `${Math.round(100 * share)}%`)
+const maps = file.years.map((year, at) => ({ year: year, all: `${people(file.world.out[at][1])} people, ${percent(file.world.share[at][1])} of all workers`, groups: steps.map(({ color }) => ({ color: color, ids: lands.filter(({ iso3 }) => colorOf(file.countries[iso3].out[at]) === color).map(({ iso3 }) => iso3) })) })).slice(from)
+const book = Object.fromEntries(nations.map(({ iso3, name }) => [iso3, [name, ...file.countries[iso3].out.slice(from).map(percent)]]))
+const often = (count: number): string => `${((100 * count) / futures).toFixed(1)}%`
+---
+
+<div class="ai-work">
+  <div class="maps">
+    {maps.map(({ year, all, groups }) => (
+      <figure>
+        <figcaption><b>{year}</b><span data-all={all}>{all}</span></figcaption>
+        <svg viewBox={viewBox} role="img" aria-label={`${year}: ${all} out of work because of AI`}>
+          <use href="#land-others" class="none" />
+          {groups.map(({ color, ids }) => <g fill={color}>{ids.map((iso3) => <use href={`#land-${iso3}`} data-iso={iso3} />)}</g>)}
+          <use class="on" />
+        </svg>
+      </figure>
+    ))}
+  </div>
+  <ul class="scale">{steps.map(({ name, color }) => <li><i style={`background:${color}`} />{name}</li>)}</ul>
+  <script type="application/json" set:html={JSON.stringify(book)} />
+</div>
+<p class="escape">AI escapes human control and is stopped, after killing many, in <b>{often(kinds.escape.futures)}</b> of futures. It is not stopped, and ends civilisation, in <b>{often(kinds.ruin.futures)}</b>. No record holds this, so it is <a href="/method/details/#judged">judged</a>.</p>
+<a class="more" href="/century/ai/">Who loses work, what states lose and what follows</a>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.ai-work')) {
+    const book = JSON.parse(root.querySelector('script')!.textContent ?? '{}') as Record<string, [name: string, ...shares: string[]]>
+    const lines = [...root.querySelectorAll<HTMLElement>('figcaption span')], outlines = [...root.querySelectorAll('use.on')]
+    let kept = ''
+    const show = (iso3: string): void => {
+      const entry = book[iso3]
+      for (const outline of outlines) outline.setAttribute('href', entry === undefined ? '' : `#land-${iso3}`)
+      lines.forEach((line, at) => { line.textContent = entry === undefined ? line.dataset.all! : `${entry[0]}: ${entry[at + 1]} of workers` })
+    }
+    const at = (event: Event): string => (event.target as Element).closest<SVGUseElement>('use[data-iso]')?.dataset.iso ?? ''
+    root.addEventListener('pointerover', (event) => { if (event.pointerType === 'mouse') show(at(event) || kept) })
+    root.addEventListener('pointerleave', () => show(kept))
+    root.addEventListener('click', (event) => { if ((event.target as Element).closest('svg') !== null) { kept = at(event) === kept ? '' : at(event); show(kept) } })
+  }
+</script>

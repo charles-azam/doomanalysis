@@ -5,6 +5,7 @@ import { beatsOf, frontReel } from '../src/components/century/front-film.ts'
 import { chiefOf, chronicleOf, killedSaid, lanes, nameOn, type Entry } from '../src/model/century/chronicle.ts'
 import { century } from '../src/model/century/engine.ts'
 import { idleOf } from '../src/model/century/idle.ts'
+import { waySaid } from '../src/model/century/fights.ts'
 import { loadSetup, loadWords } from '../src/model/century/load.ts'
 import type { Century, Happening } from '../src/model/century/setup.ts'
 
@@ -33,6 +34,10 @@ test('a mock future: one entry for a war that flares up twice and for the shorta
   assert.ok(by(6).weight > by(12).weight * 0.5 && entries.every(({ weight }) => weight > 0))
   assert.deepEqual([nameOn({ entry: by(2) }), killedSaid({ entry: by(6) }), killedSaid({ entry: by(12) })], ['Pakistan', '40,000 killed', ''])
   assert.deepEqual(chiefOf({ entries: entries, most: 3, each: 1 }).length, 3)
+  // The wars of today are told by their end, and one that never ends is not.
+  const ended = chronicleOf({ run: run, words: words, ended: [{ places: ['IND', 'PAK'], killed: 60_000, over: 2029, way: 'second', again: null, dead: 90_000 }, { places: ['PAK'], killed: 1000, over: 2031, way: 'fades', again: 2034, dead: 400 }, { places: ['USA'], killed: 5000, over: null, way: 'never', again: null, dead: 9000 }] }).filter(({ n }) => n <= -100)
+  assert.deepEqual(ended.map(({ year, lane, says, more }) => [year, lane, says, more]), [[2029, 'war', 'The war between India and Pakistan ends: Pakistan wins', '90,000 more killed from 2027 on'], [2031, 'civil', 'The war in Pakistan ends: fighting fades, no deal', 'war again in 2034']])
+  assert.ok(ended[0].weight > ended[1].weight && ended.every(({ dead }) => dead === 0), 'the dead of the past are not counted again')
 })
 
 test('mock entries: a decade whose heaviest event is too close or one more of the same still gets a stop, and so does one that has nothing else', () => {
@@ -44,6 +49,9 @@ test('mock entries: a decade whose heaviest event is too close or one more of th
     entry(9, 2026, 999, 'war', ['USA']),
   ]
   assert.deepEqual(beatsOf({ entries: entries }).map(({ n }) => n), [1, 3, 4, 5, 7, 8])
+  // The end of a war of today takes no place of the wars to come, and two of them are enough.
+  const old = [entry(-100, 2032, 95, 'war', ['UKR']), entry(-101, 2034, 94, 'civil', ['YEM']), entry(-102, 2038, 93, 'civil', ['SOM'])]
+  assert.deepEqual(beatsOf({ entries: [...entries, ...old] }).map(({ n }) => n), [1, -100, -101, 3, 4, 5, 7, 8])
 })
 
 test('real futures: hundreds of events, each with its causes before it, every catastrophe among them, and a film that stops all through the century', () => {
@@ -62,7 +70,16 @@ test('real futures: hundreds of events, each with its causes before it, every ca
     if (film.data.stops === null) for (const decade of [203, 204, 205, 206, 207, 208, 209]) assert.ok(beats.some(({ year }) => Math.floor(year / 10) === decade), `${seed}: a stop in the ${decade}0s`)
     else assert.ok(beats.some(({ year }) => year === until), `${seed}: what ends the record is a stop`)
     assert.ok(JSON.stringify(film).length < 130_000)
+    // Each war of today ends in its own way, on the same day in the list of the events and in the table under it.
+    assert.ok(film.ended.length >= 12 && film.ended.every(({ killed }, at) => killed >= 1000 && (at === 0 || killed <= film.ended[at - 1].killed)))
+    for (const { places, over, way } of film.ended) if (over !== null) assert.ok(entries.some((entry) => entry.n <= -100 && entry.year === over && entry.places.join() === places.join() && entry.says.endsWith(waySaid({ way: way, places: places, name: (iso3) => words.names[iso3] ?? iso3 }))), `${seed}: ${places.join('-')} over in ${over}`)
   }
+})
+
+test('the wars of today do not end alike in two futures', () => {
+  const [one, other] = [1305, 752].map((seed) => frontOf({ seed: seed }).ended)
+  assert.deepEqual(one.map(({ places }) => places), other.map(({ places }) => places), 'the same wars')
+  assert.ok(one.filter(({ over, way }, at) => over !== other[at].over || way !== other[at].way).length >= 8)
 })
 
 test('counting jobs while a future is played leaves it as it is, and nothing that kills a million is missing', () => {

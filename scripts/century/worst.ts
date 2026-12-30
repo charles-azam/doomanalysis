@@ -3,6 +3,8 @@ import { century } from '../../src/model/century/engine.ts'
 import { oldOf } from '../../src/model/century/fights.ts'
 import { published } from '../../src/model/century/published.ts'
 import { examplesOf, killedBy, kinds, seenIn, worstOf, type Seen, type Told } from '../../src/model/century/worst.ts'
+import { nearestIn } from '../../src/components/century/front-film.ts'
+import { frontOf } from '../../src/components/century/opened.ts'
 import { marksIn, openedAt } from '../../src/components/century/passages.ts'
 import type { Setup } from '../../src/model/century/setup.ts'
 import type { Counter } from './counter.ts'
@@ -18,7 +20,7 @@ function tells({ data, n, year, also }: { data: ReturnType<typeof published>['da
   const opened = openedAt({ chapters: data.book.chapters, notes: data.notes, year: year, also: also })
   return opened?.year === year && marksIn(opened.content).includes(n)
 }
-/** One future for the map of each kind, taken from the first of the ten thousand: its dead are near the middle of all, and its text, opened at the year of the event, tells it. */
+/** One future for the map of each kind, taken from the first of the ten thousand: its dead are near the middle of all, its text, opened at the year of the event, tells it, and the page of that future counts the same dead. */
 export function shownOf({ seen, middles, setup }: { seen: Seen[]; middles: Record<string, Told>; setup: Setup }): Record<string, NonNullable<Told['example']>> {
   const examples: Record<string, NonNullable<Told['example']>> = {}
   for (const { id, years, listed = false } of kinds) {
@@ -27,6 +29,9 @@ export function shownOf({ seen, middles, setup }: { seen: Seen[]; middles: Recor
       // A war is told from the year it began, and taken out by its beginning.
       const end = run.events.find(({ key }) => key === struck.key)!, cause = id === 'war' ? run.events.find(({ n }) => n === end.because.find((from) => run.events.some((event) => event.n === from)))! : end
       if (!tells({ data: data, n: cause.n, year: cause.year, also: listed })) continue
+      // The page of a future adds what heat kills over the decades of an epidemic: a reader must not find two numbers for one event.
+      const entry = nearestIn({ entries: frontOf({ seed: seed }).entries, year: cause.year, killed: struck.size })
+      if (entry === null || Math.abs(entry.dead / struck.size - 1) >= 0.05) continue
       const without = century({ setup: setup, seed: seed, to: 2100, response: 'severe', removed: new Set([cause.key]), scales: run.scales })
       const at = run.ids.indexOf(cause.places[0]), people = run.series.pop[(cause.year - run.from) * run.ids.length + at]
       // Two futures drift apart, and what differs elsewhere years later is not the war's doing: its dead are those of its own country, or of its two sides.

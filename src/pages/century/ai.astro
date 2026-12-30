@@ -18,7 +18,7 @@ import { amount } from '../../model/atlas-present.ts'
 
 const file = aiFile as unknown as AiFile, jobs = jobsFile as Jobs, middle = file.world, last = file.years.length - 1
 const percent = (share: number): string => (share > 0 && share < 0.01 ? `${(100 * share).toFixed(1)}%` : `${Math.round(100 * share)}%`)
-const people = (millions: number): string => (millions >= 1000 ? `${(millions / 1000).toFixed(1)} billion` : `${Math.round(millions / 10) * 10} million`)
+const people = (millions: number): string => (millions >= 1000 ? `${(millions / 1000).toFixed(1)} billion` : `${Number(millions.toPrecision(2))} million`)
 /** The share of workers out of work, in five steps of one colour. */
 const steps = [{ from: 0.3, name: 'over 30%', color: '#3f1d66' }, { from: 0.2, name: '20 to 30%', color: '#71479f' }, { from: 0.1, name: '10 to 20%', color: '#9e7fc0' }, { from: 0.03, name: '3 to 10%', color: '#c9b8dc' }, { from: -1, name: 'under 3%', color: '#ece7f2' }]
 const colorOf = (share: number): string => steps.find((step) => share >= step.from)!.color

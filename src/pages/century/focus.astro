@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro'
+import '../../styles/plain.css'
+import '../../styles/front-page.css'
+import { FrontFuture } from '../../components/century/FrontFuture.tsx'
+import { frontOf } from '../../components/century/opened.ts'
+import type { ShelfFile } from '../../components/century/shelf.ts'
+import { futureOf, turnsOf } from '../../components/century/today.ts'
+import { dossiers } from '../../data/century/files.ts'
+import { nations } from '../../data/century/nations.ts'
+import shelfFile from '../../data/century/shelf.json'
+import worstFile from '../../data/century/worst.json'
+import type { WorstFile } from '../../model/century/worst.ts'
+
+/** One future in full: any of them by the number in the address, else the one of the day. */
+const turns = turnsOf({ spines: (shelfFile as ShelfFile).spines }), first = frontOf({ seed: futureOf({ turns: turns, date: new Date() }) })
+const spots = Object.fromEntries(nations.map(({ iso3, numeric, name, point }) => [iso3, { numeric: numeric, name: name, point: point }]))
+const { futures, fights } = worstFile as unknown as WorstFile
+/** What each war of today is about, in the words of the country file, and by when half of all the futures are done with it. */
+const quarrel = (iso3: string): string => dossiers.find((entry) => entry.iso3 === iso3)!.divides.filter((divide) => !divide.away).reduce((best, divide) => (divide.rung > best.rung ? divide : best)).title
+const wars = Object.fromEntries(Object.entries(fights.today).map(([id, { over }]) => [id, { about: id.includes('-') ? null : quarrel(id), half: over[1] }]))
+---
+
+<Base title="One future, year by year to 2100" description="Everything that happens in one of 10,000 simulated futures: its wars, catastrophes and discoveries on a timeline, and how the wars of today end in it." wide>
+  <div class="plain front focus-page">
+    <h1>One future, year by year</h1>
+    <p class="lead">One of {futures.toLocaleString('en-US')} runs of the simulation, not a forecast. Chance draws when each thing happens, so another future has others.</p>
+    <FrontFuture whole first={first} turns={turns} spots={spots} futures={futures} wars={wars} client:load />
+    <section>
+      <h2>One life in one future</h2>
+      <p class="grey">What a person would live through, from birth to old age</p>
+      <form class="life" action="/century/you/">
+        <label>Year of birth<input name="born" type="text" inputmode="numeric" pattern="[0-9]{4}" placeholder="Year" required title="A year, such as 1998" /></label>
+        <label>Country<select name="in" required><option value="">Choose a country</option>{[...nations].sort((a, b) => a.name.localeCompare(b.name, 'en')).map((nation) => <option value={nation.iso3}>{nation.name}</option>)}</select></label>
+        <button class="button">Follow this life</button>
+      </form>
+    </section>
+  </div>
+</Base>
