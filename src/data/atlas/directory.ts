@@ -18,7 +18,7 @@ export type Section = Chapter | 'world' | 'profile' | 'trade' | 'dependencies' |
 export type Directory = Record<Section, Row[]>
 /** The names these pages had before, and the short words readers type for them. Each finds the page as its title does. */
 export const otherNames: Partial<Record<Section, string[]>> = {
-  world: ['Statistics', 'World atlas'],
+  world: ['Statistics', 'World statistics', 'World atlas'],
   trade: ['Trade', 'Economy', 'Economy & trade'],
   profile: ['Economic profile'],
   dependencies: ['Dependencies', 'Economic dependencies'],

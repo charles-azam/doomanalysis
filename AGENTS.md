@@ -4,11 +4,16 @@ Read [HANDOFF.md](HANDOFF.md) first: what the site is, the decisions that hold a
 [README.md](README.md) lists the pages and the commands. [Research methods](research/methodology.md) covers the atlas,
 its evidence, diagrams and tests. [The engine guide](research/century/engine.md) covers the simulation.
 
-## Current direction · 25 December 2026
+## Current direction · 30 December 2026
 
-- The menu has four words: **The future** (`/`), **Countries** (`/countries/`), **Today** (`/today/`) and **Method** (`/method/`).
+- The menu has three words: **The future** (`/`), **The world today** (`/today/`) and **Method** (`/method/`).
   It is in `src/model/site-navigation.ts`. Every page of the atlas belongs to one subject of `src/model/subjects.ts`;
   a new page needs a place there.
+- **One map leads to every country.** `/today/` holds the only world map of national statistics (`WorldMap.tsx`): pass over a country for its figure
+  and its history since 1960, press it to keep it, open its page. Three figures run on to 2100. There is no separate list of countries
+  (Charles: a tab for them "seems like a small subset" of the page of today). What a page can show it shows there: never behind a link to a second map.
+- **No code without its words.** A reader does not know what level 3 is. Outside the method page the five levels are said in words
+  (`outcomes` in `src/model/century/levels.ts`): how many people in ten are killed or ruined.
 - **Century is the only forecast of the site.** It simulates 177 countries to 2100, 10,000 times. A percentage is the share of
   futures in which a thing happens. Statistics fitted on the record decide how often things happen, and accounting decides what is
   possible. What no record holds follows Claude’s readings in half of the futures and panels of forecasters in the other half.

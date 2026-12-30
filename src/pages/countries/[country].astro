@@ -7,6 +7,7 @@ import '../../styles/plain.css'
 import '../../styles/country-page.css'
 import { economies } from '../../data/atlas/france-economy.ts'
 import { goodsNames } from '../../data/atlas/goods-names.ts'
+import { metrics } from '../../data/atlas/metrics.ts'
 import officialNames from '../../data/atlas/product-names.json'
 import observations from '../../data/atlas/observations.json'
 import { ahead, inSentence, nations, type Nation } from '../../data/century/nations.ts'
@@ -37,7 +38,7 @@ const unit = (goods[0]?.value ?? 0) >= 1e9 ? { name: 'Billion', size: 1e9 } : { 
 const amount = (value: number): string => { const count = value / unit.size; return count >= 10 ? Math.round(count).toLocaleString('en-US') : count >= 0.05 ? count.toFixed(1) : 'under 0.1' }
 /** The subjects that can be opened on one country: people, power, trade and land. */
 const statistics = subjects.flatMap((subject) => { const page = subject.pages.find(({ href }) => /^\/(societies|economy|planet)\//.test(href)); return page === undefined || subject.title === 'What divides each country' ? [] : [{ title: subject.title, href: `${page.href}?country=${iso3}` }] })
-const parts: [string, string][] = [['Past and future', '#past'], ['What could happen', '#risks'], ['What divides it', '#divides'], ['What it sells', '#sells'], ['Every statistic', '#statistics']]
+const parts: [string, string][] = [['Past and future', '#past'], ['What could happen', '#risks'], ['What divides it', '#divides'], ['What it sells', '#sells'], ['Everything else', '#statistics']]
 ---
 
 <Base title={`${name}, 1960 to 2100`} description={`${name}: income and life expectancy since 1960 and in ${ahead.futures.toLocaleString('en-US')} simulated futures, what could happen by 2100 and what divides it today.`} wide>
@@ -99,8 +100,8 @@ const parts: [string, string][] = [['Past and future', '#past'], ['What could ha
     </section>
 
     <section id="statistics">
-      <h2>Every statistic, 1960 to today</h2>
-      <ul class="links">{statistics.map((entry) => <li><a class="more" href={entry.href}>{entry.title}</a></li>)}</ul>
+      <h2>Everything else about {here}</h2>
+      <ul class="links"><li><a class="more" href={`/world/?country=${iso3}`}>{metrics.length} statistics since 1960</a></li><li><a class="more" href={`/today/?country=${iso3}`}>Its place on the world map</a></li>{statistics.map((entry) => <li><a class="more" href={entry.href}>{entry.title}</a></li>)}</ul>
     </section>
   </div>
 </Base>

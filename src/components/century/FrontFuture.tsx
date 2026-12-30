@@ -78,6 +78,7 @@ export function FrontFuture({ first, turns, spots, futures, written }: { first: 
         ))}
       </div>
       <ul className="scale" aria-label="How people live">
+        <li>How people live:</li>
         {grades.map((grade) => <li key={grade.name}><i style={{ background: grade.color }} />{grade.name}</li>)}
         <li><i className="war" />At war</li>
         {film.data.stops !== null && <li><i style={{ background: blank }} />The record stopped</li>}

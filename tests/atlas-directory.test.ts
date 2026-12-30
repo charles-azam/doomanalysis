@@ -95,7 +95,7 @@ test('Topics retains coordinates only on compatible maps and carries a trade sel
 test('Every published chapter has a working index and its own valid layer codes, including the empty World selection', () => {
   const empty = query({ section: 'world', path: '/world/' })('')
   assert.equal(empty.count, Object.values(directory).flat().length)
-  assert.equal(empty.items[0].href, '/world/?metric=NY.GDP.MKTP.CD')
+  assert.equal(empty.items[0].href, '/today/?metric=NY.GDP.MKTP.CD', 'without a country a statistic opens on the map')
   assert.ok(empty.items.length < 45)
   for (const key of published) {
     assert.ok(

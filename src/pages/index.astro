@@ -20,7 +20,8 @@ import testsFile from '../data/century/tests.json'
 import type { Hinges } from '../model/century/hinges-file.ts'
 import { capital, inWords } from '../model/century/measure.ts'
 import { responses, timesAsOften } from '../model/century/engine.ts'
-import { answersSaid, causeNames, causes, europeInNato, levels, type LevelsFile } from '../model/century/levels.ts'
+import { rangeOf } from '../data/century/risks.ts'
+import { answersSaid, causeNames, causes, europeInNato, levels, outcomes, type LevelsFile } from '../model/century/levels.ts'
 import type { Replay } from '../model/century/replay.ts'
 import { against } from '../model/century/replay-words.ts'
 
@@ -31,15 +32,19 @@ const spots = Object.fromEntries(nations.map(({ iso3, numeric, name, point }) =>
 const file = levelsFile as unknown as LevelsFile, all = file.futures
 /** The tests of research/century/tests.md, some of them in several lines: one fails with any of its lines. */
 const asked = new Set(testsFile.lines.map(({ id }) => parseInt(id))).size, failed = new Set(testsFile.lines.filter(({ good }) => !good).map(({ id }) => parseInt(id))).size
-/** One colour for each level, on this page and in the picture of a shared link. */
 const answers = responses.map((response) => ({ response: response, ...answersSaid[response], row: file.rows[response] }))
 const percent = (share: number): string => (share > 0 && share < 0.01 ? `${(100 * share).toFixed(1)}%` : `${Math.round(100 * share)}%`)
 const over = (counts: number[], least: number): number => counts.slice(least - 1).reduce((sum, count) => sum + count, 0) / counts.reduce((sum, count) => sum + count, 0)
 const middle = file.rows.severe
+/** The lowest and the highest share of futures under the three assumptions. */
+const span = (share: (row: (typeof answers)[number]['row']) => number): { low: number; high: number } => { const shares = answers.map(({ row }) => share(row)); return { low: Math.min(...shares), high: Math.max(...shares) } }
+const ends = outcomes.map((outcome) => ({ ...outcome, ...span((row) => (over(row.levels, outcome.from) - (outcome.to === 5 ? 0 : over(row.levels, outcome.to + 1)))) })), widest = Math.max(...ends.map((end) => end.high))
+/** The bad futures are those of level 3 or worse: one person in ten or more. */
+const bad = span((row) => over(row.levels, 3)), booms = [{ name: 'No boom', ...span((row) => over(row.plain.levels, 3)) }, { name: 'A boom', ...span((row) => over(row.boom.levels, 3)) }]
 const causesSaid = [...causes].map((cause) => ({ name: causeNames[cause], share: middle.causes[cause] / all })).sort((a, b) => b.share - a.share)
 /** The wars of states that come most often, and that of Russia with NATO wherever it stands. */
 const wars = middle.wars.filter(([pair]) => !(pair.includes('RUS') && pair.split('-').some((iso3) => europeInNato.includes(iso3)))).filter(([pair], at) => at < 11 || pair === 'NATO-RUS').map(([pair, near, soon, late]) => ({ name: pair === 'NATO-RUS' ? 'Russia and a European member of NATO' : pair.split('-').map((iso3) => nationOf({ iso3: iso3 }).name).join(' and '), near: near, soon: soon, late: late }))
-/** The chart of when level 3 comes: the years across, the share of futures up. */
+/** The chart of when the bad futures turn bad: the years across, the share of futures up. */
 const across = (year: number): number => 40 + (290 * (year - 2030)) / 70, high = (share: number): number => Number((220 - (210 * share) / 0.8).toFixed(1))
 const lines = answers.map(({ name, row }, at) => ({ name: name, color: ['#8a8a84', '#55554f', '#111111'][at], row: row.reached.map((counts) => over(counts, 3)) }))
 const at2100 = file.years.length - 1, warm = middle.world.warming[at2100]
@@ -62,66 +67,65 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
     <div class="opening">
       <div>
         <h1>What could the world look like in 2100?</h1>
-        <p class="lead">177 countries, simulated year by year, {all.toLocaleString('en-US')} times.</p>
-        <h2 class="small">How bad it gets on the way</h2>
-        <p class="grey">The worst each future reaches: the share of humanity killed or left without decent living conditions · under <a href="/method/#levels">three assumptions</a></p>
-        <ul class="levels">
-          {answers.map(({ name, row }) => (
+        <p class="lead">A computer plays out the century for {nations.length} countries, year by year, {all.toLocaleString('en-US')} times. Each time is one possible future.</p>
+        <h2 class="small">How bad does it get?</h2>
+        <p class="grey">People killed, or ruined by poverty, heat or the sea, at the worst moment of each future</p>
+        <ul class="outcomes">
+          {ends.map(({ name, like, color, low, high }, at) => (
             <li>
-              <span>{name}<b>{percent(over(row.levels, 3))}<small> severe or worse</small></b></span>
-              <span class="stack" role="img" aria-label={levels.map(({ name }, at) => `${name}: ${percent(row.levels[at] / all)}`).join('. ')}>
-                {levels.map(({ color, dark }, at) => row.levels[at] > 0 && <i style={`flex:${row.levels[at]};background:${color};color:${dark ? '#fff' : '#111'}`}>{row.levels[at] / all >= 0.06 && percent(row.levels[at] / all)}</i>)}
-              </span>
+              <span>{name}<small>{like}</small></span>
+              <span class="bar" style={`--color:${color}`}><i style={`--share:${(low / widest).toFixed(4)}`} /><i class="to" style={`--share:${((high - low) / widest).toFixed(4)}`} /><b>{rangeOf({ low: low, high: high })}{at === 0 && <small> of futures</small>}</b></span>
             </li>
           ))}
         </ul>
-        <ul class="ends key">{levels.map(({ level, name, says, color }) => <li><i style={`background-color:${color}`} /><b>{level}</b><span>{name}<small> · {says}</small></span></li>)}</ul>
+        <p class="grey why">The two figures are the lowest and the highest of <a href="/method/#levels">three assumptions</a>: from societies that adapt to crises to crises that set each other off. Nobody knows which is right.</p>
       </div>
       <FrontFuture first={first} turns={turns} spots={spots} futures={all} written={[]} client:load />
     </div>
 
+    <section>
+      <h2>The bad futures</h2>
+      <p class="grey">Those in which at least 1 person in 10 is killed or ruined: {rangeOf(bad)} of all futures</p>
+      <div class="two parts">
+        <div>
+          <h3>What causes it</h3>
+          <p class="grey">Share of all futures, if societies adapt badly</p>
+          <ul class="bars" style={`--color:${levels[2].color}`}>
+            {causesSaid.map((cause) => <li><span>{cause.name}</span><span class="bar"><i style={`--share:${(cause.share / causesSaid[0].share).toFixed(4)}`} />{percent(cause.share)}</span></li>)}
+          </ul>
+          <h3>With and without an AI boom</h3>
+          <p class="grey">Share of the futures of each kind · a boom comes in {percent(middle.boom.futures / all)} of them, which is <a href="/method/">judged</a></p>
+          <ul class="bars ranges" style={`--color:${levels[2].color}`}>
+            {booms.map(({ name, low, high }) => <li><span>{name}</span><span class="bar"><i style={`--share:${(low / bad.high).toFixed(4)}`} /><i class="to" style={`--share:${((high - low) / bad.high).toFixed(4)}`} />{rangeOf({ low: low, high: high })}</span></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>When it happens</h3>
+          <p class="grey">Share of futures in which it has happened by each year, under each of the three assumptions</p>
+          <svg class="when" viewBox="0 0 520 250" role="img" aria-label={lines.map(({ name, row }) => `${name}: ${percent(row[0])} by ${file.years[0]}, ${percent(row[row.length - 1])} by 2100`).join('. ')}>
+            {[0, 0.25, 0.5, 0.75].map((share) => <><line x1="40" x2="330" y1={high(share)} y2={high(share)} class="rule" /><text x="34" y={high(share) + 5} class="end">{percent(share)}</text></>)}
+            {[2030, 2050, 2070, 2100].map((year) => <text x={across(year)} y="244" class="middle">{year}</text>)}
+            {lines.map(({ name, row, color }) => <><polyline points={row.map((share, at) => `${across(file.years[at])},${high(share)}`).join(' ')} style={`stroke:${color}`} /><text x="338" y={high(row[row.length - 1]) + 5} style={`fill:${color}`}>{percent(row[row.length - 1])} {name}</text></>)}
+          </svg>
+        </div>
+      </div>
+    </section>
+
     <section class="two">
       <div>
-        <h2>With and without an AI boom</h2>
-        <p class="grey">Futures that reach level 3 or worse · in {percent(middle.boom.futures / all)} of futures AI brings a boom, which is <a href="/method/">judged</a></p>
-        <ul class="levels pairs">
-          {answers.map(({ name, row }) => (
-            <li>
-              <span>{name}</span>
-              {([['no boom', row.plain], ['boom', row.boom]] as const).map(([kind, part]) => (
-                <span class="pair"><small>{kind}</small><span class="stack">{levels.slice(2).map(({ color }, at) => part.levels[at + 2] > 0 && <i style={`flex:0 0 ${((100 * part.levels[at + 2]) / part.futures).toFixed(2)}%;background:${color}`} />)}<b>{percent(over(part.levels, 3))}</b></span></span>
-              ))}
-            </li>
-          ))}
-        </ul>
-
-        <h2>When it gets there</h2>
-        <p class="grey">Futures that have reached level 3 or worse by each year</p>
-        <svg class="when" viewBox="0 0 520 250" role="img" aria-label={lines.map(({ name, row }) => `${name}: ${percent(row[0])} by ${file.years[0]}, ${percent(row[row.length - 1])} by 2100`).join('. ')}>
-          {[0, 0.25, 0.5, 0.75].map((share) => <><line x1="40" x2="330" y1={high(share)} y2={high(share)} class="rule" /><text x="34" y={high(share) + 5} class="end">{percent(share)}</text></>)}
-          {[2030, 2050, 2070, 2100].map((year) => <text x={across(year)} y="244" class="middle">{year}</text>)}
-          {lines.map(({ name, row, color }) => <><polyline points={row.map((share, at) => `${across(file.years[at])},${high(share)}`).join(' ')} style={`stroke:${color}`} /><text x="338" y={high(row[row.length - 1]) + 5} style={`fill:${color}`}>{percent(row[row.length - 1])} {name}</text></>)}
-        </svg>
-
+        <h2>The likeliest wars between states</h2>
+        <p class="grey">1,000 or more killed in a year · share of futures · which states quarrel is <a href="/method/">judged</a></p>
+        <table class="often">
+          <thead><tr><th></th><th>by 2035</th><th>by 2050</th><th>by 2100</th></tr></thead>
+          <tbody>{wars.map(({ name, near, soon, late }) => <tr><td>{name}</td><td>{percent(near)}</td><td>{percent(soon)}</td><td>{percent(late)}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div>
         <h2>Warming, in every future</h2>
         <p class="grey">{warm[0].toFixed(1)} to {warm[2].toFixed(1)} °C by 2100 in eight futures of ten · times as often as before 1900 · <a href="https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-6/">IPCC</a></p>
         <table class="often">
           <thead><tr><th></th><th>today</th><th>2100</th></tr></thead>
           <tbody>{weather.map(({ name, now, then }) => <tr><td>{name}</td><td>× {now.toFixed(1)}</td><td>× {then[0].toFixed(1)} to {then[2].toFixed(1)}</td></tr>)}</tbody>
-        </table>
-      </div>
-      <div>
-        <h2>What brings it to level 3</h2>
-        <p class="grey">Share of futures, if societies adapt badly</p>
-        <ul class="bars" style={`--color:${levels[2].color}`}>
-          {causesSaid.map((cause) => <li><span>{cause.name}</span><span class="bar"><i style={`--share:${(cause.share / causesSaid[0].share).toFixed(4)}`} />{percent(cause.share)}</span></li>)}
-        </ul>
-
-        <h2>The likeliest wars between states</h2>
-        <p class="grey">1,000 or more killed in a year · which states quarrel is <a href="/method/">judged</a></p>
-        <table class="often">
-          <thead><tr><th></th><th>by 2035</th><th>by 2050</th><th>by 2100</th></tr></thead>
-          <tbody>{wars.map(({ name, near, soon, late }) => <tr><td>{name}</td><td>{percent(near)}</td><td>{percent(soon)}</td><td>{percent(late)}</td></tr>)}</tbody>
         </table>
       </div>
     </section>
@@ -133,12 +137,12 @@ const starts = past.map((entry) => entry.from).sort((a, b) => a - b)
       <ul class="charts">
         {largest.map((nation) => <li><a href={nation.path}><span>{nation.name}</span><CountryChart iso3={nation.iso3} track="income" /></a></li>)}
       </ul>
-      <div class="find-row"><FindCountry id="find-front" /><a class="more" href="/countries/">All {nations.length} countries</a></div>
+      <div class="find-row"><FindCountry id="find-front" /><a class="more" href="/today/">All countries on the map</a></div>
     </section>
 
     <section>
       <h2>What would do the most harm</h2>
-      <p class="grey">Points of life score the world loses by it in 2100, on average, when it happens</p>
+      <p class="grey">How much worse the average life is in 2100 where it happens, in points out of 100</p>
       <ul class="bars" style="--color:#a8322c">
         {harms.map((harm) => (
           <li><span>{harm.name}<small>happens in {Math.round(100 * harm.often)}% of futures</small></span><span class="bar"><i style={`--share:${(harm.lost / harms[0].lost).toFixed(4)}`} />{harm.lost >= 20 ? Math.round(harm.lost) : harm.lost.toFixed(1)}</span></li>

@@ -17,8 +17,8 @@ type Env = {
 
 /** Where each retired page went, by its first word. Whatever stands under it goes to the same place. */
 const retired: Record<string, string> = {
-  'country-futures': '/countries/',
-  regions: '/countries/',
+  'country-futures': '/today/',
+  regions: '/today/',
   holders: '/today/',
   methodology: '/method/',
   climate: '/planet/emissions/',
@@ -50,6 +50,8 @@ export function movedPath({ path }: { path: string }): string | undefined {
   // The histories written of the futures of an earlier engine, gone on 26 December 2026.
   if (first === 'century' && (second === 'books' || (second === 'future' && third !== undefined && !third.endsWith('.json')))) return '/century/'
   if (first === 'century' && second === 'film' && third !== undefined && /^\d+$/.test(third)) return '/century/film/'
+  // The list of countries joined the world map on 30 December 2026. Each country keeps its page.
+  if (first === 'countries' && second === undefined) return '/today/'
   if (first === 'causes') return Object.hasOwn(causes, second ?? '') ? causes[second] : '/'
   return first !== undefined && Object.hasOwn(retired, first) ? retired[first] : undefined
 }

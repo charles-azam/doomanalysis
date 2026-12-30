@@ -18,7 +18,7 @@ test('the Worker serves doomanalysis.com over HTTPS and redirects legacy hosts a
 
   const current = [
     'https://doomanalysis.com/today/?x=1',
-    'https://doomanalysis.com/countries/',
+    'https://doomanalysis.com/countries/france/',
     `https://doomanalysis.com${countryPath({ name: 'Côte d’Ivoire' })}`,
     'https://doomanalysis.com/industries/energy/',
     'https://doomanalysis.com/planet/energy/',
@@ -36,7 +36,7 @@ test('the Worker serves doomanalysis.com over HTTPS and redirects legacy hosts a
     { url: 'https://doom.charlesazam.com/world/', location: 'https://doomanalysis.com/world/' },
     { url: 'http://doom.charlesazam.com/', location: 'https://doomanalysis.com/' },
     { url: 'http://doomanalysis.com/method/?x=1', location: 'https://doomanalysis.com/method/?x=1' },
-    { url: 'http://www.doomanalysis.com/countries/', location: 'https://doomanalysis.com/countries/' },
+    { url: 'http://www.doomanalysis.com/countries/', location: 'https://doomanalysis.com/today/' },
     // A retired address on a legacy host takes one redirect, not two.
     { url: 'https://doom.charlesazam.com/factors/', location: 'https://doomanalysis.com/' },
     { url: 'http://www.doomanalysis.com/war/?future=12', location: 'https://doomanalysis.com/societies/conflict/' },
@@ -44,8 +44,7 @@ test('the Worker serves doomanalysis.com over HTTPS and redirects legacy hosts a
   ]
   const moves: Record<string, string[]> = {
     '/': ['/events/', '/domains/', '/superintelligence/', '/factors/', '/factors/energy/', '/learn/amoc/', '/ai/', '/causes/ai/', '/nature/', '/causes/natural/', '/pandemics/', '/causes/disease/', '/causes/unknown/', '/causes/', '/causes/constructor/'],
-    '/countries/': ['/country-futures/', '/country-futures/?country=FRA', '/regions/europe-west/', '/regions/'],
-    '/today/': ['/holders/'],
+    '/today/': ['/holders/', '/countries/', '/country-futures/', '/country-futures/?country=FRA', '/regions/europe-west/', '/regions/'],
     '/method/': ['/methodology/', '/methodology', '/century/method/', '/century/method'],
     '/planet/emissions/': ['/climate/', '/causes/climate/'],
     '/industries/semiconductors/': ['/compute/'],

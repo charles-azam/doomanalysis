@@ -1,0 +1,85 @@
+/* The world map of the page of today: a statistic, the countries, the years, and the first and the last of them. */
+.world-map { margin-top: 1.1rem; }
+.world-map .choice { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.3rem; }
+.world-map .choice select { max-width: 100%; font-size: 1.36rem; }
+.world-map .choice .grey { margin: 0; }
+.world-map .choice .link { min-height: 0; }
+.world-map .field { position: relative; margin-top: 0.8rem; }
+.world-map .field[aria-busy='true'] { opacity: 0.45; }
+.world-map .map-frame { position: relative; isolation: isolate; }
+.world-map .map-frame > svg { display: block; width: 100%; overflow: hidden; user-select: none; }
+.world-map .pickable { cursor: pointer; }
+.world-map .map-hover, .world-map .kept { box-sizing: border-box; padding: 0.55rem 0.75rem 0.6rem; border: 1px solid #8f8f88; background: #fff; font-size: 1.08rem; line-height: 1.25; }
+.world-map .map-hover { position: absolute; z-index: 3; width: 16.5rem; pointer-events: none; }
+.world-map .map-hover > b, .world-map .kept > b { display: block; font-size: 1.24rem; }
+.world-map .map-hover small, .world-map .kept small { display: block; font-size: 0.98rem; color: #5f5f5a; }
+.world-map .kept { position: absolute; z-index: 2; left: 0; bottom: 0; width: 17.6rem; }
+.world-map .kept.none { width: 13.5rem; padding: 0; border: 0; background: none; color: #5f5f5a; }
+.world-map .kept p { display: grid; margin: 0.35rem 0 0; }
+.world-map .kept.none p { display: block; margin: 0; }
+.world-map .kept a { display: inline-flex; align-items: center; min-height: 2rem; }
+.world-map .close { position: absolute; top: 0; right: 0; width: 2.75rem; height: 2.75rem; border: 0; background: none; font: inherit; font-size: 1.5rem; line-height: 1; color: #5f5f5a; cursor: pointer; }
+.world-map .zoom { position: absolute; z-index: 2; top: 0; right: 0; display: flex; border: 1px solid #c9c9c2; background: #fff; }
+.world-map .zoom button { min-width: 2.75rem; height: 2.75rem; border: 0; background: none; font: inherit; font-size: 1.3rem; cursor: pointer; }
+.world-map .zoom button:nth-child(3) { padding: 0 0.7rem; font-size: 1rem; }
+.world-map .zoom button + button { border-left: 1px solid #c9c9c2; }
+.world-map .zoom button:disabled { color: #b4b4ad; cursor: default; }
+
+.trace { display: block; margin-top: 0.4rem; }
+.trace svg { display: block; width: 100%; height: auto; }
+.trace path { fill: none; stroke-width: 2; }
+.trace .past { stroke: #111; }
+.trace .ahead { stroke: #1f569f; }
+.trace path.band { fill: #cfdff2; }
+.trace .lone, .trace .now { fill: #111; }
+.trace .now { stroke: #fff; stroke-width: 1.5; }
+.trace .ends { display: flex; justify-content: space-between; gap: 0.6rem; font-size: 0.98rem; color: #5f5f5a; }
+.trace .ends b { font-weight: 400; color: #111; }
+
+.world-map .key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.7rem 0 0; font-size: 1rem; color: #5f5f5a; }
+.world-map .key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.world-map .key i { width: 0.82rem; height: 0.82rem; }
+
+.world-map .time { display: grid; grid-template-columns: 5.4rem 4.9rem minmax(0, 1fr); align-items: center; gap: 0 0.9rem; margin-top: 0.7rem; }
+.world-map .play { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0; border: 0; background: none; font: inherit; color: #025f56; cursor: pointer; }
+.world-map .play svg { width: 1rem; height: 1rem; }
+.world-map output { font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.world-map output.later { color: #1f569f; }
+.world-map .line { position: relative; height: 3.9rem; margin: 0 1.2rem 0 0.9rem; }
+.world-map .track { position: absolute; top: 1.2rem; height: 5px; background: #111; }
+.world-map .track.later { background: #8db0dc; }
+.world-map .knob { position: absolute; top: 0.78rem; width: 1.15rem; height: 1.15rem; margin-left: -0.575rem; border: 3px solid #fff; border-radius: 50%; box-sizing: border-box; background: #025f56; box-shadow: 0 0 0 1px #025f56; pointer-events: none; }
+.world-map .year-slider { position: absolute; inset: 0 0 1rem; cursor: pointer; touch-action: pan-y; }
+.world-map .year-slider:focus-visible { outline: 3px solid #1f569f; outline-offset: 2px; }
+.world-map .tick, .world-map .part { position: absolute; font-size: 1rem; line-height: 1; color: #5f5f5a; pointer-events: none; }
+.world-map .tick { top: 2.35rem; transform: translateX(-50%); }
+.world-map .part { top: 0; padding-left: 0.5rem; color: #1f569f; }
+
+.world-map .ranking { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4.5rem; margin-top: 2.2rem; }
+.world-map .ranking.every { grid-template-columns: minmax(0, 1fr); }
+.world-map .ranking h3 { font-size: 1.36rem; }
+.world-map .ranking ol { margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.world-map .ranking.every ol { columns: 22rem; column-gap: 4.5rem; }
+.world-map .ranking li { display: grid; grid-template-columns: 1.9rem minmax(0, 10.5rem) minmax(0, 1fr) 4.4rem; align-items: center; gap: 0.6rem; min-height: 2rem; break-inside: avoid; line-height: 1.15; }
+.world-map .ranking .rank { font-size: 1rem; text-align: right; color: #5f5f5a; font-variant-numeric: tabular-nums; }
+.world-map .ranking .bar i { display: block; height: 0.95rem; min-width: 2px; }
+.world-map .ranking b { font-weight: 400; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.world-map .ranking .link { justify-self: start; margin-top: 0.4rem; }
+
+@media (max-width: 900px) {
+  .world-map .kept, .world-map .kept.none { position: relative; width: 100%; margin-top: 0.7rem; }
+  .world-map .kept .trace svg { max-height: 8rem; }
+  .world-map .kept.none { margin-top: 0.5rem; }
+}
+@media (max-width: 760px) {
+  .world-map .choice select { width: 100%; font-size: 1.24rem; }
+  .world-map .choice label { flex: 1 1 100%; }
+  .world-map .time { grid-template-columns: auto 1fr; }
+  .world-map .line { grid-column: 1 / -1; margin: 0 1.1rem 0 1rem; }
+  .world-map output { justify-self: end; }
+  .world-map .ranking { grid-template-columns: minmax(0, 1fr); gap: 1.4rem 0; }
+  .world-map .ranking li { min-height: 2.4rem; }
+  .world-map .zoom { position: static; width: fit-content; margin: 0.4rem 0 0 auto; }
+}
+/* A finger has no pointer to pass over the map: it presses a country, and the card opens under the map. */
+@media (hover: none) { .world-map .kept.none p { font-size: 0; } .world-map .kept.none p::after { content: 'Press a country for its history.'; font-size: 1.08rem; } }

@@ -1,6 +1,5 @@
 import { statisticLink } from '../model/atlas-connections.ts'
 import { AtlasMenu } from './AtlasMenu.tsx'
-import { useRanking } from './useRanking.tsx'
 import { useState, useEffect, useRef, useMemo } from 'react'
 import observations from '../data/atlas/observations.json'
 import coverageData from '../data/atlas/coverage.json'
@@ -16,26 +15,18 @@ import {
 } from '../data/atlas/metrics.ts'
 import supplement from '../data/atlas/totals.json'
 import { measurement, withTotals, pairedRate, type Supplement } from '../model/atlas-units.ts'
-import { decades, padded, reporting, seriesPath, type Coverage } from '../model/atlas-history.ts'
-import { mapScale } from '../model/map-scale.ts'
+import { padded, reporting, type Coverage } from '../model/atlas-history.ts'
 import { pageTitle } from '../model/page-title.ts'
 import {
-  atlasDestination,
-  atlasLink,
   displayEconomy,
   displaySeries,
-  ranked,
   referenceYear,
   latest,
   amount,
   years,
-  matchName,
 } from '../model/atlas-present.ts'
 import { IndicatorHistory } from './IndicatorHistory.tsx'
-import { AtlasMap } from './AtlasMap.tsx'
-import { AtlasYears } from './AtlasYears.tsx'
 import { useSeries } from './useSeries.ts'
-import '../styles/world-start.css'
 
 const inputs = supplement.values as unknown as Supplement
 const rows = (observations.rows as unknown as Economy[]).map((row) =>
@@ -156,37 +147,32 @@ function readSelection() {
   const metric = metrics.find(([id]) => id === url.searchParams.get('metric'))?.[0] ?? defaultCode
   const total = url.searchParams.get('units') === 'absolute' || !!pairedRate(metric)
   const { code } = measurement({ metric, total })
-  const { id, map } = atlasDestination({ url, places: byId })
+  const id = url.searchParams.get('country') ?? ''
   const compare = url.searchParams.get('compare') ?? ''
   const year = Number(url.searchParams.get('year'))
   return {
     metric,
     total,
-    id,
-    map,
+    id: byId.has(id) ? id : '',
     compare: byId.has(compare) && compare !== id ? compare : '',
     year: available(code).includes(year) ? year : referenceYear({ rows, code }),
   }
 }
 
-const name = 'World statistics'
+/** The world map with the same statistic, where a reader without a country is sent. */
+const mapPath = ({ metric, year }: { metric?: string; year?: number }) =>
+  '/today/' + (metric ? '?metric=' + metric + (year ? '&year=' + year : '') : '')
 
+/** Every statistic of one country, with its history since 1960 and beside another country. The world map is the page of today. */
 export function PresentAtlas({ simulated }: { simulated: string[] }) {
   const [view, setView] = useState({
     metric: defaultCode,
     total: false,
-    map: true,
     id: '',
     compare: '',
     year: referenceYear({ rows, code: defaultCode }),
   })
-  const [query, setQuery] = useState('')
-  const [peek, setPeek] = useState('')
-  // A year under the pointer or being played. The URL waits for the one the reader stops at.
-  const [draft, setDraft] = useState<number>()
-  const [ahead, setAhead] = useState(false)
   const address = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const results = useRef<HTMLDivElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     function read() {
@@ -200,38 +186,32 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
         return
       }
       clearTimeout(address.current)
-      setView(readSelection())
-      setDraft(undefined)
+      const next = readSelection()
+      if (!next.id) {
+        const asked = url.searchParams
+        location.replace(mapPath({ metric: asked.get('metric') ?? undefined, year: Number(asked.get('year')) || undefined }))
+        return
+      }
+      setView(next)
       if (url.hash === '#profile') requestAnimationFrame(() => document.getElementById('profile')?.scrollIntoView())
-      setPeek('')
-      setQuery('')
     }
     read()
 
     window.addEventListener('popstate', read)
     return () => window.removeEventListener('popstate', read)
   }, [])
-  const { metric, total, id, compare, map } = view
-  const year = draft ?? view.year
-  // A given value keeps its colour as the reader moves through time.
-  const { code, title, unit, source, rate, rateUnit, pair, active, scale } = useMemo(() => {
-    const measure = measurement({ metric, total })
-    const { low, high } = coverage[measure.code]
-    const scale = mapScale({ values: [low, high], unit: units(measure.unit) })
-    return { ...measure, scale }
-  }, [metric, total])
-  const country = map ? undefined : byId.get(id)
+  const { metric, total, id, compare, year } = view
+  const { code, title, unit, source, rate, rateUnit, pair, active } = measurement({ metric, total })
+  const country = byId.get(id)
   const early = coverage[code].places.length > 0
-  const { file, failed, retry } = useSeries(early && (ahead || !map || year < firstYear) ? code : undefined)
+  const { file, failed, retry } = useSeries(early && country ? code : undefined)
   // The selected measure on the axis of the whole record, 1960 to the latest year.
   const table = useMemo(
     () => rows.map((r) => ({ ...r, series: { [code]: file ? (file.values[r.id] ?? []) : (padded(r.series[code]) ?? []) } })),
     [code, file],
   )
-  const loading = year < firstYear && !file
-  const seen = loading ? referenceYear({ rows, code }) : year
   useEffect(() => {
-    document.title = (country ? country.name + ' · ' : '') + name + ' · Doom Analysis'
+    if (country) document.title = country.name + ' · Every statistic · Doom Analysis'
   }, [country])
   function toTop() {
     window.scrollTo(0, 0)
@@ -241,9 +221,10 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
     const next = { ...view, ...update }
     if (!next.id || next.id === next.compare) next.compare = ''
     setView(next)
-    setDraft(undefined)
-    setQuery('')
-    const url = atlasLink({ url: new URL(location.href), id: next.id, map: next.map })
+    const url = new URL(location.href)
+    url.hash = ''
+    url.searchParams.set('country', next.id)
+    url.searchParams.delete('view')
     url.searchParams.delete('partner')
     url.searchParams.set('metric', next.metric)
     if (next.total) url.searchParams.set('units', 'absolute')
@@ -252,8 +233,7 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
     if (next.compare) url.searchParams.set('compare', next.compare)
     else url.searchParams.delete('compare')
     url.searchParams.delete('product')
-    if (next.id !== view.id || next.map !== view.map) {
-      setPeek('')
+    if (next.id !== view.id) {
       clearTimeout(address.current)
       history.pushState(null, '', url)
       requestAnimationFrame(toTop)
@@ -266,20 +246,6 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
   const other = byId.get(compare)
   const related = country && statisticLink({ id, rate, code, year, other })
 
-  const rank = useRanking()
-  const ranks = ranked({ rows: table, code, year: seen, start: historyStart })
-
-  const marks = table.map((r) => {
-    const value = r.series[code][seen - historyStart] ?? undefined
-    const index = ranks.findIndex((row) => row.id === r.id)
-    return {
-      ...r,
-      value,
-      label: amount({ value, unit }),
-      detail: index < 0 ? 'No data · ' + seen : '#' + (index + 1) + ' of ' + ranks.length + ' · ' + seen,
-    }
-  })
-  const peak = Math.max(...ranks.map((r) => Math.abs(r.value)))
   // Some totals already have their own entry in the original indicator list.
   const selectedOption = metrics.some(([key]) => key === code) ? code : metric
   const selectMetric = (metric: string, when?: number) => {
@@ -290,12 +256,9 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
     // A reader who has gone back in time stays there, where the next measure has that year.
     const same = view.year < firstYear && available(next.code).includes(view.year) ? view.year : undefined
     change({ metric, total: absolute, year: when ?? same ?? referenceYear({ rows, code: next.code }) })
-    if (!map) requestAnimationFrame(toTop)
+    requestAnimationFrame(toTop)
   }
-  const pick = (key: string) => change({ id: key, map: false })
-  const matches = rows.filter((row) => matchName({ row, text: query }))
-  const show = new Set(matches.map((r) => r.id))
-  const pinned = byId.get(id)
+  const pick = (key: string) => change({ id: key })
 
   const additive =
     (!!active && !active.compute && !['BN.CAB.XOKA.CD', 'BX.KLT.DINV.CD.WD'].includes(code)) ||
@@ -303,7 +266,6 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
       code,
     )
   const worldSeries = additive ? (file?.world ?? padded(globalSeries[code])) : undefined
-  const world = worldSeries?.[seen - historyStart]
   function switchUnit(total: boolean) {
     const next = measurement({ metric: rate, total })
     const when = available(next.code).includes(year) ? year : referenceYear({ rows, code: next.code })
@@ -338,179 +300,13 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
         section="world"
         countries={rows}
         id={id}
-        choose={country && pick}
-        simulated={country && simulated}
-        actions={
-          country && (
-            <button type="button" className="to-world" onClick={() => change({ map: true, id: '' })}>
-              ← World map
-            </button>
-          )
-        }
-      >
-        {!country && (
-          <>
-            {pinned && !query.trim() && (
-              <button className="pinned-country" type="button" onClick={() => pick(id)}>
-                {pinned.name} →
-              </button>
-            )}
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value)
-                setPeek('')
-              }}
-              aria-label="Find a country"
-              aria-controls="world-ranking"
-              placeholder="Find a country or territory"
-              enterKeyHint="go"
-              onKeyDown={(e) => {
-                const first = results.current?.querySelector('button')
-                if (e.key === 'ArrowDown' && first) {
-                  e.preventDefault()
-                  first.focus()
-                }
-                if (e.key === 'Enter' && query.trim() && !e.nativeEvent.isComposing) {
-                  const exact = matches.find((r) =>
-                    [r.name, r.id, r.iso2].some((v) => v.toLowerCase() === query.trim().toLowerCase()),
-                  )
-                  if (exact) pick(exact.id)
-                  else first?.click()
-                }
-              }}
-            />
-          </>
-        )}
-      </AtlasMenu>
-      <h1 className={country ? 'sr-only' : 'start-title'} id={country ? 'country' : undefined} ref={heading} tabIndex={-1}>
-        {name}
-        {country && ' · ' + country.name}
+        choose={pick}
+        simulated={simulated}
+        world={mapPath({ metric: metrics.some(([key]) => key === code) ? code : metric, year })}
+      />
+      <h1 className="sr-only" id="country" ref={heading} tabIndex={-1}>
+        {country ? country.name + ', every statistic' : 'Every statistic of a country'}
       </h1>
-      <div hidden={!map} className={'atlas-overview' + (query.trim() ? ' searching' : '')}>
-        <div className="toolbar">
-          <IndicatorPicker label="Map indicator" value={selectedOption} title={title} select={selectMetric} />
-          <select aria-label="Observation year" value={year} onChange={(e) => change({ year: Number(e.target.value) })}>
-            {decades(available(code).reverse()).map(([decade, list]) => (
-              <optgroup key={decade} label={decade + 's'}>
-                {list.map((y) => (
-                  <option key={y}>{y}</option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-          {choice}
-          {world != null && (
-            <a className="world-total" href={sourceFor({ code, iso2: '1W' })}>
-              World {amount({ value: world, unit })}
-            </a>
-          )}
-          <a href={sourceFor({ code: source })}>
-            {code === 'WHR' ? 'World Happiness Report · 3-year mean' : 'World Bank'} · {units(unit)} ↗
-          </a>
-        </div>
-        {method}
-        <div className="duo global-grid">
-          <div className={'map-years' + (loading ? ' waiting' : '')} aria-busy={loading}>
-            <AtlasMap
-              scale={scale}
-              interactive
-              marks={marks}
-              chosen={id}
-              preview={peek || (matches.length === 1 ? matches[0].id : '')}
-              title={title + ' in ' + seen}
-              onPick={pick}
-            />
-            {map && (
-              <AtlasYears
-                key={code}
-                counts={reportsOf(code)}
-                places={rows.length}
-                year={year}
-                title={title}
-                ready={!early || !!file}
-                loading={loading}
-                failed={failed}
-                retry={retry}
-                approach={() => setAhead(true)}
-                preview={setDraft}
-                select={(y) => change({ year: y })}
-              />
-            )}
-          </div>
-          <div className="ranking">
-            {query.trim() && (
-              <div className="search-measure">
-                {title} · {seen} · {units(unit)}
-              </div>
-            )}
-            <div className="rank-controls">
-              {rank.heading('name', 'Country or territory', true)}
-              {rank.heading('value', units(unit) || 'Value')}
-            </div>
-            <div id="world-ranking" ref={results} className="scroll leaders" key={code + query + rank.key}>
-              {rank
-                .sort(ranks, { name: (r) => r.name, value: (r) => r.value })
-                .filter((r) => show.has(r.id))
-                .map((r) => (
-                  <button
-                    key={r.id}
-                    type="button"
-                    className={'rankline ' + (r.id === id ? 'selected' : '')}
-                    aria-label={
-                      r.name +
-                      ' · Rank ' +
-                      (ranks.indexOf(r) + 1) +
-                      ' · ' +
-                      amount({ value: r.value, unit }) +
-                      ' · Open country'
-                    }
-                    onPointerEnter={(e) => {
-                      if (e.pointerType === 'mouse') setPeek(r.id)
-                    }}
-                    onPointerLeave={() => setPeek('')}
-                    onClick={() => pick(r.id)}
-                  >
-                    <small>{ranks.indexOf(r) + 1}</small>
-                    <span>{r.name}</span>
-                    <i>
-                      <em
-                        style={{
-                          width: (Math.abs(r.value) / (peak || 1)) * 100 + '%',
-                          background: scale.shade(r.value),
-                        }}
-                      />
-                    </i>
-                    <b>{amount({ value: r.value, unit })}</b>
-                  </button>
-                ))}
-              {rank
-                .sort(marks, { name: (r) => r.name })
-                .filter((r) => r.value == null && show.has(r.id))
-                .map((r) => (
-                  <button key={r.id} type="button" className="rankline" onClick={() => pick(r.id)}>
-                    <small>—</small>
-                    <span>{r.name}</span>
-                    <i />
-                    <b>—</b>
-                  </button>
-                ))}
-              {!matches.length && <p>No matching country.</p>}
-            </div>
-          </div>
-        </div>
-        <div className="atlas-meta sub">
-          <span>
-            {rows.length} countries & territories · {metrics.length} indicators · {historyStart}–{lastYear}
-          </span>
-          <span>
-            <a href={seriesPath({ code })} download>
-              {title} · JSON ↓
-            </a>
-          </span>
-        </div>
-      </div>
       {country && (
         <>
           <div className="country-stat">

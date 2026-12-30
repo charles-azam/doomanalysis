@@ -5,7 +5,7 @@ type Props = { id: string; label?: string }
 const { id, label = 'Find a country' } = Astro.props
 const list = nations.map(({ name, path, iso3 }) => [name, path, iso3])
 ---
-<form class="find-country" role="search" action="/countries/">
+<form class="find-country" role="search" action="/today/">
   <label for={id}>{label}</label>
   <div>
     <input id={id} type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Name of a country" role="combobox" aria-expanded="false" aria-controls={`${id}-list`} aria-autocomplete="list" />

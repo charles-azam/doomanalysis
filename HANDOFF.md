@@ -18,8 +18,7 @@ The country files in `src/data/century/countries/` serve both: the Divides pages
 | Word | Address | Pages under it |
 |---|---|---|
 | The future | `/` | Read a century, One life, What if, Test your guess, AI and jobs, all under `/century/` |
-| Countries | `/countries/` | One page per simulated country |
-| Today | `/today/` | Every subject of the atlas, under seven headings |
+| The world today | `/today/` | One map of every country, year by year, then every subject of the atlas under seven headings. A country opens its own page, `/countries/<name>/` |
 | Method | `/method/` | How Century works and what it leaves out |
 
 The menu is in `src/model/site-navigation.ts`. The list of subjects is in `src/model/subjects.ts`: a page of the atlas belongs to one subject, and the line under the menu is made from that list. A new page needs a place in it.
@@ -34,7 +33,7 @@ Retired addresses are redirected in `worker/index.ts`, each straight to its last
 | [A century](https://doomanalysis.com/century/) | Open an event, take it out, compare the two worlds | Every event leads to its causes in that future and to a source of today |
 | [One life](https://doomanalysis.com/century/you/) | Choose a year and a country, then share the link | The title of the shared link says whose life it is |
 | [Test your guess](https://doomanalysis.com/century/2000/) | Name five countries, then read the scores | The engine starts with what was known then |
-| [Statistics](https://doomanalysis.com/world/) | Choose a measure, a country and an early year | The first view is the world. The colour scale stays the same from year to year |
+| [The world today](https://doomanalysis.com/today/) | Pass over a country, press it, play the years, choose another statistic | A colour keeps its meaning from year to year. What comes after 2025 is simulated and says so |
 | [France and China](https://doomanalysis.com/economy/?country=FRA&partner=CHN) | Sort the products by balance, then look at [France’s crude oil](https://doomanalysis.com/economy/?country=FRA&product=2709&flow=imports) | Product trade and total goods can have different years and definitions |
 | [Planet](https://doomanalysis.com/planet/) | Compare [Egypt’s water](https://doomanalysis.com/planet/water/?country=EGY) and [Chile’s minerals](https://doomanalysis.com/planet/minerals/?country=CHL) | A resource, what can be extracted and what is produced are three things |
 | [Divides](https://doomanalysis.com/societies/divides/) | Open a country, a divide and its sources | Organisations act, communities do not. How far a divide has gone is a judgment and says so |

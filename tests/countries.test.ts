@@ -9,7 +9,7 @@ import { ahead, inSentence, lineOf, nationOf, nations } from '../src/data/centur
 import levelsFile from '../src/data/century/levels.json' with { type: 'json' }
 import openings from '../src/data/century/openings.json' with { type: 'json' }
 import { quarrelsOf, risksOf } from '../src/data/century/risks.ts'
-import { lands } from '../src/data/today-map.ts'
+import { mapPlaces } from '../src/data/atlas/world-map.ts'
 import { aheadTracks, aheadYears } from '../src/model/century/ahead.ts'
 import type { Dossier } from '../src/model/century/dossier.ts'
 import { century } from '../src/model/century/engine.ts'
@@ -92,9 +92,7 @@ test('The page of today leads to every subject once, and its map to the countrie
   assert.equal(subjects.length, 41)
   assert.equal(new Set(subjects.map((subject) => subject.pages[0].href)).size, subjects.length)
   assert.equal(new Set(headings.map((heading) => anchorOf({ heading: heading }))).size, headings.length)
-  const paths = new Set(nations.map((nation) => nation.path)), drawn = lands.flatMap((land) => (land.path === null ? [] : [land.path]))
-  assert.ok(drawn.every((path) => paths.has(path)))
-  assert.equal(new Set(drawn).size, drawn.length, 'no two lands lead to one country')
-  assert.ok(lands.filter((land) => land.years === null).length < 10)
-  assert.ok(existsSync('src/pages/countries/[country].astro') && existsSync('src/pages/countries/index.astro') && existsSync('src/pages/today.astro'))
+  // The list of countries is the map itself: each simulated country opens its page from there.
+  assert.deepEqual(mapPlaces.flatMap(({ path }) => (path === undefined ? [] : [path])).sort(), nations.map((nation) => nation.path).sort())
+  assert.ok(existsSync('src/pages/countries/[country].astro') && !existsSync('src/pages/countries/index.astro') && existsSync('src/pages/today.astro'))
 })

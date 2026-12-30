@@ -6,7 +6,7 @@ export const pictureSize = { width: 1200, height: 630 }
  * shows.
  */
 export const pictures = {
-  site: { path: '/share/site.png', alt: 'Three bars of 10,000 simulated futures, one for each assumption on how societies answer, coloured by the worst of five levels each future reaches.' },
+  site: { path: '/share/site.png', alt: 'Four bars of 10,000 simulated futures by how many people are killed or ruined: fewer than 1 in 10, 1 to 5 in 10, more than half, or no recovery.' },
   century: {
     path: '/share/century.png',
     alt: 'Two globes coloured by the life score of each country, from great to harsh: in 2025, and in 2100 in the middle of all simulated futures.',

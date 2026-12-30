@@ -1,10 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import observations from '../src/data/atlas/observations.json' with { type: 'json' }
-import type { Economy } from '../src/data/atlas/metrics.ts'
 import { chapterStart, economyStarts } from '../src/data/atlas/world-start.ts'
 import { worldSelection } from '../src/model/atlas-connections.ts'
-import { atlasDestination, atlasLink } from '../src/model/atlas-present.ts'
 import { chapterPath, chapterTitle, placeInUrl, published } from '../src/model/atlas-sections.ts'
 import { carried } from '../src/model/carried.ts'
 import { pageTitle } from '../src/model/page-title.ts'
@@ -78,11 +76,4 @@ test('a bilateral comparison carries the partner to the statistics and keeps a s
     query.set('partner', 'XYZ')
     assert.equal(worldSelection({ chapter, query, id: 'FRA', countries }), '')
   }
-})
-
-test('returning to the global map clears the country and keeps the selected indicator and year', () => {
-  const url = at('/world/?country=FRA&metric=SP.POP.TOTL&year=2018#profile')
-  const map = atlasLink({ url, map: true, id: '' })
-  assert.equal(map.href, base + '/world/?metric=SP.POP.TOTL&year=2018')
-  assert.deepEqual(atlasDestination({ url: map, places: new Map<string, Economy>() }), { id: '', map: true })
 })

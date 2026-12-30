@@ -13,13 +13,13 @@ export type SearchContext = { section: Section; id: string; countries: NamedPlac
 /** A history of the century written by hand: where it opens, the country of its narrator, what it is, and the words that find it. */
 export type SearchBook = { title: string; href: string; iso3: string; kind: string; words: string }
 const routes = {
-  world: ['/world/', 'World statistics'],
+  world: ['/world/', 'Statistics since 1960'],
   profile: ['/economy/profile/', pageTitle({ path: '/economy/profile/' })],
   dependencies: ['/economy/dependencies/', pageTitle({ path: '/economy/dependencies/' })],
   trade: ['/economy/', pageTitle({ path: '/economy/' })],
   industry: ['/industries/', 'Industry'],
   future: ['/', 'The future'],
-  country: ['/countries/', 'Past and future'],
+  country: ['/today/', 'Past and future'],
 }
 function isChapter(key: Section): key is Chapter {
   return Object.hasOwn(chapters, key)
@@ -147,7 +147,8 @@ function destination({
 }) {
   const { key, target, place } = entry
   const country = place || home
-  const page = isChapter(key) ? chapterPath({ key }) : routes[key][0]
+  // A statistic without a country opens on the map of the world, and with one on its history there.
+  const page = isChapter(key) ? chapterPath({ key }) : key === 'world' && !country ? routes.country[0] : routes[key][0]
   if (key === 'future' || key === 'country') return asked && !entry.heading.split(' ').includes(String(asked)) ? undefined : target
   if (key === 'divides' && place) return asked ? undefined : dividesPath({ iso3: place })
   if (key === 'industry' && target === 'robotics') return asked ? undefined : '/technologies/robotics/'
@@ -189,7 +190,6 @@ function destination({
       retain(['year'])
   }
   if (same && key === 'land' && key === current.section) retain(['crop', 'inputs', 'supply', 'rice', 'surface'])
-  if (same && key === 'world' && key === current.section && old.get('view') === 'map') retain(['view'])
   const date = asked || (same ? continuing : 0)
   if (date) {
     const field = topicDate({ key, link: result, year: date })
@@ -312,7 +312,7 @@ export function makeFinder({ pages = [], books = [], ...current }: SearchContext
             : title
       results.push({
         title: asked && key !== 'future' ? datedTitle + ' · ' + asked : title,
-        // The four words of the menu stand under nothing.
+        // The words of the menu stand under nothing.
         category: book !== undefined ? 'A history to 2100' : sections.some((section) => section.href === href) ? '' : titleFor(key),
         href,
         key,

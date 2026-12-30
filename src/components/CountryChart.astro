@@ -31,8 +31,10 @@ const tags = [{ value: end[2], middle: true }, ...ends.map((value) => ({ value: 
 const now = past[past.length - 1][1], what = { income: 'Income per person', life: 'Life expectancy', people: 'People, in millions,' }[track]
 const plain = (value: number): string => said({ value: value, axis: false })
 const label = `${what} in ${nationOf({ iso3: iso3 }).name}: ${plain(past[0][1])} in 1960, ${plain(now)} in 2025, and in 2100 ${plain(end[2])} in the middle future, between ${plain(end[1])} and ${plain(end[3])} in eight futures of ten.`
+/** What the pointer reads: a year, the height of its point out of 1000, and its figure, with the range of eight futures in ten where it is simulated. */
+const marks = [...past.map(([year, value]) => [year, y(value), plain(value)]), ...ahead.slice(1).map(([year, low, value, top]) => [year, y(value), plain(value), `${plain(low)} to ${plain(top)}`])]
 ---
-<div class:list={['country-chart', big && 'big']} role="img" aria-label={label} style={`--high:${high}px`}>
+<div class:list={['country-chart', big && 'big']} role="img" aria-label={label} style={`--high:${high}px`} data-marks={JSON.stringify(marks)}>
   <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
     {ticks.map((tick) => <path class="tick" d={`M0 ${y(tick)}H1000`} />)}
     <path class="now" d={`M${x(2025)} 0V1000`} />
@@ -45,7 +47,33 @@ const label = `${what} in ${nationOf({ iso3: iso3 }).name}: ${plain(past[0][1])}
   <span class="year" style="left:0">1960</span>
   <span class="year" style={`left:${x(2025) / 10}%;transform:translateX(-50%)`}>{big ? 'today' : '2025'}</span>
   <span class="year" style="right:0">2100</span>
+  <i class="dot" hidden></i>
+  <span class="reading" hidden></span>
 </div>
+
+<script>
+  /** The year under the pointer, on the line of a country, with its figure. */
+  type Mark = [year: number, y: number, said: string, range?: string]
+  for (const chart of document.querySelectorAll<HTMLElement>('.country-chart')) {
+    const marks = JSON.parse(chart.dataset.marks ?? '[]') as Mark[], dot = chart.querySelector<HTMLElement>('.dot')!, reading = chart.querySelector<HTMLElement>('.reading')!
+    const read = (event: PointerEvent): void => {
+      const box = chart.getBoundingClientRect(), asked = 1960 + (140 * (event.clientX - box.left)) / box.width
+      const [year, y, said, range] = marks.reduce((best, mark) => (Math.abs(mark[0] - asked) < Math.abs(best[0] - asked) ? mark : best)), left = ((year - 1960) / 140) * 100
+      dot.hidden = reading.hidden = false
+      dot.style.left = `${left}%`
+      dot.style.top = `${y / 10}%`
+      const strong = document.createElement('b')
+      strong.textContent = said
+      reading.replaceChildren(`${year} `, strong, range === undefined ? '' : ` · ${range}`)
+      reading.style.left = `${left}%`
+      reading.style.top = `${y / 10}%`
+      reading.style.transform = `translate(${left > 50 ? 'calc(-100% + 0.6rem)' : '-0.6rem'}, ${y < 260 ? '0.9rem' : 'calc(-100% - 0.9rem)'})`
+    }
+    chart.addEventListener('pointermove', read)
+    chart.addEventListener('pointerdown', read)
+    chart.addEventListener('pointerleave', () => { dot.hidden = reading.hidden = true })
+  }
+</script>
 
 <style>
   .country-chart { position: relative; height: var(--high); margin: 0.9rem 3.6rem 1.9rem 3.2rem; font-size: 0.94rem; line-height: 1; color: #5f5f5a; }
@@ -57,6 +85,9 @@ const label = `${what} in ${nationOf({ iso3: iso3 }).name}: ${plain(past[0][1])}
   path.band { fill: #cfdff2; }
   path.middle { stroke: #1f569f; stroke-width: 2.5px; }
   path.past { stroke: #111; stroke-width: 2.5px; }
+  .dot { position: absolute; z-index: 1; width: 0.62rem; height: 0.62rem; margin: -0.31rem 0 0 -0.31rem; border-radius: 50%; background: #111; pointer-events: none; }
+  .reading { z-index: 2; padding: 0.35rem 0.55rem; border: 1px solid #8f8f88; background: #fff; font-size: 1.06rem; color: #111; pointer-events: none; }
+  .dot[hidden], .reading[hidden] { display: none; }
   span { position: absolute; white-space: nowrap; }
   span.tick { right: calc(100% + 0.5rem); transform: translateY(-50%); }
   span.end { left: calc(100% + 0.5rem); transform: translateY(-50%); }

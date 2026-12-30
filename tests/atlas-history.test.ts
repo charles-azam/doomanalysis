@@ -5,7 +5,6 @@ import { coverageOf, join, readArchive, seriesFile, shown } from '../src/data/at
 import { breaks, breaksFor } from '../src/data/atlas/breaks.ts'
 import {
   axisYears,
-  decades,
   nearestYear,
   padded,
   recordYears,
@@ -34,14 +33,6 @@ test('the year axis stays legible, the slider lands on published years and the p
   assert.deepEqual([...counts.keys()].slice(0, 5), [2011, 2012, 2014, 2015, 2017])
   assert.equal(counts.get(2016), undefined)
   assert.equal(nearestYear({ years: [...counts.keys()], target: 2013.4 }), 2014)
-  assert.deepEqual(
-    decades([2025, 2020, 2019, 1960]).map(([decade, list]) => [decade, list.length]),
-    [
-      [2020, 2],
-      [2010, 1],
-      [1960, 1],
-    ],
-  )
   assert.equal(padded(series.metric)!.length, recordYears.length)
   assert.equal(padded(series.metric)![firstYear - historyStart], 1)
   for (const from of [1960, 1961, 1970, 1985, 1990, 1997, 2001, 2011, 2015])

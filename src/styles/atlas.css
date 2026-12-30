@@ -68,7 +68,6 @@ body:has(.today) {
 }
 .mast,
 .chapter,
-.toolbar,
 .foot,
 .focus-row,
 .sheets h3 {
@@ -101,12 +100,7 @@ body:has(.today) {
 .today label select {
   max-width: 12rem;
 }
-.toolbar {
-  justify-content: flex-start;
-  padding: 1rem 0 .75rem;
-  align-items: center;
-}
-.toolbar select, .country-stat select {
+.country-stat select {
   min-height: 2.4rem;
 }
 .indicator-field {
@@ -144,17 +138,6 @@ body:has(.today) {
   width: 100%;
   height: 100%;
   opacity: 0;
-}
-.toolbar a {
-  margin-left: auto;
-  font-size: 0.95rem;
-}
-@media (min-width: 761px) {
-  .toolbar a.world-total {
-    margin-left: 1rem;
-    text-decoration: none;
-    color: var(--soft);
-  }
 }
 .duo {
   display: grid;
@@ -218,8 +201,7 @@ body:has(.today) {
   font-size: 0.85rem;
   color: var(--soft);
 }
-.history-years span,
-.years-axis span {
+.history-years span {
   position: absolute;
   top: 0;
   transform: translateX(-50%);
@@ -230,8 +212,7 @@ body:has(.today) {
   position: absolute;
   inset: calc(100% + 0.35rem) 0 auto;
 }
-.history-years .current,
-.years-axis .current {
+.history-years .current {
   font-weight: bold;
   color: var(--link);
 }
@@ -262,87 +243,13 @@ body:has(.today) {
   font-size: 0.92rem;
   color: var(--soft);
 }
-.today .history-retry,
-.today .years-caption button {
+.today .history-retry {
   color: var(--link);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.map-years {
-  display: grid;
-  gap: 1.1rem;
-  align-content: start;
-}
-.map-years.waiting .earth {
-  opacity: 0.45;
-}
-.map-years .earth path,
-.map-years .earth circle {
-  transition: fill 0.18s linear;
-}
-.atlas-years {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0 0.8rem;
-  align-items: center;
-  font-variant-numeric: tabular-nums;
-}
-.play-years {
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  color: var(--link);
-  border: 1px solid #c9cdc9;
-  border-radius: 3px;
-}
-.play-years:hover {
-  border-color: #76998f;
-}
-.play-years svg {
-  width: 1.1rem;
-}
-.years-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.92rem;
-  line-height: 1.3;
-  color: var(--soft);
-}
-.years-caption b {
-  color: #141615;
-}
-.years-caption > :last-child {
-  white-space: nowrap;
-}
-.years-bars {
-  position: relative;
-  height: 1.9rem;
-  margin-top: 0.2rem;
-  border-bottom: 1px solid #9fb3ac;
-}
-.years-bars svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.years-bars .year-slider {
-  inset: -0.2rem 0 -1.6rem;
-}
-.years-axis {
-  position: relative;
-  height: 1.35rem;
-  margin-top: 0.15rem;
-}
-@media (prefers-reduced-motion: reduce) {
-  .map-years .earth :is(path, circle) {
-    transition: none;
-  }
-}
 @media (max-width: 650px) {
-  .history-years .close,
-  .years-axis .close {
+  .history-years .close {
     display: none;
   }
 }
@@ -526,10 +433,6 @@ body:has(.today) {
   .today select,
   .today input {
     font-size: 1rem;
-  }
-  .toolbar a {
-    margin: 0;
-    font-size: 0.88rem;
   }
   .today h2 {
     font-size: 1.5rem;
@@ -882,51 +785,11 @@ body:has(.today) {
 .zoom button:enabled:hover {
   background: var(--wash);
 }
-.atlas-overview.searching .atlas-meta,
-.atlas-overview.searching .atlas-years,
-.atlas-overview.searching .toolbar {
-  display: none;
-}
-.searching .global-grid {
-  align-items: start;
-  padding-top: 0.45rem;
-}
-.search-measure {
-  border-bottom: 1px solid var(--fine);
-  text-align: right;
-  padding-bottom: 0.4rem;
-  color: var(--soft);
-  font-size: 0.92rem;
-}
-.atlas-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.3rem 1rem;
-}
-.present .to-world,
-.present .pinned-country {
+.present .to-world {
   color: var(--link);
   text-decoration: underline;
   text-decoration-color: #9bbcb4;
   text-underline-offset: 0.18em;
-}
-.atlas-meta > span:last-child {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.6rem;
-}
-.global-grid .leaders {
-  max-height: 20rem;
-}
-@media (min-width: 981px) {
-  .global-grid .map-years + .ranking .leaders {
-    max-height: 26rem;
-  }
-}
-.global-grid {
-  align-items: center;
-  margin-bottom: 1rem;
 }
 .country-stat,
 .route,
@@ -1054,32 +917,14 @@ body:has(.today) {
   gap: 0.5rem;
 }
 @media (max-width: 980px) {
-  .global-grid .leaders {
-    max-height: 14rem;
-  }
   .product-pair {
     gap: 1rem;
   }
 }
 @media (max-width: 767px) {
-  .atlas-meta.sub {
-    margin: 0.55rem 0;
-  }
-  .searching .global-grid .earth {
-    display: none;
-  }
-  .searching .global-grid .ranking .leaders {
-    max-height: 42vh;
-  }
-  .global-grid.duo {
-    gap: 0.75rem;
-  }
   .country-stat {
     gap: 0.2rem 0.7rem;
     font-size: 0.92rem;
-  }
-  .global-grid .leaders {
-    max-height: 8.4rem;
   }
   .map-hover {
     font-size: 0.85rem;
@@ -1264,9 +1109,6 @@ body:has(.today) {
 }
 .searching .unit-method {display:none}
 @media (max-width:760px) {
-  .present .toolbar {gap:.55rem .65rem}
-  .present .toolbar .indicator-field {width:calc(100% - 5.35rem)}
-  .present .toolbar select:nth-child(2) {width:4.7rem}
   .present .country-stat {
     display: grid;
     grid-template-columns: minmax(0, 1fr) max-content;
@@ -1304,7 +1146,6 @@ body:has(.today) {
   .country-stat:has(.atlas-units) label {
     grid-area: 3 / 1 / auto / -1;
   }
-  .atlas-meta.sub {text-wrap:balance}
   .present .atlas-units button {min-height:2.1rem;padding:.28rem .6rem}
 }
 

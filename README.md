@@ -13,8 +13,7 @@ It is an Astro site at [doomanalysis.com](https://doomanalysis.com/), served as 
 | Menu | Addresses | What they show |
 |---|---|---|
 | The future | `/`, `/century/`, `/century/you/`, `/century/hinges/`, `/century/2000/`, `/century/ai/` | How bad the simulated futures get under three assumptions, one century read as a history, one life, what an event changes, a guess tested on the past, and 2028, 2031 and 2036 if AI takes the jobs |
-| Countries | `/countries/`, `/countries/<name>/` | One page per country of the simulation: today and the range of its futures |
-| Today | `/today/`, `/world/`, `/economy/`, `/industries/`, `/technologies/robotics/`, `/planet/`, `/societies/` | One list of subjects under seven headings, then the atlas and the industry pages |
+| The world today | `/today/`, `/countries/<name>/`, `/world/?country=`, `/economy/`, `/industries/`, `/technologies/robotics/`, `/planet/`, `/societies/` | One map of every country with 75 statistics since 1960, three of them simulated to 2100. It leads to a page per country, then to the subjects of the atlas under seven headings |
 | Method | `/method/` | How a century is simulated, how it did on the past, what is judged and what is left out |
 
 The menu is in `src/model/site-navigation.ts`, the list of subjects in `src/model/subjects.ts`, the frame of every page in

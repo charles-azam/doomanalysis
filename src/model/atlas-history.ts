@@ -73,13 +73,4 @@ export function nearestYear({ years, target }: { years: number[]; target: number
   return years.reduce((best, year) => (Math.abs(year - target) < Math.abs(best - target) ? year : best), years[0])
 }
 
-export const decades = (list: number[]) => {
-  const groups = new Map<number, number[]>()
-  for (const year of list) {
-    const decade = Math.floor(year / 10) * 10
-    groups.set(decade, [...(groups.get(decade) ?? []), year])
-  }
-  return [...groups]
-}
-
 export const recordYears = Array.from({ length: lastYear - historyStart + 1 }, (_, i) => historyStart + i)

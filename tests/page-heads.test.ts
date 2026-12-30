@@ -81,7 +81,7 @@ test('After a build the sitemap lists every page once, without data files or the
 
 test('Every page has a picture of the announced size, light enough for every network, with an alt text', () => {
   const shown = (path: string): string => (Object.entries(pictures).find(([, picture]) => picture === pictureOf({ path: path })) ?? ['none'])[0]
-  assert.deepEqual(sections.map((section) => [section.href, shown(section.href)]), [['/', 'site'], ['/countries/', 'century'], ['/today/', 'world'], ['/method/', 'site']])
+  assert.deepEqual(sections.map((section) => [section.href, shown(section.href)]), [['/', 'site'], ['/today/', 'world'], ['/method/', 'site']])
   for (const page of futurePages) assert.equal(shown(page.href), 'century', page.href)
   assert.deepEqual(['/countries/france/', '/century/future/887/', '/industries/steel/', '/technologies/robotics/', '/world/', '/economy/profile/', '/planet/water/', '/societies/divides/fra/', '/404'].map(shown), ['century', 'century', 'industries', 'industries', 'world', 'world', 'world', 'world', 'site'])
   // Each is a file of its own, and each is the picture of some page.

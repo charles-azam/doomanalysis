@@ -1,10 +1,9 @@
 import { headings } from './subjects.ts'
 
-/** The four words of the menu. */
+/** The three words of the menu: what could happen, what is, and how it is known. A country has one page, which holds both its past and its future; the map leads to it. */
 export const sections = [
   { key: 'future', title: 'The future', href: '/' },
-  { key: 'countries', title: 'Countries', href: '/countries/' },
-  { key: 'today', title: 'Today', href: '/today/' },
+  { key: 'today', title: 'The world today', href: '/today/' },
   { key: 'method', title: 'Method', href: '/method/' },
 ] as const
 export type Section = (typeof sections)[number]['key']
@@ -18,12 +17,12 @@ export const futurePages = [
   { key: 'replay', title: 'Test your guess', href: '/century/2000/', terms: 'guess 2000 game play quiz five countries war replayed back-test test forecast score conflicts since 2000' },
 ] as const
 
-/** Which of the four words a page stands under. The 404 page stands under none. */
+/** Which of the three words a page stands under. The 404 page stands under none. */
 export function sectionAt({ path }: { path: string }): Section | undefined {
   const [first] = path.split('/').filter((part) => part !== '')
   if (first === undefined || first === 'century') return 'future'
-  if (first === 'countries' || first === 'method') return first
-  return ['today', 'world', 'economy', 'industries', 'planet', 'societies', 'technologies'].includes(first) ? 'today' : undefined
+  if (first === 'method') return first
+  return ['today', 'countries', 'world', 'economy', 'industries', 'planet', 'societies', 'technologies'].includes(first) ? 'today' : undefined
 }
 /** The links to every subject, for the search. */
 export const subjectPages = headings.flatMap((heading) => heading.subjects.map((subject) => ({ title: subject.title, href: subject.pages[0].href, terms: `${subject.terms} ${heading.title}` })))

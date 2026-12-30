@@ -5,9 +5,9 @@ import { anchorOf, headings, subjectAt } from '../model/subjects.ts'
 const { path } = Astro.props as { path: string }
 const at = subjectAt({ path: path }), pages = at === undefined ? [] : [...at.subject.pages, ...(at.subject.also ?? [])]
 ---
-{at === undefined && path !== '/today/' && (
+{at === undefined && path !== '/today/' && !path.startsWith('/countries/') && (
   <div class="subject-line">
-    <nav aria-label="Today">{headings.map((heading) => <a href={`/today/#${anchorOf({ heading: heading })}`}>{heading.title}</a>)}</nav>
+    <nav aria-label="The world today">{headings.map((heading) => <a href={`/today/#${anchorOf({ heading: heading })}`}>{heading.title}</a>)}</nav>
   </div>
 )}
 {at !== undefined && (

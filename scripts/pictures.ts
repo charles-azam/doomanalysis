@@ -10,6 +10,7 @@ import spread from '../src/data/century/spread.json' with { type: 'json' }
 import start from '../src/data/century/starts/2025.json' with { type: 'json' }
 import observations from '../src/data/atlas/observations.json' with { type: 'json' }
 import type { Economy } from '../src/data/atlas/metrics.ts'
+import { rangeOf } from '../src/data/century/risks.ts'
 import { placeOf } from '../src/data/places.ts'
 import { illustrations } from '../src/data/production/figures.ts'
 import { routes } from '../src/data/production/index.ts'
@@ -17,7 +18,7 @@ import { pictures, pictureSize } from '../src/data/share.ts'
 import { ranked, referenceYear } from '../src/model/atlas-present.ts'
 import { century } from '../src/model/century/engine.ts'
 import { gradeOf, grades as scoreGrades } from '../src/model/century/grades.ts'
-import { answersSaid, levels, type LevelsFile } from '../src/model/century/levels.ts'
+import { outcomes, type LevelsFile } from '../src/model/century/levels.ts'
 import { loadSetup } from '../src/model/century/load.ts'
 import { mapScale, missingColor } from '../src/model/map-scale.ts'
 
@@ -155,25 +156,22 @@ function centuryPicture(): string {
   })
 }
 
-/** The worst level the futures of Century reach, as on the front page: one bar for each of the three assumptions. */
+/** How bad the futures get, in the words of the front page: the lowest and the highest share of futures under the three assumptions. */
 function sitePicture(): string {
-  const bar = { left: 56, wide: 1088, high: 62 }, count = (value: number): string => value.toLocaleString('en-US')
-  const rows = (['mild', 'severe', 'extreme'] as const).map((answer, at) => {
-    const top = 262 + 100 * at, counts = file.rows[answer].levels, wide = counts.map((value) => (bar.wide * value) / file.futures)
-    const drawn = levels.map(({ color, dark }, k) => {
-      const left = bar.left + wide.slice(0, k).reduce((sum, value) => sum + value, 0), share = counts[k] / file.futures
-      return `<rect x="${left.toFixed(1)}" y="${top}" width="${wide[k].toFixed(1)}" height="${bar.high}" fill="${color}"/>` + (share < 0.06 ? '' : text({ x: left + 12, y: top + 41, size: 29, words: `${Math.round(100 * share)}%`, color: dark ? '#ffffff' : '#161513' }))
-    })
-    return text({ x: 56, y: top - 10, size: 24, words: `If ${answersSaid[answer].name.charAt(0).toLowerCase()}${answersSaid[answer].name.slice(1)}`, color: soft }) + drawn.join('')
+  const left = 56, wide = 760, rows = Object.values(file.rows)
+  const drawn = outcomes.map(({ from, to, name, like, color }, at) => {
+    const shares = rows.map((row) => row.levels.slice(from - 1, to).reduce((sum, count) => sum + count, 0) / file.futures), range = { low: Math.min(...shares), high: Math.max(...shares) }, top = 262 + 91 * at
+    const [near, far] = [range.low, range.high].map((share) => Math.max(5, (wide * share) / 0.7))
+    return text({ x: left, y: top, size: 28, words: name }) + text({ x: left + 13.6 * name.length + 26, y: top, size: 23, words: like, color: soft }) +
+      `<rect x="${left}" y="${top + 12}" width="${far.toFixed(1)}" height="34" fill="${color}" fill-opacity="0.42"/><rect x="${left}" y="${top + 12}" width="${near.toFixed(1)}" height="34" fill="${color}"/>` +
+      text({ x: left + far + 16, y: top + 39, size: 30, words: rangeOf(range) + (at === 0 ? ' of futures' : ''), bold: true })
   })
-  const short = ['1 Limited', '2 Serious', '3 Severe', '4 Catastrophe', '5 Doom']
   return picture({
     body:
       head +
       text({ x: 54, y: 150, size: 55, words: 'How bad will this century get?' }) +
-      text({ x: 56, y: 193, size: 27, words: `${start.countries.length} countries, simulated to 2100, ${count(file.futures)} times under each of three assumptions`, color: soft }) +
-      rows.join('') +
-      levels.map(({ color }, at) => `<rect x="${56 + 218 * at}" y="566" width="22" height="22" fill="${color}"/>` + text({ x: 88 + 218 * at, y: 586, size: 24, words: short[at] })).join(''),
+      text({ x: 56, y: 195, size: 26, words: `People killed, or ruined by poverty, heat or the sea · ${start.countries.length} countries, simulated ${file.futures.toLocaleString('en-US')} times`, color: soft }) +
+      drawn.join(''),
   })
 }
 

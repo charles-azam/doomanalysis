@@ -1,6 +1,6 @@
 import { missingColor, type MagnitudeScale } from '../model/map-scale.ts'
 import { overview, bounded, zoomAt } from '../model/atlas-view.ts'
-import { useState, useRef, useEffect, type PointerEvent } from 'react'
+import { useState, useRef, useEffect, type PointerEvent, type ReactNode } from 'react'
 import { geoNaturalEarth1, geoPath, geoInterpolate } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Topology, GeometryCollection } from 'topojson-specification'
@@ -48,6 +48,7 @@ export function AtlasMap({
   interactive = false,
   initialView,
   scale,
+  tip: told,
 }: {
   marks: Mark[]
   pins?: { items: Mark[]; active: string; pick: (id: string) => void }
@@ -62,7 +63,10 @@ export function AtlasMap({
   preview?: string
   interactive?: boolean
   initialView?: (project: (point: [number, number]) => [number, number] | null) => typeof overview
-  scale: MagnitudeScale
+  /** With a key under the map, or the colours alone where the page draws its own. */
+  scale: MagnitudeScale | Pick<MagnitudeScale, 'shade'>
+  /** What is said of the country under the pointer, in place of its name and figure. */
+  tip?: (id: string) => ReactNode
 }) {
   const [hover, setHover] = useState<string>()
   const [view, setView] = useState(() => initialView?.(projection) ?? overview)
@@ -314,8 +318,14 @@ export function AtlasMap({
           </g>
         </svg>
         <div ref={tip} className="map-hover" hidden={!hover || (!current && !hoveredPin)} aria-hidden="true">
-          <b>{hoveredPin?.name ?? current?.name}</b> {hoveredPin?.label ?? current?.label}
-          {current?.detail && <small>{current.detail}</small>}
+          {told && hover ? (
+            told(hover)
+          ) : (
+            <>
+              <b>{hoveredPin?.name ?? current?.name}</b> {hoveredPin?.label ?? current?.label}
+              {current?.detail && <small>{current.detail}</small>}
+            </>
+          )}
         </div>
         {interactive && (
           <div className="zoom">
@@ -333,41 +343,43 @@ export function AtlasMap({
           </div>
         )}
       </div>
-      <div className="magnitude-key" hidden={focused || (!!connections && !marks.some((m) => m.value != null))}>
-        <div className="scale-caption">
-          <span>
-            {scale.unit}
-            {reference && (
-              <>
-                <i style={{ background: '#b58a45', marginLeft: '.55em' }} />
-                {reference}
-              </>
-            )}
-          </span>
-          <span>
-            {current ? (
-              <>
-                {origin &&
-                  origin.id !== current.id &&
-                  origin.name + (direction === 'imports' ? ' ← ' : direction === 'exports' ? ' → ' : ' ↔ ')}
-                {current.name} <b>{current.label}</b>
-              </>
-            ) : null}
-          </span>
-          <span>
-            <i style={{ background: missingColor }} />
-            No data
-          </span>
-        </div>
-        <div className="scale-strip" style={{ background: scale.gradient }}>
-          {scale.ticks.map((t) => (
-            <span key={t.value} style={{ left: t.at * 100 + '%' }}>
-              {t.label}
+      {'ticks' in scale && (
+        <div className="magnitude-key" hidden={focused || (!!connections && !marks.some((m) => m.value != null))}>
+          <div className="scale-caption">
+            <span>
+              {scale.unit}
+              {reference && (
+                <>
+                  <i style={{ background: '#b58a45', marginLeft: '.55em' }} />
+                  {reference}
+                </>
+              )}
             </span>
-          ))}
-          {current?.value != null && <i style={{ left: scale.position(current.value) * 100 + '%' }} />}
+            <span>
+              {current ? (
+                <>
+                  {origin &&
+                    origin.id !== current.id &&
+                    origin.name + (direction === 'imports' ? ' ← ' : direction === 'exports' ? ' → ' : ' ↔ ')}
+                  {current.name} <b>{current.label}</b>
+                </>
+              ) : null}
+            </span>
+            <span>
+              <i style={{ background: missingColor }} />
+              No data
+            </span>
+          </div>
+          <div className="scale-strip" style={{ background: scale.gradient }}>
+            {scale.ticks.map((t) => (
+              <span key={t.value} style={{ left: t.at * 100 + '%' }}>
+                {t.label}
+              </span>
+            ))}
+            {current?.value != null && <i style={{ left: scale.position(current.value) * 100 + '%' }} />}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

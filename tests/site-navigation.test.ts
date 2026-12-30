@@ -19,16 +19,15 @@ const pages = subjects.flatMap((subject) => subject.pages)
 /** Tests of what a hand has written wait for the next history: the twenty of the engine before 26 December 2026 told other futures. */
 const skip = writtenBooks().length === 0 ? 'no history is written by hand for the futures of today' : false
 
-test('The menu has four words, and every page of the future and of today stands under its own', () => {
+test('The menu has three words, and every page of the future and of today stands under its own', () => {
   assert.deepEqual(sections.map(({ title, href }) => [title, href]), [
     ['The future', '/'],
-    ['Countries', '/countries/'],
-    ['Today', '/today/'],
+    ['The world today', '/today/'],
     ['Method', '/method/'],
   ])
   for (const { key, href } of sections) assert.equal(sectionAt({ path: href }), key)
   for (const { href } of futurePages) assert.equal(sectionAt({ path: href }), 'future', href)
-  for (const { href } of [...pages, { href: '/world/' }]) assert.equal(sectionAt({ path: href }), 'today', href)
+  for (const { href } of [...pages, { href: '/world/' }, { href: '/countries/brazil/' }]) assert.equal(sectionAt({ path: href }), 'today', href)
   assert.equal(sectionAt({ path: '/404/' }), undefined)
 })
 
