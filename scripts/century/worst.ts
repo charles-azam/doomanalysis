@@ -40,8 +40,12 @@ if (!isMainThread) {
       if (!tells({ data: data, n: cause.n, year: cause.year, also: listed })) continue
       const without = century({ setup: setup, seed: seed, to: 2100, response: 'severe', removed: new Set([cause.key]), scales: run.scales })
       const at = run.ids.indexOf(cause.places[0]), people = run.series.pop[(cause.year - run.from) * run.ids.length + at]
-      // A civil war lasts for decades, over which two futures drift apart: its dead are those of its own country.
-      examples[id] = { seed: seed, year: cause.year, dead: Number(struck.size.toPrecision(3)), killed: id === 'civil' ? { [cause.places[0]]: Number(((1000 * struck.size) / people).toPrecision(2)) } : killedBy({ run: run, without: without, year: cause.year, years: years }) }
+      // Two futures drift apart, and what differs elsewhere years later is not the war's doing: its dead are those of its own country, or of its two sides.
+      const all = id === 'civil' ? { [cause.places[0]]: Number(((1000 * struck.size) / people).toPrecision(2)) } : killedBy({ run: run, without: without, year: cause.year, years: years })
+      const killed = id === 'war' ? Object.fromEntries(Object.entries(all).filter(([iso3]) => cause.places.includes(iso3))) : all
+      // One in a thousand is the least that the map can show. A war of giants can kill as many as it takes, and neither side be coloured.
+      if (!Object.values(killed).some((dead) => dead >= 1)) continue
+      examples[id] = { seed: seed, year: cause.year, dead: Number(struck.size.toPrecision(3)), killed: killed }
       break
     }
   }

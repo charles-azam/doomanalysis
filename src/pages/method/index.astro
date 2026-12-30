@@ -25,6 +25,7 @@ const { rows, futures } = endsFile as unknown as EndsFile, parts = partsFile as 
 const count = (value: number): string => value.toLocaleString('en-US'), states = start.countries.length, record = start.year - pairs.sets['2025'].years
 const past = (replayFile as unknown as Replay).starts['2000'], named = past.conflict.happened, { top, countries: asked } = past.conflict
 /** A test has a line for each assumption it is asked under, and fails when one of them does. */
+/* tests/century-ends.test.ts holds the words about those that failed against the results. */
 const lines = [...testsFile.lines, ...dangersTests.lines], numbered = (some: typeof lines): number => new Set(some.map(({ id }) => id)).size, tests = numbered(lines), failed = numbered(lines.filter(({ good }) => !good))
 const gradeName = (share: number): string => grades[gradeOf({ share: share })].name.toLowerCase(), fine = (counts: number[]): string => count(counts[0] + counts[1])
 const { places: rights } = rightsFile as unknown as { places: Record<string, { law: number; liberty: number }> }, hundred = (share: number): number => Math.round(100 * share)
@@ -43,10 +44,10 @@ const sources = [
 const missing: { head: string; text: string; link?: { name: string; url: string } }[] = [
   { head: 'Massacres.', text: 'Only deaths in battle are counted. In Sudan most of those killed in 2025 were civilians under attack, and they are missing.', link: { name: 'PRIO', url: 'https://www.prio.org/comments/1941' } },
   { head: 'The dead nobody could document.', text: 'War deaths follow the count of Uppsala. Real tolls are higher, in Ukraine by a wide margin.', link: { name: 'Mediazona', url: 'https://en.zona.media/article/2026/12/18/russian_losses_2026' } },
-  { head: 'New borders.', text: 'No state is born and none disappears.' },
+  { head: 'New borders.', text: 'No state is born and none disappears, but Taiwan can come under Beijing.' },
   { head: 'Inequality.', text: 'Inside each country it stays as it is today.' },
-  { head: 'Most of trade and finance.', text: 'Only debt, nine goods and the trade that a war breaks are followed.' },
-  { head: 'Great turns.', text: 'Started in the 1980s, it did not see democracy spread. From six of seven past years, it did not see how rich China would become.' },
+  { head: 'Most of trade and finance.', text: 'Only debt, the prices of a few goods and the trade that a war breaks are followed.' },
+  { head: 'Great turns.', text: 'Started in the 1980s, it does not see democracy spread. From nearly every past start, it does not see how rich China becomes.' },
 ]
 ---
 
@@ -64,7 +65,7 @@ const missing: { head: string; text: string; link?: { name: string; url: string 
       <h2>Would it have worked before?</h2>
       <p class="say">We started it in 2000, with what was known then. It named the {named} countries where fighting was most likely to begin. By 2025 it had begun in {top.engine} of them. A formula that knows four facts about each country gets {past.conflict.rival.top}, and names drawn from a hat about {Math.round((named * named) / asked)}. A lead that small over the formula could be luck.</p>
       <Named score={past} />
-      <p class="say">It also had to pass {tests} tests, written before the simulation was built. Some of them then helped to set it. It failed {inWords(failed)}: if societies adapt, deadly storms and famines grow rarer in a warmer world, and too few countries grow poorer. As wells run dry, the farms of the world lose a little more than studies expect.</p>
+      <p class="say">It also had to pass {tests} tests, each written before the part of the simulation that it checks. The first eight then helped to set it. It failed {inWords(failed)}: if societies adapt, deadly storms and famines grow rarer in a warmer world, and too few countries grow poorer. As wells run dry, the farms of the world lose a little more than studies expect.</p>
       <p><a class="more" href="/method/details/#tests">Every test</a> <a class="more" href="/century/2000/">Every past start</a></p>
     </section>
 

@@ -59,4 +59,8 @@ test('a grade is told by countries that live so today, and the maps start from t
   assert.equal(sum(once) + ended, futures)
   const page = readFileSync('src/pages/method/index.astro', 'utf8')
   assert.match(page, /id="score"/)
+  // The method page tells in words which tests failed: storms and famines (12), poorer countries (8a) and farms without wells (19).
+  const failed = ['tests', 'dangers-tests'].flatMap((name) => (JSON.parse(readFileSync(`src/data/century/${name}.json`, 'utf8')) as { lines: { id: string; good: boolean }[] }).lines).filter(({ good }) => !good).map(({ id }) => id)
+  assert.deepEqual([...new Set(failed)].sort(), ['12', '19', '8a'])
+  for (const words of ['deadly storms and famines grow rarer', 'too few countries grow poorer', 'As wells run dry']) assert.ok(page.includes(words), words)
 })

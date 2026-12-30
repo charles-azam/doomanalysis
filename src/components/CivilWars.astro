@@ -22,7 +22,7 @@ const book = Object.fromEntries(nations.map(({ iso3, name, path }) => {
 /** The twenty largest economies of today, a rank that is nobody's choice. */
 const largest = nations.map((nation) => ({ nation: nation, output: ahead.countries[nation.iso3].income[0][1] * ahead.countries[nation.iso3].people[0][1] })).sort((a, b) => b.output - a.output).slice(0, 20)
   .map(({ nation }) => ({ name: nation.name, path: nation.path, count: fights.civil[nation.iso3].by.at(-1)! })).sort((a, b) => b.count - a.count)
-const rows = [...fights.years.map((year) => `by ${year}`), 'an all-out one by 2100']
+const rows = [...fights.years.map((year) => `by ${year}`), 'one that kills 450,000 or more']
 ---
 
 <div class="civil-wars">

@@ -67,7 +67,7 @@ const weather = ([['hot', 'A day so hot that it came once in ten years'], ['drou
 const largest = ['USA', 'CHN', 'IND', 'NGA', 'BRA', 'DEU'].map((iso3) => nationOf({ iso3: iso3 }))
 ---
 
-<Base title="the world to 2100" description="177 countries, simulated year by year to 2100, 10,000 times: how people could live in 2100, the wars and disasters on the way, and what could happen to each country." wide>
+<Base title="the world to 2100" description="177 countries, simulated year by year to 2100, 10,000 times: how people could live, the wars and disasters on the way, and what could happen to each country." wide>
   <div class="plain front">
     <div class="opening">
       <div>
@@ -146,7 +146,7 @@ const largest = ['USA', 'CHN', 'IND', 'NGA', 'BRA', 'DEU'].map((iso3) => nationO
 
     <section>
       <h2>Civil wars</h2>
-      <p class="grey">Share of futures with a new civil war by 2100: 1,000 or more killed in battle in a year · the average future holds {Math.round(worst.fights.each[0])}, and {recorded} began from {historyFile.from} to 2025</p>
+      <p class="grey">Share of futures with a new civil war by 2100: 1,000 or more killed in battle in a year, even in one region · the average future holds {Math.round(worst.fights.each[0])}, and {recorded} began from {historyFile.from} to 2025</p>
       <CivilWars />
     </section>
 
