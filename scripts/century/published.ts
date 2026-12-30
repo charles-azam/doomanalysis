@@ -56,5 +56,5 @@ const result: Published = {
   top: { year: 2018, of: most, fought: last.filter((entry) => entry.happened).length, engine: named((entry) => entry.chance), past: named((entry) => entry.before), published: 26, publishedFought: 35 },
 }
 writeFileSync('src/data/century/published.json', `${JSON.stringify(result)}\n`)
-stamped({ results: ['published.json'] })
+stamped({ results: ['published.json'], of: 'past' })
 console.log(JSON.stringify(result, null, 1))

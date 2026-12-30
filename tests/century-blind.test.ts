@@ -78,7 +78,7 @@ test('The headlines are told for each voice, the killed count, and ranges are as
 
   const futures = read<Futures>('futures'), real = byVoice({ futures: futures, voices: voices }), middle = read<Middle>('middle'), handed = handedOn({ each: real.each, panels: judgement.panels })
   assert.deepEqual([real.readings.futures, real.panels.futures], [middle.voices!.readings.futures, middle.voices!.panels.futures], 'the two files count the same futures')
-  assert.equal(voiceRows({ held: real, middle: middle }).length, 6)
+  assert.equal(voiceRows({ held: real, middle: middle }).length, 5)
   assert.deepEqual(handed.map((row) => [row.panel, row.own]), [['Superforecasters of 2022', '9%'], ['Risk experts of 2022', '20%']])
   assert.ok(guide.includes(handedSaid({ rows: handed })))
   // A figure quoted wrongly is marked and not mended, and the guide says what the futures hold without it.

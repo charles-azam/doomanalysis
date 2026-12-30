@@ -56,7 +56,7 @@ if (!isMainThread) {
   const setup = loadSetup({ from: 2025 })
   parentPort!.on('message', (task: Task) => parentPort!.postMessage(facts({ setup: setup, task: task })))
 } else {
-  const [futures, crew, file, first, response, chosen] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4], Number(process.argv[5] ?? 1), (process.argv[6] ?? 'severe') as Response, (process.argv[7] ?? 'drawn,agi,agi-kept').split(',') as Work[]]
+  const [futures, crew, file, first, response, chosen] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4], Number(process.argv[5] ?? 1), (process.argv[6] ?? 'severe') as Response, (process.argv[7] ?? 'later,agi,kept').split(',') as Work[]]
   const pool = Array.from({ length: crew }, () => new Worker(new URL(import.meta.url)))
   const tasks: Task[] = Array.from({ length: futures }, (_, k) => chosen.map((work) => ({ seed: first + k, work: work, response: response }))).flat()
   writeFileSync(file, JSON.stringify(await share<Task, Facts>({ pool: pool, tasks: tasks, name: response, began: Date.now() })))

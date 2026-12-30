@@ -8,8 +8,8 @@ import { share } from './pool.ts'
 import { stamped } from './stamp.ts'
 
 /**
- * The world of 2028, 2031 and 2036 if AI can do most people's work by the end of 2027: the same futures with every job kept, with the jobs gone, and with the jobs gone and graduates out of work who stir up unrest. Writes src/data/century/ai.json for the page.
- * nice node --experimental-strip-types scripts/century/ai.ts [futures, 10000] [workers, 7]
+ * The world of 2028, 2031 and 2036 if AI can do most people's work by the end of 2027: the same futures with every job kept, and with the jobs that go as AI spreads. Writes src/data/century/ai.json for the page.
+ * nice node --experimental-strip-types scripts/century/ai.ts [futures, 10000] [workers, 7] [folder]
  */
 const years = [2028, 2031, 2036], last = years[years.length - 1]
 const kinds: Partial<Record<EventType, Turmoil>> = { coup: 'coup', 'coup-failed': 'coup', 'conflict-start': 'fight', 'war-start': 'fight', 'democracy-falls': 'fall', uprising: 'uprising' }
@@ -19,13 +19,13 @@ type One = { workers: number[]; out: number[]; counts: Arms<number[][]>; seen: A
 
 function one({ setup, seed, response }: { setup: Setup; seed: number; response: Response }): One {
   const jobs = setup.jobs!.places
-  const result: One = { workers: [], out: [], counts: { kept: [], lost: [], angry: [] }, seen: { kept: new Set(), lost: new Set(), angry: new Set() }, places: { out: [], untaxed: [], income: { kept: [], lost: [] } } }
+  const result: One = { workers: [], out: [], counts: { kept: [], lost: [] }, seen: { kept: new Set(), lost: new Set() }, places: { out: [], untaxed: [], income: { kept: [], lost: [] } } }
   for (const arm of arms) {
     const failed = new Map<string, number>()
-    const run = century({ setup: setup, seed: seed, to: last, response: response, work: arm === 'kept' ? 'kept' : 'assumed', graduates: arm === 'angry', watch: ({ year, when, countries }) => {
+    const run = century({ setup: setup, seed: seed, to: last, response: response, work: arm === 'kept' ? 'kept' : 'agi', watch: ({ year, when, countries }) => {
       if (when !== 'end') return
       for (const c of countries) if (c.debtYear === year && !failed.has(c.iso3)) failed.set(c.iso3, year)
-      if (!years.includes(year) || arm === 'angry') return
+      if (!years.includes(year)) return
       result.places.income[arm].push(countries.map((c) => Math.exp(c.mu)))
       if (arm === 'kept') return
       const out = countries.map((c) => { const { office } = jobs[c.iso3]; return office * c.idle.desks + (1 - office) * c.idle.hands })
@@ -70,8 +70,9 @@ if (!isMainThread) {
     }
   }
   const file: AiFile = { futures: futures, years: years, world: world, countries: countries }
-  writeFileSync('src/data/century/ai.json', `${JSON.stringify(file)}\n`)
-  stamped({ results: ['ai.json'] })
+  const folder = process.argv[4]
+  writeFileSync(`${folder ?? 'src/data/century'}/ai.json`, `${JSON.stringify(file)}\n`)
+  if (folder === undefined) stamped({ results: ['ai.json'] })
   console.log(JSON.stringify(world, null, 1))
   await Promise.all(pool.map((worker) => worker.terminate()))
 }

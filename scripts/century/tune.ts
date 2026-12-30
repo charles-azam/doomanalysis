@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { drawsOf, inverseNormal } from '../../src/model/century/draws.ts'
-import { bears, broughtBy, century, flashpoints, outside, unfought } from '../../src/model/century/engine.ts'
+import { bears, broughtBy, century as played, flashpoints, outside, unfought, type Options } from '../../src/model/century/engine.ts'
 import { loadSetup, untuned } from '../../src/model/century/load.ts'
 import { lastMeasured, valueOf, type History } from '../../src/model/century/replay.ts'
 import type { Century, Outlook, Tuned } from '../../src/model/century/setup.ts'
@@ -25,6 +25,8 @@ import { afterwards } from './panels.ts'
  * Each country's own yearly luck is set so that the median country's income jumps as much within 20 years as it did in the 40 years before the start.
  * node --experimental-strip-types scripts/century/tune.ts [--starts 1990,2000] [--runs 60]: all seven starts in the past and 2025. With --starts, the other sets of the file stay as they are. With --growth, only that last level is set again.
  */
+/** Every level is set on the futures in which the year of AI is drawn: what AGI adds comes on top and is not tuned away. */
+const century = (asked: Options): Century => played({ ...asked, work: 'drawn' })
 const { values: options } = parseArgs({ options: { starts: { type: 'string' }, runs: { type: 'string', default: '60' }, growth: { type: 'boolean', default: false } } })
 const file = 'src/data/century/tuned.json'
 const history = JSON.parse(readFileSync('src/data/century/history.json', 'utf8')) as History

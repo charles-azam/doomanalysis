@@ -19,29 +19,26 @@ export type EndsRow = {
   better: number
   /** Catastrophes are the futures struck and those that end: what kills most in each, and how many have come by each of `endsYears`. */
   causes: Record<Killer, number>; by: number[]
-  /** The same futures with an AI boom and without, and those of them that hold a catastrophe. */
-  boom: { futures: number; catastrophes: number }; plain: { futures: number; catastrophes: number }
 }
-export type EndsFile = { futures: number; /** The life score of the average person at the start. */ now: number; rows: Record<'mild' | 'severe' | 'extreme', EndsRow> }
-export type End = { /** None where the record ends before 2100. */ grade: number | null; better: boolean; catastrophe: { year: number; cause: Killer } | null; boom: boolean }
+export type EndsFile = { futures: number; /** The life score of the average person at the start. */ now: number; rows: Record<'mild' | 'severe' | 'extreme', EndsRow>; /** The middle assumption once more, with the year of AI drawn from what readings and forecasters expect. */ later: EndsRow }
+export type End = { /** None where the record ends before 2100. */ grade: number | null; better: boolean; catastrophe: { year: number; cause: Killer } | null }
 
 /** How one future ends. The dead are not in the average, so what killed them is told beside it. */
-export function endOf({ run }: { run: Pick<Century, 'world' | 'stopped' | 'ending' | 'events' | 'path'> }): End {
-  const first = run.world[0], last = run.world[run.world.length - 1], boom = run.path === 'fast' || run.path === 'explosive'
+export function endOf({ run }: { run: Pick<Century, 'world' | 'stopped' | 'ending' | 'events'> }): End {
+  const first = run.world[0], last = run.world[run.world.length - 1]
   const lived = run.world.filter(({ year }) => run.stopped === null || year < run.stopped), begun = lived.find(({ killed10 }) => killed10 >= 0.1)
-  if (run.stopped !== null) return { grade: null, better: false, catastrophe: { year: begun?.year ?? run.stopped, cause: causeOf({ run: run }) as Killer }, boom: boom }
+  if (run.stopped !== null) return { grade: null, better: false, catastrophe: { year: begun?.year ?? run.stopped, cause: causeOf({ run: run }) as Killer } }
   const worst = run.world.reduce((a, b) => (b.killed10 > a.killed10 ? b : a))
   const struck = levelOf({ run: run }).dead >= 3 && begun !== undefined
-  return { grade: gradeOf({ share: last.living }), better: last.living > first.living, catastrophe: struck ? { year: begun.year, cause: causeOfDead({ events: run.events, year: worst.year }) as Killer } : null, boom: boom }
+  return { grade: gradeOf({ share: last.living }), better: last.living > first.living, catastrophe: struck ? { year: begun.year, cause: causeOfDead({ events: run.events, year: worst.year }) as Killer } : null }
 }
 export function endsOf({ ends }: { ends: End[] }): EndsRow {
   const count = (test: (end: End) => boolean): number => ends.filter(test).length
-  const part = (boom: boolean): EndsRow['boom'] => ({ futures: count((end) => end.boom === boom), catastrophes: count((end) => end.boom === boom && end.catastrophe !== null) })
   return {
     grades: grades.map((_, grade) => count((end) => end.grade === grade)), ended: count((end) => end.grade === null),
     struck: grades.map((_, grade) => count((end) => end.grade === grade && end.catastrophe !== null)), better: count((end) => end.better),
     causes: Object.fromEntries(killers.map((cause) => [cause, count((end) => end.catastrophe?.cause === cause)])) as Record<Killer, number>,
-    by: endsYears.map((year) => count((end) => end.catastrophe !== null && end.catastrophe.year <= year)), boom: part(true), plain: part(false),
+    by: endsYears.map((year) => count((end) => end.catastrophe !== null && end.catastrophe.year <= year)),
   }
 }
 /** How the ends are told on the front page and on the picture of a shared link: grades taken together, a country of today that lives so, and the colour. */

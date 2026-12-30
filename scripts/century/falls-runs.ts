@@ -35,7 +35,7 @@ if (!isMainThread) parentPort!.on('message', (task: Task) => parentPort!.postMes
 else {
   const [runs, crew, file, from, starts] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4], Number(process.argv[5]), process.argv[6].split(',').map(Number)]
   const pool = Array.from({ length: crew }, () => new Worker(new URL(import.meta.url)))
-  const tasks: Task[] = Array.from({ length: runs }, (_, k) => ({ seed: 1 + k, from: from, starts: starts, work: (process.argv[7] ?? 'drawn') as Work, response: (process.argv[8] ?? 'severe') as Response }))
+  const tasks: Task[] = Array.from({ length: runs }, (_, k) => ({ seed: 1 + k, from: from, starts: starts, work: (process.argv[7] ?? 'agi') as Work, response: (process.argv[8] ?? 'severe') as Response }))
   writeFileSync(file, JSON.stringify((await share<Task, Row[]>({ pool: pool, tasks: tasks, name: `${from}`, began: Date.now() })).flat()))
   await Promise.all(pool.map((worker) => worker.terminate()))
 }

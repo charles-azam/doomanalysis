@@ -35,7 +35,9 @@ test('the rules on numbers made up for the test', () => {
 })
 
 test('30: the futures with a drawn date and the past starts are what they were', () => {
-  assert.equal(stamp(), stamps()['levels.json'])
+  // The digest of 28 December 2026, before any rule of AGI was written.
+  assert.equal(stamp({ of: 'drawn' }), 'c2b709e3faad')
+  assert.equal(stamps()['middle-drawn.json'], 'c2b709e3faad')
 })
 
 test('37: the pace of the spread, as written', () => {
@@ -74,7 +76,7 @@ test('31, 32 and the rules of robots and unrest, on futures of the engine', () =
   assert.ok(quantile({ values: robots, part: 0.5 }) >= 2037 && quantile({ values: robots, part: 0.5 }) <= 2043, `robots in ${quantile({ values: robots, part: 0.5 })}`)
   // With every job kept nobody is out of work, and the AI is the same.
   let idle = 0
-  const kept = century({ setup: setup, seed: 1, to: 2050, quiet: true, work: 'agi-kept', watch: ({ countries }) => { idle += countries.reduce((sum, c) => sum + c.idle.desks + c.idle.hands + c.untaxed + c.surplus, 0) } })
+  const kept = century({ setup: setup, seed: 1, to: 2050, quiet: true, work: 'kept', watch: ({ countries }) => { idle += countries.reduce((sum, c) => sum + c.idle.desks + c.idle.hands + c.untaxed + c.surplus, 0) } })
   assert.equal(idle, 0)
   assert.deepEqual(kept.world.map(({ ai }) => ai), century({ setup: setup, seed: 1, to: 2050, quiet: true, work: 'agi' }).world.map(({ ai }) => ai))
 })

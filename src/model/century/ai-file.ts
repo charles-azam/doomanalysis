@@ -1,8 +1,8 @@
 import type { Response } from './engine.ts'
 import type { Jobs } from './jobs.ts'
 
-/** What scripts/century/ai.ts counts: the same futures three times. Everyone keeps their job, AI takes the jobs under the assumption of the site (jobs.ts), and it takes them while graduates out of work stir up unrest as the record leaves open. */
-export const arms = ['kept', 'lost', 'angry'] as const
+/** What scripts/century/ai.ts counts: the same futures twice, with every job kept and with the jobs that AI takes as it spreads (agi.ts, jobs.ts). */
+export const arms = ['kept', 'lost'] as const
 export type Arm = (typeof arms)[number]
 export type Arms<Value> = Record<Arm, Value>
 export type Turmoil = 'coup' | 'fight' | 'fall' | 'uprising' | 'default'

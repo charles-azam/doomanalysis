@@ -30,7 +30,9 @@ const row = ({ run, name, year }: { run: Century; name: 'gdp' | 'life' | 'child'
 
 test('Years as good and as bad as the record’s come where nothing unusual happens', () => {
   // Since 1951 the best year of the world gave 5.6% a person, in 2021, and the worst took 3.8, in 2020. With long tails and epidemics made good in one year, two thirds of all futures had a year above 7%.
-  const calm = whole.filter(({ run }) => ['stall', 'steady'].includes(run.path)).map(({ run }) => incomes(run)), [best, worst] = [Math.max, Math.min].map((end) => at(calm.map((years) => end(...years)), 0.5))
+  // AI comes by 2027 in every future of the site, so these draw its year, and keep those where it stalls or is steady.
+  const asked = Array.from({ length: 60 }, (_, seed) => 500 + seed).filter((seed) => ['stall', 'steady'].includes(century({ setup: setup, seed: seed, to: 2026, quiet: true, work: 'drawn' }).path)).slice(0, 24)
+  const calm = asked.map((seed) => century({ setup: setup, seed: seed, to: 2100, quiet: true, work: 'drawn' })).filter((run) => run.stopped === null).map(incomes), [best, worst] = [Math.max, Math.min].map((end) => at(calm.map((years) => end(...years)), 0.5))
   assert.ok(calm.length > 10 && best > 4 && best < 7, `the best year of a century is ${best.toFixed(1)}%`)
   assert.ok(worst < -3 && worst > -8, `the worst is ${worst.toFixed(1)}%`)
   // No year gets back more than the record's best did after an epidemic: the years after one, against the same future without it.

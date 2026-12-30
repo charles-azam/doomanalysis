@@ -251,10 +251,8 @@ export type Options = {
   warmer?: number
   /** Without the dangers of research/century/dangers.md. For tests. */
   spared?: boolean
-  /** When AI takes the work of offices, and whether jobs go with it (jobs.ts). */
+  /** When AI can do the work of offices, and whether jobs go with it (jobs.ts). By the end of 2027 unless said otherwise: the assumption of the site. */
   work?: Work
-  /** Graduates out of work stir up coups, fighting and falls of democracy. The record does not prove it, so only the page on AI and jobs asks for it. */
-  graduates?: boolean
   /** Looks at every country and at every pair of states before anyone moves, once people have moved, and at the end of the year. For tests. */
   watch?: (moment: { year: number; when: 'before moves' | 'after moves' | 'end'; countries: readonly Readonly<Country>[]; pairs: readonly Readonly<Pair>[] }) => void
 }
@@ -295,7 +293,7 @@ const ableOf = (c: { pop: number; gdp: number; most: number }): number => clamp(
 /** Warheads each country could use, from the military stockpiles of 2026 (Federation of American Scientists, https://fas.org/initiative/status-world-nuclear-forces/). */
 const warheads: Record<string, number> = { RUS: 4400, USA: 3700, CHN: 620, FRA: 290, GBR: 225, IND: 190, PAK: 170, ISR: 90, PRK: 60 }
 
-export function century({ setup, seed, to, removed = new Set(), held, swap, quiet = false, scales: given, watch, response = 'severe', warmer = 0, spared = false, work = 'drawn', graduates = false }: Options): Century {
+export function century({ setup, seed, to, removed = new Set(), held, swap, quiet = false, scales: given, watch, response = 'severe', warmer = 0, spared = false, work = 'agi' }: Options): Century {
   const draws = drawsOf({ seed: seed, swap: swap, held: held, years: [setup.start.year + 1, to] })
   const { rates, people, start, tuned } = setup
   const from = start.year
@@ -437,27 +435,27 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
   const readings = setup.readings ?? []
   const judged = ahead ? (readings[Math.floor(draws.uniform('reading', 0, 0) * readings.length)] ?? setup.judgement) : null
   // An AI that does the work of offices by 2027 is on the fastest of the judged paths: on the others that year is out of reach.
-  const path = judged ? (work === 'drawn' ? pathOf({ judged: judged, u: draws.uniform('ai path', 0, 0) }) : 'explosive') : 'none'
+  const dated = work === 'drawn' || work === 'later'
+  const path = judged ? (dated ? pathOf({ judged: judged, u: draws.uniform('ai path', 0, 0) }) : 'explosive') : 'none'
   const straitAtStart = judged ? Math.min(...countries.filter(({ iso3 }) => iso3 === 'CHN' || iso3 === 'TWN').map((c) => c.libdem)) : 0
-  let remote = work !== 'drawn' && judged ? assumedYear : path === 'none' || path === 'stall' ? 2300 : from + (judged!.remoteWork[path] - from) * Math.exp(0.3 * draws.normal('ai year', 0, 0))
+  let remote = judged && !dated ? assumedYear : path === 'none' || path === 'stall' ? 2300 : from + (judged!.remoteWork[path] - from) * Math.exp(0.3 * draws.normal('ai year', 0, 0))
   /** The rules of a world where AGI has come and spreads at its own pace (agi.ts). */
-  const agi = judged && (work === 'agi' || work === 'agi-kept') ? agiOf({ uniform: (name) => draws.uniform(name, 0, 0) }) : null
+  const agi = judged && !dated ? agiOf({ uniform: (name) => draws.uniform(name, 0, 0) }) : null
   let robotYear = agi ? remote + (judged!.robots.explosive - judged!.remoteWork.explosive) * Math.exp(0.25 * draws.normal('robot year', 0, 0)) : path === 'none' || path === 'stall' ? 2300 : Math.max(remote + 1, from + (judged!.robots[path] - from) * Math.exp(0.25 * draws.normal('robot year', 0, 0)))
   const boost = path === 'none' || path === 'stall' ? 0 : (judged!.growthBoost[path] / 100) * Math.exp(0.35 * draws.normal('ai boost', 0, 0)) * (agi ? growthBy({ spread: agi.spread, yearsToPeak: 0 }).share : 1)
   /** How this future loses the jobs of its offices, and how strongly graduates out of work go with each kind of unrest: drawn from the margin of the record, where it can be nothing. */
-  const jobs = judged && work !== 'kept' && work !== 'agi-kept' && !removed.has('ai:remote-work') ? setup.jobs : undefined
+  const jobs = judged && work !== 'kept' && !removed.has('ai:remote-work') ? setup.jobs : undefined
   const jobPace: Pace = {
-    most: (work === 'assumed' ? 0.75 : 0.6) + (work === 'assumed' ? 0.2 : 0.35) * draws.uniform('jobs most', 0, 0),
-    delay: work === 'assumed' ? 0.2 : fromQuantiles({ u: draws.uniform('jobs delay', 0, 0), p10: 1, p50: 3, p90: 8 }), width: work === 'assumed' ? 0.8 : 2,
+    most: 0.6 + 0.35 * draws.uniform('jobs most', 0, 0), delay: fromQuantiles({ u: draws.uniform('jobs delay', 0, 0), p10: 1, p50: 3, p90: 8 }), width: 2,
     back: clamp(fromQuantiles({ u: draws.uniform('jobs back', 0, 0), p10: 0.03, p50: 0.08, p90: 0.18 }), 0.01, 0.3), slump: clamp(fromQuantiles({ u: draws.uniform('jobs slump', 0, 0), p10: 0.05, p50: 0.3, p90: 0.8 }), 0, 1),
   }
   const surplus = Object.fromEntries(unrests.map((name) => { const { odds, error } = jobs?.graduates.odds[name] ?? { odds: 0, error: 0 }; return [name, odds + error * draws.normal('graduates', name, 0)] })) as Record<Unrest, number>
-  /** The part of it that holds in this future. */
-  const stirring = agi ? stirredBy[response] : Number(graduates)
+  /** The part of it that holds in this future. The futures of `drawn` keep the rules of 28 December 2026, which growth was set by. */
+  const stirring = work === 'drawn' ? 0 : stirredBy[response]
   /** How much likelier graduates out of work make one kind of unrest here. The record counts five years for a move of democracy: its shocks have tails so heavy that a chance goes by the power 1.6 of their size. */
   const angrier = (c: Country, name: Unrest): number => (jobs && stirring > 0 && c.surplus > 0 ? Math.exp((stirring * surplus[name] * c.surplus) / (name === 'fall' || name === 'rise' ? 1.6 : 1)) : 1)
-  /** Where AGI has come, what brings democracies down is all the work that is lost, not that of graduates alone, and the income that households have lost, not slumps alone (rules 12 and 13 of research/century/agi.md). */
-  const lost = agi ? setup.lost : undefined, workLuck = draws.normal('lost work', 0, 0), incomeLuck = draws.normal('lost income', 0, 0)
+  /** What brings democracies down is all the work that is lost, not that of graduates alone, and the income that households have lost, not slumps alone (rules 12 and 13 of research/century/agi.md). */
+  const lost = work === 'drawn' ? undefined : setup.lost, workLuck = draws.normal('lost work', 0, 0), incomeLuck = draws.normal('lost income', 0, 0)
   const falling = (c: Country): number => {
     if (!lost) return angrier(c, 'fall')
     const { office } = setup.jobs!.places[c.iso3], idle = office * c.idle.desks + (1 - office) * c.idle.hands
@@ -1073,9 +1071,9 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     const lagOf = (c: Country): number => (c.iso3 === 'USA' ? 0 : c.iso3 === 'CHN' ? 1 : clamp(16 - 6 * (Math.log(c.gdp) - 8.5), 2, 18))
     // Rich countries gain more than twice what the poorest do (Cerutti and others, IMF 2025), or as much: each century draws where between the two. A country in between gains by its income.
     if (year - remote + 3 > 0) for (const c of countries) if (c.behind === null) { c.behind = lagOf(c); c.gains = 1 - (1 - reaches) * clamp(Math.log(40_000 / c.gdp) / Math.log(40_000 / 3000), 0, 1) }
-    // Jobs go once AI can do the work: first in the richest countries, then by the years that AI takes to reach the others. Under the assumption those years count for a third, for what is taken over runs on machines already in place.
+    // Jobs go once AI can do the work: first in the richest countries, then by the years that AI takes to reach the others.
     if (jobs && remote < 2200) for (const c of countries) {
-      const { office } = jobs.places[c.iso3], late = work === 'assumed' ? Math.max(0, lagOf(c) - 2) / 3 : (c.behind ?? lagOf(c))
+      const { office } = jobs.places[c.iso3], late = c.behind ?? lagOf(c)
       const desks = Math.max(c.taken.desks, agi ? jobPace.most * spreadBy({ since: year - remote - late, spread: agi.spread }) : goneBy({ since: year - remote - late, pace: jobPace })), hands = Math.max(c.taken.hands, goneBy({ since: year - robotYear - late, pace: { ...jobPace, width: 2.5 } }))
       c.idle = { desks: c.idle.desks * (1 - jobPace.back) + desks - c.taken.desks, hands: c.idle.hands * (1 - jobPace.back) + hands - c.taken.hands }
       c.taken = { desks: desks, hands: hands }
@@ -1369,7 +1367,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     if (now.pop < last.pop * 0.5) { ruinYear = year; ending = ending || (events.some((event) => event.year === year && event.type === 'nuclear-use') ? 'war' : 'plague') }
   }
   for (const entry of world) if (entry.year >= ruinYear) entry.living = entry.livingLow = entry.livingHigh = 0
-  return { seed: seed, from: from, to: to, ids: start.countries.map((entry) => entry.iso3), series: series, world: world, events: events, path: path, stopped: ruinYear <= to ? ruinYear : null, ending: ending || endingOf({ world: world }), scales: scales, nuclearShares: nuclearShares, straitWeight: straitWeight, newFights: newFights, newAfar: newAfar, counts: counts }
+  return { seed: seed, from: from, to: to, ids: start.countries.map((entry) => entry.iso3), series: series, world: world, events: events, path: path, spread: agi?.spread ?? null, stopped: ruinYear <= to ? ruinYear : null, ending: ending || endingOf({ world: world }), scales: scales, nuclearShares: nuclearShares, straitWeight: straitWeight, newFights: newFights, newAfar: newAfar, counts: counts }
 
   /** How strong its file says that a side is counts in full at the start, and half as much after twenty years. The rest is drawn from the rebels on record. */
   function toldOf(year: number): number {

@@ -172,7 +172,7 @@ if (isMainThread) {
     if (options.write) writeFileSync(file, `${JSON.stringify({ runs: runs, starts: starts } satisfies Replay)}\n`)
     writeFileSync(`${options.folder ?? 'research/century'}/${name}.md`, text)
     // Only a run of every start says that the whole file is of this engine.
-    if (options.write && options.folder === undefined && Object.keys(starts).every((from) => from in made)) stamped({ results: [`${name}.json`] })
+    if (options.write && options.folder === undefined && Object.keys(starts).every((from) => from in made)) stamped({ results: [`${name}.json`], of: 'past' })
     console.log(`${name}: ${lost({ scores: scores })}\n${outranged({ scores: scores })}`)
   }
 } else parentPort!.on('message', (task: Task) => { parentPort!.postMessage(scored(task)) })

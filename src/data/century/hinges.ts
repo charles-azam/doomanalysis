@@ -87,9 +87,8 @@ export const costs = costsOf({ rows: events.filter((row) => row.kills || row.tot
 const marks: { more: string; less: string; of: (reading: Judgement) => number }[] = [
   { more: 'Most nuclear use', less: 'Least nuclear use', of: (reading) => reading.nuclearUse },
   { more: 'Most made pandemics', less: 'Fewest made pandemics', of: (reading) => reading.engineeredPandemic.now },
-  { more: 'Most AI escapes', less: 'Fewest AI escapes', of: (reading) => reading.lossOfControl.fast },
-  { more: 'Most growth from AI', less: 'Least growth from AI', of: (reading) => reading.growthBoost.fast },
-  { more: 'Most explosive AI', less: 'Least explosive AI', of: (reading) => reading.paths.explosive },
+  { more: 'Most AI escapes', less: 'Fewest AI escapes', of: (reading) => reading.lossOfControl.explosive },
+  { more: 'Most growth from AI', less: 'Least growth from AI', of: (reading) => reading.growthBoost.explosive },
   { more: 'War over Taiwan likeliest', less: 'War over Taiwan least likely', of: (reading) => reading.taiwan },
 ]
 const readingNames = ((): string[] => {

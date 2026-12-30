@@ -16,11 +16,10 @@ export type Jobs = {
   places: Record<string, { /** Managers, professionals, technicians and clerks, as a share of all jobs. */ office: number; /** The year it is of, and where it comes from. */ year: number | null; how: 'survey' | 'modelled' | 'income'; /** Graduates out of work. */ idle: number | null; /** People in work for each person alive. */ workers: number }>
 }
 /**
- * `drawn`: AI learns office work in the year this future draws, and the jobs follow. `assumed`: it has by the end of 2027, the assumption of the site, and the jobs of the richest countries are gone a year later.
- * `kept`: the same AI, and everyone keeps their job.
- * `agi`: it can by the end of 2027 and spreads at a pace each future draws (agi.ts). `agi-kept`: the same, and everyone keeps their job.
+ * `agi`: AI can do the work of offices by the end of 2027, the assumption of the site, and spreads at a pace each future draws (agi.ts). `kept`: the same, and everyone keeps their job.
+ * `later`: the year is drawn from what the voices expect, and all else follows the same rules. `drawn`: the same under the rules of 28 December 2026, by which long-run growth was set.
  */
-export type Work = 'drawn' | 'assumed' | 'kept' | 'agi' | 'agi-kept'
+export type Work = 'agi' | 'kept' | 'later' | 'drawn'
 export const assumedYear = 2027
 
 /** How this future loses its jobs. All but the assumption is judged. */

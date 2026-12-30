@@ -86,7 +86,6 @@ const own = ({ label, runs: some }: { label: string; runs: Century[] }): string[
   const level = (year: number): string => said(place(some.map((run) => figure({ run: run, group: here, name: 'gdp', year: year })), 0.5), 0)
   return [label, '2021', level(today), level(2050), paces(grown({ runs: some, to: 2050 })), level(2100), paces(grown({ runs: some, to: 2100 }))]
 }
-const stalled = futures.filter((run) => run.path === 'stall')
 const outsider = ({ said: label, dollars, path, stated }: Outlook): string[] => {
   if (!path) return [label, '–', '–', '–', stated === undefined ? '–' : percent(stated), '–', '–']
   const held = Object.entries(path).map(([year, value]) => ({ year: Number(year), value: value })), [start, middle, end] = held
@@ -124,7 +123,7 @@ ${table([['Growth of income a person, a year', `${today - 60}–${today}`, `2000
   [`${bank.said} (worked out)`, banked(today - 60, today), banked(2000, today), banked(2015, today), `${percent(bank.best.growth)} (${bank.best.from}–${bank.best.to})`]])}
 
 ${table([['Outlook', 'Dollars of', String(today), '2050', 'Growth a year', '2100', 'Growth a year'],
-  own({ label: '**The engine**, middle (80% range)', runs: futures }), ...(stalled.length >= 20 ? [own({ label: `The engine, the ${stalled.length} futures where AI stalls`, runs: stalled })] : []),
+  own({ label: '**The engine**, middle (80% range)', runs: futures }),
   ...others.outlooks.map(outsider)])}
 
 ${judged} Its middle future grows by ${percent(middle.near)} a year to 2050 and ${percent(middle.far)} to 2100. The region grew by ${percent(was(today - 60, today))} a year over the last 60 years, ${percent(recent)} over the last 25 and ${percent(best.growth)} in its best 25.
