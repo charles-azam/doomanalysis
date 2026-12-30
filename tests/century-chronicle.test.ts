@@ -35,8 +35,19 @@ test('a mock future: one entry for a war that flares up twice and for the shorta
   assert.deepEqual(chiefOf({ entries: entries, most: 3, each: 1 }).length, 3)
 })
 
+test('mock entries: a decade whose heaviest event is too close or one more of the same still gets a stop, and so does one that has nothing else', () => {
+  const entry = (n: number, year: number, weight: number, lane: Entry['lane'], places: string[]): Entry => ({ n: n, year: year, to: year, weight: weight, lane: lane, places: places, says: `event ${n}`, dead: 0, from: [] }) as unknown as Entry
+  const entries = [
+    entry(1, 2029, 900, 'war', ['IND']), entry(2, 2030, 800, 'civil', ['SDN']), entry(3, 2036, 100, 'civil', ['MLI']), // 2030 stands too close to 2029
+    entry(4, 2045, 700, 'war', ['PAK']), entry(5, 2055, 600, 'war', ['IRN']), entry(6, 2065, 500, 'war', ['ISR']), entry(7, 2066, 50, 'famine' as Entry['lane'], ['ETH']), // a fourth war
+    entry(8, 2075, 400, 'war', ['CHN']), // the only event of its decade
+    entry(9, 2026, 999, 'war', ['USA']),
+  ]
+  assert.deepEqual(beatsOf({ entries: entries }).map(({ n }) => n), [1, 3, 4, 5, 7, 8])
+})
+
 test('real futures: hundreds of events, each with its causes before it, every catastrophe among them, and a film that stops all through the century', () => {
-  for (const seed of [1305, 752, 20]) {
+  for (const seed of [1305, 752, 20, 33, 71]) {
     const film = frontOf({ seed: seed }), { entries } = film, byNumber = new Map(entries.map((entry) => [entry.n, entry])), until = film.data.stops ?? 2100
     assert.ok(byNumber.size === entries.length && entries.length <= 600 && (film.data.stops !== null || entries.length >= 150), `${seed}: ${entries.length} events`)
     for (const entry of entries) {

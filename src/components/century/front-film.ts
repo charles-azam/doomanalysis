@@ -20,15 +20,14 @@ export function frontFilm({ volume, run, words, idle }: { volume: Volume; run: C
 export const beatOf = ({ entry, rank = 0 }: { entry: Entry; rank?: number }): Beat => ({ n: entry.n, year: entry.year, places: entry.places.slice(0, 2), line: `${[entry.says, killedSaid({ entry: entry })].filter(Boolean).join(', ')}.`, says: entry.says, heavy: rank < 5, rank: rank, weight: entry.weight, told: null })
 /** So many events the film stops at, at least so many years apart, and so many of one lane and of one country. */
 const most = 14, apart = 2, ofLane = 3, ofPlace = 2
-/** The events the film stops at: the heaviest of each decade, then the heaviest of what is left, of several kinds and places. */
+/** The events the film stops at: one of each decade, the heaviest that stands apart from the others and is not one more of the same, then the heaviest of what is left. */
 export function beatsOf({ entries }: { entries: Entry[] }): Beat[] {
-  const kept: Entry[] = [], ranked = [...entries].sort((a, b) => b.weight - a.weight), decadeOf = ({ year }: Entry): number => Math.floor(year / 10)
-  const leaders = ranked.filter((one) => one.year >= 2027 && one.year < 2100 && ranked.find((other) => other.year >= 2027 && decadeOf(other) === decadeOf(one)) === one)
-  for (const one of new Set([...leaders, ...ranked])) {
-    if (kept.length === most) break
-    if (one.year < 2027 || kept.some(({ year }) => Math.abs(year - one.year) < apart) || kept.filter(({ lane }) => lane === one.lane).length >= ofLane || kept.filter(({ places }) => places.some((iso3) => one.places.includes(iso3))).length >= ofPlace) continue
-    kept.push(one)
-  }
+  const ranked = entries.filter(({ year }) => year >= 2027).sort((a, b) => b.weight - a.weight), decadeOf = ({ year }: Entry): number => Math.min(209, Math.floor(year / 10)), kept: Entry[] = []
+  const clear = (one: Entry): boolean => !kept.some(({ year }) => Math.abs(year - one.year) < apart)
+  const fresh = (one: Entry): boolean => clear(one) && kept.filter(({ lane }) => lane === one.lane).length < ofLane && kept.filter(({ places }) => places.some((iso3) => one.places.includes(iso3))).length < ofPlace
+  // The decades come in the order of their heaviest event. One that has only more of the same still gets its stop.
+  for (const decade of new Set(ranked.map(decadeOf))) { const own = ranked.filter((entry) => decadeOf(entry) === decade), one = own.find(fresh) ?? own.find(clear); if (one !== undefined) kept.push(one) }
+  for (const one of ranked) if (kept.length < most && fresh(one)) kept.push(one)
   return kept.sort((a, b) => b.weight - a.weight).map((entry, rank) => beatOf({ entry: entry, rank: rank })).sort((a, b) => a.year - b.year)
 }
 /** The film as stops: today, each event, and 2100 or the year in which the record breaks off. */
