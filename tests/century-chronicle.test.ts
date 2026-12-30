@@ -47,7 +47,7 @@ test('mock entries: a decade whose heaviest event is too close or one more of th
 })
 
 test('real futures: hundreds of events, each with its causes before it, every catastrophe among them, and a film that stops all through the century', () => {
-  for (const seed of [1305, 752, 20, 33, 71]) {
+  for (const seed of [1305, 752, 20, 33, 71, 75]) {
     const film = frontOf({ seed: seed }), { entries } = film, byNumber = new Map(entries.map((entry) => [entry.n, entry])), until = film.data.stops ?? 2100
     assert.ok(byNumber.size === entries.length && entries.length <= 600 && (film.data.stops !== null || entries.length >= 150), `${seed}: ${entries.length} events`)
     for (const entry of entries) {
