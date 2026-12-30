@@ -96,7 +96,6 @@ const sum = (values: readonly number[]): number => values.reduce((all, value) =>
 const spreadOf = (values: readonly number[]): number => { const mean = sum(values) / values.length; return Math.sqrt(sum(values.map((value) => (value - mean) ** 2)) / (values.length - 1)) }
 const together = (a: readonly number[], b: readonly number[]): number => { const [x, y] = [sum(a) / a.length, sum(b) / b.length]; return sum(a.map((value, k) => (value - x) * (b[k] - y))) / Math.sqrt(sum(a.map((value) => (value - x) ** 2)) * sum(b.map((value) => (value - y) ** 2))) }
 const at = (values: readonly number[], share: number): number => { const sorted = [...values].sort((a, b) => a - b); return sorted[Math.min(sorted.length - 1, Math.floor(share * sorted.length))] }
-const tenths = (values: readonly number[]): Range => [at(values, 0.1), at(values, 0.5), at(values, 0.9)]
 const between = ([low, , high]: Range, digits: number): string => `${fixed(low, digits)}–${fixed(high, digits)}`
 const code = (id: string, at = 0): number => typedNumber({ id: id, at: at })
 const n = (value: number): string => natural(value)
