@@ -109,3 +109,25 @@ The advances the engine names come sooner. Median years, with the date drawn and
 - **The pay of those who keep their job**, up or down.
 - **Machines in war.** AI makes no war likelier, shorter or deadlier here.
 - **Machines far beyond people.** The voices were asked about work that people do.
+
+## Lost work and democracy: the record, a rule and its tests
+
+Written on 30 December 2026, after test 38 had failed and before the engine was changed again. The limits below, and the one of test 38, do not move.
+
+**The record** (`depressions.py`, `src/data/century/depressions.json`). A democracy scores 0.35 or more, and falls when it loses 0.12 or more within ten years, as in the engine.
+
+- **The 1930s.** Of 23 democracies in 1929, six had fallen by 1937: Argentina, Austria, Estonia, Germany, Latvia and Uruguay. Unemployment is known for eleven, where it rose by 9 to 27 points in the whole economy, halfway between the two estimates of [Eichengreen and Hatton](https://escholarship.org/content/qt7bw188gk/qt7bw188gk.pdf) (tables 1.1 and 1.2, which differ by up to two points on their averages). **One of the eleven fell: Germany.** Work was lost faster in the United States, which did not.
+- **Since 1991.** In 23 cases unemployment rose by five points or more within four years. Three of these democracies fell: Belarus, Estonia (for one year, at its independence) and Greece, in the tenth year. Of the eleven cases with an income over $25,000, Greece alone.
+- **Both together**, 499 starts and 74 falls: ten points more unemployment go with 2.07 times the odds of a fall (0.84 to 5.07). **At an equal loss of output they go with 1.16 times (0.31 to 4.30).** Without Germany it is 0.86.
+- **Lost output** counts more surely: 1.60 times the odds for ten points (1.13 to 2.27), and 2.99 in the 1930s (1.08 to 8.27).
+
+So democracies fell with incomes, and nothing on record shows that work lost while output grows brings them down. Nothing excludes it either: it has never happened on this scale. The twelve democracies of 1929 without a figure for unemployment hold five of the six falls, so the effect may be larger than measured.
+
+**12. Lost work.** Each future draws what ten points of lost work do to the odds of a fall of democracy from the margin at equal output, 1.16 (0.31 to 4.30). It takes the place of graduates out of work for falls of democracy, and as much of it holds as in rule 9: none where societies adapt, half where they adapt badly, all where crises set each other off. It stops at 27 points, the largest rise on record. In some futures it is nothing, and in some it is large.
+
+| Test | What | Limit |
+|---|---|---|
+| 39 | What ten points of lost work do to the chance of a fall, over the draws | the middle and the margin of the record, within a twentieth |
+| 40 | The engine measured as the record was: the odds of a fall in ten years for ten points of output lost | 1.13 to 2.27 |
+| 41 | Rich democracies in which 5 to 27 points of work are lost by 2035: the share that falls within ten years of 2027 | 1 to 29%, the margin of the 2 in 22 on record |
+| 38 | As above | as above |
