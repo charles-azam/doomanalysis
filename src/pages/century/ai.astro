@@ -48,13 +48,13 @@ const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
     <p class="lead">Every future of this site assumes AI that can do most office work by the end of 2027. That is an assumption, and <a href="https://leap.forecastingresearch.org/reports/wave8">most forecasters expect it later</a>. How fast it then spreads is unknown: half of the work it will take is gone after {inWords(usualSpread)} years in the middle future, and after three to twenty in eight of ten. Here {file.futures.toLocaleString('en-US')} futures are run twice, with every job kept and with the jobs lost.</p>
 
     <section>
-      <h2>Out of work because of AI</h2>
-      <p class="grey">Share of workers whose job AI took and who have found no other · the middle of all futures · <a href="https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OCU_NB_A">jobs by occupation, ILO</a></p>
+      <h2>Out of work because of AI and robots</h2>
+      <p class="grey">Share of workers whose job AI or a robot took and who have found no other · the middle of all futures · <a href="https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OCU_NB_A">jobs by occupation, ILO</a></p>
       <div class="years">
         {maps.map(({ year, colours, out, share }) => (
           <figure>
             <World colours={colours} label={`The world in ${year}: ${people(out[1])} out of work because of AI`} client:load />
-            <figcaption><b>{year}</b> {people(out[1])}<small> · {percent(share[1])} of all workers</small></figcaption>
+            <figcaption><b>{year}</b> {people(out[1])}<small>{percent(share[1])} of all workers</small></figcaption>
           </figure>
         ))}
       </div>
@@ -64,7 +64,7 @@ const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
     <section class="two">
       <div>
         <h2>Who loses work</h2>
-        <p class="grey">Share of workers out of work because of AI</p>
+        <p class="grey">Share of workers out of work because of AI and robots · office jobs go first, the others once robots are many</p>
         <table class="often">
           <thead><tr><th></th><th>office jobs</th>{file.years.map((year) => <th>{year}</th>)}</tr></thead>
           <tbody>{largest.map((row) => <tr><td><a href={row.path}>{row.name}</a></td><td>{percent(row.office)}{row.how !== 'survey' && '*'}</td>{row.out.map((share) => <td>{percent(share)}</td>)}</tr>)}</tbody>
