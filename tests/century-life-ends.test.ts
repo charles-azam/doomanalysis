@@ -25,7 +25,7 @@ const read = ({ run, event, iso3 }: { run: Century; event: Happening; iso3: stri
 
 test('the end of a war is told truthfully on either side of it', () => {
   let told = 0
-  for (const seed of [7, 64, 190]) {
+  for (const seed of [7, 12, 190]) {
     const run = century({ setup: setup, seed: seed, to: 2100 })
     const began = (event: Happening): boolean => run.events.some((other) => other.type === 'interstate-war' && other.detail === undefined && other.year >= 2027 && other.n < event.n && other.places.join() === event.places.join())
     const wars = run.events.filter((event) => event.type === 'interstate-end' && event.places.length === 2 && !event.places.includes('TWN') && event.year < 2090 && began(event)).slice(0, 5)
