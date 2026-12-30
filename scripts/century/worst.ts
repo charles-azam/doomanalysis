@@ -4,6 +4,7 @@ import { oldOf } from '../../src/model/century/fights.ts'
 import { published } from '../../src/model/century/published.ts'
 import { examplesOf, killedBy, kinds, seenIn, worstOf, type Seen, type Told } from '../../src/model/century/worst.ts'
 import { marksIn, openedAt } from '../../src/components/century/passages.ts'
+import type { Setup } from '../../src/model/century/setup.ts'
 import type { Counter } from './counter.ts'
 
 /**
@@ -12,32 +13,39 @@ import type { Counter } from './counter.ts'
  */
 /** How many futures the maps are taken from: the first of the ten thousand. */
 const shown = 1000
-/** Whether the text of a future, opened at a year, tells an event. */
-const tells = ({ data, n, year, also }: { data: ReturnType<typeof published>['data']; n: number; year: number; also: boolean }): boolean => marksIn(openedAt({ chapters: data.book.chapters, notes: data.notes, year: year, also: also })?.content ?? '').includes(n)
+/** Whether the text of a future, opened at a year, opens on that year and tells an event. */
+function tells({ data, n, year, also }: { data: ReturnType<typeof published>['data']; n: number; year: number; also: boolean }): boolean {
+  const opened = openedAt({ chapters: data.book.chapters, notes: data.notes, year: year, also: also })
+  return opened?.year === year && marksIn(opened.content).includes(n)
+}
+/** One future for the map of each kind, taken from the first of the ten thousand: its dead are near the middle of all, and its text, opened at the year of the event, tells it. */
+export function shownOf({ seen, middles, setup }: { seen: Seen[]; middles: Record<string, Told>; setup: Setup }): Record<string, NonNullable<Told['example']>> {
+  const examples: Record<string, NonNullable<Told['example']>> = {}
+  for (const { id, years, listed = false } of kinds) {
+    for (const { seed, struck } of examplesOf({ seen: seen.slice(0, shown), id: id, middle: middles[id]?.dead[1] ?? 1 })) {
+      const { data, run } = published({ seed: seed })
+      // A war is told from the year it began, and taken out by its beginning.
+      const end = run.events.find(({ key }) => key === struck.key)!, cause = id === 'war' ? run.events.find(({ n }) => n === end.because.find((from) => run.events.some((event) => event.n === from)))! : end
+      if (!tells({ data: data, n: cause.n, year: cause.year, also: listed })) continue
+      const without = century({ setup: setup, seed: seed, to: 2100, response: 'severe', removed: new Set([cause.key]), scales: run.scales })
+      const at = run.ids.indexOf(cause.places[0]), people = run.series.pop[(cause.year - run.from) * run.ids.length + at]
+      // Two futures drift apart, and what differs elsewhere years later is not the war's doing: its dead are those of its own country, or of its two sides.
+      const all = id === 'civil' ? { [cause.places[0]]: Number(((1000 * struck.size) / people).toPrecision(2)) } : killedBy({ run: run, without: without, year: cause.year, years: years })
+      const killed = id === 'war' ? Object.fromEntries(Object.entries(all).filter(([iso3]) => cause.places.includes(iso3))) : all
+      // One in a thousand is the least that the map can show. A war of giants can kill as many as it takes, and neither side be coloured.
+      if (!Object.values(killed).some((dead) => dead >= 1)) continue
+      examples[id] = { seed: seed, year: cause.year, dead: Number(struck.size.toPrecision(3)), killed: killed }
+      break
+    }
+  }
+  return examples
+}
 
 export const worst: Counter<Seen[]> = {
   needs: (futures) => ({ severe: futures }),
   open: ({ setup }) => { const part: Seen[] = [], old = oldOf({ setup: setup }); return { start: () => ({ run }) => void part.push(seenIn({ run: run, old: old })), part: () => part } },
   write: ({ parts, folder, setup }) => {
-    const seen = parts.flat().sort((a, b) => a.seed - b.seed), examples: Record<string, NonNullable<Told['example']>> = {}, counted = worstOf({ seen: seen, ids: [], examples: {} })
-    for (const { id, years, listed = false } of kinds) {
-      // A map is taken from the first futures, and only from one whose text, opened at the year of the event, tells it.
-      for (const { seed, struck } of examplesOf({ seen: seen.slice(0, shown), id: id, middle: counted.kinds[id]?.dead[1] ?? 1 })) {
-        const { data, run } = published({ seed: seed })
-        // A war is told from the year it began, and taken out by its beginning.
-        const end = run.events.find(({ key }) => key === struck.key)!, cause = id === 'war' ? run.events.find(({ n }) => n === end.because.find((from) => run.events.some((event) => event.n === from)))! : end
-        if (!tells({ data: data, n: cause.n, year: cause.year, also: listed })) continue
-        const without = century({ setup: setup, seed: seed, to: 2100, response: 'severe', removed: new Set([cause.key]), scales: run.scales })
-        const at = run.ids.indexOf(cause.places[0]), people = run.series.pop[(cause.year - run.from) * run.ids.length + at]
-        // Two futures drift apart, and what differs elsewhere years later is not the war's doing: its dead are those of its own country, or of its two sides.
-        const all = id === 'civil' ? { [cause.places[0]]: Number(((1000 * struck.size) / people).toPrecision(2)) } : killedBy({ run: run, without: without, year: cause.year, years: years })
-        const killed = id === 'war' ? Object.fromEntries(Object.entries(all).filter(([iso3]) => cause.places.includes(iso3))) : all
-        // One in a thousand is the least that the map can show. A war of giants can kill as many as it takes, and neither side be coloured.
-        if (!Object.values(killed).some((dead) => dead >= 1)) continue
-        examples[id] = { seed: seed, year: cause.year, dead: Number(struck.size.toPrecision(3)), killed: killed }
-        break
-      }
-    }
+    const seen = parts.flat().sort((a, b) => a.seed - b.seed), examples = shownOf({ seen: seen, middles: worstOf({ seen: seen, ids: [], examples: {} }).kinds, setup: setup })
     const file = worstOf({ seen: seen, ids: setup.start.countries.map(({ iso3 }) => iso3), examples: examples })
     writeFileSync(`${folder}/worst.json`, `${JSON.stringify(file)}\n`)
     for (const [id, told] of Object.entries(file.kinds)) console.log(id, told.futures, told.dead.join(' '), 'mean', told.mean, 'year', told.year, 'example', told.example?.seed, told.example?.year, told.example?.dead)
