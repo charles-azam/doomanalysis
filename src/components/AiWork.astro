@@ -32,7 +32,7 @@ const often = (count: number): string => `${((100 * count) / futures).toFixed(1)
   <ul class="scale">{steps.map(({ name, color }) => <li><i style={`background:${color}`} />{name}</li>)}</ul>
   <script type="application/json" set:html={JSON.stringify(book)} />
 </div>
-<p class="escape">AI gets out of human control in <b>{often(kinds.escape.futures + kinds.ruin.futures)}</b> of futures: it is stopped after killing many in {often(kinds.escape.futures)}, and ends civilisation in {often(kinds.ruin.futures)}. No record holds this, so it is <a href="/method/details/#judged">judged</a>.</p>
+<p class="escape">AI escapes human control and is stopped, after killing many, in <b>{often(kinds.escape.futures)}</b> of futures. It is not stopped, and ends civilisation, in <b>{often(kinds.ruin.futures)}</b>. No record holds this, so it is <a href="/method/details/#judged">judged</a>.</p>
 <a class="more" href="/century/ai/">Who loses work, what states lose and what follows</a>
 
 <script>
