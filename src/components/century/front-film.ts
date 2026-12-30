@@ -22,7 +22,7 @@ export const beatOf = ({ entry, rank = 0 }: { entry: Entry; rank?: number }): Be
 const most = 14, apart = 2, ofLane = 3, ofPlace = 2
 /** The events the film stops at: one of each decade, the heaviest that stands apart from the others and is not one more of the same, then the heaviest of what is left. */
 export function beatsOf({ entries }: { entries: Entry[] }): Beat[] {
-  const ranked = entries.filter(({ year }) => year >= 2027).sort((a, b) => b.weight - a.weight), decadeOf = ({ year }: Entry): number => Math.min(209, Math.floor(year / 10)), kept: Entry[] = []
+  const ranked = entries.filter(({ year }) => year >= 2027).sort((a, b) => b.weight - a.weight), decadeOf = ({ year }: Entry): number => Math.floor(year / 10), kept: Entry[] = []
   const clear = (one: Entry): boolean => !kept.some(({ year }) => Math.abs(year - one.year) < apart)
   const fresh = (one: Entry): boolean => clear(one) && kept.filter(({ lane }) => lane === one.lane).length < ofLane && kept.filter(({ places }) => places.some((iso3) => one.places.includes(iso3))).length < ofPlace
   // The decades come in the order of their heaviest event. One that has only more of the same still gets its stop.
