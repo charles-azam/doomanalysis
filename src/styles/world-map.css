@@ -61,6 +61,8 @@
 .world-map .ranking ol { margin: 0.5rem 0 0; padding: 0; list-style: none; }
 .world-map .ranking.every ol { columns: 22rem; column-gap: 4.5rem; }
 .world-map .ranking li { display: grid; grid-template-columns: 1.9rem minmax(0, 10.5rem) minmax(0, 1fr) 4.4rem; align-items: center; gap: 0.6rem; min-height: 2rem; break-inside: avoid; line-height: 1.15; }
+.world-map .ranking.paired li { grid-template-columns: 1.9rem minmax(0, 9.5rem) minmax(0, 1fr) 3.9rem 8.2rem; }
+.world-map .ranking .amount { font-size: 1rem; color: #5f5f5a; }
 .world-map .ranking .rank { font-size: 1rem; text-align: right; color: #5f5f5a; font-variant-numeric: tabular-nums; }
 .world-map .ranking .bar i { display: block; height: 0.95rem; min-width: 2px; }
 .world-map .ranking b { font-weight: 400; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -79,6 +81,8 @@
   .world-map output { justify-self: end; }
   .world-map .ranking { grid-template-columns: minmax(0, 1fr); gap: 1.4rem 0; }
   .world-map .ranking li { min-height: 2.4rem; }
+  .world-map .ranking.paired li { grid-template-columns: 1.9rem minmax(0, 1.5fr) minmax(0, 1fr) 3.7rem 4.4rem; gap: 0.45rem; }
+  .world-map .ranking.paired .amount { white-space: normal; line-height: 1.1; }
   .world-map .zoom { position: static; width: fit-content; margin: 0.4rem 0 0 auto; }
 }
 /* A finger has no pointer to pass over the map: it presses a country, and the card opens under the map. */

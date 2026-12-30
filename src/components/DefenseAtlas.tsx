@@ -25,6 +25,8 @@ function figure(id: string, m: Measure) {
   const s = amount({ value: m === 'person' && v != null ? Math.round(v) : v, unit: measures[m][1] })
   return (m === 'growth' && v != null && v > 0 ? '+' : '') + s + (q === 'estimate' ? '*' : q === 'uncertain' ? '†' : '')
 }
+/** A share of output never stands without the dollars it amounts to. */
+const both = (id: string, m: Measure) => (m === 'gdp' && (id === 'WLD' || spending[id]?.gdp != null) ? `${figure(id, 'gdp')} · ${figure(id, 'spend')}` : figure(id, m))
 function TradeTable({ outgoing, id, names }: { outgoing: boolean; id: string; names: Record<string, string> }) {
   const rows = outgoing ? suppliers : recipients
   const link = sources.trade + (outgoing ? 2 : 6)
@@ -107,7 +109,7 @@ export function DefenseAtlas({ places }: { places: Place[] }) {
     setId(country)
     setMetric(key)
   }
-  const marks = places.map((p) => ({ ...p, label: figure(p.id, metric), value: spending[p.id]?.[metric] }))
+  const marks = places.map((p) => ({ ...p, label: both(p.id, metric), value: spending[p.id]?.[metric] }))
   const [title, unit, line] = measures[metric]
   const country = id !== 'WLD'
   const revenue = sources.firms
@@ -161,7 +163,7 @@ export function DefenseAtlas({ places }: { places: Place[] }) {
             {metric !== 'growth' && ' · 2025'}
           </span>
           <a href={!country && ['person', 'gdp'].includes(metric) ? sources.summary : sources.spend}>
-            SIPRI · {figure(id, metric)} ↗
+            SIPRI · {both(id, metric)} ↗
           </a>
         </div>
         {country && spending[id]?.[metric] == null && (

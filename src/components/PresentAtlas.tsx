@@ -14,7 +14,7 @@ import {
   type Series,
 } from '../data/atlas/metrics.ts'
 import supplement from '../data/atlas/totals.json'
-import { measurement, withTotals, pairedRate, type Supplement } from '../model/atlas-units.ts'
+import { amountOf, amountSaid, measurement, withTotals, pairedRate, type Supplement } from '../model/atlas-units.ts'
 import { padded, reporting, type Coverage } from '../model/atlas-history.ts'
 import { pageTitle } from '../model/page-title.ts'
 import {
@@ -205,6 +205,13 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
   const country = byId.get(id)
   const early = coverage[code].places.length > 0
   const { file, failed, retry } = useSeries(early && country ? code : undefined)
+  /** The other way to say the measure: the dollars behind a share of output, or the share behind the dollars. */
+  const otherWay = active ? (rateUnit.startsWith('%') ? { code: rate, unit: rateUnit } : undefined) : amountOf({ code: rate })
+  const { file: otherFile } = useSeries(country && otherWay && coverage[otherWay.code]?.places.length ? otherWay.code : undefined)
+  const beside = otherWay && {
+    unit: otherWay.unit,
+    lines: Object.fromEntries([id, compare].filter(Boolean).map((key) => [key, otherFile?.values[key] ?? padded(byId.get(key)?.series[otherWay.code])])),
+  }
   // The selected measure on the axis of the whole record, 1960 to the latest year.
   const table = useMemo(
     () => rows.map((r) => ({ ...r, series: { [code]: file ? (file.values[r.id] ?? []) : (padded(r.series[code]) ?? []) } })),
@@ -335,6 +342,7 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
             sourceCode={source}
             title={title}
             unit={unit}
+            beside={beside}
             year={year}
             select={(y) => change({ year: y })}
             rows={table}
@@ -396,6 +404,12 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
                   if (total && k !== key && metrics.some(([other]) => other === key)) return null
                   const item = latest({ series: country.series[key] })
                   const second = latest({ series: other?.series[key] })
+                  // The dollars behind a share of output, and the people behind a share of a population, of the same year.
+                  const behind = total ? undefined : amountOf({ code: key })
+                  const amountBehind = (place?: Economy, when?: number) => {
+                    const v = behind && when !== undefined ? place?.series[behind.code]?.[when - firstYear] : undefined
+                    return v == null ? null : <small className="behind">{amountSaid({ value: v, unit: behind!.unit })}</small>
+                  }
                   return (
                     <div key={k} className={'stat ' + (key === code ? 'selected' : '')}>
                       <button type="button" onClick={() => selectMetric(k, item?.year)}>
@@ -408,6 +422,7 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
                       {other ? (
                         <a href={sourceFor({ code: provider, iso2: country.iso2 })}>
                           {amount({ value: item?.value, unit: u })} <small>{item?.year}</small>
+                          {amountBehind(country, item?.year)}
                         </a>
                       ) : (
                         <Spark series={country.series[key]} unit={u} />
@@ -415,6 +430,7 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
                       <a href={sourceFor({ code: provider, iso2: other?.iso2 ?? country.iso2 })}>
                         {amount({ value: (other ? second : item)?.value, unit: u })}{' '}
                         <small>{(other ? second : item)?.year}</small>
+                        {amountBehind(other ?? country, (other ? second : item)?.year)}
                       </a>
                     </div>
                   )

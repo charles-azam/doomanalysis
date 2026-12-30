@@ -57,7 +57,7 @@ and delivery times. Make the evidence, assumptions, calculations and judgments i
   The forecasters’ figures are typed in `scripts/century/panels.ts`.
 - A change of the engine or of a country file changes every future. Rebuild in the order of section 18 of the engine guide.
   `tests/century-stamps.test.ts` names every result that another engine made.
-- `ends.json` (the front page), `levels.json` (the method page), `futures.json` and `ahead.json` (the country pages) count the same 10,000 futures. A numbered
+- `ends.json` and `worst.json` (the front page), `levels.json` (the method page), `futures.json` and `ahead.json` (the country pages) count the same 10,000 futures. A numbered
   future follows the middle assumption. A run with `quiet` gives other futures under the same numbers: use it for counting only,
   never beside a numbered future.
 - Sides of a conflict are named organisations with sources, never a people or a faith. No jokes about victims, no living

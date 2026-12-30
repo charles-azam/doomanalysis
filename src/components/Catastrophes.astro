@@ -1,0 +1,38 @@
+---
+import worstFile from '../data/century/worst.json'
+import { lands, others, viewBox } from '../data/century/lands.ts'
+import { blank } from '../model/century/grades.ts'
+import { people } from '../model/century/measure.ts'
+import { kinds, type WorstFile } from '../model/century/worst.ts'
+
+/** Every kind of catastrophe, the deadliest over all futures first. Each map is one of the futures: whom the event kills, and a link to the page that tells it. The outlines are those of LifeMaps, on the same page. */
+const file = worstFile as unknown as WorstFile
+/** The dead of a country, by the thousand of its people. */
+const steps = [
+  { from: 0, name: 'under 0.1%', color: '#e4e4de' }, { from: 1, name: '0.1 to 1%', color: '#faecd2' }, { from: 10, name: '1 to 10%', color: '#f3cf9b' },
+  { from: 100, name: '10 to 50%', color: '#e08a4f' }, { from: 500, name: '50 to 90%', color: '#a8322c' }, { from: 900, name: 'over 90%', color: blank },
+]
+const colorOf = (killed: number): string => steps.findLast(({ from }) => killed >= from)!.color
+const often = (share: number): string => (share < 0.1 ? `${(100 * share).toFixed(1)}%` : `${Math.round(100 * share)}%`)
+const cards = kinds.flatMap((kind) => { const told = file.kinds[kind.id]; return told?.example == null ? [] : [{ ...kind, ...told, example: told.example }] }).sort((a, b) => b.mean - a.mean)
+  .map((card) => ({ ...card, share: often(card.futures / file.futures), kills: people(card.dead[1]), groups: steps.map(({ color }) => ({ color: color, ids: lands.filter(({ iso3 }) => colorOf(card.example.killed[iso3] ?? 0) === color).map(({ iso3 }) => iso3) })) }))
+---
+
+<ul class="scale killed"><li>People killed in each country</li>{steps.map(({ name, color }) => <li><i style={`background:${color}`} />{name}</li>)}</ul>
+<ul class="catastrophes">
+  {cards.map(({ name, says, share, kills, example, groups }) => (
+    <li>
+      <a href={`/century/?future=${example.seed}#${example.year}`} aria-label={`${name}: in ${share} of futures. Read future ${example.seed}, from ${example.year}`}>
+        <svg viewBox={viewBox} aria-hidden="true">
+          <use href="#land-others" />
+          {groups.map(({ color, ids }) => <g fill={color}>{ids.map((iso3) => <use href={`#land-${iso3}`} />)}</g>)}
+        </svg>
+        <b>{name}</b>
+        <span>{says}</span>
+        <p><strong>{share}</strong> of futures</p>
+        <p><strong>{kills}</strong> killed</p>
+        <small>Future {example.seed.toLocaleString('en-US')}, from {example.year}</small>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -3,6 +3,7 @@ import { breaksFor, breakSource } from '../data/atlas/breaks.ts'
 import { firstYear, historyStart, lastYear, sourceFor, type Economy, type Series } from '../data/atlas/metrics.ts'
 import { axisYears, recordYears, type SeriesFile } from '../model/atlas-history.ts'
 import { amount, ranked } from '../model/atlas-present.ts'
+import { amountSaid } from '../model/atlas-units.ts'
 import { YearSlider } from './YearSlider.tsx'
 
 const colors = ['#036452', '#966936']
@@ -14,6 +15,7 @@ export function IndicatorHistory({
   sourceCode = code,
   title,
   unit,
+  beside,
   year,
   select,
   rows,
@@ -30,6 +32,8 @@ export function IndicatorHistory({
   sourceCode?: string
   title: string
   unit: string
+  /** The other way to say it: the dollars behind a share of output, or the share behind the dollars. */
+  beside?: { unit: string; lines: Record<string, Series | undefined> }
   year: number
   select: (y: number) => void
   /** Every place, with its series from 1960. */
@@ -75,6 +79,7 @@ export function IndicatorHistory({
   const dense = years.length > 20
   const ranks = ranked({ rows, code, year: when, start: historyStart })
   const label = (v?: number | null) => amount({ value: v, unit })
+  const besideOf = (id: string) => { const v = beside?.lines[id]?.[when - historyStart]; return v == null ? '' : ' · ' + amountSaid({ value: v, unit: beside!.unit }) }
   const total = world?.[when - historyStart]
   const at = (line: Series, yr: number) => line[yr - historyStart] ?? undefined
   const notes = places.flatMap((p) => breaksFor({ id: p.id, code, from }).map((note) => ({ ...note, name: p.name })))
@@ -91,7 +96,7 @@ export function IndicatorHistory({
               href={sourceFor({ code: sourceCode, iso2: p.iso2 })}
               title={amount({ value, unit, full: true })}
             >
-              {p.name} <b>{label(value)}</b>{' '}
+              {p.name} <b>{label(value)}{value != null && besideOf(p.id)}</b>{' '}
               {rank >= 0 ? (
                 <small>
                   #{rank + 1} of {ranks.length}

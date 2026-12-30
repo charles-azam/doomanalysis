@@ -6,10 +6,11 @@ import '../../styles/ai.css'
 import { World } from '../../components/century/pictures/World.tsx'
 import aiFile from '../../data/century/ai.json'
 import jobsFile from '../../data/century/jobs.json'
-import { nationOf, nations } from '../../data/century/nations.ts'
+import { lineOf, nationOf, nations } from '../../data/century/nations.ts'
 import { known } from '../../data/century/ai-known.ts'
 import { arms, turmoils, type AiFile, type Arm, type Turmoil } from '../../model/century/ai-file.ts'
 import type { Jobs } from '../../model/century/jobs.ts'
+import { amount } from '../../model/atlas-present.ts'
 
 const file = aiFile as unknown as AiFile, jobs = jobsFile as Jobs, middle = file.world.severe, last = file.years.length - 1
 const percent = (share: number): string => (share > 0 && share < 0.01 ? `${(100 * share).toFixed(1)}%` : `${Math.round(100 * share)}%`)
@@ -32,6 +33,14 @@ const rises = (['coup', 'fight', 'fall'] as const).map((kind) => ({
   ...names[kind], kind: kind,
   places: nations.filter(({ iso3 }) => jobs.places[iso3] !== undefined).map((nation) => ({ ...nation, ...file.countries[nation.iso3].by[kind] })).sort((a, b) => b.angry - b.kept - (a.angry - a.kept)).slice(0, 8),
 }))
+/** The output of a country in the middle of its futures, between two of the years that are kept: what a share of it amounts to, in dollars of 2021. */
+const outputIn = ({ iso3, year }: { iso3: string; year: number }): number => {
+  const [income, count] = (['income', 'people'] as const).map((track) => {
+    const line = lineOf({ iso3: iso3, track: track }).ahead, next = line.findIndex(([at]) => at >= year), [to, , high] = line[next], [from, , low] = line[Math.max(0, next - 1)]
+    return to === from ? high : low * (high / low) ** ((year - from) / (to - from))
+  })
+  return income * count
+}
 const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
 ---
 
@@ -66,10 +75,10 @@ const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
       </div>
       <div>
         <h2>What states no longer raise</h2>
-        <p class="grey">Taxes on the work that is gone, less what the owners of the machines pay · share of output, each year</p>
+        <p class="grey">Taxes on the work that is gone, less what the owners of the machines pay · each year, in dollars of 2021 and as a share of output</p>
         <table class="often">
           <thead><tr><th></th>{file.years.map((year) => <th>{year}</th>)}</tr></thead>
-          <tbody>{taxes.map((row) => <tr><td><a href={row.path}>{row.name}</a></td>{row.untaxed.map((share) => <td>{(100 * share).toFixed(1)}%</td>)}</tr>)}</tbody>
+          <tbody>{taxes.map((row) => <tr><td><a href={row.path}>{row.name}</a></td>{row.untaxed.map((share, at) => <td>{amount({ value: Number((share * outputIn({ iso3: row.iso3, year: file.years[at] })).toPrecision(2)), unit: 'USD' })}<small>{(100 * share).toFixed(1)}%</small></td>)}</tr>)}</tbody>
         </table>
       </div>
     </section>

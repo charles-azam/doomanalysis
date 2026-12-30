@@ -7,6 +7,7 @@ import { indicators, metrics, sourceFor } from '../data/atlas/metrics.ts'
 import type { MapPlace } from '../data/atlas/world-map.ts'
 import { seriesPath, type SeriesFile } from '../model/atlas-history.ts'
 import { amount, unitAfter } from '../model/atlas-present.ts'
+import { amountOf, amountSaid } from '../model/atlas-units.ts'
 import { colorIn, edgesOf, noFigure, stepsOf } from '../model/map-steps.ts'
 import { openingYear, pointIn, rankedIn, sheetOfAhead, sheetOfSeries, type AheadFile, type Point, type Sheet } from '../model/world-map.ts'
 import '../styles/world-map.css'
@@ -45,6 +46,8 @@ export function WorldMap({ places, first, futures }: { places: MapPlace[]; first
   const [sheet, setSheet] = useState(opening)
   const [wanted, setWanted] = useState(first.code as string)
   const [failed, setFailed] = useState(false)
+  /** The amounts behind the shares on the map, asked for with them. */
+  const [amounts, setAmounts] = useState<Sheet>()
   const [year, setYear] = useState(() => openingYear({ sheet: opening }))
   const [playing, setPlaying] = useState(false)
   const [kept, setKept] = useState('')
@@ -77,6 +80,14 @@ export function WorldMap({ places, first, futures }: { places: MapPlace[]; first
     }, 200)
   }, [])
 
+  const beside = amountOf({ code: sheet.code }), besideCode = beside?.code
+  useEffect(() => {
+    let gone = false
+    setAmounts(undefined)
+    if (besideCode !== undefined) sheetFor({ code: besideCode }).then((next) => { if (!gone) setAmounts(next) }, () => undefined)
+    return () => { gone = true }
+  }, [besideCode])
+  const amountIn = (id: string): string | undefined => { const point = beside === undefined || amounts?.code !== beside.code ? undefined : pointIn({ sheet: amounts, id: id, year: year }); return point === undefined ? undefined : amountSaid({ value: point.value, unit: beside!.unit }) }
   const { code } = sheet, measure = measureOf({ code: code }), { unit } = measure, next = sheet.years.find((other) => other > year)
   useEffect(() => {
     if (!playing) return
@@ -99,7 +110,7 @@ export function WorldMap({ places, first, futures }: { places: MapPlace[]; first
     return (
       <>
         <b>{byId.get(id)?.name}</b>
-        <span>{said(pointIn({ sheet: sheet, id: id, year: year }))}</span>
+        <span>{said(pointIn({ sheet: sheet, id: id, year: year }))}{amountIn(id) !== undefined && <span className="amount"> · {amountIn(id)}</span>}</span>
         <small>{year}{simulated && ', simulated'}{rank !== undefined && ` · ${rank} of ${ranks.length}`}</small>
         {points.length > 1 && <Trace points={points} until={sheet.until} from={sheet.years[0]} to={sheet.years.at(-1)!} year={year} log={unit === 'USD' && measure.ahead} said={(value) => figure({ value: value, unit: unit, bare: true })} />}
       </>
@@ -117,6 +128,7 @@ export function WorldMap({ places, first, futures }: { places: MapPlace[]; first
         {place.path === undefined ? <span>{place.name}</span> : <a href={place.path}>{place.name}</a>}
         <span className="bar"><i style={{ width: `${((100 * Math.abs(value)) / most).toFixed(2)}%`, background: colorIn({ steps: steps, value: value }) }} /></span>
         <b>{figure({ value: value, unit: unit, bare: true })}</b>
+        {beside !== undefined && <b className="amount">{amountIn(id) ?? ''}</b>}
       </li>
     )
   }
@@ -162,7 +174,7 @@ export function WorldMap({ places, first, futures }: { places: MapPlace[]; first
           {to > sheet.until && <span className="part" style={{ left: across(sheet.until) }}>simulated</span>}
         </div>
       </div>
-      <div className={all ? 'ranking every' : 'ranking'}>
+      <div className={`ranking${all ? ' every' : ''}${beside === undefined ? '' : ' paired'}`}>
         {all ? <ol>{ranks.map(row)}</ol> : <><div><h3>Highest in {year}</h3><ol>{ranks.slice(0, 8).map(row)}</ol></div><div><h3>Lowest in {year}</h3><ol>{ranks.slice(-8).reverse().map(row)}</ol></div></>}
         <button type="button" className="link" onClick={() => setAll(!all)}>{all ? 'Show the first and the last' : `Show all ${ranks.length} countries and territories`}</button>
       </div>

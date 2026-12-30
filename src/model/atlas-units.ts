@@ -1,3 +1,4 @@
+import { amount, unitAfter } from './atlas-present.ts'
 import { firstYear, lastYear, metrics, type Series, type Economy } from '../data/atlas/metrics.ts'
 
 type Pair = {
@@ -172,6 +173,16 @@ export const extraCodes = [
   ),
 ]
 export const pairedRate = (code: string) => Object.keys(absolute).find((key) => absolute[key].code === code)
+
+/** What a share amounts to: the dollars behind a share of output, the people behind a share of a population. Every page that shows the share shows it too. */
+export const amountOf = ({ code }: { code: string }): { code: string; unit: string; /** Worked out here from the share, and not published as such. */ worked: boolean } | undefined => {
+  const pair = absolute[code], unit = metrics.find(([key]) => key === code)?.[2]
+  return pair === undefined || !unit?.startsWith('%') ? undefined : { code: pair.code, unit: pair.unit, worked: pair.compute !== undefined }
+}
+
+/** An amount as it is read beside its share: $91.2B, 47.2M people, $3.42B of 2015. */
+export const amountSaid = ({ value, unit }: { value: number; unit: string }): string =>
+  unit === '2015 US$' ? `${amount({ value: value, unit: 'USD' })} of 2015` : amount({ value: Math.abs(value) >= 100_000 || value === 0 ? value : Number(value.toPrecision(3)), unit: unit }) + unitAfter({ unit: unit })
 
 export function measurement({ metric, total }: { metric: string; total: boolean }) {
   const rate = pairedRate(metric) ?? metric
