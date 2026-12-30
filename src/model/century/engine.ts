@@ -1,4 +1,4 @@
-import { agiOf, dangerIn, fallsBy, growthBy, plagues, spreadBy, stirredBy } from './agi.ts'
+import { agiOf, dangerIn, fallsBy, growthBy, plagues, poorerBy, spreadBy, stirredBy } from './agi.ts'
 import { assumedYear, goneBy, lossOf, surplusOf, unrests, type Pace, type Unrest, type Work } from './jobs.ts'
 import { scoreOf } from './score.ts'
 import industry from '../../data/century/industry.json' with { type: 'json' }
@@ -25,6 +25,8 @@ type Divide = CastDivide & { heat: number; burning: boolean; last: number[]; set
 export type Country = {
   at: number; iso3: string; region: string; borders: number[]; nuclear: boolean; cast: Cast | null; divides: Divide[]
   ages: Float64Array; prime: number; pop: number; gdp: number; change: number; outgrown: number; past3: [number, number, number]
+  /** The changes of the income of households in the last ten years, the latest last. */
+  decade: number[]
   libdem: number; reference: number; civil: number; interstate: number; warYear: number; calm: number; past: number; sinceCoup: number
   shut: number; noEpr: number; fertility: number; birthPath: number; settle: number; /** How far a country's luck sets that point from where the rule has it. */ apart: number; life: number; child: number; infantGap: number
   /** Moves in less moves out this year, per person. People who fled abroad, this year and in all. */
@@ -454,9 +456,13 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
   const stirring = agi ? stirredBy[response] : Number(graduates)
   /** How much likelier graduates out of work make one kind of unrest here. The record counts five years for a move of democracy: its shocks have tails so heavy that a chance goes by the power 1.6 of their size. */
   const angrier = (c: Country, name: Unrest): number => (jobs && stirring > 0 && c.surplus > 0 ? Math.exp((stirring * surplus[name] * c.surplus) / (name === 'fall' || name === 'rise' ? 1.6 : 1)) : 1)
-  /** Where AGI has come, what brings democracies down is all the work that is lost, not that of graduates alone (rule 12 of research/century/agi.md). */
-  const lostWork = agi && jobs ? setup.lostWork : undefined, workLuck = draws.normal('lost work', 0, 0)
-  const falling = (c: Country): number => (lostWork && jobs ? fallsBy({ record: lostWork, lost: jobs.places[c.iso3].office * c.idle.desks + (1 - jobs.places[c.iso3].office) * c.idle.hands, luck: workLuck, holds: stirring }) : angrier(c, 'fall'))
+  /** Where AGI has come, what brings democracies down is all the work that is lost, not that of graduates alone, and the income that households have lost, not slumps alone (rules 12 and 13 of research/century/agi.md). */
+  const lost = agi ? setup.lost : undefined, workLuck = draws.normal('lost work', 0, 0), incomeLuck = draws.normal('lost income', 0, 0)
+  const falling = (c: Country): number => {
+    if (!lost) return angrier(c, 'fall')
+    const { office } = setup.jobs!.places[c.iso3], idle = office * c.idle.desks + (1 - office) * c.idle.hands
+    return (fallsBy({ record: lost.work, lost: idle, luck: workLuck, holds: stirring }) * poorerBy({ record: lost.income, changes: c.decade, luck: incomeLuck })) / Math.exp(rates.democracy.stir.slump * Number(slumped(c)))
+  }
   // The range is the IPCC's "likely" one, two chances in three. Four in five reach a third further.
   const heating = setup.numbers['warming-per-1000-gtco2'] ?? { low: 0.27, value: 0.45, high: 0.63 }
   const sensitivity = Math.max(0.12, heating.value + ((heating.high - heating.low) / 1.935) * draws.normal('number', 'warming-per-1000-gtco2', 0))
@@ -1226,6 +1232,8 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       c.change = change - c.fell + paid
       if (year - c.lastFall > 5 && -c.change > steep) c.lastFall = year
       c.past3 = [c.past3[1], c.past3[2], c.change]
+      c.decade.push(c.change)
+      if (c.decade.length > remembered) c.decade.shift()
       c.fell = 0
       c.gdp *= Math.exp(change)
       remember({ best: c.best, year: year, income: Math.log(c.gdp) })
@@ -1284,7 +1292,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     // A unit of output never needs over 4% less energy than the year before: twice the pace of 2022, which governments promised in 2023 to reach by 2030. The best year on record, 1980, saved 3%.
     // Nor has the world ever added more than about 6% of energy in a year for long. The two together hold its output to 10% a year: what would pass that is not made.
     const over = Math.max(0, Math.log(gdpNew / last.gdp) - 0.1)
-    if (over > 0) for (const c of countries) { c.gdp *= Math.exp(-over); c.energy *= Math.exp(-over); c.mu -= 0.92 * over; c.change -= over; c.past3[2] = c.change; c.best[c.best.length - 1].income -= over }
+    if (over > 0) for (const c of countries) { c.gdp *= Math.exp(-over); c.energy *= Math.exp(-over); c.mu -= 0.92 * over; c.change -= over; c.past3[2] = c.change; c.decade[c.decade.length - 1] = c.change; c.best[c.best.length - 1].income -= over }
     gdpNew *= Math.exp(-over)
     energyNew *= Math.exp(-over)
     const spared = Math.max(0, Math.log(gdpNew / last.gdp) - Math.log(energyNew / energyLast) - 0.04)
@@ -1950,10 +1958,11 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     c.blocs = [{ actor: holder, share: 0.8 }, ...c.blocs.filter((bloc) => bloc.actor !== holder).map((bloc) => ({ actor: bloc.actor, share: 0.2 * bloc.share }))]
   }
 
+  function slumped(c: Country): boolean { return Math.min(...c.past3) < -0.045 }
   /** Slumps and coups make scores move further in the years after, up and down, as on the record. */
   function stirred(c: Country): number {
     const { stir: after } = rates.democracy
-    return Math.exp(after.slump * Number(Math.min(...c.past3) < -0.045) + after.coup * Number(c.sinceCoup <= 3))
+    return Math.exp(after.slump * Number(slumped(c)) + after.coup * Number(c.sinceCoup <= 3))
   }
   /** Where falls and rises come: the country file, and marches or arrests of the last two years. The world keeps its totals. */
   function downhill(c: Country, year: number): number {
@@ -2263,7 +2272,7 @@ function begin({ entry, at, setup, draws, index }: { entry: StartCountry; at: nu
     at: at, iso3: entry.iso3, region: entry.region, borders: entry.borders.flatMap((iso3) => index.get(iso3) ?? []), nuclear: entry.nuclear, cast: cast,
     stake: stakeOf(cast),
     divides: (cast?.divides ?? []).map((divide) => ({ ...divide, heat: divide.rung, burning: entry.civil > 0 && divide.rung >= 4 && !divide.away, last: [], settledIn: -99 })),
-    ages: ages, prime: movable(ages), pop: pop, gdp: entry.gdp, outlook: entry.outlook ?? null, pace: entry.pace ?? entry.outlook ?? 0, lead: null as number | null, lasting: 0, behind: null as number | null, gains: 1, wound: 0, lastStart: -99, lastFall: -99, debtYear: -99, fewest: 1, pushed: [], moved: [] as number[], most: pop * entry.gdp, sold: 0, best: [...(setup.rates.growth.best[entry.iso3] ?? []).map(([year, above]) => ({ year: year, income: Math.log(entry.gdp) + above })), { year: setup.start.year, income: Math.log(entry.gdp) }], level: 0, slow: { growth: entry.outlook == null ? stands(setup.rates.growth.slow) : 0, child: 0, births: stands(health.births.slow), life: 0, carbon: stands(health.carbon.slow) }, surprise: 0, change: change, outgrown: 0, past3: [change, change, change] as [number, number, number],
+    ages: ages, prime: movable(ages), pop: pop, gdp: entry.gdp, outlook: entry.outlook ?? null, pace: entry.pace ?? entry.outlook ?? 0, lead: null as number | null, lasting: 0, behind: null as number | null, gains: 1, wound: 0, lastStart: -99, lastFall: -99, debtYear: -99, fewest: 1, pushed: [], moved: [] as number[], most: pop * entry.gdp, sold: 0, best: [...(setup.rates.growth.best[entry.iso3] ?? []).map(([year, above]) => ({ year: year, income: Math.log(entry.gdp) + above })), { year: setup.start.year, income: Math.log(entry.gdp) }], level: 0, slow: { growth: entry.outlook == null ? stands(setup.rates.growth.slow) : 0, child: 0, births: stands(health.births.slow), life: 0, carbon: stands(health.carbon.slow) }, surprise: 0, change: change, outgrown: 0, past3: [change, change, change] as [number, number, number], decade: decadeOf({ best: setup.rates.growth.best[entry.iso3] ?? [], now: setup.start.year }),
     libdem: entry.libdem, reference: entry.libdem, civil: entry.civil, interstate: entry.interstate, warYear: entry.lastWar ?? -99, calm: entry.civil > 0 ? 0 : Math.max(1, -5 * Math.log(Math.max(1e-6, entry.quiet))), past: entry.past, sinceCoup: -6 * Math.log(Math.max(1e-6, entry.coupLately)),
     shut: entry.shut ?? 0, noEpr: entry.noEpr ?? 0, fertility: entry.fertility, birthPath: entry.fertility, settle: settles, apart: settles - steady, life: entry.life, child: Math.log(Math.max(1.5, entry.child)), infantGap: entry.infant - Math.log(Math.max(1.5, entry.child)), migration: (entry.migration ?? 0) / 1000, women: entry.women, mothers: entry.mothers, dip: entry.dip?.life ?? 0, toll: entry.dip?.child ?? 0, starved: 0, elders: 0, eased: 0, slowly: 0, bore: 0, buried: 0, bred: entry.fertility,
     taken: { desks: 0, hands: 0 }, idle: { desks: 0, hands: 0 }, unpaid: 0, unpaidMore: 0, untaxed: 0, surplus: 0,
@@ -2283,6 +2292,15 @@ function begin({ entry, at, setup, draws, index }: { entry: StartCountry; at: nu
   Object.assign(country, recorded({ entry: entry, c: country, mortality: setup.people.mortality }))
   structure(country)
   return country
+}
+
+/** For how many years the best income of households is remembered. */
+const remembered = 10
+/** What was lost in those years before the start: each step down from one best year to the next, in the year after it. */
+function decadeOf({ best, now }: { best: readonly (readonly [number, number])[]; now: number }): number[] {
+  const changes = new Array<number>(remembered).fill(0), seen = best.filter(([year]) => year >= now - remembered && year < now)
+  seen.forEach(([year, above], at) => { changes[year - now + remembered] = (seen[at + 1]?.[1] ?? 0) - above })
+  return changes
 }
 
 /** Keeps the best years of the last twenty: those whose income no later year has reached. The first is the best. */

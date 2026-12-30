@@ -59,7 +59,7 @@ Test 38 is the one most likely to fail. Until now the engine made almost nothing
 
 ## What the tests say
 
-Run on 30 December 2026: 31, 32, 36 and 37 in `tests/century-agi.test.ts`, the others on futures 1 to 600, to 2100, where societies adapt badly (`agi-runs.ts`, counted by `agi-read.ts`). **Eight pass and test 38 fails.**
+**These are the first nine tests, before [the rules on lost work and lost income](#lost-work-and-democracy-the-record-a-rule-and-its-tests).** Run on 30 December 2026: 31, 32, 36 and 37 in `tests/century-agi.test.ts`, the others on futures 1 to 600, to 2100, where societies adapt badly (`agi-runs.ts`, counted by `agi-read.ts`). **Eight pass and test 38 fails.**
 
 | Test | Result | |
 |---|---|---|
@@ -73,34 +73,35 @@ Run on 30 December 2026: 31, 32, 36 and 37 in `tests/century-agi.test.ts`, the o
 | 37 | 3, 7 and 20 years | passes |
 | 38 | 9.7% of the rich democracies fall by 2037 with the jobs lost, 9.0% with every job kept: 7.7% more, where at least 10% was asked | **fails** |
 
-**What the failure means.** The engine still says that losing one job in eight by 2035 hardly shakes a rich democracy. The record it learned from holds no such loss in a rich country with a welfare state. Read the politics of these futures as a floor.
+**What the failure means.** The engine still says that losing one job in eight by 2035 hardly shakes a rich democracy. The record it learned from holds no such loss in a rich country with a welfare state. So the record of the 1930s was read, and two rules were added.
 
 ## What the futures hold
 
-600 futures, where societies adapt badly. A share can be off by about three points. Ranges hold eight futures in ten.
+600 futures with all thirteen rules, where societies adapt badly. A share can be off by about three points. Ranges hold eight futures in ten. The futures with a drawn date were played again with the rules on lost work and lost income, for a fair comparison: those of the site do not have them yet.
 
 | | The date of AI drawn | AGI by 2027 | AGI by 2027, every job kept |
 |---|---|---|---|
-| Average life in 2100: good or great | 15.0% | 15.8% | 22.2% |
-| Fair | 60.5% | 62.3% | 60.0% |
-| Hard or harsh | 18.7% | 15.0% | 11.0% |
-| Ended: machines in control, or more than half of all people killed within a year | 5.8% | 6.8% | 6.8% |
-| One person in ten killed within ten years, or ended | 14.0% | 17.7% | 17.7% |
-| World output in 2050, trillion dollars | 340 | 483 (281 to 952) | 494 |
-| Life expectancy in 2100 | 83.4 | 86.2 (82.6 to 89.3) | 86.1 |
-| Coups in the century | 43 | 52 | 41 |
+| Average life in 2100: good or great | 13.0% | 16.8% | 21.5% |
+| Fair | 58.5% | 58.8% | 57.3% |
+| Hard or harsh | 22.7% | 17.7% | 14.3% |
+| Ended: machines in control, or more than half of all people killed within a year | 5.8% | 6.7% | 6.8% |
+| One person in ten killed within ten years, or ended | 14.3% | 17.3% | 17.7% |
+| World output in 2050, trillion dollars | 340 | 483 (281 to 949) | 494 |
+| Life expectancy in 2100 | 83.3 | 86.2 (82.7 to 89.4) | 86.1 |
+| Coups in the century | 49 | 52 | 41 |
+| Falls of democracy in the century | 164 | 164 | 148 |
 
-Pair by pair, AGI by 2027 takes 3.7 points (give or take 2.1) from the hard or harsh futures and adds 3.7 (1.9) to those that hold a catastrophe. The good ones stay as many, 0.8 more give or take 2.3. Losing the jobs costs 6.3 points of good futures (2.0).
+Pair by pair, AGI by 2027 adds 3.8 points (give or take 2.1) of good futures, takes 5.0 (2.3) from the hard or harsh ones and adds 3.0 (2.0) to those that hold a catastrophe. Losing the jobs costs 4.7 points of good futures (2.1).
 
 | With AGI by 2027 | 2030 | 2035 | 2040 | 2050 | 2075 | 2100 |
 |---|---|---|---|---|---|---|
 | Out of work in the rich democracies, beyond today’s | 2.5% (1 to 9) | 13% (3 to 31) | 21% (8 to 38) | 28% (13 to 47) | 6% (0 to 27) | 1% (0 to 12) |
 | Income that their households miss | 1% | 6% | 10% | 14% | 10% | 8% |
-| World output beside the drawn date | +3% | +9% | +20% | +42% | +59% | +46% |
+| World output beside the drawn date | +3% | +9% | +20% | +42% | +61% | +48% |
 
 The advances the engine names come sooner. Median years, with the date drawn and with AGI by 2027: a cancer vaccine made for one patient 2045 and 2040, new antibiotics 2050 and 2040, prevention of Alzheimer’s 2054 and 2045, a first medicine against ageing 2061 and 2050, fusion on the grid 2052 and 2042, a household robot 2045 and 2037.
 
-**The answer of societies weighs more than the pace of the machines.** Good or great futures are 27% where societies adapt, 16% where they adapt badly and 12% where crises set each other off. Between the futures where AI spreads in under five years and those where it takes over ten, they go from 14 to 16%.
+**The answer of societies weighs more than the pace of the machines.** Good or great futures are 26% where societies adapt, 17% where they adapt badly and 13% where crises set each other off. They are 16% both where AI spreads in under five years and where it takes over ten.
 
 ## What is not in it
 
@@ -116,7 +117,7 @@ Written on 30 December 2026, after test 38 had failed and before the engine was 
 
 **The record** (`depressions.py`, `src/data/century/depressions.json`). A democracy scores 0.35 or more, and falls when it loses 0.12 or more within ten years, as in the engine.
 
-- **The 1930s.** Of 23 democracies in 1929, six had fallen by 1937: Argentina, Austria, Estonia, Germany, Latvia and Uruguay. Unemployment is known for eleven, where it rose by 9 to 27 points in the whole economy, halfway between the two estimates of [Eichengreen and Hatton](https://escholarship.org/content/qt7bw188gk/qt7bw188gk.pdf) (tables 1.1 and 1.2, which differ by up to two points on their averages). **One of the eleven fell: Germany.** Work was lost faster in the United States, which did not.
+- **The 1930s.** Of 23 democracies in 1929, six had fallen by 1937: Argentina, Austria, Estonia, Germany, Latvia and Uruguay. Unemployment is known for eleven, where it rose by 9 to 27 points in the whole economy, halfway between the two estimates of [Eichengreen and Hatton](https://escholarship.org/content/qt7bw188gk/qt7bw188gk.pdf) (tables 1.1 and 1.2, whose averages differ by about two points in four countries). **One of the eleven fell: Germany.** Work was lost faster in the United States, which did not.
 - **Since 1991.** In 23 cases unemployment rose by five points or more within four years. Three of these democracies fell: Belarus, Estonia (for one year, at its independence) and Greece, in the tenth year. Of the eleven cases with an income over $25,000, Greece alone.
 - **Both together**, 499 starts and 74 falls: ten points more unemployment go with 2.07 times the odds of a fall (0.84 to 5.07). **At an equal loss of output they go with 1.16 times (0.31 to 4.30).** Without Germany it is 0.86.
 - **Lost output** counts more surely: 1.60 times the odds for ten points (1.13 to 2.27), and 2.99 in the 1930s (1.08 to 8.27).
@@ -141,3 +142,17 @@ So democracies fell with incomes, and nothing on record shows that work lost whi
 | 40 | As above | as above |
 | 42 | Democracies that fall within ten years, starts from 2025 to 2040, in the AGI futures with every job kept: the record since 1929 has 74 in 499 | 12 to 18%, the margin of the record |
 | 38 | As above | as above |
+
+**What both rules give** (futures 1 to 600, and 300 for tests 40 and 42).
+
+| Test | Result | |
+|---|---|---|
+| 38 | 9.5% of the rich democracies fall by 2037 with the jobs lost, 8.6% with every job kept: 10.7% more, where at least 10% was asked. The margin runs from 8.1 to 13.6% | **passes, barely** |
+| 39 | the middle and both ends of the record, for lost work and for lost income (`tests/century-agi.test.ts`) | passes |
+| 40 | 1.18 on runs from 1990 and 1.15 on the AGI futures, near the bottom of 1.13 to 2.27 | passes |
+| 41 | 12.9% | passes |
+| 42 | 14.8% | passes |
+
+**What it means.** On the record, work lost shakes a rich democracy little by itself: in ten years about one more falls in a hundred. A democracy that loses income is in danger. In the AGI futures 15% of the democracies that lose no output fall within ten years, 26% of those that lose 10 to 20 points of it and 36% of those that lose over 30. What weighs is whether the income of the machines reaches households.
+
+**What to doubt.** The past holds no case of work lost while output grows, so the margin for lost work is wide (0.31 to 4.30). Three of the eleven industrial countries of the 1930s (Australia, France and Norway) have no estimate of unemployment for the whole economy, and take the usual ratio of the others. A single country, Germany, carries most of what the 1930s say of lost work. Runs from past starts and the published futures do not use rules 12 and 13.

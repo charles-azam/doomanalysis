@@ -77,6 +77,8 @@ export const typed: { subject: string; rows: Row[] }[] = [
     { does: 'Those who find other work never get back {0:%} to {2:%} of their pay in eight futures of ten, {1:%} in the middle, and {4:%} at most', code: ["uniform('agi less'), p10: #, p50: #, p90: # }), #, #)"], in: 'agi' },
     { does: 'The dangers of AI fall by a factor e every {0} years', code: ['const settling = #'], in: 'agi' },
     { does: 'Of what the record says of graduates out of work, {0}, {1} and {2} hold under the three assumptions', code: ['export const stirredBy = { mild: #, severe: #, extreme: # }'], in: 'agi' },
+    { does: 'Lost work and lost income add to the odds of a fall for every {0} of workers or of income (`depressions.json`), divided by {1} in the logarithm', code: ['Math.min(lost, record.largest)) / # / #)'], in: 'agi' },
+    { does: 'Lost income is counted from the best of the last {0} years', code: ['const remembered = #'] },
     { does: 'AI adds {1:%1}, {2:%2} and {3:%1} a year to the chance of a man-made epidemic of 100,000 deaths under the three assumptions. The step to ten million deaths follows the power −{0}', code: ['Math.pow(1e7 / 1e5, -#)', 'mild: # * larger, severe: # * larger, extreme: # * larger'], in: 'agi' },
     { does: 'Robots add {0} of its pace to building once they are many, and medicine nobody can name begins {1} years after the arrival', code: ['1 + # * logistic((year - robotYear) / 2.5) : 1)', 'if (agi && year >= remote + #)'] },
   ] },

@@ -1676,6 +1676,8 @@ Every constant in the code that carries meaning, written from the code itself by
 - Those who find other work never get back 10% to 60% of their pay in eight futures of ten, 25% in the middle, and 90% at most.
 - The dangers of AI fall by a factor e every 25 years.
 - Of what the record says of graduates out of work, 0, 0.5 and 1 hold under the three assumptions.
+- Lost work and lost income add to the odds of a fall for every 0.1 of workers or of income (`depressions.json`), divided by 1.6 in the logarithm.
+- Lost income is counted from the best of the last 10 years.
 - AI adds 0.1%, 0.65% and 1.2% a year to the chance of a man-made epidemic of 100,000 deaths under the three assumptions. The step to ten million deaths follows the power −0.6.
 - Robots add 0.5 of its pace to building once they are many, and medicine nobody can name begins 5 years after the arrival.
 

@@ -26,6 +26,14 @@ export const plagues = { mild: 0.001 * larger, severe: 0.0065 * larger, extreme:
 export type LostWork = { starts: number; falls: number; odds: number; error: number; largest: number }
 /** How many times larger lost work makes the yearly moves that bring a democracy down. `lost` is the share of workers without work, `luck` what this future draws from the margin of the record, `holds` the part of it that holds. Past the largest rise on record it stops. The moves have tails so heavy that a chance goes by the power 1.6 of their size. */
 export const fallsBy = ({ record, lost, luck, holds }: { record: LostWork; lost: number; luck: number; holds: number }): number => Math.exp((holds * (record.odds + record.error * luck) * Math.min(lost, record.largest)) / 0.1 / 1.6)
+/** The same for ten points of lost income in 507 starts. `usual` is what the rule does to the chance on average in the years of democracies since 1991, over what the slumps it replaces do. */
+export type LostIncome = LostWork & { usual: number }
+/** How many times larger lost income makes the same moves. `changes` are the yearly changes of the income of households, the latest last: what is lost is how far under the best of those years it stands now. */
+export function poorerBy({ record, changes, luck }: { record: LostIncome; changes: readonly number[]; luck: number }): number {
+  let sum = 0, lowest = 0
+  for (let at = changes.length - 1; at >= 0; at--) { sum += changes[at]; lowest = Math.min(lowest, sum) }
+  return Math.exp((((record.odds + record.error * luck) * Math.min(-lowest, record.largest)) / 0.1 - Math.log(record.usual)) / 1.6)
+}
 
 export type Agi = {
   /** Years from the arrival until AI has taken half of the office work that it will ever take, in the United States. */
