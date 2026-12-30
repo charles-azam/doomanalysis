@@ -4,7 +4,7 @@
 # ///
 """What a sudden loss of work did to democracies: 23 of them in the depression of the 1930s, and 106 since 1991.
 
-uv run scripts/century/depressions.py
+uv run scripts/century/depressions.py [--engine <file of falls-runs.ts>]
 
 A democracy scores 0.35 or more in the first year. It falls when its score is lower by 0.12 or more in one of the next ten years, as in the engine.
 Falls to a foreign army are not counted: the 1930s are read up to 1937. The rules are in research/century/agi.md.
@@ -88,11 +88,42 @@ def fitted(*, rows: pd.DataFrame, name: str, of: str, beside: tuple[str, ...] = 
     return {"starts": len(kept), "falls": int(kept["fell"].sum()), "odds": round(float(beta[0]), 3), "error": round(float(error[0]), 3)}
 
 
+def usual(*, history: Path, rates: Path, odds: float, largest: float) -> float:
+    """What the rule for lost incomes does on average to the chance of a fall, over that of the slumps it replaces, in the years of democracies since 1991. The engine divides by it, so that a world that loses income as often as this one keeps its falls."""
+    record, slump = json.loads(history.read_text()), json.loads(rates.read_text())["2025"]["democracy"]["stir"]["slump"]
+    first, now, before = int(record["from"]), [], []
+    for place in record["countries"].values():
+        for at in range(1991 - first, len(place["gdp"])):
+            past = place["gdp"][at - 10 : at]
+            if place["libdem"][at] is None or place["libdem"][at] < DEMOCRACY or None in past:
+                continue
+            growth = np.diff(np.log(past[-4:]))
+            now.append(np.exp(10 * odds * min(largest, float(np.log(max(past) / past[-1])))))
+            before.append(np.exp(1.6 * slump * float(growth.min() < -0.045)))
+    print(f"lost incomes multiply the chance of a fall by {np.mean(now):.3f} on average over {len(now)} years of democracies since 1991, and the slumps of the engine by {np.mean(before):.3f}")
+    return float(np.mean(now) / np.mean(before))
+
+
+def engine(*, file: Path) -> pd.DataFrame:
+    """The democracies of the engine, as falls-runs.ts writes them."""
+    return pd.DataFrame(data=json.loads(file.read_text()), columns=["seed", "iso3", "start", "score", "income", "rise", "drop", "fell", "later"])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, default=Path("src/data/century/depressions.json"))
     parser.add_argument("--history", type=Path, default=Path("src/data/century/history.json"))
+    parser.add_argument("--engine", type=Path)
     options = parser.parse_args()
+    if options.engine:
+        rows = engine(file=options.engine)
+        fitted(rows=rows, name="40. output, in the engine", of="drop")
+        for start, part in rows.groupby(by="start"):
+            print(f"start {start}: {100 * part['fell'].mean():.1f}% of {len(part)} fell, {100 * part[part['income'] > 25_000]['fell'].mean():.1f}% of those over $25,000")
+        lost = rows[(rows["income"] > 25_000) & rows["later"].between(0.05, 0.27)]
+        if len(lost):
+            print(f"41. over $25,000, 5 to 27 points of work lost within eight years: {100 * lost['fell'].mean():.1f}% of {len(lost)} fell")
+        return
     then, now = interwar(data=options.data), modern(data=options.data, history=options.history)
     everyone = pd.concat(objs=[then, now], ignore_index=True)
     print(then.round(3).to_string(index=False))
@@ -104,13 +135,15 @@ def main() -> None:
     chosen = fitted(rows=everyone, name="unemployment, at equal fall of output", of="rise", beside=("drop",))
     fitted(rows=now, name="the same, since 1991", of="rise", beside=("drop",))
     fitted(rows=everyone[(everyone["start"] == 1929) | (everyone["income"] > 25_000)], name="the same, the 1930s and the rich", of="rise", beside=("drop",))
-    fitted(rows=everyone, name="output", of="drop")
+    income = fitted(rows=everyone, name="output", of="drop")
     fitted(rows=then, name="output, the 1930s, 19 countries", of="drop")
     alone = [fitted(rows=everyone[everyone["iso3"] != iso3], name=f"without {iso3}", of="rise", beside=("drop",))["odds"] for iso3 in ("DEU", "USA", "BLR", "VEN", "GRC", "ESP")]
     print("one country less:", min(alone), "to", max(alone))
-    largest = float(everyone["rise"].max())
+    largest, deepest = float(everyone["rise"].max()), float(everyone["drop"].max())
+    print(everyone.sort_values(by="drop", ascending=False).head(12).round(3).to_string(index=False))
+    level = usual(history=options.history, rates=Path("src/data/century/rates.json"), odds=income["odds"], largest=deepest)
     text = json.loads(options.data.read_text())
-    options.data.write_text(f"{json.dumps({**text, 'falls': {**chosen, 'largest': round(largest, 3)}}, ensure_ascii=False)}\n")
+    options.data.write_text(f"{json.dumps({**text, 'falls': {**chosen, 'largest': round(largest, 3)}, 'income': {**income, 'largest': round(deepest, 3), 'usual': round(level, 3)}}, ensure_ascii=False)}\n")
 
 
 if __name__ == "__main__":

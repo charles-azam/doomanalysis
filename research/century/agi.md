@@ -128,6 +128,16 @@ So democracies fell with incomes, and nothing on record shows that work lost whi
 | Test | What | Limit |
 |---|---|---|
 | 39 | What ten points of lost work do to the chance of a fall, over the draws | the middle and the margin of the record, within a twentieth |
-| 40 | The engine measured as the record was: the odds of a fall in ten years for ten points of output lost | 1.13 to 2.27 |
+| 40 | The engine measured as the record was, by the same script: the odds of a fall in ten years for ten points of output lost. Both on runs from 1990, with the starts of the record, and on the AGI futures, with starts from 2025 to 2040 | 1.13 to 2.27 |
 | 41 | Rich democracies in which 5 to 27 points of work are lost by 2035: the share that falls within ten years of 2027 | 1 to 29%, the margin of the 2 in 22 on record |
+| 38 | As above | as above |
+
+**What rule 12 gave** (600 futures, 30 December 2026). Test 38: 6.9% more falls with the jobs lost, against the 10% asked: **failed**. Test 41: 12.7%, within the limit. Test 40: 1.18 on runs from 1990, within the limit, and **0.99 on the AGI futures: failed**. In those futures a country that loses a third of its income keeps its democracy as easily as one that loses nothing.
+
+**13. Lost income**, written after test 40 failed and before the engine was changed. In the AGI futures, ten points of income lost by the households of a country, counted from the best of the last ten years, go with 1.60 times the odds that its democracy falls. Each future draws this from the margin of the record (1.13 to 2.27). It holds in full under the three assumptions, since the record leaves no room for nothing. It stops at 51 points, the largest loss on record (Lithuania, after 1991). It takes the place of what the engine gives to slumps for falls, and is divided by what it does on average to democracies since 1991 (1.21 times the slumps it replaces), so that a world that loses income as often as this one keeps its number of falls. What the owners of the machines earn is not income of households.
+
+| Test | What | Limit |
+|---|---|---|
+| 40 | As above | as above |
+| 42 | Democracies that fall within ten years, starts from 2025 to 2040, in the AGI futures with every job kept: the record since 1929 has 74 in 499 | 12 to 18%, the margin of the record |
 | 38 | As above | as above |

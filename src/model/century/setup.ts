@@ -1,3 +1,4 @@
+import type { LostWork } from './agi.ts'
 import type { Jobs } from './jobs.ts'
 import type { Rights } from './score.ts'
 import type { Condition, Measure, Move, Rules } from './dossier.ts'
@@ -256,6 +257,8 @@ export type Setup = {
   rights?: Rights
   /** The jobs of offices, and what graduates out of work go with. */
   jobs?: Jobs
+  /** What lost work did to democracies in the 1930s and since 1991. */
+  lostWork?: LostWork
   /** What UCDP has counted in 2026 so far, provisional: deaths in fighting between a government and an armed group, and those of the deadliest conflict; and deaths in fighting between two states, with the share of the first for wars (scripts/century/seen.py). */
   seen?: Seen
   technologies: Technology[]; hazards: Hazard[]; disasters: Disasters; scheduled: Scheduled[]

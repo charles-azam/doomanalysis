@@ -1,4 +1,4 @@
-import { agiOf, dangerIn, growthBy, plagues, spreadBy, stirredBy } from './agi.ts'
+import { agiOf, dangerIn, fallsBy, growthBy, plagues, spreadBy, stirredBy } from './agi.ts'
 import { assumedYear, goneBy, lossOf, surplusOf, unrests, type Pace, type Unrest, type Work } from './jobs.ts'
 import { scoreOf } from './score.ts'
 import industry from '../../data/century/industry.json' with { type: 'json' }
@@ -454,6 +454,9 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
   const stirring = agi ? stirredBy[response] : Number(graduates)
   /** How much likelier graduates out of work make one kind of unrest here. The record counts five years for a move of democracy: its shocks have tails so heavy that a chance goes by the power 1.6 of their size. */
   const angrier = (c: Country, name: Unrest): number => (jobs && stirring > 0 && c.surplus > 0 ? Math.exp((stirring * surplus[name] * c.surplus) / (name === 'fall' || name === 'rise' ? 1.6 : 1)) : 1)
+  /** Where AGI has come, what brings democracies down is all the work that is lost, not that of graduates alone (rule 12 of research/century/agi.md). */
+  const lostWork = agi && jobs ? setup.lostWork : undefined, workLuck = draws.normal('lost work', 0, 0)
+  const falling = (c: Country): number => (lostWork && jobs ? fallsBy({ record: lostWork, lost: jobs.places[c.iso3].office * c.idle.desks + (1 - jobs.places[c.iso3].office) * c.idle.hands, luck: workLuck, holds: stirring }) : angrier(c, 'fall'))
   // The range is the IPCC's "likely" one, two chances in three. Four in five reach a third further.
   const heating = setup.numbers['warming-per-1000-gtco2'] ?? { low: 0.27, value: 0.45, high: 0.63 }
   const sensitivity = Math.max(0.12, heating.value + ((heating.high - heating.low) / 1.935) * draws.normal('number', 'warming-per-1000-gtco2', 0))
@@ -1032,7 +1035,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     const open = countries.map((c) => loose(c.libdem) * stirred(c))
     const putLess = total(year, scale.less, putBack({ values: open, leans: countries.map((c) => downhill(c, year)) }))
     const putMore = total(year, scale.more, putBack({ values: open, leans: countries.map((c) => uphill(c, year)) }))
-    for (const c of countries) govern(c, year, looks[c.at], { plot: plots[c.at] * putCoups * shaken[c.at] * spreads * angrier(c, 'coup'), less: putLess * angrier(c, 'fall'), more: putMore * angrier(c, 'rise') })
+    for (const c of countries) govern(c, year, looks[c.at], { plot: plots[c.at] * putCoups * shaken[c.at] * spreads * angrier(c, 'coup'), less: putLess * falling(c), more: putMore * angrier(c, 'rise') })
 
     // 9. What the sides of each divide do short of war.
     if (!quiet) for (const c of countries) act(c, year)

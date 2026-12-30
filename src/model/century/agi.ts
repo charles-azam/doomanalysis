@@ -22,6 +22,11 @@ export const stirredBy = { mild: 0, severe: 0.5, extreme: 1 } as const
 const larger = Math.pow(1e7 / 1e5, -0.6)
 export const plagues = { mild: 0.001 * larger, severe: 0.0065 * larger, extreme: 0.012 * larger } as const
 
+/** What ten points of lost work went with in 499 starts of democracies, at an equal loss of output: the logarithm of the odds of a fall within ten years, its error, and the largest rise of unemployment on record (scripts/century/depressions.py). */
+export type LostWork = { starts: number; falls: number; odds: number; error: number; largest: number }
+/** How many times larger lost work makes the yearly moves that bring a democracy down. `lost` is the share of workers without work, `luck` what this future draws from the margin of the record, `holds` the part of it that holds. Past the largest rise on record it stops. The moves have tails so heavy that a chance goes by the power 1.6 of their size. */
+export const fallsBy = ({ record, lost, luck, holds }: { record: LostWork; lost: number; luck: number; holds: number }): number => Math.exp((holds * (record.odds + record.error * luck) * Math.min(lost, record.largest)) / 0.1 / 1.6)
+
 export type Agi = {
   /** Years from the arrival until AI has taken half of the office work that it will ever take, in the United States. */
   spread: number
