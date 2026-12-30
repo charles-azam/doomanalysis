@@ -62,7 +62,7 @@ test('no war between two states is told or listed without the reason that the re
 test('every teller can tell every century: one that stops in 2030, one of a great death, and one that reaches the end', () => {
   assert.equal(seats.length % wordings, 0)
   assert.ok(seats.filter(({ speaks }) => speaks).length >= 14)
-  const records = [2465, 90, 501, 1206, 4678].map(run)
+  const records = [623, 20, 3, 32, 66].map(run)
   assert.deepEqual(records.map(({ stopped }) => stopped !== null), [true, true, true, true, false])
   for (const record of records) for (const { iso3 } of seats) {
     const book = write({ century: record, words: words, telling: { seat: iso3, turn: 0, without: new Set<string>() } }), text = [book.opening, ...passagesOf(book).values(), ...book.closing].map(bare).join('\n'), what = `future ${record.seed} told by ${iso3}`
