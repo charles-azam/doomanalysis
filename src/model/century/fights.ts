@@ -80,6 +80,17 @@ export function fightsIn({ run, old }: { run: Run; old: Old }): Fights {
   return { civil: civil, today: today }
 }
 
+/** A war of today in one future: its countries, those it killed in 2026 so far by the count of UCDP, and how it ends. */
+export type Ended = Closed & { places: string[]; killed: number }
+/** The wars that killed 1,000 or more in 2026 and how each ends in one future, those that kill most first. */
+export function endedIn({ run, setup }: { run: Run; setup: Pick<Setup, 'pairs' | 'seen'> & { start: Pick<Setup['start'], 'year'> } }): Ended[] {
+  const { today } = fightsIn({ run: run, old: oldOf({ setup: setup }) }), { seen } = setup
+  return Object.entries(today).map(([id, closed]): Ended => { const places = id.split('-'); return { ...closed, places: places, killed: (places.length === 2 ? seen?.between[[...places].sort().join('-')] : seen?.inside[id])?.dead ?? 0 } })
+    .filter(({ killed }) => killed >= 1000).sort((a, b) => b.killed - a.killed)
+}
+/** How a war of today ends, in words: the side that wins by its name. */
+export const waySaid = ({ way, places, name }: { way: Way; places: string[]; name: (iso3: string) => string }): string => (way === 'first' || way === 'second' ? `${name([...places].sort()[way === 'first' ? 0 : 1])} wins` : ways[way])
+
 type Range = [low: number, middle: number, high: number]
 export type CivilOdds = {
   /** Futures with a new civil war there by each of the years of `by`, and with an all-out one by the last. */

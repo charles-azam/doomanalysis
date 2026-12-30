@@ -20,9 +20,9 @@ const cards = kinds.flatMap((kind) => { const told = file.kinds[kind.id]; return
 
 <ul class="scale killed"><li>People killed in each country</li>{steps.map(({ name, color }) => <li><i style={`background:${color}`} />{name}</li>)}</ul>
 <ul class="catastrophes">
-  {cards.map(({ name, says, share, kills, example, groups, listed }) => (
+  {cards.map(({ name, says, share, kills, example, groups }) => (
     <li>
-      <a href={`/century/?future=${example.seed}&telling=0#${listed ? 'also-' : ''}${example.year}`} aria-label={`${name}: in ${share} of futures. Read future ${example.seed}, from ${example.year}`}>
+      <a href={`/century/focus/?future=${example.seed}&year=${example.year}&killed=${example.dead}`} aria-label={`${name}: in ${share} of futures. One example is future ${example.seed}, from ${example.year}`}>
         <svg viewBox={viewBox} aria-hidden="true">
           <use href="#land-others" />
           {groups.map(({ color, ids }) => <g fill={color}>{ids.map((iso3) => <use href={`#land-${iso3}`} />)}</g>)}

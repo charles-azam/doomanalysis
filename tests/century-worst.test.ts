@@ -11,6 +11,8 @@ import { ahead, nations } from '../src/data/century/nations.ts'
 import { metrics, type Economy } from '../src/data/atlas/metrics.ts'
 import { amountOf, amountSaid, withTotals, type Supplement } from '../src/model/atlas-units.ts'
 import { marksIn, openedAt } from '../src/components/century/passages.ts'
+import { nearestIn } from '../src/components/century/front-film.ts'
+import { frontOf } from '../src/components/century/opened.ts'
 import { published } from '../src/model/century/published.ts'
 import type { LevelsFile } from '../src/model/century/levels.ts'
 import type { Happening } from '../src/model/century/setup.ts'
@@ -126,6 +128,14 @@ test('every kind of catastrophe has a future that shows it, with the dead that t
     assert.ok(futures > 50 && dead[0] <= dead[1] && dead[1] <= dead[2] && dead[0] >= least, id)
     assert.ok(example !== null && example.seed <= file.futures && example.dead >= dead[0] && example.dead <= dead[2] && example.year + years - 1 <= 2101, id)
     assert.ok(Object.values(example.killed).some((share) => share >= 1), `${id}: nobody is seen to die on the map`)
+  }
+})
+
+test('a map of the front page opens the page of its future on that very catastrophe', () => {
+  const lanes: Record<string, string> = { general: 'war', regional: 'war', few: 'war', war: 'war', civil: 'civil', ruin: 'machines', escape: 'machines', made: 'disease', great: 'disease', covid: 'disease', slow: 'disease', famine: 'hunger', disaster: 'nature' }
+  for (const { id } of kinds) {
+    const { seed, year, dead } = file.kinds[id].example!, entry = nearestIn({ entries: frontOf({ seed: seed }).entries, year: year, killed: dead })
+    assert.ok(entry !== null && entry.lane === lanes[id] && Math.abs(entry.dead / dead - 1) < 0.05, `${id}: future ${seed} opens on ${entry?.says}, ${entry?.dead} dead for ${dead}`)
   }
 })
 

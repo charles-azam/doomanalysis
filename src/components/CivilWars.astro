@@ -8,21 +8,21 @@ import type { WorstFile } from '../model/century/worst.ts'
 /** In how many futures a new civil war comes to each country, on a map, with its figures for the country that is pressed, and the largest economies one beside the other. The outlines are those of LifeMaps, on the same page. */
 const { futures, fights } = worstFile as unknown as WorstFile
 const steps = [
-  { from: 0, name: 'under 2%', color: '#eeebf0' }, { from: 0.02, name: '2 to 5%', color: '#d9cfe0' }, { from: 0.05, name: '5 to 20%', color: '#b7a1c6' },
-  { from: 0.2, name: '20 to 50%', color: '#8d6aa5' }, { from: 0.5, name: '50 to 80%', color: '#643f7f' }, { from: 0.8, name: 'over 80%', color: '#3a1f4f' },
+  { from: 0, name: 'under 0.5%', color: '#f4f3e8' }, { from: 0.005, name: '0.5 to 1%', color: '#e6e4c9' }, { from: 0.01, name: '1 to 2%', color: '#d2cea2' }, { from: 0.02, name: '2 to 5%', color: '#b8b37a' },
+  { from: 0.05, name: '5 to 20%', color: '#989354' }, { from: 0.2, name: '20 to 50%', color: '#736f39' }, { from: 0.5, name: '50 to 80%', color: '#4e4b25' }, { from: 0.8, name: 'over 80%', color: '#2a2811' },
 ]
 const share = (count: number): string => { const value = count / futures; return count === 0 ? 'none' : value < 0.001 ? 'under 0.1%' : value < 0.1 ? `${(100 * value).toFixed(1)}%` : `${Math.round(100 * value)}%` }
 const byEnd = (iso3: string): number => fights.civil[iso3].by[fights.years.length - 1] / futures
 const colorOf = (iso3: string): string => steps.findLast(({ from }) => byEnd(iso3) >= from)!.color
 const titles = new Map(dossiers.flatMap(({ divides }) => divides.map(({ id, title }) => [id, title] as const)))
 const book = Object.fromEntries(nations.map(({ iso3, name, path }) => {
-  const { by, allOut, about } = fights.civil[iso3], now = fights.today[iso3]
-  return [iso3, [name, path, inSentence({ name: name }), [...by, allOut].map(share), titles.get(about[0]?.[0] ?? '') ?? '', now === undefined ? 0 : now.over[1]]]
+  const { by, allOut, about } = fights.civil[iso3], now = fights.today[iso3], small = ahead.countries[iso3].dangers.fighting
+  return [iso3, [name, path, inSentence({ name: name }), [...[...by, allOut].map(share), share(small * futures)], titles.get(about[0]?.[0] ?? '') ?? '', now === undefined ? 0 : now.over[1]]]
 }))
 /** The twenty largest economies of today, a rank that is nobody's choice. */
 const largest = nations.map((nation) => ({ nation: nation, output: ahead.countries[nation.iso3].income[0][1] * ahead.countries[nation.iso3].people[0][1] })).sort((a, b) => b.output - a.output).slice(0, 20)
   .map(({ nation }) => ({ name: nation.name, path: nation.path, count: fights.civil[nation.iso3].by.at(-1)! })).sort((a, b) => b.count - a.count)
-const rows = [...fights.years.map((year) => `by ${year}`), 'one that kills 450,000 or more']
+const rows = [...fights.years.map((year) => `by ${year}`), 'one that kills 450,000 or more', 'smaller fighting: 25 or more killed in a year']
 ---
 
 <div class="civil-wars">
@@ -44,7 +44,7 @@ const rows = [...fights.years.map((year) => `by ${year}`), 'one that kills 450,0
 </div>
 <h3>In the twenty largest economies</h3>
 <p class="grey">Share of futures with a new civil war by 2100 · the size of an economy is its output at local prices</p>
-<ul class="bars largest" style="--color:#643f7f">
+<ul class="bars largest" style="--color:#736f39">
   {largest.map(({ name, path, count }) => <li><a href={`${path}#risks`}>{name}</a><span class="bar"><i style={`--share:${(count / largest[0].count).toFixed(4)}`} />{share(count)}</span></li>)}
 </ul>
 

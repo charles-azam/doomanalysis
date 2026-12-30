@@ -20,9 +20,9 @@ export const frontOf = ({ seed }: { seed: number }): FrontFilm => bothOf({ seed:
 function bothOf({ seed }: { seed: number }): { opened: Opened; front: FrontFilm } {
   const found = known.get(seed)
   if (found) return found
-  const { data, run, idle } = published({ seed: seed }), killed = (key: string): number => { const event = run.events.find((entry) => entry.key === key); return event === undefined ? 0 : tollOf({ event: event, run: run, book: data.book }) }
+  const { data, run, idle, setup } = published({ seed: seed }), killed = (key: string): number => { const event = run.events.find((entry) => entry.key === key); return event === undefined ? 0 : tollOf({ event: event, run: run, book: data.book }) }
   const words = loadWords(), volume = volumeOf({ run: run, data: data, words: words }), opened: Opened = { volume: volume, hinges: ((ifs as Record<string, Hinge[]>)[seed] ?? []).map((hinge) => ({ ...hinge, own: killed(hinge.key) })), lucks: (lucks as LucksFile)[seed] ?? {} }
-  const both = { opened: opened, front: frontFilm({ volume: volume, run: run, words: words, idle: idle }) }
+  const both = { opened: opened, front: frontFilm({ volume: volume, run: run, words: words, idle: idle, setup: setup }) }
   known.set(seed, both)
   return both
 }

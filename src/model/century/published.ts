@@ -15,8 +15,8 @@ export function writtenBooks(): Book[] {
 }
 let known: { setup: Setup; words: Words } | null = null
 /** Plays the future a book tells, from the committed data, and joins the two. */
-export function published({ seed }: { seed: number }): { data: BookData; run: Century; idle: Idle[] } {
+export function published({ seed }: { seed: number }): { data: BookData; run: Century; idle: Idle[]; setup: Setup } {
   known ??= { setup: loadSetup({ from: 2025 }), words: loadWords() }
   const { idle, watch } = idleOf({ setup: known.setup }), run = century({ setup: known.setup, seed: seed, to: 2100, watch: watch })
-  return { data: tell({ century: run, words: known.words, book: writtenBooks().find((book) => book.seed === seed) }), run: run, idle: idle }
+  return { data: tell({ century: run, words: known.words, book: writtenBooks().find((book) => book.seed === seed) }), run: run, idle: idle, setup: known.setup }
 }

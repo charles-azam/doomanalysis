@@ -14,15 +14,6 @@
 .front .futures small { display: block; font-size: 1.06rem; color: #5f5f5a; }
 .front .futures .on-the-way { margin-top: 0.55rem; }
 .front .opening .why { margin-top: 1.3rem; }
-.front .parts { margin-top: 1.6rem; }
-.front .parts h3:not(:first-child) { margin-top: 2.8rem; }
-.front .two > div > h2:not(:first-child) { margin-top: 3.4rem; }
-.front .when { display: block; width: 100%; margin-top: 1rem; overflow: visible; }
-.front .when text { font-size: 15px; fill: #5f5f5a; }
-.front .when .end { text-anchor: end; }
-.front .when .middle { text-anchor: middle; }
-.front .when .rule { stroke: #e4e4de; }
-.front .when polyline { fill: none; stroke-width: 2.4; }
 .front .often { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: 1.12rem; }
 .front .often th { font-weight: 400; color: #5f5f5a; }
 .front .often th, .front .often td { padding: 0.5rem 0 0.5rem 1rem; border-bottom: 1px solid #dcdcd6; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -50,8 +41,7 @@
 .life-maps .more-of { min-height: 2.75rem; margin: 0.7rem 0 0; font-size: 1.06rem; }
 .life-maps .maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.6rem; }
 .life-maps .maps .card { margin: 1rem 0 0.6rem; }
-.front .parts + .more { margin-top: 1.4rem; }
-@media (min-width: 761px) { .front .parts .bars li { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); } }
+@media (min-width: 761px) { .front .two .bars li { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); } }
 .life-maps figure { margin: 0; min-width: 0; }
 .life-maps figcaption { font-size: 1.24rem; line-height: 1.25; }
 .life-maps figcaption small { display: inline-block; margin-left: 0.55rem; font-size: 1rem; color: #5f5f5a; }
@@ -67,26 +57,74 @@
 }
 
 .front-future { min-width: 0; max-width: 32rem; margin: 2.4rem auto 0; width: 100%; }
-.front-future .head { display: flex; justify-content: space-between; align-items: center; }
-.front-future button { font: inherit; color: #025f56; background: none; border: 0; padding: 0; cursor: pointer; }
-.front-future .head button { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.5rem; min-width: 5.4rem; min-height: 2.75rem; }
-.front-future .head svg { width: 0.8rem; height: 0.8rem; fill: currentColor; }
-.front-future .picture { position: relative; aspect-ratio: 1; margin-top: 0.4rem; }
+.front-future .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; font-size: 1.32rem; }
+.front-future .head small { font-size: 1.06rem; font-weight: 400; color: #5f5f5a; }
+.front-future .head .button { min-height: 2.75rem; padding: 0.3rem 1.1rem; font-size: 1.16rem; }
+.front-future .head .button:disabled { background: #8f8f88; cursor: progress; }
+.front-future .picture { position: relative; aspect-ratio: 1; margin-top: 0.7rem; }
 .front-future .ball { position: absolute; inset: 0; }
-.front-future figcaption { display: flex; align-items: baseline; gap: 1.1rem; min-height: 5.4rem; margin-top: 0.7rem; }
-.front-future figcaption b { flex: none; min-width: 6.1rem; font-size: 2.75rem; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
-.front-future figcaption p { margin: 0; font-size: 1.28rem; line-height: 1.3; }
-.front-future .stops { display: flex; gap: 0.25rem; }
-.front-future .stops button { flex: 1; min-width: 0; height: 2.75rem; }
-.front-future .stops i { display: block; height: 5px; background: #dcdcd6; }
-.front-future .stops i.past { background: #025f56; }
-.front-future .scale { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; margin: 0; padding: 0; list-style: none; font-size: 1rem; color: #5f5f5a; }
+.front-future .scale { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; margin: 0.6rem 0 0; padding: 0; list-style: none; font-size: 1rem; color: #5f5f5a; }
 .front-future .scale li { display: inline-flex; align-items: center; gap: 0.4rem; }
 .front-future .scale i { width: 0.75rem; height: 0.75rem; }
 .front-future .scale i.war { width: 0; height: 0; border: 0.38rem solid transparent; border-top: 0; border-bottom: 0.68rem solid #111; }
-.front-future .ways { display: flex; flex-wrap: wrap; gap: 0 1.7rem; margin-top: 0.4rem; }
-.front-future .ways > * { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
-.front-future .ways button:disabled { color: #5f5f5a; text-decoration: none; cursor: progress; }
+.front-future .scale i.struck { background: linear-gradient(90deg, #8cb4e8 50%, #4a5f7a 50%); }
+.front-future figcaption { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0 1.1rem; margin-top: 0.9rem; }
+.front-future figcaption b { min-width: 6.1rem; font-size: 2.75rem; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+.front-future .play { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 5rem; min-height: 2.75rem; padding: 0; border: 0; background: none; font: inherit; color: #025f56; cursor: pointer; }
+.front-future .play svg { width: 0.8rem; height: 0.8rem; fill: currentColor; }
+.front-future input[type='range'] { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0; border: 0; background: none; accent-color: #025f56; cursor: pointer; }
+.front-future .state { min-height: 1.7rem; margin: 0.3rem 0 0; font-size: 1.12rem; line-height: 1.4; color: #5f5f5a; }
+.front-future .focus { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 0.8rem; padding: 0 1.1rem; border: 1px solid #025f56; text-decoration: none; }
+.front-future .focus:hover { background: #025f56; color: #fff; }
+/* What happens as the years pass: the year of the globe on top, its main events in large and the others in small. */
+.years-list { box-sizing: border-box; height: 21rem; margin: 0.6rem 0 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; border-top: 1px solid #111; border-bottom: 1px solid #dcdcd6; }
+.years-list li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0 0.7rem; padding: 0.55rem 0 0.6rem; border-bottom: 1px solid #e9e9e4; color: #5f5f5a; }
+.years-list li > b { font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.35; }
+.years-list li.now { color: #111; animation: year-in 0.35s ease-out; }
+.years-list button { display: inline; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.years-list button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.years-list button.on { color: #025f56; }
+.years-list .main { position: relative; padding-left: 1.15rem; font-size: 1.12rem; line-height: 1.35; }
+.years-list .now .main { font-size: 1.28rem; line-height: 1.3; }
+.years-list .main > i { position: absolute; left: 0; top: 0.42em; width: 0.56rem; height: 0.56rem; box-sizing: border-box; border: 1px solid #111; border-radius: 50%; background: #111; }
+.years-list .main > i.none { background: none; }
+.years-list .main > small { margin-left: 0.55rem; font-size: 1.02rem; color: #5f5f5a; white-space: nowrap; }
+.years-list p { margin: 0.15rem 0 0; font-size: 1.02rem; line-height: 1.4; color: #5f5f5a; }
+.years-list .rest { color: #025f56; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.years-list .told { margin: 0.15rem 0 0.35rem; font-size: 1.02rem; line-height: 1.4; color: #5f5f5a; }
+.years-list .told > span { display: block; }
+.years-list .told button { color: #025f56; }
+@keyframes year-in { from { opacity: 0; transform: translateY(-0.6rem); } }
+@media (prefers-reduced-motion: reduce) { .years-list li.now { animation: none; } }
+/* One future on its own page: the list beside the globe, and the timeline under both. */
+.front-future.whole { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); grid-template-rows: auto auto minmax(0, 1fr); gap: 0 3.4rem; max-width: none; margin-top: 1.8rem; }
+.front-future.whole .head { grid-column: 1 / -1; }
+.front-future.whole .picture { width: 100%; max-width: 32rem; }
+.front-future.whole .scale { grid-column: 1; }
+.front-future.whole .told-by { grid-column: 2; grid-row: 2 / 4; }
+.front-future.whole .years-list { height: 29rem; }
+.front .as-book { margin: 1.2rem 0 0; }
+.front .old-wars { margin-top: 1.2rem; }
+.front .old-wars td, .front .old-wars th { vertical-align: top; }
+.front .old-wars th { vertical-align: bottom; line-height: 1.15; }
+.front .old-wars td:first-child { width: 38%; }
+.front .old-wars small { display: block; font-size: 1rem; line-height: 1.3; color: #5f5f5a; }
+.front .old-wars .how { text-align: left; white-space: normal; }
+
+/* What AI does to work: a map for each year. */
+.ai-work .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.4rem 2rem; margin-top: 1.4rem; }
+.ai-work figure { margin: 0; min-width: 0; }
+.ai-work figcaption b { display: block; font-size: 1.6rem; font-weight: 500; line-height: 1.2; }
+.ai-work figcaption span { display: block; min-height: 1.6rem; font-size: 1.12rem; }
+.ai-work svg { display: block; width: 100%; height: auto; margin-top: 0.4rem; }
+.ai-work use { stroke: #fff; stroke-width: 0.5; cursor: pointer; }
+.ai-work use.none { fill: #dcdcd6; cursor: default; }
+.ai-work use.on { fill: none; stroke: #111; stroke-width: 1.4; pointer-events: none; }
+.ai-work .scale { display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem; margin: 0.9rem 0 0; padding: 0; list-style: none; font-size: 1.06rem; color: #5f5f5a; }
+.ai-work .scale li { display: flex; align-items: center; gap: 0.5rem; }
+.ai-work .scale i { width: 0.8rem; height: 0.8rem; }
+.front .escape { max-width: 48rem; margin: 1.3rem 0 0; font-size: 1.24rem; }
+.front .escape b { font-weight: 500; }
 
 .front .find-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 2.2rem; margin-top: 1.4rem; }
 
@@ -94,7 +132,18 @@
   .front .opening { grid-template-columns: minmax(0, 1fr); }
   .front-future { margin-top: 0; }
 }
+@media (max-width: 860px) { .front-future.whole { display: block; } }
+@media (max-width: 620px) {
+  .front .old-wars, .front .old-wars tbody { display: block; } .front .old-wars thead { display: none; }
+  .front .old-wars tr { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr) minmax(0, 1fr); gap: 0.45rem 1rem; padding: 0.9rem 0; border-bottom: 1px solid #dcdcd6; }
+  .front .old-wars td { padding: 0; border: 0; text-align: left; white-space: normal; } .front .old-wars td:first-child { grid-column: 1 / -1; }
+  .front .old-wars td:not(:first-child)::before { display: block; font-size: 1rem; color: #5f5f5a; }
+  .front .old-wars td:nth-child(2)::before { content: 'over in'; } .front .old-wars td:nth-child(3)::before { content: 'how'; } .front .old-wars td:nth-child(4)::before { content: 'killed from 2027 on'; }
+  .front .old-wars td:nth-child(5)::before { content: 'war again'; } .front .old-wars td:nth-child(6) { grid-column: span 2; } .front .old-wars td:nth-child(6)::before { content: 'in half of all futures, over by'; }
+}
 @media (max-width: 420px) {
+  .front-future figcaption { gap: 0 0.7rem; }
+  .front-future .head { flex-wrap: nowrap; } .front-future .head small { display: block; line-height: 1.2; }
   .front-future figcaption b { min-width: 5.2rem; font-size: 2.35rem; }
 }
 /* The catastrophes: one map each, of whom it kills. */
@@ -113,32 +162,21 @@
 .front .catastrophes strong { font-size: 1.24rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .front .catastrophes small { margin-top: 0.3rem; color: #025f56; }
 @media (max-width: 560px) { .front .catastrophes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.1rem; } .front .catastrophes b { font-size: 1.12rem; } }
-@media (min-width: 1100px) { .front .wars { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 .front .wars th { vertical-align: bottom; white-space: normal; line-height: 1.15; }
 /* Five figures do not fit beside a pair of names on a phone: the names stand over them. */
 @media (max-width: 560px) {
   .front .wars table, .front .wars thead, .front .wars tbody { display: block; }
-  .front .wars > :first-child tr { display: grid; grid-template-columns: 4.2rem repeat(4, minmax(0, 1fr)); align-items: end; border-bottom: 1px solid #dcdcd6; padding: 0.45rem 0; }
-  .front .wars > :first-child :is(th, td) { padding: 0; border: 0; }
-  .front .wars > :first-child :is(th, td):first-child { grid-column: 1 / -1; }
-  .front .wars > :last-child table { display: table; } .front .wars > :last-child thead { display: table-header-group; } .front .wars > :last-child tbody { display: table-row-group; }
+  .front .wars tr { display: grid; grid-template-columns: 4.2rem repeat(4, minmax(0, 1fr)); align-items: end; border-bottom: 1px solid #dcdcd6; padding: 0.45rem 0; }
+  .front .wars :is(th, td) { padding: 0; border: 0; }
+  .front .wars :is(th, td):first-child { grid-column: 1 / -1; }
 }
-/* What the scale counts, the wars of today and the civil wars. */
+/* What the scale counts, and the civil wars. */
 .front h3.under { margin-top: 2.6rem; scroll-margin-top: 4.5rem; }
 .front .six-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem 2.6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; line-height: 1.35; }
 .front .six-parts b { font-size: 1.24rem; font-weight: 500; }
 .front .six-parts p { margin: 0.1rem 0 0; font-size: 1.12rem; }
 .front .six-parts .how { color: #5f5f5a; font-size: 1.06rem; }
 .front .note { max-width: 58rem; margin-top: 1rem; }
-.front .today-wars td, .front .today-wars th { vertical-align: top; }
-.front .today-wars th { vertical-align: bottom; white-space: normal; line-height: 1.15; }
-.front .today-wars small { display: block; font-size: 1rem; line-height: 1.3; color: #5f5f5a; }
-.front .today-wars td:first-child { width: 27%; }
-.front .today-wars .chart { width: 15rem; }
-.front .today-wars .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-.front .today-wars .chart text { font-size: 13px; fill: #5f5f5a; } .front .today-wars .chart .middle { text-anchor: middle; } .front .today-wars .chart .end { text-anchor: end; }
-.front .today-wars .chart path { fill: #643f7f; } .front .today-wars .chart line { stroke: #b9b9b2; stroke-width: 0.7; }
-.front .today-wars td.how, .front .today-wars th.how { text-align: left; } .front .today-wars .how span { display: block; font-size: 1.06rem; line-height: 1.3; }
 .civil-wars { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); gap: 1.4rem 2.8rem; align-items: start; margin-top: 1.3rem; }
 .civil-wars svg { display: block; width: 100%; height: auto; }
 .civil-wars use { stroke: #fff; stroke-width: 0.4; cursor: pointer; } .civil-wars use.none { fill: #dcdcd6; cursor: default; } .civil-wars use.on { fill: none; stroke: #111; stroke-width: 1.2; pointer-events: none; }
@@ -152,14 +190,6 @@
 @media (min-width: 900px) { .front .largest { grid-auto-flow: column; grid-template-rows: repeat(10, auto); } }
 @media (max-width: 760px) { .civil-wars { grid-template-columns: minmax(0, 1fr); } .front .largest li { grid-template-columns: 8.5rem minmax(0, 1fr); } }
 /* On a phone a war takes three lines: its name, its figures, and how it ends. */
-@media (max-width: 860px) {
-  .front .today-wars, .front .today-wars tbody { display: block; } .front .today-wars thead { display: none; }
-  .front .today-wars tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem 1rem; padding: 0.9rem 0; border-bottom: 1px solid #dcdcd6; }
-  .front .today-wars td { padding: 0; border: 0; text-align: left; white-space: normal; } .front .today-wars td:first-child, .front .today-wars td.chart, .front .today-wars td.how { grid-column: 1 / -1; width: auto; }
-  .front .today-wars td.chart { order: 2; } .front .today-wars td.how { order: 3; }
-  .front .today-wars td:nth-child(2)::before { content: 'killed in 2026'; } .front .today-wars td:nth-child(4)::before { content: 'half over by'; } .front .today-wars td:nth-child(6)::before { content: 'it comes back'; } .front .today-wars td.chart::before { content: 'still at war, 2027 to 2050'; }
-  .front .today-wars td:not(:first-child):not(.how)::before { display: block; font-size: 1rem; color: #5f5f5a; }
-}
 /* Everything that happens in the future being played, on lanes, and in words. */
 .front .chronicle { grid-column: 1 / -1; min-width: 0; margin: 1.6rem 0 0; }
 .chronicle .sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.3rem; margin: 0.9rem 0 0.4rem; padding: 0; list-style: none; font-size: 1.06rem; color: #5f5f5a; }
