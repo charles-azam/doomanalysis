@@ -24,7 +24,7 @@ No other model is used.
 
 **The test.** The engine starts in 1980, 1985, 1990, 1995, 2000, 2005 and 2010, knowing only the years before, and runs to 2025. Its typical miss for a country is set against the best of the simple forecasts, such as “nothing changes” or “every country at the typical pace”. A number that the engine reads from outside the record goes to one of them too. <!--=past.blind-->Chosen blind, each start takes the one of twelve versions of the engine that did best from starts at least ten years older. From five starts it then came closer than the best simple forecast in 17 of 35 comparisons, was level in 4 and further off in 14. Its miss was 6% smaller on average. The version in use was picked after the scores were seen. On the same 35 it is closer in 16, level in 3 and further off in 16.<!--/--> The versions were written by people and a language model who knew how those years went, and no choice can undo that (section 13).
 
-**What no test reaches.** <!--=past.untested-->No start in the past can test the country files, the forecasts of the International Monetary Fund, AI, the views of Claude and of the panels, or the level of growth that is set by hand. They have no past to be tried on.<!--/--> <!--=past.oneblind-->One test is blind: the forecast for 2027 to 2029, written on 28 December 2026 by the engine with the fingerprint c2b709e3faad. Its rule of scoring is written with it and names five ways to fail. An engine rebuilt before 2027 begins writes it anew. After that the script refuses to.<!--/--> It is in [next-test.md](next-test.md).
+**What no test reaches.** <!--=past.untested-->No start in the past can test the country files, the forecasts of the International Monetary Fund, AI, the views of Claude and of the panels, or the level of growth that is set by hand. They have no past to be tried on.<!--/--> <!--=past.oneblind-->One test is blind: the forecast for 2027 to 2029, written on 30 December 2026 by the engine with the fingerprint 24039a32212a. Its rule of scoring is written with it and names five ways to fail. An engine rebuilt before 2027 begins writes it anew. After that the script refuses to.<!--/--> It is in [next-test.md](next-test.md).
 
 **The engine in use, after the scores were seen**, on what each start is asked:
 
@@ -60,7 +60,7 @@ No other model is used.
 Results of the record or of the test, and not of an assumption. The last three are about the engine itself.
 
 1. **New conflicts are old ones.** Of the conflicts begun inside countries since 2000, <!--=relapses-->89%<!--/--> came in a country that had known one before (section 6).
-2. **Growing rich shows no clear peace.** Rich countries fight less inside, but the slope of a new conflict on income is <!--=development.slopes-->−0.75 (standard error 0.10) between countries and −0.26 (standard error 0.15) within one country over time<!--/-->: the second lies within two standard errors of none. It matters: with no effect <!--=slope.none-->35 (14 to 77)<!--/--> countries are in conflict in 2100, in a range as wide as the past asks for, with the drawn effect <!--=slope.used-->22 (6 to 70)<!--/--> (section 6). <!--=slope.missed-->The starts of 2005 and 2010 foresaw 22 and 21 for 2025, and 33 came. Missed in the same proportion, the 22 of 2100 would be 34. If riches brought no peace, it would be 35.<!--/-->
+2. **Growing rich shows no clear peace.** Rich countries fight less inside, but the slope of a new conflict on income is <!--=development.slopes-->−0.75 (standard error 0.10) between countries and −0.26 (standard error 0.15) within one country over time<!--/-->: the second lies within two standard errors of none. It matters: with no effect <!--=slope.none-->40 (14 to 84)<!--/--> countries are in conflict in 2100, in a range as wide as the past asks for, with the drawn effect <!--=slope.used-->25 (7 to 70)<!--/--> (section 6). <!--=slope.missed-->The starts of 2005 and 2010 foresaw 22 and 21 for 2025, and 33 came. Missed in the same proportion, the 25 of 2100 would be 38. If riches brought no peace, it would be 40.<!--/-->
 3. **Great powers fight far from home only against states that are not free.** The record holds <!--=far.table-->14 such fights since 1951, every one against a state with a democracy score under 0.2<!--/-->. Of the other states of those years 48% stood under that. The mark of 0.2 is read off the same fights (section 7).
 4. **Dear grain is not shown to start famines.** Over 23 famines since 1968 each 1% missing from the world’s harvest goes with 0.10 more in log-odds, with a standard error of 0.08. Every great famine since 2010 came with fighting (section 5).
 5. **Arrivals are not shown to raise homicides.** Each 1% of people who arrived since 1995 went with <!--=hosts.rich-->3.8% more homicides across the 22 countries that were rich then (95% range −3.3% to +9.6%)<!--/-->. That cannot be told from none (section 11).
@@ -68,7 +68,7 @@ Results of the record or of the test, and not of an assumption. The last three a
 7. **Half of a recent pace is worth keeping.** On 1870 to 1979 the average of the pace just seen and the long one misses the next 45 years by <!--=long.half-->1.25<!--/--> points a year, the pace alone by <!--=long.pace-->1.35<!--/--> and the long average alone by <!--=long.usual-->1.28<!--/--> (section 4). The gain is small and holds in all four tests.
 8. **Simple rules are hard to beat** (section 13). On child deaths “every country at the typical pace” is closer from <!--=duels.child-->five<!--/--> of seven starts. <!--=past.names-->Over all starts the engine named 191 of the 273 countries where conflict came, and a formula with four facts, in the better of two ways to fit it, 176: a lead beyond luck from no start.<!--/-->
 9. **No past start saw poor countries catch up.** From 1980 to 1990 the engine has the poor falling further behind, and they gained <!--=caught.came-->0.29 to 0.39<!--/--> points a year for each step of e in income. The change came after about 1990, and no earlier year holds it (section 15).
-10. **What matters most depends on which futures count.** <!--=weights.rests-->Over all futures, the life score in 2100 rests most on wars between states and the bomb (43%) and whether an AI escapes control (29%). Among the futures that reach 2100, it rests most on wars between states and the bomb (33%) and votes, coups and democracy (24%).<!--/--> Of the differences in income the growth of the world makes <!--=weights.income-->57% over all futures and 68% among those that reach 2100<!--/--> (section 14).
+10. **What matters most depends on which futures count.** <!--=weights.rests-->Over all futures, the life score in 2100 rests most on whether an AI escapes control (38%) and wars between states and the bomb (34%). Among the futures that reach 2100, it rests most on wars between states and the bomb (28%) and who is right about AI and the bomb (19%) and votes, coups and democracy (19%).<!--/--> Of the differences in income the growth of the world makes <!--=weights.income-->43% over all futures and 58% among those that reach 2100<!--/--> (section 14).
 
 ## 1. What a run starts from
 
@@ -157,7 +157,7 @@ Once it arrives it spreads along an S-curve centred <!--=code.spreading.0-->7<!-
 `m` is <!--=rates.growth.world.mean:p2-->1.86<!--/-->% a year: half the average of the last 30 years, <!--=rates.growth.world.recent:p2-->2.16<!--/-->%, and half the average since 1870, <!--=rates.growth.world.usual:p2-->1.57<!--/-->%, both of the middle country. `L` is the century’s long-run draw. The noise gives `shared` the spread of the last 40 years, <!--=rates.growth.world.spread:p2-->1.53<!--/--> points, times `jumps`, as a bell curve: without 2020 and 2021 the world’s yearly growth since 1951 has hardly longer tails than one. What makes a year extreme here is an epidemic, a war, lost trade, a disaster or AI, each drawn on its own. Regions share a further shock. Below −<!--=code.slump.0:%-->1.2%<!--/--> the year is recorded as a world slump.
 `jumps` is <!--=tuned.jumps:2-->0.82<!--/-->. It makes the income of the world jump from year to year as much as in the 40 years before the start: by <!--=jumps.record-->1.65<!--/--> points. The futures have <!--=dated.checks.jumps:2-->1.71<!--/-->. <!--=years.sentence-->Where AI adds nothing unusual the best year of a century is +5.6% in the middle (+3.9% to +7.8%) and the worst −5.1% (−14.5% to −1.8%). The record since 1961 has +5.7% in 2021 and −3.8% in 2020. 48% of these futures hold a better year, and 66% a worse one. Among all futures the best year is +6.4% in the middle.<!--/--> Six earlier years were worse: in 1914, 1930 to 1932, 1945 and 1946 the 36 countries with yearly numbers together lost 5.5% to 7.1% in each, weighed by their people of 1950 ([Maddison Project](https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023)).
 
-**Two ceilings**, one for a country and one for the world. No country rises above <!--=code.lid-->2.3<!--/--> times the middle income of the 25 richest, but to get back what a catastrophe took from it: only sellers of oil and gas ever have, and of the others Luxembourg came closest, in 2001. And the world never needs over <!--=code.saved:%-->4%<!--/--> less energy a year for the same output. That is the pace governments promised in 2023 for 2030; the best year on record, 1980, had 3%. The energy it asks for grows by <!--=code.energy.0:%-->6%<!--/--> a year at most (section 11), so its output grows by the two together, <!--=code.output:p-->10<!--/--> log points or 10.5% a year: what would pass that is not made. With three years of output in capital, of which 5% wears out each year, that takes 45% of output invested, as much as China at its most. <!--=ceilings.sentence-->The limit on saving holds in some year of 30% of futures and that on demand in 7%. In 82% a country that began well below the first ceiling reaches it. The world’s output grows as fast as it may in some year of 7% of futures. The richest country of 2100 has $0.73 million a person in the middle, and $17 million in the most extreme of 946 futures.<!--/--> <!--=rich.sentence-->A country passes $1 million a person by 2100 in 36% of futures. Singapore starts at $140,000, and 2.6% a year for 75 years is enough. In one future of a hundred the average person of the world ends above $566,000.<!--/--> These incomes add up yearly growth, and are no account of what people would buy. The highest come where AI explodes in a century whose long-run draw is high as well. A bound at the fastest 50 years that any country has had, 7.6% a year in China, would change few of them: in 400 futures, nine in ten of the countries above $1 million grew slower than that from 2050 to 2100.
+**Two ceilings**, one for a country and one for the world. No country rises above <!--=code.lid-->2.3<!--/--> times the middle income of the 25 richest, but to get back what a catastrophe took from it: only sellers of oil and gas ever have, and of the others Luxembourg came closest, in 2001. And the world never needs over <!--=code.saved:%-->4%<!--/--> less energy a year for the same output. That is the pace governments promised in 2023 for 2030; the best year on record, 1980, had 3%. The energy it asks for grows by <!--=code.energy.0:%-->6%<!--/--> a year at most (section 11), so its output grows by the two together, <!--=code.output:p-->10<!--/--> log points or 10.5% a year: what would pass that is not made. With three years of output in capital, of which 5% wears out each year, that takes 45% of output invested, as much as China at its most. <!--=ceilings.sentence-->Where the year of AI is drawn, the limit on saving holds in some year of 30% of futures and that on demand in 7%. In 82% a country that began well below the first ceiling reaches it. The world’s output grows as fast as it may in some year of 7% of these futures. Their richest country of 2100 has $0.73 million a person in the middle, and $17 million in the most extreme of 946 futures.<!--/--> <!--=rich.sentence-->In the futures of the site a country passes $1 million a person by 2100 in 55% of cases. Singapore starts at $140,000, and 2.6% a year for 75 years is enough. In one future of a hundred the average person of the world ends above $917,000.<!--/--> These incomes add up yearly growth, and are no account of what people would buy. The highest come where AI explodes in a century whose long-run draw is high as well. A bound at the fastest 50 years that any country has had, 7.6% a year in China, would change few of them: in 400 futures, nine in ten of the countries above $1 million grew slower than that from 2050 to 2100.
 
 **How much of a pace lasts.** Fast growth returns towards its long average ([Pritchett and Summers 2014](https://www.nber.org/papers/w20573)). How far was settled on old years alone (`long_run.py`): for 31 countries the Maddison Project has nearly every year from 1870 to 1979. Three rules forecast their next decades. No year after 1979 is read. The typical miss, in points of growth a year:
 
@@ -191,22 +191,23 @@ Half and half misses least in all four, and every start takes it. Before 1950 th
 On average the five have <!--=sources.first-->1.95<!--/-->% a year to 2050 and <!--=sources.second-->1.61<!--/-->% after, <!--=sources.whole-->1.73<!--/-->% over the 75 years. Some of them are kin: Rennert and others build on the method of Müller, Stock and Watson, and SSP2 and the OECD’s baseline are both scenarios without chances. With each of these pairs counted once the average is <!--=sources.paired-->1.76<!--/-->%.
 
 - **AI that explodes comes on top**, and so does AI by the end of 2027. None of the five foresees it. The economists named AI among what could most lift growth, so what AI adds where it stalls, is steady or is fast lies inside their figure, and is not added to it.
-- **Beside the record.** <!--=level.best-->The world’s best 25 years on record had 2.20% a year, from 1994 to 2019. The middle of all futures has 1.92% to 2050, and that of the futures where AI does not explode 1.67%.<!--/-->
-- **To 2031 the Monetary Fund’s forecasts set the pace** (section 11). What the source adds comes in evenly over the <!--=code.slide.1-->10<!--/--> years after <!--=code.slide.0:y-->2031<!--/-->, the same for every country, the ten for which the Fund forecasts nothing among them. It goes to its later level over the <!--=code.slide.3-->30<!--/--> years to <!--=code.slide.2:y-->2070<!--/--> (judged). <!--=pace.soon-->The middle of all futures has 1.9% in 2030, 2.0% in 2031, 1.5% in 2032, 1.6% in 2033, 2.0% in 2035 and 2.5% in 2040.<!--/-->
+- **Beside the record.** <!--=level.best-->The world’s best 25 years on record had 2.20% a year, from 1994 to 2019. The middle of the futures of the site has 3.38% to 2050. Where the year of AI is drawn and AI does not explode it is 1.67%.<!--/-->
+- **To 2031 the Monetary Fund’s forecasts set the pace** (section 11). What the source adds comes in evenly over the <!--=code.slide.1-->10<!--/--> years after <!--=code.slide.0:y-->2031<!--/-->, the same for every country, the ten for which the Fund forecasts nothing among them. It goes to its later level over the <!--=code.slide.3-->30<!--/--> years to <!--=code.slide.2:y-->2070<!--/--> (judged). <!--=pace.soon-->Where the year of AI is drawn the middle future has 1.9% in 2030, 2.0% in 2031, 1.5% in 2032, 1.6% in 2033, 2.0% in 2035 and 2.5% in 2040.<!--/-->
 - **What is added** is <!--=lean.moved-->+0.43 points a year from 2032 to 2040, +0.73 from 2041 to 2050, +0.50 and +0.26 in the next two decades and +0.15 from 2071 on, on average over the sources<!--/-->. `tune.ts --growth` finds it, on futures of each source. Section 15 gives the level with nothing added.
-- **The spread.** `L` sets the centuries apart by about as much as the economists disagree. Its factor <!--=code.longRun.0-->0.92<!--/--> is judged, because yearly shocks and AI already give a part of the published spread. <!--=poorer.sentence-->In 6.1% of the futures that reach 2100 the average person is poorer then than today. Those that a machine, a war or an epidemic stops are left out: 9,471 of 10,000 remain.<!--/-->
+- **The spread.** `L` sets the centuries apart by about as much as the economists disagree. Its factor <!--=code.longRun.0-->0.92<!--/--> is judged, because yearly shocks and AI already give a part of the published spread. <!--=poorer.sentence-->In 2.4% of the futures that reach 2100 the average person is poorer then than today. Those that a machine, a war or an epidemic stops are left out: 9,241 of 10,000 remain.<!--/-->
 
 <!--=table.growth-->
 
 | Growth of income per person from 2026 to 2100 | Share of futures | Futures that reach 2100 | Middle, % a year | 80% range | Poorer in 2100 than today |
 |---|---|---|---|---|---|
+| **The site: AGI by the end of 2027** | 100% | 9,241 | 2.19 | 0.8–3.7 | 2.4% |
+| **The year of AI drawn** | 100% | 9,471 | 1.68 | 0.3–3.1 | 6.1% |
 | AI stalls | 14% | 1,371 | 1.21 | −0.1–2.4 | 10.7% |
 | AI is steady | 27% | 2,587 | 1.38 | 0.1–2.6 | 8.8% |
 | AI is fast | 35% | 3,329 | 1.68 | 0.4–2.9 | 5.1% |
 | AI explodes | 24% | 2,184 | 2.39 | 1.0–3.8 | 1.4% |
-| **AI stalls or is steady** | 41% | 3,958 | 1.32 | 0.0–2.5 | 9.5% |
-| **AI does not explode** | 76% | 7,287 | 1.47 | 0.2–2.7 | 7.5% |
-| All futures | 100% | 9,471 | 1.68 | 0.3–3.1 | 6.1% |
+| AI stalls or is steady | 41% | 3,958 | 1.32 | 0.0–2.5 | 9.5% |
+| AI does not explode | 76% | 7,287 | 1.47 | 0.2–2.7 | 7.5% |
 | The published sources, on average, and the lowest and the highest |  |  | 1.73 | 1.37–2.04 |  |
 
 <!--/-->
@@ -242,12 +243,12 @@ Each of the <!--=count.hazards-->40<!--/--> hazards has a yearly chance and thre
 
 - The floods of over 100,000 dead before 1965 were all in China, three of them in the famine years 1959 to 1961.
 - Income sets how often a disaster comes and not how many it kills: on the list the logarithm of the dead moves with that of income by <!--=disasters.income-->−0.12 with a standard error of 0.11<!--/-->.
-- Where a named danger stands in a country, its chance is taken off this one. No output is lost: on the record the countries struck grew as fast as before. Droughts, heat and eruptions are not in it. A future holds <!--=middle.often.hazards:0-->52<!--/--> disasters, with a name or without.
+- Where a named danger stands in a country, its chance is taken off this one. No output is lost: on the record the countries struck grew as fast as before. Droughts, heat and eruptions are not in it. A future holds <!--=middle.often.hazards:0-->50<!--/--> disasters, with a name or without.
 
 **Natural epidemics** come in three sizes: as large as COVID-19, <!--=hazard.pandemic-covid-size.yearly:%2-->0.66%<!--/--> a year; as large as 1918, <!--=hazard.pandemic-1918-size.yearly:%3-->0.097%<!--/-->; ten times larger, <!--=hazard.pandemic-ten-times-1918.yearly:%3-->0.017%<!--/-->. All three rise in a line from 2026 to 2050, to <!--=published.pandemic-risk-growth.low-->1<!--/--> to <!--=published.pandemic-risk-growth.high-->3<!--/--> times these chances (`pandemic-risk-growth`), as people and animals meet more, and stay there. The high is what a threefold rise in new pathogens would do ([Marani and others 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10041107/)), the middle is judged.
 **Made epidemics**: the yearly chance rises from the voice’s value for now to its value for later in <!--=made.year-->2060<!--/-->, and a little beyond (section 10). Deaths are <!--=made.law-->`10 million · u^(−1/0.6)`<!--/-->, <!--=code.made.2:%-->60%<!--/--> of all people at most (judged).
 
-**What they take.** The risk of dying rises by <!--=code.dip.0-->0.32<!--/--> times the share of people killed, set on COVID-19: 5 and 10 million more deaths than usual in 2020 and 2021 took 0.9 and 2.2 years of life expectancy (United Nations). The dead of fighting inside a country count <!--=code.dip.1-->0.78<!--/--> times, fitted on the wars since 1989, because fighting kills far more people than it counts. The world’s life expectancy falls by more than half a year in <!--=middle.checks.falls:%1-->1.7%<!--/--> of simulated years. <!--=falls.record-->The record since 1961 has two such years, 2020 and 2021.<!--/-->
+**What they take.** The risk of dying rises by <!--=code.dip.0-->0.32<!--/--> times the share of people killed, set on COVID-19: 5 and 10 million more deaths than usual in 2020 and 2021 took 0.9 and 2.2 years of life expectancy (United Nations). The dead of fighting inside a country count <!--=code.dip.1-->0.78<!--/--> times, fitted on the wars since 1989, because fighting kills far more people than it counts. The world’s life expectancy falls by more than half a year in <!--=middle.checks.falls:%1-->1.8%<!--/--> of simulated years. <!--=falls.record-->The record since 1961 has two such years, 2020 and 2021.<!--/-->
 An epidemic’s dead fall more on countries with high child deaths. World growth loses <!--=code.plagueCost.0:p-->1.5<!--/--> points, plus <!--=code.plagueCost.1-->6<!--/--> times the share of people killed, <!--=code.plagueCost.2:p-->12<!--/--> points at most (judged). <!--=code.plagueCost.7:%-->70%<!--/--> of it comes back, by <!--=code.plagueBack:p-->3.5<!--/--> points a year at most: output per person fell 6.0 points below its trend in 2020, and 4.2 of them had returned by 2024. No year since 1951 beat the average by more than 2021 did, by 3.5.
 
 **Famine** (after the fighting, block 7b) follows the 23 famines of 100,000 deaths or more that began from 1968 to 2023 (World Peace Foundation, [data](https://ourworldindata.org/famines), `famines.json`). The yearly chance that one begins is a logistic of
@@ -263,7 +264,7 @@ fitted by `fit.py` for each start.
 - Above <!--=code.famineRich.0:$-->$8,600<!--/--> a person, the richest income on record where one began (Nigeria in 2016), the chance falls with the eighth power of income (judged): the record holds none above it in 5,400 country-years. Under <!--=code.famineRich.1-->5,000,000<!--/--> people it falls with their square: no state so small has had one, but for East Timor under occupation.
 - Dear grain adds up to <!--=published.famine-per-dear-grain.high-->2<!--/--> for a doubled price (`famine-per-dear-grain`). The record cannot tell this from none: every great famine since 2010 came with fighting, six of the seven with a war.
 - The dead are drawn from the same list, <!--=code.famineSize.0-->100,000<!--/--> at least and <!--=code.famineSize.2:%-->12%<!--/--> of the people at most, over one to <!--=code.famineYears.0-->6<!--/--> years. In a country of a few million the least is <!--=code.famineSize.1:%-->2%<!--/--> of the people. The living lose <!--=code.famineRich.2-->0.49<!--/--> of the share killed in a year from that year’s growth, an effect that the panel shows only weakly (standard error 0.46).
-- Fitted before 2000 the rule <!--=famine.pairs-->expects 5.1 famines from 2000 to 2023, where 9 came, and gives a country in the year its famine begins a higher chance than another in 97 pairs of 100<!--/--> ([fit.md](fit.md)). Named as a list from the past starts it is hardly better than the poorest first: <!--=past.hungry-->Over the seven starts it named 67 countries, as many as saw a famine, and 21 of them did. Of as many countries taken from the poorest up, 18 did.<!--/--> <!--=famine.futures-->The futures hold 30 famines on average from 2027 to 2100.<!--/-->
+- Fitted before 2000 the rule <!--=famine.pairs-->expects 5.1 famines from 2000 to 2023, where 9 came, and gives a country in the year its famine begins a higher chance than another in 97 pairs of 100<!--/--> ([fit.md](fit.md)). Named as a list from the past starts it is hardly better than the poorest first: <!--=past.hungry-->Over the seven starts it named 67 countries, as many as saw a famine, and 21 of them did. Of as many countries taken from the poorest up, 18 did.<!--/--> <!--=famine.futures-->The futures hold 28 famines on average from 2027 to 2100.<!--/-->
 
 ### What kills slowly, and what stops coming
 
@@ -316,9 +317,9 @@ Rich countries fight less than poor ones. Whether a country also fights less as 
 
 | What income does to a country that grows rich | Slope | Countries in conflict in 2050 | In 2100 |
 |---|---|---|---|
-| No effect: a country that grows rich fights as before | 0.00 | 34 (20–52) | 35 (14–77) |
-| As within countries over time | −0.26 | 32 (19–48) | 26 (7–68) |
-| As used: drawn for each century | −0.40 | 31 (20–49) | 22 (6–70) |
+| No effect: a country that grows rich fights as before | 0.00 | 36 (21–56) | 40 (14–84) |
+| As within countries over time | −0.26 | 34 (20–52) | 29 (9–70) |
+| As used: drawn for each century | −0.40 | 33 (19–51) | 25 (7–70) |
 
 <!--/-->
 
@@ -344,13 +345,13 @@ with the middle factor held between <!--=code.heat.2-->0.6<!--/--> and <!--=code
 - No country has a chance over <!--=code.most.0-->0.5<!--/--> a year (judged: since 1990 a conflict came in 12 of the 26 country-years to which the fit gives more than that). The mean `shock` of all countries comes off first.
 - Totals are put back in the same way for conflicts that grow into wars, for conflicts that are wars at once (<!--=rates.rates.onsetWar.yes-->35<!--/--> of <!--=rates.rates.onsetWar.rows-->273<!--/--> in the record), for coups, for losses and gains of democracy and for fights between states. The factors are judged; the tilts are read by Claude. Only the tilt on growth is not put back: it moves the growth of the world by <!--=tilt.world-->0.01<!--/--> points a year.
 - The tilts go with the past: a correlation of <!--=tilt.past-->0.6<!--/--> with the years of conflict since 1960. So part of a country’s history counts twice.
-- **What a file takes away.** Fighting that the record counts elsewhere takes its share of the quarrels with it (`share · arms · level`, below), in twelve countries. Ukraine keeps a seventh of its chance, because most of its quarrel is the war with Russia, and sees a new conflict inside by 2050 in <!--=soon.UKR-->2%<!--/--> of futures. A country whose file names no armed group keeps <!--=code.stake.0-->0.7<!--/--> of it (judged): since 1995 the countries that had never fought and stood above 2% a year began 9 conflicts, where the fit expected 12.7.
+- **What a file takes away.** Fighting that the record counts elsewhere takes its share of the quarrels with it (`share · arms · level`, below), in twelve countries. Ukraine keeps a seventh of its chance, because most of its quarrel is the war with Russia, and sees a new conflict inside by 2050 in <!--=soon.UKR-->3%<!--/--> of futures. A country whose file names no armed group keeps <!--=code.stake.0-->0.7<!--/--> of it (judged): since 1995 the countries that had never fought and stood above 2% a year began 9 conflicts, where the fit expected 12.7.
 
 **Which divide breaks.** The record counts a conflict only when an organised armed group fights a state. So the divide is drawn by
 
     share · arms · level · exp(a · (heat − rung))
 
-`share` is the file’s. `arms` is <!--=code.arms.0-->1<!--/--> with an armed group on a side, <!--=code.arms.1-->0.12<!--/--> with only a criminal group or an army, <!--=code.arms.2-->0.03<!--/--> with neither. `level` rises with the rung from <!--=code.level.0-->0.1<!--/--> to <!--=code.level.5-->3<!--/-->. `a` is <!--=code.level.6-->0.9<!--/-->. All are judged. In the futures <!--=middle.checks.arms.armed:%0-->71%<!--/--> of new conflicts start where a file names an armed group, <!--=middle.checks.arms.some:%0-->19%<!--/--> where it names a criminal group or an army, <!--=middle.checks.arms.none:%0-->10%<!--/--> where it names neither: there, a side has armed itself. How ready a divide is to be a war at once rises with its rung (section 16).
+`share` is the file’s. `arms` is <!--=code.arms.0-->1<!--/--> with an armed group on a side, <!--=code.arms.1-->0.12<!--/--> with only a criminal group or an army, <!--=code.arms.2-->0.03<!--/--> with neither. `level` rises with the rung from <!--=code.level.0-->0.1<!--/--> to <!--=code.level.5-->3<!--/-->. `a` is <!--=code.level.6-->0.9<!--/-->. All are judged. In the futures <!--=middle.checks.arms.armed:%0-->69%<!--/--> of new conflicts start where a file names an armed group, <!--=middle.checks.arms.some:%0-->20%<!--/--> where it names a criminal group or an army, <!--=middle.checks.arms.none:%0-->11%<!--/--> where it names neither: there, a side has armed itself. How ready a divide is to be a war at once rises with its rung (section 16).
 Only those with arms, or whoever governs, are a side of a fight; else an armed group that no file names fights for it. A quarrel in which the country’s army faces only another state’s force starts no conflict inside the country: that is a war between states (section 7).
 UCDP files the fighting with Palestinian groups and with Hezbollah under Israel. Here the first counts in Palestine from 1994 and the second in Lebanon, where most of it was fought.
 UCDP also files under one state some fights between its army and a neighbour’s. Three count between the two states here, and no longer inside: Armenia in Azerbaijan from 1991 to 2023, Russia in Georgia in 2008 and Russia in Ukraine from 2014. In <!--=armies.inside-->14<!--/--> more, such as Bosnia, Angola and Congo, the rebels fought on without the other army, and they stay inside. `between.json` gives the source of each case.
@@ -361,17 +362,17 @@ UCDP also files under one state some fights between its army and a neighbour’s
 
 | Year of peace | A new conflict followed, since 1990 | Since 2010 | In the futures, 2027 to 2049 |
 |---|---|---|---|
-| First | 44 of 159 (28%) | 19 of 51 (37%) | 32% |
+| First | 44 of 159 (28%) | 19 of 51 (37%) | 33% |
 | Second | 13 of 114 (11%) | 5 of 35 (14%) | 23% |
 | Third | 13 of 102 (13%) | 4 of 28 (14%) | 16% |
 | Fourth and fifth | 11 of 170 (6%) | 5 of 49 (10%) | 11% |
-| Sixth to tenth | 18 of 348 (5.2%) | 7 of 104 (6.7%) | 5.2% |
-| Later | 24 of 1,419 (1.7%) | 12 of 788 (1.5%) | 1.1% |
+| Sixth to tenth | 18 of 348 (5.2%) | 7 of 104 (6.7%) | 5.5% |
+| Later | 24 of 1,419 (1.7%) | 12 of 788 (1.5%) | 1.2% |
 | No conflict on record before | 24 of 2,648 (0.9%) | 5 of 1,098 (0.5%) | 0.3% |
 
 <!--/-->
 
-The second year is above both records, and inside the 95% interval of the later one (7 to 30%). <!--=peace.three-->56%<!--/--> of the peaces of the futures break within three years, against 46% since 1990 and 58% since 2010. In the 25 years from 2027, <!--=peace.first-->5.3<!--/--> countries see the first conflict of their record. The last such windows of 25 years held 14 and 10, and fewer countries are left that never had one: <!--=pairs.never-->74<!--/-->.
+The second year is above both records, and inside the 95% interval of the later one (7 to 30%). <!--=peace.three-->57%<!--/--> of the peaces of the futures break within three years, against 46% since 1990 and 58% since 2010. In the 25 years from 2027, <!--=peace.first-->5.9<!--/--> countries see the first conflict of their record. The last such windows of 25 years held 14 and 10, and fewer countries are left that never had one: <!--=pairs.never-->74<!--/-->.
 
 **How the last conflict ended** moves the chance for <!--=code.returns.0-->10<!--/--> years. Each factor is what happened over what the fitted chances expected, in every year known at the start, with five imagined cases on both sides so that a small record says little (`comebacks` in `pairs.py`). What all endings together saw above the fit is taken off first:
 
@@ -387,7 +388,7 @@ The second year is above both records, and inside the 95% interval of the later 
 
 <!--/-->
 
-Self-rule for a region counts as a victory of the rebels. In the futures <!--=returns.engine-->72%, 67%, 65%, 63% and 94%<!--/--> of countries at peace again see another conflict within ten years, in the order of the table. A conflict of 2025 with under 25 dead in 2026, which the file has cooling with its armed side at rung 1 or less, counts as settled with an agreement (judged). It is Turkey with the PKK, which laid down its arms: a new conflict there by 2050 comes in <!--=soon.TUR-->57%<!--/--> of futures.
+Self-rule for a region counts as a victory of the rebels. In the futures <!--=returns.engine-->75%, 70%, 68%, 66% and 95%<!--/--> of countries at peace again see another conflict within ten years, in the order of the table. A conflict of 2025 with under 25 dead in 2026, which the file has cooling with its armed side at rung 1 or less, counts as settled with an agreement (judged). It is Turkey with the PKK, which laid down its arms: a new conflict there by 2050 comes in <!--=soon.TUR-->59%<!--/--> of futures.
 
 **Whether a small conflict becomes a war** depends most on how many it killed the year before. Since 1989 a war followed 2% of the years with under 50 dead and 33% of those above 700. So the fit has the logarithm of last year’s deaths, and how long the fighting has lasted, because old small conflicts grow less often. On unseen years both help from every start tried: fitted to 2012 the AUC rises from 0.69 to 0.80.
 
@@ -412,7 +413,7 @@ Self-rule for a region counts as a victory of the rebels. In the futures <!--=re
 
 <!--/-->
 
-- **One ending closes all fronts.** The main front ends as drawn, and any other falls quiet with nothing settled: its heat stays at <!--=code.heats.2-->2.6<!--/-->. What an ending does to the heat of a divide is judged. <!--=ends.futures-->In the futures 46% of conflicts end by fading, 19% with a ceasefire, 15% with an agreement, 12% with a victory of the government, 5% with one of the rebels and 3% with self-rule for a region.<!--/-->
+- **One ending closes all fronts.** The main front ends as drawn, and any other falls quiet with nothing settled: its heat stays at <!--=code.heats.2-->2.6<!--/-->. What an ending does to the heat of a divide is judged. <!--=ends.futures-->In the futures 46% of conflicts end by fading, 20% with a ceasefire, 15% with an agreement, 12% with a victory of the government, 4% with one of the rebels and 2% with self-rule for a region.<!--/-->
 - **From a past start no file names the sides.** What a fight is for is drawn at the moment it ends: a region as often as in the endings of the 35 years before the start, <!--=pairs.ends.1980.region:%0-->30%<!--/--> of them in 1980 and <!--=pairs.ends.2000.region:%0-->36%<!--/--> in 2000. The rebels win by the same formula, with a strength drawn from the record. The record is the takeovers of UCDP and `endings.json` after the start, up to 2024:
 
 <!--=table.takeovers-->
@@ -438,15 +439,15 @@ Self-rule for a region counts as a victory of the rebels. In the futures <!--=re
 | Country | Who takes the capital | By 2050 | By 2100 |
 |---|---|---|---|
 | South Sudan | SPLM/SPLA in Opposition, Political Bureau wing | 33% | 59% |
-| Afghanistan | Afghanistan Freedom Front | 36% | 57% |
-| Yemen | Ansar Allah (the Houthi movement) and its Supreme Political Council | 33% | 53% |
+| Afghanistan | Afghanistan Freedom Front | 36% | 56% |
+| Yemen | Ansar Allah (the Houthi movement) and its Supreme Political Council | 32% | 52% |
 | Burkina Faso | Group for the Support of Islam and Muslims | 30% | 51% |
 | Niger | Islamic State – Sahel Province (ISSP) | 24% | 50% |
 | Somalia | Harakat al-Shabaab al-Mujahideen | 26% | 48% |
-| Sudan | Rapid Support Forces | 21% | 42% |
+| Sudan | Rapid Support Forces | 21% | 41% |
 | Mali | Jama’at Nusrat al-Islam wal-Muslimin | 18% | 40% |
-| Burundi | RED-Tabara | 14% | 38% |
-| DR Congo | Front for the Refoundation of the Nation | 18% | 38% |
+| Burundi | RED-Tabara | 14% | 37% |
+| DR Congo | Front for the Refoundation of the Nation | 18% | 37% |
 
 <!--/-->
 
@@ -476,7 +477,7 @@ The names are less sure than the total: after 2050 a name stands for whoever fig
 <!--/-->
 
 Whether the chances should be corrected by what earlier starts got wrong is tested in section 13. Only the forecasts for 2027 to 2029 will test the slope of the rate, which was chosen with all seven starts in view ([next-test.md](next-test.md)).
-**The order of single countries deserves little trust.** A new conflict by 2050 comes to <!--=soon.level-->Tanzania in 74% of futures, Ivory Coast in 71%, Zimbabwe in 43%, Zambia in 55% and Malawi in 51%, and to Libya in 44% and Venezuela in 47%<!--/-->. Libya has two governments and fought until 2020; Zambia and Malawi never had a conflict that UCDP counts. One year ahead the level of the fit is right: countries that had never fought and stood above 2% a year began 28 conflicts from 1980 to 2024, where 29.5 were expected.
+**The order of single countries deserves little trust.** A new conflict by 2050 comes to <!--=soon.level-->Tanzania in 74% of futures, Ivory Coast in 72%, Zimbabwe in 44%, Zambia in 55% and Malawi in 52%, and to Libya in 47% and Venezuela in 48%<!--/-->. Libya has two governments and fought until 2020; Zambia and Malawi never had a conflict that UCDP counts. One year ahead the level of the fit is right: countries that had never fought and stood above 2% a year began 28 conflicts from 1980 to 2024, where 29.5 were expected.
 Nor does a recent conflict count for too little. Over the seven past starts it came within ten years to 69 countries at peace that had seen one in the ten years before, where the engine expected 72, and to 119 of the others, where it expected 133. Tanzania stands above Libya because it has ten times the people, more of them young, a neighbour at war and a conflict of its own in 2020. Without the number of people the fit does worse on unseen years.
 
 ## 7. Fighting between states (block 7)
@@ -500,11 +501,11 @@ Nor does a recent conflict count for too little. Over the seven past starts it c
 Every way of counting that was tried is in [pairs.md](pairs.md) with its score. The AUC on unseen years is <!--=pairs.auc-->0.98, 0.98 and 0.98<!--/-->: mostly the map.
 
 **Whom the five fight far from home.** The record holds <!--=far.table-->14 such fights since 1951, every one against a state with a democracy score under 0.2<!--/-->, where 45% of the other states of those years stood under that. Ten of the fourteen had a conflict or a coup inside in that year or the five before, against 30% of the others. Hungary in 1956 and Afghanistan in 1979 are not among them: the Soviet Union bordered both.
-So a state far away shows a reason where it had a coup, a conflict, an uprising or a fight of its own in the last <!--=code.distant.0-->5<!--/--> years, or where a file names a quarrel with that power. From 2025 nobody fights a distant state without one, as on the record. A past start has no files, so there such states keep what the record of its day gave them, <!--=far.quiet-->33% from 1980 and 18% from 2010<!--/-->. <!--=afar.sentence-->In the futures the five begin or meet 6.5 fights far from home by 2100.<!--/-->
+So a state far away shows a reason where it had a coup, a conflict, an uprising or a fight of its own in the last <!--=code.distant.0-->5<!--/--> years, or where a file names a quarrel with that power. From 2025 nobody fights a distant state without one, as on the record. A past start has no files, so there such states keep what the record of its day gave them, <!--=far.quiet-->33% from 1980 and 18% from 2010<!--/-->. <!--=afar.sentence-->In the futures the five begin or meet 7.1 fights far from home by 2100.<!--/-->
 
-**Every fight carries its reason** (`reason` of the event): a fight taken up again, a quarrel that a file or a claim names, an ally defended, a false alarm, a crisis, a civil war, an uprising or a coup in the state that is struck, or a war of its own. Two neighbours with none of these have only their border. <!--=reasons.sentence-->In the futures 57% take up an earlier fight, 31% rest on a named quarrel, 8% on what happened inside a state, and 3% on a border alone.<!--/-->
+**Every fight carries its reason** (`reason` of the event): a fight taken up again, a quarrel that a file or a claim names, an ally defended, a false alarm, a crisis, a civil war, an uprising or a coup in the state that is struck, or a war of its own. Two neighbours with none of these have only their border. <!--=reasons.sentence-->In the futures 57% take up an earlier fight, 31% rest on a named quarrel, 9% on what happened inside a state, and 3% on a border alone.<!--/-->
 
-**The level** is set to the last 25 years. `tune.ts` moves it until the runs hold as many new fights a year from 2027 to 2036 as the record from 2001 to 2025, <!--=fights.yearly-->0.92<!--/-->. The last ten years held <!--=fights.lately-->1.1<!--/--> a year. <!--=fights.filed-->UCDP itself files 17 of the 23 between two states. The other 6 it files inside Azerbaijan, Georgia and Ukraine, and moving them here raises the level by 35%: without it the futures would hold 0.68 new fights a year, and 0.24 more would stay inside countries.<!--/--> Neighbours and distant pairs each have a level of their own. Runs with other seeds hold <!--=fights.reached-->0.708 against 0.720<!--/--> a year for neighbours, <!--=fights.far-->0.197 against 0.200<!--/--> for distant pairs. <!--=far.sentence-->On the record 5 of the 23 fights begun since 2001 were between distant states, and 8 of the 71 since 1961. In the futures it is 20% of those of the next 25 years.<!--/--> <!--=far.american-->The United States began or met 1.9 new fights in the 25 years from 2027, on average. From 2001 to 2025 it was 3.<!--/-->
+**The level** is set to the last 25 years. `tune.ts` moves it until the runs hold as many new fights a year from 2027 to 2036 as the record from 2001 to 2025, <!--=fights.yearly-->0.92<!--/-->. The last ten years held <!--=fights.lately-->1.1<!--/--> a year. <!--=fights.filed-->UCDP itself files 17 of the 23 between two states. The other 6 it files inside Azerbaijan, Georgia and Ukraine, and moving them here raises the level by 35%: without it the futures would hold 0.68 new fights a year, and 0.24 more would stay inside countries.<!--/--> Neighbours and distant pairs each have a level of their own. Runs with other seeds hold <!--=fights.reached-->0.708 against 0.720<!--/--> a year for neighbours, <!--=fights.far-->0.197 against 0.200<!--/--> for distant pairs. <!--=far.sentence-->On the record 5 of the 23 fights begun since 2001 were between distant states, and 8 of the 71 since 1961. In the futures it is 20% of those of the next 25 years.<!--/--> <!--=far.american-->The United States began or met 2.0 new fights in the 25 years from 2027, on average. From 2001 to 2025 it was 3.<!--/-->
 
 **Which distant states can fight.** Besides the five, two distant rivals can reach each other where a country file puts them at rung <!--=code.reaches.0-->3<!--/--> or more, or at rung 1 or 2 and rising. That adds <!--=reaches.count-->40<!--/--> pairs. Where both files put them at rung 4 or more they count as neighbours: Iran with Israel and with the United States. At rung 3 and rising in both they are halfway there. Two distant states that have just fought count as neighbours too, less and less as the fight recedes (both judged; the record holds one new fight in 538 such pair-years, and the rule expects 1.1).
 
@@ -525,7 +526,7 @@ The first two rows are the shares of the last 25 years before the start, drawn t
 
 - The files’ word counts half as much every <!--=code.fades.1-->25<!--/--> years. The world’s totals are put back.
 - The level and the files’ word move a pair less where its own record already speaks: by <!--=code.fades.2:%-->85%<!--/--> less where the record is 1 or more (judged). Where both files put a pair at rung 4 or more and it fought in 2026, their word counts in full until the two begin a new fight.
-- **The chance for Korea is probably too low.** UCDP counts no fight between the two states since 1953 that killed 25 in a year, though [299 South Korean, 81 American and 397 North Korean soldiers were killed from 1966 to 1969](https://en.wikipedia.org/wiki/Korean_DMZ_Conflict) and [46 South Korean sailors in 2010](https://en.wikipedia.org/wiki/ROKS_Cheonan_sinking). The fit follows UCDP. With those two its chance of a new fight by 2050 would be about one in two, and not <!--=odd.korea-->9%<!--/-->.
+- **The chance for Korea is probably too low.** UCDP counts no fight between the two states since 1953 that killed 25 in a year, though [299 South Korean, 81 American and 397 North Korean soldiers were killed from 1966 to 1969](https://en.wikipedia.org/wiki/Korean_DMZ_Conflict) and [46 South Korean sailors in 2010](https://en.wikipedia.org/wiki/ROKS_Cheonan_sinking). The fit follows UCDP. With those two its chance of a new fight by 2050 would be about one in two, and not <!--=odd.korea-->8%<!--/-->.
 
 **The pairs that fight most.** Two states fight here when their armies do, at an ally’s side too: UCDP counts the United States beside Israel against Iran since 2020. A pair’s own rate is that of its fights since 1961, as if it had lived a second such record with <!--=own.usual-->1.7<!--/--> fights, the average of the pairs that ever fought. <!--=fighters.groups-->Two great powers have fought each other three times since 1949: in Korea in 1950, over the Taiwan Strait in 1958, and on the border of China and the Soviet Union in 1969.<!--/--> In Korea Soviet pilots fought those of NATO’s members, which is the one such fight.
 
@@ -533,18 +534,18 @@ The first two rows are the shares of the last 25 years before the start, drawn t
 
 | Two states | Fights begun since 1949 | Since 1990 | A fight in 25 years at its own rate since 1961 | A new fight by 2050 | By 2100 | A new war by 2050 | A war by 2100 | Place by 2050 · by 2100 | Raised or lowered by the files |
 |---|---|---|---|---|---|---|---|---|---|
-| India and Pakistan | 9 | 4 | 87% | 84% | 90% | 38% | 63% | 1 · 1 | × 2.86 |
+| India and Pakistan | 9 | 4 | 87% | 83% | 89% | 37% | 62% | 1 · 1 | × 2.86 |
 | Iran and Israel | 1 | 1 | 40% | 77% | 83% | 37% | 48% | 2 · 2 | × 12.81 |
-| Russia and Ukraine | 1 | 1 | 40% | 67% | 71% | 31% | 37% | 3 · 3 | × 12.81 |
-| Afghanistan and Pakistan | 1 | 1 | 40% | 59% | 67% | 34% | 43% | 4 · 5 | × 6.05 |
-| Iran and United States | 1 | 1 | 40% | 58% | 67% | 25% | 37% | 5 · 4 | × 12.81 |
-| Israel and Syria | 3 | 1 | 59% | 55% | 61% | 31% | 37% | 6 · 6 | × 6.05 |
-| Cambodia and Thailand | 3 | 2 | 59% | 43% | 49% | 19% | 24% | 7 · 7 | × 2.86 |
-| Armenia and Azerbaijan | 7 | 7 | 81% | 35% | 39% | 13% | 15% | 8 · 9 | × 0.55 |
-| Eritrea and Ethiopia | 2 | 2 | 51% | 35% | 46% | 15% | 23% | 9 · 8 | × 6.96 |
-| China and Taiwan | 3 | 0 | — | 23% | 39% | 23% | 39% | 10 · 10 | read, not fitted |
-| Russia and any member of NATO | 1 | 0 | — | 30% | 52% | 7% | 14% | — | — |
-| Any two great powers | 3 | 0 | — | 14% | 28% | 13% | 24% | — | — |
+| Russia and Ukraine | 1 | 1 | 40% | 66% | 71% | 31% | 37% | 3 · 3 | × 12.81 |
+| Afghanistan and Pakistan | 1 | 1 | 40% | 59% | 67% | 33% | 43% | 4 · 5 | × 6.05 |
+| Iran and United States | 1 | 1 | 40% | 58% | 68% | 25% | 37% | 5 · 4 | × 12.81 |
+| Israel and Syria | 3 | 1 | 59% | 55% | 61% | 31% | 38% | 6 · 6 | × 6.05 |
+| Cambodia and Thailand | 3 | 2 | 59% | 43% | 48% | 19% | 24% | 7 · 7 | × 2.86 |
+| Eritrea and Ethiopia | 2 | 2 | 51% | 35% | 46% | 15% | 23% | 8 · 8 | × 6.96 |
+| Armenia and Azerbaijan | 7 | 7 | 81% | 35% | 39% | 13% | 15% | 9 · 9 | × 0.55 |
+| China and Taiwan | 3 | 0 | — | 22% | 37% | 22% | 37% | 10 · 10 | read, not fitted |
+| Russia and any member of NATO | 1 | 0 | — | 30% | 52% | 7% | 15% | — | — |
+| Any two great powers | 3 | 0 | — | 13% | 28% | 12% | 24% | — | — |
 
 <!--/-->
 
@@ -565,7 +566,7 @@ Beijing governs the island after <!--=read.strait.alone-->52% to 71%<!--/--> of 
 
 - **What a people can bear.** Since 1948 no state lost more than 3.7% of its people in battle in a war (Iraq) or 0.76% in a year (Eritrea). Here a side loses <!--=code.sizes.6:%-->4%<!--/--> at most, and <!--=code.sizes.7:%1-->0.8%<!--/--> in a year. A war that reaches the first goes on with <!--=code.sizes.8-->1,000<!--/--> deaths a year.
 - **The largest war.** None passes <!--=code.largest.0-->1,250,000<!--/--> dead, those of Iran and Iraq, the most of the 87. Between two nuclear powers whoever loses more has the bomb (judged): <!--=largest.passed-->22%<!--/--> of the sizes drawn for two great powers lie above it, so wars of China and the United States that stay without the bomb pile up at that number. Only two great powers that do not both have the bomb can pass it.
-- **Wars with a great power on each side** were far worse: of eleven since 1823, half killed more than 150,000 (Correlates of War, [data](https://correlatesofwar.org/data-sets/cow-war/)). The size of such a war is drawn from those eleven, by the mean and the spread of their logarithm (<!--=code.sizes.2-->11.9<!--/--> and <!--=code.sizes.3-->2.75<!--/-->). <!--=greatwars.futures-->In 10,000 futures 5,116 such wars ended, half of them with more than 28,000 dead in battle.<!--/--> One that kills ten million in battle comes in <!--=middle.checks.greatWars:%1-->0.0%<!--/--> of futures.
+- **Wars with a great power on each side** were far worse: of eleven since 1823, half killed more than 150,000 (Correlates of War, [data](https://correlatesofwar.org/data-sets/cow-war/)). The size of such a war is drawn from those eleven, by the mean and the spread of their logarithm (<!--=code.sizes.2-->11.9<!--/--> and <!--=code.sizes.3-->2.75<!--/-->). <!--=greatwars.futures-->In 10,000 futures 5,127 such wars ended, half of them with more than 28,000 dead in battle.<!--/--> One that kills ten million in battle comes in <!--=middle.checks.greatWars:%1-->0.0%<!--/--> of futures.
 - **Who bears the dead.** Near home neither side is favoured: over <!--=pairs.borne.wars-->26<!--/--> wars since 1950 a side with e times the output had <!--=pairs.borne.slope-->1.03<!--/--> times the dead (Correlates of War). Each war draws its own split, one in three beyond <!--=pairs.borne.spread-->3.4<!--/--> to 1. The United States, the United Kingdom and France, fighting far from home against a state that is not a great power, had <!--=pairs.borne.far-->1.7%<!--/--> of the other side’s dead over <!--=pairs.borne.distant-->10<!--/--> wars. For the wars of 2026 the split is counted or published: Ukraine bears <!--=seen.ukraine-->27%<!--/--> of the dead ([CSIS](https://www.pravda.com.ua/eng/news/2026/01/28/8018210)), the United States <!--=seen.usa-->0.3%<!--/--> against Iran (UCDP).
 
 **How a fight ends.** One side won <!--=between.won-->12 of the 27 fights that were wars to the end, and 9 of the 50 that ended small<!--/-->. In the last 35 years that was <!--=between.lately-->4 of 6 wars and 0 of 18 small fights<!--/-->. The engine takes the share of those years, drawn towards the whole record as if by five more cases: <!--=between.shares-->57% of wars and 4% of small fights<!--/--> have a winner.
@@ -584,7 +585,7 @@ Beijing governs the island after <!--=read.strait.alone-->52% to 71%<!--/--> of 
   No government falls that has the bomb, a nuclear power behind it or another state fighting beside it. The new government is the largest bloc that did not rule. Its democracy score moves 1/<!--=code.ousts.0-->3<!--/--> of the way to the victor’s, as in the six cases among the 177. Four of those six had fighting inside within three years, so a new conflict is <!--=code.ousts.3-->10<!--/--> times as likely for <!--=code.ousts.2-->3<!--/--> years. No state brings down a government that it backs in the country’s file.
 - **When the enemy is not the government.** A rivalry in a country file can name the organisation that the other state fights (`fighter`), such as the Houthis for Saudi Arabia. The victory that would bring down a government then breaks that organisation.
 
-Land that changes hands is not modelled. <!--=outcomes.futures-->In the futures 32% of the ends told have a winner who leaves the other side its government, 8% put a new government in the loser’s capital, and 59% have no winner. Beijing governs Taiwan by 2050 in 10% of futures and by 2100 in 20%.<!--/-->
+Land that changes hands is not modelled. <!--=outcomes.futures-->In the futures 32% of the ends told have a winner who leaves the other side its government, 9% put a new government in the loser’s capital, and 59% have no winner. Beijing governs Taiwan by 2050 in 10% of futures and by 2100 in 19%.<!--/-->
 
 **Nuclear weapons keep some peace, by judgment.** Two nuclear powers clash as often as the other inputs say. A new fight between them is a war at once, and a clash becomes a war, <!--=code.bomb.0-->0.5<!--/--> times as often ([Rauchhaus 2009](https://doi.org/10.1177/0022002708330387), contested). A nuclear power’s promise to defend one side holds a clash with another nuclear power back from war in the same way. The record shows no effect of such promises.
 
@@ -594,13 +595,13 @@ Land that changes hands is not modelled. <!--=outcomes.futures-->In the futures 
 
 | Quarrel | First use by 2030 | Catastrophe by 2045 | Mean of the two | Of the world’s chance in 2026 | Futures that see its first pair use one by 2100 |
 |---|---|---|---|---|---|
-| Russia and NATO | 48% | 26% | 37% | 25% | 9.5% |
-| India and Pakistan | 19% | 19% | 19% | 13% | 7.7% |
-| Korea | 17% | 20% | 18% | 12% | 5.8% |
-| China with the United States and those it protects | 12% | 13% | 13% | 9% | 3.5% |
-| Israel and Iran | 5% | 14% | 9% | 6% | 2.5% |
+| Russia and NATO | 48% | 26% | 37% | 25% | 9.6% |
+| India and Pakistan | 19% | 19% | 19% | 13% | 7.3% |
+| Korea | 17% | 20% | 18% | 12% | 5.7% |
+| China with the United States and those it protects | 12% | 13% | 13% | 9% | 3.4% |
+| Israel and Iran | 5% | 14% | 9% | 6% | 2.4% |
 | Any other | not asked | 8% | 4% | 3% | — |
-| Russia and Ukraine, while they are at war | not asked | not asked | — | 33% | 0.7% |
+| Russia and Ukraine, while they are at war | not asked | not asked | — | 33% | 0.6% |
 
 <!--/-->
 
@@ -613,13 +614,13 @@ Land that changes hands is not modelled. <!--=outcomes.futures-->In the futures 
 |---|---|---|---|---|---|---|
 | Superforecasters of 2022 | 0.5, 1.83, 4% | 0.066% | 0.045% | 0.68 | 12% | 26% |
 | Experts of 2022 | 1, 3.4, 8% | 0.123% | 0.098% | 0.79 | 14% | 33% |
-| The engine, all futures | — | — | — | 0.74 | 14% | 31% |
+| The engine, all futures | — | — | — | 0.74 | 13% | 30% |
 
 <!--/-->
 
   The last two columns carry each panel’s chance of a use on from 2027 with its own shape. They are computed, not asked. After 2050 a year holds <!--=nuclear.after-->0.73<!--/--> of what a year before it held, the mean of the two panels.
-- **The end of the war in Ukraine is already in these answers**. So the other quarrels take up its third, by the calendar and alike in every future. They carry <!--=nuclear.bearing-->1.5 times what they carried in 2026 from 2031 to 2050, and 1.1 times from 2075 on<!--/-->, and stand for new quarrels too, which no file can name. On average over the futures the engine holds <!--=nuclear.used-->1.01 times what the voices give up to 2050, where 1 is wanted, and 0.75 after, where 0.73 is<!--/-->: <!--=nuclear.engine-->with a chance of 0.63% a year up to 2050 and 0.48% after<!--/-->.
-- **A use comes out of a fight, a crisis or an alarm.** One in five (<!--=code.alarms.0:%-->20%<!--/-->, judged) is a false alarm or a mistake. The others come out of crises. Of <!--=crises.sentence-->15 crises since 1949 between two states with the bomb 7 passed with fewer than 25 dead, which is no fight<!--/--> (`crises.ts`, after [Bell and Macdonald 2019](https://tnsr.org/2019/02/how-to-think-about-nuclear-crises/) and [Carnegie 2026](https://carnegieendowment.org/research/2026/01/a-quarter-century-of-nuclear-south-asia-nuclear-india-pakistan-crises)). So <!--=crises.unfought-->57%<!--/--> of uses come with no fight before them, between the two that name the quarrel, and such a crisis is only told as the reason of the use. In the futures it is <!--=nuclear.alarm-->53%<!--/-->. That each crisis is equally dangerous is judged; it moves what comes before a use and not how often one comes. The two that name a quarrel fight each other as often as their record and their files say.
+- **The end of the war in Ukraine is already in these answers**. So the other quarrels take up its third, by the calendar and alike in every future. They carry <!--=nuclear.bearing-->1.5 times what they carried in 2026 from 2031 to 2050, and 1.1 times from 2075 on<!--/-->, and stand for new quarrels too, which no file can name. On average over the futures the engine holds <!--=nuclear.used-->1.01 times what the voices give up to 2050, where 1 is wanted, and 0.75 after, where 0.73 is<!--/-->: <!--=nuclear.engine-->with a chance of 0.63% a year up to 2050 and 0.47% after<!--/-->.
+- **A use comes out of a fight, a crisis or an alarm.** One in five (<!--=code.alarms.0:%-->20%<!--/-->, judged) is a false alarm or a mistake. The others come out of crises. Of <!--=crises.sentence-->15 crises since 1949 between two states with the bomb 7 passed with fewer than 25 dead, which is no fight<!--/--> (`crises.ts`, after [Bell and Macdonald 2019](https://tnsr.org/2019/02/how-to-think-about-nuclear-crises/) and [Carnegie 2026](https://carnegieendowment.org/research/2026/01/a-quarter-century-of-nuclear-south-asia-nuclear-india-pakistan-crises)). So <!--=crises.unfought-->57%<!--/--> of uses come with no fight before them, between the two that name the quarrel, and such a crisis is only told as the reason of the use. In the futures it is <!--=nuclear.alarm-->52%<!--/-->. That each crisis is equally dangerous is judged; it moves what comes before a use and not how often one comes. The two that name a quarrel fight each other as often as their record and their files say.
 - **Within a quarrel** the weights of a fight are judged. No war passes <!--=code.nuclear.6:%-->50%<!--/--> a year and no clash <!--=code.nuclear.7:%-->20%<!--/-->.
 
 | The pair | Weight |
@@ -636,7 +637,7 @@ Land that changes hands is not modelled. <!--=outcomes.futures-->In the futures 
 
 **What a use does.**
 
-- **Weapons**: a few (1 to <!--=code.weapons.0-->3<!--/-->) in a war with one nuclear power. Between two, the voice says how often it is a few, a regional war (<!--=weapons.regional-->60 to 250<!--/-->) or a general one (<!--=weapons.general-->1,000 to 4,400<!--/-->). There are never more than twice the smaller stockpile, with that of the powers bound to defend a side. So only quarrels of Russia or China with the United States and its allies can reach a general war. <!--=generals.sentence-->They come in 5.5% (AI experts of 2026), 4.4% (Economists of 2026), 7.5% (Risk experts of 2022), 2.8% (Superforecasters of 2022), 5.6% (Superforecasters of 2026) and 4.8% (the readings) of the centuries that follow each voice. The two panels of 2022 gave 4% and 8%.<!--/-->
+- **Weapons**: a few (1 to <!--=code.weapons.0-->3<!--/-->) in a war with one nuclear power. Between two, the voice says how often it is a few, a regional war (<!--=weapons.regional-->60 to 250<!--/-->) or a general one (<!--=weapons.general-->1,000 to 4,400<!--/-->). There are never more than twice the smaller stockpile, with that of the powers bound to defend a side. So only quarrels of Russia or China with the United States and its allies can reach a general war. <!--=generals.sentence-->They come in 5.4% (AI experts of 2026), 4.3% (Economists of 2026), 7.3% (Risk experts of 2022), 2.9% (Superforecasters of 2022), 6.1% (Superforecasters of 2026) and 4.8% (the readings) of the centuries that follow each voice. The two panels of 2022 gave 4% and 8%.<!--/-->
 - **Killed at once**, for each weapon: <!--=published.nuclear-deaths-per-weapon.value-->330,000<!--/--> up to 250 weapons in the middle case (`nuclear-deaths-per-weapon`). Each use draws its own number, with one in ten under <!--=published.nuclear-deaths-per-weapon.low-->80,000<!--/--> and one in ten over <!--=published.nuclear-deaths-per-weapon.high-->510,000<!--/-->, the ends of the same table. It falls on a straight line to <!--=code.perWeapon.2-->80,000<!--/--> at <!--=code.perWeapon.1-->4,400<!--/--> weapons (the same source). <!--=code.perWeapon.0:%-->55%<!--/--> of both peoples at most (judged).
 - **Left without food**, of the world’s people: a line through <!--=published.nuclear-famine-small-war.value:%-->4%<!--/--> at 100 weapons, <!--=published.nuclear-famine-regional-war.value:%-->21%<!--/--> at 250, <!--=code.famine.1:%-->37%<!--/--> at <!--=code.famine.0-->500<!--/--> and <!--=published.nuclear-famine-great-power-war.value:%-->76%<!--/--> at 4,400 (`nuclear-famine-*`). None after a few weapons. The lost harvest sets how many; income sets who, the poor before the rich (judged).
 - These deaths come from [Xia and others (2022)](https://www.nature.com/articles/s43016-022-00573-0): one climate model, one crop model, no trade in food. The engine takes them all in the year of the war, the study in two. No later famine and no price of grain is charged to the cold.
@@ -651,7 +652,7 @@ Land that changes hands is not modelled. <!--=outcomes.futures-->In the futures 
 **What the living lose.** When a share `d` of a people is killed by a bomb, by the famine that follows it or by machines, output per person falls by <!--=collapse.law-->`1.1 · (1 − exp(−d / 0.07))`<!--/--> in log points: <!--=collapse.three-->32%<!--/--> for 3% dead, <!--=collapse.ten-->57%<!--/--> for 10%. That is set by eye on the Maddison Project: incomes fell by 64% in Germany from 1944 to 1946, 58% in Greece from 1939 to 1944, 49% in Rwanda from 1990 to 1994 and 21% in China from 1958 to 1962.
 Life expectancy falls by <!--=collapse.life-->5<!--/--> years for half of output and people feel less safe. <!--=regained.ten-->75%<!--/--> comes back in ten years, as in most of those countries, and far more slowly when the whole world was struck. Coups and new conflicts see that fall as the growth of the year. The influenza of 1918 killed 2% of the world and cost 6% of output ([Barro, Ursúa and Weng 2020](https://doi.org/10.3386/w26866)). So beyond <!--=code.plagueCost.4:%-->2%<!--/--> dead, an epidemic costs <!--=code.plagueCost.3-->0.25<!--/--> of what the same deaths cost by war.
 
-**The dead count.** Three of the four parts of the life score are multiplied by the share of people still alive at the end of the year; the fourth, health, holds the dead through life expectancy. That is the score of the living. Where centuries are ranked or compared, on the shelf and in section 14, everyone killed in the century counts as 0. <!--=score.dead-->Future 742 has 4.2 billion killed and 4.5 billion alive in 2100. The living stand at 77 of 100, the century at 40.<!--/-->
+**The dead count.** Three of the four parts of the life score are multiplied by the share of people still alive at the end of the year; the fourth, health, holds the dead through life expectancy. That is the score of the living. Where centuries are ranked or compared, on the shelf and in section 14, everyone killed in the century counts as 0. <!--=score.dead-->Future 503 has 4.5 billion killed and 5.1 billion alive in 2100. The living stand at 77 of 100, the century at 41.<!--/-->
 
 ## 8. Rule (block 8)
 
@@ -660,7 +661,7 @@ Life expectancy falls by <!--=collapse.life-->5<!--/--> years for half of output
 - A successful coup multiplies the democracy score by <!--=coup.after-->0.68<!--/-->: the fitted <!--=rates.democracy.afterCoup:2-->0.85<!--/-->, times a judged <!--=code.coup.0-->0.8<!--/--> for what follows in later years. The army rules, and nobody votes for 4 years, or 2 in a country above $25,000 a person, about as long as votes took to come back in low- and high-income countries ([International Monetary Fund, Working Paper 24/34](https://www.imf.org/-/media/files/publications/wp/2024/english/wpiea2024034-print-pdf.pdf)). In <!--=code.keeps.0:%-->60%<!--/--> of cases those who took power then hold four votes in five that count: since 1990 half of won coups have led to a new autocracy, and one in ten has only reshuffled the old one ([Wright and others](https://goodauthority.org/?p=67909)).
 - No country with a score over <!--=code.freeCoup.0-->0.5<!--/--> and a higher income than Spain in 1981 has faced an attempt, in 2,000 country-years. Above <!--=code.freeCoup.1:$-->$25,000<!--/--> a person the chance is therefore judged to fall with the square of income.
 - **Coups come back to the same countries.** Beside the rule stands each country’s own past: its attempts over those that the rule expected of it, both with two more. That lowers the log loss on unseen years from all seven starts, by 1.7 to 7.6, and more than any longer memory of the last attempt did. The tilts of the country files stand beside it; the two go together only in part (a correlation of <!--=coups.tilt-->0.3<!--/-->).
-- The last ten years held more coups than the fitted rule expects. The level of the first ten years is halfway, as a geometric mean, between the rule and the ten years before the start, which held <!--=coups.record-->2.1<!--/--> a year. Alone, each of the two missed by more from five past starts. <!--=coups.futures-->The futures hold 1.8 a year from 2027 to 2036 and 0.7 from 2091 to 2100.<!--/-->
+- The last ten years held more coups than the fitted rule expects. The level of the first ten years is halfway, as a geometric mean, between the rule and the ten years before the start, which held <!--=coups.record-->2.1<!--/--> a year. Alone, each of the two missed by more from five past starts. <!--=coups.futures-->The futures hold 1.8 a year from 2027 to 2036 and 0.8 from 2091 to 2100.<!--/-->
 
 **Democracy** is V-Dem’s liberal index, 0 to 1. Fitted on country-years since 1955, scored by V-Dem:
 
@@ -675,7 +676,7 @@ The part in brackets is the pull of a country towards the score that goes with i
 **To 2100.** <!--=democracy.path-->From 0.37 in 2025 the average score of all countries goes to 0.38 (0.31 to 0.45) in 2035, 0.39 (0.27 to 0.51) in 2050, 0.42 (0.26 to 0.58) in 2075 and 0.44 (0.26 to 0.63) in 2100.<!--/--> Under a third of the climb is the pull of income. Most of the rest comes from falls that count by half: a trial that gave this back to the world came closer from 2005 and 2010, and further off from the five earlier starts.
 
 **Elections** come on the date in the country file, which names who governs (`rules`). Whoever governs starts level with the largest party. The ruling party gains or loses with the last two years of growth, and loses some votes for having ruled. In a civil war <!--=code.putOff.0:%-->50%<!--/--> are put off.
-The luck of the parties and the cost of ruling are set so that power changes hands as often as on the record. Since 1990 about 38% of national elections have changed the executive, and 47% in the OECD ([Marx, Pons and Rollet 2025](https://doi.org/10.1093/restud/rdae108), read off figure 1b). Here it is <!--=middle.checks.votes.free:%0-->51%<!--/--> over a democracy score of 0.65, <!--=middle.checks.votes.mixed:%0-->47%<!--/--> from 0.45 to 0.65, <!--=middle.checks.votes.tight:%0-->20%<!--/--> from 0.25 to 0.45 and <!--=middle.checks.votes.closed:%0-->1%<!--/--> below.
+The luck of the parties and the cost of ruling are set so that power changes hands as often as on the record. Since 1990 about 38% of national elections have changed the executive, and 47% in the OECD ([Marx, Pons and Rollet 2025](https://doi.org/10.1093/restud/rdae108), read off figure 1b). Here it is <!--=middle.checks.votes.free:%0-->49%<!--/--> over a democracy score of 0.65, <!--=middle.checks.votes.mixed:%0-->45%<!--/--> from 0.45 to 0.65, <!--=middle.checks.votes.tight:%0-->19%<!--/--> from 0.25 to 0.45 and <!--=middle.checks.votes.closed:%0-->1%<!--/--> below.
 
 ## 9. The sides’ moves (block 9)
 
@@ -770,7 +771,8 @@ How their answers became these numbers, and what was judged on the way:
 
 | The chance that AI does it by | 2035 | 2040 | 2050 | 2100 |
 |---|---|---|---|---|
-| **Engine** | 33% | 45% | 55% | 84% |
+| **The site assumes it** | 100% | 100% | 100% | 100% |
+| **The year of AI drawn** | 33% | 45% | 55% | 84% |
 | where it follows a reading | 46% | 64% | 71% | 94% |
 | where it follows a panel | 19% | 25% | 39% | 74% |
 | AI experts of 2026 | 13% | 22% | 40% | 80% |
@@ -787,27 +789,24 @@ How their answers became these numbers, and what was judged on the way:
 |  | All | Follow a reading | Follow a panel |
 |---|---|---|---|
 | Futures | 10,000 | 5,082 | 4,918 |
-| Over half of humanity dies within a year | 5.3% | 5.3% | 5.3% |
-| Over 900 million killed by 2100 | 14.0% | 13.2% | 14.8% |
-| Over 4 billion killed | 8.0% | 7.7% | 8.3% |
-| AI does nine tenths of the work done at a computer by 2035 | 33% | 46% | 19% |
-| by 2050 | 55% | 71% | 39% |
-| by 2100 | 84% | 94% | 74% |
-| Growth of income per person, % a year | 1.68 (0.28–3.09) | 1.86 (0.47–3.33) | 1.50 (0.15–2.79) |
-| Income per person in 2100 | $77,000 ($27,000 to $223,000) | $89,000 ($31,000 to $266,000) | $67,000 ($25,000 to $177,000) |
-| Energy in 2100, against 2025 | 0.85 (0.47–1.60) | 0.92 (0.50–1.82) | 0.79 (0.45–1.39) |
-| Warming in 2100, °C | 2.42 (1.90–3.11) | 2.47 (1.91–3.21) | 2.38 (1.89–3.00) |
-| AI escapes human control | 5.6% | 6.1% | 5.1% |
-| A country is taken over with AI | 33% | 39% | 27% |
-| A nuclear weapon is used | 31% | 32% | 30% |
-| A made epidemic | 16% | 15% | 16% |
-| War over Taiwan | 39% | 38% | 39% |
+| Over half of humanity dies within a year | 7.6% | 7.7% | 7.4% |
+| Over 900 million killed by 2100 | 18.2% | 16.2% | 20.2% |
+| Over 4 billion killed | 10.9% | 10.3% | 11.4% |
+| Growth of income per person, % a year | 2.19 (0.77–3.70) | 2.63 (1.24–4.09) | 1.79 (0.46–3.08) |
+| Income per person in 2100 | $113,000 ($39,000 to $352,000) | $157,000 ($55,000 to $469,000) | $84,000 ($31,000 to $221,000) |
+| Energy in 2100, against 2025 | 1.16 (0.62–2.34) | 1.40 (0.76–2.79) | 0.97 (0.55–1.72) |
+| Warming in 2100, °C | 2.62 (1.98–3.56) | 2.78 (2.07–3.84) | 2.49 (1.93–3.23) |
+| AI escapes human control | 11.8% | 12.6% | 11.0% |
+| A country is taken over with AI | 47% | 48% | 47% |
+| A nuclear weapon is used | 30% | 32% | 29% |
+| A made epidemic | 18% | 17% | 18% |
+| War over Taiwan | 37% | 36% | 38% |
 
 <!--/-->
 
-**Does the engine hand a view on?** <!--=voices.handed-->Two of the panels were asked in 2022 for the chance of a catastrophe that kills a tenth of humanity by 2100. The engine has over 900 million killed in 9.4% of the centuries that follow the superforecasters of 2022, who said 9%, and in 23% of the centuries that follow the risk experts of 2022, who said 20%. It was given only their answers on AI, the bomb and made epidemics. So it hands their view on. That does not show they are right.<!--/-->
+**Does the engine hand a view on?** <!--=voices.handed-->Two of the panels were asked in 2022 for the chance of a catastrophe that kills a tenth of humanity by 2100. The engine has over 900 million killed in 11% of the centuries that follow the superforecasters of 2022, who said 9%, and in 35% of the centuries that follow the risk experts of 2022, who said 20%. It follows their answers on what AI, the bomb and made epidemics may do, and assumes AI that can do most office work by the end of 2027, which they did not. So the two can differ, and neither shows the other right.<!--/-->
 
-**One wrong figure.** <!--=voices.wrong-->Reading 5 quotes a source wrongly. The superforecasters of 2022 gave 4% by 2030, not by 2050. Without this reading, over 900 million people are killed by 2100 in 14.0% of centuries, against 14.0%, and the middle income of 2100 is $75,000, against $77,000.<!--/-->
+**One wrong figure.** <!--=voices.wrong-->Reading 5 quotes a source wrongly. The superforecasters of 2022 gave 4% by 2030, not by 2050. Without this reading, over 900 million people are killed by 2100 in 18.2% of centuries, against 18.2%, and the middle income of 2100 is $109,000, against $113,000.<!--/-->
 
 ### If AGI has come (`agi.ts`)
 
@@ -865,10 +864,10 @@ All but the world’s growth and the last two lines are fitted on the country-ye
   After 2031 only the lead of the middle year of the forecast goes on, since a new oil field in Suriname is no pace. It fades as countries’ own paces have, to <!--=rates.growth.slow.carry:%0-->23%<!--/--> after ten years, and to <!--=rates.growth.slow.area.carry:%0-->41%<!--/--> for the part an area shares. <!--=outlook.missing-->Ten countries have no such forecast: Afghanistan, Cuba, Eritrea, Kosovo, Lebanon, North Korea, Palestine, Senegal, Syria and Venezuela.<!--/--> Past starts use no such forecast, so this is not tested. The slope rests on years that held the financial crisis and the pandemic: if the next six are calmer, the engine is too low.
 
 - **Back to its own best years.** A country under its best income of the last <!--=code.memory.0-->20<!--/--> years grows <!--=rates.growth.regain:p1-->3.7<!--/--> points a year faster for each step of e it has lost: <!--=regain.half-->2.5<!--/--> points for one that has lost half. It is fitted with the country’s pace of last year and of the last ten years held, because a bad pace that lasts hides the way back. The four starts give <!--=regain.starts-->4.1 from 1990, 4.1 from 2000 and 3.7 from 2025<!--/-->, and <!--=regain.first-->9.0<!--/--> from 1980 on 25 years of data (standard errors 1.2, 0.7, 0.7 and 2.5). It holds without the sellers of oil, and in years of peace alone.
-  The share of countries left with under a half, a third, a fifth and a tenth of their income after 65 years was <!--=deep.record-->4.0%, 0.6%, 0.0%, 0.0%<!--/--> in 2025; <!--=deep.futures-->the futures without unusual AI hold 9.0%, 4.3%, 1.5%, 0.3%, and 16.7% of all futures take a country from over $8,000 a person to under $1,000<!--/-->. A war still ruins: it takes <!--=rates.growth.war:-p1-->3.3<!--/--> points a year from a country of 10 million for as long as it lasts.
+  The share of countries left with under a half, a third, a fifth and a tenth of their income after 65 years was <!--=deep.record-->4.0%, 0.6%, 0.0%, 0.0%<!--/--> in 2025; <!--=deep.futures-->the futures without unusual AI hold 9.0%, 4.3%, 1.5%, 0.3%, and 14.3% of all futures take a country from over $8,000 a person to under $1,000<!--/-->. A war still ruins: it takes <!--=rates.growth.war:-p1-->3.3<!--/--> points a year from a country of 10 million for as long as it lasts.
 - **The slow part** is what the rule misses about a country for ten years running. It keeps <!--=rates.growth.slow.carry:%0-->23%<!--/--> of itself from one decade to the next, and has a spread of <!--=rates.growth.slow.spread:p1-->2.3<!--/--> points (fitted). It starts where the country stands in the past and where the Fund says nothing, elsewhere at zero. Its spread is then stretched <!--=tuned.widen.growth:2-->1.70<!--/--> times, so that countries part over ten years as on the record (below).
 - **A pace of its own.** Ten years explain only part of how far countries part over 25 and 45. So each country draws a pace once and keeps it from 2032 to the end, with a spread of <!--=tuned.ownPace:p2-->1.10<!--/--> points a year for a country of usual luck, and less where growth has been steady. <!--=steady.thirds-->On the record to 2025, from five past starts, the third of countries with the steadiest growth lay 1.0 to 1.4 points a year apart, the wildest third 2.0 to 2.2.<!--/-->
-- **Neighbours share part of it.** Countries are put in seven areas, much as the World Bank does (`AREAS` in `fit.py`). The part an area shares has a spread of <!--=rates.growth.slow.area.spread:p1-->1.0<!--/--> points and keeps <!--=rates.growth.slow.area.carry:%0-->41%<!--/--> of itself after ten years. Child deaths, births, life expectancy and carbon have such a part too. The middle countries of the seven areas differed by <!--=areas.record-->0.64<!--/--> points of growth a year over the 65 years to 2025, and differ by <!--=middle.checks.areas:2-->0.58<!--/--> over the next 65 in the middle future.
+- **Neighbours share part of it.** Countries are put in seven areas, much as the World Bank does (`AREAS` in `fit.py`). The part an area shares has a spread of <!--=rates.growth.slow.area.spread:p1-->1.0<!--/--> points and keeps <!--=rates.growth.slow.area.carry:%0-->41%<!--/--> of itself after ten years. Child deaths, births, life expectancy and carbon have such a part too. The middle countries of the seven areas differed by <!--=areas.record-->0.64<!--/--> points of growth a year over the 65 years to 2025, and differ by <!--=middle.checks.areas:2-->0.61<!--/--> over the next 65 in the middle future.
 - **Steady economies drift less.** The spread of a country between decades goes with its spread between years (a correlation of <!--=steady.together-->0.76<!--/--> on logarithms). So the drift is multiplied by the country’s yearly spread over <!--=code.swing.0:p-->4.7<!--/--> points, held between <!--=code.swing.1-->0.25<!--/--> and <!--=code.swing.2-->1.7<!--/-->.
 - **No country falls under the poorest on record.** The lowest income of a country since 1960 is <!--=poorest.record-->$285 a person (China in 1961)<!--/-->. Below <!--=code.floor.1:$-->$900<!--/--> each fall counts for less, and none leads under <!--=code.floor.0:$-->$300<!--/-->.
 - **An attempted coup** costs <!--=code.coupCost.0:p-->2<!--/--> points in its year. On the panel a won one costs 2.1 (standard error 0.4) and a failed one 1.7 (0.4).
@@ -891,10 +890,10 @@ All but the world’s growth and the last two lines are fitted on the country-ye
 
 | World in 2100 | Futures | Middle warming | Income lost: one in ten under | Middle | One in ten over |
 |---|---|---|---|---|---|
-| Under 2.0 °C | 32 | 1.90 °C | 4.8% | 7.4% | 9.6% |
-| 2.0 to 2.5 °C | 83 | 2.29 °C | 9.9% | 13.8% | 20.5% |
-| 2.5 to 3.0 °C | 53 | 2.68 °C | 17.0% | 22.8% | 29.1% |
-| 3.0 °C or more | 18 | 3.19 °C | 19.1% | 32.1% | 37.0% |
+| Under 2.0 °C | 16 | 1.92 °C | 4.4% | 9.2% | 10.6% |
+| 2.0 to 2.5 °C | 71 | 2.25 °C | 9.5% | 12.7% | 17.5% |
+| 2.5 to 3.0 °C | 59 | 2.73 °C | 18.3% | 23.9% | 29.8% |
+| 3.0 °C or more | 41 | 3.33 °C | 24.2% | 33.0% | 42.6% |
 
 <!--/-->
 
@@ -913,7 +912,7 @@ A fall of more than <!--=code.slump.1:%-->4.5%<!--/--> is recorded as a slump, o
 
 **Sub-Saharan Africa** ([africa.md](africa.md)). From 1990 and 2000 the engine expected more child deaths, more fighting and fewer births than came; from 1980 longer lives and fewer child deaths, both outside its range. Its middle income for 2023 was <!--=africa.past-->1.3 times the record from 1980, 0.9 times the record from 1990, 0.7 times the record from 2000<!--/-->, each time with the record inside its range.
 
-**How far countries spread, and who ends poorer.** The slow part is stretched until the spread of income over ten years is that of the record before the start, <!--=rates.growth.apart.10.spread:2-->0.27<!--/-->. The paces of their own then give the spread over 25 and 45 years: <!--=rates.growth.apart.25.spread:2-->0.51<!--/--> and <!--=rates.growth.apart.45.spread:2-->0.76<!--/--> (standard deviation of the change of log income, middle of all windows since 1950). From 2025 the spans begin in 2031, because the Fund’s forecasts hold countries together until then. Over the 65 years to 2025 it was <!--=apart.record-->0.91<!--/-->; over the next 65 it is <!--=middle.checks.apart:2-->0.96<!--/--> in the middle future.
+**How far countries spread, and who ends poorer.** The slow part is stretched until the spread of income over ten years is that of the record before the start, <!--=rates.growth.apart.10.spread:2-->0.27<!--/-->. The paces of their own then give the spread over 25 and 45 years: <!--=rates.growth.apart.25.spread:2-->0.51<!--/--> and <!--=rates.growth.apart.45.spread:2-->0.76<!--/--> (standard deviation of the change of log income, middle of all windows since 1950). From 2025 the spans begin in 2031, because the Fund’s forecasts hold countries together until then. Over the 65 years to 2025 it was <!--=apart.record-->0.91<!--/-->; over the next 65 it is <!--=middle.checks.apart:2-->1.00<!--/--> in the middle future.
 
 <!--=table.apart-->
 
@@ -930,13 +929,13 @@ A fall of more than <!--=code.slump.1:%-->4.5%<!--/--> is recorded as a slump, o
 
 Record: the middle window since 1960, with the lowest and the highest. Futures: the middle one, with the range of eight in ten. Fewer countries end poorer over 45 years than on the record, though they spread as far: the middle country grows faster here.
 
-**The fastest country.** <!--=fastest.sentence-->On the record the fastest country of over a million people grew by 7.1% to 8.8% a year over 25 years, 8.0% in the middle of 41 spans since 1960. Where AI adds nothing unusual the fastest of a future grows by 7.6% a year from 2025 to 2050, 8.5% a year from 2050 to 2075 and 8.3% a year from 2075 to 2100, in the middle; in all futures the most is 9.2%.<!--/--> <!--=fastest.rich-->No country has yet grown by more than 4.5% a year over 25 years from above $25,000. In the futures without unusual AI the fastest country starts from above it in 13% of cases from 2025 to 2050, 24% of cases from 2050 to 2075 and 29% of cases from 2075 to 2100, because the whole world grows richer: its average person has $35,000 in 2050 in the middle future.<!--/-->
+**The fastest country.** <!--=fastest.sentence-->On the record the fastest country of over a million people grew by 7.1% to 8.8% a year over 25 years, 8.0% in the middle of 41 spans since 1960. Where AI adds nothing unusual the fastest of a future grows by 7.6% a year from 2025 to 2050, 8.5% a year from 2050 to 2075 and 8.3% a year from 2075 to 2100, in the middle; where AI may take any path the most is 9.2%.<!--/--> <!--=fastest.rich-->No country has yet grown by more than 4.5% a year over 25 years from above $25,000. In the futures without unusual AI the fastest country starts from above it in 13% of cases from 2025 to 2050, 24% of cases from 2050 to 2075 and 29% of cases from 2075 to 2100, because the whole world grows richer: its average person has $51,000 in 2050 in the middle future.<!--/-->
 
 **Who is poor.** Income is spread around its middle as a lognormal curve, whose width comes from today’s inequality and never changes. The middle is set so that today’s measured share under $20 a day comes out; where that is under 5 or over 95 in 100, the World Bank’s own middle is taken. <!--=Median.held-->Seven<!--/--> countries are held to what like countries show ([the data](data.md)). The middle then follows <!--=code.middle.0-->0.92<!--/--> of growth (judged).
 
 **Child deaths** fall by a pace that each future draws anywhere between two. The first is the middle of <!--=child.pace-->4.5%<!--/--> a year, that of the average person’s country over the 20 years before the start, and <!--=child.lately-->3.8%<!--/-->, that of the last ten. The second is <!--=child.typical-->3.4%<!--/-->, that of the middle country over the 20 years: “the typical pace”, which had come closer than the first from <!--=duels.child-->five<!--/--> of seven starts. It strays from there by <!--=rates.health.child.strays:p1-->0.8<!--/--> points, as far as the first missed the years after it before the start. All are before what slows them near zero. Counted over all births the world’s child deaths fell by 2.5% a year since 2015, because more births now come where many children die. Where income outgrows that of the average person, child deaths fall faster, by <!--=edges.follow:-2-->0.25<!--/--> points for each point of growth (fitted, standard error 0.05). To this comes each country’s own slow part, and a war takes <!--=rates.health.child.war:p1-->3.5<!--/--> points off the fall (for 10 million people, as above).
 
-- **They fall slower as they near zero.** A fall is divided by 1 + <!--=edges.slowing-->1.3<!--/--> / child deaths per 1,000 (`income_health.py`: fitted on the falls of all countries since 1990, 95% range 0.6 to 2.2). None of the seven past starts could see it in its own years, because few countries stood near zero. None goes under <!--=code.lowest-->0.14<!--/-->, the lowest the United Nations projects for 2100. <!--=few.sentence-->In the middle future 40 countries end the century under 1 per 1,000, and 2 under 0.5. The United Nations expects 37 and 7.<!--/-->
+- **They fall slower as they near zero.** A fall is divided by 1 + <!--=edges.slowing-->1.3<!--/--> / child deaths per 1,000 (`income_health.py`: fitted on the falls of all countries since 1990, 95% range 0.6 to 2.2). None of the seven past starts could see it in its own years, because few countries stood near zero. None goes under <!--=code.lowest-->0.14<!--/-->, the lowest the United Nations projects for 2100. <!--=few.sentence-->In the middle future 60 countries end the century under 1 per 1,000, and 11 under 0.5. The United Nations expects 37 and 7.<!--/-->
 - **They keep step with life expectancy.** On the record a life expectancy of 60, 70 or 80 years goes with <!--=tie.examples-->89, 27 and 5.5<!--/--> child deaths per 1,000. No country may leave the band that held 99 country-years in 100: when it would, each of the two gives way for half of the distance (the band fitted, the halves judged). Luck with one also goes with luck in the other (a correlation of <!--=rates.health.tie.together:2-->−0.63<!--/-->, fitted).
 - **Each pace alone was surer than the test allows.** <!--=child.drawn-->Beside the first pace alone the typical miss by country is smaller from five of seven starts and larger from two, 0.336 against 0.340 on average, and the miss of the whole range 0.240 against 0.242<!--/-->. The draw was chosen after all seven scores were seen. This rule still does no better than “every country at the typical pace”. <!--=child.duel-->Its typical miss is 0.45 against 0.43 from 1980, 0.36 against 0.36 from 1990 and 0.30 against 0.30 from 2000.<!--/--> Before 2000 a country’s own pace did carry on for about half; after 2000 it did not, and no start could know that.
 
@@ -997,7 +996,7 @@ Clean power speeds up around <!--=code.clean.3:y-->2043<!--/-->, give or take <!
 - a country’s carbon, by <!--=code.cleanCut.0-->0.75<!--/--> + <!--=code.cleanCut.1-->0.15<!--/--> · (ln income − 9) of it, between <!--=code.cleanCut.2-->0.5<!--/--> and <!--=code.cleanCut.3-->1.15<!--/-->: rich countries turn first;
 - its clean share of power, and the share of energy that goes through power stations.
 
-**The trend of clean power** is drawn once for the century, in log-odds a year: <!--=energy.power.cleanTrend-->0.053<!--/--> in the middle, with a spread of <!--=energy.power.cleanSpread:3-->0.019<!--/-->. The middle is judged. It lies between the IEA’s two scenarios to 2050, which need 0.044 and 0.061 with the extra clean power taken out. Past starts expect half the pace of their last ten years to go on; the spread is the root mean square of what the seven missed by. <!--=clean.range-->In 2050 the clean share is 74% in the middle future, and 62 to 83% in eight of ten.<!--/-->
+**The trend of clean power** is drawn once for the century, in log-odds a year: <!--=energy.power.cleanTrend-->0.053<!--/--> in the middle, with a spread of <!--=energy.power.cleanSpread:3-->0.019<!--/-->. The middle is judged. It lies between the IEA’s two scenarios to 2050, which need 0.044 and 0.061 with the extra clean power taken out. Past starts expect half the pace of their last ten years to go on; the spread is the root mean square of what the seven missed by. <!--=clean.range-->In 2050 the clean share is 74% in the middle future, and 63 to 83% in eight of ten.<!--/-->
 
 **One account of energy** gives the world’s energy, oil and carbon, so that they cannot contradict each other (`energy.ts`). Every quantity is counted against 2025:
 
@@ -1038,7 +1037,7 @@ The clean share had fallen for ten years when the starts of 2005 and 2010 began,
 
 **Carbon does not fall at any speed.** Carbon for each unit of energy never falls faster than in Sweden, the quickest rich country: by <!--=code.quickest.1:%-->5.6%<!--/--> a year over <!--=code.quickest.0-->10<!--/--> years, and <!--=code.quickest.3:%-->3.5%<!--/--> over <!--=code.quickest.2-->20<!--/-->. In the first years of a run the bound counts the years there have been. Once <!--=code.quickest.4:%-->80%<!--/--> of power is clean the most allowed rises, up to twice as much when all of it is (judged). When it would fall faster, every country’s carbon goes up in proportion. <!--=floor.futures-->This floor binds in 0% of futures, and in 0.0% of all years.<!--/-->
 
-**Warming** is <!--=published.warming-today.value-->1.37<!--/--> °C in 2025 (`warming-today`), plus all carbon since times the drawn warming for each tonne, plus the other gases (`climate.ts`). Land use adds <!--=code.land.0-->4<!--/--> billion tonnes in 2026. Over <!--=code.land.1-->60<!--/--> years it goes to the balance drawn for the century: <!--=code.land.3-->0.4<!--/--> in the middle, <!--=code.land.2-->−5<!--/--> in one century in ten, where forests are planted and burned plants have their carbon buried, <!--=code.land.4-->1.4<!--/--> in another. The low is set so that about one century in twenty reaches net zero by 2100, as in the [projections of Resources for the Future](https://pmc.ncbi.nlm.nih.gov/articles/PMC11411062/). <!--=zero.sentence-->In these futures 5.8% do.<!--/-->
+**Warming** is <!--=published.warming-today.value-->1.37<!--/--> °C in 2025 (`warming-today`), plus all carbon since times the drawn warming for each tonne, plus the other gases (`climate.ts`). Land use adds <!--=code.land.0-->4<!--/--> billion tonnes in 2026. Over <!--=code.land.1-->60<!--/--> years it goes to the balance drawn for the century: <!--=code.land.3-->0.4<!--/--> in the middle, <!--=code.land.2-->−5<!--/--> in one century in ten, where forests are planted and burned plants have their carbon buried, <!--=code.land.4-->1.4<!--/--> in another. The low is set so that about one century in twenty reaches net zero by 2100, as in the [projections of Resources for the Future](https://pmc.ncbi.nlm.nih.gov/articles/PMC11411062/). <!--=zero.sentence-->In these futures 4.0% do.<!--/-->
 
 **The other gases** (methane, nitrous oxide, and the haze that hides warming) follow carbon: <!--=published.warming-other-gases.value-->0.1<!--/--> °C for each 1,000 billion tonnes emitted from 2026 on, <!--=published.warming-other-gases-most.value-->0.3<!--/--> °C at most (`warming-other-gases`, `warming-other-gases-most`). The century’s draw adds more than <!--=gases.luck-->0.09<!--/--> °C in one century in ten and takes away as much in another one, over <!--=code.luck.0-->40<!--/--> years. Both numbers are worked out here. Fed with the [carbon of the IPCC’s scenarios](https://doi.org/10.5281/zenodo.4589756), the equation must give back the IPCC’s best estimates for 2081 to 2100 ([AR6, Table SPM.1](https://www.energy.gov/sites/default/files/2023-05/Attachment%20FF%20-%20IPCC%2C%20AR6%20Physical%20Science%20Summary%20for%20Policymakers.pdf)):
 
@@ -1114,7 +1113,7 @@ In <!--=arrivals.futures-->197<!--/--> futures, each run with these effects and 
 Until 26 December 2026 a war, a coup or a slump cost a country little after its year, and nothing led from one to the next. The record says otherwise ([tests.md](tests.md), tests 1 to 7). These rules act from 2025 on and in past starts, unless said.
 
 - **Scars.** A new conflict goes on to take <!--=code.wounds.0:%-->8%<!--/--> of income and a coup <!--=code.wounds.1:%-->3.5%<!--/-->, spread over about ten years. Large countries lose less, as most conflicts there are far from most people. The averages fitted on the record already hold these costs, so a country gets back what one of its income and size usually loses (`healing.ts`): <!--=code.usualScar.0:%2-->0.03%<!--/--> a year at the frontier, and <!--=code.usualScar.1:%2-->0.12%<!--/--> more for each step of e below it.
-- **Slumps heal late.** Ten years after a fall of output a country stands as far behind the others as it ever will: <!--=healing.record-->27% on the record, then 21% after twenty years and 24% after thirty<!--/-->. So a tenth of the fitted pull back to its best year counts for the first ten years, and the whole of it after. The futures give <!--=healing.futures-->24%, 26% and 27%<!--/--> (`healing.ts`).
+- **Slumps heal late.** Ten years after a fall of output a country stands as far behind the others as it ever will: <!--=healing.record-->27% on the record, then 21% after twenty years and 24% after thirty<!--/-->. So a tenth of the fitted pull back to its best year counts for the first ten years, and the whole of it after. The futures give <!--=healing.futures-->25%, 27% and 28%<!--/--> (`healing.ts`).
 - **One crisis brings another.** For three years after a conflict a coup is likelier, and after a fall of output both are. This moves crises towards countries already in trouble. It adds none to the total of the world, which stays that of the record, unless crises are assumed to spread.
 - **Catching up stops and starts.** Poor countries gained on rich ones from the 1980s to about 2013, and not before nor since. To 2031 the pull is off and the Fund’s forecasts hold. Then it comes and goes, off for about twenty-five years and on for about thirty-three on average. While it is off, a poor country does not get the growth that published projections add for it.
 - **Debt.** A state that owes much can fail, and a rich one less easily than a poor one ([debt.md](debt.md)).
@@ -1377,10 +1376,10 @@ Events that change nothing after them (elections, stories, dates, the marks of w
 
 | What the differences between futures in 2100 rest on most | Over all futures (1,000) | Among those that reach 2100 |
 |---|---|---|
-| Life score | wars between states and the bomb 43%; whether an AI escapes control 29%; who is right about AI and the bomb 17% | wars between states and the bomb 33%; votes, coups and democracy 24%; growth of the world 19% |
-| Income per person | growth of the world 57%; how fast AI and robots come and take jobs 18%; who is right about AI and the bomb 10% | growth of the world 68%; how fast AI and robots come and take jobs 19%; who is right about AI and the bomb 8% |
-| People | wars between states and the bomb 39%; whether an AI escapes control 38%; who is right about AI and the bomb 20% | wars between states and the bomb 51%; health, births and migration 38%; who is right about AI and the bomb 11% |
-| Warming | climate and energy 47%; wars between states and the bomb 45%; who is right about AI and the bomb 17% | climate and energy 53%; wars between states and the bomb 32%; who is right about AI and the bomb 13% |
+| Life score | whether an AI escapes control 38%; wars between states and the bomb 34%; who is right about AI and the bomb 22% | wars between states and the bomb 28%; who is right about AI and the bomb 19%; votes, coups and democracy 19% |
+| Income per person | growth of the world 43%; who is right about AI and the bomb 20%; whether an AI escapes control 19% | growth of the world 58%; who is right about AI and the bomb 18%; how fast AI and robots come and take jobs 17% |
+| People | whether an AI escapes control 51%; wars between states and the bomb 28%; who is right about AI and the bomb 22% | wars between states and the bomb 44%; health, births and migration 31%; who is right about AI and the bomb 21% |
+| Warming | climate and energy 42%; wars between states and the bomb 32%; who is right about AI and the bomb 24% | climate and energy 50%; who is right about AI and the bomb 22%; wars between states and the bomb 22% |
 
 <!--/-->
 
@@ -1451,28 +1450,29 @@ Every total of the world, in bold where outside the 80% range:
 
 **Counted.** <!--=rules.sentence-->On the world’s totals the simple forecasts are added up over countries and set against the engine’s middle, 77 times. Closer than the engine: “the pace of its peers” in 20 of 49, “the trend goes on” in 18, “the typical pace” in 18 of 49, “nothing changes” in 10, “the average since 1870” in 5 of 7, “its people grow older” in 0 of 7 and “as much carbon as at the start” in 0 of 7. The engine is closer than each of them in 32. “The typical pace” is closer on child deaths from all seven starts.<!--/--> <!--=rates.sentence-->Conflicts and wars are set against a count that goes on as over the 20 years before the start, and countries in conflict against the number at the start. The engine is closer 17 times out of 35, the simple count 14. Coups are left out: the rule that sets their level was kept after seeing these totals.<!--/-->
 
-**The middle and the 80% range** of <!--=middle.futures-->10,000<!--/--> futures (`pass.ts`), beside published projections (`projections.json`, `parameters.json`, where each has its source). <!--=reached.sentence-->A future that stops counts up to the year before: 9,471 of 10,000 reach 2100.<!--/-->
+**The middle and the 80% range** of <!--=middle.futures-->10,000<!--/--> futures (`pass.ts`), beside published projections (`projections.json`, `parameters.json`, where each has its source). <!--=reached.sentence-->A future that stops counts up to the year before: 9,241 of 10,000 reach 2100.<!--/-->
 
 <!--=table.beside-->
 
 | World | Engine: middle | 80% range | As wide as the past asks for | Published |
 |---|---|---|---|---|
-| People in 2050, billion | 9.59 | 9.38–9.78 | 9.37–9.78 | 9.66 (UN) |
-| People in 2100, billion | 9.53 | 8.11–10.77 | 8.09–10.80 | 10.18, 80% range 9.4–11.0 (UN) |
-| Births per woman in 2100, averaged over people | 1.60 | 1.38–1.80 | 1.42–1.76 | 1.80 (UN) |
-| Life expectancy in 2100, averaged over people | 83.3 | 81.1–85.8 | 81.1–85.8 | 81.8 (UN) |
-| Child deaths in 2050, per 1,000 births, averaged over people | 13.5 | 10.3–17.9 | 9.7–19.0 | 16.7 (UN) |
-| Child deaths in 2100, the same | 5.6 | 3.1–9.7 | 2.8–10.9 | 10.6 (UN) |
-| Growth of income per person, 2026–2100, % a year | 1.68 | 0.28–3.09 | 0.91 times as wide | 2.03, 80% range 0.60–3.47 (13 economists); 2.04, 67% range 1.06–2.96 (Müller, Stock and Watson); 1.69 (SSP2); 1.37 (OECD) |
-| The same where AI does not explode | 1.47 | 0.16–2.75 | 0.91 times as wide | 1.73, the average of the five sources (section 4) |
-| The same where AI stalls or is steady | 1.32 | 0.03–2.55 | 0.91 times as wide | – |
-| Energy in 2050, against 2025 | 1.11 | 0.90–1.53 | 0.90–1.54 | 1.27 (IEA, current policies); 1.13 (IEA, stated policies) |
-| Energy in 2100, against 2025 | 0.85 | 0.47–1.60 | 0.47–1.61 | 1.18 (SSP1); 2.10 (SSP2); 1.83 (SSP3); 1.29 (SSP4); 2.59 (SSP5) |
-| Oil in 2050, against 2025 | 0.98 | 0.77–1.33 | 0.80–1.27 | 1.10 (IEA, current policies); 0.92 (IEA, stated policies) |
-| Clean power in 2050, % of all power | 74 | 62–83 | 59–86 | 69 (IEA, current policies); 77 (IEA, stated policies) |
-| Carbon dioxide in 2050, billion tonnes | 32.3 | 23.8–45.4 | 23.9–45.1 | 38.0 (IEA, current policies); 30.5 (IEA, stated policies) |
-| Warming in 2100, °C | 2.42 | 1.90–3.11 | the same | 2.90 (IEA, current policies); 2.50 (IEA, stated policies); 2.80, 90% range 1.7–4.2 (Resources for the Future scenarios) |
-| Countries with a conflict inside in 2050, % | 18 | 12–24 | 10–28 | 7 (Hegre and others) |
+| People in 2050, billion | 9.63 | 9.36–9.82 | 9.36–9.83 | 9.66 (UN) |
+| People in 2100, billion | 9.83 | 8.24–11.12 | 8.21–11.15 | 10.18, 80% range 9.4–11.0 (UN) |
+| Births per woman in 2100, averaged over people | 1.60 | 1.37–1.80 | 1.41–1.76 | 1.80 (UN) |
+| Life expectancy in 2100, averaged over people | 85.9 | 82.9–89.0 | 83.0–88.9 | 81.8 (UN) |
+| Child deaths in 2050, per 1,000 births, averaged over people | 13.7 | 10.4–17.9 | 9.8–19.0 | 16.7 (UN) |
+| Child deaths in 2100, the same | 4.8 | 2.6–8.6 | 2.3–9.7 | 10.6 (UN) |
+| Growth of income per person, 2026–2100, % a year | 2.19 | 0.77–3.70 | 0.91 times as wide | none assumes AGI by 2027 |
+| The same where the year of AI is drawn | 1.68 | 0.28–3.09 | 0.91 times as wide | 2.03, 80% range 0.60–3.47 (13 economists); 2.04, 67% range 1.06–2.96 (Müller, Stock and Watson); 1.69 (SSP2); 1.37 (OECD) |
+| and AI does not explode | 1.47 | 0.16–2.75 | 0.91 times as wide | 1.73, the average of the five sources (section 4) |
+| and AI stalls or is steady | 1.32 | 0.03–2.55 | 0.91 times as wide | – |
+| Energy in 2050, against 2025 | 1.40 | 1.05–2.23 | 1.05–2.24 | 1.27 (IEA, current policies); 1.13 (IEA, stated policies) |
+| Energy in 2100, against 2025 | 1.16 | 0.62–2.34 | 0.62–2.35 | 1.18 (SSP1); 2.10 (SSP2); 1.83 (SSP3); 1.29 (SSP4); 2.59 (SSP5) |
+| Oil in 2050, against 2025 | 1.19 | 0.87–1.90 | 0.92–1.76 | 1.10 (IEA, current policies); 0.92 (IEA, stated policies) |
+| Clean power in 2050, % of all power | 74 | 63–83 | 59–86 | 69 (IEA, current policies); 77 (IEA, stated policies) |
+| Carbon dioxide in 2050, billion tonnes | 40.2 | 27.6–65.0 | 27.8–64.4 | 38.0 (IEA, current policies); 30.5 (IEA, stated policies) |
+| Warming in 2100, °C | 2.62 | 1.98–3.56 | the same | 2.90 (IEA, current policies); 2.50 (IEA, stated policies); 2.80, 90% range 1.7–4.2 (Resources for the Future scenarios) |
+| Countries with a conflict inside in 2050, % | 18 | 13–25 | 11–30 | 7 (Hegre and others) |
 
 <!--/-->
 
@@ -1480,16 +1480,16 @@ Every total of the world, in bold where outside the 80% range:
 
 | Countries by income in 2025 | People in 2100, million: engine | United Nations | Life expectancy: engine | United Nations | Births per woman: engine | United Nations |
 |---|---|---|---|---|---|---|
-| World, 177 | 9,529 | 10,170 | 83.3 | 81.8 | 1.60 | 1.80 |
-| Over $40,000 a person, 47 | 1,175 | 1,331 | 90.0 | 90.2 | 1.34 | 1.60 |
-| $20,000 to $40,000, 30 | 1,191 | 1,242 | 87.9 | 88.6 | 1.28 | 1.48 |
-| $8,000 to $20,000, 44 | 3,402 | 3,803 | 83.8 | 81.8 | 1.54 | 1.76 |
-| Under $8,000, 56 | 3,679 | 3,795 | 79.3 | 76.7 | 1.80 | 2.01 |
+| World, 177 | 9,832 | 10,170 | 85.9 | 81.8 | 1.60 | 1.80 |
+| Over $40,000 a person, 47 | 1,231 | 1,331 | 93.5 | 90.2 | 1.34 | 1.60 |
+| $20,000 to $40,000, 30 | 1,264 | 1,242 | 91.4 | 88.6 | 1.28 | 1.48 |
+| $8,000 to $20,000, 44 | 3,516 | 3,803 | 86.5 | 81.8 | 1.54 | 1.76 |
+| Under $8,000, 56 | 3,729 | 3,795 | 81.1 | 76.7 | 1.80 | 2.01 |
 
 <!--/-->
 
-- **People.** <!--=people.sentence-->The world ends 6% below the United Nations’ medium projection for 2100. China 607 million against 633, India 1,219 million against 1,505, Nigeria 527 million against 477, United States 337 million against 421.<!--/--> <!--=people.why-->Fewer births do most of it in three: China 1.16 against 1.35 a woman in 2100, India 1.40 against 1.69 and the United States 1.31 against 1.65. In Nigeria longer lives do: 78 against 65 years.<!--/--> Moves add to the gap in the United States, where fewer arrive after 2050 than the United Nations expects. They start from its own numbers, so the two are not independent.
-- **Life expectancy.** <!--=life.sentence-->The United Nations gives Nigeria 10 more years by 2100, the engine 23. The 21 countries that stood at 50 to 55 years in 1960 had gained 22 by 2023 in the middle, and 7 at the least.<!--/-->
+- **People.** <!--=people.sentence-->The world ends 3% below the United Nations’ medium projection for 2100. China 654 million against 633, India 1,268 million against 1,505, Nigeria 538 million against 477, United States 354 million against 421.<!--/--> <!--=people.why-->Fewer births do most of it in three: China 1.16 against 1.35 a woman in 2100, India 1.40 against 1.69 and the United States 1.31 against 1.65. In Nigeria longer lives do: 80 against 65 years.<!--/--> Moves add to the gap in the United States, where fewer arrive after 2050 than the United Nations expects. They start from its own numbers, so the two are not independent.
+- **Life expectancy.** <!--=life.sentence-->The United Nations gives Nigeria 10 more years by 2100, the engine 25. The 21 countries that stood at 50 to 55 years in 1960 had gained 22 by 2023 in the middle, and 7 at the least.<!--/-->
 - **Health by income.** Middle country of each band, with eight in ten of the futures’ countries in brackets:
 
 <!--=table.health-->
@@ -1506,26 +1506,27 @@ Every total of the world, in bold where outside the 80% range:
 
 <!--/-->
 
-- **Child deaths.** <!--=childs.sentence-->They fall further than the United Nations expects: 5.6 against 10.6 in 2100. The engine’s pace lies around those of the last 10 and 20 years. The United Nations expects 1.1% a year, under half of it. Its projection of 2000 was too slow: 45.6 for 2023, where 36.3 came. So the engine is not moved towards it.<!--/--> <!--=health.un-->In 18.7% of futures the average person of 2100 lives no longer than the United Nations expects, and in 7.3% as many children die.<!--/--> The record holds such falls, kept up for half a century: <!--=child.record-->the 51 countries that stood at 90 to 130 in some year from 1960 to 1973 had them fall by 3.8% a year to 2023 in the middle, and by 2.3% in the slowest tenth.<!--/-->
-- **Energy.** <!--=energy.sentence-->Energy in 2050 is 13% below the IEA’s current policies and 2% below its stated policies. The IEA lets world output grow by 2.6% a year to 2050; the middle future here grows by 2.5%, partly from AI.<!--/--> <!--=oil.sentence-->Oil in 2050 is 11% below the IEA’s current policies and 7% above its stated ones, and 74% of power is clean, where they have 69% and 77%.<!--/--> Output here takes less energy than the IEA’s, because in most centuries richer countries need less for each step of income (section 11).
+- **Child deaths.** <!--=childs.sentence-->They fall further than the United Nations expects: 4.8 against 10.6 in 2100. The engine’s pace lies around those of the last 10 and 20 years. The United Nations expects 1.1% a year, under half of it. Its projection of 2000 was too slow: 45.6 for 2023, where 36.3 came. So the engine is not moved towards it.<!--/--> <!--=health.un-->In 18.7% of futures the average person of 2100 lives no longer than the United Nations expects, and in 7.3% as many children die.<!--/--> The record holds such falls, kept up for half a century: <!--=child.record-->the 51 countries that stood at 90 to 130 in some year from 1960 to 1973 had them fall by 3.8% a year to 2023 in the middle, and by 2.3% in the slowest tenth.<!--/-->
+- **Energy.** <!--=energy.sentence-->Energy in 2050 is 10% above the IEA’s current policies and 24% above its stated policies. The IEA lets world output grow by 2.6% a year to 2050; the middle future here grows by 4.0%, partly from AI.<!--/--> <!--=oil.sentence-->Oil in 2050 is 9% above the IEA’s current policies and 30% above its stated ones, and 74% of power is clean, where they have 69% and 77%.<!--/--> Output here takes less energy than the IEA’s, because in most centuries richer countries need less for each step of income (section 11).
   **In the middle of all futures the world saves energy quicker than in its best 25 years.** <!--=thrift.sentence-->In the middle the world needs 1.59% less energy a year for the same output, over the 75 years, and 1.46% less where AI adds nothing unusual. The world’s quickest 25 years on record, to 2021, had 1.49%, the last 1.38%. To 2050 61% of futures are quicker than that, 50% of those without unusual AI.<!--/--> <!--=thrift.held-->Where every country saves less, so that the world keeps to the pace of its quickest 25 years, 1.49% a year, the middle future uses 0.87 times the energy of 2025 in 2100, not 0.83. It gives off 8.2 billion tonnes of carbon dioxide that year, land included, not 7.7, and is 2.41 °C warmer than before industry, not 2.39.<!--/--> The pace stays, because the record does not ask for a slower one. <!--=thrift.fed-->Given the incomes that came, the rule saves less energy than the world did from all seven past starts: 0.82% a year on average, where 1.36% came.<!--/--> Two things stand behind the pace. <!--=thrift.inside-->Since 1990 the world saved 1.33% a year, but countries 1.53%: output moved to those that use more energy for it, China first. Here countries save 1.34% a year in the middle, and output moves the other way, which brings the world to 1.59%.<!--/--> <!--=thrift.rich-->Countries of over $25,000 a person at the start of 25 years, taken together, cut it by 1.26% to 1.79% a year in the 30 spans since 1970, while their income grew by 1.2% to 2.1%. From 2050 the whole world has such an income. Where AI adds nothing unusual it then grows by 1.2% a year and cuts it by 1.45%, as they did.<!--/--> The IEA has 1.1% in its current policies and 1.4% in its stated ones to 2050, where its tables end. The world’s own record is no bound, because it broke its own from every start since 1990: <!--=thrift.past-->the world then saved 1.33% to 1.53% a year where the quickest pace known was 0.47% to 1.06%<!--/-->. This is the part of the energy account that rests most on a pace never seen for so long.
-  Beside the SSP scenarios: <!--=energy.ssp-->In 2100 the middle future uses 0.85 times the energy of 2025. 1.9% of futures use more than the highest of the five scenarios (2.59), and 76% less than the lowest (1.18). With all power counted as if it came from fuel, the middle has 1.18, and 50% lie below the lowest.<!--/--> Those scenarios are baselines without climate policy and burn mostly fuel, where a unit of power takes nearly three of energy. Here a clean kilowatt-hour counts as little more than itself (section 11), as it does in theirs. <!--=energy.counted-->That closes 36% of the distance to SSP2. The rest is the pace of saving.<!--/-->
-- **Carbon.** <!--=carbon.sentence-->In 2050 it is 15% below the IEA’s current policies and 6% above its stated ones. All three count international ships and flights.<!--/--> Neither carbon nor warming is an independent check, because the clean power behind both was set on the IEA’s scenarios (section 11). <!--=warming.sentence-->The scenarios of Resources for the Future, which carry chances as the engine does, have 2.8 °C in 2100 (90% range 1.7 to 4.2). Here it is 2.42 °C (1.8 to 3.3 over the same share of futures). They still give off 17.3 billion tonnes of carbon dioxide in 2100, land included, where the middle future here has 8.2. That is 310 billion tonnes less from 2026 to 2100, or about 0.1 °C. The rest of the distance is their climate model and their other gases.<!--/-->
-  By country it fits less well. <!--=emitters.sentence-->In 2050, in billion tonnes: China 8.5 (8.9 and 6.8); United States 3.1 (4.3 and 3.3); India 4.1 (4.8 and 3.8); and European Union 1.6 (1.1 and 0.8), with the IEA’s current and stated policies in brackets.<!--/-->
+  Beside the SSP scenarios: <!--=energy.ssp-->In 2100 the middle future uses 1.16 times the energy of 2025. 7.3% of futures use more than the highest of the five scenarios (2.59), and 52% less than the lowest (1.18). With all power counted as if it came from fuel, the middle has 1.64, and 26% lie below the lowest.<!--/--> Those scenarios are baselines without climate policy and burn mostly fuel, where a unit of power takes nearly three of energy. Here a clean kilowatt-hour counts as little more than itself (section 11), as it does in theirs. <!--=energy.counted-->That closes 58% of the distance to SSP2. The rest is the pace of saving.<!--/-->
+- **Carbon.** <!--=carbon.sentence-->In 2050 it is 6% above the IEA’s current policies and 32% above its stated ones. All three count international ships and flights.<!--/--> Neither carbon nor warming is an independent check, because the clean power behind both was set on the IEA’s scenarios (section 11). <!--=warming.sentence-->The scenarios of Resources for the Future, which carry chances as the engine does, have 2.8 °C in 2100 (90% range 1.7 to 4.2). Where the year of AI is drawn it is 2.42 °C here (1.8 to 3.3 over the same share of futures). They still give off 17.3 billion tonnes of carbon dioxide in 2100, land included, where the middle of these futures has 8.2. That is 310 billion tonnes less from 2026 to 2100, or about 0.1 °C. The rest of the distance is their climate model and their other gases.<!--/-->
+  By country it fits less well. <!--=emitters.sentence-->In 2050, in billion tonnes: China 10.9 (8.9 and 6.8); United States 4.0 (4.3 and 3.3); India 4.9 (4.8 and 3.8); and European Union 2.1 (1.1 and 0.8), with the IEA’s current and stated policies in brackets.<!--/-->
 - **Conflict.** <!--=conflict.sentence-->Hegre and others forecast 7% for 2050 from data to 2009, before the rise since 2010: 19% of the 177 countries had one in 2025. The middle future has 18%.<!--/-->
 
-**The level of growth.** It is set on published sources, for the futures where AI does not explode, and what warming and crises cost comes off it (section 4). <!--=level.sentence-->The middle of all futures grows by 1.68% a year and reaches $77,000. Where AI adds nothing unusual it is 1.32% and $59,000. The whole gap rests on one judgment: the 59% of futures where AI is fast or explodes.<!--/-->
+**The level of growth.** It is set on published sources, for the futures where AI does not explode, and what warming and crises cost comes off it (section 4). <!--=level.sentence-->The middle future of the site grows by 2.19% a year and reaches $113,000. Where the year of AI is drawn it is 1.68% and $77,000, and where AI adds nothing unusual 1.32% and $59,000. The first gap rests on the assumption that AGI comes by the end of 2027, the second on the 59% of drawn futures where AI is fast or explodes.<!--/-->
 
 <!--=table.levels-->
 
 | Income of the average person | Growth, % a year | 80% range | In 2050 | In 2100 |
 |---|---|---|---|---|
-| **Engine, all futures** | 1.68 | 0.3–3.1 | $35,000 | $77,000 |
-| **Engine, where AI stalls or is steady** | 1.32 | 0.0–2.5 | $32,000 | $59,000 |
-| **Engine, where AI does not explode** | 1.47 | 0.2–2.7 | $33,000 | $66,000 |
-| Engine, nothing added, all futures | 1.35 | 0.1–2.8 | $32,000 | $60,000 |
-| Engine, nothing added, where AI stalls or is steady | 1.05 | −0.2–2.2 | $29,000 | $48,000 |
-| Engine, nothing added, where AI does not explode | 1.19 | 0.0–2.5 | $30,000 | $53,000 |
+| **The site: AGI by the end of 2027** | 2.19 | 0.8–3.7 | $51,000 | $113,000 |
+| **Engine, the year of AI drawn** | 1.68 | 0.3–3.1 | $35,000 | $77,000 |
+| **where AI stalls or is steady** | 1.32 | 0.0–2.5 | $32,000 | $59,000 |
+| **where AI does not explode** | 1.47 | 0.2–2.7 | $33,000 | $66,000 |
+| Engine, the year of AI drawn, nothing added | 1.35 | 0.1–2.8 | $32,000 | $60,000 |
+| nothing added, where AI stalls or is steady | 1.05 | −0.2–2.2 | $29,000 | $48,000 |
+| nothing added, where AI does not explode | 1.19 | 0.0–2.5 | $30,000 | $53,000 |
 | Economists, Christensen and others 2018, 2010–2100 | 2.03 | 0.60–3.47 |  | $100,000 |
 | Müller, Stock and Watson, 100 years from 2017 | 2.04 | 1.06–2.96 (67%) |  | $101,000 |
 | Rennert and others, 2030–2100 | 1.60 |  |  | $73,000 |
@@ -1538,13 +1539,13 @@ Every total of the world, in bold where outside the 80% range:
 
 <!--/-->
 
-**By part of the century.** <!--=quarters.sentence-->32% of the 389 futures without unusual AI grow faster after 2050 than before, and 26% of all 946.<!--/-->
+**By part of the century.** <!--=quarters.sentence-->32% of the 389 futures without unusual AI grow faster after 2050 than before, and 26% of all 946 whose year of AI is drawn.<!--/-->
 
 <!--=table.quarters-->
 
 | Growth of world income per person, % a year | 2025–2050 | 2050–2075 | 2075–2100 | 2050–2100 | 2025–2100 |
 |---|---|---|---|---|---|
-| **Engine, all futures** | 1.92 (0.4 to 3.9) | 1.80 (0.0 to 3.5) | 1.21 (−0.4 to 2.7) | 1.50 (0.0 to 2.9) | 1.67 (0.3 to 3.1) |
+| **Engine, the year of AI drawn** | 1.92 (0.4 to 3.9) | 1.80 (0.0 to 3.5) | 1.21 (−0.4 to 2.7) | 1.50 (0.0 to 2.9) | 1.67 (0.3 to 3.1) |
 | **Engine, where AI stalls or is steady** | 1.57 (0.2 to 2.7) | 1.26 (−0.2 to 2.8) | 1.23 (−0.4 to 2.7) | 1.20 (−0.2 to 2.6) | 1.35 (0.0 to 2.6) |
 | The five sources on average, for the futures where AI does not explode | 1.95 |  |  | 1.61 | 1.73 |
 | Economists, Christensen and others 2018 | 2.59 (2010–2050) |  |  | 1.58 | 2.03 (2010–2100) |
@@ -1556,7 +1557,7 @@ The figures of one row do not add up: each is the middle of its own years.
 
 **What the rule gives alone.** The lines marked “nothing added” leave out what the sources add. <!--=bare.sentence-->They stand on 1,002 futures of their own.<!--/--> <!--=bare.parts-->With nothing added the middle income where AI does not explode grows by 1.28% a year to 2050 and by 1.15% after.<!--/--> So the level and the shape of the century come from outside, and not from the record.
 
-**AI is counted once.** What it adds where it stalls, is steady or is fast lies inside the sources (section 4), so those without unusual AI lie below them and those with fast AI above. Only an explosion comes on top. <!--=level.below-->Where AI adds nothing unusual growth is 0.35 points a year less than in all futures together. The world has grown by 1.94% a year since 1960, and by 1.54% in its slowest 45 years, from 1975.<!--/--> By the path of AI, income per person in 2100: <!--=roads.sentence-->stall $54,000, steady $62,000, fast $77,000, explosive $131,000. The richest country reaches $0.74 million in the middle future and $2.3 million in one in ten.<!--/--> No country has ever been near these incomes: they follow from adding up yearly growth under two ceilings (section 4), not from an account of what people would buy.
+**AI is counted once.** What it adds where it stalls, is steady or is fast lies inside the sources (section 4), so those without unusual AI lie below them and those with fast AI above. Only an explosion comes on top. <!--=level.below-->Where AI adds nothing unusual growth is 0.35 points a year less than in all futures whose year of AI is drawn. The world has grown by 1.94% a year since 1960, and by 1.54% in its slowest 45 years, from 1975.<!--/--> By the path of AI, income per person in 2100: <!--=roads.sentence-->stall $54,000, steady $62,000, fast $77,000, explosive $131,000. In the futures of the site, where AGI comes by the end of 2027, it is $113,000. The richest country reaches $1.1 million in the middle future and $3.8 million in one in ten.<!--/--> No country has ever been near these incomes: they follow from adding up yearly growth under two ceilings (section 4), not from an account of what people would buy.
 
 **On the years the panels were asked about**, by the path of AI, 80% ranges in brackets ([Karger and others 2026](https://doi.org/10.21033/wp-2026-07), table 13; nobody asked them about the world). They give <!--=panels.rapid-->14% to 23%<!--/--> to rapid progress by 2030, and note that what they expect for 2045 to 2049 is close to the growth of today:
 
@@ -1567,13 +1568,14 @@ The figures of one row do not add up: each is the middle of its own years.
 | AI stalls or is steady | 2.0 (0.0–3.9) | 1.6 (−1.3–4.5) | progress to 2030 is slow | 2.5 | 2.4 | 2.0 |
 | AI is fast | 2.9 (0.7–5.3) | 2.8 (−0.5–6.1) | progress to 2030 is moderate | 3.5 | 2.8 | 2.8 |
 | AI is explosive | 5.4 (2.6–8.7) | 4.8 (1.1–8.6) | progress to 2030 is rapid | 5.0 | 3.4 | 3.5 |
-| All futures | 2.9 (0.5–6.2) | 2.7 (−0.7–6.5) | no condition | 3.0 | 2.5 | 2.5 |
+| The year of AI drawn | 2.9 (0.5–6.2) | 2.7 (−0.7–6.5) | no condition | 3.0 | 2.5 | 2.5 |
+| The site: AGI by the end of 2027 | 4.6 (1.9–7.8) | 4.1 (0.5–7.7) | no condition | – | – | – |
 
 <!--/-->
 
 <!--=window.sentence-->
 
-The middle of all futures has 2.7% a year for the United States, where the panels have 2.5% to 3.0%. Where AI adds nothing unusual it has 1.6%, where the two forecasts that say nothing of AI have 1.3% and 1.6%.
+Where the year of AI is drawn the middle has 2.7% a year for the United States, where the panels have 2.5% to 3.0%. Where AI adds nothing unusual it has 1.6%, where the two forecasts that say nothing of AI have 1.3% and 1.6%.
 
 <!--/-->
 
@@ -1581,25 +1583,25 @@ The middle of all futures has 2.7% a year for the United States, where the panel
 
 <!--=table.incomes-->
 
-| Income per person | 2025 | Engine, 2100 | 80% range | Where AI adds nothing unusual | SSP2, middle of the road | The five scenarios |
+| Income per person | 2025 | Engine, 2100 | 80% range | Year of AI drawn, nothing unusual | SSP2, middle of the road | The five scenarios |
 |---|---|---|---|---|---|---|
-| India | $10,000 | $53,000 | $13,000 to $216,000 | $42,000 | $80,000 | $33,000 to $149,000 |
-| China | $25,000 | $83,000 | $23,000 to $326,000 | $63,000 | $108,000 | $56,000 to $183,000 |
-| United States | $77,000 | $222,000 | $68,000 to $782,000 | $168,000 | $144,000 | $100,000 to $251,000 |
-| Indonesia | $15,000 | $67,000 | $14,000 to $317,000 | $51,000 | $71,000 | $32,000 to $127,000 |
-| Pakistan | $6,000 | $16,000 | $4,000 to $70,000 | $13,000 | $63,000 | $18,000 to $142,000 |
-| Nigeria | $8,000 | $18,000 | $4,000 to $98,000 | $14,000 | $57,000 | $19,000 to $134,000 |
-| Brazil | $20,000 | $65,000 | $16,000 to $272,000 | $49,000 | $129,000 | $61,000 to $220,000 |
-| Bangladesh | $9,000 | $26,000 | $6,000 to $105,000 | $20,000 | $80,000 | $30,000 to $153,000 |
-| Russia | $42,000 | $98,000 | $20,000 to $509,000 | $72,000 | $153,000 | $86,000 to $270,000 |
-| Ethiopia | $3,000 | $17,000 | $3,000 to $110,000 | $13,000 | $48,000 | $12,000 to $112,000 |
+| India | $10,000 | $75,000 | $18,000 to $317,000 | $42,000 | $80,000 | $33,000 to $149,000 |
+| China | $25,000 | $130,000 | $34,000 to $518,000 | $63,000 | $108,000 | $56,000 to $183,000 |
+| United States | $77,000 | $340,000 | $100,000 to $1,296,000 | $168,000 | $144,000 | $100,000 to $251,000 |
+| Indonesia | $15,000 | $94,000 | $19,000 to $463,000 | $51,000 | $71,000 | $32,000 to $127,000 |
+| Pakistan | $6,000 | $22,000 | $5,000 to $103,000 | $13,000 | $63,000 | $18,000 to $142,000 |
+| Nigeria | $8,000 | $24,000 | $5,000 to $136,000 | $14,000 | $57,000 | $19,000 to $134,000 |
+| Brazil | $20,000 | $93,000 | $22,000 to $400,000 | $49,000 | $129,000 | $61,000 to $220,000 |
+| Bangladesh | $9,000 | $36,000 | $8,000 to $145,000 | $20,000 | $80,000 | $30,000 to $153,000 |
+| Russia | $42,000 | $151,000 | $29,000 to $851,000 | $72,000 | $153,000 | $86,000 to $270,000 |
+| Ethiopia | $3,000 | $22,000 | $3,000 to $155,000 | $13,000 | $48,000 | $12,000 to $112,000 |
 
 <!--/-->
 
 The scenarios hold no AI. <!--=incomes.sentence-->Where AI adds nothing unusual the engine stands above SSP2 in 1 of the 20 largest countries, above all five scenarios in none, and under all five in Pakistan, Nigeria, Brazil, Bangladesh, Russia, Egypt, DR Congo, Türkiye and Thailand.<!--/-->
 
 - **The largest economies.** <!--=largest.sentence-->In the middle of all futures the four largest economies are China, the United States, India and Indonesia in 2050, and the United States, China, India and Indonesia in 2080.<!--/--> PwC (2017) gives China, India, the United States and Indonesia for 2050; Goldman Sachs (2022) keeps China first in 2075 ([data.md](data.md)).
-- **The poor catch up more slowly than in the scenarios.** The rule stays, because most poor countries never kept the pace of the scenarios. <!--=poor.record-->SSP2 gives Pakistan 3.3% a year to 2050. Of the countries of over a million people under $10,000 a person, 8% to 31% have kept such a pace for 25 years, by the year in which the span began (1974 to 1999); the middle one had 0.3% to 2.4%. From 1999 to 2024 it was 1.8% in Pakistan, 2.1% in Nigeria, 1.5% in the DR Congo and 4.7% in Bangladesh, and 1.4% in the United States, which SSP2 has at 1.0%.<!--/--> <!--=poor.sentence-->To 2050 income grows here, AI included, by 1.0% a year in Pakistan (3.3% in SSP2), 0.5% a year in Nigeria (2.2% in SSP2), 1.2% a year in Bangladesh (4.4% in SSP2) and 2.3% a year in Ethiopia (4.2% in SSP2).<!--/--> Part of the gap is that the Fund’s forecasts to 2031 count for what they were worth. Fast growth seldom lasts ([Pritchett and Summers 2014](https://www.nber.org/papers/w20573)), but since about 1990 poor countries have caught up, where before they had not ([Kremer, Willis and You 2021](https://www.nber.org/papers/w29484)). So each century draws the pull between the fit on all years, <!--=rates.growth.gap:p2-->−0.82<!--/--> points a year for each step of e in income, and the fit on the last 30, <!--=rates.growth.gapLately:p2-->−0.97<!--/-->, with the other weights held.
+- **The poor catch up more slowly than in the scenarios.** The rule stays, because most poor countries never kept the pace of the scenarios. <!--=poor.record-->SSP2 gives Pakistan 3.3% a year to 2050. Of the countries of over a million people under $10,000 a person, 8% to 31% have kept such a pace for 25 years, by the year in which the span began (1974 to 1999); the middle one had 0.3% to 2.4%. From 1999 to 2024 it was 1.8% in Pakistan, 2.1% in Nigeria, 1.5% in the DR Congo and 4.7% in Bangladesh, and 1.4% in the United States, which SSP2 has at 1.0%.<!--/--> <!--=poor.sentence-->To 2050 income grows here, AI included, by 1.5% a year in Pakistan (3.3% in SSP2), 1.2% a year in Nigeria (2.2% in SSP2), 2.0% a year in Bangladesh (4.4% in SSP2) and 2.5% a year in Ethiopia (4.2% in SSP2).<!--/--> Part of the gap is that the Fund’s forecasts to 2031 count for what they were worth. Fast growth seldom lasts ([Pritchett and Summers 2014](https://www.nber.org/papers/w20573)), but since about 1990 poor countries have caught up, where before they had not ([Kremer, Willis and You 2021](https://www.nber.org/papers/w29484)). So each century draws the pull between the fit on all years, <!--=rates.growth.gap:p2-->−0.82<!--/--> points a year for each step of e in income, and the fit on the last 30, <!--=rates.growth.gapLately:p2-->−0.97<!--/-->, with the other weights held.
 - **No start in the past saw the poor catch up.** From 1980 to 1990 the years before the start hold no such pull, so the poorest quarter grows too slowly and the slope has the wrong sign. The draw between two fits does not repair this: each start knows only its own years, and the change came after them. From 2025 the slope over 45 years is that of the record (section 11). Of each pair, the engine’s middle future with the range of eight in ten, then what came to 2025. Points a year, but for the last:
 
 <!--=table.caught-->
@@ -1690,11 +1692,10 @@ Every constant in the code that carries meaning, written from the code itself by
 
 **Lost jobs (`jobs.ts`)**
 
-- AI takes in the end between 60% and 60% plus 35% of office jobs, under the assumption of the site between 75% and 75% plus 20%. Half of them are gone 0.2 years after it could do the work under the assumption, along an S-curve 0.8 years wide, 2 otherwise.
-- Without the assumption, the years to half of the jobs gone: 3 in the middle, 1 to 8 in eight futures of ten.
+- AI takes in the end between 60% and 60% plus 35% of office jobs. Where the date of AI is drawn, they go along an S-curve 2 years wide.
+- Where the date of AI is drawn, the years to half of the jobs gone: 3 in the middle, 1 to 8 in eight futures of ten.
 - Of those out of work, 8% find other work each year in the middle, 3% to 18% in eight futures of ten, held between 1% and 30%.
 - Output falls by 0.3 of the household income newly lost in the middle, 0.05 to 0.8 in eight futures of ten.
-- Under the assumption jobs go in a country after a 3th of the years it is behind the United States, past the first 2.
 - Jobs outside offices go along an S-curve 2.5 years wide, from the billionth robot on. Nothing goes in a future where AI never learns office work, written as the year 2200.
 - The odds that graduates out of work add to a move of democracy, counted over five years on the record, are divided by 1.6 in the logarithm.
 - An office worker earns 1.5 times what another worker does.
