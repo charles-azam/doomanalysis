@@ -15,14 +15,14 @@ its evidence, diagrams and tests. [The engine guide](research/century/engine.md)
 - **One scale for how people live.** The front page reads the 10,000 futures, the globe and the maps in the same five grades, from great to harsh
   (`src/model/century/grades.ts`), today first: a country that has collapsed is shown collapsed. The dead are not in an average life, so the catastrophes
   are marked beside it (`src/model/century/ends.ts`). The weights of the score are a choice, the method page shows what another choice gives, and they are not changed to please one country.
-- **No code without its words.** A reader does not know what level 3 is. The five levels of killed and ruined stay on the method page.
+- **No code without its words.** A reader does not know what level 3 is. The five levels of killed and ruined stay under `/method/details/`.
 - **Century is the only forecast of the site.** It simulates 177 countries to 2100, 10,000 times. A percentage is the share of
   futures in which a thing happens. Statistics fitted on the record decide how often things happen, and accounting decides what is
   possible. What no record holds follows Claude’s readings in half of the futures and panels of forecasters in the other half.
 - **A range, never one number.** A future is read by the worst of five levels it reaches at any time, deaths and lost living conditions
   apart. The same futures are run under three assumptions on how societies answer to crises. Nobody knows which is right, and the site says so.
 - **The tests come first.** [Their limits](research/century/tests.md) were written before the engine and do not move. A test that fails is
-  shown as failed on the method page.
+  shown as failed under `/method/details/`, and named on the method page.
 - The forecast made from Wikipedia and the decision model Jev was retired on 25 December 2026. It is under the tag `v0.4` with its
   data, commands, research and rules. Nothing in the tree reads it. Its addresses redirect in `worker/index.ts`.
 - What it found on who controls each step of a supply chain stays, on the industry pages (`src/data/chains/`, `Holders.astro`).
@@ -97,7 +97,7 @@ Artificial Analysis (artificialanalysis.ai) is the standard.
   future being played. What he wants is "seeing the world or seeing the future in some way that is very ambitious… we need
   to surprise them".
 - A country page should make its reader feel: "okay, we know your situation and your internal struggles".
-- `/method/` is "what I plan on reading to understand your work", "as dense as possible"; its numbers are computed from the data.
+- `/method/` is short: "understandable and easy to read", two minutes, a few sections in plain words. Everything else is under `/method/details/`. The numbers of both are computed from the data.
 - One colour for one meaning on every chart. Computer Modern serif. No emoji.
 
 ## Conventions

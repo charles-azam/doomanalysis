@@ -1,0 +1,14 @@
+---
+import rightsFile from '../data/century/rights.json'
+import { inSentence, nationOf } from '../data/century/nations.ts'
+import { measures } from '../model/century/grades.ts'
+
+/** What each of the six parts of the life score measures, and how. The two indexes show where some countries stand on them. */
+const { places } = rightsFile as unknown as { places: Record<string, { law: number; liberty: number }> }
+const shown: Record<string, string[]> = { law: ['SGP', 'SAU', 'RUS'], liberty: ['FRA', 'CHN', 'SAU', 'AFG'] }
+const stand = (key: string): string => (shown[key] ?? []).map((iso3) => `${inSentence({ name: nationOf({ iso3: iso3 }).name })} ${Math.round(100 * places[iso3][key as 'law' | 'liberty'])}`).join(', ')
+---
+
+<ul class="six-parts">
+  {measures.map(({ key, name, text, how, source }) => <li><b>{name}</b><p>{text}</p><p class="how">{how}{stand(key) !== '' && ` ${stand(key).replace(/^./, (first) => first.toUpperCase())}.`} <a href={source.url}>{source.name}</a></p></li>)}
+</ul>

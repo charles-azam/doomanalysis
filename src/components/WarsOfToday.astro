@@ -1,0 +1,43 @@
+---
+import seenFile from '../data/century/seen-2026.json'
+import worstFile from '../data/century/worst.json'
+import { dossiers } from '../data/century/files.ts'
+import { inSentence, nationOf } from '../data/century/nations.ts'
+import { ways, type EndOdds, type Way } from '../model/century/fights.ts'
+import type { WorstFile } from '../model/century/worst.ts'
+
+/** The wars that killed 1,000 or more in 2026, those that kill most first: how long they last in the futures, how they end, and how often they come back. */
+const { futures, fights } = worstFile as unknown as WorstFile, last = 2050
+const inside = seenFile.inside as Record<string, { dead: number }>, between = seenFile.between as Record<string, { dead: number }>
+const percent = (count: number): string => (count > 0 && count < 0.005 * futures ? 'under 1%' : `${Math.round((100 * count) / futures)}%`)
+/** What the war is about, in the words of the country file: its quarrel that is hottest. */
+const quarrel = (iso3: string): string => dossiers.find((entry) => entry.iso3 === iso3)!.divides.filter((divide) => !divide.away).reduce((best, divide) => (divide.rung > best.rung ? divide : best)).title
+const said = ({ way, sides }: { way: Way; sides: string[] }): string => (way === 'first' || way === 'second' ? `${inSentence({ name: nationOf({ iso3: sides[way === 'first' ? 0 : 1] }).name })} wins` : ways[way])
+const wide = 220, high = 34, across = (year: number): number => (wide * (year - fights.first + 1)) / (last - fights.first + 1)
+const area = ({ on }: EndOdds): string => { const steps = [futures, ...on.slice(0, last - fights.first + 1)].map((count, k) => `${across(fights.first - 1 + k).toFixed(1)},${(high * (1 - count / futures)).toFixed(1)}`); return `M0,${high}L${steps.join('L')}L${wide},${high}Z` }
+const wars = Object.entries(fights.today).map(([id, odds]) => {
+  const sides = id.split('-'), pair = sides.length === 2
+  return {
+    name: pair ? sides.map((iso3, at) => (at === 0 ? nationOf({ iso3: iso3 }).name : inSentence({ name: nationOf({ iso3: iso3 }).name }))).join(' and ') : nationOf({ iso3: id }).name, about: pair ? 'A war between states' : quarrel(id), href: pair ? null : nationOf({ iso3: id }).path,
+    dead: (pair ? between[[...sides].sort().join('-')] : inside[id])?.dead ?? 0, odds: odds, half: odds.over[1],
+    how: (Object.entries(odds.ways) as [Way, number][]).sort((a, b) => b[1] - a[1]).filter(([, count]) => count >= 0.1 * futures).slice(0, 4).map(([way, count]) => `${said({ way: way, sides: sides })} ${percent(count)}`),
+  }
+}).filter(({ dead }) => dead >= 1000).sort((a, b) => b.dead - a.dead)
+const count = (dead: number): string => (dead < 1000 ? dead : Number(dead.toPrecision(2))).toLocaleString('en-US')
+---
+
+<table class="often today-wars">
+  <thead><tr><th></th><th>killed in 2026</th><th class="chart">still at war<svg viewBox={`0 0 ${wide} 16`} aria-hidden="true">{[2030, 2040, 2050].map((year) => <text x={across(year)} y="13" class={year === last ? 'end' : 'middle'}>{year}</text>)}</svg></th><th>half over by</th><th class="how">how it ends</th><th>back within ten years</th></tr></thead>
+  <tbody>
+    {wars.map(({ name, about, href, dead, odds, half, how }) => (
+      <tr>
+        <td>{href === null ? name : <a href={href}>{name}</a>}<small>{about}</small></td>
+        <td>{count(dead)}</td>
+        <td class="chart"><svg viewBox={`0 0 ${wide} ${high}`} role="img" aria-label={`Still at war in ${percent(odds.on[2030 - fights.first])} of futures at the end of 2030, ${percent(odds.on[2040 - fights.first])} at the end of 2040`}><line x1="0" x2={wide} y1={high} y2={high} /><path d={area(odds)} />{[2030, 2040].map((year) => <line x1={across(year)} x2={across(year)} y1="0" y2={high} />)}</svg></td>
+        <td>{half}</td>
+        <td class="how">{how.map((one) => <span>{one}</span>)}</td>
+        <td>{percent(odds.again)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

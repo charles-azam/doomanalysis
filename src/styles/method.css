@@ -1,0 +1,21 @@
+/* The method in two minutes: four steps, then a section for each question. */
+.how .say { max-width: 50rem; margin: 0.9rem 0 0; }
+.how .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 2.6rem; margin: 2.2rem 0 0; padding: 0; list-style: none; counter-reset: step; }
+.how .steps li { position: relative; padding-top: 0.9rem; border-top: 2px solid #111; counter-increment: step; }
+.how .steps li:not(:last-child)::after { content: '→'; position: absolute; top: 0.75rem; right: -2rem; font-size: 1.4rem; line-height: 1.2; }
+.how .steps h2 { font-size: 1.36rem; } .how .steps h2::before { content: counter(step) '. '; }
+.how .steps p { margin: 0.4rem 0 0; font-size: 1.12rem; line-height: 1.38; }
+.how .origins { width: 100%; margin-top: 1rem; border-collapse: collapse; line-height: 1.35; }
+.how .origins th, .how .origins td { padding: 0.75rem 2rem 0.75rem 0; border-bottom: 1px solid #dcdcd6; text-align: left; vertical-align: baseline; font-weight: 400; }
+.how .origins tbody th { width: 12rem; font-weight: 500; } .how .origins .from, .how .origins thead th { color: #5f5f5a; font-size: 1.12rem; }
+.how .answers td:last-child, .how .answers thead th:last-child { padding-right: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.how .gaps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.1rem 2.6rem; margin: 1.1rem 0 0; padding: 0; list-style: none; line-height: 1.38; }
+.how .gaps b, .how .say b { font-weight: 700; }
+.how .more { margin-right: 1.8rem; }
+@media (max-width: 960px) { .how .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .how .steps li:nth-child(2)::after { content: none; } }
+@media (max-width: 620px) {
+  .how .steps { grid-template-columns: minmax(0, 1fr); } .how .steps li::after { content: none !important; }
+  .how .origins, .how .origins tbody, .how .origins tr, .how .origins th, .how .origins td { display: block; width: auto; } .how .origins thead { display: none; }
+  .how .origins tr { padding: 0.7rem 0; border-bottom: 1px solid #dcdcd6; } .how .origins th, .how .origins td { padding: 0; border: 0; }
+  .how .answers td:last-child { text-align: left; } .how .answers .figure::after { content: ' futures end good or great'; }
+}

@@ -1880,7 +1880,7 @@ node --experimental-strip-types scripts/century/nested.ts --version <number> --n
 node --experimental-strip-types scripts/century/ensemble.ts 10000 6  # futures.json, spread.json, middle.json
 node --experimental-strip-types scripts/century/levels.ts 10000 7  # levels.json, the same futures under each of the three assumptions
 node --experimental-strip-types scripts/century/ends.ts 10000 13  # ends.json, how people live in 2100 under each of the three assumptions, for the front page
-node --experimental-strip-types scripts/century/worst.ts 10000 13  # worst.json, every kind of catastrophe with its dead, the wars of each pair, the shortages, and each country in its bad futures, for the front page
+node --experimental-strip-types scripts/century/worst.ts 10000 13  # worst.json, every kind of catastrophe with its dead, how the wars of today end, the civil wars of each country, the wars of each pair, the shortages, and each country in its bad futures, for the front page
 node --experimental-strip-types scripts/century/parts.ts 10000 13  # parts.json, the parts of today's life score, and the same futures with law and liberties as one part
 node --experimental-strip-types scripts/century/levels.ts 10000 7 --without  # levels-without.json, only after a change of what is not a slow danger
 node --experimental-strip-types scripts/century/tests.ts 240 9 --write  # tests.json, the tests of tests.md, after replay.ts

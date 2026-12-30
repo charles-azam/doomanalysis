@@ -36,7 +36,7 @@ test('Every number of the engine guide is the one of the files and the code', ()
     assert.ok(rows.every((row) => row.replaceAll('\\|', '').split('|').length === rows[0].split('|').length), `${name} has a row of another length`)
   }
 
-  assert.ok(readFileSync('src/pages/method.astro', 'utf8').includes("replace(/<!--.*?-->/gs, '')"), 'the method page takes the marks out')
+  assert.ok(readFileSync('src/pages/method/details.astro', 'utf8').includes("replace(/<!--.*?-->/gs, '')"), 'the method page takes the marks out')
 })
 
 /** A sentence that lost a figure: a stop or a comma after a space or a colon, an empty pair of brackets, a sign without its number. */

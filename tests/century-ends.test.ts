@@ -57,6 +57,6 @@ test('a grade is told by countries that live so today, and the maps start from t
   // The other choice of weights moves lives between grades, and no future past its end.
   assert.deepEqual([futures, ended, used], [10000, rows.severe.ended, rows.severe.grades])
   assert.equal(sum(once) + ended, futures)
-  const page = readFileSync('src/pages/method.astro', 'utf8')
+  const page = readFileSync('src/pages/method/index.astro', 'utf8')
   assert.match(page, /id="score"/)
 })

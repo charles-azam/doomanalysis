@@ -14,7 +14,7 @@ It is an Astro site at [doomanalysis.com](https://doomanalysis.com/), served as 
 |---|---|---|
 | The future | `/`, `/century/`, `/century/you/`, `/century/hinges/`, `/century/2000/`, `/century/ai/` | How bad the simulated futures get under three assumptions, one century read as a history, one life, what an event changes, a guess tested on the past, and 2028, 2031 and 2036 if AI takes the jobs |
 | The world today | `/today/`, `/countries/<name>/`, `/world/?country=`, `/economy/`, `/industries/`, `/technologies/robotics/`, `/planet/`, `/societies/` | One map of every country with 75 statistics since 1960, three of them simulated to 2100. It leads to a page per country, then to the subjects of the atlas under seven headings |
-| Method | `/method/` | How a century is simulated, how it did on the past, what is judged and what is left out |
+| Method | `/method/` | How a century is simulated, how it did on the past and what is left out, in two minutes; every test, judgment, source and equation under `/method/details/` |
 
 The menu is in `src/model/site-navigation.ts`, the list of subjects in `src/model/subjects.ts`, the frame of every page in
 `src/layouts/Base.astro`. The address of a country comes from `slugOf` in `src/model/country-path.ts`.
@@ -56,6 +56,7 @@ in `public/share/`, with their alt texts in `src/data/share.ts`. `npm run pictur
 | `node --experimental-strip-types scripts/century/ensemble.ts 10000` | Runs all the futures and writes the figures of the shelf and of Your life |
 | `node --experimental-strip-types scripts/century/levels.ts 10000` | Runs all the futures under each of the three assumptions and counts the worst level each reaches, for the method page |
 | `node --experimental-strip-types scripts/century/ends.ts 10000 13` | Runs all the futures under each of the three assumptions and counts how people live in 2100, for the front page |
+| `node --experimental-strip-types scripts/century/worst.ts 10000 13` | Runs all the futures and counts the catastrophes, how the wars of today end, the civil wars and the wars between states, for the front page |
 | `node --experimental-strip-types scripts/century/parts.ts 10000 13` | Writes what the life score of each country is made of, and how the futures would end under another choice of weights |
 | `node --experimental-strip-types scripts/century/tests.ts 240 9 --write` | Runs the tests of [tests.md](research/century/tests.md) and writes the table of the method page |
 | `node --experimental-strip-types scripts/century/ai.ts` | Runs 2028 to 2036 with every job kept and with the jobs lost to AI, for `/century/ai/` |
