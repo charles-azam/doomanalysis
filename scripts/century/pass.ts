@@ -12,15 +12,16 @@ import { marks } from './marks.ts'
 import { parts } from './parts.ts'
 import { share } from './pool.ts'
 import { stamped, type Made } from './stamp.ts'
+import { worst } from './worst.ts'
 
 /**
  * Plays the futures of the site once and hands each to every script that counts something on them:
- * ensemble.ts (futures.json, spread.json, middle.json), countries.ts (ahead.json), levels.ts, ends.ts, parts.ts, behind.ts and marks.ts (telling/shares.json).
+ * ensemble.ts (futures.json, spread.json, middle.json), countries.ts (ahead.json), levels.ts, ends.ts, parts.ts, behind.ts, marks.ts (telling/shares.json) and worst.ts.
  * nice node --experimental-strip-types scripts/century/pass.ts [--futures 10000] [--workers 7] [--folder src/data/century] [--only levels,ends]
  * Two more are asked for by name: `spared` for levels-without.json, the levels without the slow dangers, and `drawn` for middle-drawn.json, the futures by which growth was set.
- * One future takes about two seconds of one core, and the first seven counts play 40,000.
+ * One future takes about two seconds of one core, and the first eight counts play 40,000.
  */
-const counters = { spread: spread, countries: countries, levels: levels, ends: ends, parts: parts, behind: behind, marks: marks, spared: spared, drawn: drawn }
+const counters = { spread: spread, countries: countries, levels: levels, ends: ends, parts: parts, behind: behind, marks: marks, worst: worst, spared: spared, drawn: drawn }
 type Name = keyof typeof counters
 /** The parts of each count are its own: only its `write` reads them. */
 const counterOf = (name: Name): Counter<unknown> => counters[name] as Counter<unknown>
@@ -41,7 +42,7 @@ if (!isMainThread) {
     parentPort!.postMessage(null)
   })
 } else {
-  const { values: options } = parseArgs({ options: { futures: { type: 'string', default: '10000' }, workers: { type: 'string', default: '7' }, folder: { type: 'string', default: 'src/data/century' }, only: { type: 'string', default: 'spread,countries,levels,ends,parts,behind,marks' } } })
+  const { values: options } = parseArgs({ options: { futures: { type: 'string', default: '10000' }, workers: { type: 'string', default: '7' }, folder: { type: 'string', default: 'src/data/century' }, only: { type: 'string', default: 'spread,countries,levels,ends,parts,behind,marks,worst' } } })
   const chosen = options.only.split(',') as Name[], futures = Math.ceil(Number(options.futures) / step) * step, began = Date.now()
   const needs = chosen.map((name) => counterOf(name).needs(futures))
   const batches = (Object.keys(arms) as Arm[]).flatMap((arm) => Array.from({ length: Math.ceil(Math.max(...needs.map((need) => need[arm] ?? 0)) / step) }, (_, k): Batch => ({ arm: arm, first: 1 + k * step, count: step })))

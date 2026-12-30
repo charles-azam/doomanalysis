@@ -194,6 +194,8 @@ export function Book({ daily, first, spots, countries, shelf, written, turns }: 
         if (ready) ready()
         else if (twice && !scroll) after.current = () => { (text.current?.querySelector('.twice') ?? text.current?.querySelector('.outcome'))?.scrollIntoView({ block: 'start', behavior: 'instant' }); hold() }
         else if (struck && !scroll) after.current = () => { const told = text.current?.querySelector('.outcome')?.closest('.left')?.previousElementSibling; if (told) window.scrollBy({ top: told.getBoundingClientRect().top - (phone() ? covered() + 14 : window.innerHeight * 0.2), behavior: 'instant' }); hold() }
+        // The maps of the front page open a future at the year of what they show, or at its line in the list of what else happened.
+        else if (/^#(also-)?20\d\d$/.test(window.location.hash) && !scroll) after.current = () => { const year = window.location.hash.slice(-4), also = window.location.hash.startsWith('#also'), told = also ? [...(text.current?.querySelectorAll<HTMLElement>('.besides li') ?? [])].find(({ textContent }) => textContent?.startsWith(`${year}:`)) : [...(text.current?.querySelectorAll<HTMLElement>('[data-year]') ?? [])].find(({ dataset }) => parseInt(dataset.year!) >= Number(year)); if (told) window.scrollBy({ top: told.getBoundingClientRect().top - (phone() ? covered() + 14 : window.innerHeight * 0.2), behavior: 'instant' }); hold() }
         else if (scroll !== null) after.current = () => { window.scrollTo({ top: scroll, behavior: 'instant' }) }
       } })
     }

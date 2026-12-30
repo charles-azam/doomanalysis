@@ -29,7 +29,7 @@ Retired addresses are redirected in `worker/index.ts`, each straight to its last
 
 | Start | What to try | What to keep |
 |---|---|---|
-| [The front page](https://doomanalysis.com/) | Read how people live in 2100, pass over a country on the four maps, then open a future | The counts come from `src/data/century/ends.json`, for the page and for the picture of a shared link. The squares, the globe and the maps share one scale. The three assumptions stand together |
+| [The front page](https://doomanalysis.com/) | Read how people live in 2100, pass over a country on the six maps, then press a catastrophe | The counts come from `src/data/century/ends.json`, for the page and for the picture of a shared link. The bad futures, the catastrophes and the wars come from `worst.json`, where a future that ends counts as the worst. The squares, the globe and the maps share one scale. The three assumptions stand together |
 | [A century](https://doomanalysis.com/century/) | Open an event, take it out, compare the two worlds | Every event leads to its causes in that future and to a source of today |
 | [One life](https://doomanalysis.com/century/you/) | Choose a year and a country, then share the link | The title of the shared link says whose life it is |
 | [Test your guess](https://doomanalysis.com/century/2000/) | Name five countries, then read the scores | The engine starts with what was known then |

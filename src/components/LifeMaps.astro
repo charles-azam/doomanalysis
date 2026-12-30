@@ -1,35 +1,28 @@
 ---
-import { geoNaturalEarth1, geoPath } from 'd3-geo'
-import { feature } from 'topojson-client'
-import type { GeometryCollection, Topology } from 'topojson-specification'
-import geography from 'world-atlas/countries-110m.json'
 import partsFile from '../data/century/parts.json'
-import { ahead, inSentence, nations } from '../data/century/nations.ts'
-import { gradeOf, grades, measures } from '../model/century/grades.ts'
+import worstFile from '../data/century/worst.json'
+import { lands, others, viewBox } from '../data/century/lands.ts'
+import { inSentence, nations } from '../data/century/nations.ts'
+import { blank, gradeOf, grades, measures } from '../model/century/grades.ts'
 import type { PartsFile } from '../model/century/parts-file.ts'
+import type { WorstFile } from '../model/century/worst.ts'
 
-/** How people live in every country, on four maps of one scale: today, and a bad, a middle and a good 2100. A country pointed at shows what its score is made of. */
-const { places } = partsFile as unknown as PartsFile, size = { width: 440, height: 214 }
-/** The left of the map holds only sea and the far side of Fiji, which is drawn on the right. */
-const cut = 34
-const topology = geography as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>, world = feature(topology, topology.objects.countries)
-const drawn = { ...world, features: world.features.filter((shape) => String(shape.id) !== '010') }, path = geoPath(geoNaturalEarth1().fitSize([size.width, size.height], drawn)).digits(1)
-const byNumeric = new Map(nations.map((nation) => [nation.numeric, nation]))
-const lands = drawn.features.map((shape) => ({ nation: byNumeric.get(shape.properties.name === 'Kosovo' ? 'XKX' : String(shape.id)), line: path(shape) ?? '' }))
-const known = lands.flatMap(({ nation, line }) => (nation === undefined ? [] : [{ iso3: nation.iso3, line: line }])), others = lands.filter(({ nation }) => nation === undefined).map(({ line }) => line).join('')
-/** Today, then the low, the middle and the high of eight futures in ten in 2100. */
-const scores = (iso3: string): [number, number, number, number] => { const { score } = ahead.countries[iso3]; return [score[0][1], ...score[score.length - 1]] }
-const maps = [{ title: 'Today', says: '' }, { title: '2100, a bad future', says: '1 in 10 is worse' }, { title: '2100, the middle future', says: 'half are worse' }, { title: '2100, a good future', says: '1 in 10 is better' }]
-  .map((map, at) => ({ ...map, counts: grades.map(({ name }, grade) => `${nations.filter(({ iso3 }) => gradeOf({ share: scores(iso3)[at] }) === grade).length} ${name.toLowerCase()}`).join(', ') }))
+/** How people live in every country, on maps of one scale: today, a good, a middle and a bad 2100, the worst year on the way there, and the end. A country pointed at shows what its score is made of. */
+const { places } = partsFile as unknown as PartsFile, worst = worstFile as unknown as WorstFile
+/** Today, then the low, the middle and the high of eight futures in ten in 2100, then the worst year of a bad future. */
+const scores = (iso3: string): number[] => { const [low, middle, high, , year] = worst.places[iso3]; return [places[iso3].score, low, middle, high, year] }
+const once = Math.round(worst.futures / worst.ended)
+const maps = [{ title: 'Today', says: '', at: 0 }, { title: '2100, a good future', says: '1 in 10 is better', at: 3 }, { title: '2100, the middle future', says: 'half are worse', at: 2 }, { title: '2100, a bad future', says: '1 in 10 is worse', at: 1 }, { title: 'The worst year on the way', says: '1 in 10 is worse', at: 4 }]
+  .map((map) => ({ ...map, counts: grades.map(({ name }, grade) => `${nations.filter(({ iso3 }) => gradeOf({ share: scores(iso3)[map.at] }) === grade).length} ${name.toLowerCase()}`).join(', ') }))
 const hundred = (share: number): number => Math.round(100 * share)
-const book = Object.fromEntries(known.map(({ iso3 }) => {
+const book = Object.fromEntries(lands.map(({ iso3 }) => {
   const nation = nations.find((entry) => entry.iso3 === iso3)!, own = scores(iso3), { parts, war } = places[iso3]
   return [iso3, [nation.name, nation.path, inSentence({ name: nation.name }), grades[gradeOf({ share: own[0] })].name.toLowerCase(), own.map(hundred), parts.map((part) => (part === null ? null : hundred(part))), hundred(war)]]
 }))
 ---
 
 <div class="life-maps">
-  <svg class="lands" width="0" height="0" aria-hidden="true"><defs>{known.map(({ iso3, line }) => <path id={`land-${iso3}`} d={line} />)}<path id="land-others" d={others} /></defs></svg>
+  <svg class="lands" width="0" height="0" aria-hidden="true"><defs>{lands.map(({ iso3, line }) => <path id={`land-${iso3}`} d={line} />)}<path id="land-others" d={others} /></defs></svg>
   <div class="reading">
     <ul class="scale">{grades.map(({ name, color }) => <li><i style={`background:${color}`} />{name}</li>)}<li><i class="none" />Not simulated</li></ul>
     <div class="card">
@@ -39,22 +32,30 @@ const book = Object.fromEntries(known.map(({ iso3 }) => {
     </div>
   </div>
   <div class="maps">
-    {maps.map(({ title, says, counts }, at) => (
+    {maps.map(({ title, says, counts, at }) => (
       <figure>
         <figcaption>{title}{says !== '' && <small>{says}</small>}</figcaption>
-        <svg viewBox={`${cut} 0 ${size.width - cut} ${size.height}`} role="img" aria-label={`${title}: ${counts}`}>
+        <svg viewBox={viewBox} role="img" aria-label={`${title}: ${counts}`}>
           <use href="#land-others" class="none" />
-          {known.map(({ iso3 }) => <use href={`#land-${iso3}`} data-iso={iso3} fill={grades[gradeOf({ share: scores(iso3)[at] })].color} />)}
+          {lands.map(({ iso3 }) => <use href={`#land-${iso3}`} data-iso={iso3} fill={grades[gradeOf({ share: scores(iso3)[at] })].color} />)}
           <use class="on" />
         </svg>
       </figure>
     ))}
+    <figure>
+      <figcaption>The end<small>1 future in {once}</small></figcaption>
+      <svg viewBox={viewBox} role="img" aria-label={`The end, in ${worst.ended.toLocaleString('en-US')} futures of ${worst.futures.toLocaleString('en-US')}: every country`}>
+        <use href="#land-others" class="none" />
+        {lands.map(({ iso3 }) => <use href={`#land-${iso3}`} data-iso={iso3} fill={blank} />)}
+        <use class="on" />
+      </svg>
+    </figure>
   </div>
   <script type="application/json" set:html={JSON.stringify(book)} />
 </div>
 
 <script>
-  type Entry = [name: string, path: string, inside: string, grade: string, scores: [number, number, number, number], parts: (number | null)[], war: number]
+  type Entry = [name: string, path: string, inside: string, grade: string, scores: [now: number, low: number, middle: number, high: number, year: number], parts: (number | null)[], war: number]
   for (const root of document.querySelectorAll<HTMLElement>('.life-maps')) {
     const book = JSON.parse(root.querySelector('script')!.textContent ?? '{}') as Record<string, Entry>
     const who = root.querySelector('.who')!, more = root.querySelector('.more-of')!, rows = [...root.querySelectorAll<HTMLElement>('.card li')], opening = who.innerHTML
@@ -68,12 +69,13 @@ const book = Object.fromEntries(known.map(({ iso3 }) => {
       root.classList.toggle('reads', entry !== undefined)
       more.replaceChildren()
       if (entry === undefined) { who.innerHTML = opening; for (const row of rows) row.querySelector('b')!.textContent = ''; return }
-      const [name, path, inside, grade, [now, low, middle, high], parts, war] = entry
-      const title = document.createElement('b'), today = document.createElement('span'), later = document.createElement('span'), link = document.createElement('a')
+      const [name, path, inside, grade, [now, low, middle, high, year], parts, war] = entry
+      const title = document.createElement('b'), today = document.createElement('span'), later = document.createElement('span'), lowest = document.createElement('span'), link = document.createElement('a')
       title.textContent = name
       today.textContent = `${now} of 100 today, ${grade}`
       later.textContent = `2100: bad ${low}, middle ${middle}, good ${high}`
-      who.replaceChildren(title, today, later)
+      lowest.textContent = `Worst year of a bad future: ${year}`
+      who.replaceChildren(title, today, later, lowest)
       rows.forEach((row, at) => { const part = parts[at]; row.style.setProperty('--share', String((part ?? 0) / 100)); row.querySelector('b')!.textContent = part === null ? 'not asked' : String(part) })
       link.href = path
       link.textContent = `More on ${inside}`

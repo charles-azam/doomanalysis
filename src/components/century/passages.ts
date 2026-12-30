@@ -39,6 +39,13 @@ export function passagesOf({ chapter, notes }: { chapter: Chapter; notes: Record
   })
 }
 
+/** What an address with a year opens: the first passage from that year on (`#2063`), or the line of that year in the list of what else happened (`#also-2037`). */
+export function openedAt({ chapters, notes, year, also }: { chapters: Chapter[]; notes: Record<string, Note>; year: number; also: boolean }): { year: number; content: string } | undefined {
+  if (also) { const line = chapters.flatMap((chapter) => (chapter.set ? chapter.elsewhere : [])).find((content) => content.startsWith(`${year}:`)); return line === undefined ? undefined : { year: year, content: line } }
+  const passage = chapters.flatMap((chapter) => passagesOf({ chapter: chapter, notes: notes })).find(({ shown }) => shown >= year)
+  return passage === undefined ? undefined : { year: passage.shown, content: passage.content }
+}
+
 /** The passage that tells an event, the one nearest to its own year where there are several. An event told only much later, or not at all, has none. */
 export function tellingOf({ passages, n, year }: { passages: Passage[]; /** The number of its note. */ n: number; year: number }): Passage | undefined {
   const far = (passage: Passage): number => Math.abs(passage.year - year)

@@ -6,7 +6,7 @@ import { stamp, stamps, type Made } from '../scripts/century/stamp.ts'
 const read = <T>(name: string): T => JSON.parse(readFileSync(`src/data/century/${name}.json`, 'utf8')) as T
 
 test('Every published result was made by the engine and the data of today', () => {
-  const made = stamps(), ahead = ['africa.md', 'ahead.json', 'ai.json', 'behind.json', 'bets.json', 'dangers-tests.json', 'ends.json', 'first-lives.json', 'futures.json', 'healing.json', 'heat.json', 'hinges-average', 'hinges.json', 'ifs.json', 'levels-without.json', 'levels.json', 'lucks.json', 'middle.json', 'parts.json', 'shares.json', 'shelf.json', 'slope.json', 'spread.json', 'tests.json', 'titles.json', 'weights.json']
+  const made = stamps(), ahead = ['africa.md', 'ahead.json', 'ai.json', 'behind.json', 'bets.json', 'dangers-tests.json', 'ends.json', 'first-lives.json', 'futures.json', 'healing.json', 'heat.json', 'hinges-average', 'hinges.json', 'ifs.json', 'levels-without.json', 'levels.json', 'lucks.json', 'middle.json', 'parts.json', 'shares.json', 'shelf.json', 'slope.json', 'spread.json', 'tests.json', 'titles.json', 'weights.json', 'worst.json']
   // The futures by which growth was set draw the year of AI, and what started in the past knows no assumption on AI.
   const results: Record<Made, string[]> = { ahead: ahead, drawn: ['apart.json', 'middle-drawn.json'], past: ['fresh.json', 'published.json', 'recalibrated.json', 'replay.json'] }
   for (const of of ['ahead', 'drawn', 'past'] as const) { const now = stamp({ of: of }); assert.deepEqual(results[of].filter((name) => made[name] !== now), [], `made by another engine than ${now}`) }
