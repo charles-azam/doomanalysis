@@ -133,3 +133,61 @@
   .front .wars > :first-child :is(th, td):first-child { grid-column: 1 / -1; }
   .front .wars > :last-child table { display: table; } .front .wars > :last-child thead { display: table-header-group; } .front .wars > :last-child tbody { display: table-row-group; }
 }
+/* Everything that happens in the future being played, on lanes, and in words. */
+.front .chronicle { grid-column: 1 / -1; min-width: 0; margin: 1.6rem 0 0; }
+.chronicle .sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.3rem; margin: 0.9rem 0 0.4rem; padding: 0; list-style: none; font-size: 1.06rem; color: #5f5f5a; }
+.chronicle .sizes li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.chronicle circle { fill: #111; fill-opacity: 0.82; stroke: #fff; stroke-width: 0.8; }
+.chronicle circle.none { fill: #fff; fill-opacity: 1; stroke: #111; stroke-width: 1.1; }
+.chronicle .board { position: relative; display: grid; grid-template-columns: 9.6rem minmax(0, 1fr); }
+.chronicle .lane-names { display: grid; align-content: start; font-size: 1.06rem; line-height: 1.2; color: #5f5f5a; }
+.chronicle .lane-names li { display: flex; align-items: center; padding-right: 1rem; border-bottom: 1px solid #dcdcd6; box-sizing: border-box; }
+.chronicle .lanes { position: relative; cursor: pointer; }
+.front .chronicle .lanes svg { display: block; width: 100%; max-width: none; margin: 0; overflow: visible; }
+.chronicle .lanes text { font-size: 15px; fill: #5f5f5a; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.chronicle .lanes text.middle { text-anchor: middle; }
+.chronicle .lanes text.end { text-anchor: end; }
+.chronicle .lanes .name text { fill: #111; }
+.chronicle .lanes .name line { stroke: #b9b9b2; }
+.chronicle .lanes .name.back { opacity: 0.16; }
+.chronicle .lanes .rule { stroke: #dcdcd6; }
+.chronicle .lanes .now { stroke: #025f56; stroke-width: 1.5; }
+.chronicle .lanes .stop { stroke: #111; stroke-width: 2; }
+.chronicle .lanes text.stop { stroke: #fff; stroke-width: 4px; fill: #111; }
+.chronicle .lanes .link { stroke: #025f56; stroke-width: 1.5; }
+.chronicle .lanes circle.back { opacity: 0.22; }
+.chronicle .lanes circle.linked { stroke: #025f56; stroke-width: 2.4; }
+.chronicle .lanes circle.on { fill: #025f56; fill-opacity: 1; stroke: #025f56; stroke-width: 3; }
+.chronicle .tip { position: absolute; z-index: 2; max-width: 20rem; padding: 0.35rem 0.6rem; background: #fff; border: 1px solid #111; font-size: 1.06rem; line-height: 1.3; pointer-events: none; }
+.chronicle .tip.pressed { display: none; }
+.chronicle .words { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 11fr); gap: 1.4rem 3.4rem; margin-top: 1.5rem; }
+.chronicle .one { min-height: 21rem; }
+.chronicle .when { margin: 0; font-size: 1.28rem; color: #5f5f5a; font-variant-numeric: tabular-nums; }
+.chronicle .one h3 { margin: 0.1rem 0 0; font-size: 1.7rem; line-height: 1.2; }
+.chronicle .one > .grey { margin: 0.3rem 0 0; }
+.chronicle .one h4 { margin: 1.1rem 0 0.1rem; font-size: 1.12rem; font-weight: 500; }
+.chronicle .one .why { margin: 0; padding: 0.35rem 0; font-size: 1.12rem; line-height: 1.35; color: #5f5f5a; }
+.chronicle .where { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0.9rem 0 0; font-size: 1.12rem; }
+.chronicle .where a { display: inline-flex; align-items: center; min-height: 2.4rem; }
+.chronicle ul:not(.sizes) { margin: 0; padding: 0; list-style: none; }
+.chronicle .list h3 { margin: 0; font-size: 1.28rem; font-weight: 500; }
+.chronicle .list ul { columns: 2; column-gap: 2.6rem; margin-top: 0.5rem; }
+.chronicle .list > div { min-height: 19rem; }
+.chronicle .list.whole > div { min-height: 0; margin-bottom: 1.6rem; }
+.chronicle li button { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: baseline; gap: 0 0.5rem; width: 100%; padding: 0.42rem 0; border: 0; border-bottom: 1px solid #dcdcd6; background: none; font: inherit; font-size: 1.12rem; line-height: 1.3; text-align: left; color: #111; cursor: pointer; }
+.chronicle .list li { break-inside: avoid; }
+.chronicle li button b { font-weight: 400; }
+.chronicle li button span, .chronicle li button small { font-size: 1.06rem; color: #5f5f5a; font-variant-numeric: tabular-nums; }
+.chronicle li button:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.chronicle li button.on, .chronicle li button.on :is(span, small) { color: #025f56; }
+.chronicle .more { min-height: 2.75rem; margin-top: 0.4rem; padding: 0; border: 0; background: none; font: inherit; font-size: 1.12rem; color: #025f56; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; cursor: pointer; }
+@media (max-width: 960px) {
+  .chronicle .board { grid-template-columns: minmax(0, 1fr); }
+  .chronicle .lane-names { position: absolute; inset: 0 auto auto 0; pointer-events: none; }
+  .chronicle .lane-names li { align-items: flex-start; border: 0; }
+  .chronicle .lanes .name { display: none; }
+  .chronicle .tip.pressed { display: block; }
+  .chronicle .words { grid-template-columns: minmax(0, 1fr); }
+  .chronicle .one { min-height: 17rem; }
+}
+@media (max-width: 620px) { .chronicle .list ul { columns: 1; } .chronicle .lanes text { font-size: 14px; } }
