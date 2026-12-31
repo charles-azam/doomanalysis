@@ -1,4 +1,4 @@
-import { useMemo, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react'
 import { AtlasMap } from './AtlasMap.tsx'
 import { amount, unitAfter } from '../model/atlas-present.ts'
 import { countryScale } from '../model/earth/national.ts'
@@ -8,20 +8,28 @@ import '../styles/world-start.css'
 
 type Country = { id: string; name: string; numeric: string; point?: [number, number] }
 
-function WorldMeasureMap({ measure, countries, choose }: { measure: WorldMeasure; countries: Country[]; choose: (id: string) => void }) {
-  const { title, unit, when, values, words, ticks } = measure
+/** A figure with its unit. The unit of an index goes without saying. */
+function written({ value, unit }: { value?: number; unit: string }): string {
   const money = unit === 'US$' ? 'USD' : unit
+  return amount({ value, unit: money }) + (value === undefined || unit.startsWith('index') ? '' : unitAfter({ unit: money }))
+}
+
+function WorldMeasureMap({ measure, whole, countries, choose }: { measure: WorldMeasure; whole: boolean; countries: Country[]; choose: (id: string) => void }) {
+  const { title, when, words } = measure
+  const [shown, beside] = whole && measure.amount ? [measure.amount, measure] : [measure, measure.amount]
+  const { unit, values, ticks } = shown
   const scale = useMemo(
     () => (ticks ? countryScale({ name: title, unit, ticks }) : mapScale({ values: Object.values(values), unit })),
     [title, unit, ticks, values],
   )
   const marks = countries.map((country) => {
-    const value = values[country.id]
+    const value = values[country.id], other = beside?.values[country.id]
     return {
       ...country,
       value,
-      label: amount({ value, unit: money }) + (value === undefined || unit.startsWith('index') ? '' : unitAfter({ unit: money })),
-      detail: words?.[country.id],
+      label: written({ value, unit }),
+      // The share and what it amounts to go together.
+      detail: [words?.[country.id], beside && other !== undefined ? written({ value: other, unit: beside.unit }) : undefined].filter(Boolean).join(' · ') || undefined,
     }
   })
   return <AtlasMap interactive marks={marks} scale={scale} chosen="" onPick={choose} title={title + ' · ' + unit + ' · ' + when} />
@@ -45,6 +53,22 @@ export function WorldStart({
   choose: (id: string) => void
 }) {
   const links = quickLinks({ countries })
+  const [asked, ask] = useState(false)
+  const amounts = measure?.amount, whole = asked && amounts !== undefined, source = (whole ? amounts : measure)?.source
+  // The address keeps the amounts under the same words as the map of the world today.
+  useEffect(() => {
+    const read = () => ask(new URL(location.href).searchParams.get('units') === 'absolute')
+    read()
+    window.addEventListener('popstate', read)
+    return () => window.removeEventListener('popstate', read)
+  }, [])
+  function turn(next: boolean) {
+    const url = new URL(location.href)
+    if (next) url.searchParams.set('units', 'absolute')
+    else url.searchParams.delete('units')
+    history.replaceState(history.state, '', url)
+    ask(next)
+  }
   function follow(event: MouseEvent, id: string) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
@@ -57,7 +81,22 @@ export function WorldStart({
         {line ??
           (measure && (
             <>
-              {measure.title} · {measure.unit} · {measure.when} · <a href={measure.source.href}>{measure.source.label}</a>
+              {measure.title} ·{' '}
+              {amounts ? (
+                <span role="group" aria-label="Colour the map by">
+                  {amounts.choice.map((word, at) => (
+                    <span key={word}>
+                      {at > 0 && ' · '}
+                      <button type="button" aria-pressed={whole === (at > 0)} onClick={() => turn(at > 0)}>
+                        {word}
+                      </button>
+                    </span>
+                  ))}
+                </span>
+              ) : (
+                measure.unit
+              )}{' '}
+              · {measure.when} · <a href={source!.href}>{source!.label}</a>
             </>
           ))}
       </p>
@@ -78,7 +117,7 @@ export function WorldStart({
           </a>
         ))}
       </div>
-      {map ?? (measure && <WorldMeasureMap measure={measure} countries={countries} choose={choose} />)}
+      {map ?? (measure && <WorldMeasureMap measure={measure} whole={whole} countries={countries} choose={choose} />)}
     </section>
   )
 }

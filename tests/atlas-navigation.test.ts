@@ -46,6 +46,32 @@ test('every page of a country opens on a world map with a title, a unit, a year,
   }
 })
 
+test('a map that opens on a share gives the amount behind it for the same countries, and the arithmetic holds', () => {
+  const start = (key: Parameters<typeof chapterStart>[0]['chapter']) => chapterStart({ chapter: key })!
+  const starts = {
+    water: start('water'), land: start('land'), forests: start('forests'), minerals: start('minerals'), migration: start('migration'), communities: start('communities'),
+    profile: economyStarts.profile(), dependencies: economyStarts.dependencies(),
+  }
+  for (const [key, { unit, values, amount }] of Object.entries(starts)) {
+    // Surveys of faith ask different groups of people: a page of the census gives their number where the source does.
+    if (key === 'communities') { assert.equal(amount, undefined); continue }
+    assert.ok(amount && amount.unit !== '%' && amount.choice[0] !== amount.choice[1] && amount.source.href.startsWith('https://'), key)
+    const shared = Object.keys(values).filter((id) => id in amount.values)
+    assert.ok(shared.length > 0.95 * Object.keys(values).length, `${key}: ${shared.length}`)
+    const { ticks } = amount
+    for (const [id, value] of Object.entries(amount.values)) {
+      assert.ok(names.has(id) && Number.isFinite(value) && value >= 0, key + ' ' + id)
+      if (ticks) assert.ok(value <= ticks.at(-1)!, key + ' leaves its key at ' + id)
+      if (unit === '%' && values[id] === 0) assert.equal(value, 0, key + ' ' + id)
+    }
+  }
+  const { land, forests, migration, dependencies } = starts
+  // France: 17.9 of 53.9 million hectares under crops; its own share of the land follows from the two.
+  assert.ok(Math.abs(land.amount!.values.FRA / (land.values.FRA / 100) - forests.amount!.values.FRA / (forests.values.FRA / 100)) < 1.5)
+  assert.ok(migration.amount!.values.USA > migration.amount!.values.QAT && migration.values.QAT > migration.values.USA)
+  assert.ok(dependencies.amount!.values.MEX > 1e11 && dependencies.words!.MEX === 'United States')
+})
+
 test('the quick links are the same for every reader, and only those the page has', () => {
   assert.deepEqual(quickLinks({ countries }).map(({ id }) => id), [...quickCountries])
   assert.deepEqual(quickLinks({ countries }).map(({ name }) => name), ['United States', 'China', 'India', 'Nigeria', 'Brazil'])

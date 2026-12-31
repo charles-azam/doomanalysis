@@ -146,6 +146,8 @@ export function NationalMap({
   const prior = useJSON<Snapshot>(priorYear ? datasetFile(book, priorYear) : undefined)
   const metric = display[current]
   const code = metric.code ?? current
+  // The hectares, tonnes or cubic metres behind a share, where the source gives them.
+  const counted = metric.denominator ? Object.entries(display).find(([key, entry]) => (entry.code ?? key) === code && !entry.denominator)?.[1] : undefined
   const areas = reportingPlaces({ countries, groups })
   const identity = areas.find((c) => c.id === id)
   const reporter = identity?.reporter ?? id
@@ -153,13 +155,14 @@ export function NationalMap({
     const data = comparison?.value
     const value = annual({ data, id: place.reporter, key: current, metric })
     const flag = data?.[place.reporter]?.[code]?.[1]
+    const whole = counted && annual({ data, id: place.reporter, key: code, metric: counted })
     return {
       ...place,
       value,
       flag,
       previous: annual({ data: prior?.value, id: place.reporter, key: current, metric }),
       label: labelFor({ value, unit: metric.unit }),
-      detail: flag ? year + ' · ' + flag : undefined,
+      detail: [whole == null ? undefined : labelFor({ value: whole, unit: counted!.unit }), flag ? year + ' · ' + flag : undefined].filter(Boolean).join(' · ') || undefined,
     }
   })
   const rows = marks.filter((m) => m.id === m.reporter)

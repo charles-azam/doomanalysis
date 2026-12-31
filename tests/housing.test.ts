@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { places } from '../src/data/atlas/energy.ts'
-import { everySeries, housingHistory } from '../src/data/atlas/housing-history.ts'
+import { behindShares, everySeries, housingHistory } from '../src/data/atlas/housing-history.ts'
 import {
   construction,
   counts,
@@ -92,6 +92,20 @@ test('Homes completed name what each office counts and rest on one population ye
   close(observation({ id: 'AUT', key: 'built' })!.value, 5.3, 0.05)
   assert.equal(median([3, 1, 2]), 2)
   assert.equal(median([4, 1, 2, 3]), 2.5)
+})
+
+test('A share of the people comes with their number, for the same country and year', () => {
+  const behind = behindShares()
+  assert.deepEqual(Object.keys(behind).sort(), ['built', 'burden', 'crowd', 'jobs', 'slum'])
+  for (const [key, least] of [['burden', 30], ['crowd', 30], ['slum', 160], ['jobs', 165], ['built', 15]] as const) {
+    const rows = Object.entries(behind[key]!)
+    assert.ok(rows.length >= least, key + ' ' + rows.length)
+    for (const [id, people] of rows) assert.ok(Number.isInteger(people) && people >= 0, key + ' ' + id)
+  }
+  // France: 6.4% of 69 million people; India has more building workers than France has people.
+  close(behind.burden!.FRA / 68.9e6, observation({ id: 'FRA', key: 'burden' })!.value / 100, 0.001)
+  assert.ok(behind.jobs!.IND > 69e6)
+  assert.equal(behind.built!.USA, counts.USA[1])
 })
 
 test('Income groups and the US cost survey add up', () => {

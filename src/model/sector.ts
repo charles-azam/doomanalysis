@@ -695,6 +695,14 @@ export function linkedProduct({ slug, metric, current }: { slug: Sector; metric:
   )
 }
 
+/** The electricity or the gas behind a share, for the same country and year. Sales of electric cars and doses are not in the data. */
+export function amountBehind({ row, metric }: { row: Partial<Record<Metric, number>>; metric: Metric }): { value: number; unit: string } | undefined {
+  if (metric === 'gasRatio') return row.gasIn == null && row.gasOut == null ? undefined : { value: (row.gasIn ?? 0) - (row.gasOut ?? 0), unit: series.gasIn[1] }
+  const counted = metric === 'solarShare' ? 'solar' : metric === 'windShare' ? 'wind' : metric === 'nuclearShare' ? 'reactors' : undefined
+  const value = counted && row[counted]
+  return value == null || counted === undefined ? undefined : { value: value, unit: series[counted][1] }
+}
+
 // Use a smaller mass unit on individual labels. The colour key stays in the chart unit.
 export function sectorQuantity(value: number | undefined, unit: string) {
   if (value != null && value > 0) {

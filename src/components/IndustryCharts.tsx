@@ -176,7 +176,7 @@ export function RankedMap({
             {rank.heading('value', units || 'Value')} · {ranked.length}
           </small>
         </div>
-        <div key={metric + rank.key} className="scroll en-ranking">
+        <div key={metric + rank.key} className={'scroll en-ranking' + (ranked.some((p) => p.label.includes(' · ')) ? ' paired' : '')}>
           {rank.sort(ranked, { name: (r) => r.name, value: (r) => r.value }).map((p) => (
             <button type="button" key={p.id} aria-pressed={id === p.id} onClick={() => pick(p.id)}>
               <small>{ranked.indexOf(p) + 1}</small>

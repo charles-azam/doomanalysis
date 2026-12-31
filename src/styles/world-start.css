@@ -13,6 +13,16 @@
 .today .world-start > .sub {
   margin: 0.3rem 0 0.5rem;
 }
+.today .world-start .sub button {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.today .world-start .sub button[aria-pressed='true'] {
+  color: #111;
+  text-decoration: none;
+  cursor: default;
+}
 .world-start .start-choice {
   display: flex;
   flex-wrap: wrap;

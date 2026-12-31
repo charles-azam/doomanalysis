@@ -154,6 +154,13 @@
   padding: 0.29rem 0.1rem;
   text-decoration: none;
 }
+/* A share and the amount behind it, on one line. */
+.en-ranking.paired button {
+  grid-template-columns: 1.55rem minmax(0, 1.3fr) minmax(0, 0.55fr) 9.6rem;
+}
+.en-ranking.paired b {
+  white-space: nowrap;
+}
 .en-ranking span,
 .en-break span,
 .oil-peer span:first-child {

@@ -150,6 +150,19 @@ test('GDP uses a common dollar legend with different colours for France and Chin
   assert.notEqual(scale.shade(value('FRA')), scale.shade(value('CHN')))
   assert.notEqual(scale.shade(0), scale.shade(undefined))
 })
+test('where one country makes most of the world’s output, the others keep colours of their own', () => {
+  let crowded = 0
+  for (const { code, unit, company, places } of industries.flatMap((sector) => sector.measures)) {
+    const values = places.map((place) => place.value).filter((value) => value > 0), middle = values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)], peak = Math.max(...values)
+    if (company || unit.startsWith('%') || peak < 30 * middle) continue
+    crowded++
+    const scale = mapScale({ values, unit })
+    // The country in the middle of the ranking is a fifth of the way up the colours, or as high as a fourth root puts it.
+    assert.ok(scale.position(middle) >= Math.min(0.2, 0.99 * (middle / peak) ** 0.25), `${code}: ${scale.position(middle)}`)
+    assert.equal(scale.position(peak), 1)
+  }
+  assert.ok(crowded >= 10, String(crowded))
+})
 test('scores, percentages and negative flows retain meaningful units and zero', () => {
   const coverage = mapScale({ values: [31, 100], unit: '% land' })
   assert.deepEqual(
