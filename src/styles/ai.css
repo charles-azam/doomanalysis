@@ -26,3 +26,4 @@
 .ai section details > summary { display: inline-flex; align-items: center; min-height: 2.6rem; color: #025f56; cursor: pointer; list-style: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 .ai section details > summary::-webkit-details-marker { display: none; }
 @media (max-width: 720px) { .ai .turmoil li { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .ai .who th, .ai .who td { white-space: nowrap; } .ai .who td:first-child { white-space: normal; } .ai .who small span { display: none; } }

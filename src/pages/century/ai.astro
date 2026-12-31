@@ -69,19 +69,19 @@ const outputIn = ({ iso3, year }: { iso3: string; year: number }): number => {
 
     <section>
       <h2>Who loses work, and what it costs</h2>
-      <p class="grey">Middle of all futures · office jobs go first, the others once robots are many · dollars of 2021, at the same prices in every country</p>
+      <p class="grey">Middle of all futures · office jobs go first, the others once robots are many · income of the middle person, in dollars of 2021 at the same prices everywhere</p>
       <div class="scroll">
-        <table class="often">
+        <table class="often who">
           <thead>
-            <tr class="over"><th></th><th>office jobs</th><th colspan="3">workers out of work</th><th colspan="2">the middle person lives on, a day, in {file.years[last]}</th><th>taxes lost</th></tr>
-            <tr><th></th><th>today</th>{file.years.slice(1).map((year) => <th>{year}</th>)}<th>jobs kept</th><th>jobs lost</th><th>a year, in {file.years[last]}</th></tr>
+            <tr class="over"><th></th><th>office jobs</th><th colspan="3">out of work</th><th colspan="2">income a day, {file.years[last]}</th><th>taxes lost</th></tr>
+            <tr><th></th><th>today</th>{file.years.slice(1).map((year) => <th>{year}</th>)}<th>jobs kept</th><th>jobs lost</th><th>a year, {file.years[last]}</th></tr>
           </thead>
           <tbody>
             {largest.map((row) => (
               <tr>
                 <td><a href={row.path}>{row.name}</a></td><td>{percent(row.office)}{row.how !== 'survey' && '*'}</td>{row.out.slice(1).map((share) => <td>{percent(share)}</td>)}
                 <td>${Math.round(row.income.kept[last])}</td><td>${Math.round(row.income.lost[last])}</td>
-                <td>{amount({ value: Number((row.untaxed[last] * outputIn({ iso3: row.iso3, year: file.years[last] })).toPrecision(2)), unit: 'USD' })}<small>{(100 * row.untaxed[last]).toFixed(1)}% of output</small></td>
+                <td>{amount({ value: Number((row.untaxed[last] * outputIn({ iso3: row.iso3, year: file.years[last] })).toPrecision(2)), unit: 'USD' })}<small>{(100 * row.untaxed[last]).toFixed(1)}%<span> of output</span></small></td>
               </tr>
             ))}
           </tbody>
