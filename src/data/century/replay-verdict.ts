@@ -1,7 +1,7 @@
 import { valueOf, type History, type Miss, type Risk, type Score, type Total } from '../../model/century/replay.ts'
 import { against, apart, list, nameOf, outside, percent, simple, standing, summed } from '../../model/century/replay-words.ts'
 
-/** The plain verdict of /century/2000/ and its short stories, for readers who know no statistics. Each sentence is chosen by the scores: where the engine loses or its lead could be luck, that is what is said. */
+/** The plain verdict on the past and its short stories, for readers who know no statistics. Each sentence is chosen by the scores: where the engine loses or its lead could be luck, that is what is said. */
 
 const small = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 const word = (count: number): string => small[count] ?? String(count)

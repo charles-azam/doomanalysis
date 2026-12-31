@@ -62,7 +62,7 @@ export function pooled({ taught, kind }: { taught: readonly Taught[]; kind: Kind
     low: { countries: sum(rows.map((row) => row.low.countries)), came: sum(rows.map((row) => row.low.came)), plain: sum(rows.map((row) => row.low.plain * row.low.countries)), corrected: sum(rows.map((row) => row.low.corrected * row.low.countries)) },
   }
 }
-/** What the test says to a reader of /century/2000/. */
+/** What the test says in words. */
 export function correcting({ made }: { made: Recalibrated }): string {
   const { starts, plain, corrected, better } = pooled({ taught: made.taught, kind: 'conflict' }), helps = corrected.brier < plain.brier && better.brier > starts / 2 && better.log > starts / 2 && corrected.brier < 0.97 * plain.brier
   return `Could it have learned this from its own misses? Each start from ${made.taught[0].on} on was corrected by what the starts at least ten years older got wrong. The chances came closer from ${better.brier} of ${starts} starts, and the miss went from ${plain.brier.toFixed(3)} to ${corrected.brier.toFixed(3)}. ${helps ? 'It is not applied, and should be.' : 'That is too little, so nothing is corrected.'}`

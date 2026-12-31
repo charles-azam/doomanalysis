@@ -6,7 +6,7 @@ import { labelOf } from '../../model/century/notes.ts'
 import type { Century, Happening } from '../../model/century/setup.ts'
 import type { Words } from '../../model/century/words.ts'
 
-/** What a case of /century/hinges/ says: the steps from the event to what came of it in one history, and what comes instead in the other. Every name, year and number is read from the two runs. */
+/** What a case of an event taken out says: the steps from the event to what came of it in one history, and what comes instead in the other. Every name, year and number is read from the two runs. */
 
 const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1)
 export const listed = (names: readonly string[]): string => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`)

@@ -10,7 +10,7 @@ import { comesOf, costsOf, deadlyOf, surpriseOf } from './hinges-costs.ts'
 import { caseOf } from './hinges-told.ts'
 import { placeOf } from '../places.ts'
 
-/** What /century/hinges/ shows, read from hinges.json. The histories of its cases are run here, so that every sentence and figure of a case comes from the same two runs the reader's browser makes. */
+/** What each event costs, read from hinges.json. The histories of its cases are run here, so that every sentence and figure of a case comes from the same two runs the reader's browser makes. */
 export const hinges = file as Hinges
 const setup = loadSetup({ from: 2025 })
 const run = ({ seed }: { seed: number }) => century({ setup: setup, seed: seed, to: 2100 })
