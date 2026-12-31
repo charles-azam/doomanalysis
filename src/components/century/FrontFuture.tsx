@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BookGlobe, scoreIn, type Spot } from './BookGlobe.tsx'
 import { Chronicle } from './Chronicle.tsx'
 import type { Core } from './film.ts'
-import { OldWars, sidesOf, type OldWar } from './OldWars.tsx'
 import { beatOf, frontReel, nearestIn, type FrontFilm } from './front-film.ts'
 import { Sign } from './Sign.tsx'
 import { futureOf } from './today.ts'
@@ -17,7 +16,7 @@ import type { Entry } from '../../model/century/chronicle.ts'
  * One of the futures, played on a globe year by year, with what happens in it under the globe as the years pass. A press on a country says how it stands in that year; "Another future" computes any of them in the browser.
  * With `whole`, on the page of one future, the list stands beside the globe and everything that happens is drawn on a timeline underneath.
  */
-export function FrontFuture({ first, turns, spots, futures, whole = false, wars = {} }: { first: FrontFilm; /** The futures that take turns, one a day. */ turns: number[]; spots: Record<string, Spot>; futures: number; whole?: boolean; /** The wars of today over all the futures, for the page of one. */ wars?: Record<string, OldWar> }) {
+export function FrontFuture({ first, turns, spots, futures, whole = false }: { first: FrontFilm; /** The futures that take turns, one a day. */ turns: number[]; spots: Record<string, Spot>; futures: number; whole?: boolean }) {
   const [film, setFilm] = useState(first)
   /** The number of the future that is being computed. */
   const [coming, setComing] = useState<number | null>(null)
@@ -121,13 +120,12 @@ export function FrontFuture({ first, turns, spots, futures, whole = false, wars 
               ? <>{spot.name}{byte >= 128 && ', at war'}: {grades[gradeOf({ share: scoreIn(byte) / 100 })].name.toLowerCase()}, {scoreIn(byte)} of 100. <a href={countryPath({ name: spot.name })}>Past and future</a></>
               : said}
           </p>
-          {coming === null ? <Years key={film.seed} entries={film.entries} fought={film.ended.map(({ places }) => sidesOf({ places: places, spots: spots }))} year={year} chosen={asked?.entry ?? null} onChoose={(entry) => ask({ year: entry.year, entry: entry })} onHold={setHeld} /> : <ol className="years-list" />}
+          {coming === null ? <Years key={film.seed} entries={film.entries} fought={film.ended.map(({ places }) => places.map((iso3) => spots[iso3]?.name ?? iso3).join(' and '))} year={year} chosen={asked?.entry ?? null} onChoose={(entry) => ask({ year: entry.year, entry: entry })} onHold={setHeld} /> : <ol className="years-list" />}
           {!whole && <a className="focus" href={`/century/focus/?future=${film.seed}`}>Focus on this future</a>}
         </div>
       </figure>
       {whole && coming === null && <Chronicle seed={film.seed} entries={film.entries} stops={film.data.stops} year={year} shown={shown} chosen={asked?.entry != null} place={picked} spots={spots} onChoose={(entry) => ask({ year: entry.year, entry: entry })} onYear={(when) => ask({ year: when, entry: null })} />}
       {whole && coming === null && <p className="as-book"><a href={`/century/?future=${film.seed}`}>Read this future as a history book, written in 2100</a></p>}
-      {whole && coming === null && <OldWars ended={film.ended} wars={wars} spots={spots} />}
     </>
   )
 }

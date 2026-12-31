@@ -21,13 +21,12 @@ export function frontFilm({ volume, run, words, idle, setup }: { volume: Volume;
 /** An entry as the globe marks it. */
 export const beatOf = ({ entry, rank = 0 }: { entry: Entry; rank?: number }): Beat => ({ n: entry.n, year: entry.year, places: entry.places.slice(0, 2), line: `${[entry.says, killedSaid({ entry: entry })].filter(Boolean).join(', ')}.`, says: entry.says, heavy: rank < 5, rank: rank, weight: entry.weight, told: null })
 /** So many events the film stops at, at least so many years apart, and so many of one lane and of one country. */
-const most = 14, apart = 2, ofLane = 3, ofOld = 2, ofPlace = 2
-/** The events the film stops at. The ends of the wars of today, two at most, take no place of the wars to come. One of each decade, the heaviest that stands apart from the others and is not one more of the same, then the heaviest of what is left. */
+const most = 14, apart = 2, ofLane = 3, ofPlace = 2
+/** The events the film stops at. One of each decade, the heaviest that stands apart from the others and is not one more of the same, then the heaviest of what is left. */
 export function beatsOf({ entries }: { entries: Entry[] }): Beat[] {
   const ranked = entries.filter(({ year }) => year >= 2027).sort((a, b) => b.weight - a.weight), decadeOf = ({ year }: Entry): number => Math.floor(year / 10), kept: Entry[] = []
-  const old = ({ n }: Entry): boolean => n <= -100
   const clear = (one: Entry): boolean => !kept.some(({ year }) => Math.abs(year - one.year) < apart)
-  const fresh = (one: Entry): boolean => clear(one) && (old(one) ? kept.filter(old).length < ofOld : kept.filter((other) => other.lane === one.lane && !old(other)).length < ofLane) && kept.filter(({ places }) => places.some((iso3) => one.places.includes(iso3))).length < ofPlace
+  const fresh = (one: Entry): boolean => clear(one) && kept.filter(({ lane }) => lane === one.lane).length < ofLane && kept.filter(({ places }) => places.some((iso3) => one.places.includes(iso3))).length < ofPlace
   // The decades come in the order of their heaviest event. One that has only more of the same still gets its stop.
   for (const decade of new Set(ranked.map(decadeOf))) { const own = ranked.filter((entry) => decadeOf(entry) === decade), one = own.find(fresh) ?? own.find(clear); if (one !== undefined) kept.push(one) }
   for (const one of ranked) if (kept.length < most && fresh(one)) kept.push(one)

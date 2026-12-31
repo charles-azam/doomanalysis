@@ -34,6 +34,8 @@ const machines = new Set(['driverless-trucks', 'robot-built-homes', 'care-robot'
 const back = 3, mostFrom = 3, mostWhy = 2
 /** The people whom machines have left without work, from which it is an entry, and its weight. Judged: a billion of them weigh as much as the day AI can do the work of an office. */
 const without = [{ people: 1e8, weight: 110 }, { people: 5e8, weight: 140 }, { people: 1e9, weight: 170 }, { people: 2e9, weight: 200 }]
+/** What machines do in the two largest economies, where it shows first: the share of the office work they do there, or of the workers they leave without work, from which it is an entry. */
+const tenth = 0.1
 const near = (value: number): number => (value === 0 ? 0 : Number(value.toPrecision(3)))
 
 export function chronicleOf({ run, words, idle = [], ended = [] }: { run: Century; words: Words; /** What machines do to work, by year (idle.ts). */ idle?: Idle[]; /** How the wars of today end in it (fights.ts). */ ended?: Ended[] }): Entry[] {
@@ -78,10 +80,15 @@ export function chronicleOf({ run, words, idle = [], ended = [] }: { run: Centur
     const says = goods.length === 0 ? 'Harvests fail around the world' : goods.length <= 3 ? `Shortage of ${list(goods)}` : `Shortages of ${goods.slice(0, 2).join(', ')} and ${goods.length - 2} other goods`
     return { one: entry({ event: top, lane: 'lack', says: says, places: [], more: `${labelOf({ event: top, words: words }).replace('Shortage of ', '').replace(/^Harvests.*/, 'grain')} costs ${(top.size ?? 1).toFixed(1)} times as much` }), events: all }
   })
-  // Jobs go little by little, so no event of the record tells it: each of these marks the year in which so many people have lost theirs to machines.
-  const able = run.events.find(({ type, about }) => type === 'ai' && about === 'remote-work'), first = (reached: (year: Idle) => boolean): Idle | undefined => idle.find(reached)
-  const lostWork = [...without.map(({ people: many, weight }) => ({ at: first(({ people: out }) => out >= many), says: `${people(many)} people without work because of machines`, weight: weight })), { at: first(({ taken }) => taken >= 0.5), says: 'Machines do half of the office work of the world', weight: 130 }]
-    .flatMap(({ at, says, weight }, place) => (at === undefined ? [] : [{ ...entry({ event: { n: -1 - place, year: at.year, type: 'ai', key: `ai:jobs:${place}`, places: [], because: [] }, lane: 'machines', says: says, more: 'how fast machines take jobs is judged, not measured', weight: weight }), from: able === undefined ? [] : [able.n] }]))
+  // Jobs go little by little, so no event of the record tells it: each of these marks the year in which so many people have lost theirs to machines. The first of them can go before AI does nearly all that an office does.
+  const able = run.events.find(({ type, about }) => type === 'ai' && about === 'remote-work'), first = (reached: (year: Idle) => boolean): number | undefined => idle.find(reached)?.year
+  const steps: { year: number | undefined; says: string; weight: number; places?: string[] }[] = [
+    ...without.map(({ people: many, weight }) => ({ year: first(({ people: out }) => out >= many), says: `${people(many)} people without work because of machines`, weight: weight })),
+    { year: first(({ taken }) => taken >= 0.5), says: 'Machines do half of the office work of the world', weight: 130 },
+    { year: first(({ own }) => (own.USA?.taken ?? 0) >= tenth), says: `Machines do a tenth of the office work of ${name('USA')}`, weight: 32, places: ['USA'] },
+    ...['USA', 'CHN'].map((iso3) => ({ year: first(({ own }) => (own[iso3]?.out ?? 0) >= tenth), says: `Machines have put one worker in ten out of work in ${name(iso3)}`, weight: 48, places: [iso3] })),
+  ]
+  const lostWork = steps.flatMap(({ year, says, weight, places = [] }, place) => (year === undefined ? [] : [{ ...entry({ event: { n: -1 - place, year: year, type: 'ai', key: `ai:jobs:${place}`, places: places, because: [] }, lane: 'machines', says: says, more: 'how fast machines take jobs is judged, not measured', weight: weight }), from: able === undefined || able.year > year ? [] : [able.n] }]))
   const entries = [...arcs.map(warOf), ...run.events.flatMap(plain), ...lacks.map(({ one }) => one), ...lostWork].filter(({ lane, weight }) => lane !== 'power' || weight >= heard)
   // What an event belongs to: every number of a war or of a year of shortages leads to its entry.
   const home = new Map(entries.map(({ n }) => [n, n]))
@@ -103,11 +110,19 @@ export function chronicleOf({ run, words, idle = [], ended = [] }: { run: Centur
     one.from = [...from]
     one.why = noteOf({ event: event, century: run, words: words }).because.filter(({ n }) => !home.has(n)).slice(0, mostWhy).map(({ n, year, label }) => (n >= 0 ? `${year}: ${label}` : label))
   }
-  // The wars that were under way before the first year are told by their end. Its weight is judged: from that of a war of two small states up, with those the war killed in 2026.
-  entries.push(...ended.flatMap(({ places, killed, over, way, again, dead }, at): Entry[] => over === null ? [] : [{
-    n: -100 - at, year: over, to: over, lane: places.length === 2 ? 'war' : 'civil', says: `The war ${places.length === 2 ? `between ${list(places.map(name))}` : `in ${name(places[0])}`} ends: ${waySaid({ way: way, places: places, name: name })}`, places: places, dead: 0,
-    weight: near(45 + 25 * Math.log10(killed / 1000)), more: [(dead ?? 0) >= 1000 ? `${people(dead!)} more killed from 2027 on` : '', again === null ? '' : `war again in ${again}`].filter(Boolean).join(' · ') || undefined, from: [], why: [],
-  }]))
+  // The wars that were under way before the first year are told by their end. Those inside countries that end in one year are one entry, as its shortages are.
+  const over = ended.flatMap((war, at) => (war.over === null ? [] : [{ ...war, over: war.over, n: -100 - at }]))
+  for (const wars of Map.groupBy(over, ({ places, over: year, n }) => (places.length === 2 ? String(n) : `in ${year}`)).values()) {
+    const [lead] = wars, between = lead.places.length === 2, how = ({ way, places }: Ended): string => waySaid({ way: way, places: places, name: name })
+    const later = ({ dead, again }: Ended): string => [(dead ?? 0) >= 1000 ? `${people(dead!)} more killed from 2027 on` : '', again === null ? '' : `war again in ${again}`].filter(Boolean).join(', ')
+    entries.push({
+      n: lead.n, year: lead.over, to: lead.over, lane: between ? 'war' : 'civil', places: wars.flatMap(({ places }) => places), dead: 0, from: [], why: [],
+      says: wars.length > 1 ? `Wars end in ${list(wars.map(({ places }) => name(places[0])))}` : `The war ${between ? `between ${list(lead.places.map(name))}` : `in ${name(lead.places[0])}`} ends: ${how(lead)}`,
+      more: (wars.length > 1 ? wars.map((war) => `${name(war.places[0]).replace(/^the /, 'The ')}: ${[how(war), later(war)].filter(Boolean).join(', ')}`).join(' · ') : later(lead)) || undefined,
+      // Judged: as much as a coup where they killed a few thousand people in 2026, as much as a new war where they killed tens of thousands.
+      weight: near(10 + 25 * Math.log10(wars.reduce((sum, { killed }) => sum + killed, 0) / 1000)),
+    })
+  }
   entries.sort((a, b) => a.year - b.year || b.weight - a.weight)
   // The third war of two countries comes from the second, and only through it from the epidemic behind the first: what already led to another of its causes is left out.
   // The whole chain is read first: a war and the coup it led to can fall in one year, in either order.
@@ -129,7 +144,7 @@ export function chiefOf({ entries, most, each }: { entries: Entry[]; most: numbe
 }
 /** The name of an entry on its own lane, which already says that it is a famine or a civil war. */
 export const nameOn = ({ entry }: { entry: Pick<Entry, 'says' | 'lane'> }): string => {
-  const short = entry.says.replace(/^(?:Civil war|Famine) in (?:the )?/, '').replace(/^War between (.+) and (.+)$/, '$1 and $2').replace(/^A pandemic made by people$/, 'Made by people').replace(/ because of machines$/, '').replace(/^The war (?:in|between) (?:the )?(.+) ends: .+$/, '$1: over')
+  const short = entry.says.replace(/^(?:Civil war|Famine) in (?:the )?/, '').replace(/^War between (.+) and (.+)$/, '$1 and $2').replace(/^A pandemic made by people$/, 'Made by people').replace(/ because of machines$/, '').replace(/^The war (?:in|between) (?:the )?(.+) ends: .+$/, '$1: over').replace(/^Wars end in (?:the )?(.+)$/, '$1: over').replace(/^Machines have put (.+) out of work in (?:the )?(.+)$/, '$2: $1 out of work')
   return `${short[0].toUpperCase()}${short.slice(1)}`
 }
 /** "310,000 killed", or nothing where the record counts nobody. */

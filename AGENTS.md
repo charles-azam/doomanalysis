@@ -13,7 +13,7 @@ its evidence, diagrams and tests. [The engine guide](research/century/engine.md)
   and its history since 1960, press it to keep it, open its page. Three figures run on to 2100. There is no separate list of countries
   (Charles: a tab for them "seems like a small subset" of the page of today). What a page can show it shows there: never behind a link to a second map.
 - **The front page is for statistics on all the futures** (Charles: "the front page is only for stats on all futures"). The globe is the one exception. What belongs to a single future,
-  such as its timeline and how the wars of today end in it, is on `/century/focus/`.
+  such as its timeline, is on `/century/focus/`. There the ends of the wars of today, and what AI does to work, are events among all the others: no kind of event gets a weight of its own because it was asked for.
 - **One scale for how people live.** The front page reads the 10,000 futures, the globe and the maps in the same five grades, from great to harsh
   (`src/model/century/grades.ts`), today first: a country that has collapsed is shown collapsed. The dead are not in an average life, so the catastrophes
   are marked beside it (`src/model/century/ends.ts`). The weights of the score are a choice, the method page shows what another choice gives, and they are not changed to please one country.

@@ -104,13 +104,6 @@
 .front-future.whole .told-by { grid-column: 2; grid-row: 2 / 4; }
 .front-future.whole .years-list { height: 29rem; }
 .front .as-book { margin: 1.2rem 0 0; }
-.front .old-wars { margin-top: 1.2rem; }
-.front .old-wars td, .front .old-wars th { vertical-align: top; }
-.front .old-wars th { vertical-align: bottom; line-height: 1.15; }
-.front .old-wars td:first-child { width: 36%; }
-.front .old-wars th:last-child { max-width: 9rem; white-space: normal; }
-.front .old-wars small { display: block; font-size: 1rem; line-height: 1.3; color: #5f5f5a; }
-.front .old-wars .how { min-width: 14.5rem; text-align: left; white-space: normal; }
 
 /* What AI does to work: a map for each year. */
 .ai-work .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.4rem 2rem; margin-top: 1.4rem; }
@@ -134,15 +127,6 @@
   .front-future { margin-top: 0; }
 }
 @media (max-width: 860px) { .front-future.whole { display: block; } }
-@media (max-width: 620px) {
-  .front .old-wars, .front .old-wars tbody { display: block; } .front .old-wars thead { display: none; }
-  .front .old-wars tr { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr) minmax(0, 1fr); gap: 0.45rem 1rem; padding: 0.9rem 0; border-bottom: 1px solid #dcdcd6; }
-  .front .old-wars td { padding: 0; border: 0; text-align: left; white-space: normal; } .front .old-wars td:first-child { grid-column: 1 / -1; width: auto; }
-  .front .old-wars td:not(:first-child)::before { display: block; font-size: 1rem; color: #5f5f5a; }
-  .front .old-wars .how { min-width: 0; }
-  .front .old-wars td:nth-child(2)::before { content: 'over in'; } .front .old-wars td:nth-child(3)::before { content: 'how'; } .front .old-wars td:nth-child(4)::before { content: 'killed from 2027 on'; }
-  .front .old-wars td:nth-child(5)::before { content: 'war again'; } .front .old-wars td:nth-child(6) { grid-column: span 2; } .front .old-wars td:nth-child(6)::before { content: 'in half of all futures, over by'; }
-}
 @media (max-width: 420px) {
   .front-future figcaption { gap: 0 0.7rem; }
   .front-future .head { flex-wrap: nowrap; } .front-future .head small { display: block; line-height: 1.2; }
