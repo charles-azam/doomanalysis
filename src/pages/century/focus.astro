@@ -22,14 +22,5 @@ const { futures } = worstFile as unknown as WorstFile
     <h1>One future, year by year</h1>
     <p class="lead">One of {futures.toLocaleString('en-US')} runs of the simulation, not a forecast. Chance draws when each thing happens, so another future has others.</p>
     <FrontFuture whole first={first} turns={turns} spots={spots} futures={futures} client:load />
-    <section>
-      <h2>One life in one future</h2>
-      <p class="grey">What a person would live through, from birth to old age</p>
-      <form class="life" action="/century/you/">
-        <label>Year of birth<input name="born" type="text" inputmode="numeric" pattern="[0-9]{4}" placeholder="Year" required title="A year, such as 1998" /></label>
-        <label>Country<select name="in" required><option value="">Choose a country</option>{[...nations].sort((a, b) => a.name.localeCompare(b.name, 'en')).map((nation) => <option value={nation.iso3}>{nation.name}</option>)}</select></label>
-        <button class="button">Follow this life</button>
-      </form>
-    </section>
   </div>
 </Base>

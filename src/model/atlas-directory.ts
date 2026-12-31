@@ -10,8 +10,6 @@ import { dividesPath, type SearchPage } from './century/divides.ts'
 
 export type NamedPlace = { id: string; name: string }
 export type SearchContext = { section: Section; id: string; countries: NamedPlace[] }
-/** A history of the century written by hand: where it opens, the country of its narrator, what it is, and the words that find it. */
-export type SearchBook = { title: string; href: string; iso3: string; kind: string; words: string }
 const routes = {
   world: ['/world/', 'Statistics since 1960'],
   profile: ['/economy/profile/', pageTitle({ path: '/economy/profile/' })],
@@ -207,9 +205,8 @@ function match({ term, text }: { term: string; text: string }) {
   return (' ' + text).includes(' ' + t)
 }
 export type Topic = { title: string; category: string; href: string; key: Section; label: string; score: number }
-export function makeFinder({ pages = [], books = [], ...current }: SearchContext & { pages?: SearchPage[]; books?: SearchBook[] }) {
-  // Country pages of Divides and the written histories are listed by the site itself, one per file.
-  const kinds = new Map(books.map((book) => [book.href, book.kind]))
+export function makeFinder({ pages = [], ...current }: SearchContext & { pages?: SearchPage[] }) {
+  // Country pages of Divides are listed by the site itself, one per file.
   const known = [
     ...entries,
     ...pages.flatMap(({ iso3, words }) => {
@@ -217,7 +214,6 @@ export function makeFinder({ pages = [], books = [], ...current }: SearchContext
       const own = name === undefined ? [] : [entryOf({ key: 'country', row: [`${name}, 1960 to 2100`, countryPath({ name: name }), 'income life people future past could happen', iso3] })]
       return [...own, entryOf({ key: 'divides', row: ['What divides it, and its organizations', '', words, iso3] })]
     }),
-    ...books.map(({ title, href, iso3, words }) => entryOf({ key: 'future', row: [title, href, words, iso3] })),
   ]
   const names = new Map(current.countries.map((p) => [p.id, p.name]))
   const labels = countryMatcher(current.countries)
@@ -278,10 +274,7 @@ export function makeFinder({ pages = [], books = [], ...current }: SearchContext
         if (called.includes(phrase)) score += ids.length ? 5 : 60
       }
       if (!phrase && place && home !== place) score -= 6
-      // A story set in a country stands below what is known of it.
-      const book = kinds.get(entry.target)
-      if (place === home && book === undefined) score += ids.length ? (terms.length ? 25 : 12) : terms.length ? 4 : 2
-      if (book !== undefined && !phrase) score = ids.length ? -1 : 0
+      if (place === home) score += ids.length ? (terms.length ? 25 : 12) : terms.length ? 4 : 2
       if (ids.length && key === 'water' && entry.target === '#account' && phrase === 'water') score += 28
       if (!phrase && ids[0] === 'LBN' && key === 'lebanon') score += 5
       if (ids.length > 2 && !(triple && key === 'relations' && entry.target === '#resolution-register')) continue
@@ -313,10 +306,10 @@ export function makeFinder({ pages = [], books = [], ...current }: SearchContext
       results.push({
         title: asked && key !== 'future' ? datedTitle + ' · ' + asked : title,
         // The words of the menu stand under nothing.
-        category: book !== undefined ? 'A history to 2100' : sections.some((section) => section.href === href) ? '' : titleFor(key),
+        category: sections.some((section) => section.href === href) ? '' : titleFor(key),
         href,
         key,
-        label: book ?? (key === 'industry' || key === 'future' ? '' : name + pair),
+        label: key === 'industry' || key === 'future' ? '' : name + pair,
         score,
       })
     }

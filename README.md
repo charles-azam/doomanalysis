@@ -12,7 +12,7 @@ It is an Astro site at [doomanalysis.com](https://doomanalysis.com/), served as 
 
 | Menu | Addresses | What they show |
 |---|---|---|
-| The future | `/`, `/century/focus/`, `/century/2027/`, `/century/`, `/century/you/`, `/century/hinges/`, `/century/2000/`, `/century/ai/` | How the 10,000 futures end, one future year by year with everything that happens in it, the predictions for 2027 and how they do, one century read as a history, one life, what an event changes, a guess tested on the past, and the years 2028 to 2050 as AI takes the jobs |
+| The future | `/`, `/century/focus/`, `/century/2027/`, `/century/ai/` | How the 10,000 futures end, one future year by year with everything that happens in it, the predictions for 2027 and how they do, and the years 2028 to 2050 as AI takes the jobs |
 | The world today | `/today/`, `/countries/<name>/`, `/world/?country=`, `/economy/`, `/industries/`, `/technologies/robotics/`, `/planet/`, `/societies/` | One map of every country with 75 statistics since 1960, three of them simulated to 2100. It leads to a page per country, then to the subjects of the atlas under seven headings |
 | Method | `/method/` | How a century is simulated, how it did on the past and what is left out, in two minutes; every test, judgment, source and equation under `/method/details/` |
 
@@ -47,11 +47,11 @@ in `public/share/`, with their alt texts in `src/data/share.ts`. `npm run pictur
 
 ## The Century simulation
 
-`/century/` runs in the reader's browser from committed data. [The engine](research/century/engine.md) says what is fitted, what is published and what is judged.
+Another future is played in the reader's browser from committed data. [The engine](research/century/engine.md) says what is fitted, what is published and what is judged.
 
 | Command | What it does |
 |---|---|
-| `npm run century:check` | Checks every country file, every telling and every written history, if there is one, against its rules |
+| `npm run century:check` | Checks every country file, and every telling against its rules |
 | `node --experimental-strip-types scripts/century/record.ts 7 2030` | Prints what happens in one decade of future 7, with causes |
 | `node --experimental-strip-types scripts/century/pass.ts --workers 13` | Plays every future once, under each of the three assumptions, and writes what the front page, the method page, the country pages and the shelf count on them. `--only ends,levels` counts some of it |
 | `node --experimental-strip-types scripts/century/tests.ts 240 9 --write` | Runs the tests of [tests.md](research/century/tests.md) and writes the table of the method page |

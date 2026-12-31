@@ -1,4 +1,4 @@
-import { owedTo, type Book } from '../../model/century/book.ts'
+import type { Book } from '../../model/century/book.ts'
 import { hungerOf, inWords, lossOf, people, slowDeadOf } from '../../model/century/measure.ts'
 import type { Century, Happening } from '../../model/century/setup.ts'
 import { blank, gradeOf, grades } from '../../model/century/grades.ts'
@@ -105,18 +105,8 @@ export function struckIn({ run }: { run: Century }): Struck[] {
   return Array.from({ length: (until - run.from) * n }, (_, k) => k + n).flatMap((row): Struck[] => { const lost = (1000 * killed[row]) / Math.max(1, pop[row] + killed[row]); return lost < 2 ? [] : [[Math.floor(row / n), row % n, Math.round(lost)]] })
 }
 
-/** How many fewer people a century kills without an event. Where all the rest moves the sum by less than one in fifty, it is the event's own dead: the two figures are then one. */
-export const sparedBy = ({ spared, own }: { spared: number; own: number }): number => (Math.abs(spared - own) <= 0.02 * own ? own : spared)
-/** The lives that taking an event out changes, where the event is the reason and not the luck of the years after it (owedTo): the people who are not killed, or else the people there are at the end. */
-export function livesOf({ own, spared, alive }: { /** The people whom the event killed. */ own: number; spared: number; alive: number }): { count: number; text: 'fewer killed' | 'more alive in 2100'; /** Beside those not killed, how many more there are at the end. */ more: number | null } | null {
-  const fewer = owedTo({ own: own, change: sparedBy({ spared: spared, own: own }) }), more = owedTo({ own: own, change: alive })
-  return fewer !== null ? { count: fewer, text: 'fewer killed', more: more } : more !== null ? { count: more, text: 'more alive in 2100', more: null } : null
-}
-
 /** 352 million, 4.8 billion: for a sentence. */
 export const crowd = ({ count }: { count: number }): string => (count >= 1e9 ? `${(count / 1e9).toFixed(1)} billion` : count >= 1e6 ? `${Math.round(count / 1e6)} million` : `${Math.max(1, Math.round(count / 1000)).toLocaleString('en-US')} thousand`)
-/** The people a year killed, out of all who lived in it where they were a billion or more: 9.0 of 9.4 billion. What is left is the people alive at its end. */
-export const killedOf = ({ dead, left }: { dead: number; /** The people alive at the end of the year. */ left: number }): string => (dead >= 1e9 ? `${(dead / 1e9).toFixed(1)} of ${((dead + left) / 1e9).toFixed(1)} billion` : crowd({ count: dead }))
 /** A colour gone dark by a share from 0 to 1. */
 export function darker({ color, by }: { color: string; by: number }): string {
   const value = Number.parseInt(color.slice(1), 16)
@@ -125,8 +115,6 @@ export function darker({ color, by }: { color: string; by: number }): string {
 
 /** How much darker a country is after a year that killed so many in a thousand of its people, and from where on it is drawn so. */
 const shade = ({ lost, since }: { lost: number; since: number }): number => (0.22 + 1.25 * Math.sqrt(lost / 1000)) / (1 + since), seen = 0.12
-/** Whether any country is drawn darker in a year than its life score would have it. */
-export const darkIn = ({ struck, year, stops }: { struck: Struck[]; year: number; stops: number | null }): boolean => (stops === null || year < stops) && struck.some(([at, , lost]) => { const since = year - 2025 - at; return since >= 0 && since < 3 && shade({ lost: lost, since: since }) > seen })
 /** The colour of every country in one year, in the order of the engine: that of its life score, darkened for as long as many of its people are killed and a little for two years after. From the year in which a record stops they are all black. */
 export function coloursIn({ shades, struck, count, year, stops }: { /** The life scores as the page has them (telling.ts). */ shades: Uint8Array; struck: Struck[]; count: number; year: number; stops: number | null }): { color: string; lost: number; war: boolean }[] {
   if (stops !== null && year >= stops) return Array.from({ length: count }, () => ({ color: blank, lost: 0, war: false }))
@@ -138,23 +126,4 @@ export function coloursIn({ shades, struck, count, year, stops }: { /** The life
     const { color } = grades[gradeOf({ share: (byte & 127) / 100 })]
     return { color: lost > seen ? darker({ color: color, by: Math.min(0.92, lost) }) : color, lost: lost, war: byte >= 128 }
   })
-}
-
-/** A number that stands over a mark: its words, and whether they are set to the left of it, to the right or on it. */
-export type Label = { text: string; side: 'left' | 'right' | 'on' }
-/** The marks that have room for their number, the largest first, so that no two numbers touch: single years by their year, long wars by their middle. A number stands beside its mark where it would otherwise hang over another one. */
-export function labelled({ marks }: { marks: { /** Its year, and where that lies from 0 to 100. */ at: number; x: number; dead: number; text: string }[] }): Map<number, Label> {
-  const kept = new Map<number, Label>(), taken: [number, number][] = []
-  for (const { at, x: centre, text } of [...marks].sort((a, b) => b.dead - a.dead)) {
-    if (kept.has(at)) continue
-    // In hundredths of the chart: a letter on a small phone, the step from the mark to a number beside it, and the least room between two numbers.
-    const wide = text.length * 1.75, step = 1.2, apart = 2
-    const spots = ([['on', centre - wide / 2], ['right', centre + step], ['left', centre - wide - step]] as const)
-      .filter(([, from]) => from >= 0 && from + wide <= 100 && taken.every(([start, end]) => from >= end + apart || from + wide <= start - apart))
-    const spot = spots.find(([, from]) => marks.every((mark) => mark.at === at || mark.x < from - 1 || mark.x > from + wide + 1)) ?? spots[0]
-    if (!spot) continue
-    kept.set(at, { text: text, side: spot[0] })
-    taken.push([spot[1], spot[1] + wide])
-  }
-  return kept
 }

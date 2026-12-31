@@ -72,7 +72,6 @@ type How = 'agreement' | 'ceasefire' | 'government victory' | 'rebel victory' | 
 const factual = /^(lead |ended$|how |toll( so far)?$|won$|ousted$|ally |known |since |war over$|hazard toll|plague (near|before)$|plagues near|nuclear few)/
 /** Plain sentences of which there are a dozen or two: a reader who has had them all has them again. No more than so many are passed over at one place, and the address of a telling stays short. */
 const scarce = /^(line |title |truce$|famine|(plague|nuclear) toll$|goes on|war long$|why (clash|war|fell|ousted|shortage|hazard|warming))/, passes = 3
-export type Teller = ReturnType<typeof tellerOf>
 export function tellerOf({ century, words, voice, plan, telling = firstTelling }: { century: Century; words: Words; voice: Draws; plan: Plan; telling?: Telling }) {
   const wording = wordingOf({ seed: century.seed })
   const until = century.stopped ?? century.to

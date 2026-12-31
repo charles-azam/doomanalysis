@@ -118,7 +118,7 @@ const judged = [...first.map((head) => assumed.find((entry) => entry.head === he
 /** How many of a long list stand open. */
 const open = 3
 /** The full note, kept in one place, without the marks that scripts/century/guide.ts finds its numbers by. Its links to other notes of the repository lead to the parts of this page. */
-const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[^>]*>.*?<\/h1>/s, '').replaceAll('href="data.md"', 'href="#data"').replaceAll('href="replay.md"', 'href="/century/2000/"').replace(/<a href="[a-z-]+\.md">(.*?)<\/a>/g, '$1').replaceAll('fertilizer', 'fertiliser')
+const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[^>]*>.*?<\/h1>/s, '').replaceAll('href="data.md"', 'href="#data"').replaceAll('href="replay.md"', 'href="#tests"').replace(/<a href="[a-z-]+\.md">(.*?)<\/a>/g, '$1').replaceAll('fertilizer', 'fertiliser')
 ---
 
 <Base title="The method in detail" description="Every test, judgment, source and equation of the simulation.">
@@ -149,11 +149,11 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
 
     <section>
       <h2>How it did on the past</h2>
-      <p class="trust">The engine was started in the past, with what was known then, and run to {nested.end}. {blindly({ blind: chosenBlind({ nested: nested }), versions: nested.versions.length })} <a class="act" href="/century/2000/#blind">Start by start</a></p>
+      <p class="trust">The engine was started in the past, with what was known then, and run to {nested.end}. {blindly({ blind: chosenBlind({ nested: nested }), versions: nested.versions.length })}</p>
       <p class="trust">{unreached}</p>
-      <p class="trust">{oneBlind({ bets: bets, engine: stamps['bets.json'] })} <a class="act" href="/century/2000/#next">The forecast</a></p>
+      <p class="trust">{oneBlind({ bets: bets, engine: stamps['bets.json'] })}</p>
       <h3 class="in-use">The version in use, after the scores were seen</h3>
-      <p class="trust">{onNames({ score: score }).text} <a class="act" href="/century/2000/">Name five countries yourself</a></p>
+      <p class="trust">{onNames({ score: score }).text}</p>
       <Named score={score} />
       <details class="fold">
         <summary>People, income and warming, and how often its ranges held what came</summary>

@@ -101,7 +101,7 @@ export function FrontFuture({ first, turns, spots, futures, whole = false }: { f
           <button type="button" className="button" disabled={coming !== null} onClick={another}>Another future</button>
         </div>
         <div className="picture" ref={picture}>
-          <BookGlobe data={film.data} shades={shades} struck={film.struck} cores={cores} year={year} spots={spots} home={null} turnTo={places} playing={playing} beat={beat} picked={picked} onPick={(iso3) => { setPicked(iso3); if (iso3 !== null) setPlaying(false); if (asked !== null) setAsked({ year: asked.year, entry: null }) }} />
+          <BookGlobe data={film.data} shades={shades} struck={film.struck} cores={cores} year={year} spots={spots} turnTo={places} playing={playing} beat={beat} picked={picked} onPick={(iso3) => { setPicked(iso3); if (iso3 !== null) setPlaying(false); if (asked !== null) setAsked({ year: asked.year, entry: null }) }} />
         </div>
         <ul className="scale" aria-label="How people live">
           <li>How people live:</li>
@@ -126,7 +126,6 @@ export function FrontFuture({ first, turns, spots, futures, whole = false }: { f
         </div>
       </figure>
       {whole && coming === null && <Chronicle seed={film.seed} entries={film.entries} stops={film.data.stops} year={year} shown={shown} chosen={asked?.entry != null} place={picked} spots={spots} onChoose={(entry) => ask({ year: entry.year, entry: entry })} onYear={(when) => ask({ year: when, entry: null })} />}
-      {whole && coming === null && <p className="as-book"><a href={`/century/?future=${film.seed}`}>Read this future as a history book, written in 2100</a></p>}
     </>
   )
 }

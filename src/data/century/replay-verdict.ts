@@ -1,4 +1,4 @@
-import { valueOf, walked, type History, type Miss, type Risk, type Score, type Total } from '../../model/century/replay.ts'
+import { valueOf, type History, type Miss, type Risk, type Score, type Total } from '../../model/century/replay.ts'
 import { against, apart, list, nameOf, outside, percent, simple, standing, summed } from '../../model/century/replay-words.ts'
 
 /** The plain verdict of /century/2000/ and its short stories, for readers who know no statistics. Each sentence is chosen by the scores: where the engine loses or its lead could be luck, that is what is said. */
@@ -42,11 +42,6 @@ export function luck({ score }: { score: Score }): string {
   // The stronger way to fit the formula needs a span as long as the test before the start.
   const early = faced.length === 1 && standing({ lead: lead.brier }) === 'leads' ? ` From so early a start the formula can only be fitted one year at a time, which is the weaker way.` : ''
   return `${naming} Both also gave every country a chance: ${chances}${early}`
-}
-/** The world's totals: the engine's middle against the simple forecasts of every country, added up. */
-export function summedUp({ score }: { score: Score }): string {
-  const rows = summed({ scores: [score] }), closest = rows.filter((row) => simple.every(({ id }) => (row.rules[id] ?? Infinity) > row.engine)), closer = simple.map(({ id, name }) => ({ name: name, count: rows.filter((row) => (row.rules[id] ?? Infinity) < row.engine).length })).filter((entry) => entry.count > 0).sort((a, b) => b.count - a.count)
-  return `For ${word(rows.length)} totals of the world the engine was closer than every simple forecast on ${word(closest.length)}${closest.length === 0 ? '' : ` (${list(closest.map((row) => figures[row.id] ?? row.id))})`}. ${closer.length === 0 ? 'None of them was closer on any.' : `Closer than the engine: ${list(closer.map(({ name, count }) => `${name} on ${word(count)}`))}.`}`
 }
 
 /** Who fought whom where a civil war came after 2000, as the Uppsala programme names the sides (UCDP/PRIO 26.1), in the first year with 1,000 battle deaths. */
@@ -148,10 +143,6 @@ export function onNames({ score }: { score: Score }): { title: string; text: str
     text: `Started in ${score.from}, the engine named the ${happened} countries where it thought fighting most likely to begin. It began in ${top.engine} of them by ${score.to}. A formula that knows four things about each country got ${more === 0 ? `${rival.top} too` : rival.top}, and names drawn from a hat would get about ${Math.round((happened * happened) / countries)}.${luck}`,
   }
 }
-export function onNumber({ score }: { score: Score }): { title: string; text: string } {
-  const { expected, happened } = score.conflict
-  return { title: expected > 1.15 * happened ? 'It cried wolf too often' : expected < 0.85 * happened ? 'It feared too little' : 'It feared for about as many as came', text: `It expected a new conflict in ${Math.round(expected)} countries, and it came in ${happened}.` }
-}
 /** The lead on income, beside the one rule that gets the number the engine reads from outside the record. Nothing for scores made before that rule. */
 export function onIncome({ scores }: { scores: readonly Score[] }): string {
   const rows = scores.flatMap((score) => score.quantities.filter((miss) => miss.id === 'gdp' && miss.since !== undefined))
@@ -159,14 +150,6 @@ export function onIncome({ scores }: { scores: readonly Score[] }): string {
   const ahead = rows.filter((miss) => miss.engine <= 0.97 * miss.since!).length, sure = rows.filter((miss) => against({ miss: miss }) === 'wins' && miss.lead.low > 0).length
   const rule = `At every start it reads how fast incomes grew on average since 1870. A rule that gives every country that pace came as close or closer from ${ahead === rows.length ? 'none' : word(rows.length - ahead)} of ${word(rows.length)} starts.`
   return `On income ${sure === 0 ? 'the engine has no lead that is more than luck' : `the engine leads by more than luck from ${word(sure)} of ${word(rows.length)} starts`}. ${rule}`
-}
-/** How often the engine's middle lay closer than "nothing changes" to the number of countries with a conflict, year by year, over all starts. The page is about fighting, so this stands beside its other results. */
-export function onStill({ scores }: { scores: readonly Score[] }): string {
-  const went = scores.flatMap((score) => { const path = score.paths.find((entry) => entry.id === 'conflict'); return path === undefined ? [] : [walked({ path: path })] })
-  const wins = went.filter((row) => row.miss < 0.97 * row.still).length, loses = went.filter((row) => row.miss > row.still).length, level = went.length - wins - loses
-  if (went.length === 0) return ''
-  const others = [loses > 0 && `“nothing changes” came closer from ${word(loses)}`, level > 0 && `from ${word(level)} the two were level`].filter((part) => part !== false).join(', and ')
-  return `On the number of countries in conflict, year by year, it beat “nothing changes” from ${wins > 0 && 2 * wins < went.length ? 'only ' : ''}${wins === 0 ? 'none' : word(wins)} of ${word(went.length)} starts${others === '' ? '' : `: ${others}`}.`
 }
 /** The simple rules on a total of the world, where the scores hold them: each country's forecast by the rule, added up. */
 export const ruled = ({ total }: { total: Total }): { name: string; value: number; closer: boolean }[] => simple.flatMap(({ id, name }) => {
@@ -182,13 +165,6 @@ export function bestRule({ score }: { score: Score }): { id: (typeof simple)[num
 export function stood({ score }: { score: Score }): string {
   const lost = summed({ scores: [score] }).filter((row) => (row.rules.still ?? Infinity) < row.engine).map((row) => figures[row.id] ?? row.id)
   return lost.length === 0 ? '' : `Even “nothing changes” came closer on ${word(lost.length)}: ${list(lost)}.`
-}
-/** How near the middle run came on the totals of the world, in plain words: how many within a tenth of what came, and the one furthest off. */
-export function onTotals({ rows }: { rows: readonly (Pick<Total, 'id' | 'middle' | 'truth'> & { unit: string; write: (value: number) => string })[] }): string {
-  const off = (row: Pick<Total, 'middle' | 'truth'>): number => Math.abs((row.middle - row.truth) / row.truth)
-  const near = rows.filter((row) => off(row) <= 0.1).length, worst = [...rows].sort((a, b) => off(b) - off(a))[0]
-  const unit = worst.unit === '%' ? '%' : ''
-  return `${near === rows.length ? `It came within a tenth on all ${word(rows.length)} counts.` : `It came within a tenth on ${word(near)} of ${word(rows.length)} counts.`} It was furthest off on ${figures[worst.id] ?? worst.id}: ${worst.write(worst.middle)}${unit}, where ${worst.write(worst.truth)}${unit} came.`
 }
 /** What the starts in the past say of the ranges of the engine, for a reader who knows no statistics. Violence and the rest are counted apart: together they hide that one is too narrow and the other too wide. */
 export function onRanges({ scores }: { scores: readonly Score[] }): string {

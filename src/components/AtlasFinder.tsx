@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import type { SearchBook, SearchContext } from '../model/atlas-directory.ts'
+import type { SearchContext } from '../model/atlas-directory.ts'
 import type { SearchPage } from '../model/century/divides.ts'
 import '../styles/atlas-finder.css'
 
@@ -31,13 +31,12 @@ function Finder({ context, close }: { context: SearchContext; close: () => void 
   const [active, mark] = useState(0)
   const [loaded, load] = useState<SearchLibrary | null>()
   const [pages, setPages] = useState<SearchPage[]>()
-  const [books, setBooks] = useState<SearchBook[]>()
   const awaiting = useRef(false)
   const [url] = useState(() => new URL(location.href))
   const { section, countries } = context
   const requested = section === 'industry' ? url.searchParams.get('country') : null
   const id = requested && countries.some((c) => c.id === requested) ? requested : context.id
-  const find = useMemo(() => loaded?.makeFinder({ id, section, countries, pages, books }), [loaded, section, countries, id, pages, books])
+  const find = useMemo(() => loaded?.makeFinder({ id, section, countries, pages }), [loaded, section, countries, id, pages])
   const result = useMemo(() => find?.({ input: query, url }), [find, query, url])
   const items = result?.items ?? []
   useEffect(() => {
@@ -45,7 +44,7 @@ function Finder({ context, close }: { context: SearchContext; close: () => void 
     node.showModal()
     input.current?.focus({ preventScroll: true })
     library().then(load, () => load(null))
-    // Without the lists of country pages and of books the topics still answer.
+    // Without the list of country pages the topics still answer.
     countryPages().then(setPages, () => setPages([]))
     return () => {
       node.close()

@@ -43,12 +43,6 @@ export function established({ score }: { score: Score }): string {
   const [sure, unsure, none] = [on('leads'), on('unsure'), on('loses')]
   return [sure && `The engine leads ${sure}.`, unsure && `The engine’s lead ${unsure} is not established.`, none && `The engine does no better ${none}.`].filter(Boolean).join(' ')
 }
-/** How often the lead is gone when the regions of the world are drawn again. */
-export function redrawn({ score }: { score: Score }): string {
-  const { lead, regions } = score.conflict
-  const often = (share: number): string => (share < 0.005 ? 'less than once in 100' : many({ count: Math.round(100 * share), one: 'time in 100', more: 'times in 100' }))
-  return `Neighbours share their wars, so the test draws the world’s ${regions} regions again at random. From ${score.from} the engine then fails to lead ${often(lead.top.behind)} on the countries named, ${often(lead.auc.behind)} on the order of all and ${often(lead.brier.behind)} on the size of the chances. Under 2.5 in 100, a lead is established.`
-}
 /** Countries expected to see a new conflict, and countries that did. */
 export const counted = ({ score }: { score: Score }): string => `${Math.round(score.conflict.expected)} countries expected, ${score.conflict.happened} seen`
 /** How well the engine sorts countries, in cases of a hundred. */

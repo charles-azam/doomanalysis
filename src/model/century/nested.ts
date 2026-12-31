@@ -57,9 +57,6 @@ export function blindly({ blind, versions }: { blind: Blind; versions: number })
   const { chosen, used, starts } = blind, apart = Math.round(100 * (1 - blind.ratio.chosen)), side = (count: Count): string => `closer in ${count.closer}, level in ${count.level} and further off in ${count.further}`
   return `Chosen blind, each start takes the one of ${word(versions)} versions of the engine that did best from starts at least ten years older. From ${word(starts.length)} starts it then came closer than the best simple forecast in ${chosen.closer} of ${chosen.of} comparisons, was level in ${chosen.level} and further off in ${chosen.further}. Its miss was ${apart === 0 ? 'as large' : `${Math.abs(apart)}% ${apart > 0 ? 'smaller' : 'larger'}`} on average. The version in use was picked after the scores were seen. On the same ${used.of} it is ${side(used)}.`
 }
-/** What the choice cannot undo, for a reader who asks how blind it is. */
-export const blindUpTo = 'The versions themselves were written by people and a language model who knew how these years went. No choice among them can undo that.'
-export const blindNames: Record<Quantity, string> = { gdp: 'income', life: 'life expectancy', child: 'child deaths', fertility: 'births', pop: 'people', co2: 'carbon', libdem: 'democracy' }
 /** The rows of the table: each start, the version it takes, and on how many of the quantities each came closer, level and further off. */
 export const blindRows = ({ blind }: { blind: Blind }): { from: number; by: number[]; version: string; chosen: Count; used: Count }[] =>
   blind.starts.map(({ from, by, version, after }) => ({ from: from, by: by, version: version, chosen: countOf(after.map((row) => [row.chosen, row.simple])), used: countOf(after.map((row) => [row.used, row.simple])) }))

@@ -26,8 +26,6 @@ const countries = own ? [] : observations.rows.map(({ id, name }) => ({ id, name
 const fullTitle = path === '/' ? `Doom Analysis: ${title}` : `${title} · Doom Analysis`
 const address = new URL(path, Astro.site)
 const picture = pictureOf({ path: path })
-/** The page of the line under the menu: a history that is told, or a future that is read, stands under "Read a century". */
-const at = futurePages.find((page) => page.href === path)?.key ?? 'read'
 ---
 
 <!doctype html>
@@ -74,7 +72,7 @@ const at = futurePages.find((page) => page.href === path)?.key ?? 'read'
     {century && (
       <nav class="future-links" aria-label="The future">
         {futurePages.map(page => (
-          <a href={page.href} aria-current={page.key === at ? (page.href === path ? 'page' : 'location') : undefined}>{page.title}</a>
+          <a href={page.href} aria-current={page.href === path ? 'page' : undefined}>{page.title}</a>
         ))}
       </nav>
     )}

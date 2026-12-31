@@ -12,6 +12,8 @@ its evidence, diagrams and tests. [The engine guide](research/century/engine.md)
 - **One map leads to every country.** `/today/` holds the only world map of national statistics (`WorldMap.tsx`): pass over a country for its figure
   and its history since 1960, press it to keep it, open its page. Three figures run on to 2100. There is no separate list of countries
   (Charles: a tab for them "seems like a small subset" of the page of today). What a page can show it shows there: never behind a link to a second map.
+- **Few pages, few words** (Charles, 31 December 2026: "we don't need too many information"). What told a future a second time, or let a reader play with one, is gone: the book of a century,
+  one life, what if, and the guess tested on the past. Do not bring them back under another name. A new page has to say something that no page says.
 - **The front page is for statistics on all the futures** (Charles: "the front page is only for stats on all futures"). The globe is the one exception. What belongs to a single future,
   such as its timeline, is on `/century/focus/`. There the ends of the wars of today, and what AI does to work, are events among all the others: no kind of event gets a weight of its own because it was asked for.
 - **One scale for how people live.** The front page reads the 10,000 futures, the globe and the maps in the same five grades, from great to harsh
@@ -60,9 +62,8 @@ and delivery times. Make the evidence, assumptions, calculations and judgments i
 
 ## The simulation
 
-- Hand-edited in `src/data/century/`: `countries/`, `telling/`, `books/`, `openings.json`, `endings.json`, `rebels.json`,
-  `claims.json`, `between.json`, `empires.json`, `famines.json`, `projections.json`, `emitters.json`, `film-lines.json`,
-  `film-stops.json` and `world/` but for `un-2000.json`, each with its sources. The other data files there come from scripts.
+- Hand-edited in `src/data/century/`: `countries/`, `telling/`, `openings.json`, `endings.json`, `rebels.json`,
+  `claims.json`, `between.json`, `empires.json`, `famines.json`, `projections.json`, `emitters.json`, `film-lines.json` and `world/` but for `un-2000.json`, each with its sources. The other data files there come from scripts.
   The forecasters’ figures are typed in `scripts/century/panels.ts`.
 - A change of the engine or of a country file changes every future. Rebuild in the order of section 18 of the engine guide.
   `tests/century-stamps.test.ts` names every result that another engine made.

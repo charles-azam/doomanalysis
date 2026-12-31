@@ -91,8 +91,6 @@ export function toldOf({ words, event, plain = false }: { words: Words; event: H
   return told && (plain ? told : { ...told, headline: placedIn({ text: fitting({ told: told, event: event })[0], words: words, event: event }) })
 }
 export const placedIn = ({ text, words, event }: { text: string; words: Words; event: Happening }): string => text.replaceAll('{place}', words.names[event.places[0]] ?? 'the country')
-/** How a disaster is told to someone who has met none like it. */
-export const disasterTold = ({ words, event }: { words: Words; event: Happening }): Told | undefined => { const told = words.hazards[event.about ?? '']; return told?.headline.includes('{place}') ? toldOf({ words: words, event: event }) : told }
 /** Whether the files of two countries say what they would fight about. A plan is made before the files are read. */
 export const quarrelOf = ({ words, places }: { words: Words; places: string[] }): boolean => words.quarrels.includes([...places].sort().join())
 /** What the two country files say of a war between their countries, and of the peace after it. */

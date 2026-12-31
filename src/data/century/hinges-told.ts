@@ -10,7 +10,6 @@ import type { Words } from '../../model/century/words.ts'
 
 const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1)
 export const listed = (names: readonly string[]): string => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`)
-const crowd = (count: number): string => people({ millions: count / 1e6 }).join(' ')
 /** Deaths in one event that are worth a mark on the chart and a sentence of their own. */
 const great = 2e8
 export const greatDeath = (event: Happening): boolean => (event.size ?? 0) >= great && (['nuclear-use', 'pandemic', 'ruin', 'hazard'].includes(event.type) || (event.type === 'ai' && event.about === 'escape'))

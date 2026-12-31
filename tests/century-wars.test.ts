@@ -3,7 +3,6 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
 import { alarms, century, unfought } from '../src/model/century/engine.ts'
 import { crises } from '../src/model/century/crises.ts'
-import { groundOf } from '../src/model/century/life-why.ts'
 import { countryFiles, loadSetup, loadWords } from '../src/model/century/load.ts'
 import { noteOf } from '../src/model/century/notes.ts'
 import { castOf } from '../src/model/century/cast.ts'
@@ -739,7 +738,7 @@ test('No party of before governs again after a takeover', () => {
   assert.ok(seized > 3, `${seized} takeovers`)
 })
 
-test('A fight between two states names the fighting inside them, and says so where nothing explains it', () => {
+test('A fight between two states names the fighting inside them, and few come with nothing behind them', () => {
   const words = loadWords(), quarrels = new Set(Object.entries(setup.casts).flatMap(([iso3, cast]) => cast.rivals.filter((rival) => rival.rung >= 1).map((rival) => [iso3, rival.iso3].sort().join('-'))))
   let inside = 0, bare = 0
   for (const run of runs) for (const event of run.events.filter(({ type, detail, because, year }) => (type === 'clash' || type === 'interstate-war') && detail === undefined && because.length === 0 && year > 2026)) {
@@ -747,12 +746,8 @@ test('A fight between two states names the fighting inside them, and says so whe
     if (lit) { inside++; assert.ok(named, `${event.key} keeps quiet about the fighting inside`) }
     // Fighting that ended within the last five years counts as a reason too, though no event of those years stands behind it.
     const lately = event.reason?.kind === 'civil war' || event.reason?.kind === 'coup'
-    if (lately && event.reason!.kind === 'civil war') assert.match(groundOf({ event: event, century: run, words: words, setup: setup, led: false }), /inside/, event.key)
     if (lit || lately || quarrels.has([...event.places].sort().join('-'))) continue
     bare++
-    // A difference that a file puts at rung 0 is named too, and so are islands and waters that both claim.
-    const slept = event.places.some((iso3, k) => setup.casts[iso3]?.rivals.some((rival) => rival.iso3 === event.places[1 - k])) || setup.pairs.claims.some(([id]) => id === [...event.places].sort().join('-'))
-    assert.match(groundOf({ event: event, century: run, words: words, setup: setup, led: false }), slept ? /it had slept for years|old quarrel|before 2026/ : /no quarrel that we know of|old quarrel/, event.key)
   }
   assert.ok(inside > 5 && bare > 5, `${inside} with fighting inside, ${bare} with nothing`)
 })

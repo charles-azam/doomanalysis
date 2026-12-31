@@ -32,7 +32,7 @@
     "atlas": "node --experimental-strip-types scripts/atlas.ts",
     "tables": "node --experimental-strip-types scripts/tables.ts",
     "pictures": "node --experimental-strip-types scripts/pictures.ts",
-    "century:check": "node --experimental-strip-types scripts/century/check.ts && node --experimental-strip-types scripts/century/check-world.ts src/data/century/world/[hpst]*.json && node --experimental-strip-types scripts/century/check-telling.ts && node --experimental-strip-types scripts/century/check-book.ts"
+    "century:check": "node --experimental-strip-types scripts/century/check.ts && node --experimental-strip-types scripts/century/check-world.ts src/data/century/world/[hpst]*.json && node --experimental-strip-types scripts/century/check-telling.ts"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",

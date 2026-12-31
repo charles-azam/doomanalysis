@@ -34,23 +34,6 @@ export function countedIn({ odds }: { odds: Odds }): { kind: string; name: strin
   if (one >= 0 && two >= 0) { order[Math.min(one, two)] = free ? stops : starts; order[Math.max(one, two)] = free ? starts : stops }
   return order.map((kind) => ({ kind: kind, name: later[kind]?.name ?? kinds[kind]?.name ?? kind[0].toUpperCase() + kind.slice(1), does: later[kind]?.does ?? kinds[kind]?.does ?? null }))
 }
-
-/** A series read between two of its years, along a straight line. */
-export function readAt({ years, values, year }: { years: number[]; values: number[]; year: number }): number {
-  if (year <= years[0]) return values[0]
-  const next = years.findIndex((y) => y >= year)
-  if (next < 0) return values[values.length - 1]
-  const part = (year - years[next - 1]) / (years[next] - years[next - 1])
-  return values[next - 1] + part * (values[next] - values[next - 1])
-}
-/** Life expectancy at birth in the year someone was born, where a record has it. */
-export const livesThen = ({ odds, born }: { odds: Odds | null; born: number }): number | null => odds?.lives[born - 1960] ?? null
-
-/** The two ages at which a reader's ranges are read out beside today: 60 and 80 if they still lie ahead, else the round ages nearest to them. */
-export function agesAhead({ born, years }: { born: number; years: number[] }): number[] {
-  const from = Math.max(years[0] + 4, born + 9), to = years[years.length - 1]
-  return [60, 80, 40, 90, 20, 70, 50, 30, 100, 10].filter((age) => born + age >= from && born + age <= to).slice(0, 2).sort((a, b) => a - b)
-}
 /** So many futures of a hundred, in the words of a book. */
 export function ofHundred({ share }: { share: number }): string {
   const count = Math.round(share * 100)

@@ -15,5 +15,3 @@ export function linesOf({ content }: { content: string }): Line[] {
     return [{ voice: k === 0 && /\n\n/.test(after) ? 'head' : before.includes('\t') ? 'other' : 'own', text: text }]
   })
 }
-/** The words of a text in one line, for a place that has no room for its setting. */
-export const inOneLine = (content: string): string => content.replace(/\s*\n\s*/g, ' ')

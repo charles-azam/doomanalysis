@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import marks from '../src/data/century/book-marks.json' with { type: 'json' }
 import futures from '../src/data/century/futures.json' with { type: 'json' }
 import shelf from '../src/data/century/shelf.json' with { type: 'json' }
 import { again, decadesOf, owedTo, retell, write, type Book } from '../src/model/century/book.ts'
-import { bookFaults, type Kept } from '../src/model/century/book-check.ts'
 import { century } from '../src/model/century/engine.ts'
 import { generalFaults } from '../src/model/century/local.ts'
 import { loadSetup, loadWords } from '../src/model/century/load.ts'
@@ -118,5 +116,4 @@ test('the committed files come from the committed engine and hold to their rules
     assert.equal(futures.living[seed - futures.first], Math.round(last.living * 1000), `future ${seed}: run scripts/century/ensemble.ts again`)
     assert.equal(futures.people[seed - futures.first], Math.round(last.pop / 1e6))
   }
-  for (const book of writtenBooks()) assert.deepEqual(bookFaults({ book: book, century: run({ seed: book.seed }), words: words, kept: (marks as unknown as Record<string, Kept>)[book.seed] }), [], `the history of future ${book.seed}`)
 })

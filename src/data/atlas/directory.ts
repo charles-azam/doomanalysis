@@ -777,6 +777,7 @@ export const directory: Directory = {
   future: [
     ...sections.map(({ title, href }): Row => [title, href, menuTerms[title]]),
     ...futurePages.map(({ title, href, terms }): Row => [title, href, terms]),
+    ['2027', '/century/2027/', '2027 next year predictions prediction forecast chance what will happen election war ceasefire France president Ukraine Iran economy AI'],
   ],
   // One page per country, listed from the countries that the search is given.
   country: [],

@@ -1,18 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { volumeOf } from '../src/components/century/film.ts'
-import { offersOf } from '../src/components/century/offers.ts'
-import { passagesOf as pageOf } from '../src/components/century/passages.ts'
 import { write, type Book } from '../src/model/century/book.ts'
-import { hadNothing, haveRead, toldTo } from '../src/model/century/deal.ts'
 import { century } from '../src/model/century/engine.ts'
 import { loadSetup, loadWords } from '../src/model/century/load.ts'
-import { seatOf, seats, wordings } from '../src/model/century/offices.ts'
+import { seats, wordings } from '../src/model/century/offices.ts'
 import { chiefOf, planOf } from '../src/model/century/plan.ts'
 import type { Century, Happening } from '../src/model/century/setup.ts'
 import { whyAtFirst } from '../src/model/century/steps.ts'
-import { tell } from '../src/model/century/telling.ts'
-import { tellingOf } from '../src/model/century/telling-code.ts'
 
 const setup = loadSetup({ from: 2025 }), words = loadWords()
 const run = (seed: number): Century => century({ setup: setup, seed: seed, to: 2100 })
@@ -75,24 +69,3 @@ test('every teller can tell every century: one that stops in 2030, one of a grea
   }
 })
 
-test('a visitor meets every teller before one comes back, one who speaks after one who keeps a log', () => {
-  const known = new Map<number, Century>(), runOf = (seed: number): Century => { const found = known.get(seed) ?? run(seed); known.set(seed, found); return found }
-  let had = hadNothing()
-  const met: string[] = []
-  for (let k = 0; k < seats.length; k++) {
-    const record = runOf(1 + ((31 + 613 * k) % 97)), book = toldTo({ century: record, words: words, had: had })
-    met.push(tellingOf({ code: book.telling }).seat ?? seatOf({ seed: record.seed }).iso3)
-    had = haveRead({ had: had, book: book })
-  }
-  assert.equal(new Set(met).size, seats.length)
-  const speaks = met.map((iso3) => seats.find((seat) => seat.iso3 === iso3)!.speaks === true), first = speaks.slice(0, 2 * speaks.filter(Boolean).length)
-  assert.ok(first.slice(1).filter((own, k) => own === first[k]).length <= 2, first.map(Number).join(''))
-})
-
-test('an event that a page offers to take out of a told future has been told on it', () => {
-  for (const seed of [312, 4678, 5176]) {
-    const record = run(seed), data = tell({ century: record, words: words }), passages = data.book.chapters.flatMap((chapter) => pageOf({ chapter: chapter, notes: data.notes })), told = new Set(passages.flatMap((passage) => marksIn(passage.content))), offers = offersOf({ volume: volumeOf({ run: record, data: data, words: words }), hinges: [], passages: passages })
-    assert.ok(offers.length > 0, `future ${seed} offers nothing`)
-    for (const { cut } of offers) assert.ok(Object.values(data.notes).some((note) => note.key === cut.key && told.has(note.n)), `future ${seed} offers ${cut.label}, which nobody has told`)
-  }
-})

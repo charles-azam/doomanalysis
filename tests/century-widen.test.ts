@@ -90,5 +90,5 @@ test('Wherever the share that the ranges held is told, violence is counted apart
   // The files a reader opens.
   const guide = readFileSync('research/century/engine.md', 'utf8')
   assert.ok(guide.includes(`fell outside their 80% range, where ${violence.due} would be right`) && guide.includes(`Of the other totals ${rest.out} of ${rest.of} did`), 'the first page of the guide gives both counts')
-  for (const file of ['research/century/engine.md', 'research/century/next.md', 'research/century/replay.md', 'research/century/fresh.md', 'src/pages/method/details.astro', 'src/pages/century/2000.astro']) assert.doesNotMatch(readFileSync(file, 'utf8'), pooled, `${file} counts violence and the rest together`)
+  for (const file of ['research/century/engine.md', 'research/century/next.md', 'research/century/replay.md', 'research/century/fresh.md', 'src/pages/method/details.astro']) assert.doesNotMatch(readFileSync(file, 'utf8'), pooled, `${file} counts violence and the rest together`)
 })

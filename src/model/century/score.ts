@@ -3,7 +3,6 @@
  * A part under a tenth counts as a tenth. A geometric mean lets no strong part make up for a terrible one. The rules it was chosen by: research/century/life-score.md.
  */
 export const partsOfScore = ['health', 'safety', 'comfort', 'surroundings', 'law', 'liberty'] as const
-export type PartOfScore = (typeof partsOfScore)[number]
 export const leastPart = 0.1
 export function scoreOf({ parts, calm = 1 }: {
   /** A part that nobody measured is left out. Safety is that of peace. */

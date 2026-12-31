@@ -28,6 +28,7 @@ const book = Object.fromEntries(lands.map(({ iso3 }) => {
     <div class="card">
       <p class="who" aria-live="polite"><b>Six parts, one score</b><span>Pass over a country, or press it.</span></p>
       <ul>{measures.map(({ name, short }) => <li><span>{name}<small>{short}</small></span><i /><b></b></li>)}</ul>
+      <p class="measured"><a href="/method/#score">How each part is measured</a></p>
       <p class="more-of" />
     </div>
   </div>

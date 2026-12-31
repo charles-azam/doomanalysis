@@ -1920,7 +1920,6 @@ node --experimental-strip-types scripts/century/slope.ts 300 3  # slope.json
 node --experimental-strip-types scripts/century/apart.ts 200  # apart.json
 node --experimental-strip-types scripts/century/heat.ts 200  # heat.json
 node --experimental-strip-types scripts/century/halves.ts --runs 120
-node --experimental-strip-types scripts/century/first-lives.ts  # also after a history has been written
 node --experimental-strip-types scripts/century/africa.ts 300  # a report
 uv run scripts/century/pressure.py --raw <raw> --panel <work>/panel.csv --report research/century/pressure.md  # reads spread.json
 node --experimental-strip-types scripts/century/weights.ts 1000 3
@@ -1928,11 +1927,9 @@ node --experimental-strip-types scripts/century/hinges.ts 1000 200 5
 node --experimental-strip-types scripts/century/hinges-average.ts 200 4  # added to hinges.json
 uv run scripts/century/bets.py --panel <work>/panel.csv --views <raw>/views/views.json --seen <raw>/views/seen.json --out src/data/century/bets-rivals.json
 node --experimental-strip-types scripts/century/bets.ts  # after replay.ts. Refuses to write once 2027 has begun
-node --experimental-strip-types scripts/century/ifs.ts
 node --experimental-strip-types scripts/century/titles.ts  # reads telling/shares.json. Also after any change of the words
 node --experimental-strip-types scripts/century/shelf.ts  # after any change of the futures or of the words
 node --experimental-strip-types scripts/century/ai.ts 10000 7  # ai.json, for the page on AI and jobs
-node --experimental-strip-types scripts/century/lucks.ts  # after ifs.ts: whether it was luck, for the events that the written histories offer to take out
 node --experimental-strip-types scripts/century/guide.ts  # the numbers of this guide, of the method page and of limits.ts. --check only compares them
 node --experimental-strip-types scripts/century/replay.ts --words  # last: prints the limits in replay.md and fresh.md, and runs nothing
 ```

@@ -1,7 +1,5 @@
 import lines from '../../data/century/film-lines.json' with { type: 'json' }
-import { today } from '../../model/century/clock.ts'
-import { capital, inWords, lossOf, people, weigh } from '../../model/century/measure.ts'
-import type { Hinge } from '../../model/century/hinge.ts'
+import { capital, people, weigh } from '../../model/century/measure.ts'
 import { endingOf } from '../../model/century/notes.ts'
 import type { Century, Happening } from '../../model/century/setup.ts'
 import { cited, unpack, type BookData } from '../../model/century/telling.ts'
@@ -19,8 +17,6 @@ export type Volume = {
 }
 /** An event in a few words. `dead` is its own dead, and `long` whether they fell over several years. `ring`: the people a ring on the globe stands for, which for a civil war are those killed in the country in that year. */
 export type Core = { says: string; dead: number; long: boolean; ring: number; /** For an act of one side of a quarrel: what that side is, and in which country. */ who?: string }
-/** A history written in full, as its page opens it: with the events whose absence would have changed the most lives. */
-export type Opened = { volume: Volume; /** The events that change it most, and the people each of them killed. */ hinges: (Hinge & { own: number })[]; /** Whether it was luck, where it was worked out beforehand (lucks.ts): by the event, how many fewer people are killed without it each time. */ lucks: Record<string, number[]> }
 export function volumeOf({ run, data, words }: { run: Century; data: BookData; words: Words }): Volume {
   const tolls = tollsOf({ run: run, book: data.book })
   const core = (n: number): Core => { const event = run.events[n], dead = deadOf({ event: event, run: run, book: data.book }); return { says: saysOf({ event: event, words: words, label: data.notes[n].label }), dead: Math.round(dead), long: event.type === 'famine' || event.type === 'epidemic' || event.type.startsWith('interstate'), ring: event.type === 'epidemic' ? 0 : felledBy({ event: event, run: run, dead: dead }), ...(event.type === 'move' ? { who: whoOf({ event: event, words: words }) } : {}) } }
@@ -126,15 +122,6 @@ function lineOf({ event, dead, here, end, words, label }: { event: Happening; de
     default: return said(saysOf({ event: event, words: words, label: label }))
   }
 }
-/** What nearly every future holds sets none of them apart. */
-const common = /^(the billionth robot|machines learn)/
-/** What happens in a history, in one plain line for somebody who has not read it: its worst year, or else the rarest thing its film holds. */
-export function plainOf({ data, tolls, film }: Pick<Volume, 'data' | 'tolls' | 'film'>): string {
-  const worst = [...tolls].sort((a, b) => b.dead - a.dead)[0]
-  if (data.stops !== null && worst !== undefined) { const said = people(worst.dead), whole = /^(\d+) (billion|million)$/.exec(said); return `In this future ${whole && Number(whole[1]) <= 20 ? `${inWords(Number(whole[1]))} ${whole[2]}` : said} people die in ${worst.year}.` }
-  const beat = (worst && film.find((entry) => entry.year === worst.year && entry.rank < 5)) ?? [...film].filter((entry) => !common.test(entry.says)).sort((a, b) => b.weight - a.weight)[0]
-  return beat === undefined ? 'In this future no year stands out.' : `In this future ${beat.says}.`
-}
 
 /** The passages without what an event taken out has struck, in one line. */
 const standing = (content: string): string => bare(content).replace(/\[-[^]*?-\]|\[\+|\+\]/g, '').replace(/\s+/g, ' ')
@@ -186,32 +173,4 @@ export function filmOf({ run, data, words }: { run: Century; data: BookData; wor
   take({ most: 5, apart: 2, heavy: true })
   take({ most: 7, apart: 4, heavy: false })
   return kept.sort((a, b) => a.year - b.year)
-}
-
-/** Seconds the film rests at an event: longest at the four heaviest, and long enough everywhere to read its line, and longer where a sentence of the book stands under it. */
-const rests = { great: 3.6, heavy: 2.8, light: 2.4, told: 1.6 } as const
-/** Seconds the film takes from one event to the next, however many quiet years lie between: the time the globe needs to turn. */
-const quiet = { least: 0.6, most: 1.1, years: 25 } as const
-/** The film of the first page, where nobody asked for it and it plays by itself: it opens on the first thing that happens and has passed 2050 within ten seconds, so it stops at two events before that year and at four after it, those that weigh most. */
-export function tourOf({ beats, stops }: { beats: Beat[]; stops: number | null }): Stop[] {
-  const ranked = [...beats].sort((a, b) => a.rank - b.rank), early = ranked.filter((beat) => beat.year < 2050).slice(0, 2), late = ranked.filter((beat) => beat.year >= 2050).slice(0, 4), until = stops ?? 2100
-  const reel: Stop[] = []
-  for (const beat of [...early, ...late].sort((a, b) => a.year - b.year)) { const last = reel.at(-1); reel.push({ at: last === undefined ? 0 : last.at + last.hold + 1.3, hold: 3.4, year: beat.year, places: beat.places, beat: beat }) }
-  const last = reel.at(-1)
-  if (last === undefined) return [{ at: 0, hold: 1, year: today, places: [], beat: null }, { at: 8, hold: 0, year: until, places: [], beat: null }]
-  return last.year === until ? reel : [...reel, { at: last.at + last.hold + 1.3, hold: 0, year: until, places: last.places, beat: null }]
-}
-/** The film as a line of stops: it begins at home, runs fast through the quiet years, rests at each event, and ends at home, or in the year the record stops. */
-export function reelOf({ beats, home, stops }: { beats: Beat[]; home: string[]; stops: number | null }): Stop[] {
-  const until = stops ?? 2100
-  const reel: Stop[] = [{ at: 0, hold: 1, year: today, places: home, beat: null }]
-  const add = (stop: Omit<Stop, 'at'>): void => {
-    const last = reel[reel.length - 1], years = stop.year - last.year
-    reel.push({ ...stop, at: last.at + last.hold + Math.min(quiet.most, Math.max(quiet.least, years / quiet.years)) })
-  }
-  for (const beat of beats) add({ hold: (beat.rank < 4 ? rests.great : beat.heavy ? rests.heavy : rests.light) + (beat.told === null ? 0 : rests.told), year: beat.year, places: beat.places, beat: beat })
-  // A century that breaks off rests on its last year.
-  if (reel[reel.length - 1].year === until) reel[reel.length - 1].hold += 1
-  else add({ hold: 0, year: until, places: home, beat: null })
-  return reel
 }

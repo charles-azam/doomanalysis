@@ -51,6 +51,11 @@ test('the forecast of 2027 holds to its rules, and nobody has touched it since i
   // What came goes into the other file. A chance changed after the fact would show here.
   assert.equal(createHash('sha256').update(text).digest('hex'), '3f50ebfa9c320e8d0eb750f6db40046d4476e7a32e990d7a5381426bb8259b1d')
   const ids = new Set(forecast.predictions.map(({ id }) => id))
+  // The page gives each one in a few words, and five of each subject first.
+  const { first, names } = JSON.parse(read('year-2027-names')) as { first: string[]; names: Record<string, string> }, topicOf = new Map(forecast.predictions.map(({ id, topic }) => [id, topic]))
+  assert.deepEqual(new Set(Object.keys(names)), ids)
+  for (const [id, name] of Object.entries(names)) assert.ok(name.length <= 60 && !/\.$/.test(name), id)
+  for (const { id } of forecast.topics) assert.equal(first.filter((of) => topicOf.get(of) === id).length, 5, id)
   assert.equal(new Set(came.map(({ id }) => id)).size, came.length)
   for (const entry of came) assert.ok(ids.has(entry.id) && entry.on >= '2027-01-01' && /^https:\/\//.test(entry.source.url), entry.id)
 })

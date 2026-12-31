@@ -4,7 +4,7 @@ import type { Century } from '../../src/model/century/setup.ts'
 import type { Counter } from './counter.ts'
 
 /**
- * Counts how often each pair of states fights, each country starves and each is struck by a great disaster, for the panel that says why something happened: behind.json.
+ * Counts how often each pair of states fights, each country starves and each is struck by a great disaster, for the guide: behind.json.
  * pass.ts runs it.
  */
 const years = [2030, 2040, 2050, 2060, 2070, 2080, 2090, 2100], dead = [1000, 3000, 10_000, 30_000, 100_000, 200_000]

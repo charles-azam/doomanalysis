@@ -27,7 +27,7 @@ The method page also shows [the engine guide](century/engine.md).
 | [The past starts](century/replay.md), [the fresh ones](century/fresh.md) and [the next test](century/next-test.md) | Scores against what happened and against simple forecasts |
 | [Design](century/design.md) and [earlier work](century/earlier-work.md) | Why it is built this way, and what others did before |
 | [Country research](century/country-research.md) and [its check](century/country-check.md) | How a country file is written and checked |
-| [Written histories](century/books.md), [told histories](century/telling-general.md) and [events taken out](century/hinges.md) | The briefs behind the books and the hinges |
+| [Told histories](century/telling-general.md) and [events taken out](century/hinges.md) | The words behind the timeline of a future, and what each event costs |
 | [Migrants by origin and host](century/origins.md) | Work and crime, each figure with its source and its limits |
 
 ## The chains

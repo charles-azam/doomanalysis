@@ -10,14 +10,8 @@ import { pageTitle, tabTitle } from '../src/model/page-title.ts'
 import { sectorName, sectorPath, sectors as industries } from '../src/model/sector.ts'
 import { futurePages, sectionAt, sections } from '../src/model/site-navigation.ts'
 import { subjectAt, subjects } from '../src/model/subjects.ts'
-import { offered } from '../src/components/century/opened.ts'
-import { searchBooks } from '../src/components/century/shelf.ts'
-import { writtenBooks } from '../src/model/century/published.ts'
 
 const pages = subjects.flatMap((subject) => subject.pages)
-
-/** Tests of what a hand has written wait for the next history: the twenty of the engine before 26 December 2026 told other futures. */
-const skip = writtenBooks().length === 0 ? 'no history is written by hand for the futures of today' : false
 
 test('The menu has three words, and every page of the future and of today stands under its own', () => {
   assert.deepEqual(sections.map(({ title, href }) => [title, href]), [
@@ -78,24 +72,6 @@ test('Search finds every page by its title and by the names it had before, from 
     for (const [slug, names = []] of Object.entries(industryNames))
       for (const name of names) assert.equal(first(name)?.href, slug ? sectorPath(slug, 'WLD') : '/industries/', section + ' ' + name)
   }
-})
-
-test('Search finds the written histories by who tells them, and the pages of the century by what one does there', { skip: skip }, () => {
-  const countries = [{ id: 'GBR', name: 'United Kingdom' }, { id: 'CHL', name: 'Chile' }], url = new URL('https://doomanalysis.com/world/'), books = searchBooks({ written: offered() })
-  const find = makeFinder({ section: 'world', countries: countries, id: '', books: books }), first = (input: string): string | undefined => find({ input: input, url: url }).items[0]?.href
-  assert.equal(books.length, writtenBooks().length)
-  for (const { title, href } of books) assert.equal(first(title), href, title)
-  const lighthouse = find({ input: 'lighthouse', url: url }).items[0]
-  assert.deepEqual([lighthouse.title, lighthouse.href, lighthouse.label], ['All Lights Correct', '/century/future/1968/?short', 'The night book of lighthouse keepers in Stornoway, Scotland'])
-  assert.equal(first('football'), '/century/future/366/', 'a short book opens in full')
-  assert.ok(find({ input: 'playful', url: url }).items.some((item) => item.href === '/century/future/366/'))
-  for (const page of futurePages) assert.equal(first(page.title), page.href, page.title)
-  assert.equal(first('game'), '/century/2000/')
-  assert.equal(first('my life'), '/century/you/')
-  // A country's own statistics come before the story that is set there.
-  const chile = find({ input: 'Chile', url: url }).items
-  assert.ok(chile[0].key !== 'future' && chile.some((item) => item.title === 'The Evening Nobody Was Out'))
-  assert.equal(first('Chile telephone exchange'), '/century/future/1093/')
 })
 
 test('Search crosses sections without attaching selected countries to global pages', () => {

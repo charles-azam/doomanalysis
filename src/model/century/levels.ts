@@ -58,4 +58,3 @@ export const answersSaid = {
   severe: { name: 'They adapt badly', says: 'A degree costs about five times as much. Crises spread by half.' },
   extreme: { name: 'Crises set each other off', says: 'A degree costs a quarter of output. Crises spread in full, and income shields nobody from storms.' },
 } as const
-export const causeNames: Record<Cause, string> = { war: 'Nuclear war', disease: 'Disease', machines: 'AI out of control', poverty: 'People pushed back into poverty', heat: 'Heat that people cannot escape' }

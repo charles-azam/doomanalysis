@@ -77,27 +77,16 @@ const parts: [string, string][] = [['Past and future', '#past'], ['What could ha
       <a class="more" href={dividesPath({ iso3: iso3 })}>All {quarrels.all}, with their sources</a>
     </section>
 
-    <section id="sells" class="two">
-      {goods.length > 0 && (
-        <div>
-          <h2>What it sells abroad</h2>
-          <p class="grey">{unit.name} dollars, {productYear} · its largest customer · <a href={baci}>CEPII, BACI</a></p>
-          <ul class="goods">
-            {goods.map((good) => <li><span>{good.name}</span><small>{good.client}</small><span class="bar"><i style={`--share:${(good.value / goods[0].value).toFixed(4)}`} />{amount(good.value)}</span></li>)}
-          </ul>
-          <a class="more" href={`/economy/?country=${iso3}`}>All its trade and its partners</a>
-        </div>
-      )}
-      <div>
-        <h2>One life in {here}</h2>
-        <p class="grey">What a person would live through in one of the futures</p>
-        <form class="life" action="/century/you/">
-          <input type="hidden" name="in" value={iso3} />
-          <label>Year of birth<input name="born" type="text" inputmode="numeric" pattern="[0-9]{4}" placeholder="Year" required title="A year, such as 1998" /></label>
-          <button class="button">Follow this life</button>
-        </form>
-      </div>
-    </section>
+    {goods.length > 0 && (
+      <section id="sells">
+        <h2>What it sells abroad</h2>
+        <p class="grey">{unit.name} dollars, {productYear} · its largest customer · <a href={baci}>CEPII, BACI</a></p>
+        <ul class="goods">
+          {goods.map((good) => <li><span>{good.name}</span><small>{good.client}</small><span class="bar"><i style={`--share:${(good.value / goods[0].value).toFixed(4)}`} />{amount(good.value)}</span></li>)}
+        </ul>
+        <a class="more" href={`/economy/?country=${iso3}`}>All its trade and its partners</a>
+      </section>
+    )}
 
     <section id="statistics">
       <h2>Everything else about {here}</h2>

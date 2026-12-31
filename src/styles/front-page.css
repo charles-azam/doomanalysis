@@ -1,6 +1,7 @@
 /* The front page: how the futures end beside one of them on a globe, then a section for each way in. */
 .front .opening { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: 2.5rem 4.5rem; align-items: start; }
 .front .lead { margin: 1.1rem 0 0; font-size: 1.42rem; }
+.front .next { margin: 0.9rem 0 0; }
 .front h2.small { margin-top: 2.2rem; font-size: 1.45rem; font-weight: 700; }
 .front .opening .grey { margin: 0.1rem 0 0.7rem; }
 .front .opening svg[role='img'] { display: block; width: 100%; max-width: 37.4rem; height: auto; }
@@ -37,6 +38,7 @@
 .life-maps .card li b { font-weight: 500; font-variant-numeric: tabular-nums; }
 .life-maps .card li i { position: absolute; left: 0; bottom: -2px; height: 3px; width: 0; background: #111; }
 .life-maps.reads .card li i { width: calc(100% * var(--share, 0)); }
+.life-maps .measured { margin: 0.7rem 0 0; font-size: 1.06rem; }
 .life-maps .more-of a { display: table; }
 .life-maps .more-of { min-height: 2.75rem; margin: 0.7rem 0 0; font-size: 1.06rem; }
 .life-maps .maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.6rem; }
@@ -103,7 +105,6 @@
 .front-future.whole .scale { grid-column: 1; }
 .front-future.whole .told-by { grid-column: 2; grid-row: 2 / 4; }
 .front-future.whole .years-list { height: 29rem; }
-.front .as-book { margin: 1.2rem 0 0; }
 
 /* What AI does to work: a map for each year. */
 .ai-work .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.4rem 2rem; margin-top: 1.4rem; }
@@ -158,11 +159,6 @@
 }
 /* What the scale counts, and the civil wars. */
 .front h3.under { margin-top: 2.6rem; scroll-margin-top: 4.5rem; }
-.front .six-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem 2.6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; line-height: 1.35; }
-.front .six-parts b { font-size: 1.24rem; font-weight: 500; }
-.front .six-parts p { margin: 0.1rem 0 0; font-size: 1.12rem; }
-.front .six-parts .how { color: #5f5f5a; font-size: 1.06rem; }
-.front .note { max-width: 58rem; margin-top: 1rem; }
 .civil-wars { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); gap: 1.4rem 2.8rem; align-items: start; margin-top: 1.3rem; }
 .civil-wars svg { display: block; width: 100%; height: auto; }
 .civil-wars use { stroke: #fff; stroke-width: 0.4; cursor: pointer; } .civil-wars use.none { fill: #dcdcd6; cursor: default; } .civil-wars use.on { fill: none; stroke: #111; stroke-width: 1.2; pointer-events: none; }

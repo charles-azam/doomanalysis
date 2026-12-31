@@ -3,7 +3,6 @@ import { availableParallelism } from 'node:os'
 import { test } from 'node:test'
 import { Worker } from 'node:worker_threads'
 import { chosen, placesOf, write } from '../src/model/century/book.ts'
-import { hadNothing, haveRead, toldTo } from '../src/model/century/deal.ts'
 import { century } from '../src/model/century/engine.ts'
 import { loadSetup, loadWords } from '../src/model/century/load.ts'
 import { list } from '../src/model/century/measure.ts'
@@ -149,29 +148,6 @@ test('a history says what became of ordinary life, keeps the promise of its firs
   // Each of the ten thousand futures has a title and a line of its own (scripts/century/titles.ts).
   assert.deepEqual([words.titled?.titles.length, words.titled?.subjects.length, titles.size, named.size], [10000, 10000, sample.length, sample.length])
   assert.ok(subjects.size >= 20 && Math.max(...subjects.values()) <= sample.length / 6, JSON.stringify([...subjects]))
-})
-
-test('a visitor who opens fifteen futures meets no office twice and no paragraph twice, and a link gives the same text to everybody', () => {
-  const places = { ...words, local: {} }
-  for (const first of [17, 4211]) {
-    let had = hadNothing()
-    const paragraphs = new Set<string>(), offices = new Set<string>(), titles = new Set<string>(), sentences: string[] = []
-    for (let k = 0; k < 15; k++) {
-      const record = century({ setup: setup, seed: 1 + (first + 613 * k) % 10000, to: 2100 }), book = toldTo({ century: record, words: words, had: had }), what = `future ${record.seed} told as ${book.telling}`
-      const own = [book.opening, ...book.chapters.flatMap((chapter) => chapter.paragraphs), ...book.closing].map((text) => text.replace(/\{\d+\}/g, ''))
-      assert.deepEqual(own.filter((text) => paragraphs.has(text)), [], what)
-      assert.ok(!offices.has(book.by!) && !titles.has(book.title), what)
-      for (const text of own) paragraphs.add(text)
-      offices.add(book.by!); titles.add(book.title); sentences.push(...own.flatMap((text) => sentencesOf({ text: text }).filter((sentence) => sentence.split(' ').length > 6)))
-      assert.deepEqual(faultsOf({ book: book, record: record }), [], what)
-      // The address holds what a browser needs that knows nothing of this reader, and has only the files of the countries that the history names.
-      const telling = tellingOf({ code: book.telling }), files = placesOf({ choices: chosen({ century: record, words: places, telling: telling }) })
-      assert.deepEqual(write({ century: record, words: { ...words, local: Object.fromEntries(files.flatMap((iso3) => (words.local[iso3] ? [[iso3, words.local[iso3]]] : []))) }, telling: telling }), book, what)
-      assert.ok(book.telling!.length < 160, what)
-      had = haveRead({ had: had, book: book })
-    }
-    assert.ok(sentences.length - new Set(sentences).size <= 6, `${sentences.length - new Set(sentences).size} sentences came back`)
-  }
 })
 
 test('a nuclear weapon is told by an account of its own, which fits the pair, the dead and whether there was a war', () => {

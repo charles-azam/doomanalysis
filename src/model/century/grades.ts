@@ -20,15 +20,3 @@ export const measures = [
 /** The colour of a country whose record has broken off, on every picture and on the spine of the book: civilisation has ended. */
 export const blank = '#161513'
 export const gradeOf = ({ share }: { share: number }): number => grades.findIndex((grade) => share >= grade.from)
-/** How far a score has to be past the edge of a grade before a life that is followed from year to year is given another word. */
-const past = 0.02
-/** The grade of each year of one country, one after another: a score that moves about the edge of two grades keeps the word it had. */
-export function gradesAlong({ shares }: { shares: readonly number[] }): number[] {
-  let held = -1
-  return shares.map((share) => {
-    const now = gradeOf({ share: share })
-    // A lower place in the list is a better grade: a worse one is given once the score is well under the edge of the old one, a better one once it is well over the edge of its own.
-    if (held < 0 || (now > held && share < grades[held].from - past) || (now < held && gradeOf({ share: share - past }) < held)) held = now
-    return held
-  })
-}

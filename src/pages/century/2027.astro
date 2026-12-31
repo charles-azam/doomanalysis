@@ -1,29 +1,27 @@
 ---
 import Base from '../../layouts/Base.astro'
+import YearRow from '../../components/YearRow.astro'
 import '../../styles/plain.css'
 import '../../styles/year.css'
 import cameFile from '../../data/year-2027-came.json'
 import forecastFile from '../../data/year-2027.json'
-import { chanceBy, expected, said, scored, type Came, type Forecast, type Side } from '../../model/year.ts'
+import names from '../../data/year-2027-names.json'
+import { expected, scored, type Came, type Forecast } from '../../model/year.ts'
 
+/** Six subjects of five short lines each. The rest of a subject opens under it, and the exact wording with its reasons and sources under each line. */
 const forecast = forecastFile as unknown as Forecast, came = cameFile as Came[], decided = new Map(came.map((entry) => [entry.id, entry]))
-const day = (date: string): string => new Date(`${date.length === 4 ? `${date}-01-01` : date.length === 7 ? `${date}-01` : date}T00:00:00Z`).toLocaleDateString('en-GB', { ...(date.length === 10 && { day: 'numeric' as const }), ...(date.length > 4 && { month: 'long' as const }), year: 'numeric', timeZone: 'UTC' })
-const all = forecast.predictions, sum = expected({ chances: all.map(({ chance }) => chance) }), true_ = came.filter((entry) => entry.came).length
-const marks: { side: Exclude<Side, 'chance'>; name: string }[] = [{ side: 'sim', name: `the simulation, ${forecast.futures.toLocaleString('en-US')} futures` }, { side: 'record', name: 'how often it happened before' }, { side: 'others', name: 'other forecasters' }]
-const groups = forecast.topics.map((topic) => ({ ...topic, rows: all.filter((of) => of.topic === topic.id).sort((a, b) => b.chance - a.chance) })).filter(({ rows }) => rows.length > 0)
-const left = (chance: number): string => `left:${(100 * chance).toFixed(1)}%`
-const scores = marks.flatMap(({ side, name }) => { const score = scored({ forecast: forecast, came: came, side: side }); return score ? [{ name: name, ...score }] : [] })
+const all = forecast.predictions, sum = expected({ chances: all.map(({ chance }) => chance) }), so = came.filter((entry) => entry.came).length, first = new Set(names.first)
+const groups = forecast.topics.map((topic) => { const rows = all.filter((of) => of.topic === topic.id).sort((a, b) => b.chance - a.chance); return { ...topic, shown: rows.filter(({ id }) => first.has(id)), rest: rows.filter(({ id }) => !first.has(id)) } })
+const others = [{ side: 'sim', name: 'the simulation' }, { side: 'record', name: 'how often it happened before' }, { side: 'others', name: 'other forecasters' }] as const
+const scores = others.flatMap(({ side, name }) => { const score = scored({ forecast: forecast, came: came, side: side }); return score ? [{ name: name, ...score }] : [] })
+const made = new Date(`${forecast.made}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 ---
 
-<Base title={`${forecast.year}, predicted before it began`} description={`${all.length} predictions for ${forecast.year}, each with a chance written on ${day(forecast.made)} and scored when the year is over.`} wide>
+<Base title={`What does our model give for ${forecast.year}?`} description={`${all.length} predictions for ${forecast.year}, each with a chance written on ${made} and scored when the year is over.`} wide>
   <div class="plain year">
-    <h1>Will it happen in {forecast.year}?</h1>
-    <p class="lead">{all.length} predictions, written on {day(forecast.made)} and not changed since. If the chances are right, about {Math.round(sum.middle)} come true ({sum.low} to {sum.high}).{came.length > 0 && ` So far ${true_} came true and ${came.length - true_} did not.`}</p>
-    <ul class="key">
-      <li><i class="fill" />our chance, from the news read twice by Claude, a language model</li>
-      {marks.map(({ side, name }) => <li><i class={`mark ${side}`} />{name}</li>)}
-    </ul>
-    <p class="jump">{groups.map(({ id, name }) => <a class="more" href={`#${id}`}>{name}</a>)}</p>
+    <h1>What does our model give for {forecast.year}?</h1>
+    <p class="lead">{all.length} predictions, written on {made}. If the chances are right, about {Math.round(sum.middle)} come true.{came.length > 0 && ` So far ${so} did and ${came.length - so} did not.`}</p>
+    <ul class="key"><li><i class="fill" />chance, from the news read by Claude, an AI model</li><li><i class="mark sim" />the same in our simulation, where it can tell</li></ul>
 
     {scores.length > 0 && (
       <section>
@@ -33,39 +31,28 @@ const scores = marks.flatMap(({ side, name }) => { const score = scored({ foreca
       </section>
     )}
 
-    {groups.map(({ id, name, rows }) => (
-      <section id={id}>
-        <h2>{name}</h2>
-        <p class="grey">Chance that it happens by 31 December {forecast.year} · click a line for the reasons and what decides it</p>
-        <div class="rows">
-          {rows.map((of) => {
-            const result = decided.get(of.id)
-            return (
-              <details id={of.id} class={result ? 'came' : undefined}>
-                <summary>
-                  <span class="says">{of.says}</span>
-                  <span class="track" aria-hidden="true"><i class="fill" style={`width:${(100 * of.chance).toFixed(1)}%`} />{marks.map(({ side }) => { const chance = chanceBy({ of: of, side: side }); return chance !== null && <i class={`mark ${side}`} style={left(chance)} /> })}</span>
-                  <span class="chance">{said(of.chance)}{result && <small>{result.came ? 'came true' : 'did not'}</small>}</span>
-                </summary>
-                <div class="behind">
-                  <div>
-                    <p><b>Now.</b> {of.now}</p>
-                    <p><b>Our reading.</b> {of.why} <small>Read twice, apart: {said(of.read[0])} and {said(of.read[1])}.</small></p>
-                    {of.sim && <p><b>The simulation: {said(of.sim.chance)}.</b> {of.sim.counts}</p>}
-                    {of.record && <p><b>Before: {of.record.chance === 0 ? 'never' : said(of.record.chance)}.</b> <a href={of.record.url}>{of.record.says}</a></p>}
-                    {of.others.map((other) => <p><b>{other.who}: {said(other.chance)}.</b> <a href={other.url}>{other.said}</a>, {day(other.date)}</p>)}
-                  </div>
-                  <div>
-                    {([['Speaks for it', of.for], ['Speaks against it', of.against]] as const).map(([title, facts]) => facts.length > 0 && <><p><b>{title}</b></p><ul>{facts.map((entry) => <li>{entry.fact} <small><a href={entry.url}>{entry.publisher}</a>, {day(entry.date)}</small></li>)}</ul></>)}
-                    <p><b>Decided by</b> <a href={of.decides.url}>{of.decides.title}</a>, known {of.known}</p>
-                    {result && <p><b>{result.came ? 'It came true' : 'It did not come true'}</b>, {day(result.on)}: <a href={result.source.url}>{result.source.title}</a></p>}
-                  </div>
-                </div>
-              </details>
-            )
-          })}
-        </div>
-      </section>
-    ))}
+    <div class="topics">
+      {groups.map(({ id, name, shown, rest }) => (
+        <section id={id}>
+          <h2>{name}</h2>
+          <div class="rows">
+            {shown.map((of) => <YearRow of={of} name={(names.names as Record<string, string>)[of.id]} result={decided.get(of.id)} />)}
+            {rest.length > 0 && <details class="others"><summary>{rest.length} more</summary>{rest.map((of) => <YearRow of={of} name={(names.names as Record<string, string>)[of.id]} result={decided.get(of.id)} />)}</details>}
+          </div>
+        </section>
+      ))}
+    </div>
   </div>
 </Base>
+
+<script>
+  // An address that names a prediction opens it, with the list it stands in.
+  const open = (): void => {
+    const row = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null
+    if (!(row instanceof HTMLDetailsElement)) return
+    for (let at: Element | null = row; at !== null; at = at.parentElement) if (at instanceof HTMLDetailsElement) at.open = true
+    row.scrollIntoView({ block: 'center' })
+  }
+  open()
+  addEventListener('hashchange', open)
+</script>

@@ -10,11 +10,10 @@ import type { Hinges } from '../src/model/century/hinges-file.ts'
 import { canCut } from '../src/model/century/notes.ts'
 import { loadSetup, loadWords } from '../src/model/century/load.ts'
 import type { Century, Happening } from '../src/model/century/setup.ts'
-import { cases, opening } from '../src/components/century/hinges-open.ts'
 import { costs, deadly, events } from '../src/data/century/hinges.ts'
 import { comesOf, costsOf, deadlyOf, surpriseOf } from '../src/data/century/hinges-costs.ts'
 import { between, endedBy, wayTo } from '../src/model/century/hinge-steps.ts'
-import { chanceOf, lastOf, lifeIn, missingOf, openingOf, pairOf, preceded, shownOf, took, turned, visible, yearTwice, seldom, type Case, type Pair } from '../src/components/century/hinges-case.ts'
+import { chanceOf, lifeIn, missingOf, openingOf, pairOf, shownOf, took, turned, visible, yearTwice, type Case, type Pair } from '../src/components/century/hinges-case.ts'
 import { groups, idle, outcomes, type Weights } from '../src/model/century/weights-file.ts'
 
 /** The century as text up to a year, without the numbering of its events, which shifts when one is taken out. */
@@ -195,44 +194,6 @@ test('a hinge leads with what the event took, marks where people are missing, an
   assert.deepEqual([upTo(year - 1).ended.here, upTo(year - 1).missing], [true, { here: [], there: [] }], 'nobody is counted after it')
 })
 
-test('the listed histories compare no year after a record stops, name every great loss, and hold one ordinary war that changes almost nothing', () => {
-  const setup = loadSetup({ from: 2025 }), from = setup.start.year
-  assert.ok(cases.length > 1)
-  for (const entry of cases) {
-    const run = century({ setup: setup, seed: entry.seed, to: 2100 }), pair = pairOf({ run: run, without: century({ setup: setup, seed: entry.seed, to: 2100, removed: new Set(entry.removed), scales: run.scales }) })
-    assert.deepEqual(entry.shown, shownOf({ pair: pair, from: from }), entry.title)
-    assert.ok(entry.shown.year <= lastOf({ pair: pair, from: from }), `${entry.title}: ${entry.shown.year} was not simulated twice`)
-    // The last year of a record has colours of its own: those killed count as zero in it.
-    const { here: stop } = pair.stops
-    if (stop !== null) assert.ok([...pair.here.grades[stop - from]].filter((grade, i) => grade !== pair.there.grades[stop - from][i]).length > 0.5 * run.ids.length && /[1-4]/.test(pair.there.grades[stop - from]), `${entry.title}: two globes that look alike`)
-    // A year in which one person in twenty is lost stands on the chart in words, and what both histories lose is told.
-    for (const side of ['here', 'there'] as const) pair.alive[side].forEach((alive, at, all) => {
-      if (at === 0 || alive > 0.95 * all[at - 1]) return
-      const mark = entry.marks.find((one) => (one.side === side || one.side === 'both') && one.year === from + at)
-      assert.ok(mark !== undefined, `${entry.title}: ${from + at} has no word on the chart`)
-      if (mark.side === 'both') assert.match(entry.shared, new RegExp(String(from + at)))
-    })
-  }
-  const lost = ({ shown, alive }: Case): number => (shown.measure === 'lives' ? Math.abs(shown.there - shown.here) : Math.abs(alive.there - alive.here)), first = cases[opening.at]
-  const free = cases.filter((entry) => !preceded(entry) && entry.average !== undefined && entry.shown.measure === 'lives')
-  if (free.length > 0) assert.ok(free.includes(first) && free.every((entry) => lost(entry) <= lost(first)), 'the page opens on the greatest loss that no other one comes before')
-  // The ordinary war stands in an ordinary century: eight to ten billion people at its end, and nothing in it that kills a part of humanity.
-  const ordinary = cases.at(-1)!
-  assert.equal(ordinary.average, undefined, 'the list ends on an ordinary war')
-  assert.ok(Math.abs(ordinary.living) < 0.1 && Math.abs(ordinary.dead) < 1 && ordinary.whole && ordinary.marks.length === 0 && ordinary.shared === '')
-  assert.ok(ordinary.alive.here >= 8000 && ordinary.alive.here <= 10000, `${ordinary.alive.here} million people`)
-  assert.equal(visible(ordinary.shown), false)
-  assert.ok(ordinary.steps.here[0].text.includes('civil war') && took({ shown: ordinary.shown, here: ordinary.shown.here, there: ordinary.shown.there }) === null)
-  for (const entry of cases) {
-    // A history that other luck seldom repeats says so, and says what came later in it. No other card does.
-    assert.equal(entry.luck !== '', seldom(entry), entry.title)
-    if (entry.luck !== '') { assert.ok(entry.luck.includes(`Of ${entry.average!.replays} runs with other luck, ${entry.average!.again} ended like this.`), entry.luck); for (const mark of entry.marks) if (mark.side === 'here' && mark.year > entry.year) assert.ok(`${entry.why} ${entry.luck}`.includes(String(mark.year)), entry.luck) }
-    if (entry.turns) assert.match(entry.why, /^It ended a war that would have killed /)
-    // What both histories share is one sentence, with the dead of a year once.
-    if (entry.shared !== '') { assert.doesNotMatch(entry.shared, /\. [a-z]/); const tolls = [...entry.shared.matchAll(/in (20\d\d) /g)].map(([, year]) => year); assert.equal(new Set(tolls).size, tolls.length, entry.shared) }
-  }
-})
-
 test('the kinds of event are weighed by the life score and by the people they killed, and the heading holds on both', () => {
   const row = (title: string, total: number, dead: number, error = 0.1, deadError = 5) => ({ id: title, title: title, total: total, error: error, dead: dead, deadError: deadError })
   const war = row('Fighting inside countries', -2.6, 11), machine = row('An AI that kills almost everyone', -1.4, 165), bomb = row('Nuclear weapons used', -0.1, 135), slump = row('Slumps in large countries', -1.5, 0.3), peace = row('A peace treaty', 0.3, 0)
@@ -294,26 +255,3 @@ test('the way from an event to a great one is read from the causes, and a war th
   assert.equal(surpriseOf({ rows: [kind('fighting', 'Fighting inside countries', 400, '177 a century'), kind('nuclear', 'The use of nuclear weapons', 312, '1 century in 3')] }), null)
 })
 
-test('every case on the page says why: its steps are in order, name what tells the two histories apart, and never count the living of 2100 after a record has stopped', () => {
-  const setup = loadSetup({ from: 2025 }), words = loadWords()
-  for (const entry of cases) {
-    const { here, there } = entry.steps
-    for (const steps of [here, there]) {
-      assert.deepEqual(steps.map(({ year }) => year), [...new Set(steps.map(({ year }) => year))].sort((a, b) => a - b), entry.title)
-      for (const { text } of steps) assert.match(text, /^[A-Z0-9].*[.”]$/, `${entry.title}: ${text}`)
-      assert.ok(steps[0].year === entry.year && steps.length <= 6, entry.title)
-    }
-    for (const mark of entry.marks) if (mark.side !== 'both') assert.ok(entry.steps[mark.side].some(({ year }) => year === mark.year), `${entry.title}: nothing is said of ${mark.year}`)
-    // A great death far from its event has steps or a cause of its own between them, or the page says that it was luck.
-    const far = entry.marks.find((mark) => mark.side !== 'both' && mark.year > entry.year)
-    // What comes again comes after the first time.
-    for (const [, year] of entry.luck.matchAll(/ comes again in (\d{4})/g)) assert.ok(!entry.why.includes(year), `${entry.title}: ${entry.why} ${entry.luck}`)
-    // In the very next year no step can stand between them: then the same countries that fight use the weapons.
-    const next = far?.year === entry.year + 1 && here.some(({ year, text }) => year === far.year && entry.places.every((iso3) => text.includes(words.names[iso3])))
-    if (far?.side === 'here') assert.ok(entry.loose !== '' || next || here.some(({ year }) => year > entry.year && year < far.year), `${entry.title}: nothing stands between ${entry.year} and ${far.year}`)
-    if (far?.side === 'there') assert.ok(entry.loose !== '' || (entry.turns && /goes on/.test(there[0].text)), entry.title)
-    if (Math.abs(entry.shown.there - entry.shown.here) > 0.1 * Math.max(entry.shown.here, entry.shown.there)) assert.notEqual(entry.why, '', entry.title)
-    const run = century({ setup: setup, seed: entry.seed, to: 2100 }), stopped = { here: run.stopped, there: century({ setup: setup, seed: entry.seed, to: 2100, removed: new Set(entry.removed), scales: run.scales }).stopped }
-    for (const side of ['here', 'there'] as const) if ((stopped[side] ?? 2100) < 2100) assert.ok(entry.steps[side].every(({ year }) => year < 2100), `${entry.title}: a count of 2100 in a history that stopped`)
-  }
-})

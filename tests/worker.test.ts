@@ -22,7 +22,7 @@ test('the Worker serves doomanalysis.com over HTTPS and redirects legacy hosts a
     `https://doomanalysis.com${countryPath({ name: 'Côte d’Ivoire' })}`,
     'https://doomanalysis.com/industries/energy/',
     'https://doomanalysis.com/planet/energy/',
-    'https://doomanalysis.com/century/',
+    'https://doomanalysis.com/century/focus/?future=12',
     'https://doomanalysis.com/constructor/',
     'https://doom.azamcharles0.workers.dev/method/',
     'https://my-branch-doom.azamcharles0.workers.dev/',
@@ -46,6 +46,9 @@ test('the Worker serves doomanalysis.com over HTTPS and redirects legacy hosts a
     '/': ['/events/', '/domains/', '/superintelligence/', '/factors/', '/factors/energy/', '/learn/amoc/', '/ai/', '/causes/ai/', '/nature/', '/causes/natural/', '/pandemics/', '/causes/disease/', '/causes/unknown/', '/causes/', '/causes/constructor/'],
     '/today/': ['/holders/', '/countries/', '/country-futures/', '/country-futures/?country=FRA', '/regions/europe-west/', '/regions/'],
     '/method/': ['/methodology/', '/methodology', '/century/method/', '/century/method'],
+    '/century/focus/': ['/century/', '/century/?born=1996&in=USA', '/century/you/?born=1996&in=USA', '/century/film/', '/century/film/12/', '/century/books/', '/century/future/12/'],
+    '/century/focus/?future=887': ['/century/?future=887', '/century/you/?born=1996&in=USA&future=887'],
+    '/method/details/': ['/century/2000/', '/century/hinges/'],
     '/planet/emissions/': ['/climate/', '/causes/climate/'],
     '/industries/semiconductors/': ['/compute/'],
     '/technologies/robotics/': ['/robots/'],
@@ -74,16 +77,6 @@ test('retired robotics pages redirect to the single page and both exports stay a
     assert.equal(response.status, 301)
     assert.equal(response.headers.get('location'), root + (route.startsWith('companies/') ? '#companies' : '#capabilities'))
   }
-})
-
-test('a link to a life carries its birth in the title, and any other page is served as it is', async () => {
-  const page = '<title>Your life in the 21st century · Doom Analysis</title><meta property="og:title" content="Your life in the 21st century · Doom Analysis"/><p>text</p>'
-  const env = { ASSETS: { fetch: async (request: Request): Promise<Response> => (request.url.endsWith('/century/names.json') ? Response.json({ USA: 'the United States' }) : new Response(page, { headers: { etag: 'x', 'content-type': 'text/html' } })) } }
-  const served = async (path: string): Promise<string> => (await worker.fetch(new Request(`https://doomanalysis.com${path}`), env)).text()
-  const life = await served('/century/you/?born=1996&in=USA&future=887')
-  assert.equal(life.match(/Born in 1996 in the United States: a life in the 21st century/g)?.length, 2)
-  assert.ok(life.endsWith('<p>text</p>'))
-  for (const path of ['/century/you/', '/century/you/?born=1996', '/century/you/?born=1829&in=USA', '/century/you/?born=1996&in=XYZ', '/century/you/?born=1996&in=<b>', '/world/?born=1996&in=USA']) assert.equal(await served(path), page, path)
 })
 
 test('files are served without running the Worker, and every page and retired address still reaches it', () => {

@@ -19,3 +19,7 @@
   .how .origins tr { padding: 0.7rem 0; border-bottom: 1px solid #dcdcd6; } .how .origins th, .how .origins td { padding: 0; border: 0; }
   .how .answers td:last-child { text-align: left; } .how .answers .figure::after { content: ' futures end good or great'; }
 }
+.how .six-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem 2.6rem; margin: 1.2rem 0 1.8rem; padding: 0; list-style: none; line-height: 1.35; }
+.how .six-parts b { font-size: 1.24rem; font-weight: 500; }
+.how .six-parts p { margin: 0.1rem 0 0; font-size: 1.12rem; }
+.how .six-parts .how { color: #5f5f5a; font-size: 1.06rem; }

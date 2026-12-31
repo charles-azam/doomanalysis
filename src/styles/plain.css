@@ -48,6 +48,8 @@
   cursor: pointer;
 }
 .plain .button:hover { background: #01463f; }
+.plain .soft { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 1.05rem; border: 1px solid #025f56; font-size: 1.16rem; line-height: 1.2; color: #025f56; text-decoration: none; }
+.plain .soft:hover { background: #025f56; color: #fff; }
 .plain :focus-visible { outline: 3px solid #1f569f; outline-offset: 3px; }
 .plain input, .plain select {
   min-height: 3rem;
@@ -75,10 +77,6 @@
 .plain .bars.ranges i { width: calc((100% - 7rem) * var(--share)); }
 .plain .bars i.to { min-width: 0; margin-left: -0.75rem; opacity: 0.4; }
 
-.plain .life { display: flex; flex-wrap: wrap; align-items: end; gap: 1.1rem 1.25rem; margin-top: 1.5rem; }
-.plain .life label { display: grid; gap: 0.4rem; font-size: 1.12rem; }
-.plain .life input { width: 7.5rem; }
-.plain .life select { width: 15rem; max-width: 100%; }
 
 @media (max-width: 760px) {
   .plain { padding: 0 1rem; font-size: 1.16rem; }

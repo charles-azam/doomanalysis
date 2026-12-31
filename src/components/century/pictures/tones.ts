@@ -1,16 +1,5 @@
 import { gradeOf, grades } from '../../../model/century/grades.ts'
 
-/** The five colours of a life score, each at the middle of its grade, from the best to the worst. */
-const anchors = grades.map((grade, k) => ({ at: 100 * (k === 0 ? 0.9 : k === grades.length - 1 ? 0.25 : (grade.from + grades[k - 1].from) / 2), color: grade.color }))
-const parts = (color: string): number[] => [1, 3, 5].map((at) => Number.parseInt(color.slice(at, at + 2), 16))
-/** A life score as a colour: that of its grade in the middle of the grade, and between two of them in between. */
-export function toneOf({ score }: { score: number }): string {
-  const next = anchors.findIndex((anchor) => score >= anchor.at)
-  if (next <= 0) return next === 0 ? anchors[0].color : anchors[anchors.length - 1].color
-  const [high, low] = [anchors[next - 1], anchors[next]], part = (score - low.at) / (high.at - low.at), [a, b] = [parts(low.color), parts(high.color)]
-  return `#${a.map((value, k) => Math.round(value + (b[k] - value) * part).toString(16).padStart(2, '0')).join('')}`
-}
-
 /**
  * The people alive at each of the five grades of life, in billions: a row a grade, the best first, and in it a number a year. In the year in which a record stops, the
  * people who are left stand where their country stood the year before.

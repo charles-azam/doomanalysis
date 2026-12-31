@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import Named from '../../components/century/method/Named.astro'
+import ScoreParts from '../../components/ScoreParts.astro'
 import dangersTests from '../../data/century/dangers-tests.json'
 import endsFile from '../../data/century/ends.json'
 import judgement from '../../data/century/judgement.json'
@@ -68,7 +69,7 @@ const missing: { head: string; text: string; link?: { name: string; url: string 
       <p class="say">We started it in 2000, with what was known then. It named the {named} countries where fighting was most likely to begin. By 2025 it had begun in {top.engine} of them. A formula that knows four facts about each country gets {past.conflict.rival.top}, and names drawn from a hat about {Math.round((named * named) / asked)}. A lead that small over the formula could be luck.</p>
       <Named score={past} />
       <p class="say">It also had to pass {tests} tests, each written before the part of the simulation that it checks. The first eight then helped to set it. It failed {inWords(failed)}. In a warmer world deadly storms and famines grow rarer, unless crises set each other off. If societies adapt, far too few countries grow poorer. After a deep fall of output countries recover slightly faster than on record, unless societies adapt. As wells run dry, the farms of the world lose a little more than studies expect. And slow dangers such as heat should always make things worse, but in two of the comparisons they make no difference.</p>
-      <p><a class="more" href="/method/details/#tests">Every test</a> <a class="more" href="/century/2000/">Every past start</a></p>
+      <p><a class="more" href="/method/details/#tests">Every test</a></p>
     </section>
 
     <section id="levels">
@@ -82,7 +83,8 @@ const missing: { head: string; text: string; link?: { name: string; url: string 
 
     <section id="score">
       <h2>What makes a good life here</h2>
-      <p class="say">Six parts count the same, each from 0 to 100: {new Intl.ListFormat('en-GB').format(measures.map(({ name }) => name.toLowerCase()))}. <a href="/#scale">What each one measures</a>. A life is {grades.slice(0, -1).map(({ name, from }) => `${name.toLowerCase()} from ${Math.round(100 * from)}`).join(', ')}, and {grades[grades.length - 1].name.toLowerCase()} below.</p>
+      <p class="say">Six parts count the same, each from 0 to 100: {new Intl.ListFormat('en-GB').format(measures.map(({ name }) => name.toLowerCase()))}. A life is {grades.slice(0, -1).map(({ name, from }) => `${name.toLowerCase()} from ${Math.round(100 * from)}`).join(', ')}, and {grades[grades.length - 1].name.toLowerCase()} below.</p>
+      <ScoreParts />
       <p class="say"><b>A harsh law, well applied, does not make a good life.</b> Law says whether rules hold for everyone. Liberties say whether people may speak, believe, move and choose. The parts are multiplied, so a strong one cannot hide a weak one. Saudi Arabia has {hundred(rights.SAU.law)} for law and {hundred(rights.SAU.liberty)} for liberties, and its score is {hundred(parts.places.SAU.score)}: {gradeName(parts.places.SAU.score)}. A rule written before the formula asks for this: where people have few rights, life is hard at best, however rich they are.</p>
       <p class="say"><b>The weights are a choice.</b> With law and liberties as one part instead of two, China would be {gradeName(parts.places.CHN.once)} today, not {gradeName(parts.places.CHN.score)}, and {fine(parts.once)} futures would end good or great, not {fine(parts.used)}.</p>
     </section>

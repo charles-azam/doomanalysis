@@ -1,0 +1,36 @@
+---
+import { chanceBy, said, type Came, type Prediction } from '../model/year.ts'
+
+/** One prediction for the year: a few words, a bar and its chance. Behind it the exact statement, why, what the simulation, the past and others say, and behind that the facts with their sources. */
+type Props = { of: Prediction; name: string; result?: Came }
+const { of, name, result } = Astro.props
+const day = (date: string): string => new Date(`${date.length === 4 ? `${date}-01-01` : date.length === 7 ? `${date}-01` : date}T00:00:00Z`).toLocaleDateString('en-GB', { ...(date.length === 10 && { day: 'numeric' as const }), ...(date.length > 4 && { month: 'short' as const }), year: 'numeric', timeZone: 'UTC' })
+const sim = chanceBy({ of: of, side: 'sim' }), facts = [{ title: 'For', all: of.for }, { title: 'Against', all: of.against }].filter(({ all }) => all.length > 0)
+---
+
+<details id={of.id} class:list={['one', result && 'came']}>
+  <summary>
+    <span class="says">{name}</span>
+    <span class="track" aria-hidden="true"><i class="fill" style={`width:${(100 * of.chance).toFixed(1)}%`} />{sim !== null && <i class="mark sim" style={`left:${(100 * sim).toFixed(1)}%`} />}</span>
+    <span class="chance">{said(of.chance).replace('under ', '<').replace('over ', '>')}{result && <small>{result.came ? 'came true' : 'did not'}</small>}</span>
+  </summary>
+  <div class="behind">
+    <p>{of.says}</p>
+    <p>{of.why}</p>
+    <ul class="beside">
+      {of.sim && <li><b>{said(of.sim.chance)}</b> the simulation</li>}
+      {of.record && <li><b>{of.record.chance === 0 ? 'never' : said(of.record.chance)}</b> before: <a href={of.record.url}>{of.record.says}</a></li>}
+      {of.others.map((other) => <li><b>{said(other.chance)}</b> <a href={other.url}>{other.who}</a></li>)}
+    </ul>
+    {result && <p><b>{result.came ? 'It came true' : 'It did not come true'}</b>, {day(result.on)}: <a href={result.source.url}>{result.source.title}</a></p>}
+    <details class="sources">
+      <summary>Facts and sources</summary>
+      <p>{of.now}</p>
+      {facts.map(({ title, all }) => <><p><b>{title}</b></p><ul>{all.map((entry) => <li>{entry.fact} <small><a href={entry.url}>{entry.publisher}</a>, {day(entry.date)}</small></li>)}</ul></>)}
+      {of.sim && <p><b>The simulation counts</b> {of.sim.counts}</p>}
+      {of.others.map((other) => <p><b>{other.who}</b> {other.said}, {day(other.date)}</p>)}
+      <p><b>Read twice</b> {said(of.read[0])} and {said(of.read[1])}</p>
+      <p><b>Decided by</b> <a href={of.decides.url}>{of.decides.title}</a>, known {of.known}</p>
+    </details>
+  </div>
+</details>

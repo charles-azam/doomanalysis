@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs'
 import { century } from '../src/model/century/engine.ts'
 import { incomesOf } from '../src/model/century/incomes.ts'
 import { loadSetup } from '../src/model/century/load.ts'
-import { middleIncome } from '../src/model/century/life.ts'
 import type { History } from '../src/model/century/replay.ts'
 import type { Start, StartCountry } from '../src/model/century/setup.ts'
 
@@ -57,7 +56,7 @@ test('The starts: nothing is filled in silence, and what is filled is believable
   // The start of today.
   const now = new Map(starts.at(-1)!.countries.map((country) => [country.iso3, country]))
   const today = (iso3: string): StartCountry => now.get(iso3)!
-  const middle = (iso3: string): number => middleIncome({ entry: today(iso3), gdp: today(iso3).gdp })
+  const middle = (iso3: string): number => incomesOf({ entry: today(iso3) }).mu
   assert.ok(middle('COL') > middle('VEN'), 'Colombia is already richer than Venezuela')
   assert.ok(middle('SSD') < middle('KEN') && middle('KEN') < middle('ZAF'), 'South Sudan, Kenya, South Africa')
 

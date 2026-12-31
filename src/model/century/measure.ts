@@ -3,7 +3,6 @@ import type { Century, Happening } from './setup.ts'
 
 /** The decades a history is told in, and how much each event of a record weighs. */
 export const decades: [number, number][] = [[2026, 2029], [2030, 2039], [2040, 2049], [2050, 2059], [2060, 2069], [2070, 2079], [2080, 2089], [2090, 2100]]
-export const decadeNames = ['the late twenties', 'the thirties', 'the forties', 'the fifties', 'the sixties', 'the seventies', 'the eighties', 'the nineties']
 
 /** The share of all people who have each of the four things a good life is counted by. */
 export function sharesIn({ century, year }: { century: Century; year: number }): Record<'health' | 'safety' | 'comfort' | 'surroundings', number> {
