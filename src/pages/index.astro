@@ -64,7 +64,7 @@ const weather = ([['hot', 'A day so hot that it came once in ten years'], ['drou
     <div class="opening">
       <div>
         <h1>What could the world look like in 2100?</h1>
-        <p class="lead">A Monte Carlo simulation of {nations.length} countries, year by year to 2100, run {number(all)} times. Statistical models fitted on the historical record set how often wars, coups and slumps strike. Accounts of population, income, energy and climate set what follows. What has no precedent, such as AI beyond control, is judged by panels of forecasters and by an AI model, half each. Each run is one possible future. <a href="/method/">The method</a></p>
+        <p class="lead">A Monte Carlo simulation of {nations.length} countries, year by year to 2100, run {number(all)} times. Statistical models fitted on the historical record set how often wars, coups and slumps strike. Accounts of population, income, energy and climate set what follows. What has no precedent, such as AI beyond control, is judged by panels of forecasters and by an AI model, half each. Every run assumes <a href="/century/ai/">AI that can do most office work by the end of 2027</a>, which most forecasters expect later. Each run is one possible future. <a href="/method/">The method</a></p>
         <h2 class="small">How will people live in 2100?</h2>
         <p class="grey">Each square is {life.futures / 100} futures, by the life of the average person in 2100 · today: {grades[gradeOf({ share: life.now })].name.toLowerCase()}</p>
         <div class="squares" role="img" aria-label={groups.map(({ name, count }) => `${name}: ${number(count)}`).join(', ')}>
@@ -80,8 +80,8 @@ const weather = ([['hot', 'A day so hot that it came once in ten years'], ['drou
     </div>
 
     <section>
-      <h2>AI, in the next ten years</h2>
-      <p class="grey">People whose job AI took and who have found no other, in the middle of {number(ai.futures)} futures · these assume that AI can do most people’s work by the end of 2027, the other charts do not</p>
+      <h2>AI and work, to 2050</h2>
+      <p class="grey">People whose job AI took and who have found no other, in the middle of {number(ai.futures)} futures · every future assumes that AI can do most office work by the end of 2027</p>
       <AiWork />
     </section>
 

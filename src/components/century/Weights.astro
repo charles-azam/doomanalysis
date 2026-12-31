@@ -43,7 +43,7 @@ const causes = ended.map(([kind, count], k) => `${names[kind as keyof typeof nam
         {side.rest > 0 && <p class="grey small">{side.rest} others under {percent(least)}% each</p>}
       </figure>
     ))}
-  </div>); return k === 0 ? <>{panels}<p class="note">In {stopped}% of futures the record stops before 2100{causes.length > 0 && <>: {new Intl.ListFormat('en-GB').format(causes)}</>}. They are few and lie far from the rest, so they set much of the first picture.{voices && <> No record holds an AI that escaped. Its chance is a reading by Claude in {percent(voices.readings.futures / futures)}% of futures, and the answer of a panel of forecasters in the others.</>}</p></> : <details class="fold"><summary>The same for income, people and warming</summary>{panels}</details> })}
+  </div>); return k === 0 ? <>{panels}<p class="note">In {stopped}% of futures the record stops before 2100{causes.length > 0 && <>: {new Intl.ListFormat('en-GB').format(causes)}</>}. They are few and lie far from the rest, so they set much of the first picture.{voices && <> No record holds an AI that escaped. Its chance is a reading by Claude in {percent(voices.readings.futures / futures)}% of futures, and the answer of a panel of forecasters in the others, for the fastest progress of AI.</>}</p></> : <details class="fold"><summary>The same for income, people and warming</summary>{panels}</details> })}
 </section>
 
 <style>

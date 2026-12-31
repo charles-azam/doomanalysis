@@ -1,3 +1,4 @@
+import type { LostIncome, LostWork } from './agi.ts'
 import type { Jobs } from './jobs.ts'
 import type { Rights } from './score.ts'
 import type { Condition, Measure, Move, Rules } from './dossier.ts'
@@ -256,6 +257,8 @@ export type Setup = {
   rights?: Rights
   /** The jobs of offices, and what graduates out of work go with. */
   jobs?: Jobs
+  /** What lost work and lost income did to democracies in the 1930s and since 1991. */
+  lost?: { work: LostWork; income: LostIncome }
   /** What UCDP has counted in 2026 so far, provisional: deaths in fighting between a government and an armed group, and those of the deadliest conflict; and deaths in fighting between two states, with the share of the first for wars (scripts/century/seen.py). */
   seen?: Seen
   technologies: Technology[]; hazards: Hazard[]; disasters: Disasters; scheduled: Scheduled[]
@@ -324,6 +327,8 @@ export type World = { year: number; pop: number; gdp: number; warming: number; c
   lost: number; inHeat: number; killed10: number
 }
 export type Century = { seed: number; from: number; to: number; ids: string[]; series: Series; world: World[]; events: Happening[]; path: keyof Judgement['paths'] | 'none'; ending: string;
+  /** Years until AI has taken half of the office work it will ever take, where it can do it by the end of 2027. */
+  spread: number | null
   /** The year in which more than half of all people died, or machines ended the record. Nothing is simulated after it, and the life score is 0 from then on. */
   stopped: number | null; scales: Float32Array; nuclearShares: Record<string, Float32Array>; straitWeight: number;
   /** How many new fights between states each year holds on average: the chances of all pairs, added. */

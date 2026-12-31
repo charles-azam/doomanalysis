@@ -37,10 +37,10 @@ const percent = (share: number): string => `${(100 * share).toFixed(share < 0.1 
 const dollars = (value: number): string => `$${(1000 * Math.round(value / 1000)).toLocaleString('en-US')}`
 /** The headlines beside each other: every century, those that follow Claude and those that follow a panel. */
 export function voiceRows({ held, middle }: { held: Record<Side, Held>; middle: Middle }): Row[] {
-  const { desk, voices, ever, lines } = middle
-  if (desk === undefined || voices === undefined || ever.nuclear === undefined) return []
-  const [desks, bombs, incomes]: Record<Side, number>[] = [
-    { all: desk['2035'], readings: voices.readings.desk['2035'], panels: voices.panels.desk['2035'] }, { all: ever.nuclear.by2100, readings: voices.readings.ever.nuclear, panels: voices.panels.ever.nuclear },
+  const { voices, ever, lines } = middle
+  if (voices === undefined || ever.nuclear === undefined) return []
+  const [bombs, incomes]: Record<Side, number>[] = [
+    { all: ever.nuclear.by2100, readings: voices.readings.ever.nuclear, panels: voices.panels.ever.nuclear },
     { all: lines.income.at(-1)![1], readings: voices.readings.income[1], panels: voices.panels.income[1] },
   ]
   const row = (name: string, of: (side: Side) => string): Row => ({ name: name, all: of('all'), readings: of('readings'), panels: of('panels') })
@@ -49,7 +49,6 @@ export function voiceRows({ held, middle }: { held: Record<Side, Held>; middle: 
     row('Over 900 million killed by 2100', (side) => percent(held[side].tenth)),
     row('Over 4 billion killed by 2100', (side) => percent(held[side].half)),
     row('A nuclear weapon is used', (side) => percent(bombs[side])),
-    row('AI does most desk work by 2035', (side) => percent(desks[side])),
     row('Income a person in 2100', (side) => dollars(incomes[side])),
   ]
 }
@@ -64,7 +63,7 @@ export function handedOn({ each, panels }: { each: readonly ({ panel: string | n
 export function handedSaid({ rows }: { rows: readonly Handed[] }): string {
   if (rows.length === 0) return ''
   const said = rows.map(({ panel, engine, own }) => `in ${engine} of the centuries that follow the ${/^[A-Z][a-z]/.test(panel) ? panel.charAt(0).toLowerCase() + panel.slice(1) : panel}, who said ${own}`).join(', and ')
-  return `Two of the panels were asked in 2022 for the chance of a catastrophe that kills a tenth of humanity by 2100. The engine has over 900 million killed ${said}. It was given only their answers on AI, the bomb and made epidemics. So it hands their view on. That does not show they are right.`
+  return `Two of the panels were asked in 2022 for the chance of a catastrophe that kills a tenth of humanity by 2100. The engine has over 900 million killed ${said}. It follows their answers on what AI, the bomb and made epidemics may do, and assumes AI that can do most office work by the end of 2027, which they did not. So the two can differ, and neither shows the other right.`
 }
 /** What the futures hold without the reading that quotes a wrong figure, beside all of them. `reading` counts from 0. */
 export function withoutReading({ held, reading }: { held: Pick<ReturnType<typeof byVoice>, 'all' | 'without'>; reading: number }): string {

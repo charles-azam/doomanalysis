@@ -158,8 +158,6 @@ export function reasonOf({ note, dead = 0, counted = null, ...rest }: { note: No
 /** The same without the counts: what a source or a rule says of it. */
 function plainOf({ note, fact, setup, names }: { note: Note; fact: Fact | null; setup: Setup; names: Record<string, string> }): Reason {
   const judged = setup.judgement, place = names[note.places[0]] ?? '', sums = fact === null ? null : withArticles({ text: cleaned({ text: fact.today }), names: names })
-  /** The pace of AI drawn for this future, as the note names it. */
-  const pace = note.because.map((cause) => /^(Steady|Fast|Explosive) progress of AI/.exec(cause.label)?.[1].toLowerCase()).find((found) => found !== undefined) as 'steady' | 'fast' | 'explosive' | undefined
   /** How often the record holds something for each year in which it could have happened: one in so many. Null where the file does not say. */
   const often = ({ name, what, does }: { name: 'rise' | 'fade' | 'cool'; what: string; does: string }): string | null => { const { yes, rows } = setup.rates.rates[name] as Setup['rates']['rates']['rise'] & { yes?: number; rows?: number }; return yes && rows ? `On the record one ${what} in ${inWords(Math.round(rows / yes))} ${does} within the year.` : null }
   const known = (says: string | null): Reason => {
@@ -184,9 +182,9 @@ function plainOf({ note, fact, setup, names }: { note: Note; fact: Fact | null; 
     case 'warming': return counted('This is a sum and no chance: the carbon dioxide emitted so far sets how warm the planet is.')
     case 'ai': case 'ruin': case 'takeover': {
       const never = 'It has never happened, so no record gives the number.'
-      if (note.type === 'ruin' || note.key.startsWith('ai:escape')) return counted(judged && pace ? `We gave this a chance of about ${chanceSaid({ share: judged.lossOfControl[pace] })} over a century of ${pace} progress. ${never}` : never)
-      if (note.type === 'takeover') return counted(judged && pace ? `We gave this a chance of about ${chanceSaid({ share: judged.misuse[pace] })} over a century of ${pace} progress, for one country somewhere. ${never}` : never)
-      return counted(judged && pace ? `This future was given ${pace} progress of AI. At that pace ${note.key.includes('robots') ? 'the billionth robot' : 'a machine that can do most desk work'} comes around ${(note.key.includes('robots') ? judged.robots : judged.remoteWork)[pace]}.` : 'Each future is given its own pace of AI.')
+      if (note.type === 'ruin' || note.key.startsWith('ai:escape')) return counted(judged ? `We gave this a chance of about ${chanceSaid({ share: judged.lossOfControl.explosive })} over the century, highest in the first years of AI that can do most office work. ${never}` : never)
+      if (note.type === 'takeover') return counted(judged ? `We gave this a chance of about ${chanceSaid({ share: judged.misuse.explosive })} over the century, for one country somewhere, highest in the first years of AI that can do most office work. ${never}` : never)
+      return counted(judged && note.key.includes('robots') ? `We put the billionth robot about ${inWords(judged.robots.explosive - judged.remoteWork.explosive)} years after AI can do most office work, sooner or later by chance.` : 'Every future here assumes that AI can do most office work by the end of 2027. Most published forecasts put it later. How fast it then spreads is drawn by chance.')
     }
     case 'coup': case 'coup-failed': return known(`We gave ${place} a chance of a coup every year. It is higher after an earlier coup, and lower where a government can be voted out.`)
     case 'democracy-falls': case 'democracy-rises': return known('We let every country grow freer or less free from year to year, as countries have since 1955. Most move little, and a few move far.')

@@ -21,6 +21,6 @@ The geometric mean of six parts, each held at 0.1 or more: health, safety, incom
 
 Tried and dropped: the average of five parts (Libya and Russia stay “Fair”), half the weight on the worst part (78 countries become “Harsh”), the same geometric mean with law and liberties as one part (Belarus, Russia, Azerbaijan and China stay “Fair”).
 
-**Weighed again on 30 December 2026**, over the 10,000 futures (`scripts/century/parts.ts`). With law and liberties as one part, 32 of 177 countries change grade today and China becomes “Fair”. 2,223 futures end good or great instead of 1,246, and the 529 that stop before 2100 are the same. China, Belarus and Azerbaijan then break check 1, so the rule stays. The method page gives these numbers to the reader.
+**Weighed again on 30 December 2026**, over the 10,000 futures (`scripts/century/parts.ts`). With law and liberties as one part, 32 of 177 countries change grade today and China becomes “Fair”. With AI by the end of 2027 in every future, 2,840 futures end good or great instead of 1,585, and the 759 that stop before 2100 are the same. China, Belarus and Azerbaijan then break check 1, so the rule stays. The method page gives these numbers to the reader.
 
 **How law and liberties move.** Changes over ten years, 1975 to 2025, 846 country-decades: law moves by 0.78 of the change in liberal democracy and 0.03 for each doubling-and-a-bit (one unit of the logarithm) of income; liberties by 0.85, less 0.06 for that income and 0.03 where a war has come. The rest, a spread of 0.09 in ten years, stays with each country.

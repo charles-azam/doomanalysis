@@ -17,8 +17,8 @@ const beside = 3
 type Line = { year: number; text: string; /** The dead, or what stands for them where nobody died. */ weight: number; /** How many things it holds, and how many people they killed. */ holds: number; dead: number }
 /** So many lines a list has, beside the count of the rest. */
 const lineCount = 10
-/** What an event weighs in the list beside the dead of others: Beijing in Taipei as much as ten million of them, an epidemic as much as five million more than it killed, and a small thing in the country of the office as much as a large one elsewhere. */
-const weighs = { island: 1e7, epidemic: 5e6, takeover: 2e6, fallen: 1e6, machines: 3e5, warming: 2e5, home: 8e5 }
+/** What an event weighs in the list beside the dead of others: Beijing in Taipei as much as ten million of them, an epidemic as much as five million more than it killed, a country seized with machines as much as a famine that no list leaves out, and a small thing in the country of the office as much as a large one elsewhere. */
+const weighs = { island: 1e7, epidemic: 5e6, takeover: 3e6, fallen: 1e6, machines: 3e5, warming: 2e5, home: 8e5 }
 
 /** The lines of each decade, in the order of their years. Those of the last one end with a count of everything else. */
 export function restOf({ century, words, plan, items }: { century: Century; words: Words; plan: Plan; /** What the history tells. */ items: Item[] }): string[][] {

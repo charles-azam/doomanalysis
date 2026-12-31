@@ -8,7 +8,7 @@ import { loadSetup, loadWords } from '../../src/model/century/load.ts'
 import { canCut, labelOf } from '../../src/model/century/notes.ts'
 import { report } from './hinges-report.ts'
 import { share } from './pool.ts'
-import type { Century, Happening, Judgement, Setup } from '../../src/model/century/setup.ts'
+import type { Century, Happening, Setup } from '../../src/model/century/setup.ts'
 import { stamped } from './stamp.ts'
 
 /**
@@ -23,7 +23,7 @@ import { stamped } from './stamp.ts'
 type Removal = { keys?: string[]; starts?: string[] }
 type Found = { count: number; keys: string[]; year: number; places: string[]; type: Happening['type']; about?: string; size?: number; detail?: string; actors?: string[] }
 type Job = { id: string; seed: number; removal?: Removal; held?: Record<string, number>; places: string[] }
-type Scan = { seed: number; outcome: Outcome; path: string; found: Record<string, Found>; heft: Record<string, number>; people: number[] }
+type Scan = { seed: number; outcome: Outcome; found: Record<string, Found>; heft: Record<string, number>; people: number[] }
 /** One small conflict taken out: how many countries more than two borders away then have another record of fighting, with the world totals kept and with totals of its own. */
 type Far = { kept: number; own: number }
 type Done = { id: string; seed: number; difference: Difference; outcome: Outcome; level?: Level }
@@ -124,7 +124,7 @@ function scan({ setup, seed }: { setup: Setup; seed: number }): Scan {
   for (const event of run.events) if (event.about !== undefined && ['conflict-start', 'war-start'].includes(event.type)) byDivide.set(event.about, [...(byDivide.get(event.about) ?? []), event])
   for (const [id, events] of byDivide) { keep({ id: `divide:${id}`, events: events, keysOf: () => events.map((event) => event.key) }); heft[id] = events.length * run.series.pop[(50 * count) + run.ids.indexOf(events[0].places[0])] }
   const last = (run.to - run.from) * count
-  return { seed: seed, outcome: outcomeOf({ run: run }), path: run.path, found: picked, heft: heft, people: [...run.series.pop.subarray(last, last + count)] }
+  return { seed: seed, outcome: outcomeOf({ run: run }), found: picked, heft: heft, people: [...run.series.pop.subarray(last, last + count)] }
 }
 /** Whether taking out one small conflict leaves the fighting of countries far from it alone. */
 function far({ setup, seed }: { setup: Setup; seed: number }): Far {
@@ -181,8 +181,10 @@ if (!isMainThread) {
 
   /** The slow things: nothing happens on a day, yet the engine draws them for each century. Each is held at its 10th and 90th hundredth. */
   const slow: { id: string; title: string; low: string; high: string; draws: string[]; places?: string[]; byHand?: true }[] = [
-    { id: 'ai year', title: 'When AI can do desk work', low: 'Early', high: 'Late', draws: ['ai year|0'] },
+    { id: 'agi spread', title: 'How fast AI spreads', low: 'Fast', high: 'Slowly', draws: ['agi spread|0'] },
     { id: 'ai boost', title: 'What AI adds to output', low: 'Little', high: 'Much', draws: ['ai boost|0'] },
+    { id: 'agi finds', title: 'What AI finds and helps to build', low: 'Little', high: 'Much', draws: ['agi builds|0', 'agi finds|0'] },
+    { id: 'jobs', title: 'What AI does to work', low: 'Few jobs go, and pay comes back', high: 'Many go, and pay does not', draws: ['jobs most|0', 'agi less|0'] },
     { id: 'clean', title: 'How fast clean power spreads', low: 'Slow', high: 'Fast', draws: ['clean trend|0', 'clean pace|0'], byHand: true },
     { id: 'clean year', title: 'When clean power takes off', low: 'Early', high: 'Late', draws: ['clean year|0'], byHand: true },
     { id: 'warming', title: 'How much a ton of carbon warms', low: 'Little', high: 'Much', draws: ['number|warming-per-1000-gtco2'] },
@@ -206,29 +208,18 @@ if (!isMainThread) {
   ]
   const ends = { low: 0.1, high: 0.9 } as const
   const readings = setup.readings ?? []
-  /** The chance of each path over all the voices a century may follow. */
-  const paths = Object.keys(setup.judgement?.paths ?? {}).map((path): [string, number] => [path, readings.reduce((sum, voice) => sum + voice.paths[path as keyof typeof voice.paths], 0) / readings.length])
-  /** The voice a century follows, for a place of its draw: a reading or a panel. */
-  const voiceAt = (draw: number): Judgement => readings[Math.floor(draw * readings.length)] ?? setup.judgement!
-  const voiceOf = (seed: number): Judgement => voiceAt(drawsOf({ seed: seed }).uniform('reading', 0, 0))
-  /** The middle of the draws that give a path to a century that follows this voice: each voice cuts the line from 0 to 1 at other places. */
-  const pathDraw = ({ name, voice }: { name: string; voice: Judgement }): number => {
-    const names = Object.keys(voice.paths) as (keyof typeof voice.paths)[], at = names.indexOf(name as keyof typeof voice.paths)
-    return names.slice(0, at).reduce((sum, path) => sum + voice.paths[path], 0) + voice.paths[names[at]] / 2
-  }
   /** The refits of the rates: every one is held in a quarter of the replays. Half of those say which refit is third worst and third best of 24, the other half how far apart these are. */
   const refits = setup.rates.rates.onset.again?.length ?? 0
-  const likeliest = [...paths].sort((a, b) => b[1] - a[1])[0]?.[0] ?? ''
   const shared = Object.fromEntries([...slow.filter((entry) => entry.places === undefined).flatMap((entry) => entry.draws), 'reading|0', 'fitted again|0'].map((id) => [id, 0.5]))
   const eachOwn = Object.fromEntries(ids.flatMap((_, i) => ['slow growth', 'slow child', 'slow births', 'slow life', 'slow carbon', 'settled births', 'migration'].map((name) => [`${name}|${i}`, 0.5])))
   const violent = ['conflict:', 'pair:', 'nuclear:', 'coup:', 'regime:', 'hazard:', 'pandemic:', 'famine:', 'ai:escape:', 'takeover:']
   /** How wide the centuries spread when parts of them are taken out or held. */
-  const spreads: { id: string; title: string; removal?: Removal; held?: (seed: number) => Record<string, number> }[] = [
+  const spreads: { id: string; title: string; removal?: Removal; held?: Record<string, number> }[] = [
     { id: 'no violence', title: 'With no war, coup, disaster, famine, pandemic or escaped AI', removal: { starts: violent } },
     { id: 'no events', title: 'With no slump and no shortage either', removal: { starts: [...violent, 'slump:', 'shortage:'] } },
-    { id: 'same ai', title: 'With AI on the same path', held: (seed) => ({ 'ai path|0': pathDraw({ name: likeliest, voice: voiceOf(seed) }) }) },
-    { id: 'same shared', title: 'With AI, climate and every other shared slow thing the same', held: () => ({ 'ai path|0': pathDraw({ name: likeliest, voice: voiceAt(0.5) }), ...shared }) },
-    { id: 'same slow', title: 'With each country’s own slow luck the same as well', held: () => ({ 'ai path|0': pathDraw({ name: likeliest, voice: voiceAt(0.5) }), ...shared, ...eachOwn }) },
+    { id: 'same ai', title: 'With AI spreading at the same pace', held: { 'agi spread|0': 0.5 } },
+    { id: 'same shared', title: 'With AI, climate and every other shared slow thing the same', held: shared },
+    { id: 'same slow', title: 'With each country’s own slow luck the same as well', held: { ...shared, ...eachOwn } },
   ]
 
   const jobs = new Map<number, Job[]>()
@@ -247,11 +238,10 @@ if (!isMainThread) {
     if (one.seed <= few) for (const good of setup.goods.goods) if (one.found[`shortage:${good.id}`]) ask({ id: `all:shortage:${good.id}`, seed: one.seed, removal: { starts: [`shortage:${good.id}:`] }, places: [] })
     for (const area of areas) ask({ id: `area:${area}`, seed: one.seed, removal: { keys: setup.technologies.filter((entry) => entry.area === area).map((entry) => `technology:${entry.id}`) }, places: [] })
     if (one.seed <= few) for (const iso3 of fighting) ask({ id: `peace in:${iso3}`, seed: one.seed, removal: { starts: [`conflict:${iso3}:`] }, places: [iso3] })
-    for (const [path] of paths) ask({ id: `path:${path}`, seed: one.seed, held: { 'ai path|0': pathDraw({ name: path, voice: voiceOf(one.seed) }) }, places: [] })
     readings.forEach((_, k) => ask({ id: `reading:${k + 1}`, seed: one.seed, held: { 'reading|0': (k + 0.5) / readings.length }, places: [] }))
     if (one.seed <= few) for (let k = 0; k < refits; k++) ask({ id: `refit:${k}`, seed: one.seed, held: { 'fitted again|0': (k + 0.5) / refits }, places: [] })
     for (const entry of slow) if (entry.places === undefined || one.seed <= few) for (const end of ['low', 'high'] as const) ask({ id: `slow:${entry.id}:${end}`, seed: one.seed, held: Object.fromEntries(entry.draws.map((draw) => [draw, ends[end]])), places: entry.places ?? [] })
-    for (const entry of spreads) ask({ id: `spread:${entry.id}`, seed: one.seed, removal: entry.removal, held: entry.held?.(one.seed), places: [] })
+    for (const entry of spreads) ask({ id: `spread:${entry.id}`, seed: one.seed, removal: entry.removal, held: entry.held, places: [] })
   }
   // Small tasks keep the workers equally busy.
   const tasks = [...jobs].flatMap(([seed, list]) => Array.from({ length: Math.ceil(list.length / 40) }, (_, at) => ({ seed: seed, jobs: list.slice(at * 40, (at + 1) * 40) })))
@@ -329,7 +319,6 @@ if (!isMainThread) {
     ...areas.map((area) => { const keys = setup.technologies.filter((entry) => entry.area === area).map((entry) => `technology:${entry.id}`); return whole({ id: `area:${area}`, title: areaTitles[area] ?? area, family: 'area', often: scans.filter((one) => keys.some((key) => one.found[key])).length / futures, each: keys.reduce((sum, key) => sum + scans.filter((one) => one.found[key]).length, 0) / futures }) }),
     ...fighting.map((iso3) => whole({ id: `peace in:${iso3}`, title: `New fighting in ${words.names[iso3] ?? iso3}`, family: 'country', often: scans.filter((one) => (one.heft[iso3] ?? 0) > 0).length / futures })),
     ...divides.flatMap((divide) => lineOf({ id: `divide:${divide}`, title: words.divides[divide]?.title ?? divide, family: 'divide' })),
-    ...paths.map(([path, chance]) => whole({ id: `path:${path}`, title: 'The path of AI', held: { stall: 'It stalls', steady: 'Slow', fast: 'Fast', explosive: 'Explosive' }[path] ?? path, family: 'path', often: chance, chance: chance })),
     ...readings.map((voice, k) => whole({ id: `reading:${k + 1}`, title: 'Who is right about AI and the bomb', held: voice.panel ?? `Reading ${readings.slice(0, k + 1).filter((other) => other.panel === undefined).length}`, family: 'path', often: 1 / readings.length, chance: 1 / readings.length })),
     ...(refits > 0 ? (['low', 'high'] as const).map((end) => whole({ id: `slow:refit:${end}`, title: 'Which past sets the rates', held: end === 'low' ? 'A harsh refit' : 'A mild refit', family: 'slow', often: 0.1, chance: 0.1 })) : []),
     ...slow.flatMap((entry) => (['low', 'high'] as const).map((end) => whole({ id: `slow:${entry.id}:${end}`, title: entry.title, held: entry[end], family: entry.places ? 'growth' : 'slow', often: 0.1, chance: 0.1 })).map((line) => (entry.places ? line : { ...line, levels: levelsOf(byId.get(line.id) ?? []), byHand: entry.byHand }))),

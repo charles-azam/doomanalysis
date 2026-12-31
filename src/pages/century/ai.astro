@@ -5,16 +5,20 @@ import '../../styles/front-page.css'
 import '../../styles/ai.css'
 import { World } from '../../components/century/pictures/World.tsx'
 import aiFile from '../../data/century/ai.json'
+import endsFile from '../../data/century/ends.json'
 import jobsFile from '../../data/century/jobs.json'
 import { lineOf, nationOf, nations } from '../../data/century/nations.ts'
 import { known } from '../../data/century/ai-known.ts'
 import { arms, turmoils, type AiFile, type Arm, type Turmoil } from '../../model/century/ai-file.ts'
+import { catastrophesOf, groupsOf, type EndsFile } from '../../model/century/ends.ts'
 import type { Jobs } from '../../model/century/jobs.ts'
+import { usualSpread } from '../../model/century/agi.ts'
+import { inWords } from '../../model/century/measure.ts'
 import { amount } from '../../model/atlas-present.ts'
 
-const file = aiFile as unknown as AiFile, jobs = jobsFile as Jobs, middle = file.world.severe, last = file.years.length - 1
+const file = aiFile as unknown as AiFile, jobs = jobsFile as Jobs, middle = file.world, last = file.years.length - 1
 const percent = (share: number): string => (share > 0 && share < 0.01 ? `${(100 * share).toFixed(1)}%` : `${Math.round(100 * share)}%`)
-const people = (millions: number): string => (millions >= 1000 ? `${(millions / 1000).toFixed(1)} billion` : `${Math.round(millions / 10) * 10} million`)
+const people = (millions: number): string => (millions >= 1000 ? `${(millions / 1000).toFixed(1)} billion` : `${Number(millions.toPrecision(2))} million`)
 /** The share of workers out of work, in five steps of one colour. */
 const steps = [{ from: 0.3, name: 'over 30%', color: '#3f1d66' }, { from: 0.2, name: '20 to 30%', color: '#71479f' }, { from: 0.1, name: '10 to 20%', color: '#9e7fc0' }, { from: 0.03, name: '3 to 10%', color: '#c9b8dc' }, { from: -1, name: 'under 3%', color: '#ece7f2' }]
 const colorOf = (share: number): string => steps.find((step) => share >= step.from)!.color
@@ -25,14 +29,17 @@ const names: Record<Turmoil, { name: string; rise?: string; says: string }> = {
   coup: { name: 'Coups', rise: 'Where coups rise most', says: 'tried, won or lost' }, fight: { name: 'New conflicts inside a country', rise: 'Where new conflicts rise most', says: '25 or more killed in battle in a year' }, fall: { name: 'Democracies and half-democracies that fall', rise: 'Where falls of democracy rise most', says: 'by 0.12 or more on V-Dem’s scale of 1' },
   uprising: { name: 'Uprisings that bring freedom', says: 'after protests, in countries that were not free' }, default: { name: 'States that fail to pay their debt', says: '' },
 }
-const said: Record<Arm, string> = { kept: 'every job kept', lost: 'jobs lost', angry: 'jobs lost, and graduates out of work rise up: not proven' }
+const said: Record<Arm, string> = { kept: 'every job kept', lost: 'jobs lost' }
 const turmoil = turmoils.map((kind) => ({ ...names[kind], counts: middle.counts[kind], most: Math.max(...arms.flatMap((arm) => middle.counts[kind][arm])) }))
 const number = (value: number): string => (value < 10 ? value.toFixed(1) : String(Math.round(value)))
 /** Where the lost jobs add most to a danger, among countries of over five million people. */
 const rises = (['coup', 'fight', 'fall'] as const).map((kind) => ({
   ...names[kind], kind: kind,
-  places: nations.filter(({ iso3 }) => jobs.places[iso3] !== undefined).map((nation) => ({ ...nation, ...file.countries[nation.iso3].by[kind] })).sort((a, b) => b.angry - b.kept - (a.angry - a.kept)).slice(0, 8),
+  places: nations.filter(({ iso3 }) => jobs.places[iso3] !== undefined).map((nation) => ({ ...nation, ...file.countries[nation.iso3].by[kind] })).sort((a, b) => b.lost - b.kept - (a.lost - a.kept)).slice(0, 8),
 }))
+/** How the century ends with AI by the end of 2027 and with the year that readings and forecasters give: the same futures, all other rules alike. */
+const ends = endsFile as unknown as EndsFile, sides = [ends.rows.severe, ends.later], one = (count: number): string => `${((100 * count) / ends.futures).toFixed(1)}%`
+const century = [...groupsOf({ row: sides[0] }).map(({ name, like }, at) => ({ name: name, like: like, shares: sides.map((row) => one(groupsOf({ row: row })[at].count)) })), { name: 'A catastrophe, or the end', like: '1 person in 10 or more killed within ten years', shares: sides.map((row) => one(catastrophesOf({ row: row }))) }]
 /** The output of a country in the middle of its futures, between two of the years that are kept: what a share of it amounts to, in dollars of 2021. */
 const outputIn = ({ iso3, year }: { iso3: string; year: number }): number => {
   const [income, count] = (['income', 'people'] as const).map((track) => {
@@ -44,19 +51,19 @@ const outputIn = ({ iso3, year }: { iso3: string; year: number }): number => {
 const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
 ---
 
-<Base title="AI and jobs: the world in 2028, 2031 and 2036" description="If AI can do most people’s work by the end of 2027: who loses their job, what states lose, and where unrest follows, in 10,000 futures." wide>
+<Base title="AI and jobs: the world from 2028 to 2050" description="If AI can do most people’s work by the end of 2027: who loses their job, what states lose, and where unrest follows, in 10,000 futures." wide>
   <div class="plain front ai">
     <h1>If AI takes the jobs</h1>
-    <p class="lead">The site’s assumption: AI can do most people’s work by the end of 2027, and most office jobs of the richest countries are gone a year later. {file.futures.toLocaleString('en-US')} futures, each run with every job kept and with the jobs lost.</p>
+    <p class="lead">Every future of this site assumes AI that can do most office work by the end of 2027. That is an assumption, and <a href="https://leap.forecastingresearch.org/reports/wave8">most forecasters expect it later</a>. How fast it then spreads is unknown: half of the work it will take is gone after {inWords(usualSpread)} years in the middle future, and after three to twenty in eight of ten. Here {file.futures.toLocaleString('en-US')} futures are run twice, with every job kept and with the jobs lost.</p>
 
     <section>
-      <h2>Out of work because of AI</h2>
-      <p class="grey">Share of workers whose job AI took and who have found no other · the middle of all futures · <a href="https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OCU_NB_A">jobs by occupation, ILO</a></p>
+      <h2>Out of work because of AI and robots</h2>
+      <p class="grey">Share of workers whose job AI or a robot took and who have found no other · the middle of all futures · <a href="https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OCU_NB_A">jobs by occupation, ILO</a></p>
       <div class="years">
         {maps.map(({ year, colours, out, share }) => (
           <figure>
             <World colours={colours} label={`The world in ${year}: ${people(out[1])} out of work because of AI`} client:load />
-            <figcaption><b>{year}</b> {people(out[1])}<small> · {percent(share[1])} of all workers</small></figcaption>
+            <figcaption><b>{year}</b> {people(out[1])}<small>{percent(share[1])} of all workers</small></figcaption>
           </figure>
         ))}
       </div>
@@ -66,7 +73,7 @@ const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
     <section class="two">
       <div>
         <h2>Who loses work</h2>
-        <p class="grey">Share of workers out of work because of AI</p>
+        <p class="grey">Share of workers out of work because of AI and robots · office jobs go first, the others once robots are many</p>
         <table class="often">
           <thead><tr><th></th><th>office jobs</th>{file.years.map((year) => <th>{year}</th>)}</tr></thead>
           <tbody>{largest.map((row) => <tr><td><a href={row.path}>{row.name}</a></td><td>{percent(row.office)}{row.how !== 'survey' && '*'}</td>{row.out.map((share) => <td>{percent(share)}</td>)}</tr>)}</tbody>
@@ -105,10 +112,10 @@ const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
       {rises.map(({ rise, places }) => (
         <div>
           <h2>{rise}</h2>
-          <p class="grey">Share of futures in which it happens by {file.years[last]} · countries where the third case adds most</p>
+          <p class="grey">Share of futures in which it happens by {file.years[last]} · countries where lost jobs add most</p>
           <table class="often">
-            <thead><tr><th></th><th>kept</th><th>lost</th><th>+ graduates</th></tr></thead>
-            <tbody>{places.map((place) => <tr><td><a href={place.path}>{place.name}</a></td><td>{percent(place.kept)}</td><td>{percent(place.lost)}</td><td>{percent(place.angry)}</td></tr>)}</tbody>
+            <thead><tr><th></th><th>jobs kept</th><th>jobs lost</th></tr></thead>
+            <tbody>{places.map((place) => <tr><td><a href={place.path}>{place.name}</a></td><td>{percent(place.kept)}</td><td>{percent(place.lost)}</td></tr>)}</tbody>
           </table>
         </div>
       ))}
@@ -124,8 +131,17 @@ const taxes = [...largest].sort((a, b) => b.untaxed[last] - a.untaxed[last])
     </section>
 
     <section>
+      <h2>What it changes by 2100</h2>
+      <p class="grey">The life of the average person in 2100, and the catastrophes on the way · share of {ends.futures.toLocaleString('en-US')} futures · all other rules alike · the forecast dates are half forecasters’, half Claude’s</p>
+      <table class="often">
+        <thead><tr><th></th><th>AI by the end of 2027</th><th>at the forecast dates</th></tr></thead>
+        <tbody>{century.map(({ name, like, shares }) => <tr><td>{name} <small class="grey">{like}</small></td>{shares.map((share) => <td>{share}</td>)}</tr>)}</tbody>
+      </table>
+    </section>
+
+    <section>
       <h2>Too many graduates</h2>
-      <p class="grey">How much likelier each becomes in five years when graduates out of work rise by {(100 * jobs.graduates.spread).toFixed(0)} points, 1975 to 2020 · the range of all four holds 1, which is no effect: nothing is proven, and each future draws its own strength</p>
+      <p class="grey">How much likelier each becomes in five years when graduates out of work rise by {(100 * jobs.graduates.spread).toFixed(0)} points, 1975 to 2020 · the range of all four holds 1, which is no effect: nothing is proven, so half of it is counted here, and each future draws its own strength</p>
       <table class="often">
         <thead><tr><th></th><th>times as likely</th><th>95% range</th></tr></thead>
         <tbody>{Object.values(jobs.graduates.odds).map(({ said, odds, error }) => <tr><td>{said}</td><td>× {Math.exp(odds).toFixed(2)}</td><td>{Math.exp(odds - 1.96 * error).toFixed(2)} to {Math.exp(odds + 1.96 * error).toFixed(2)}</td></tr>)}</tbody>

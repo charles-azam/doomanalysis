@@ -35,11 +35,12 @@ const steps = [
   { name: 'Work out what follows', does: 'A war kills, cuts income, sends people away and weakens the law. Carbon warms the world. The next year starts from there.' },
   { name: `Repeat ${count(futures)} times`, does: 'Each run to 2100 draws other events. A percentage on this site is the share of runs in which a thing happens.' },
 ]
-const sources = [
+const sources: { kind: string; from: string; sets: string; link?: string }[] = [
   { kind: 'Counted', from: `the record, since ${record} for conflicts`, sets: 'How often wars, coups and slumps come, what they cost, how they end' },
   { kind: 'Published', from: 'the United Nations, the International Monetary Fund, the climate panel of the United Nations and others', sets: 'Births and deaths, growth in the next years, warming, epidemics and earthquakes' },
   { kind: 'Judged', from: `${inWords(judgement.panels.length)} panels of forecasters and ${inWords(judgement.readings.length)} readings by Claude, an AI model, half each`, sets: 'What never happened: an AI beyond control, a pandemic made by people, a nuclear war' },
   { kind: 'Judged', from: 'Claude, from the sources listed on each country’s page', sets: `Who quarrels with whom, and over what, in ${states} countries` },
+  { kind: 'Assumed', from: 'this site. Most forecasters expect it later', sets: 'In every future, AI can do most office work by the end of 2027', link: '/century/ai/' },
 ]
 const missing: { head: string; text: string; link?: { name: string; url: string } }[] = [
   { head: 'Massacres.', text: 'Only deaths in battle are counted. In Sudan most of those killed in 2025 were civilians under attack, and they are missing.', link: { name: 'PRIO', url: 'https://www.prio.org/comments/1941' } },
@@ -58,14 +59,14 @@ const missing: { head: string; text: string; link?: { name: string; url: string 
 
     <section>
       <h2>Where the numbers come from</h2>
-      <table class="origins"><tbody>{sources.map(({ kind, from, sets }) => <tr><th>{kind}</th><td>{sets}</td><td class="from">{from}</td></tr>)}</tbody></table>
+      <table class="origins"><tbody>{sources.map(({ kind, from, sets, link }) => <tr><th>{kind}</th><td>{link ? <a href={link}>{sets}</a> : sets}</td><td class="from">{from}</td></tr>)}</tbody></table>
     </section>
 
     <section id="tests">
       <h2>Would it have worked before?</h2>
       <p class="say">We started it in 2000, with what was known then. It named the {named} countries where fighting was most likely to begin. By 2025 it had begun in {top.engine} of them. A formula that knows four facts about each country gets {past.conflict.rival.top}, and names drawn from a hat about {Math.round((named * named) / asked)}. A lead that small over the formula could be luck.</p>
       <Named score={past} />
-      <p class="say">It also had to pass {tests} tests, each written before the part of the simulation that it checks. The first eight then helped to set it. It failed {inWords(failed)}: if societies adapt, deadly storms and famines grow rarer in a warmer world, and too few countries grow poorer. As wells run dry, the farms of the world lose a little more than studies expect.</p>
+      <p class="say">It also had to pass {tests} tests, each written before the part of the simulation that it checks. The first eight then helped to set it. It failed {inWords(failed)}. In a warmer world deadly storms and famines grow rarer, unless crises set each other off. If societies adapt, far too few countries grow poorer. As wells run dry, the farms of the world lose a little more than studies expect. And slow dangers such as heat should always make things worse, but in two of the comparisons they make no difference.</p>
       <p><a class="more" href="/method/details/#tests">Every test</a> <a class="more" href="/century/2000/">Every past start</a></p>
     </section>
 

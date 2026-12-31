@@ -101,7 +101,7 @@ function groundsOf({ event, century, words }: { event: Happening; century: Centu
   let below = 0
   const entry = (year: number, label: string): Note['because'][number] => ({ n: -1 - 8 * event.n - below++, year: year, label: label })
   switch (event.type) {
-    case 'ai': case 'ruin': case 'takeover': return century.path === 'none' ? [] : [entry(from, `${capital(century.path)} progress of AI, drawn at the start of this future`)]
+    case 'ai': case 'ruin': case 'takeover': return century.path === 'none' ? [] : [entry(from, century.spread === null ? `${capital(century.path)} progress of AI, drawn at the start of this future` : 'AI that can do most office work by the end of 2027, assumed in every future')]
     case 'pandemic': return [event.about === 'engineered' ? entry(from, 'Tools that grow easier to use: its chance rises with the years, whatever else happens') : entry(event.year, 'A disease from nature, as likely in one year as in another')]
     case 'epidemic': return [entry(event.year, 'A disease from nature that spreads slowly. One like it, HIV, came in the 105 years to 2025')]
     // A war that was under way before the record begins is no entry of it.

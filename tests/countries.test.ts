@@ -36,7 +36,7 @@ test('A future gets the worst level it reaches, and the levels add up under each
     for (const counts of [row.levels, row.dead, row.lost, ...row.reached]) assert.equal(counts.reduce((sum, value) => sum + value, 0), file.futures)
     assert.deepEqual(row.reached.at(-1), row.levels)
     assert.equal(Object.values(row.causes).reduce((sum, value) => sum + value, 0), row.levels.slice(2).reduce((sum, value) => sum + value, 0))
-    assert.deepEqual(row.boom.levels.map((value, at) => value + row.plain.levels[at]), row.levels)
+    assert.deepEqual(row.quick.levels.map((value, at) => value + row.slow.levels[at]), row.levels)
     // Nobody sees a level left behind.
     row.reached.slice(1).forEach((counts, at) => assert.ok(counts.slice(2).reduce((sum, value) => sum + value, 0) >= row.reached[at].slice(2).reduce((sum, value) => sum + value, 0)))
   }

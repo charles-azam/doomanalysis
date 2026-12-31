@@ -69,6 +69,8 @@ function neededBy({ moment, life, run }: { moment: Moment; life: Life; run: Cent
 const world = new Set<EventType>(['ai', 'technology', 'warming'])
 /** The longest silence of a first page, in years. */
 const stretch = 15
+/** The most lines of a first page on machines or the climate of the world. */
+const machines = 2
 /** How much an event is in a life, whoever it fell on: at home double, in one other country less than half. */
 const weightOf = ({ event, run, iso3 }: { event: Happening; run: Century; iso3: string }): number =>
   weigh({ event: event, century: run }) * (event.places.includes(iso3) ? 2 : event.places.length === 0 || event.type === 'nuclear-use' ? 1 : 0.4)
@@ -126,7 +128,11 @@ function chosen({ version: { life, run, words }, from: all, most, beside = [] }:
   // Where the few leave a stretch empty all the same, one more is told in it.
   const stood = [begin, ...best.map((k) => from[k].year), ...years, end].sort((a, b) => a - b)
   const filling = stood.slice(1).flatMap((year, n) => (!whole || year - stood[n] <= stretch ? [] : ranked.filter((k) => !best.includes(k) && from[k].year >= stood[n] + 3 && from[k].year <= year - 3 && needs[k].every((other) => best.includes(other))).slice(0, 1)))
-  return [...best, ...filling].sort((a, b) => a - b).map((k) => from[k])
+  const full = [...best, ...filling].sort((a, b) => a - b), ofWorld = full.filter((k) => world.has(events[k].type)), without = (k: number): number[] => full.filter((other) => other !== k)
+  const longest = (kept: number[]): number => { const line = [begin, ...kept.map((k) => from[k].year), ...years, end].sort((a, b) => a - b); return Math.max(...line.slice(1).map((year, n) => year - line[n])) }
+  // Where that makes a third line on machines or the climate, the least of the three goes, unless a silence would open or another line speaks of it.
+  const least = ofWorld.length <= machines ? undefined : ofWorld.filter((k) => from[k] !== must && !without(k).some((other) => needs[other].includes(k)) && longest(without(k)) <= Math.max(stretch, longest(full))).sort((a, b) => worth[a] - worth[b])[0]
+  return (least === undefined ? full : without(least)).map((k) => from[k])
 }
 /** Below this many lines a first page takes in what only the country saw. */
 const fewest = 4

@@ -38,10 +38,10 @@ test('an event taken out changes only what follows, a held draw changes nothing 
   assert.equal(until({ run: century({ setup: setup, seed: seed, to: to, held: {}, removed: new Set() }), year: to + 1 }), whole)
   assert.equal(until({ run: century({ setup: setup, seed: seed, to: to, held: { [`number|${costs}`]: own } }), year: to + 1 }), whole)
 
-  // A held draw takes the place asked for: once for the path of AI, over the whole century for a yearly draw.
+  // A held draw takes the place asked for: once for the path of AI where it is drawn, over the whole century for a yearly draw.
   const { stall } = setup.judgement!.paths
-  assert.equal(century({ setup: setup, seed: seed, to: 2027, held: { 'ai path|0': stall / 2 } }).path, 'stall')
-  assert.equal(century({ setup: setup, seed: seed, to: 2027, held: { 'ai path|0': 0.999 } }).path, 'explosive')
+  assert.equal(century({ setup: setup, seed: seed, to: 2027, work: 'drawn', held: { 'ai path|0': stall / 2 } }).path, 'stall')
+  assert.equal(century({ setup: setup, seed: seed, to: 2027, work: 'drawn', held: { 'ai path|0': 0.999 } }).path, 'explosive')
   const lucky = drawsOf({ seed: seed, held: { 'era fighting|0': 0.5 }, years: [2026, 2100] }), free = drawsOf({ seed: seed })
   const years = Array.from({ length: 75 }, (_, k) => 2026 + k)
   assert.ok(Math.abs(years.reduce((sum, year) => sum + lucky.normal('era fighting', 0, year), 0)) < 1e-6)

@@ -9,8 +9,8 @@ export type Kind =
 export type Range = [number, number, number]
 export const middleYears = Array.from({ length: 16 }, (_, k) => 2025 + 5 * k)
 /** A group of countries or one country in 2100, beside the United Nations' medium projection: people in millions, births per woman, life expectancy, the last two averaged over people. */
-/** `income` is what a person earns, `usual` the middle of it where AI stalls or is steady, and `today` that of 2025. */
-export type Nation = { name: string; countries: number; now: number; income?: { today: number; engine: Range; usual: number }; engine: { people: Range; births: Range; life: Range }; un: { people: number; births: number; life: number } }
+/** `income` is what a person earns, `usual` the middle of it where AI stalls or is steady (only where the year of AI is drawn), and `today` that of 2025. */
+export type Nation = { name: string; countries: number; now: number; income?: { today: number; engine: Range; usual?: number }; engine: { people: Range; births: Range; life: Range }; un: { people: number; births: number; life: number } }
 /** What income becomes on some of the paths of AI, in the futures that reach 2100. */
 export type Road = {
   futures: number; income: Range; richest: Range
@@ -38,11 +38,11 @@ export type Middle = {
   /** How often each kind comes in an average century, and the share of futures that see one by 2050 and by 2100. */
   often: Partial<Record<Kind, number>>
   ever: Partial<Record<Kind, { by2050: number; by2100: number }>>
-  /** By the path of AI: world income per person in 2100, and that of the richest country. */
-  roads: Record<string, Road>
-  /** The same where AI stalls or is steady, and on every path. */
-  plain?: Road
+  /** World income per person in 2100, and that of the richest country. */
   all?: Road
+  /** The same by the path of AI, and where it stalls or is steady. These and `tame`, `outlooks`, `bare` and `desk` are told only where the year of AI is drawn (middle-drawn.json). */
+  roads?: Record<string, Road>
+  plain?: Road
   /** The same where AI does not explode: on these paths the level of growth is that of published sources. All of them, then by the source that a future takes (projections.json). */
   tame?: Road
   outlooks?: ({ id: string } & Road)[]
@@ -83,8 +83,8 @@ export type Checks = {
   ends: Record<string, { share: number; back: number }>
   /** New conflicts by what the country file names on the divide that broke: an armed group, only a criminal group or an army, neither. */
   arms: { armed: number; some: number; none: number }
-  /** How much world income per person jumps from year to year over 25 years, in points: the middle future among those where AI does not explode. */
-  jumps: number
+  /** How much world income per person jumps from year to year over 25 years, in points: the middle future among those where AI does not explode. None where it does in all. */
+  jumps: number | null
   /** Countries with fewer than 1 child death per 1,000 births in 2100, and fewer than 0.5. */
   few: { one: Range; half: Range }
   /** Births 25 years after 2025, as a change in logarithms: one in ten below, the middle, one in ten above, one in a hundred above. Countries with more than 4 children per woman, and with 2.5 to 4. */
@@ -94,7 +94,7 @@ export type Checks = {
   /** How far the seven areas spread over the same years: the standard deviation between their middle countries, in points of growth a year, in the middle future. */
   areas: number
   /** The share of countries left with under a half, a third, a fifth and a tenth of their income 65 years on (`deepFalls`), where AI stalls or is steady, and the share of all futures in which a country goes from over $8,000 a person to under $1,000. A file written before these were kept lacks them. */
-  deep?: { left: number[]; ruined: number }
+  deep?: { left: number[] | null; ruined: number }
   /** Where the carbon of a unit of energy is held to its fastest fall: the share of futures in which it happens, and of all years. */
   floor: { futures: number; years: number }
   /** Up to 2050, how often a new conflict followed a year of peace, by how long the peace had lasted (`calmBand`), and how many countries see the first conflict of their record in the 25 years from 2027. */

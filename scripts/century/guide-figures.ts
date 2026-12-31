@@ -44,13 +44,12 @@ const counts = read<Record<string, { rates: Record<string, { rows: number; yes: 
 const { years } = read<{ sets: Record<string, { years: number }> }>('pairs').sets['2025']
 /** What nobody measured at the start, and how it was filled. */
 const { filled } = read<{ filled: { what: string; how: string; places: string[] }[] }>('starts/2025')
-const history = read<History>('history'), middle = read<Middle>('middle'), replay = read<Replay>('replay'), weights = read<Weights>('weights')
+const history = read<History>('history'), middle = read<Middle>('middle'), /** The futures in which the year of AI is drawn, by which growth was set: published forecasts do not assume AGI by 2027. */ dated = read<Middle>('middle-drawn'), replay = read<Replay>('replay'), weights = read<Weights>('weights')
 const fresh = read<Replay>('fresh'), recalibrated = read<Recalibrated>('recalibrated'), nested = read<Nested>('nested'), stamps = read<Record<string, string>>('stamps')
 const book = read<Published>('published')
 /** The middle of each country in every tenth year, and how often things come to it; how often pairs fight and disasters strike in a thousand futures. */
 const spread = read<{ decades: number[]; countries: Record<string, { gdp: Range[]; pop: Range[]; ever: Record<string, number[]> }> }>('spread'), behind = read<{ futures: number; years: number[]; fights: Record<string, number[]>; disasters: Record<string, number[]> }>('behind')
 const emitted = read<{ places: { name: string; current: number[]; stated: number[] }[] }>('emitters')
-const futures = read<{ futures: number; income: number[]; path: string[]; ending: string[] }>('futures')
 type Projection = { id: string; line: string; value: number; low: number | null; high: number | null; who: string; note: string; span?: string; held?: string; times?: [number, number]; carbon?: { last: number; total: number } }
 const projections = read<Projection[]>('projections')
 const { readings, panels } = read<{ readings: Judgement[]; panels: Panel[] }>('judgement')
@@ -68,7 +67,7 @@ const others = byId(projections), published = byId(parameters)
 
 /** Where a key such as `rates.growth.world.mean:p2` starts. */
 const healing = read<Healing>('healing'), leftBehind = (whose: 'record' | 'futures', years: number): string => Math.abs(healing.after[whose][healing.after.years.indexOf(years)]).toFixed(0), percentOf = (share: number): string => `${(100 * share).toFixed(1)}%`
-const roots: Record<string, unknown> = { industry: read<Record<string, unknown>>('industry'), fund: fund, apart: apart, rates: rates, energy: setup.energy, edges: setup.edges, tuned: tuned, set: set, ends: ends, pairs: pairs, middle: middle, others: others, published: published, hazard: byId(hazards), disasters: setup.disasters }
+const roots: Record<string, unknown> = { industry: read<Record<string, unknown>>('industry'), fund: fund, apart: apart, dated: dated, rates: rates, energy: setup.energy, edges: setup.edges, tuned: tuned, set: set, ends: ends, pairs: pairs, middle: middle, others: others, published: published, hazard: byId(hazards), disasters: setup.disasters }
 
 const minus = (text: string): string => text.replace('-', '−')
 /** Adding zero turns a minus zero into a plain one. */
@@ -97,7 +96,6 @@ const sum = (values: readonly number[]): number => values.reduce((all, value) =>
 const spreadOf = (values: readonly number[]): number => { const mean = sum(values) / values.length; return Math.sqrt(sum(values.map((value) => (value - mean) ** 2)) / (values.length - 1)) }
 const together = (a: readonly number[], b: readonly number[]): number => { const [x, y] = [sum(a) / a.length, sum(b) / b.length]; return sum(a.map((value, k) => (value - x) * (b[k] - y))) / Math.sqrt(sum(a.map((value) => (value - x) ** 2)) * sum(b.map((value) => (value - y) ** 2))) }
 const at = (values: readonly number[], share: number): number => { const sorted = [...values].sort((a, b) => a - b); return sorted[Math.min(sorted.length - 1, Math.floor(share * sorted.length))] }
-const tenths = (values: readonly number[]): Range => [at(values, 0.1), at(values, 0.5), at(values, 0.9)]
 const between = ([low, , high]: Range, digits: number): string => `${fixed(low, digits)}–${fixed(high, digits)}`
 const code = (id: string, at = 0): number => typedNumber({ id: id, at: at })
 const n = (value: number): string => natural(value)
@@ -128,20 +126,12 @@ const fighters = [...new Set(history.began.map(([, pair]) => pair))], usualFight
 const ownRate = (begun: number): number => 1 - Math.exp((-25 * (begun + usualFights)) / 130)
 const today = { income: sum(countries.map((c) => sum(c.ages) * c.gdp)) / sum(countries.map((c) => sum(c.ages))) }
 
-// The futures. Those a machine or a war stops have no income in 2100.
 const roadNames = { stall: 'AI stalls', steady: 'AI is steady', fast: 'AI is fast', explosive: 'AI explodes' } as const
-const kept = futures.income.map((income, k) => ({ income: 100 * income, path: futures.path[k], stopped: ['machines', 'war', 'plague'].includes(futures.ending[k]) }))
-const reached = kept.filter((entry) => !entry.stopped)
-const paceOf = (income: number): number => (100 * Math.log(income / today.income)) / 75
-const onRoads = (roads: readonly string[]): number[] => reached.filter((entry) => roads.includes(entry.path)).map((entry) => entry.income)
-/** Income on some of the paths of AI. A middle.json written before ensemble.ts made it counted 300 futures and no growth: futures.json then stands in. */
-type Paces = Required<Omit<Road, 'richest' | 'halfway'>>
-const roadOf = (roads: readonly string[]): Paces => {
-  const made = roads.length === 1 ? middle.roads[roads[0]] : roads.length === 2 ? middle.plain : middle.all
-  if (made?.reached !== undefined && made.growth !== undefined && made.poorer !== undefined) return { futures: made.futures, reached: made.reached, income: made.income, growth: made.growth, poorer: made.poorer }
-  const incomes = onRoads(roads)
-  return { futures: kept.filter((entry) => roads.includes(entry.path)).length, reached: incomes.length, income: tenths(incomes), growth: tenths(incomes.map(paceOf)), poorer: incomes.filter((income) => income < today.income).length / incomes.length }
-}
+/** Income on some of the paths of AI, where its year is drawn. Those a machine or a war stops have no income in 2100. */
+type Paces = Required<Omit<Road, 'richest'>>
+const roadOf = (roads: readonly string[]): Paces => (roads.length === 1 ? dated.roads![roads[0]] : roads.length === 2 ? dated.plain : dated.all) as Paces
+/** The same for the futures of the site, where AI can do office work by the end of 2027. */
+const ours = middle.all as Paces, tamed = dated.tame as Paces
 /** How many countries one way to fit the formula expects from 2000. */
 const faced2000 = (way: 'yearly' | 'whole'): string => fixed(replay.starts['2000'].conflict.faced.find((entry) => entry.id === way)!.expected, 0)
 /** What the leans of the country files add to growth, in shares a year. */
@@ -153,6 +143,8 @@ function chancesKept(): string {
 }
 /** Whether the starts in the past were scored on energy. */
 const energyMet = [replay, fresh].some((file) => Object.values(file.starts).some((score) => score.paths.some((path) => path.id === 'energy')))
+/** The middle income of a country in 2100 where the year of AI is drawn and AI stalls or is steady. */
+const usualOf = (name: string): number => dated.nations.largest.find((entry) => entry.name === name)!.income!.usual!
 const everyRoad = Object.keys(roadNames), plainRoads = ['stall', 'steady']
 /** The published sources of growth, how all of them together stand to 2050 and after it, and what they add on average in each year, in points. */
 const outlooks = tuned.outlooks ?? [], weighed = (value: (source: (typeof growthSources)[number]) => number): number => sum(growthSources.map((source) => source.weight * value(source))) / sum(growthSources.map((source) => source.weight))
@@ -389,19 +381,20 @@ export const figures: Record<string, () => string | null> = {
     return fixed(100 * spreadOf(span(1986, 2025).map((year) => Math.log(income(year) / income(year - 1)))), 2)
   },
   'years.sentence': () => later(apart.years, ({ since, best, worst, beyond }) => `Where AI adds nothing unusual the best year of a century is ${withSign(best.calm[1], 1)}% in the middle (${withSign(best.calm[0], 1)}% to ${withSign(best.calm[2], 1)}%) and the worst ${withSign(worst.calm[1], 1)}% (${withSign(worst.calm[0], 1)}% to ${withSign(worst.calm[2], 1)}%). The record since ${since} has ${withSign(best.record, 1)}% in ${best.in} and ${withSign(worst.record, 1)}% in ${worst.in}. ${percent(beyond[0])} of these futures hold a better year, and ${percent(beyond[1])} a worse one. Among all futures the best year is ${withSign(best.all[1], 1)}% in the middle.`),
-  'ceilings.sentence': () => later(apart.ceilings, ({ saved, asked, income, output, richest, most }) => `The limit on saving holds in some year of ${percent(saved)} of futures and that on demand in ${percent(asked)}. In ${percent(income)} a country that began well below the first ceiling reaches it. The world’s output grows as fast as it may in some year of ${percent(output)} of futures. The richest country of 2100 has $${n(Number((richest[1] / 1e6).toPrecision(2)))} million a person in the middle, and $${n(Number((most / 1e6).toPrecision(2)))} million in the most extreme of ${n(apart.pace.futures)} futures.`),
+  'ceilings.sentence': () => later(apart.ceilings, ({ saved, asked, income, output, richest, most }) => `Where the year of AI is drawn, the limit on saving holds in some year of ${percent(saved)} of futures and that on demand in ${percent(asked)}. In ${percent(income)} a country that began well below the first ceiling reaches it. The world’s output grows as fast as it may in some year of ${percent(output)} of these futures. Their richest country of 2100 has $${n(Number((richest[1] / 1e6).toPrecision(2)))} million a person in the middle, and $${n(Number((most / 1e6).toPrecision(2)))} million in the most extreme of ${n(apart.pace.futures)} futures.`),
   /** How a country comes to a million dollars a person. */
-  'rich.sentence': () => later(middle.rich, ({ million, most }) => { const top = countries.reduce((best, country) => (country.gdp > best.gdp ? country : best)); return `A country passes $1 million a person by 2100 in ${percent(million)} of futures. ${top.name} starts at ${thousands(top.gdp)}, and ${fixed((100 * Math.log(1e6 / top.gdp)) / 75, 1)}% a year for 75 years is enough. In one future of a hundred the average person of the world ends above ${thousands(most)}.` }),
+  'rich.sentence': () => later(middle.rich, ({ million, most }) => { const top = countries.reduce((best, country) => (country.gdp > best.gdp ? country : best)); return `In the futures of the site a country passes $1 million a person by 2100 in ${percent(million)} of cases. ${top.name} starts at ${thousands(top.gdp)}, and ${fixed((100 * Math.log(1e6 / top.gdp)) / 75, 1)}% a year for 75 years is enough. In one future of a hundred the average person of the world ends above ${thousands(most)}.` }),
   'table.growth': () => {
-    const all = roadOf(everyRoad), row = (name: string, roads: readonly string[]): string[] => { const { futures: held, reached, growth, poorer } = roadOf(roads); return [name, percent(held / all.futures), n(reached), fixed(growth[1], 2), between(growth, 1), percent(poorer, 1)] }
-    const wholes = growthSources.map(({ whole }) => whole), tame = middle.tame
+    const all = roadOf(everyRoad), wholes = growthSources.map(({ whole }) => whole)
+    const row = (name: string, { futures: held, reached, growth, poorer }: Paces): string[] => [name, percent(held / all.futures), n(reached), fixed(growth[1], 2), between(growth, 1), percent(poorer, 1)]
     return table(['Growth of income per person from 2026 to 2100', 'Share of futures', 'Futures that reach 2100', 'Middle, % a year', '80% range', 'Poorer in 2100 than today'], [
-      ...Object.entries(roadNames).map(([road, name]) => row(name, [road])), row('**AI stalls or is steady**', plainRoads), ...(tame?.growth === undefined || tame.reached === undefined || tame.poorer === undefined ? [] : [['**AI does not explode**', percent(tame.futures / all.futures), n(tame.reached), fixed(tame.growth[1], 2), between(tame.growth, 1), percent(tame.poorer, 1)]]), row('All futures', everyRoad),
+      row('**The site: AGI by the end of 2027**', ours), row('**The year of AI drawn**', all),
+      ...Object.entries(roadNames).map(([road, name]) => row(name, roadOf([road]))), row('AI stalls or is steady', roadOf(plainRoads)), row('AI does not explode', tamed),
       ['The published sources, on average, and the lowest and the highest', '', '', fixed(weighed(({ whole }) => whole), 2), `${fixed(Math.min(...wholes), 2)}–${fixed(Math.max(...wholes), 2)}`, ''],
     ])
   },
-  'poorer.sentence': () => { const all = roadOf(everyRoad); return `In ${percent(all.poorer, 1)} of the futures that reach 2100 the average person is poorer then than today. Those that a machine, a war or an epidemic stops are left out: ${n(all.reached)} of ${n(all.futures)} remain.` },
-  'reached.sentence': () => { const all = roadOf(everyRoad); return `A future that stops counts up to the year before: ${n(all.reached)} of ${n(all.futures)} reach 2100.` },
+  'poorer.sentence': () => { const all = ours; return `In ${percent(all.poorer, 1)} of the futures that reach 2100 the average person is poorer then than today. Those that a machine, a war or an epidemic stops are left out: ${n(all.reached)} of ${n(all.futures)} remain.` },
+  'reached.sentence': () => { const all = ours; return `A future that stops counts up to the year before: ${n(all.reached)} of ${n(all.futures)} reach 2100.` },
 
   // 5. Disasters.
   'made.year': () => String(2026 + code('made')),
@@ -590,11 +583,10 @@ export const figures: Record<string, () => string | null> = {
   'panels.nuclearUse': () => list(panels.filter((entry) => !entry.silent.includes('nuclear')).map((entry) => share(entry.nuclearUse))),
   /** What futures hold by the voice they follow. */
   'table.voices': () => later(middle.voices, (voices) => {
-    const { ever, lines } = middle, every: Voice = { futures: middle.futures, growth: middle.growth, income: lines.income.at(-1)!, energy: lines.energy.at(-1)!, warming: lines.warming.at(-1)!, desk: middle.desk!, ever: { escape: ever.escape!.by2100, takeover: ever.takeover!.by2100, made: ever.made!.by2100, nuclear: ever.nuclear!.by2100, taiwan: ever.taiwan!.by2100 } }
-    const sides = [every, voices.readings, voices.panels], row = (name: string, of: (voice: Voice) => string): string[] => [name, ...sides.map(of)], ends = [heard.all, heard.readings, heard.panels], dead = (name: string, of: (held: Held) => number): string[] => [name, ...ends.map((held) => percent(of(held), 1))]
+    const { ever, lines } = middle, every: Omit<Voice, 'desk'> = { futures: middle.futures, growth: middle.growth, income: lines.income.at(-1)!, energy: lines.energy.at(-1)!, warming: lines.warming.at(-1)!, ever: { escape: ever.escape!.by2100, takeover: ever.takeover!.by2100, made: ever.made!.by2100, nuclear: ever.nuclear!.by2100, taiwan: ever.taiwan!.by2100 } }
+    const sides = [every, voices.readings, voices.panels], row = (name: string, of: (voice: Omit<Voice, 'desk'>) => string): string[] => [name, ...sides.map(of)], ends = [heard.all, heard.readings, heard.panels], dead = (name: string, of: (held: Held) => number): string[] => [name, ...ends.map((held) => percent(of(held), 1))]
     return table(['', 'All', 'Follow a reading', 'Follow a panel'], [
       row('Futures', (voice) => fixed(voice.futures, 0)), dead('Over half of humanity dies within a year', (held) => held.ends), dead('Over 900 million killed by 2100', (held) => held.tenth), dead('Over 4 billion killed', (held) => held.half),
-      row('AI does nine tenths of the work done at a computer by 2035', (voice) => percent(voice.desk['2035'])), row('by 2050', (voice) => percent(voice.desk['2050'])), row('by 2100', (voice) => percent(voice.desk['2100'])),
       row('Growth of income per person, % a year', (voice) => `${fixed(voice.growth[1], 2)} (${between(voice.growth, 2)})`), row('Income per person in 2100', (voice) => `${thousands(voice.income[1])} (${thousands(voice.income[0])} to ${thousands(voice.income[2])})`),
       row('Energy in 2100, against 2025', (voice) => `${fixed(voice.energy[1], 2)} (${between(voice.energy, 2)})`), row('Warming in 2100, °C', (voice) => `${fixed(voice.warming[1], 2)} (${between(voice.warming, 2)})`),
       row('AI escapes human control', (voice) => percent(voice.ever.escape, 1)), row('A country is taken over with AI', (voice) => percent(voice.ever.takeover)), row('A nuclear weapon is used', (voice) => percent(voice.ever.nuclear)), row('A made epidemic', (voice) => percent(voice.ever.made)), row('War over Taiwan', (voice) => percent(voice.ever.taiwan)),
@@ -670,7 +662,7 @@ export const figures: Record<string, () => string | null> = {
   /** The fastest country of each quarter of the century, beside the record. */
   'fastest.sentence': () => {
     const { calm, all, record, windows, parts } = apart.fastest, told = (of: Range[]): string => list(of.map((range, k) => `${fixed(range[1], 1)}% a year from ${parts[k].join(' to ')}`))
-    return `On the record the fastest country of over a million people grew by ${fixed(record[0], 1)}% to ${fixed(record[2], 1)}% a year over 25 years, ${fixed(record[1], 1)}% in the middle of ${n(windows)} spans since 1960. Where AI adds nothing unusual the fastest of a future grows by ${told(calm)}, in the middle; in all futures the most is ${fixed(Math.max(...all.map((range) => range[1])), 1)}%.`
+    return `On the record the fastest country of over a million people grew by ${fixed(record[0], 1)}% to ${fixed(record[2], 1)}% a year over 25 years, ${fixed(record[1], 1)}% in the middle of ${n(windows)} spans since 1960. Where AI adds nothing unusual the fastest of a future grows by ${told(calm)}, in the middle; where AI may take any path the most is ${fixed(Math.max(...all.map((range) => range[1])), 1)}%.`
   },
   /** The quickest that a country already rich has grown for 25 years, and how often the fastest of a future is one. */
   'fastest.rich': () => {
@@ -722,7 +714,7 @@ export const figures: Record<string, () => string | null> = {
     const change = ids.map((iso3) => known({ iso3: iso3, name: 'gdp', year: 2025 })! / known({ iso3: iso3, name: 'gdp', year: 1960 })!)
     return deepFalls.map((left) => percent(change.filter((value) => value < left).length / change.length, 1)).join(', ')
   },
-  'deep.futures': () => later(checks?.deep, ({ left, ruined }) => `the futures without unusual AI hold ${left.map((value) => percent(value, 1)).join(', ')}, and ${percent(ruined, 1)} of all futures take a country from over $8,000 a person to under $1,000`),
+  'deep.futures': () => later(checks?.deep, ({ ruined }) => `the futures without unusual AI hold ${dated.checks!.deep!.left!.map((value) => percent(value, 1)).join(', ')}, and ${percent(ruined, 1)} of all futures take a country from over $8,000 a person to under $1,000`),
   'oil.largest': () => {
     const fuels = setup.goods.goods.filter((good) => good.id === 'oil' || good.id === 'gas'), sold = countries.map((c) => ({ name: c.name, share: (1e6 * sum(fuels.map((good) => Math.max(0, -(good.net[c.iso3] ?? 0))))) / (1000 * sum(c.ages) * c.gdp * setup.goods.dollars[c.iso3]) }))
     const { name, share: most } = sold.reduce((top, entry) => (entry.share > top.share ? entry : top))
@@ -819,7 +811,7 @@ export const figures: Record<string, () => string | null> = {
   'lean.moved': () => { const over = (from: number, to: number): string => withSign(sum(span(from, to).map(broughtIn)) / (to - from + 1), 2); return `${over(2032, 2040)} points a year from 2032 to 2040, ${over(2041, 2050)} from 2041 to 2050, ${over(2051, 2060)} and ${over(2061, 2070)} in the next two decades and ${over(2071, 2100)} from 2071 on, on average over the sources` },
   /** What each source has, what it takes to bring the engine there, and what the futures that hold it then come to. */
   'table.outlooks': () => table(['Source', 'Its growth to 2050, % a year', 'and after', 'Added to 2050, points a year', 'and after', 'The engine’s middle where AI does not explode', 'Income in 2100: engine', 'as published'], growthSources.map(({ id, who, aim, whole }) => {
-    const outlook = outlooks.find((entry) => entry.id === id), made = middle.outlooks?.find((entry) => entry.id === id), over = (from: number, to: number): string => (outlook === undefined ? '' : withSign((100 * sum(span(from, to).map((year) => broughtBy({ outlook: outlook, year: year })))) / (to - from + 1), 2))
+    const outlook = outlooks.find((entry) => entry.id === id), made = dated.outlooks?.find((entry) => entry.id === id), over = (from: number, to: number): string => (outlook === undefined ? '' : withSign((100 * sum(span(from, to).map((year) => broughtBy({ outlook: outlook, year: year })))) / (to - from + 1), 2))
     return [`${who.charAt(0).toUpperCase()}${who.slice(1)}`, fixed(aim[0], 2), fixed(aim[1], 2), over(2026, 2050), over(2051, 2100), made?.growth === undefined ? '' : `${fixed(made.growth[1], 2)} (${between(made.growth, 1)})`, made === undefined ? '' : `${thousands(made.income[1])} (${thousands(made.income[0])}–${thousands(made.income[2])})`, thousands(today.income * Math.exp((75 * whole) / 100))]
   })),
   /** The average where the two that rest on one method and the two scenarios without chances count once each. */
@@ -828,7 +820,7 @@ export const figures: Record<string, () => string | null> = {
   'sources.second': () => fixed(weighed(({ aim }) => aim[1]), 2),
   'sources.whole': () => fixed(weighed(({ whole }) => whole), 2),
   'near.sentence': () => `Eight in ten of those forecasts missed by ${fixed(-fund.missed[0], 1)} points a year too much to ${fixed(fund.missed[1], 1)} too little, a width of ${fixed(fund.missed[1] - fund.missed[0], 1)}. Eight in ten futures of a country lie within ${fixed(apart.pace.near, 1)}.`,
-  'lean.effect': () => later(middle.bare?.tame && middle.tame && { alone: middle.bare.tame, set: middle.tame }, ({ alone, set }) => `Without that the middle income of 2100 where AI does not explode would be ${thousands(alone.income[1])}, not ${thousands(set.income[1])}.`),
+  'lean.effect': () => later(dated.bare?.tame && dated.tame && { alone: dated.bare.tame, set: dated.tame }, ({ alone, set }) => `Without that the middle income of 2100 where AI does not explode would be ${thousands(alone.income[1])}, not ${thousands(set.income[1])}.`),
   /** The world's energy and carbon from every past start, whose account uses the shares and trends of the years before it. */
   'table.energies': () => table(['From', 'Energy, EJ', 'Oil, EJ', 'Clean share of power', 'Carbon, billion tonnes', 'Warming, °C'], [
     ...every.map((score) => [String(score.from), ...energies.map(({ id, digits, unit }) => { const total = totalOf({ score: score, id: id })!, said = `${fixed(total.middle, digits)}${unit} (${fixed(total.low, digits)}–${fixed(total.high, digits)})`; return caught({ total: total }) ? said : `**${said}**` })]),
@@ -1001,52 +993,53 @@ export const figures: Record<string, () => string | null> = {
     return `Beside the first pace alone the typical miss by country is smaller from ${inWords(better)} of ${inWords(scored.length)} starts and larger from ${inWords(worse)}, ${averaged(1, 0)} against ${averaged(0, 0)} on average, and the miss of the whole range ${averaged(1, 1)} against ${averaged(0, 1)}`
   },
   'table.beside': () => {
-    const plain = roadOf(plainRoads).growth, all = middle.growth, { 'growth-experts': experts, 'growth-pooled': pooled, 'growth-ssp2': road, 'growth-oecd': oecd } = others
+    const plain = roadOf(plainRoads).growth, all = roadOf(everyRoad).growth, { 'growth-experts': experts, 'growth-pooled': pooled, 'growth-ssp2': road, 'growth-oecd': oecd } = others
     const factors = new Map(stretches({ starts: ready({ starts: every }) }).map((row) => [row.id, row.factor]))
     /** The range as wide as the past asks for, or nothing where the line was never held against the past. */
     const asked = ({ of, year, digits }: { of: Line; year: number; digits: number }): string => { const factor = factors.get(of), [low, , high] = widen({ range: line({ of: of, year: year }), factor: factor ?? 1, scale: scaleOf({ id: of }) }); return factor === undefined ? 'never tested' : factor === 1 ? 'the same' : `${fixed(low, digits)}–${fixed(high, digits)}` }
     const rows = compared.filter(({ line: of }) => middle.lines[of] !== undefined).map(({ name, line: of, year, digits, ids: named }) => { const [bottom, mid, top] = line({ of: of, year: year }); return [name, fixed(mid, digits), `${fixed(bottom, digits)}–${fixed(top, digits)}`, asked({ of: of, year: year, digits: digits }), named.map((id) => `${others15(others[id], digits)} (${others[id].who.replace(/^(SSP\d), .*$/, '$1')})`).join('; ')] })
     const income80 = factors.get('income') === 1 ? 'the same' : `${fixed(factors.get('income')!, 2)} times as wide`
     const growth: string[][] = [
-      ['Growth of income per person, 2026–2100, % a year', fixed(all[1], 2), between(all, 2), income80, `${fixed(experts.value, 2)}, 80% range ${fixed(experts.low!, 2)}–${fixed(experts.high!, 2)} (${experts.who}); ${fixed(pooled.value, 2)}, ${pooled.held} range ${fixed(pooled.low!, 2)}–${fixed(pooled.high!, 2)} (${pooled.who}); ${fixed(road.value, 2)} (SSP2); ${fixed(oecd.value, 2)} (OECD)`],
-      ...(middle.tame?.growth === undefined ? [] : [['The same where AI does not explode', fixed(middle.tame.growth[1], 2), between(middle.tame.growth, 2), income80, `${fixed(weighed(({ whole }) => whole), 2)}, the average of the five sources (section 4)`]]),
-      ['The same where AI stalls or is steady', fixed(plain[1], 2), between(plain, 2), income80, '–'],
+      ['Growth of income per person, 2026–2100, % a year', fixed(middle.growth[1], 2), between(middle.growth, 2), income80, 'none assumes AGI by 2027'],
+      ['The same where the year of AI is drawn', fixed(all[1], 2), between(all, 2), income80, `${fixed(experts.value, 2)}, 80% range ${fixed(experts.low!, 2)}–${fixed(experts.high!, 2)} (${experts.who}); ${fixed(pooled.value, 2)}, ${pooled.held} range ${fixed(pooled.low!, 2)}–${fixed(pooled.high!, 2)} (${pooled.who}); ${fixed(road.value, 2)} (SSP2); ${fixed(oecd.value, 2)} (OECD)`],
+      ['and AI does not explode', fixed(tamed.growth[1], 2), between(tamed.growth, 2), income80, `${fixed(weighed(({ whole }) => whole), 2)}, the average of the five sources (section 4)`],
+      ['and AI stalls or is steady', fixed(plain[1], 2), between(plain, 2), income80, '–'],
     ]
     return table(['World', 'Engine: middle', '80% range', 'As wide as the past asks for', 'Published'], [...rows.slice(0, 6), ...growth, ...rows.slice(6)])
   },
   /** When AI does most desk work, beside the nearest thing the panels were asked. */
-  'table.timing': () => later(middle.desk && middle.voices && { all: middle.desk, ...middle.voices }, ({ all, readings: read, panels: heard }) => {
+  'table.timing': () => later(dated.desk && dated.voices && { all: dated.desk, ...dated.voices }, ({ all, readings: read, panels: heard }) => {
     const years = [2035, 2040, 2050, 2100], own = (name: string, desk: Record<string, number>): string[] => [name, ...years.map((year) => percent(desk[year]))]
     return table(['The chance that AI does it by', ...years.map(String)], [
-      own('**Engine**', all), own('where it follows a reading', read.desk), own('where it follows a panel', heard.desk),
+      ['**The site assumes it**', ...years.map(() => '100%')], own('**The year of AI drawn**', all), own('where it follows a reading', read.desk), own('where it follows a panel', heard.desk),
       ...panels.filter((entry) => entry.asked !== '2022').map((entry) => [entry.panel, ...years.map((year) => percent(chanceBy({ timing: entry.says.timing, year: year })))]),
       ['Superforecasters of 2022', '–', '–', '21%', '75%'],
     ])
   }),
   /** Growth on the years the panels were asked about. */
-  'table.window': () => later(middle.window, (window) => {
-    const speeds = [{ id: 'usual', name: 'AI stalls or is steady', pace: 'steady', word: 'slow' }, { id: 'fast', name: 'AI is fast', pace: 'fast', word: 'moderate' }, { id: 'explosive', name: 'AI is explosive', pace: 'explosive', word: 'rapid' }, { id: 'all', name: 'All futures', pace: 'all', word: '' }] as const
+  'table.window': () => later(dated.window && middle.window && ({ ...dated.window, ours: middle.window.all } as NonNullable<Middle['window']>), (window) => {
+    const speeds = [{ id: 'usual', name: 'AI stalls or is steady', pace: 'steady', word: 'slow' }, { id: 'fast', name: 'AI is fast', pace: 'fast', word: 'moderate' }, { id: 'explosive', name: 'AI is explosive', pace: 'explosive', word: 'rapid' }, { id: 'all', name: 'The year of AI drawn', pace: 'all', word: '' }, { id: 'ours', name: 'The site: AGI by the end of 2027', pace: null, word: '' }] as const
     const shown = panels.filter((entry) => entry.asked !== '2022'), said = (range: Range): string => `${fixed(range[1], 1)} (${between(range, 1)})`
-    return table(['Growth of output, 2045 to 2049, % a year', 'Engine: world', 'Engine: United States', 'Asked of the United States', ...shown.map((entry) => entry.panel)], speeds.filter((speed) => window[speed.id] !== undefined).map((speed) => [speed.name, said(window[speed.id].world), said(window[speed.id].states), speed.word === '' ? 'no condition' : `progress to 2030 is ${speed.word}`, ...shown.map((entry) => fixed(entry.says.growth[speed.pace], 1))]))
+    return table(['Growth of output, 2045 to 2049, % a year', 'Engine: world', 'Engine: United States', 'Asked of the United States', ...shown.map((entry) => entry.panel)], speeds.filter((speed) => window[speed.id] !== undefined).map((speed) => [speed.name, said(window[speed.id].world), said(window[speed.id].states), speed.word === '' ? 'no condition' : `progress to 2030 is ${speed.word}`, ...shown.map((entry) => (speed.pace === null ? '–' : fixed(entry.says.growth[speed.pace], 1)))]))
   }),
   /** Income in the largest countries beside the revision of the scenarios, each carried from the income of 2025. */
-  'table.incomes': () => (middle.nations.largest[0].income === undefined ? null : table(['Income per person', '2025', 'Engine, 2100', '80% range', 'Where AI adds nothing unusual', 'SSP2, middle of the road', 'The five scenarios'], middle.nations.largest.slice(0, 10).flatMap(({ name, income }) => {
+  'table.incomes': () => (middle.nations.largest[0].income === undefined ? null : table(['Income per person', '2025', 'Engine, 2100', '80% range', 'Year of AI drawn, nothing unusual', 'SSP2, middle of the road', 'The five scenarios'], middle.nations.largest.slice(0, 10).flatMap(({ name, income }) => {
     const own = scenarios.times[countries.find((country) => country.name === name)?.iso3 ?? '']
     if (income === undefined || own === undefined) return []
     const ends = Object.values(own).map(([, last]) => last * income.today)
-    return [[name, thousands(income.today), thousands(income.engine[1]), `${thousands(income.engine[0])} to ${thousands(income.engine[2])}`, thousands(income.usual), thousands(own.SSP2[1] * income.today), `${thousands(Math.min(...ends))} to ${thousands(Math.max(...ends))}`]]
+    return [[name, thousands(income.today), thousands(income.engine[1]), `${thousands(income.engine[0])} to ${thousands(income.engine[2])}`, thousands(usualOf(name)), thousands(own.SSP2[1] * income.today), `${thousands(Math.min(...ends))} to ${thousands(Math.max(...ends))}`]]
   }))),
   'incomes.sentence': () => (middle.nations.largest[0].income === undefined ? null : (() => {
-    const sided = middle.nations.largest.flatMap(({ name, income }) => { const own = scenarios.times[countries.find((country) => country.name === name)?.iso3 ?? '']; if (income === undefined || own === undefined) return []; const ends = Object.values(own).map(([, last]) => last * income.today); return [{ name: name, over: income.usual > Math.max(...ends), under: income.usual < Math.min(...ends), above: income.usual > own.SSP2[1] * income.today }] })
+    const sided = middle.nations.largest.flatMap(({ name, income }) => { const own = scenarios.times[countries.find((country) => country.name === name)?.iso3 ?? '']; if (income === undefined || own === undefined) return []; const ends = Object.values(own).map(([, last]) => last * income.today); return [{ name: name, over: usualOf(name) > Math.max(...ends), under: usualOf(name) < Math.min(...ends), above: usualOf(name) > own.SSP2[1] * income.today }] })
     const [over, under] = [sided.filter((entry) => entry.over), sided.filter((entry) => entry.under)], named = (entries: typeof sided): string => (entries.length === 0 ? 'in none' : `in ${list(entries.map((entry) => entry.name.replace(/^(?=United States$)/, 'the ')))}`)
     return `Where AI adds nothing unusual the engine stands above SSP2 in ${sided.filter((entry) => entry.above).length} of the ${sided.length} largest countries, above all five scenarios ${named(over)}, and under all five ${named(under)}.`
   })()),
-  'window.sentence': () => later(middle.window, ({ all, usual }) => { const asked = panels.map((entry) => entry.says.growth.all); return `The middle of all futures has ${fixed(all.states[1], 1)}% a year for the United States, where the panels have ${fixed(Math.min(...asked), 1)}% to ${fixed(Math.max(...asked), 1)}%. Where AI adds nothing unusual it has ${fixed(usual.states[1], 1)}%, where the two forecasts that say nothing of AI have 1.3% and 1.6%.` }),
+  'window.sentence': () => later(dated.window, ({ all, usual }) => { const asked = panels.map((entry) => entry.says.growth.all); return `Where the year of AI is drawn the middle has ${fixed(all.states[1], 1)}% a year for the United States, where the panels have ${fixed(Math.min(...asked), 1)}% to ${fixed(Math.max(...asked), 1)}%. Where AI adds nothing unusual it has ${fixed(usual.states[1], 1)}%, where the two forecasts that say nothing of AI have 1.3% and 1.6%.` }),
   /** Growth by part of the century, beside the experts and the scenarios. */
   'table.quarters': () => {
     const row = (name: string, all: Range[]): string[] => [name, ...all.map(([low, middle_, high]) => `${fixed(middle_, 2)} (${fixed(low, 1)} to ${fixed(high, 1)})`)], [first, second] = [0, 1].map((part) => weighed(({ aim }) => aim[part]))
     return table(['Growth of world income per person, % a year', ...apart.pace.parts.map(([from, until]) => `${from}–${until}`)], [
-      row('**Engine, all futures**', apart.pace.all), row('**Engine, where AI stalls or is steady**', apart.pace.calm),
+      row('**Engine, the year of AI drawn**', apart.pace.all), row('**Engine, where AI stalls or is steady**', apart.pace.calm),
       ['The five sources on average, for the futures where AI does not explode', fixed(first, 2), '', '', fixed(second, 2), fixed((first + 2 * second) / 3, 2)],
       ['Economists, Christensen and others 2018', '2.59 (2010–2050)', '', '', '1.58', '2.03 (2010–2100)'],
       ['The statistical method of the same paper', '2.20 (2010–2050)', '', '', '2.20', '2.20 (2010–2100)'],
@@ -1054,44 +1047,43 @@ export const figures: Record<string, () => string | null> = {
   },
   /** The pace to 2050 beside the best 25 years on record. */
   'level.best': () => {
-    const income = (year: number): number => mean({ name: 'gdp', year: year }), spans = span(history.from, 2000).map((year) => ({ from: year, pace: 4 * Math.log(income(year + 25) / income(year)) })), best = spans.reduce((top, entry) => (entry.pace > top.pace ? entry : top)), first = (road: Road | undefined): number | null => (road?.halfway === undefined ? null : 4 * Math.log(road.halfway[1] / today.income)), [all, tame] = [first(middle.all), first(middle.tame)]
-    return `The world’s best 25 years on record had ${fixed(best.pace, 2)}% a year, from ${best.from} to ${best.from + 25}.${all === null ? '' : ` The middle of all futures has ${fixed(all, 2)}% to 2050${tame === null ? '' : `, and that of the futures where AI does not explode ${fixed(tame, 2)}%`}.`}`
+    const income = (year: number): number => mean({ name: 'gdp', year: year }), spans = span(history.from, 2000).map((year) => ({ from: year, pace: 4 * Math.log(income(year + 25) / income(year)) })), best = spans.reduce((top, entry) => (entry.pace > top.pace ? entry : top)), first = (road: Road | undefined): number | null => (road?.halfway === undefined ? null : 4 * Math.log(road.halfway[1] / today.income)), [own, tame] = [first(middle.all), first(dated.tame)]
+    return `The world’s best 25 years on record had ${fixed(best.pace, 2)}% a year, from ${best.from} to ${best.from + 25}.${own === null || tame === null ? '' : ` The middle of the futures of the site has ${fixed(own, 2)}% to 2050. Where the year of AI is drawn and AI does not explode it is ${fixed(tame, 2)}%.`}`
   },
-  'quarters.sentence': () => `${percent(apart.pace.fasterCalm)} of the ${n(apart.pace.plain)} futures without unusual AI grow faster after 2050 than before, and ${percent(apart.pace.faster)} of all ${n(apart.pace.futures)}.`,
+  'quarters.sentence': () => `${percent(apart.pace.fasterCalm)} of the ${n(apart.pace.plain)} futures without unusual AI grow faster after 2050 than before, and ${percent(apart.pace.faster)} of all ${n(apart.pace.futures)} whose year of AI is drawn.`,
   /** Both levels of the engine beside every published one. Each published growth is carried from the same start, today's income, so that no price index is needed. */
   'table.levels': () => {
     const { value, low, high } = others['growth-experts'], carried = (pace: number): string => thousands(today.income * Math.exp((75 * pace) / 100))
-    const engine = (name: string, roads: readonly string[], halfway: Range | undefined): string[] => { const { growth, income } = roadOf(roads); return [name, fixed(growth[1], 2), between(growth, 1), halfway === undefined ? '' : thousands(halfway[1]), thousands(income[1])] }
+    const engine = (name: string, { growth, income, halfway }: Paces): string[] => [name, fixed(growth[1], 2), between(growth, 1), thousands(halfway[1]), thousands(income[1])], bare = dated.bare as Record<'all' | 'plain' | 'tame', Paces>
     return table(['Income of the average person', 'Growth, % a year', '80% range', 'In 2050', 'In 2100'], [
-      engine('**Engine, all futures**', everyRoad, middle.all?.halfway ?? line({ of: 'income', year: 2050 })), engine('**Engine, where AI stalls or is steady**', plainRoads, middle.plain?.halfway),
-      ...(middle.tame?.growth === undefined ? [] : [['**Engine, where AI does not explode**', fixed(middle.tame.growth[1], 2), between(middle.tame.growth, 1), middle.tame.halfway === undefined ? '' : thousands(middle.tame.halfway[1]), thousands(middle.tame.income[1])]]),
-      ...(middle.bare === undefined ? [] : ([['Engine, nothing added, all futures', middle.bare.all], ['Engine, nothing added, where AI stalls or is steady', middle.bare.plain], ...(middle.bare.tame === undefined ? [] : [['Engine, nothing added, where AI does not explode', middle.bare.tame] as const])] as const).map(([name, { growth, income, halfway }]) => [name, fixed(growth![1], 2), between(growth!, 1), halfway === undefined ? '' : thousands(halfway[1]), thousands(income[1])])),
+      engine('**The site: AGI by the end of 2027**', ours), engine('**Engine, the year of AI drawn**', roadOf(everyRoad)), engine('**where AI stalls or is steady**', roadOf(plainRoads)), engine('**where AI does not explode**', tamed),
+      engine('Engine, the year of AI drawn, nothing added', bare.all), engine('nothing added, where AI stalls or is steady', bare.plain), engine('nothing added, where AI does not explode', bare.tame),
       ['Economists, Christensen and others 2018, 2010–2100', fixed(value, 2), between([low!, value, high!], 2), '', carried(value)],
       ...['growth-pooled', 'growth-scenarios', 'growth-oecd'].map((id) => { const entry = others[id]; return [`${entry.who}, ${entry.span}`, fixed(entry.value, 2), entry.low === null || entry.high === null ? '' : `${fixed(entry.low, 2)}–${fixed(entry.high, 2)} (${entry.held})`, '', carried(entry.value)] }),
       ...projections.flatMap((entry) => (entry.times === undefined ? [] : [[entry.who, fixed(entry.value, 2), 'a scenario', thousands(today.income * entry.times[0]), thousands(today.income * entry.times[1])]])),
     ])
   },
   /** The level the fitted rule gives with nothing added, from its own thousand futures. */
-  'bare.sentence': () => later(middle.bare, ({ all }) => `They stand on ${n(all.futures)} futures of their own.`) ?? '',
+  'bare.sentence': () => later(dated.bare, ({ all }) => `They stand on ${n(all.futures)} futures of their own.`) ?? '',
   'luck.lasts': () => fixed(2 ** read<Record<string, { growth: { luck: number } }>>('rates')['2025'].growth.luck, 1),
   'luck.power': () => fixed(read<Record<string, { growth: { luck: number } }>>('rates')['2025'].growth.luck, 2),
   /** The power that explosive AI draws, as a share of the world's. */
   'datacentres.explosive': () => { const { value, low, high } = published['ai-power-share']; return `${fixed(low, 1)}% to ${n(high)}% of the world’s power, ${n(value)}% in the middle` },
   'datacentres.sentence': () => { const { value, low, high } = published['data-centre-power']; return `Data centres took ${fixed(low, 1)}% of the world’s power in 2024. The International Energy Agency [expects](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai) nearly ${fixed(value, 0)}% in 2030, and up to ${fixed(high, 1)}% in 2035 in its highest case.` },
   /** The level and the shape that the fitted rule gives with nothing added. */
-  'bare.parts': () => later(middle.bare?.tame?.halfway && middle.bare.tame, ({ halfway, income }) => { const half = halfway![1]; return `With nothing added the middle income where AI does not explode grows by ${fixed((100 * Math.log(half / today.income)) / 25, 2)}% a year to 2050 and by ${fixed((100 * Math.log(income[1] / half)) / 50, 2)}% after.` }) ?? '',
+  'bare.parts': () => later(dated.bare?.tame?.halfway && dated.bare.tame, ({ halfway, income }) => { const half = halfway![1]; return `With nothing added the middle income where AI does not explode grows by ${fixed((100 * Math.log(half / today.income)) / 25, 2)}% a year to 2050 and by ${fixed((100 * Math.log(income[1] / half)) / 50, 2)}% after.` }) ?? '',
   /** The growth of the world in the years around the last of the Fund's forecast. */
-  'pace.soon': () => { const at = (year: number): string => `${fixed(apart.pace.yearly[year - 2026], 1)}% in ${year}`; return `The middle of all futures has ${list([2030, 2031, 2032, 2033, 2035, 2040].map(at))}.` },
+  'pace.soon': () => { const at = (year: number): string => `${fixed(apart.pace.yearly[year - 2026], 1)}% in ${year}`; return `Where the year of AI is drawn the middle future has ${list([2030, 2031, 2032, 2033, 2035, 2040].map(at))}.` },
   'level.sentence': () => {
     const [all, plain] = [everyRoad, plainRoads].map(roadOf)
-    return `The middle of all futures grows by ${fixed(all.growth[1], 2)}% a year and reaches ${thousands(all.income[1])}. Where AI adds nothing unusual it is ${fixed(plain.growth[1], 2)}% and ${thousands(plain.income[1])}. The whole gap rests on one judgment: the ${percent(1 - plain.futures / all.futures)} of futures where AI is fast or explodes.`
+    return `The middle future of the site grows by ${fixed(ours.growth[1], 2)}% a year and reaches ${thousands(ours.income[1])}. Where the year of AI is drawn it is ${fixed(all.growth[1], 2)}% and ${thousands(all.income[1])}, and where AI adds nothing unusual ${fixed(plain.growth[1], 2)}% and ${thousands(plain.income[1])}. The first gap rests on the assumption that AGI comes by the end of 2027, the second on the ${percent(1 - plain.futures / all.futures)} of drawn futures where AI is fast or explodes.`
   },
   /** How far the futures without unusual AI lie below the middle of all, beside the slowest stretch on record. */
   'level.below': () => {
     const [all, plain] = [everyRoad, plainRoads].map((roads) => roadOf(roads).growth[1])
     const income = (year: number): number => mean({ name: 'gdp', year: year }), pace = (from: number, to: number): number => (100 * Math.log(income(to) / income(from))) / (to - from)
     const slowest = span(history.from, 2025 - 45).reduce((low, year) => (pace(year, year + 45) < pace(low, low + 45) ? year : low))
-    return `Where AI adds nothing unusual growth is ${fixed(all - plain, 2)} points a year less than in all futures together. The world has grown by ${fixed(pace(history.from, 2025), 2)}% a year since ${history.from}, and by ${fixed(pace(slowest, slowest + 45), 2)}% in its slowest 45 years, from ${slowest}.`
+    return `Where AI adds nothing unusual growth is ${fixed(all - plain, 2)} points a year less than in all futures whose year of AI is drawn. The world has grown by ${fixed(pace(history.from, 2025), 2)}% a year since ${history.from}, and by ${fixed(pace(slowest, slowest + 45), 2)}% in its slowest 45 years, from ${slowest}.`
   },
   'table.groups': () => table(['Countries by income in 2025', 'People in 2100, million: engine', 'United Nations', 'Life expectancy: engine', 'United Nations', 'Births per woman: engine', 'United Nations'], middle.nations.groups.map(({ name, countries: count, engine, un }) =>
     [`${name}, ${count}`, fixed(engine.people[1], 0), fixed(un.people, 0), fixed(engine.life[1], 1), fixed(un.life, 1), fixed(engine.births[1], 2), fixed(un.births, 2)])),
@@ -1127,7 +1119,7 @@ export const figures: Record<string, () => string | null> = {
     const rff = others['warming-rff'], { warming, carbon, last } = apart.climate
     // Their total begins in 2020: fuel, cement and land of the six years to 2025 are taken off it.
     const before = sum(span(2020, 2025).map((year) => sum(ids.map((iso3) => known({ iso3: iso3, name: 'co2', year: year }) ?? 0)) / 1000 + code('land', 0))), less = rff.carbon!.total - before - carbon[1]
-    return `The scenarios of Resources for the Future, which carry chances as the engine does, have ${fixed(rff.value, 1)} °C in 2100 (${rff.held} range ${fixed(rff.low!, 1)} to ${fixed(rff.high!, 1)}). Here it is ${fixed(warming[1], 2)} °C (${fixed(warming[0], 1)} to ${fixed(warming[2], 1)} over the same share of futures). They still give off ${fixed(rff.carbon!.last, 1)} billion tonnes of carbon dioxide in 2100, land included, where the middle future here has ${fixed(last[1], 1)}. That is ${n(Math.round(less / 10) * 10)} billion tonnes less from 2026 to 2100, or about ${fixed((less / 1000) * published['warming-per-1000-gtco2'].value, 1)} °C. The rest of the distance is their climate model and their other gases.`
+    return `The scenarios of Resources for the Future, which carry chances as the engine does, have ${fixed(rff.value, 1)} °C in 2100 (${rff.held} range ${fixed(rff.low!, 1)} to ${fixed(rff.high!, 1)}). Where the year of AI is drawn it is ${fixed(warming[1], 2)} °C here (${fixed(warming[0], 1)} to ${fixed(warming[2], 1)} over the same share of futures). They still give off ${fixed(rff.carbon!.last, 1)} billion tonnes of carbon dioxide in 2100, land included, where the middle of these futures has ${fixed(last[1], 1)}. That is ${n(Math.round(less / 10) * 10)} billion tonnes less from 2026 to 2100, or about ${fixed((less / 1000) * published['warming-per-1000-gtco2'].value, 1)} °C. The rest of the distance is their climate model and their other gases.`
   },
   'carbon.sentence': () => { const now = line({ of: 'carbon', year: 2050 })[1]; return `In 2050 it is ${beside(now, others['carbon-current'].value)} the IEA’s current policies and ${beside(now, others['carbon-stated'].value)} its stated ones. All three count international ships and flights.` },
   'emitters.sentence': () => later(middle.emitters, (places) => `In 2050, in billion tonnes: ${list(places.filter(({ name }) => name !== 'World').map(({ name, years: made }) => { const said = emitted.places.find((place) => place.name === name)!; return `${name} ${fixed(made[1][1] / 1000, 1)} (${fixed(said.current[1] / 1000, 1)} and ${fixed(said.stated[1] / 1000, 1)})` }))}, with the IEA’s current and stated policies in brackets.`),
@@ -1149,7 +1141,7 @@ export const figures: Record<string, () => string | null> = {
   'odd.korea': () => percent(behind.fights['KOR-PRK'][behind.years.indexOf(2050)] / behind.futures),
   'odd.quakes': () => list(['CAN', 'KAZ'].map((iso3) => `${percent(behind.disasters[`earthquake:${iso3}`][0] / behind.futures)} of futures in ${countries.find((country) => country.iso3 === iso3)!.name}`)),
   'conflict.sentence': () => `Hegre and others forecast ${others['conflict-2050'].value}% for 2050 from data to 2009, before the rise since 2010: ${percent(countries.filter((c) => c.civil > 0).length / countries.length)} of the ${countries.length} countries had one in 2025. The middle future has ${fixed(line({ of: 'conflict', year: 2050 })[1], 0)}%.`,
-  'roads.sentence': () => { const money = (value: number): string => `$${n(Math.round(value / 1000) * 1000)}`; return `${Object.keys(roadNames).map((road) => `${road} ${money(roadOf([road]).income[1])}`).join(', ')}. The richest country reaches $${n(Number((middle.richest[1] / 1e6).toPrecision(2)))} million in the middle future and $${n(Number((middle.richest[2] / 1e6).toPrecision(2)))} million in one in ten.` },
+  'roads.sentence': () => { const money = (value: number): string => `$${n(Math.round(value / 1000) * 1000)}`; return `${Object.keys(roadNames).map((road) => `${road} ${money(roadOf([road]).income[1])}`).join(', ')}. In the futures of the site, where AGI comes by the end of 2027, it is ${money(ours.income[1])}. The richest country reaches $${n(Number((middle.richest[1] / 1e6).toPrecision(2)))} million in the middle future and $${n(Number((middle.richest[2] / 1e6).toPrecision(2)))} million in one in ten.` },
 
   // 16. Typed numbers: those the guide says nowhere else.
   'list.typed': () => {

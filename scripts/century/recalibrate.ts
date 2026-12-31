@@ -48,6 +48,6 @@ else {
   await Promise.all(Array.from({ length: workers }, async () => { for (let from = left.shift(); from !== undefined; from = left.shift()) { const answer = await ask(from); all.push(...answer.rows); becoming.push(answer.becoming) } }))
   const made: Recalibrated = { runs: runs, taught: starts.flatMap((on) => kinds.flatMap((kind) => { const row = taughtBy({ rows: all, on: on, kind: kind, end: end }); return row === null ? [] : [row] })), free: { ...free, starts: starts.length, ...freed({ rows: all, end: end }) }, becoming: becoming.sort((a, b) => a.from - b.from) }
   writeFileSync('src/data/century/recalibrated.json', `${JSON.stringify(made, null, 1)}\n`)
-  stamped({ results: ['recalibrated.json'] })
+  stamped({ results: ['recalibrated.json'], of: 'past' })
   console.log(JSON.stringify(made))
 }

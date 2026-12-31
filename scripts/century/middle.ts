@@ -1,16 +1,12 @@
-import { readFileSync, writeFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { readFileSync } from 'node:fs'
 import { drawsOf } from '../../src/model/century/draws.ts'
-import { century } from '../../src/model/century/engine.ts'
-import { loadSetup } from '../../src/model/century/load.ts'
 import { betweenAreas, calmBand, deepFalls, fiveGreats, middleYears, type Checks, type Kind, type Line, type Middle, type Nation, type Range, type Road, type Voice } from '../../src/model/century/middle-file.ts'
 import type { Century, Happening, Setup } from '../../src/model/century/setup.ts'
 import { typedNumber } from './typed.ts'
 
 /**
  * What the method page and the guide say of all the futures: the middle and the 80% range of the world beside published projections, and how often each kind of event comes.
- * scripts/century/ensemble.ts writes src/data/century/middle.json from the very runs that make futures.json and spread.json. Alone, this script tries a few futures and writes only where it is told to:
- * nice node --experimental-strip-types scripts/century/middle.ts [futures, 300] [file]
+ * scripts/century/ensemble.ts writes src/data/century/middle.json from the very runs that make futures.json and spread.json, and middle-drawn.json from the futures in which the year of AI is drawn.
  */
 const from = 2025, to = 2100, never = to + 1
 const lineNames = ['people', 'income', 'life', 'births', 'child', 'warming', 'carbon', 'energy', 'oil', 'clean', 'conflict', 'wars'] as const satisfies readonly Line[]
@@ -277,12 +273,13 @@ export function middleOf({ setup, parts }: { setup: Setup; parts: readonly Gathe
   const share = (count: number, of = futures): number => Number((count / Math.max(1, of)).toFixed(4))
   const tallied = (start: string): string[] => [...new Set(parts.flatMap((part) => [...part.tally.keys()]))].filter((key) => key.startsWith(start)).map((key) => key.slice(start.length)).sort()
 
-  const paths = column('road')
+  /** Whether AI took a path of its own in each future. Where it can do office work by the end of 2027, all are on the fastest and nothing can be told apart by it. */
+  const paths = column('road'), dated = paths.some((path) => roadNames[path] !== 'explosive')
   const medium = read<Record<string, [number, number, number]>>('united-nations')
   const nation = ({ name, at }: Group): Nation => {
     const all = (value: (at: number) => number): number => sum(at.map(value)), un = all((at) => medium[ids[at]][0]), mean = (which: 1 | 2): number => Number((all((at) => medium[ids[at]][0] * medium[ids[at]][which]) / un).toPrecision(4))
     const earned = column(`${name} income`)
-    return { name: name, countries: at.length, now: Number(all((at) => people[at]).toPrecision(4)), ...(at.length === 1 ? { income: { today: countries[at[0]].gdp, engine: range(earned), usual: range(earned.filter((_, k) => paths[k] < 2))[1] } } : {}), engine: { people: range(column(`${name} people`)), births: range(column(`${name} births`)), life: range(column(`${name} life`)) }, un: { people: Number(un.toPrecision(4)), births: mean(1), life: mean(2) } }
+    return { name: name, countries: at.length, now: Number(all((at) => people[at]).toPrecision(4)), ...(at.length === 1 ? { income: { today: countries[at[0]].gdp, engine: range(earned), ...(dated ? { usual: range(earned.filter((_, k) => paths[k] < 2))[1] } : {}) } } : {}), engine: { people: range(column(`${name} people`)), births: range(column(`${name} births`)), life: range(column(`${name} life`)) }, un: { people: Number(un.toPrecision(4)), births: mean(1), life: mean(2) } }
   }
   const income = column(`income ${to}`), growth = column('growth'), richest = column('richest')
   const outlooks = column('outlook'), tame = ['stall', 'steady', 'fast'] as const
@@ -310,12 +307,12 @@ export function middleOf({ setup, parts }: { setup: Setup; parts: readonly Gathe
     coups: { first: short(total('first coups') / futures / 10), last: short(total('last coups') / futures / 10) },
     ends: Object.fromEntries(endings.map((how) => [how, { share: short(total(`ended ${how}`) / ended), back: short(total(`back ${how}`) / Math.max(1, total(`followed ${how}`))) }])),
     arms: { armed: short(total('armed') / begun), some: short(total('some arms') / begun), none: short(total('no arms') / begun) },
-    jumps: ladder(column('jump'))[1],
+    jumps: dated ? ladder(column('jump'))[1] : null,
     few: { one: range(column('under one')), half: range(column('under half')) },
     births: { many: ladder(pooled('many')), some: ladder(pooled('some')) },
     apart: ladder(column('apart'))[1],
     areas: ladder(column('areas'))[1],
-    deep: { left: deepFalls.map((left) => short(total(`left under ${left}`) / Math.max(1, total('usual')) / ids.length)), ruined: share(total('ruined'), total('to the end')) },
+    deep: { left: !dated ? null : deepFalls.map((left) => short(total(`left under ${left}`) / Math.max(1, total('usual')) / ids.length)), ruined: share(total('ruined'), total('to the end')) },
     floor: { futures: share(total('floor futures')), years: short(total('floor years') / total('years')) },
     peace: { broken: Array.from({ length: 7 }, (_, band) => short(total(`broke ${band}`) / Math.max(1, total(`calm ${band}`)))), first: short(total('first conflicts') / futures), three: short(total('undone') / Math.max(1, total('mended'))) },
     soon: Object.fromEntries(countries.map(({ iso3 }) => [iso3, share(total(`soon ${iso3}`))])),
@@ -344,8 +341,12 @@ export function middleOf({ setup, parts }: { setup: Setup; parts: readonly Gathe
     growth: all.growth!,
     often: Object.fromEntries(kinds.map((kind) => [kind, short(total(`often ${kind}`) / futures)])),
     ever: Object.fromEntries(kinds.map((kind) => [kind, { by2050: share(total(`by 2050 ${kind}`)), by2100: share(total(`by 2100 ${kind}`)) }])),
-    roads: Object.fromEntries(roadNames.filter((name) => paths.some((path, k) => roadNames[path] === name && !Number.isNaN(income[k]))).map((name) => [name, road([name])])),
-    plain: road(['stall', 'steady']), all: all, tame: road(tame), outlooks: (setup.tuned.outlooks ?? []).map(({ id }, k) => ({ id: id, ...road(tame, k) })),
+    all: all,
+    ...(dated ? { roads: Object.fromEntries(roadNames.filter((name) => paths.some((path, k) => roadNames[path] === name && !Number.isNaN(income[k]))).map((name) => [name, road([name])])),
+      plain: road(['stall', 'steady']), tame: road(tame), outlooks: (setup.tuned.outlooks ?? []).map(({ id }, k) => ({ id: id, ...road(tame, k) })),
+      desk: soon(desk),
+    } : {}),
+    window: { ...(dated ? { ...Object.fromEntries(roadNames.map((name) => [name, window([name])])), usual: window(['stall', 'steady']) } : {}), all: window(roadNames) },
     rich: { million: share(richest.filter((value) => value > 1e6).length, all.reached), most: Math.round(place(inOrder(income), 0.99)) },
     richest: all.richest,
     emitters: emitters.map(({ name, at, whole }) => ({ name: name, now: Math.round(sum(at.map((at) => people[at] * (countries[at].co2 ?? 1))) + (whole ? 1000 * shipsNow : 0)), years: read<Emitters>('emitters').years.map((year) => range(column(`${name} emits ${year}`))) })),
@@ -353,7 +354,6 @@ export function middleOf({ setup, parts }: { setup: Setup; parts: readonly Gathe
     stops: Object.fromEntries(tallied('stopped by ').map((kind) => [kind, total(`stopped by ${kind}`)])),
     conflicts: Array.from({ length: to - from + 1 }, (_, k) => range(column(`conflicts ${from + k}`))),
     energies: { counted: range(column('asked')), countedBelow: share(inOrder(column('asked')).filter((value) => value < Math.min(...scenarios())).length, all.reached), above: share(total('energy above'), all.reached), below: share(total('energy below'), all.reached) },
-    desk: soon(desk), window: { ...Object.fromEntries(roadNames.map((name) => [name, window([name])])), usual: window(['stall', 'steady']), all: window(roadNames) },
     voices: { readings: heard(0), panels: heard(1) },
     checks: checks,
   }
@@ -364,13 +364,4 @@ export function report({ middle }: { middle: Middle }): string {
   const said = Object.entries(middle.lines).map(([line, years]) => `${line.padEnd(9)} ${[2025, 2050, 2100].map((year) => { const [low, mid, high] = years[middleYears.indexOf(year)]; return `${year}: ${mid} (${low}–${high})` }).join('  ')}`)
   const { nations: _, lines: __, conflicts: ___, ...rest } = middle
   return [...said, JSON.stringify(rest)].join('\n')
-}
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const futures = Number(process.argv[2] ?? 300), file = process.argv[3]
-  const setup = loadSetup({ from: from }), { add, gathered } = gatherer({ setup: setup, count: futures })
-  for (let k = 0; k < futures; k++) add({ run: century({ setup: setup, seed: 1 + k, to: to }), k: k })
-  const middle = middleOf({ setup: setup, parts: [gathered] })
-  if (file !== undefined) writeFileSync(file, `${JSON.stringify(middle)}\n`)
-  console.log(report({ middle: middle }))
 }

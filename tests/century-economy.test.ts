@@ -296,8 +296,8 @@ test('AI that comes later to poor countries brings them all of its gains or part
   // By hand: the same future with AI’s part of growth and without it. A country that grows rich on the way kept its place in the queue only from this repair on: before, its delay shrank and the years between were lost.
   const readings = (setup.readings ?? []).map((reading) => ({ ...reading, remoteWork: { ...reading.remoteWork, explosive: 2032 } })), still = readings.map((reading) => ({ ...reading, growthBoost: { ...reading.growthBoost, explosive: 0 } }))
   // Five futures, and the middle one read: the wars and slumps of a single one move the poor by a tenth against the rich.
-  const seeds = Array.from({ length: 60 }, (_, k) => k).filter((k) => { const run = century({ setup: { ...setup, readings: readings }, seed: k, to: 2100, quiet: true }); return run.path === 'explosive' && run.stopped === null }).slice(0, 5)
-  const runsAt = (seed: number, draw: number): Century[] => [readings, still].map((all) => century({ setup: { ...setup, readings: all }, seed: seed, to: 2100, held: { 'ai for the poor|0': draw }, quiet: true }))
+  const seeds = Array.from({ length: 60 }, (_, k) => k).filter((k) => { const run = century({ setup: { ...setup, readings: readings }, seed: k, to: 2100, quiet: true, work: 'drawn' }); return run.path === 'explosive' && run.stopped === null }).slice(0, 5)
+  const runsAt = (seed: number, draw: number): Century[] => [readings, still].map((all) => century({ setup: { ...setup, readings: all }, seed: seed, to: 2100, held: { 'ai for the poor|0': draw }, quiet: true, work: 'drawn' }))
   const middle = (list: number[]): number => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)]
   const gains = (seed: number, draw: number): [number, number] => {
     const [fast, none] = runsAt(seed, draw), gained = (iso3: string): number => Math.log(income({ run: fast, place: iso3, year: 2100 }) / income({ run: none, place: iso3, year: 2100 }))
@@ -312,8 +312,8 @@ test('AI that comes later to poor countries brings them all of its gains or part
 
 test('Luck that sets countries apart does not move the world', () => {
   // The slow part of a country's growth is stretched here, or absent. Lucky countries weigh more every year: left in, that alone added half a point a year by the 2090s.
-  const seeds = Array.from({ length: 160 }, (_, seed) => seed).filter((seed) => ['stall', 'steady'].includes(century({ setup: setup, seed: seed, to: 2026, quiet: true }).path)).slice(0, 40)
-  const runsWith = (growth: number): Century[] => seeds.map((seed) => century({ setup: { ...setup, tuned: { ...setup.tuned, widen: { ...setup.tuned.widen, growth: growth } } }, seed: seed, to: 2100, quiet: true })).filter((run) => run.stopped === null)
+  const seeds = Array.from({ length: 160 }, (_, seed) => seed).filter((seed) => ['stall', 'steady'].includes(century({ setup: setup, seed: seed, to: 2026, quiet: true, work: 'drawn' }).path)).slice(0, 40)
+  const runsWith = (growth: number): Century[] => seeds.map((seed) => century({ setup: { ...setup, tuned: { ...setup.tuned, widen: { ...setup.tuned.widen, growth: growth } } }, seed: seed, to: 2100, quiet: true, work: 'drawn' })).filter((run) => run.stopped === null)
   const pace = (runs: Century[], from: number, to: number): number => { const all = runs.map((run) => { const [a, b] = [from, to].map((year) => run.world[year - 2025]); return (100 * Math.log(b.gdp / b.pop / (a.gdp / a.pop))) / (to - from) }).sort((a, b) => a - b); return all[Math.floor(all.length / 2)] }
   const [narrow, wide] = [runsWith(0.2), runsWith(1.8)]
   assert.ok(Math.abs(pace(wide, 2050, 2100) - pace(narrow, 2050, 2100)) < 0.25, `after 2050 the world grows by ${pace(narrow, 2050, 2100).toFixed(2)}% a year with little luck and ${pace(wide, 2050, 2100).toFixed(2)}% with much`)
@@ -332,7 +332,7 @@ test('Where AI does not explode the world grows as five published sources have i
     if (entry.aim) assert.deepEqual(entry.aim, [4 * Math.log(half), 2 * Math.log(whole / half)].map((pace) => Number(pace.toFixed(2))), name)
   }
 
-  const runs = Array.from({ length: 100 }, (_, seed) => { const draws = drawsOf({ seed: seed }), { id } = draws.pick('growth source', 0, 0, outlooks, ({ weight }) => weight)!; return { aim: sources.find((entry) => entry.id === id)!.aim!, luck: draws.normal('long-run growth', 0, 0), run: century({ setup: setup, seed: seed, to: 2100, quiet: true }) } }).filter(({ run }) => run.stopped === null)
+  const runs = Array.from({ length: 100 }, (_, seed) => { const draws = drawsOf({ seed: seed }), { id } = draws.pick('growth source', 0, 0, outlooks, ({ weight }) => weight)!; return { aim: sources.find((entry) => entry.id === id)!.aim!, luck: draws.normal('long-run growth', 0, 0), run: century({ setup: setup, seed: seed, to: 2100, quiet: true, work: 'drawn' }) } }).filter(({ run }) => run.stopped === null)
   const middle = (values: number[]): number => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)], mean = (values: number[]): number => values.reduce((sum, value) => sum + value, 0) / values.length
   const world = (run: Century, from: number, to: number): number => { const [a, b] = [from, to].map((year) => run.world[year - 2025]); return (100 * Math.log(b.gdp / b.pop / (a.gdp / a.pop))) / (to - from) }
   /** How far the middle lies from the source that each future takes, with the luck of the long-run draw taken out: a hundred futures place it within about 0.15 of a point. */
@@ -444,7 +444,7 @@ test('Oil stops at a strait or by an embargo about as often as on the record', (
 
 test('Countries end as far apart as on the record, and as many of them poorer', () => {
   // Until 2031 the Fund's forecasts hold countries together, so the spans begin there. The record is that of a world that warmed little, so it is held against the mildest assumption.
-  const runs = Array.from({ length: 90 }, (_, seed) => century({ setup: setup, seed: seed, to: 2076, quiet: true, response: 'mild' })).filter((run) => run.stopped === null && ['stall', 'steady'].includes(run.path)), begun = 6
+  const runs = Array.from({ length: 90 }, (_, seed) => century({ setup: setup, seed: seed, to: 2076, quiet: true, response: 'mild', work: 'drawn' })).filter((run) => run.stopped === null && ['stall', 'steady'].includes(run.path)), begun = 6
   const middle = (list: number[]): number => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)]
   for (const [span, { spread, poorer }] of Object.entries(setup.rates.growth.apart)) {
     const made = runs.map((run) => { const moved = run.ids.map((_, i) => Math.log(run.series.gdp[(begun + Number(span)) * run.ids.length + i] / run.series.gdp[begun * run.ids.length + i])), mean = moved.reduce((a, b) => a + b, 0) / moved.length; return { spread: Math.sqrt(moved.reduce((sum, value) => sum + (value - mean) ** 2, 0) / moved.length), poorer: moved.filter((value) => value < 0).length / moved.length } })

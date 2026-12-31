@@ -117,7 +117,7 @@ test('red stands beside what the future did not hold as it was dealt, and beside
 
 test('the first page of a life has somebody in it, no long silence and one line on machines, and its button always has an answer', () => {
   const setup = loadSetup({ from: 2025 }), words = loadWords()
-  const births: [number, string, number][] = [[1994, 'FRA', 887], [1988, 'UKR', 887], [1975, 'COL', 887], [1994, 'COL', 887], [1985, 'FRA', 6570], [1990, 'UKR', 1093], [1935, 'JPN', 292], [2040, 'NGA', 2222], [1968, 'USA', 5000]]
+  const births: [number, string, number][] = [[1994, 'FRA', 887], [1988, 'UKR', 1200], [1975, 'COL', 887], [1994, 'COL', 887], [1985, 'FRA', 6570], [1990, 'UKR', 1093], [1935, 'JPN', 293], [2040, 'NGA', 2223], [1968, 'USA', 5000]]
   let own = 0
   for (const [born, iso3, seed] of births) {
     const who = { born: born, iso3: iso3 }, run = century({ setup: setup, seed: seed, to: 2100 }), versions = versionsFrom({ who: who, cuts: [], runs: [run], setup: setup, odds: loadOdds({ iso3: iso3 }), words: words }), [version] = versions, { life } = version

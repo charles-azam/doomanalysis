@@ -39,7 +39,7 @@ Written by \`scripts/century/hinges.ts\` from ${plain(hinges.futures, 0)} future
 - Checked in ${plain(hinges.far.futures, 0)} futures with one small conflict taken out: the record of fighting changed in ${plain(hinges.far.kept, 0)} countries more than two borders away. Were each replay to work out its own world totals, it would change in ${plain(hinges.far.own, 0)} of them, in ${plain(hinges.far.moved, 0)} of the futures.
 - For each kind of event one event is drawn at random in each future that holds the kind, up to ${hinges.replays} futures (a quarter as many for shortages, single technologies, countries and divides). A second replay takes out every event of the kind at once.
 - A kind can be common and still do nothing: what counts is how often it comes times how much one changes, which the second replay measures at once.
-- A slow thing has no day on which it happens. It is held at the value that one century in ten stays under, and at the value that one in ten goes above, and compared with the same futures as they came. The path of AI is held at each of its four values. A century held elsewhere is another world, which works out its own totals.
+- A slow thing has no day on which it happens. It is held at the value that one century in ten stays under, and at the value that one in ten goes above, and compared with the same futures as they came. AI can do desk work by the end of 2027 in every future; how fast it spreads is held like the rest. A century held elsewhere is another world, which works out its own totals.
 - Each century follows one of five separate readings or one of five panels of forecasters on what history cannot measure (AI, nuclear use, pandemics made by people, Taiwan) and one of 24 refits of the rates. Each reading is held in turn. Of the refits, half of the replays pick the third worst and the third best, and the other half measure them.
 - The life score is the average over all people of the score of their country, out of 100, from six parts: health, safety, income, air, law and liberties. The engine stops a century in which more than half of all people die in a year; its score is 0 from then on.
 - Each figure is an average ± its standard error, with the range that holds eight futures in ten. "On the way" is the same change on the average of all years.
@@ -78,7 +78,7 @@ ${table({ head: ['Events', 'Replays', 'Life score, points', 'On the way, points'
 
 ## Slow things
 
-${table({ head: ['Held at', 'Chance', 'Replays', 'Life score, points', 'On the way, points', 'Dead', 'Income', 'People'], rows: slow.map((line) => [`${line.title}: ${(line.held ?? '').replace(/^(?!AI )./, (first) => first.toLowerCase())}`, percent(line.chance ?? 0), ...cells(line.change!)]) })}
+${table({ head: ['Held at', 'Chance', 'Replays', 'Life score, points', 'On the way, points', 'Dead', 'Income', 'People'], rows: slow.map((line) => [`${line.title}: ${(line.held ?? '').replace(/^./, (first) => first.toLowerCase())}`, percent(line.chance ?? 0), ...cells(line.change!)]) })}
 
 ${byHand.length === 0 ? '' : `## Levels set by hand
 

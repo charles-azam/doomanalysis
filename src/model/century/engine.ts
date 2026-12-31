@@ -1,3 +1,4 @@
+import { agiOf, dangerIn, fallsBy, growthBy, plagues, poorerBy, spreadBy, stirredBy } from './agi.ts'
 import { assumedYear, goneBy, lossOf, surplusOf, unrests, type Pace, type Unrest, type Work } from './jobs.ts'
 import { scoreOf } from './score.ts'
 import industry from '../../data/century/industry.json' with { type: 'json' }
@@ -24,6 +25,8 @@ type Divide = CastDivide & { heat: number; burning: boolean; last: number[]; set
 export type Country = {
   at: number; iso3: string; region: string; borders: number[]; nuclear: boolean; cast: Cast | null; divides: Divide[]
   ages: Float64Array; prime: number; pop: number; gdp: number; change: number; outgrown: number; past3: [number, number, number]
+  /** The changes of the income of households in the last ten years, the latest last. */
+  decade: number[]
   libdem: number; reference: number; civil: number; interstate: number; warYear: number; calm: number; past: number; sinceCoup: number
   shut: number; noEpr: number; fertility: number; birthPath: number; settle: number; /** How far a country's luck sets that point from where the rule has it. */ apart: number; life: number; child: number; infantGap: number
   /** Moves in less moves out this year, per person. People who fled abroad, this year and in all. */
@@ -248,10 +251,8 @@ export type Options = {
   warmer?: number
   /** Without the dangers of research/century/dangers.md. For tests. */
   spared?: boolean
-  /** When AI takes the work of offices, and whether jobs go with it (jobs.ts). */
+  /** When AI can do the work of offices, and whether jobs go with it (jobs.ts). By the end of 2027 unless said otherwise: the assumption of the site. */
   work?: Work
-  /** Graduates out of work stir up coups, fighting and falls of democracy. The record does not prove it, so only the page on AI and jobs asks for it. */
-  graduates?: boolean
   /** Looks at every country and at every pair of states before anyone moves, once people have moved, and at the end of the year. For tests. */
   watch?: (moment: { year: number; when: 'before moves' | 'after moves' | 'end'; countries: readonly Readonly<Country>[]; pairs: readonly Readonly<Pair>[] }) => void
 }
@@ -292,7 +293,7 @@ const ableOf = (c: { pop: number; gdp: number; most: number }): number => clamp(
 /** Warheads each country could use, from the military stockpiles of 2026 (Federation of American Scientists, https://fas.org/initiative/status-world-nuclear-forces/). */
 const warheads: Record<string, number> = { RUS: 4400, USA: 3700, CHN: 620, FRA: 290, GBR: 225, IND: 190, PAK: 170, ISR: 90, PRK: 60 }
 
-export function century({ setup, seed, to, removed = new Set(), held, swap, quiet = false, scales: given, watch, response = 'severe', warmer = 0, spared = false, work = 'drawn', graduates = false }: Options): Century {
+export function century({ setup, seed, to, removed = new Set(), held, swap, quiet = false, scales: given, watch, response = 'severe', warmer = 0, spared = false, work = 'agi' }: Options): Century {
   const draws = drawsOf({ seed: seed, swap: swap, held: held, years: [setup.start.year + 1, to] })
   const { rates, people, start, tuned } = setup
   const from = start.year
@@ -434,21 +435,32 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
   const readings = setup.readings ?? []
   const judged = ahead ? (readings[Math.floor(draws.uniform('reading', 0, 0) * readings.length)] ?? setup.judgement) : null
   // An AI that does the work of offices by 2027 is on the fastest of the judged paths: on the others that year is out of reach.
-  const path = judged ? (work === 'drawn' ? pathOf({ judged: judged, u: draws.uniform('ai path', 0, 0) }) : 'explosive') : 'none'
+  const dated = work === 'drawn' || work === 'later'
+  const path = judged ? (dated ? pathOf({ judged: judged, u: draws.uniform('ai path', 0, 0) }) : 'explosive') : 'none'
   const straitAtStart = judged ? Math.min(...countries.filter(({ iso3 }) => iso3 === 'CHN' || iso3 === 'TWN').map((c) => c.libdem)) : 0
-  let remote = work !== 'drawn' && judged ? assumedYear : path === 'none' || path === 'stall' ? 2300 : from + (judged!.remoteWork[path] - from) * Math.exp(0.3 * draws.normal('ai year', 0, 0))
-  let robotYear = path === 'none' || path === 'stall' ? 2300 : Math.max(remote + 1, from + (judged!.robots[path] - from) * Math.exp(0.25 * draws.normal('robot year', 0, 0)))
-  const boost = path === 'none' || path === 'stall' ? 0 : (judged!.growthBoost[path] / 100) * Math.exp(0.35 * draws.normal('ai boost', 0, 0))
+  let remote = judged && !dated ? assumedYear : path === 'none' || path === 'stall' ? 2300 : from + (judged!.remoteWork[path] - from) * Math.exp(0.3 * draws.normal('ai year', 0, 0))
+  /** The rules of a world where AGI has come and spreads at its own pace (agi.ts). */
+  const agi = judged && !dated ? agiOf({ uniform: (name) => draws.uniform(name, 0, 0) }) : null
+  let robotYear = agi ? remote + (judged!.robots.explosive - judged!.remoteWork.explosive) * Math.exp(0.25 * draws.normal('robot year', 0, 0)) : path === 'none' || path === 'stall' ? 2300 : Math.max(remote + 1, from + (judged!.robots[path] - from) * Math.exp(0.25 * draws.normal('robot year', 0, 0)))
+  const boost = path === 'none' || path === 'stall' ? 0 : (judged!.growthBoost[path] / 100) * Math.exp(0.35 * draws.normal('ai boost', 0, 0)) * (agi ? growthBy({ spread: agi.spread, yearsToPeak: 0 }).share : 1)
   /** How this future loses the jobs of its offices, and how strongly graduates out of work go with each kind of unrest: drawn from the margin of the record, where it can be nothing. */
   const jobs = judged && work !== 'kept' && !removed.has('ai:remote-work') ? setup.jobs : undefined
   const jobPace: Pace = {
-    most: (work === 'assumed' ? 0.75 : 0.6) + (work === 'assumed' ? 0.2 : 0.35) * draws.uniform('jobs most', 0, 0),
-    delay: work === 'assumed' ? 0.2 : fromQuantiles({ u: draws.uniform('jobs delay', 0, 0), p10: 1, p50: 3, p90: 8 }), width: work === 'assumed' ? 0.8 : 2,
+    most: 0.6 + 0.35 * draws.uniform('jobs most', 0, 0), delay: fromQuantiles({ u: draws.uniform('jobs delay', 0, 0), p10: 1, p50: 3, p90: 8 }), width: 2,
     back: clamp(fromQuantiles({ u: draws.uniform('jobs back', 0, 0), p10: 0.03, p50: 0.08, p90: 0.18 }), 0.01, 0.3), slump: clamp(fromQuantiles({ u: draws.uniform('jobs slump', 0, 0), p10: 0.05, p50: 0.3, p90: 0.8 }), 0, 1),
   }
   const surplus = Object.fromEntries(unrests.map((name) => { const { odds, error } = jobs?.graduates.odds[name] ?? { odds: 0, error: 0 }; return [name, odds + error * draws.normal('graduates', name, 0)] })) as Record<Unrest, number>
+  /** The part of it that holds in this future. The futures of `drawn` keep the rules of 28 December 2026, which growth was set by. */
+  const stirring = work === 'drawn' ? 0 : stirredBy[response]
   /** How much likelier graduates out of work make one kind of unrest here. The record counts five years for a move of democracy: its shocks have tails so heavy that a chance goes by the power 1.6 of their size. */
-  const angrier = (c: Country, name: Unrest): number => (jobs && graduates && c.surplus > 0 ? Math.exp((surplus[name] * c.surplus) / (name === 'fall' || name === 'rise' ? 1.6 : 1)) : 1)
+  const angrier = (c: Country, name: Unrest): number => (jobs && stirring > 0 && c.surplus > 0 ? Math.exp((stirring * surplus[name] * c.surplus) / (name === 'fall' || name === 'rise' ? 1.6 : 1)) : 1)
+  /** What brings democracies down is all the work that is lost, not that of graduates alone, and the income that households have lost, not slumps alone (rules 12 and 13 of research/century/agi.md). */
+  const lost = work === 'drawn' ? undefined : setup.lost, workLuck = draws.normal('lost work', 0, 0), incomeLuck = draws.normal('lost income', 0, 0)
+  const falling = (c: Country): number => {
+    if (!lost) return angrier(c, 'fall')
+    const { office } = setup.jobs!.places[c.iso3], idle = office * c.idle.desks + (1 - office) * c.idle.hands
+    return (fallsBy({ record: lost.work, lost: idle, luck: workLuck, holds: stirring }) * poorerBy({ record: lost.income, changes: c.decade, luck: incomeLuck })) / Math.exp(rates.democracy.stir.slump * Number(slumped(c)))
+  }
   // The range is the IPCC's "likely" one, two chances in three. Four in five reach a third further.
   const heating = setup.numbers['warming-per-1000-gtco2'] ?? { low: 0.27, value: 0.45, high: 0.63 }
   const sensitivity = Math.max(0.12, heating.value + ((heating.high - heating.low) / 1.935) * draws.normal('number', 'warming-per-1000-gtco2', 0))
@@ -682,7 +694,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
   const aiGrowth = (year: number, lag: number): number => {
     const since = year - remote - lag + 3
     if (since <= 0 || boost === 0) return 0
-    const peak = judged!.growthBoost.yearsToPeak
+    const peak = agi ? growthBy({ spread: agi.spread, yearsToPeak: judged!.growthBoost.yearsToPeak }).yearsToPeak : judged!.growthBoost.yearsToPeak
     return boost * (since < peak ? since / peak : Math.exp(-(since - peak) / 14))
   }
 
@@ -699,6 +711,8 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
 
     // 1. Technology: the thinking part of the road shortens with AI, trials and building do not. Turmoil slows both.
     const speed = 1 + 6 * aiLevel(year, 1)
+    // Where AGI has come, trials and building go faster too as it spreads, and building faster still once robots are many. No robot shortens a trial.
+    const trials = agi ? 1 + (agi.builds - 1) * spreadBy({ since: year - remote, spread: agi.spread }) : 1, building = trials * (agi ? 1 + 0.5 * logistic((year - robotYear) / 2.5) : 1)
     // Research has kept its share of the world's output since 1996 (1.9 to 2.6%, World Bank), so where output falls the pace falls with it. AI waits in the same way: its years move back by what was lost.
     const kept = Math.min(1, last.gdp / Math.max(...world.map((entry) => entry.gdp)))
     const turmoil = Math.min(clamp(1 - 3 * Math.max(0, 0.005 - shared) * 10, 0.5, 1), kept)
@@ -712,13 +726,15 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       // Nothing arrives in less than half the road to its earliest plausible year: a bell curve's tail would otherwise land people on Mars next spring.
       const due = Math.max((technology.years.p10 - 2026) / 2, fromQuantiles({ u: draws.uniform('technology', technology.id, 0), p10: technology.years.p10, p50: technology.years.p50, p90: technology.years.p90 }) - 2026)
       const done = progress.get(technology.id) ?? 0
-      const step = turmoil / (1 - technology.thinking + technology.thinking / speed)
+      const step = turmoil / ((1 - technology.thinking) / (technology.area === 'health' || technology.area === 'biology' ? trials : building) + technology.thinking / speed)
       progress.set(technology.id, done + step)
       if (done + step < due || year < 2027) continue
       const first = draws.pick('leader', technology.id, 0, technology.leaders.filter((iso3) => countries[index.get(iso3) ?? 0].civil < 2), () => 1) ?? technology.leaders[0]
       const event = happen({ year: year, type: 'technology', key: id, places: first ? [first] : [], about: technology.id, because: [] })
       if (event) learned.set(technology.id, year)
     }
+    // Medicine that nobody can name today, from five years after the arrival.
+    if (agi && year >= remote + 5) helped.lifeExpectancy += agi.finds
     for (const technology of setup.technologies) {
       const since = learned.get(technology.id)
       if (since === undefined) continue
@@ -853,7 +869,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       if (event) c.killed += deaths
     }
     if (judged) {
-      const made = judged.engineeredPandemic.now + (judged.engineeredPandemic.later - judged.engineeredPandemic.now) * clamp((year - 2026) / 34, 0, 1.3)
+      const made = judged.engineeredPandemic.now + (judged.engineeredPandemic.later - judged.engineeredPandemic.now) * clamp((year - 2026) / 34, 0, 1.3) + (agi && year > remote ? plagues[response] : 0)
       if (draws.uniform('made pandemic', 0, year) < made) {
         const deaths = Math.min(last.pop * 0.6, 1e7 * Math.pow(draws.uniform('made size', 0, year), -1 / 0.6))
         const event = happen({ year: year, type: 'pandemic', key: `pandemic:made:${year}`, places: [], about: 'engineered', size: deaths })
@@ -1023,7 +1039,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     const open = countries.map((c) => loose(c.libdem) * stirred(c))
     const putLess = total(year, scale.less, putBack({ values: open, leans: countries.map((c) => downhill(c, year)) }))
     const putMore = total(year, scale.more, putBack({ values: open, leans: countries.map((c) => uphill(c, year)) }))
-    for (const c of countries) govern(c, year, looks[c.at], { plot: plots[c.at] * putCoups * shaken[c.at] * spreads * angrier(c, 'coup'), less: putLess * angrier(c, 'fall'), more: putMore * angrier(c, 'rise') })
+    for (const c of countries) govern(c, year, looks[c.at], { plot: plots[c.at] * putCoups * shaken[c.at] * spreads * angrier(c, 'coup'), less: putLess * falling(c), more: putMore * angrier(c, 'rise') })
 
     // 9. What the sides of each divide do short of war.
     if (!quiet) for (const c of countries) act(c, year)
@@ -1031,13 +1047,14 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     // 10. AI that escapes, and people who use it to take a country.
     if (judged && path !== 'none' && path !== 'stall' && year > remote - 2) {
       const left = Math.max(5, 2100 - remote + 2)
-      if (draws.uniform('escape', 0, year) < 1 - Math.pow(1 - judged.lossOfControl[path], 1 / left)) {
+      const chanceOf = (chance: number): number => (agi ? dangerIn({ year: year, from: from + 1, century: chance }) : 1 - Math.pow(1 - chance, 1 / left))
+      if (draws.uniform('escape', 0, year) < chanceOf(judged.lossOfControl[path])) {
         const terminal = draws.uniform('escape end', 0, year) < judged.lossOfControl.terminal
         const share = terminal ? 0.97 : Math.min(0.5, (judged.lossOfControl.least ?? 0.01) * Math.pow(draws.uniform('escape size', 0, year), -1 / 0.9))
         const event = happen({ year: year, type: terminal ? 'ruin' : 'ai', key: `ai:escape:${year}`, places: ['USA'], about: 'escape', size: share * last.pop })
         if (event) { jolt = { n: event.n, year: year }; for (const c of countries) { c.killed += c.pop * share; c.shock = 1; collapse(c, share) } if (terminal) { ruinYear = year; ending = 'machines' } }
       }
-      if (draws.uniform('misuse', 0, year) < 1 - Math.pow(1 - judged.misuse[path], 1 / left)) {
+      if (draws.uniform('misuse', 0, year) < chanceOf(judged.misuse[path])) {
         const target = draws.pick('misuse where', 0, year, countries.filter((c) => c.libdem > 0.5), (c) => (1.1 - c.libdem) * Math.sqrt(c.pop))
         if (target) {
           const event = happen({ year: year, type: 'takeover', key: `takeover:${target.iso3}:${year}`, places: [target.iso3], about: 'ai', actors: target.army ? [target.army] : [], because: why(target, year, ['democracy-falls'], 4, 1) })
@@ -1054,13 +1071,15 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     const lagOf = (c: Country): number => (c.iso3 === 'USA' ? 0 : c.iso3 === 'CHN' ? 1 : clamp(16 - 6 * (Math.log(c.gdp) - 8.5), 2, 18))
     // Rich countries gain more than twice what the poorest do (Cerutti and others, IMF 2025), or as much: each century draws where between the two. A country in between gains by its income.
     if (year - remote + 3 > 0) for (const c of countries) if (c.behind === null) { c.behind = lagOf(c); c.gains = 1 - (1 - reaches) * clamp(Math.log(40_000 / c.gdp) / Math.log(40_000 / 3000), 0, 1) }
-    // Jobs go once AI can do the work: first in the richest countries, then by the years that AI takes to reach the others. Under the assumption those years count for a third, for what is taken over runs on machines already in place.
+    // Jobs go once AI can do the work: first in the richest countries, then by the years that AI takes to reach the others.
     if (jobs && remote < 2200) for (const c of countries) {
-      const { office } = jobs.places[c.iso3], late = work === 'assumed' ? Math.max(0, lagOf(c) - 2) / 3 : (c.behind ?? lagOf(c))
-      const desks = Math.max(c.taken.desks, goneBy({ since: year - remote - late, pace: jobPace })), hands = Math.max(c.taken.hands, goneBy({ since: year - robotYear - late, pace: { ...jobPace, width: 2.5 } }))
+      const { office } = jobs.places[c.iso3], late = c.behind ?? lagOf(c)
+      const desks = Math.max(c.taken.desks, agi ? jobPace.most * spreadBy({ since: year - remote - late, spread: agi.spread }) : goneBy({ since: year - remote - late, pace: jobPace })), hands = Math.max(c.taken.hands, goneBy({ since: year - robotYear - late, pace: { ...jobPace, width: 2.5 } }))
       c.idle = { desks: c.idle.desks * (1 - jobPace.back) + desks - c.taken.desks, hands: c.idle.hands * (1 - jobPace.back) + hands - c.taken.hands }
       c.taken = { desks: desks, hands: hands }
-      const loss = lossOf({ office: office, desks: c.idle.desks, hands: c.idle.hands, gdp: c.gdp, response: response })
+      // Where AGI has come, those who found other work earn less than they did: a part of the lost pay stays lost, and with it of the taxes on it.
+      const less = agi ? agi.less : 0, short = (sort: 'desks' | 'hands'): number => c.idle[sort] + less * Math.max(0, c.taken[sort] - c.idle[sort])
+      const loss = lossOf({ office: office, desks: short('desks'), hands: short('hands'), gdp: c.gdp, response: response })
       c.unpaidMore = loss.household - c.unpaid; c.unpaid = loss.household; c.untaxed = loss.tax
       c.surplus = surplusOf({ jobs: jobs, iso3: c.iso3, desks: c.idle.desks })
     }
@@ -1211,6 +1230,8 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       c.change = change - c.fell + paid
       if (year - c.lastFall > 5 && -c.change > steep) c.lastFall = year
       c.past3 = [c.past3[1], c.past3[2], c.change]
+      c.decade.push(c.change)
+      if (c.decade.length > remembered) c.decade.shift()
       c.fell = 0
       c.gdp *= Math.exp(change)
       remember({ best: c.best, year: year, income: Math.log(c.gdp) })
@@ -1269,7 +1290,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     // A unit of output never needs over 4% less energy than the year before: twice the pace of 2022, which governments promised in 2023 to reach by 2030. The best year on record, 1980, saved 3%.
     // Nor has the world ever added more than about 6% of energy in a year for long. The two together hold its output to 10% a year: what would pass that is not made.
     const over = Math.max(0, Math.log(gdpNew / last.gdp) - 0.1)
-    if (over > 0) for (const c of countries) { c.gdp *= Math.exp(-over); c.energy *= Math.exp(-over); c.mu -= 0.92 * over; c.change -= over; c.past3[2] = c.change; c.best[c.best.length - 1].income -= over }
+    if (over > 0) for (const c of countries) { c.gdp *= Math.exp(-over); c.energy *= Math.exp(-over); c.mu -= 0.92 * over; c.change -= over; c.past3[2] = c.change; c.decade[c.decade.length - 1] = c.change; c.best[c.best.length - 1].income -= over }
     gdpNew *= Math.exp(-over)
     energyNew *= Math.exp(-over)
     const spared = Math.max(0, Math.log(gdpNew / last.gdp) - Math.log(energyNew / energyLast) - 0.04)
@@ -1278,7 +1299,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     energyLast = energyNew
     extraSoFar += extraCleans.others
     // What AI takes is power, so it comes on top of what power stations give to everything else. What the world could not add in the year is owed: next year grows less by as much.
-    const plugs = wiredAt({ years: year - from, extra: extraSoFar + (year - from) * (cleanTrend - power.cleanTrend), power: power }), thinking = plugs * hungry * aiLevel(year, 0)
+    const plugs = wiredAt({ years: year - from, extra: extraSoFar + (year - from) * (cleanTrend - power.cleanTrend), power: power }), thinking = plugs * hungry * (agi ? spreadBy({ since: year - remote, spread: agi.spread }) : aiLevel(year, 0))
     const wanted = Math.log(((1 + thinking) * energyNew) / energyAtStart / last.asked)
     owed = Math.max(0, wanted - 0.06)
     const demand = (((1 + thinking) * energyNew) / energyAtStart) * Math.exp(-owed)
@@ -1346,7 +1367,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     if (now.pop < last.pop * 0.5) { ruinYear = year; ending = ending || (events.some((event) => event.year === year && event.type === 'nuclear-use') ? 'war' : 'plague') }
   }
   for (const entry of world) if (entry.year >= ruinYear) entry.living = entry.livingLow = entry.livingHigh = 0
-  return { seed: seed, from: from, to: to, ids: start.countries.map((entry) => entry.iso3), series: series, world: world, events: events, path: path, stopped: ruinYear <= to ? ruinYear : null, ending: ending || endingOf({ world: world }), scales: scales, nuclearShares: nuclearShares, straitWeight: straitWeight, newFights: newFights, newAfar: newAfar, counts: counts }
+  return { seed: seed, from: from, to: to, ids: start.countries.map((entry) => entry.iso3), series: series, world: world, events: events, path: path, spread: agi?.spread ?? null, stopped: ruinYear <= to ? ruinYear : null, ending: ending || endingOf({ world: world }), scales: scales, nuclearShares: nuclearShares, straitWeight: straitWeight, newFights: newFights, newAfar: newAfar, counts: counts }
 
   /** How strong its file says that a side is counts in full at the start, and half as much after twenty years. The rest is drawn from the rebels on record. */
   function toldOf(year: number): number {
@@ -1935,10 +1956,11 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     c.blocs = [{ actor: holder, share: 0.8 }, ...c.blocs.filter((bloc) => bloc.actor !== holder).map((bloc) => ({ actor: bloc.actor, share: 0.2 * bloc.share }))]
   }
 
+  function slumped(c: Country): boolean { return Math.min(...c.past3) < -0.045 }
   /** Slumps and coups make scores move further in the years after, up and down, as on the record. */
   function stirred(c: Country): number {
     const { stir: after } = rates.democracy
-    return Math.exp(after.slump * Number(Math.min(...c.past3) < -0.045) + after.coup * Number(c.sinceCoup <= 3))
+    return Math.exp(after.slump * Number(slumped(c)) + after.coup * Number(c.sinceCoup <= 3))
   }
   /** Where falls and rises come: the country file, and marches or arrests of the last two years. The world keeps its totals. */
   function downhill(c: Country, year: number): number {
@@ -2248,7 +2270,7 @@ function begin({ entry, at, setup, draws, index }: { entry: StartCountry; at: nu
     at: at, iso3: entry.iso3, region: entry.region, borders: entry.borders.flatMap((iso3) => index.get(iso3) ?? []), nuclear: entry.nuclear, cast: cast,
     stake: stakeOf(cast),
     divides: (cast?.divides ?? []).map((divide) => ({ ...divide, heat: divide.rung, burning: entry.civil > 0 && divide.rung >= 4 && !divide.away, last: [], settledIn: -99 })),
-    ages: ages, prime: movable(ages), pop: pop, gdp: entry.gdp, outlook: entry.outlook ?? null, pace: entry.pace ?? entry.outlook ?? 0, lead: null as number | null, lasting: 0, behind: null as number | null, gains: 1, wound: 0, lastStart: -99, lastFall: -99, debtYear: -99, fewest: 1, pushed: [], moved: [] as number[], most: pop * entry.gdp, sold: 0, best: [...(setup.rates.growth.best[entry.iso3] ?? []).map(([year, above]) => ({ year: year, income: Math.log(entry.gdp) + above })), { year: setup.start.year, income: Math.log(entry.gdp) }], level: 0, slow: { growth: entry.outlook == null ? stands(setup.rates.growth.slow) : 0, child: 0, births: stands(health.births.slow), life: 0, carbon: stands(health.carbon.slow) }, surprise: 0, change: change, outgrown: 0, past3: [change, change, change] as [number, number, number],
+    ages: ages, prime: movable(ages), pop: pop, gdp: entry.gdp, outlook: entry.outlook ?? null, pace: entry.pace ?? entry.outlook ?? 0, lead: null as number | null, lasting: 0, behind: null as number | null, gains: 1, wound: 0, lastStart: -99, lastFall: -99, debtYear: -99, fewest: 1, pushed: [], moved: [] as number[], most: pop * entry.gdp, sold: 0, best: [...(setup.rates.growth.best[entry.iso3] ?? []).map(([year, above]) => ({ year: year, income: Math.log(entry.gdp) + above })), { year: setup.start.year, income: Math.log(entry.gdp) }], level: 0, slow: { growth: entry.outlook == null ? stands(setup.rates.growth.slow) : 0, child: 0, births: stands(health.births.slow), life: 0, carbon: stands(health.carbon.slow) }, surprise: 0, change: change, outgrown: 0, past3: [change, change, change] as [number, number, number], decade: decadeOf({ best: setup.rates.growth.best[entry.iso3] ?? [], now: setup.start.year }),
     libdem: entry.libdem, reference: entry.libdem, civil: entry.civil, interstate: entry.interstate, warYear: entry.lastWar ?? -99, calm: entry.civil > 0 ? 0 : Math.max(1, -5 * Math.log(Math.max(1e-6, entry.quiet))), past: entry.past, sinceCoup: -6 * Math.log(Math.max(1e-6, entry.coupLately)),
     shut: entry.shut ?? 0, noEpr: entry.noEpr ?? 0, fertility: entry.fertility, birthPath: entry.fertility, settle: settles, apart: settles - steady, life: entry.life, child: Math.log(Math.max(1.5, entry.child)), infantGap: entry.infant - Math.log(Math.max(1.5, entry.child)), migration: (entry.migration ?? 0) / 1000, women: entry.women, mothers: entry.mothers, dip: entry.dip?.life ?? 0, toll: entry.dip?.child ?? 0, starved: 0, elders: 0, eased: 0, slowly: 0, bore: 0, buried: 0, bred: entry.fertility,
     taken: { desks: 0, hands: 0 }, idle: { desks: 0, hands: 0 }, unpaid: 0, unpaidMore: 0, untaxed: 0, surplus: 0,
@@ -2268,6 +2290,15 @@ function begin({ entry, at, setup, draws, index }: { entry: StartCountry; at: nu
   Object.assign(country, recorded({ entry: entry, c: country, mortality: setup.people.mortality }))
   structure(country)
   return country
+}
+
+/** For how many years the best income of households is remembered. */
+const remembered = 10
+/** What was lost in those years before the start: each step down from one best year to the next, in the year after it. */
+function decadeOf({ best, now }: { best: readonly (readonly [number, number])[]; now: number }): number[] {
+  const changes = new Array<number>(remembered).fill(0), seen = best.filter(([year]) => year >= now - remembered && year < now)
+  seen.forEach(([year, above], at) => { changes[year - now + remembered] = (seen[at + 1]?.[1] ?? 0) - above })
+  return changes
 }
 
 /** Keeps the best years of the last twenty: those whose income no later year has reached. The first is the best. */

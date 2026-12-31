@@ -45,7 +45,7 @@ type Range = [low: number, middle: number, high: number]
 type Part = { futures: number; levels: number[]; poorer: Range; income: Range }
 /** One of the three answers of societies. Levels are counted from 1 to 5; ranges hold eight futures in ten. `reached` holds the levels by the end of each of `years`, `wars` the share of futures with a war of two states by each of `until`. */
 export type Row = {
-  levels: number[]; dead: number[]; lost: number[]; reached: number[][]; causes: Record<Cause, number>; boom: Part; plain: Part; poorer: Range; atWar: number[]
+  levels: number[]; dead: number[]; lost: number[]; reached: number[][]; causes: Record<Cause, number>; /** The futures in which AI takes half of the office work it will take within `usualSpread` years, and the others. */ quick: Part; slow: Part; poorer: Range; atWar: number[]
   world: Record<'lost' | 'inHeat' | 'warming' | 'income', Range[]>; wars: [pair: string, first: number, second: number, third: number][]
 }
 export type LevelsFile = { futures: number; years: number[]; until: number[]; rows: Record<'mild' | 'severe' | 'extreme', Row> }

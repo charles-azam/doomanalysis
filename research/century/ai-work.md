@@ -2,12 +2,14 @@
 
 Written on 27 December 2026. Until then the engine dated the year in which machines can do all office work and did nothing with it: nobody lost a job, no state lost its taxes, and AI only made countries richer.
 
-## The assumption of the site
+## The assumption of 27 December, replaced
 
-- **By the end of 2027 AI can do the work of most employees.** This is the site’s assumption, not a finding.
+**Since 30 December 2026 the site follows [AGI as the main hypothesis](agi.md)**: AI can do most office work by the end of 2027 in every future, and the pace at which it takes that work is drawn, 7 years to half of it in the middle. The second point below no longer holds. The rules on jobs, pay and taxes further down still do.
+
+- **By the end of 2027 AI can do the work of most employees.** This was assumed, not found.
 - **By the end of 2028 more than half of the office jobs of the richest countries are gone.** Also assumed. Being able to do a job and having taken it are kept apart: unrest starts with the second.
 - Poorer countries follow by the lag that the engine already gives them.
-- The page shows the same 10,000 futures with this assumption and without the lost jobs, at the end of 2028, 2031 and 2036. The front page keeps its range of dates for AI. In both, lost jobs now follow whenever AI takes office work.
+- The page showed the same 10,000 futures with this assumption and without the lost jobs, at the end of 2028, 2031 and 2036. The front page kept its range of dates for AI.
 
 ## What is known, with its date. AI moves fast: a figure older than three months is replaced before publishing
 
@@ -42,6 +44,8 @@ Written on 27 December 2026. Until then the engine dated the year in which machi
 | 29 | Level 3 or worse, all futures, each assumption | not lower than before |
 
 ## What the tests say
+
+**Tests 24, 25 and 28 were retired on 30 December 2026.** They asked what the futures hold a year after most office jobs have gone, and no future of the site assumes that any more. All three had passed. Their questions are now asked of the spread that is drawn: tests 32, 38 and 41 of [agi.md](agi.md). Test 29 set the site beside itself before the rule, and its result stands below. Tests 23, 26 and 27 are still run: 23 on futures that draw the year of AI, 26 and 27 on those of the site.
 
 Run on 28 December 2026 (`tests/century-jobs.test.ts`). All seven pass. Test 29 is read on the 10,000 futures of the site (`levels.json`): level 3 or worse goes from 32.3 to 34.0% where societies adapt, from 50.3 to 53.4% where they adapt badly and from 67.3 to 70.7% where crises set each other off. The debt rule corrected on the same day is in these figures too.
 

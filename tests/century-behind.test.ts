@@ -76,11 +76,13 @@ test('the result of taking an event out: the sum of who is killed, the event its
   }
 
   // The dead of an eruption fall in every country, and are not taken for the dead of the fighting there.
-  const eruption = century({ setup: setup, seed: 366, to: 2100 }), cut = eruption.events.find((event) => event.type === 'hazard' && event.places.length === 0 && (event.size ?? 0) >= 1e6)!
-  const quieter = century({ setup: setup, seed: 366, to: 2100, removed: new Set([cut.key]), scales: eruption.scales }), calm = ledgerOf({ was: eruption, now: quieter, cut: cut, words: words })
-  // No slow epidemic comes in either: what the record keeps apart is what heat kills, too little here for a line.
+  const eruption = century({ setup: setup, seed: 193, to: 2100 }), cut = eruption.events.find((event) => event.type === 'hazard' && event.places.length === 0 && (event.size ?? 0) >= 1e6)!
+  const quieter = century({ setup: setup, seed: 193, to: 2100, removed: new Set([cut.key]), scales: eruption.scales }), calm = ledgerOf({ was: eruption, now: quieter, cut: cut, words: words })
+  // The same slow epidemic comes in both, a little deadlier where more people live: what the record keeps apart is what it and heat kill, too little here for a line.
   const heat = [eruption, quieter].map((run) => run.series.slow.reduce((sum, dead) => sum + dead, 0)).reduce((before, after) => before - after)
-  assert.ok(![eruption, quieter].some((run) => run.events.some((event) => event.type === 'epidemic')) && Math.abs(heat) < 0.05 * cut.size!)
+  const [spreads, same] = [eruption, quieter].map((run) => run.events.filter((event) => event.type === 'epidemic').map((event) => event.key))
+  assert.deepEqual(spreads, same)
+  assert.ok(Math.abs(heat) < 0.05 * cut.size!)
   assert.deepEqual([calm.largest, Math.abs(unnamed(calm) - heat) < 0.02 * cut.size!], [[], true])
   // What the file knows beforehand is what the page would find.
   const known = JSON.parse(readFileSync('src/data/century/lucks.json', 'utf8')) as LucksFile

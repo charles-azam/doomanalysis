@@ -1,9 +1,10 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { drawsOf } from '../../src/model/century/draws.ts'
-import { century, healthiest } from '../../src/model/century/engine.ts'
+import { century as played, healthiest, type Options } from '../../src/model/century/engine.ts'
 import { dilution, groups, hostingOf, type Hosting } from '../../src/model/century/hosts.ts'
 import { loadSetup } from '../../src/model/century/load.ts'
 import type { EnergyRecord, History } from '../../src/model/century/replay.ts'
+import type { Century } from '../../src/model/century/setup.ts'
 import { stamped } from './stamp.ts'
 import { typedNumber } from './typed.ts'
 
@@ -12,8 +13,10 @@ import { typedNumber } from './typed.ts'
  * and how the middle country does beside the world, with China and without it. From every start in the past to 2025, beside what came. From 2025 over 25 and 45 years, beside all windows of the record of that length.
  * With it the pace at which the world needs less energy for its output, beside the quickest 25 years on record, the growth of the world by quarter of the century, and that of the fastest country of each quarter, beside all windows of the record. Last, what the ageing of the world takes from its growth, and the carbon and the warming of the century.
  * And what people who arrive change in five countries by 2050: the same futures with the effect and without it.
+ * It asks whether the fitted rules grow as the record did, so the year of AI is drawn, as it was when growth was set: what AGI adds has no record.
  * nice node --experimental-strip-types scripts/century/apart.ts [futures, 200]: writes src/data/century/apart.json
  */
+const century = (asked: Options): Century => played({ ...asked, work: 'drawn' })
 export type Told = Record<'apart' | 'poorer' | 'slope' | 'poorest' | 'richest' | 'middle' | 'world' | 'gain', number>
 type Range = [number, number, number]
 type Beside = { made: Record<keyof Told, Range>; came: Told }
@@ -215,7 +218,7 @@ if (import.meta.main) {
     arrivals: { ...arrivals, twin: { futures: moved.length, share: part, after: after, income: ofTwins(moved, 0), ages: ofTwins(aging, 0), safe: ofTwins(moved, 1) } },
   }
   writeFileSync('src/data/century/apart.json', `${JSON.stringify(out)}\n`)
-  stamped({ results: ['apart.json'] })
+  stamped({ results: ['apart.json'], of: 'drawn' })
   for (const [from, { made, came: truth }] of Object.entries(past)) console.log(from, names.map((name) => `${name} ${made[name].join('/')} came ${truth[name]}`).join(' · '))
   for (const [years, { all, calm: still, record: known }] of Object.entries(ahead)) for (const name of names) console.log(`2025 + ${years}`, name.padEnd(8), 'all', all[name].join('/'), '· calm', still[name].join('/'), '· record', known[name].join('/'))
   console.log('thrift', JSON.stringify(out.thrift))

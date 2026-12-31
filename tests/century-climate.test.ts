@@ -2,8 +2,11 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { besideIpcc } from '../scripts/century/ipcc.ts'
+import { agiOf } from '../src/model/century/agi.ts'
+import { drawsOf } from '../src/model/century/draws.ts'
 import { energyGrowth, mixOf } from '../src/model/century/energy.ts'
 import { century, healthiest } from '../src/model/century/engine.ts'
+import type { Work } from '../src/model/century/jobs.ts'
 import { loadSetup, worldFile } from '../src/model/century/load.ts'
 import type { EnergyRecord } from '../src/model/century/replay.ts'
 import type { Energy } from '../src/model/century/setup.ts'
@@ -51,12 +54,13 @@ test('One account of energy gives energy, oil and carbon in every year of every 
 
 test('Explosive AI draws power on top of what output needs, and no other path does', () => {
   // By hand: the same futures where its data centres take a set share of the world's power, and where they take none.
-  const taking = (share: number, seed: number) => century({ setup: { ...setup, numbers: { ...setup.numbers, 'ai-power-share': { low: share, value: share, high: share } } }, seed: seed, to: 2060, quiet: true })
-  const first = (paths: string[]): number => runs.find((run) => paths.includes(run.path) && run.stopped === null)!.seed, [none, tenth] = [1e-9, 10].map((share) => taking(share, first(['explosive'])))
+  const taking = (share: number, seed: number, work: Work = 'agi') => century({ work: work, setup: { ...setup, numbers: { ...setup.numbers, 'ai-power-share': { low: share, value: share, high: share } } }, seed: seed, to: 2060, quiet: true })
+  const [none, tenth] = [1e-9, 10].map((share) => taking(share, runs.find((run) => run.path === 'explosive' && run.stopped === null)!.seed))
   // A tenth of all power is a ninth of the rest of it, and power stations meet 41% of demand at the start, more later.
   const more = tenth.world[35].asked / none.world[35].asked - 1
   assert.ok(Math.abs(tenth.world[1].asked / none.world[1].asked - 1) < 0.01 && more > 0.02 && more < 0.09, `in 2060 the world asks for ${(100 * more).toFixed(1)}% more energy`)
-  const [calm, same] = [1e-9, 10].map((share) => taking(share, first(['stall', 'steady', 'fast'])))
+  const slower = Array.from({ length: 40 }, (_, seed) => seed).find((seed) => century({ setup: setup, seed: seed, to: 2026, quiet: true, work: 'drawn' }).path !== 'explosive')!
+  const [calm, same] = [1e-9, 10].map((share) => taking(share, slower, 'drawn'))
   assert.deepEqual(same.world, calm.world)
 })
 
@@ -95,15 +99,17 @@ test('The more a degree of warming costs, the poorer the same future, and warmin
   assert.ok(hot.length > 0 && hot.every(({ dear, free }) => dear.income < free.income), 'past 3 °C every future is poorer than without the cost')
 })
 
-test('No country lives longer, or loses fewer children, than any on the record did at its income', () => {
+test('No country lives longer than any on the record did at its income, but by what AI finds, or loses fewer children', () => {
   for (const run of runs) {
-    const n = run.ids.length
+    const n = run.ids.length, draws = drawsOf({ seed: run.seed }), { finds } = agiOf({ uniform: (name) => draws.uniform(name, 0, 0) })
     for (let year = 2036; year < (run.stopped ?? 2101); year++) for (let at = 0; at < n; at++) {
       const now = (year - 2025) * n + at, gdp = run.series.gdp[now], edge = healthiest({ gdp: gdp, year: year, edges: setup.edges }), said = `future ${run.seed}, ${run.ids[at]} ${year}`
       assert.ok(gdp >= 2000 || run.series.life[now] < 85, said)
       // A country whose income falls keeps part of its health for some years, so only those as rich as in any of the last ten years are held to the line.
       if (Array.from({ length: 10 }, (_, back) => run.series.gdp[now - (back + 1) * n]).some((before) => before > gdp)) continue
-      assert.ok(run.series.life[now] <= edge.life + 0.5, `${said}: ${run.series.life[now].toFixed(1)} years at $${Math.round(gdp)}, the line is ${edge.life.toFixed(1)}`)
+      // Medicine that nobody can name yet comes from five years after AI on, a little each year (research/century/agi.md).
+      const line = edge.life + finds * Math.max(0, year - 2031)
+      assert.ok(run.series.life[now] <= line + 0.5, `${said}: ${run.series.life[now].toFixed(1)} years at $${Math.round(gdp)}, the line is ${line.toFixed(1)}`)
       assert.ok(run.series.child[now] >= 0.95 * Math.exp(edge.child), `${said}: ${run.series.child[now].toFixed(1)} deaths at $${Math.round(gdp)}, the line is ${Math.exp(edge.child).toFixed(1)}`)
     }
   }

@@ -291,11 +291,12 @@ export function tellerOf({ century, words, voice, plan, telling = firstTelling }
     const free = value({ series: 'libdem', iso3: iso3, year: until }), size = event.size ?? 0.35
     return (turn === 'coup' && free > 0.3) || (turn === 'falls' && free > size + 0.05) || (turn === 'rises' && free < size - 0.05) ? null : general(`still ${turn}`, event, gaps, { since: until - event.year })
   }
-  /** The country that lost the largest part of its people in the year of a catastrophe, where no war took them, and what the year cost the world. */
+  /** The country that lost the largest part of its people in the year of a catastrophe, where neither a war nor a famine took them, and what the year cost the world. */
   const costOf = (grave: Grave): string => {
     const at = row(grave.event.year), { pop, killed, civil, interstate } = century.series, share = (k: number): number => killed[at + k] / Math.max(1, pop[at - count + k]), made = (year: number): number => total(year).gdp
     const worst = century.ids.map((_, k) => k).filter((k) => pop[at + k] > 2e6).sort((a, b) => share(b) - share(a))[0], drop = Math.round(100 * (1 - made(grave.event.year) / made(grave.event.year - 1)))
-    const where = grave.event.year > century.from && civil[at + worst] !== 2 && interstate[at + worst] !== 2 && killed[at + worst] >= 1e4 ? general('plague where', grave.event, { place: name(century.ids[worst]), dead: people(killed[at + worst]), one: partOf(share(worst)) }) : null
+    const starving = century.events.some((event) => { if (event.type !== 'famine' || event.places[0] !== century.ids[worst]) return false; const { from, to } = hungerOf({ century: century, event: event }); return from <= grave.event.year && grave.event.year <= to })
+    const where = grave.event.year > century.from && civil[at + worst] !== 2 && interstate[at + worst] !== 2 && !starving && killed[at + worst] >= 1e4 && killed[at + worst] <= grave.dead ? general('plague where', grave.event, { place: name(century.ids[worst]), dead: people(killed[at + worst]), one: partOf(share(worst)) }) : null
     return join(where, drop >= 1 && drop < 60 && general('plague cost', grave.event, { price: inWords(drop) }))
   }
 

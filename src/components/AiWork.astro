@@ -6,13 +6,13 @@ import { nations } from '../data/century/nations.ts'
 import type { AiFile } from '../model/century/ai-file.ts'
 import type { WorstFile } from '../model/century/worst.ts'
 
-/** What AI does to work over all the futures: a map for each year of the file, with the figures of the country under the mouse, and how often AI escapes. The outlines are those of LifeMaps, on the same page. */
-const file = aiFile as unknown as AiFile, middle = file.world.severe, { futures, kinds } = worstFile as unknown as WorstFile
+/** What AI does to work over all the futures: a map for each year of the file but the first, when almost nobody has lost work yet, with the figures of the country under the mouse, and how often AI escapes. The outlines are those of LifeMaps, on the same page. */
+const file = aiFile as unknown as AiFile, from = 1, { futures, kinds } = worstFile as unknown as WorstFile
 const steps = [{ from: -1, name: 'under 3%', color: '#ece7f2' }, { from: 0.03, name: '3 to 10%', color: '#c9b8dc' }, { from: 0.1, name: '10 to 20%', color: '#9e7fc0' }, { from: 0.2, name: '20 to 30%', color: '#71479f' }, { from: 0.3, name: 'over 30%', color: '#3f1d66' }]
 const colorOf = (share: number): string => steps.findLast(({ from }) => share >= from)!.color
-const people = (millions: number): string => (millions >= 1000 ? `${(millions / 1000).toFixed(1)} billion` : `${Math.round(millions / 10) * 10} million`), percent = (share: number): string => `${Math.round(100 * share)}%`
-const maps = file.years.map((year, at) => ({ year: year, all: `${people(middle.out[at][1])} people, ${percent(middle.share[at][1])} of all workers`, groups: steps.map(({ color }) => ({ color: color, ids: lands.filter(({ iso3 }) => colorOf(file.countries[iso3].out[at]) === color).map(({ iso3 }) => iso3) })) }))
-const book = Object.fromEntries(nations.map(({ iso3, name }) => [iso3, [name, ...file.countries[iso3].out.map(percent)]]))
+const people = (millions: number): string => (millions >= 1000 ? `${(millions / 1000).toFixed(1)} billion` : `${Number(millions.toPrecision(2))} million`), percent = (share: number): string => (share < 0.01 ? 'under 1%' : `${Math.round(100 * share)}%`)
+const maps = file.years.map((year, at) => ({ year: year, all: `${people(file.world.out[at][1])} people, ${percent(file.world.share[at][1])} of all workers`, groups: steps.map(({ color }) => ({ color: color, ids: lands.filter(({ iso3 }) => colorOf(file.countries[iso3].out[at]) === color).map(({ iso3 }) => iso3) })) })).slice(from)
+const book = Object.fromEntries(nations.map(({ iso3, name }) => [iso3, [name, ...file.countries[iso3].out.slice(from).map(percent)]]))
 const often = (count: number): string => `${((100 * count) / futures).toFixed(1)}%`
 ---
 

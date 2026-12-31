@@ -6,9 +6,9 @@ import { readFileSync } from 'node:fs'
  * `code` holds pieces of the source: `#` stands for a number, `…` for anything on the same line. `{0}` in `does` is the number at the first `#`.
  * So the guide says what the code says, and a piece that is no longer in the source stops the check.
  */
-type Source = 'hosts' | 'engine' | 'cast' | 'incomes' | 'climate' | 'energy' | 'dangers' | 'tune' | 'score' | 'jobs'
+type Source = 'hosts' | 'engine' | 'cast' | 'incomes' | 'climate' | 'energy' | 'dangers' | 'tune' | 'score' | 'jobs' | 'agi'
 type Row = { id?: string; told?: true; does: string; code: string[]; in?: Source }
-const sources: Record<Source, string> = { hosts: 'src/model/century/hosts.ts', engine: 'src/model/century/engine.ts', cast: 'src/model/century/cast.ts', incomes: 'src/model/century/incomes.ts', climate: 'src/model/century/climate.ts', score: 'src/model/century/score.ts', energy: 'src/model/century/energy.ts', jobs: 'src/model/century/jobs.ts', dangers: 'src/model/century/dangers.ts', tune: 'scripts/century/tune.ts' }
+const sources: Record<Source, string> = { hosts: 'src/model/century/hosts.ts', engine: 'src/model/century/engine.ts', cast: 'src/model/century/cast.ts', incomes: 'src/model/century/incomes.ts', climate: 'src/model/century/climate.ts', score: 'src/model/century/score.ts', energy: 'src/model/century/energy.ts', jobs: 'src/model/century/jobs.ts', agi: 'src/model/century/agi.ts', dangers: 'src/model/century/dangers.ts', tune: 'scripts/century/tune.ts' }
 
 export const typed: { subject: string; rows: Row[] }[] = [
   { subject: 'The start', rows: [
@@ -69,12 +69,24 @@ export const typed: { subject: string; rows: Row[] }[] = [
     { id: 'escape', does: 'An escape or a takeover can come from {0} years before remote work. Its chance is spread over the years left, {1} at least', code: ['year > remote - #)', 'Math.max(#, 2100 - remote + 2)', "terminal ? # : Math.min(#, (judged.lossOfControl.least ?? #) * Math.pow(draws.uniform('escape size', 0, year), -1 / #))"] },
     { id: 'takeover', does: 'A takeover strikes a democracy scored over {0}, by the weight ({1} − score) · √people', code: ['c.libdem > #), (c) => (# - c.libdem) * Math.sqrt(c.pop)', 'target.libdem = #; target.reference = 0.12'] },
   ] },
+  { subject: 'If AGI has come (`agi.ts`)', rows: [
+    { id: 'agiSpread', does: 'AI has taken half of the office work it will ever take {1} to {2} years after the arrival in eight futures of ten, {0} in the middle, and never in less than {3} or more than {4}. The width of the curve is that time over {5}', code: ['export const usualSpread = #', "uniform('agi spread'), p10: #, p50: usualSpread, p90: # }), #, #)", 'const width = spread / #'], in: 'agi' },
+    { does: 'Growth peaks {0} years after it begins at the earliest', code: ['yearsToPeak: Math.max(#, yearsToPeak'], in: 'agi' },
+    { does: 'Trials and building go {0} to {2} times faster in eight futures of ten, {1} in the middle', code: ["uniform('agi builds'), p10: #, p50: #, p90: # })"], in: 'agi' },
+    { does: 'Medicine nobody can name adds {0} to {2} years of life a year in eight futures of ten, {1} in the middle', code: ["uniform('agi finds'), p10: #, p50: #, p90: # })"], in: 'agi' },
+    { does: 'Those who find other work never get back {0:%} to {2:%} of their pay in eight futures of ten, {1:%} in the middle, and {4:%} at most', code: ["uniform('agi less'), p10: #, p50: #, p90: # }), #, #)"], in: 'agi' },
+    { does: 'The dangers of AI fall by a factor e every {0} years', code: ['const settling = #'], in: 'agi' },
+    { does: 'Of what the record says of graduates out of work, {0}, {1} and {2} hold under the three assumptions', code: ['export const stirredBy = { mild: #, severe: #, extreme: # }'], in: 'agi' },
+    { does: 'Lost work and lost income add to the odds of a fall for every {0} of workers or of income (`depressions.json`), divided by {1} in the logarithm', code: ['Math.min(lost, record.largest)) / # / #)'], in: 'agi' },
+    { does: 'Lost income is counted from the best of the last {0} years', code: ['const remembered = #'] },
+    { does: 'AI adds {1:%1}, {2:%2} and {3:%1} a year to the chance of a man-made epidemic of 100,000 deaths under the three assumptions. The step to ten million deaths follows the power −{0}', code: ['Math.pow(1e7 / 1e5, -#)', 'mild: # * larger, severe: # * larger, extreme: # * larger'], in: 'agi' },
+    { does: 'Robots add {0} of its pace to building once they are many, and medicine nobody can name begins {1} years after the arrival', code: ['1 + # * logistic((year - robotYear) / 2.5) : 1)', 'if (agi && year >= remote + #)'] },
+  ] },
   { subject: 'Lost jobs (`jobs.ts`)', rows: [
-    { id: 'jobsGone', does: 'AI takes in the end between {1:%} and {1:%} plus {3:%} of office jobs, under the assumption of the site between {0:%} and {0:%} plus {2:%}. Half of them are gone {4} years after it could do the work under the assumption, along an S-curve {5} years wide, {6} otherwise', code: ["most: (work === 'assumed' ? # : #) + (work === 'assumed' ? # : #) *", "delay: work === 'assumed' ? # :", "width: work === 'assumed' ? # : #"] },
-    { id: 'jobsDelay', does: 'Without the assumption, the years to half of the jobs gone: {1} in the middle, {0} to {2} in eight futures of ten', code: ["draws.uniform('jobs delay', 0, 0), p10: #, p50: #, p90: # })"] },
+    { id: 'jobsGone', does: 'AI takes in the end between {0:%} and {0:%} plus {1:%} of office jobs. Where the date of AI is drawn, they go along an S-curve {2} years wide', code: ["most: # + # * draws.uniform('jobs most', 0, 0)", 'width: #,'] },
+    { id: 'jobsDelay', does: 'Where the date of AI is drawn, the years to half of the jobs gone: {1} in the middle, {0} to {2} in eight futures of ten', code: ["draws.uniform('jobs delay', 0, 0), p10: #, p50: #, p90: # })"] },
     { id: 'jobsBack', does: 'Of those out of work, {1:%} find other work each year in the middle, {0:%} to {2:%} in eight futures of ten, held between {3:%} and {4:%}', code: ["draws.uniform('jobs back', 0, 0), p10: #, p50: #, p90: # }), #, #)"] },
     { id: 'jobsSlump', does: 'Output falls by {1} of the household income newly lost in the middle, {0} to {2} in eight futures of ten', code: ["draws.uniform('jobs slump', 0, 0), p10: #, p50: #, p90: # })"] },
-    { id: 'jobsLate', does: 'Under the assumption jobs go in a country after a {1}th of the years it is behind the United States, past the first {0}', code: ['Math.max(0, lagOf(c) - #) / #'] },
     { id: 'jobsHands', does: 'Jobs outside offices go along an S-curve {0} years wide, from the billionth robot on. Nothing goes in a future where AI never learns office work, written as the year {1:y}', code: ['pace: { ...jobPace, width: # }', 'if (jobs && remote < #)'] },
     { id: 'jobsAngry', does: 'The odds that graduates out of work add to a move of democracy, counted over five years on the record, are divided by {0} in the logarithm', code: ["(name === 'fall' || name === 'rise' ? # : 1)"] },
     { id: 'jobsPay', does: 'An office worker earns {0} times what another worker does', code: ['(# * office) / (1.5 * office + 1 - office)'], in: 'jobs' },
