@@ -8,7 +8,7 @@ export type AheadFile = { code: AheadCode; from: number; past: Record<string, nu
 
 /** What the map draws, whichever file it came from: the figures of every country, year by year, with a gap where there is none. */
 export type Point = { year: number; value: number; low?: number; high?: number }
-export type Sheet = { code: string; years: number[]; /** The last year on record, or estimated: later ones are simulated. */ until: number; values: Map<string, Point[]> }
+export type Sheet = { code: string; years: number[]; /** The last year on record, or estimated: later ones are simulated. */ until: number; values: Map<string, Point[]>; /** Where the figures are published, by the inputs of a figure worked out here. */ sources: string[] }
 
 export function sheetOfAhead({ file }: { file: AheadFile }): Sheet {
   const values = new Map(Object.entries(file.past).map(([iso3, past]): [string, Point[]] => [iso3, [
@@ -16,19 +16,27 @@ export function sheetOfAhead({ file }: { file: AheadFile }): Sheet {
     ...file.years.flatMap((year, at) => { const [low, middle, high] = file.ahead[iso3][at]; return [{ year: year, value: middle, low: low, high: high }] }),
   ]]))
   const until = file.from + Object.values(file.past)[0].length - 1
-  return { code: file.code, years: [...Array.from({ length: until - file.from + 1 }, (_, at) => file.from + at), ...file.years], until: until, values: values }
+  return { code: file.code, years: [...Array.from({ length: until - file.from + 1 }, (_, at) => file.from + at), ...file.years], until: until, values: values, sources: [] }
 }
-export function sheetOfSeries({ file }: { file: Pick<SeriesFile, 'code' | 'firstYear' | 'lastYear' | 'values'> }): Sheet {
+export function sheetOfSeries({ file }: { file: Pick<SeriesFile, 'code' | 'firstYear' | 'lastYear' | 'values' | 'sources'> }): Sheet {
   const values = new Map(Object.entries(file.values).map(([iso3, series]): [string, Point[]] => [iso3, series.flatMap((value, at) => (value == null ? [] : [{ year: file.firstYear + at, value: value }]))]))
   const seen = new Set([...values.values()].flatMap((points) => points.map(({ year }) => year)))
-  return { code: file.code, years: [...seen].sort((a, b) => a - b), until: file.lastYear, values: values }
+  return { code: file.code, years: [...seen].sort((a, b) => a - b), until: file.lastYear, values: values, sources: file.sources }
 }
-/** The year a map opens on: the last on record in which four fifths of the countries that ever have a figure in one year have one. */
+/** The three countries of more than 300 million people. A map that lacks one of them is hard to read. */
+const largest = ['CHN', 'IND', 'USA']
+/** The year a map opens on: the last on record in which four fifths of the countries that ever have a figure in one year have one, and in which none of the largest is late. */
 export function openingYear({ sheet }: { sheet: Sheet }): number {
   const counts = new Map<number, number>()
   for (const points of sheet.values.values()) for (const { year } of points) counts.set(year, (counts.get(year) ?? 0) + 1)
-  const most = Math.max(...counts.values())
-  return sheet.years.findLast((year) => year <= sheet.until && (counts.get(year) ?? 0) >= 0.8 * most)!
+  const most = Math.max(...counts.values()), full = sheet.years.filter((year) => year <= sheet.until && counts.get(year)! >= 0.8 * most)
+  const late = (year: number): boolean => largest.some((id) => pointIn({ sheet: sheet, id: id, year: year }) === undefined && pointIn({ sheet: sheet, id: id, year: year - 1 }) !== undefined)
+  return full.findLast((year) => !late(year)) ?? full[full.length - 1]
+}
+/** The figures that set the classes of colours: ten years, up to the one the map opens on. The small amounts of 1960 would pull the edges down and leave the large countries of today in one class. */
+export function recentIn({ sheet }: { sheet: Sheet }): number[] {
+  const opening = openingYear({ sheet: sheet })
+  return [...sheet.values.values()].flatMap((points) => points.flatMap(({ year, value }) => (year > opening - 10 && year <= opening ? [value] : [])))
 }
 export const pointIn = ({ sheet, id, year }: { sheet: Sheet; id: string; year: number }): Point | undefined => sheet.values.get(id)?.find((point) => point.year === year)
 /** The countries with a figure in one year, the largest first. */

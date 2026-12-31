@@ -114,6 +114,11 @@ export const absolute: Record<string, Pair> = {
     'R&D share × current GDP',
     (s, gdp) => (s * gdp) / 100,
   ),
+  'NY.GDP.PCAP.PP.CD': calculated('intl $', ['NY.GDP.PCAP.PP.CD', pop], 'GDP per person × population', (each, n) => each * n, 'GDP · PPP'),
+  'SH.XPD.CHEX.PC.CD': calculated('USD', ['SH.XPD.CHEX.PC.CD', pop], 'Spending per person × population', (each, n) => each * n, 'Health spending'),
+  'EG.USE.ELEC.KH.PC': calculated('TWh', ['EG.USE.ELEC.KH.PC', pop], 'Use per person × population ÷ 1 billion kWh per TWh', (each, n) => (each * n) / 1e9, 'Power use'),
+  'ER.H2O.INTR.PC': calculated('km³', ['ER.H2O.INTR.PC', pop], 'Water per person × population ÷ 1 billion m³ per km³', (each, n) => (each * n) / 1e9, 'Renewable internal water'),
+  'AG.CON.FERT.ZS': calculated('t', ['AG.CON.FERT.ZS', 'AG.LND.ARBL.HA'], 'Fertilizer per hectare × arable land ÷ 1,000 kg per tonne', (kg, area) => (kg * area) / 1000, 'Fertilizer use'),
 }
 for (const [key, , unit] of metrics) {
   if (unit === '% exports' || unit === '% imports') {
@@ -174,15 +179,53 @@ export const extraCodes = [
 ]
 export const pairedRate = (code: string) => Object.keys(absolute).find((key) => absolute[key].code === code)
 
-/** What a share amounts to: the dollars behind a share of output, the people behind a share of a population. Every page that shows the share shows it too. */
-export const amountOf = ({ code }: { code: string }): { code: string; unit: string; /** Worked out here from the share, and not published as such. */ worked: boolean } | undefined => {
-  const pair = absolute[code], unit = metrics.find(([key]) => key === code)?.[2]
-  return pair === undefined || !unit?.startsWith('%') ? undefined : { code: pair.code, unit: pair.unit, worked: pair.compute !== undefined }
+const unitOf = (code: string): string | undefined => metrics.find(([key]) => key === code)?.[2]
+/** Rates whose amount is a statistic of its own in the list. */
+const listed: Record<string, string> = { 'NY.GDP.PCAP.CD': 'NY.GDP.MKTP.CD', 'EN.POP.DNST': pop, 'AG.YLD.CREL.KG': 'AG.PRD.CREL.MT', 'AG.LND.ARBL.HA.PC': 'AG.LND.ARBL.HA' }
+/** A share, a figure per person, per hectare or per birth: small countries can have the largest. */
+export const isRate = ({ code }: { code: string }): boolean => { const found = metrics.find(([key]) => key === code); return found !== undefined && (/^%|\//.test(found[2]) || found[1].includes(' per ')) }
+
+export type Side = { code: string; unit: string; /** Worked out here from other figures, and not published as such. */ worked: boolean }
+/** What a rate amounts to: the dollars behind a share of output, the people behind a share of a population. Every page that shows the rate shows it too. */
+export const amountOf = ({ code }: { code: string }): Side | undefined => {
+  const pair = absolute[code], own = listed[code]
+  if (own !== undefined) return { code: own, unit: unitOf(own)!, worked: false }
+  return pair === undefined ? undefined : { code: pair.code, unit: pair.unit, worked: pair.compute !== undefined }
+}
+/** The two ways to read a statistic, from the code of either. An amount behind two rates goes with the share of the whole. */
+export const sidesOf = ({ code }: { code: string }): { rate: Side; amount: Side } | undefined => {
+  const rate = amountOf({ code: code }) !== undefined ? code : (pairedRate(code) ?? Object.keys(listed).find((key) => listed[key] === code))
+  return rate === undefined ? undefined : { rate: { code: rate, unit: unitOf(rate)!, worked: false }, amount: amountOf({ code: rate })! }
 }
 
+/** What a share is a share of, where its unit alone does not say it. */
+const whole: Record<string, string> = {
+  'NY.GDP.MKTP.KD.ZG': 'in a year', 'FP.CPI.TOTL.ZG': 'in a year', 'SP.POP.GROW': 'in a year', 'SL.UEM.TOTL.ZS': 'of the labour force', 'SP.URB.TOTL.IN.ZS': 'of people', 'SP.POP.65UP.TO.ZS': 'of people', 'SP.POP.0014.TO.ZS': 'of people',
+  'SH.H2O.SMDW.ZS': 'of people', 'SH.STA.SMSS.ZS': 'of people', 'EG.ELC.ACCS.ZS': 'of people', 'IT.NET.USER.ZS': 'of people', 'SN.ITK.DEFC.ZS': 'of people', 'ER.H2O.FWST.ZS': 'of the fresh water available', 'EG.USE.COMM.FO.ZS': 'of energy use',
+  'SL.TLF.CACT.FE.ZS': 'of women aged 15 and over', 'SP.M18.2024.FE.ZS': 'of women aged 20 to 24',
+}
+const spelled: Record<string, string> = {
+  USD: 'dollars', 'intl $': 'dollars', '2015 US$': '2015 dollars', ha: 'hectares', t: 'tonnes', Mtoe: 'million tonnes of oil equivalent', '/10': 'out of 10', '/100': 'out of 100', '/1,000 births': 'per 1,000 births', '/100k births': 'per 100,000 births',
+  '/100k': 'per 100,000 people', '/1,000 ages 15–19': 'per 1,000 women aged 15 to 19', 'people/km²': 'people per km²', 'births/woman': 'births per woman', 'kg/ha': 'kg per hectare',
+}
+/** The unit of a statistic in words: % of exports, dollars, dollars per person, per 1,000 births. */
+export function wordsOf({ code, unit }: { code: string; unit: string }): string {
+  if (unit.startsWith('%')) return whole[code] === undefined ? unit.replace('% ', '% of ') : `% ${whole[code]}`
+  return (spelled[unit] ?? unit) + (metrics.some(([key, name]) => key === code && name.includes(' per person')) ? ' per person' : '')
+}
 /** An amount as it is read beside its share: $91.2B, 47.2M people, $3.42B of 2015. */
-export const amountSaid = ({ value, unit }: { value: number; unit: string }): string =>
-  unit === '2015 US$' ? `${amount({ value: value, unit: 'USD' })} of 2015` : amount({ value: Math.abs(value) >= 100_000 || value === 0 ? value : Number(value.toPrecision(3)), unit: unit }) + unitAfter({ unit: unit })
+export function amountSaid({ value, unit }: { value: number; unit: string }): string {
+  if (unit === '2015 US$') return `${amount({ value: value, unit: 'USD' })} of 2015`
+  // A few hundred dollars of fuel in the exports of a year are not a share worth seven digits.
+  if (unit.startsWith('%') && value > 0 && value < 0.005) return '<0.01%'
+  const rounded = Math.abs(value) >= 100_000 || value === 0 ? value : Number(value.toPrecision(3))
+  return amount({ value: rounded, unit: unit === 'intl $' ? 'USD' : unit }) + (unit === 'intl $' ? '' : unitAfter({ unit: unit }))
+}
+/** A rate as it is read beside its amount: 13.4%, $49,000 per person, 4.3 per 1,000 births. */
+export function rateSaid({ value, code, unit }: { value: number; code: string; unit: string }): string {
+  if (unit.startsWith('%')) return amountSaid({ value: value, unit: unit })
+  return unit === 'USD' || unit === 'intl $' ? `${amountSaid({ value: value, unit: 'USD' })} per person` : `${amountSaid({ value: value, unit: '' }).trim()} ${wordsOf({ code: code, unit: unit })}`
+}
 
 export function measurement({ metric, total }: { metric: string; total: boolean }) {
   const rate = pairedRate(metric) ?? metric

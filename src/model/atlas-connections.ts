@@ -24,7 +24,7 @@ const resources: Record<string, [Exclude<Pair, 'population'>, string, string?]> 
   'AG.LND.ARBL.ZS': ['land', 'arableShare', 'arable'],
   'AG.LND.FRST.ZS': ['forests', 'landShare', 'area'],
   'ER.H2O.FWST.ZS': ['water', '4550', '4263'],
-  'ER.H2O.INTR.PC': ['water', '4158'],
+  'ER.H2O.INTR.PC': ['water', '4158', '4157'],
 }
 const labels: Record<Pair, string> = {
   population: 'UN estimates · 1950–2023',
