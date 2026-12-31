@@ -63,7 +63,19 @@ const weather = ([['hot', 'A day so hot that it came once in ten years'], ['drou
     <div class="opening">
       <div>
         <h1>What could the world look like in 2100?</h1>
+        <p class="lead">
+          Hey everyone, this is a small side project of mine. I started it to bring together as many <a href="/today/">statistics about the world</a> and the economy as I could.
+          I’m a big stats nerd, especially about <a href="/economy/">trade between countries</a>.
+        </p>
+        <p class="lead">
+          Then I used AI agents (yes, sorry about that! I’m a founder and don’t have much spare time)
+          to try to model how the economy, human societies and the climate affect one another.
+        </p>
         <p class="lead">A Monte Carlo simulation of {nations.length} countries, year by year to 2100, run {number(all)} times. Every run assumes <a href="/century/ai/">AI that can do most office work by the end of 2027</a>. <a href="/method/">The method</a></p>
+        <p class="lead">
+          The project is public on <a href="https://github.com/charles-azam/doomanalysis">GitHub</a>.
+          If you’d like to help improve the model, please <a href="https://github.com/charles-azam/doomanalysis/issues">reach out to me there</a>.
+        </p>
         <p class="next"><a class="soft" href="/century/2027/">What does our model give for 2027?</a></p>
         <h2 class="small">How will people live in 2100?</h2>
         <p class="grey">Each square is {life.futures / 100} futures, by the life of the average person in 2100 · today: {grades[gradeOf({ share: life.now })].name.toLowerCase()}</p>
