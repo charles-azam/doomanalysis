@@ -10,7 +10,7 @@ export const forestTerms = 'https://www.fao.org/4/cc4691en/cc4691en.pdf'
 export const woodArchive = 'https://bulks-faostat.fao.org/production/Forestry_E_All_Data_(Normalized).zip'
 export const forestry = 'https://www.fao.org/faostat/en/#data/FO'
 export { years }
-const stocks = [0, 0.5, 2, 10, 50, 100, 300, 800]
+const stocks = [0, 0.5, 2, 10, 50, 100, 300, 850]
 const shares = [0, 5, 10, 20, 40, 60, 80, 100]
 const logs = [0, 0.1, 1, 5, 20, 50, 100, 250, 500]
 const mill = [0, 0.05, 0.5, 2, 5, 10, 25, 60, 140]

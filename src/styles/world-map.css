@@ -4,6 +4,7 @@
 .world-map .choice select { max-width: 100%; font-size: 1.36rem; }
 .world-map .choice .grey { margin: 0; }
 .world-map .choice .link { min-height: 0; }
+.world-map .sides .link[aria-pressed='true'] { color: #111; text-decoration: none; cursor: default; }
 .world-map .field { position: relative; margin-top: 0.8rem; }
 .world-map .field[aria-busy='true'] { opacity: 0.45; }
 .world-map .map-frame { position: relative; isolation: isolate; }
@@ -36,9 +37,14 @@
 .trace .ends { display: flex; justify-content: space-between; gap: 0.6rem; font-size: 0.98rem; color: #5f5f5a; }
 .trace .ends b { font-weight: 400; color: #111; }
 
-.world-map .key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.7rem 0 0; font-size: 1rem; color: #5f5f5a; }
-.world-map .key span { display: inline-flex; align-items: center; gap: 0.45rem; }
-.world-map .key i { width: 0.82rem; height: 0.82rem; }
+/* The classes side by side, with the figure where one ends and the next begins under the line between them. */
+.world-map .key { display: flex; align-items: flex-start; gap: 0.3rem 1.6rem; margin: 0.7rem 0 0; font-size: 1rem; line-height: 1.2; color: #5f5f5a; }
+.world-map .key ol { display: grid; flex: 0 1 38rem; margin: 0; padding: 0; list-style: none; }
+.world-map .key li { position: relative; min-height: 2.1rem; }
+.world-map .key li > i { display: block; height: 0.82rem; }
+.world-map .key li > b { position: absolute; top: 0.98rem; left: 0; font-weight: 400; white-space: nowrap; transform: translateX(-50%); }
+.world-map .key > span { display: inline-flex; flex: none; align-items: center; gap: 0.45rem; line-height: 0.82rem; }
+.world-map .key > span i { width: 0.82rem; height: 0.82rem; }
 
 .world-map .time { display: grid; grid-template-columns: 5.4rem 4.9rem minmax(0, 1fr); align-items: center; gap: 0 0.9rem; margin-top: 0.7rem; }
 .world-map .play { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0; border: 0; background: none; font: inherit; color: #025f56; cursor: pointer; }
@@ -74,6 +80,8 @@
   .world-map .kept.none { margin-top: 0.5rem; }
 }
 @media (max-width: 760px) {
+  .world-map .key { flex-wrap: wrap; font-size: 0.84rem; }
+  .world-map .key ol { flex: 1 1 100%; }
   .world-map .choice select { width: 100%; font-size: 1.24rem; }
   .world-map .choice label { flex: 1 1 100%; }
   .world-map .time { grid-template-columns: auto 1fr; }

@@ -14,7 +14,7 @@ import {
   type Series,
 } from '../data/atlas/metrics.ts'
 import supplement from '../data/atlas/totals.json'
-import { amountOf, amountSaid, measurement, withTotals, pairedRate, type Supplement } from '../model/atlas-units.ts'
+import { amountOf, amountSaid, measurement, rateSaid, withTotals, pairedRate, type Supplement } from '../model/atlas-units.ts'
 import { padded, reporting, type Coverage } from '../model/atlas-history.ts'
 import { pageTitle } from '../model/page-title.ts'
 import {
@@ -160,8 +160,8 @@ function readSelection() {
 }
 
 /** The world map with the same statistic, where a reader without a country is sent. */
-const mapPath = ({ metric, year }: { metric?: string; year?: number }) =>
-  '/today/' + (metric ? '?metric=' + metric + (year ? '&year=' + year : '') : '')
+const mapPath = ({ metric, year, total }: { metric?: string; year?: number; total?: boolean }) =>
+  '/today/' + (metric ? '?metric=' + metric + (total ? '&units=absolute' : '') + (year ? '&year=' + year : '') : '')
 
 /** Every statistic of one country, with its history since 1960 and beside another country. The world map is the page of today. */
 export function PresentAtlas({ simulated }: { simulated: string[] }) {
@@ -189,7 +189,7 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
       const next = readSelection()
       if (!next.id) {
         const asked = url.searchParams
-        location.replace(mapPath({ metric: asked.get('metric') ?? undefined, year: Number(asked.get('year')) || undefined }))
+        location.replace(mapPath({ metric: asked.get('metric') ?? undefined, year: Number(asked.get('year')) || undefined, total: asked.get('units') === 'absolute' }))
         return
       }
       setView(next)
@@ -206,10 +206,10 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
   const early = coverage[code].places.length > 0
   const { file, failed, retry } = useSeries(early && country ? code : undefined)
   /** The other way to say the measure: the dollars behind a share of output, or the share behind the dollars. */
-  const otherWay = active ? (rateUnit.startsWith('%') ? { code: rate, unit: rateUnit } : undefined) : amountOf({ code: rate })
+  const otherWay = active ? { code: rate, unit: rateUnit } : amountOf({ code: rate })
   const { file: otherFile } = useSeries(country && otherWay && coverage[otherWay.code]?.places.length ? otherWay.code : undefined)
   const beside = otherWay && {
-    unit: otherWay.unit,
+    said: (value: number) => (active ? rateSaid({ value, ...otherWay }) : amountSaid({ value, unit: otherWay.unit })),
     lines: Object.fromEntries([id, compare].filter(Boolean).map((key) => [key, otherFile?.values[key] ?? padded(byId.get(key)?.series[otherWay.code])])),
   }
   // The selected measure on the axis of the whole record, 1960 to the latest year.
@@ -281,7 +281,7 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
   const choice = pair && (
     <div role="group" aria-label="Display units" className="atlas-units">
       <button type="button" aria-pressed={!total} onClick={() => switchUnit(false)}>
-        {rateUnit}
+        {rateUnit + (metrics.some(([key, name]) => key === rate && name.includes(' per person')) ? '/person' : '')}
       </button>
       <button type="button" aria-pressed={total} onClick={() => switchUnit(true)}>
         {pair.unit === 'USD' ? 'US$' : pair.unit}
@@ -309,7 +309,7 @@ export function PresentAtlas({ simulated }: { simulated: string[] }) {
         id={id}
         choose={pick}
         simulated={simulated}
-        world={mapPath({ metric: metrics.some(([key]) => key === code) ? code : metric, year })}
+        world={mapPath({ metric: metrics.some(([key]) => key === code) ? code : metric, year, total: !metrics.some(([key]) => key === code) })}
       />
       <h1 className="sr-only" id="country" ref={heading} tabIndex={-1}>
         {country ? country.name + ', every statistic' : 'Every statistic of a country'}

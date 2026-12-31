@@ -5,6 +5,7 @@ import { coverage, formatEnergy as fmt } from '../model/energy.ts'
 import { amount } from '../model/atlas-present.ts'
 import { baci } from '../model/trade-products.ts'
 import {
+  amountBehind,
   products,
   isProcess,
   isPowerSector,
@@ -393,7 +394,10 @@ export function SectorAtlas({
   const [title, unit, definition, reports] = series[metric]
   const total = worldTotals[metric]
   const source = (!place && total?.source) || reports
-  const marks = places.map((p) => ({ ...p, value: p.current[metric], label: display(p.current[metric], unit) }))
+  const marks = places.map((p) => {
+    const whole = p.current[metric] == null ? undefined : amountBehind({ row: p.current, metric })
+    return { ...p, value: p.current[metric], label: display(p.current[metric], unit) + (whole ? ' · ' + display(whole.value, whole.unit) : '') }
+  })
   const time = total
     ? years.filter((y) => (place ? y <= total.countriesTo : y >= total.from))
     : year !== 2024

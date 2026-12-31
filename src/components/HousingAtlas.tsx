@@ -166,7 +166,7 @@ function Completions({ id, names, pick }: { id: string; names: Record<string, st
   )
 }
 
-export function HousingAtlas({ places, world }: { places: Place[]; world: History }) {
+export function HousingAtlas({ places, world, behind }: { places: Place[]; world: History; behind: Partial<Record<Measure, Record<string, number>>> }) {
   const names: Record<string, string> = {
     ...Object.fromEntries(places.map((p) => [p.id, p.name])),
     OECD: 'OECD average',
@@ -213,7 +213,7 @@ export function HousingAtlas({ places, world }: { places: Place[]; world: Histor
   const charts = trends({ key: metric, history: country ? (loaded?.id === id ? loaded.history : {}) : world })
   const marks = places.map((p) => ({
     ...p,
-    label: figure({ id: p.id, key: metric }),
+    label: figure({ id: p.id, key: metric }) + (behind[metric]?.[p.id] === undefined ? '' : ' · ' + amount({ value: behind[metric][p.id] })),
     value: observation({ id: p.id, key: metric })?.value,
   }))
   const seen = observation({ id, key: metric })

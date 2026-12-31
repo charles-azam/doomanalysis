@@ -64,11 +64,14 @@ function roundedTick({ target, at, position }: { target: number; at: number; pos
   return Number(target.toPrecision(3))
 }
 
-export function magnitudeScale({ peak, unit }: { peak: number; unit: string }) {
+/** `middle` is the figure of the country in the middle of the ranking. Where the first is hundreds of times that,
+ * a square root leaves all the others in the palest tones, so the root goes up to a fourth one. */
+export function magnitudeScale({ peak, middle, unit }: { peak: number; middle?: number; unit: string }) {
   if (!(peak > 0) || !Number.isFinite(peak)) throw Error('Missing map maximum')
-  const position = (value: number) => Math.sqrt(Math.min(1, Math.max(0, value / peak)))
+  const power = middle && middle < peak ? Math.min(0.5, Math.max(0.25, Math.log(0.25) / Math.log(middle / peak))) : 0.5
+  const position = (value: number) => Math.min(1, Math.max(0, value / peak)) ** power
   const fractions = unit === 'current US$' || unit === 'USD' ? [0.18, 0.4, 0.58, 0.8] : [0.25, 0.5, 0.75]
-  const ticks = fractions.map((at) => roundedTick({ at, position, target: peak * at * at }))
+  const ticks = fractions.map((at) => roundedTick({ at, position, target: peak * at ** (1 / power) }))
   return ramp({ unit, palette: stops, position, values: [0, ...ticks, peak] })
 }
 
@@ -100,5 +103,6 @@ export function mapScale({ values, unit }: { values: number[]; unit: string }) {
     const position = (value: number) => Math.min(1, Math.max(0, (value - min) / range))
     return ramp({ unit, palette: stops, position, values: [0, 0.25, 0.5, 0.75, 1].map((t) => min + range * t) })
   }
-  return magnitudeScale({ peak: peak || 1, unit })
+  const some = values.filter((value) => value > 0).sort((a, b) => a - b)
+  return magnitudeScale({ peak: peak || 1, middle: some[Math.floor(some.length / 2)], unit })
 }

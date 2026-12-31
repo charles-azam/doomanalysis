@@ -51,6 +51,7 @@ test('World rates and totals open distinct long histories with both countries, u
   assert.equal(scanned, 34)
   assert.match(link('ER.H2O.FWST.ZS', 2022, true)!, /measure=4263/)
   assert.match(link('ER.H2O.INTR.PC', 2022)!, /measure=4158/)
+  assert.match(link('ER.H2O.INTR.PC', 2022, true)!, /measure=4157/)
   assert.match(link('SP.POP.GROW', 2021, true)!, /metric=growth&/)
   assert.match(link('SH.DYN.MORT', 2021, true)!, /metric=underFive&/)
   assert.match(link('AG.LND.FRST.ZS', 2020, true)!, /measure=area.*year=2020&inventory=2020/)

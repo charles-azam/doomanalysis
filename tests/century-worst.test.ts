@@ -176,6 +176,7 @@ test('a share of output never stands without its dollars, which agree with the o
     })
     assert.ok(compared > 500 && off < 0.05 * compared && bare < 0.03 * compared, `${code}: ${off} of ${compared} disagree, ${bare} without an amount`)
   }
-  assert.equal(amountOf({ code: 'NY.GDP.PCAP.CD' }), undefined)
+  assert.equal(amountOf({ code: 'NY.GDP.PCAP.CD' })?.code, 'NY.GDP.MKTP.CD')
+  assert.equal(amountOf({ code: 'FP.CPI.TOTL.ZG' }), undefined)
   assert.deepEqual([amountSaid({ value: 91_200_000_000, unit: 'USD' }), amountSaid({ value: -3.42e9, unit: '2015 US$' }), amountSaid({ value: 47_212_345, unit: 'people' })], ['$91.2B', '−$3.42B of 2015', '47.2M people'])
 })

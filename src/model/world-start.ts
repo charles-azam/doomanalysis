@@ -12,6 +12,11 @@ export type WorldMeasure = {
   ticks?: number[]
   /** What the address keeps once a country is chosen, for the page to open on the same measure. */
   keep?: Record<string, string>
+  /** The same subject counted whole: the hectares behind a share of the land, the people behind a share of the residents. */
+  amount?: Pick<WorldMeasure, 'unit' | 'source' | 'values' | 'ticks'> & {
+    /** The two words the reader chooses between: that of the share, and that of the amount. */
+    choice: readonly [share: string, amount: string]
+  }
 }
 
 /** The countries offered beside the picker, the same for every reader. */

@@ -44,6 +44,12 @@ type Props = { isOil: boolean; places: EnergyPlace[]; world: History; extra: Rec
 const label = (v: number | undefined, m: Metric) => fmt(v, unit(m))
 type Item = [string, number | undefined]
 const ej = (v?: number) => (v == null ? undefined : v / 1e6)
+/** The energy behind a share of supply. */
+const behind: Partial<Record<Metric, (r: Reading) => number | undefined>> = {
+  dependence: (r) => ej((r.imports ?? 0) + (r.exports ?? 0)),
+  oilDependence: (r) => ej(netOil(r)),
+  renewables: (r) => ej(r.renewable),
+}
 const kilo = (v?: number) => (v == null ? undefined : v / 1000)
 function OilPartners({
   id,
@@ -167,8 +173,8 @@ export function EnergyAtlas({ places, world, isOil, extra }: Props) {
   const r: Reading = place?.current ?? world[energyYear]
   const name = place?.name ?? 'World'
   const marks = places.map((p) => {
-    const v = value({ r: p.current, metric })
-    return { ...p, value: v, label: label(v, metric) }
+    const v = value({ r: p.current, metric }), whole = v == null ? undefined : behind[metric]?.(p.current)
+    return { ...p, value: v, label: label(v, metric) + (whole == null ? '' : ' · ' + fmt(whole, 'EJ')) }
   })
   const partner = (code: string) => '/economy/?country=' + id + '&product=' + code + '&flow=imports'
   const query = place ? '?country=' + id : ''

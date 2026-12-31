@@ -18,13 +18,15 @@ import { fleetSource } from '../../model/resources/oceans.ts'
 import { affiliations, archiveRoot, faithFilter, subtotal, type Archive } from '../../model/society/affiliation.ts'
 import type { CensusBook } from '../../model/society/communities.ts'
 import { internationalStock, type StockBook } from '../../model/society/migration.ts'
+import { absolute, withTotals, type Supplement } from '../../model/atlas-units.ts'
 import type { WorldMeasure } from '../../model/world-start.ts'
 import { book } from './society/books.ts'
-import { firstYear, imf, sourceFor, type Trade } from './metrics.ts'
+import { firstYear, imf, sourceFor, type Economy, type Trade } from './metrics.ts'
 import observations from './observations.json' with { type: 'json' }
 import oceans from './resources/oceans.json' with { type: 'json' }
 import hydrocarbons from './resources/hydrocarbons.json' with { type: 'json' }
 import solar from './resources/solar.json' with { type: 'json' }
+import totals from './totals.json' with { type: 'json' }
 import imfTrade from './trade.json' with { type: 'json' }
 
 const heat: Hazard = 'tmax35'
@@ -44,6 +46,11 @@ function worldBank({ code, year }: { code: string; year: number }): Pick<WorldMe
     source: { label: 'World Bank', href: sourceFor({ code }) },
     values: national((id) => rows.get(id)?.[code]?.[year - firstYear]),
   }
+}
+/** What a rate of the World Bank amounts to in the same year: published, or worked out as on the page of the statistics. */
+function amounts({ code, year }: { code: string; year: number }): Pick<WorldMeasure, 'values'> {
+  const rows = new Map((observations.rows as unknown as Economy[]).map((row) => [row.id, withTotals({ row: row, extra: (totals.values as unknown as Supplement)[row.id] }).series]))
+  return { values: national((id) => rows.get(id)?.[absolute[code].code]?.[year - firstYear]) }
 }
 function measured({
   file,
@@ -93,9 +100,14 @@ const starts: Partial<Record<Chapter, () => WorldMeasure>> = {
     }
   },
   water: () => ({
-    title: 'Fresh water taken, against what nature renews',
+    title: 'Fresh water taken',
     source: { label: 'FAO AQUASTAT', href: annualSource('4550', 2023) },
     ...measured({ file: 'water', key: '4550', metric: waterIndicators['4550'], year: 2023 }),
+    amount: {
+      ...measured({ file: 'water', key: '4263', metric: waterIndicators['4263'], year: 2023 }),
+      choice: ['% of what nature renews', 'km³ a year'],
+      source: { label: 'FAO AQUASTAT', href: annualSource('4263', 2023) },
+    },
   }),
   storage: () => ({
     title: 'Water that dams can hold',
@@ -103,14 +115,24 @@ const starts: Partial<Record<Chapter, () => WorldMeasure>> = {
     ...measured({ file: 'water', key: '4197', metric: waterIndicators['4197'], year: 2023 }),
   }),
   land: () => ({
-    title: 'Cropland, share of the land',
+    title: 'Cropland',
     source: { label: 'FAO', href: landSource },
     ...measured({ file: 'land', key: 'cropShare', metric: landIndicators.cropShare, year: 2024 }),
+    amount: {
+      ...measured({ file: 'land', key: 'cropland', metric: landIndicators.cropland, year: 2024 }),
+      choice: ['% of the land', 'million hectares'],
+      source: { label: 'FAO', href: landSource },
+    },
   }),
   forests: () => ({
-    title: 'Forest, share of the land',
+    title: 'Forest',
     source: { label: 'FAO', href: forestSource('landShare') },
     ...measured({ file: 'forest', key: 'landShare', metric: forestDisplay.landShare, year: 2025 }),
+    amount: {
+      ...measured({ file: 'forest', key: 'area', metric: forestDisplay.area, year: 2025 }),
+      choice: ['% of the land', 'million hectares'],
+      source: { label: 'FAO', href: forestSource('area') },
+    },
   }),
   oceans: () => {
     const catches: Record<string, Partial<Record<string, number>>> = oceans.countries
@@ -124,10 +146,16 @@ const starts: Partial<Record<Chapter, () => WorldMeasure>> = {
     }
   },
   minerals: () => ({
-    title: 'Ores and metals, share of the goods sold abroad',
+    title: 'Ores and metals sold abroad',
     unit: '%',
     ticks: [0, 1, 5, 10, 25, 50, 90],
     ...worldBank({ code: 'TX.VAL.MMTL.ZS.UN', year: 2023 }),
+    amount: {
+      ...amounts({ code: 'TX.VAL.MMTL.ZS.UN', year: 2023 }),
+      unit: 'US$',
+      choice: ['% of exports', 'dollars'],
+      source: { label: 'World Bank, share × exports', href: sourceFor({ code: 'TX.VAL.MRCH.CD.WT' }) },
+    },
   }),
   fuels: () => {
     const output: Record<string, (number | null)[]> = hydrocarbons.eia.oil
@@ -159,16 +187,18 @@ const starts: Partial<Record<Chapter, () => WorldMeasure>> = {
   }),
   migration: () => {
     const { years, places } = book<StockBook>({ name: 'migration' }), at = years.length - 1
+    const source = { label: 'United Nations', href: internationalStock }
     return {
       title: 'Residents born in another country',
       unit: '%',
       when: String(years[at]),
-      source: { label: 'United Nations', href: internationalStock },
+      source,
       ticks: [0, 1, 3, 5, 10, 20, 40, 100],
       values: national((id) => {
         const residents = places[id]?.residents[at], people = places[id]?.population[at]
         return residents == null || !people ? undefined : (100 * residents) / people
       }),
+      amount: { unit: 'people', choice: ['% of residents', 'people'], source, values: national((id) => places[id]?.residents[at]) },
     }
   },
   communities: () => {
@@ -243,9 +273,10 @@ export const economyStarts = {
     }),
   }),
   profile: (): WorldMeasure => ({
-    title: 'Income per person (GDP)',
+    title: 'Income (GDP)',
     unit: 'US$',
     ...worldBank({ code: 'NY.GDP.PCAP.CD', year: 2025 }),
+    amount: { ...worldBank({ code: 'NY.GDP.MKTP.CD', year: 2025 }), unit: 'US$', choice: ['dollars per person', 'dollars'] },
   }),
   dependencies: (): WorldMeasure => {
     const names = new Map(observations.rows.map(({ id, name }) => [id, name]))
@@ -255,17 +286,18 @@ export const economyStarts = {
         const [supplier, value] = Object.entries(imports)
           .filter(([partner]) => partner !== id && names.has(partner))
           .sort((a, b) => b[1] - a[1])[0] ?? []
-        return basis === 'mirror' || !total || supplier === undefined || value === undefined ? [] : [[id, { supplier, part: (100 * value) / total }] as const]
+        return basis === 'mirror' || !total || supplier === undefined || value === undefined ? [] : [[id, { supplier, value, part: (100 * value) / total }] as const]
       }),
     )
     return {
-      title: 'Share of imports that comes from the largest supplier',
+      title: 'Goods bought from the largest supplier',
       unit: '%',
       when: '2025',
       source: { label: 'IMF', href: imf },
       ticks: [0, 10, 20, 30, 40, 60, 100],
       values: national((id) => largest.get(id)?.part),
       words: Object.fromEntries([...largest].map(([id, { supplier }]) => [id, names.get(supplier)!])),
+      amount: { unit: 'US$', choice: ['% of imports', 'dollars'], source: { label: 'IMF', href: imf }, values: national((id) => largest.get(id)?.value) },
     }
   },
 } as const

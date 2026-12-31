@@ -11,6 +11,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { history, trade, directory, imputed, snapshot } from '../src/data/atlas/sectors.ts'
 import {
+  amountBehind,
   sectorSelection,
   mineralPath,
   metricYear,
@@ -54,6 +55,22 @@ test('industry maps and market links preserve the chosen country and product', (
   assert.equal(industryFor('2701'), 'coal')
   assert.equal(industryFor('8401'), 'nuclear')
   assert.equal(industryFor('8486'), 'semiconductors')
+})
+test('a share of the electricity or of the gas comes with its terawatt-hours or its energy', () => {
+  const shares = [['solar', 'solarShare', 'power'], ['wind', 'windShare', 'power'], ['nuclear', 'nuclearShare', 'power'], ['natural-gas', 'gasRatio', 'gas']] as const
+  for (const [slug, metric, whole] of shares) {
+    let seen = 0
+    for (const { id, current } of snapshot(slug)) {
+      if (current[metric] == null) continue
+      const amount = amountBehind({ row: current, metric }), total = history[id][metricYear(metric)][whole]
+      assert.ok(amount !== undefined || metric === 'gasRatio', slug + ' ' + id)
+      if (amount === undefined) continue
+      seen++
+      assert.ok(Math.abs(amount.value - (current[metric] * total) / 100) < 1e-6 * Math.max(1, total), slug + ' ' + id)
+    }
+    assert.ok(seen >= 20, slug + ' ' + seen)
+  }
+  assert.equal(amountBehind({ row: { evShare: 20, vehicles: 3 }, metric: 'evShare' }), undefined, 'the sales are not in the data')
 })
 test('UN annual output, plant inputs and energy balances retain their units and coverage', () => {
   for (const [id, h] of Object.entries(history))
