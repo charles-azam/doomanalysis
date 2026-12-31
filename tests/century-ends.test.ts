@@ -17,7 +17,7 @@ const sum = (counts: number[]): number => counts.reduce((total, count) => total 
 test('mock futures: each is read once by how it ends, and a catastrophe on the way is kept beside it', () => {
   type Told = Parameters<typeof endOf>[0]['run']
   const year = (at: number, living: number, killed10: number) => ({ year: at, living: living, killed10: killed10, dead: 0 }) as unknown as Century['world'][number]
-  const calm = { world: [year(2025, 0.46, 0), year(2100, 0.7, 0.01)], stopped: null, ending: null, events: [] } as unknown as Told
+  const calm = { world: [year(2025, 0.46, 0), year(2026, 0.47, 0), year(2100, 0.7, 0.01)], stopped: null, ending: null, events: [] } as unknown as Told
   const calmer = endOf({ run: calm })
   assert.deepEqual([calmer.grade, calmer.better, calmer.catastrophe], [1, true, null])
   const row = endsOf({ ends: [calmer, { grade: 2, better: true, catastrophe: { year: 2055, cause: 'war' } }, { grade: null, better: false, catastrophe: { year: 2071, cause: 'machines' } }] })
@@ -60,8 +60,8 @@ test('a grade is told by countries that live so today, and the maps start from t
   assert.equal(sum(once) + ended, futures)
   const page = readFileSync('src/pages/method/index.astro', 'utf8')
   assert.match(page, /id="score"/)
-  // The method page tells in words which tests failed: storms and famines (12), poorer countries (8a), farms without wells (19) and slow dangers that change nothing (21).
+  // The method page tells in words which tests failed: recovery after a deep fall (3), storms and famines (12), poorer countries (8a), farms without wells (19) and slow dangers that change nothing (21).
   const failed = ['tests', 'dangers-tests'].flatMap((name) => (JSON.parse(readFileSync(`src/data/century/${name}.json`, 'utf8')) as { lines: { id: string; good: boolean }[] }).lines).filter(({ good }) => !good).map(({ id }) => id)
-  assert.deepEqual([...new Set(failed)].sort(), ['12', '19', '21', '8a'])
-  for (const words of ['deadly storms and famines grow rarer', 'too few countries grow poorer', 'As wells run dry', 'slow dangers such as heat', 'AI can do most office work by the end of 2027']) assert.ok(page.includes(words), words)
+  assert.deepEqual([...new Set(failed)].sort(), ['12', '19', '21', '3', '8a'])
+  for (const words of ['deadly storms and famines grow rarer', 'too few countries grow poorer', 'recover slightly faster than on record', 'As wells run dry', 'slow dangers such as heat', 'AI can do most office work by the end of 2027']) assert.ok(page.includes(words), words)
 })

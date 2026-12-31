@@ -14,10 +14,11 @@ const cent = (count: number, all = futures): string => `${((100 * count) / all).
     <tr><td>by its dead alone</td>{responses.map((response) => <td>{cent(rows[response].dead.slice(2).reduce((a, b) => a + b, 0))}</td>)}</tr>
     <tr><td>where AI spreads slowly</td>{responses.map((response) => <td>{cent(rows[response].slow.levels.slice(2).reduce((a, b) => a + b, 0), rows[response].slow.futures)}</td>)}</tr>
     <tr><td>where it spreads fast</td>{responses.map((response) => <td>{cent(rows[response].quick.levels.slice(2).reduce((a, b) => a + b, 0), rows[response].quick.futures)}</td>)}</tr>
-    <tr><td>Countries poorer in 2070 than today <small>of 177, middle future</small></td>{responses.map((response) => <td>{rows[response].poorer[1]}</td>)}</tr>
+    <tr><td>Countries poorer in 2070 than in 2025 <small>of 177, middle future</small></td>{responses.map((response) => <td>{rows[response].poorer[1]}</td>)}</tr>
     <tr><td>Warming in 2100 <small>middle future</small></td>{responses.map((response) => <td>{rows[response].world.warming.at(-1)![1].toFixed(1)} °C</td>)}</tr>
   </tbody>
 </table>
+<p class="small grey">Nothing is simulated once more than half of all people die within a year. That the world recovers unless nine in ten are dead is judged. </p>
 <p class="small grey">{responses.map((response) => `${answersSaid[response].name}: ${answersSaid[response].says}`).join(' ')}</p>
 <style>
   .levels-table { width: 100%; border-collapse: collapse; }

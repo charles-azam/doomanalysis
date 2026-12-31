@@ -11,6 +11,7 @@ export type Section = (typeof sections)[number]['key']
 /** The pages of the future, in the line under the menu. `terms` find them in the search. */
 export const futurePages = [
   { key: 'focus', title: 'One future', href: '/century/focus/', terms: 'one future timeline events year by year play another how the wars of today end Ukraine Russia Sudan ceasefire' },
+  { key: 'next', title: '2027', href: '/century/2027/', terms: '2027 next year predictions prediction forecast chance what will happen election war ceasefire France president Ukraine Iran economy AI' },
   { key: 'read', title: 'Read a century', href: '/century/', terms: 'century book history of the 21st century written in 2100 simulation war coup' },
   { key: 'ai', title: 'AI and jobs', href: '/century/ai/', terms: 'AI artificial intelligence jobs work unemployment office white collar 2028 2031 2036 two five ten years taxes coup revolution elites graduates' },
   { key: 'you', title: 'One life', href: '/century/you/', terms: 'my life birth born year country age job marriage death future who would I be your life' },

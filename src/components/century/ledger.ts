@@ -1,6 +1,6 @@
 import { instead, kindOf, never, same, type Told } from './consequences.ts'
 import { deadOf } from './tolls.ts'
-import { hungerOf, inWords, people } from '../../model/century/measure.ts'
+import { inWords, people } from '../../model/century/measure.ts'
 import { labelOf } from '../../model/century/notes.ts'
 import type { Century, Happening } from '../../model/century/setup.ts'
 import type { Words } from '../../model/century/words.ts'
@@ -18,29 +18,14 @@ export type Ledger = { fewer: number; /** The event as something that never come
 const deadIn = (run: Century): number => run.world[run.world.length - 1].dead
 /** The dead of an event that the record counts one by one. */
 const counts = (event: Happening): boolean => ['nuclear-use', 'pandemic', 'epidemic', 'hazard', 'famine', 'ruin', 'interstate-war', 'interstate-rise'].includes(event.type) || (event.type === 'ai' && event.about === 'escape')
-const worldwide = new Set<string>(['nuclear-use', 'pandemic', 'ruin', 'ai'])
 
-/**
- * The people killed by fighting inside each country, from a year on. The record keeps only all who were killed in a country in a year, so the dead of famines and disasters are taken off,
- * and the years in which the country was also at war with another, or in which something killed people everywhere, are left out.
- */
+/** The people killed by fighting inside each country, from a year on, in the years before the record stops. */
 function insideOf({ run, from }: { run: Century; from: number }): Map<string, number> {
-  const n = run.ids.length, dead = new Map<string, number>(), others = new Map<string, number>()
-  const add = ({ iso3, year, count }: { iso3: string; year: number; count: number }): void => { others.set(`${iso3}${year}`, (others.get(`${iso3}${year}`) ?? 0) + count) }
-  // The dead of a disaster without a place, such as a great eruption, fall in every country too.
-  const everywhere = new Set(run.events.filter((event) => (worldwide.has(event.type) && deadOf({ event: event, run: run }) > 0) || (event.type === 'hazard' && event.places.length === 0 && (event.size ?? 0) >= 1e5)).map((event) => event.year))
-  for (const event of run.events) {
-    if (event.type === 'hazard' && event.places.length > 0) add({ iso3: event.places[0], year: event.year, count: event.size ?? 0 })
-    if (event.type === 'famine') { const famine = hungerOf({ century: run, event: event }); for (let year = famine.from; year <= famine.to; year++) add({ iso3: event.places[0], year: year, count: famine.yearly }) }
-  }
-  for (let year = Math.max(from, run.from + 1), last = (run.stopped ?? run.to + 1) - 1; year <= last; year++) {
-    if (everywhere.has(year)) continue
-    run.ids.forEach((iso3, i) => {
-      const row = (year - run.from) * n + i
-      if (run.series.civil[row] === 0 || run.series.interstate[row] === 2) return
-      dead.set(iso3, (dead.get(iso3) ?? 0) + Math.max(0, run.series.killed[row] - (others.get(`${iso3}${year}`) ?? 0)))
-    })
-  }
+  const n = run.ids.length, dead = new Map<string, number>()
+  for (let year = Math.max(from, run.from + 1), last = (run.stopped ?? run.to + 1) - 1; year <= last; year++) run.ids.forEach((iso3, i) => {
+    const row = (year - run.from) * n + i
+    if (run.series.civil[row] > 0) dead.set(iso3, (dead.get(iso3) ?? 0) + run.series.fallen[row])
+  })
   return dead
 }
 

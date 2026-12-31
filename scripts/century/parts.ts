@@ -1,7 +1,9 @@
 import { writeFileSync } from 'node:fs'
+import { today } from '../../src/model/century/clock.ts'
 import { century } from '../../src/model/century/engine.ts'
 import { gradeOf, grades } from '../../src/model/century/grades.ts'
 import type { PartsFile } from '../../src/model/century/parts-file.ts'
+import { asked as many } from '../../src/model/century/now.ts'
 import { leastPart, partsOfScore, scoreOf } from '../../src/model/century/score.ts'
 import type { Century, Setup } from '../../src/model/century/setup.ts'
 import type { Counter, Look } from './counter.ts'
@@ -44,11 +46,17 @@ export const parts: Counter<Part> = {
   },
   write: ({ parts: all, futures, folder, setup }) => {
     const asked = askedIn({ setup: setup })
-    // The first year as it stands before anything is played.
-    const start = century({ setup: setup, seed: 1, to: 2025 }), looks: Look[] = []
-    century({ setup: setup, seed: 1, to: 2026, watch: ({ countries, when, year }) => { if (year === 2026 && when === 'before moves' && looks.length === 0) looks.push(...countries.map(({ at, safe, fear }) => ({ at: at, safe: safe, fear: fear }))) } })
-    const now = scoresOf({ run: start, looks: looks, asked: asked }), s = start.series, short = (value: number): number => Number(value.toFixed(3))
-    const places = Object.fromEntries(start.ids.map((iso3, at) => [iso3, { score: short(now.used[at]), once: short(now.once[at]), war: short(1 - Math.sqrt(looks.find((look) => look.at === at)!.fear)), parts: partsOfScore.map((part) => (part === 'safety' && !asked.has(iso3) ? null : short(part === 'safety' ? Math.min(1, looks.find((look) => look.at === at)!.safe) : s[part][at]))) }]))
+    // Today is the end of 2026, in the middle of the futures.
+    const starts = Array.from({ length: many }, (_, k) => {
+      let looks: Look[] = []
+      const run = century({ setup: setup, seed: 1 + k, to: today, watch: ({ countries, when, year }) => { if (year === today && when === 'end') looks = countries.map(({ at, safe, fear }) => ({ at: at, safe: safe, fear: fear })) } })
+      return { series: run.series, row: (today - run.from) * run.ids.length, looks: new Map(looks.map((look) => [look.at, look])), now: scoresOf({ run: run, looks: looks, asked: asked }) }
+    })
+    const middle = (read: (start: (typeof starts)[number]) => number): number => Number(starts.map(read).sort((a, b) => a - b)[many >> 1].toFixed(3))
+    const places = Object.fromEntries(setup.start.countries.map(({ iso3 }, at) => [iso3, {
+      score: middle(({ now }) => now.used[at]), once: middle(({ now }) => now.once[at]), war: middle(({ looks }) => 1 - Math.sqrt(looks.get(at)!.fear)),
+      parts: partsOfScore.map((part) => (part !== 'safety' ? middle(({ series, row }) => series[part][row + at]) : asked.has(iso3) ? middle(({ looks }) => Math.min(1, looks.get(at)!.safe)) : null)),
+    }]))
     const counted = (rule: 'used' | 'once'): number[] => grades.map((_, grade) => all.reduce((sum, part) => sum + part[rule][grade], 0))
     const file: PartsFile = { futures: futures, ended: all.reduce((sum, part) => sum + part.ended, 0), used: counted('used'), once: counted('once'), places: places }
     writeFileSync(`${folder}/parts.json`, `${JSON.stringify(file)}\n`)

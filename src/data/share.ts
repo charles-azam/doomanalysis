@@ -9,7 +9,7 @@ export const pictures = {
   site: { path: '/share/site.png', alt: 'A hundred squares for 10,000 simulated futures, coloured by how the average person lives in 2100: good or great, fair, hard or harsh, or the end.' },
   century: {
     path: '/share/century.png',
-    alt: 'Two globes coloured by the life score of each country, from great to harsh: in 2025, and in 2100 in the middle of all simulated futures.',
+    alt: 'Two globes coloured by the life score of each country, from great to harsh: at the end of 2026, and in 2100 in the middle of all simulated futures.',
   },
   world: {
     path: '/share/world.png',

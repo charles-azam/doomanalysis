@@ -47,7 +47,7 @@ export function longWarsOf({ run, tolls }: { run: Century; tolls: Toll[] }): Lon
     for (let year = run.from + 1, from = 0; year <= last + 1; year++) {
       const fights = year <= last && run.series.civil[(year - run.from) * n + i] === 2
       if (fights && from === 0) from = year
-      if (!fights && from > 0) { wars.push({ from: from, to: year - 1, places: [iso3], dead: lostIn({ places: [iso3], from: from, to: year - 1 }) }); from = 0 }
+      if (!fights && from > 0) { wars.push({ from: from, to: year - 1, places: [iso3], dead: Array.from({ length: year - from }, (_, k) => from + k).reduce((sum, when) => sum + (marked.has(when) ? 0 : run.series.fallen[(when - run.from) * n + i]), 0) }); from = 0 }
     }
     return wars
   })

@@ -240,15 +240,26 @@ def gaps(*, now: pd.DataFrame, rows: pd.DataFrame, regions: dict[str, str], safe
     return said
 
 
-def outlook(*, raw: Path, people: pd.DataFrame) -> pd.DataFrame:
+def outlook(*, raw: Path, people: pd.DataFrame, known: dict[str, float]) -> pd.DataFrame:
     """Growth of output per person a year from 2026 to 2031: the International Monetary Fund's forecast of output, less the United Nations' growth of people.
 
-    `outlook` is the average, which holds a year of closed ports with the years that make up for it. `pace` is the middle year: a new oil field or a way back is no pace that goes on after 2031."""
+    `outlook` is the average, which holds a year of closed ports with the years that make up for it. `pace` is the middle year: a new oil field or a way back is no pace that goes on after 2031.
+    `first` is 2026 alone, the year that was ending when the start was written. Where the Fund has nothing, `known` may have its output (known-2026.json)."""
     values = json.loads((raw / "imf-NGDP_RPCH" / "i.json").read_text())["values"]["NGDP_RPCH"]
     ahead = range(2026, 2032)
     growth = np.log(1 + pd.DataFrame(data={iso3: [float(years[str(year)]) for year in ahead] for iso3, years in values.items() if all(str(year) in years for year in ahead)}) / 100)
     more = np.log(people[2031] / people[2025]) / 6
-    return pd.DataFrame(data={"outlook": growth.mean() - more, "pace": growth.median() - more})
+    ending = pd.Series(data={**known, **{iso3: float(years["2026"]) for iso3, years in values.items() if "2026" in years}})
+    return pd.DataFrame(data={"outlook": growth.mean() - more, "pace": growth.median() - more, "first": np.log(1 + ending / 100) - more})
+
+
+def recent(*, rows: pd.DataFrame) -> dict[str, object]:
+    """The years just before a start, as the last rows of a country know them: its growth in each of the last three, and the last new conflict among them."""
+    changes, civil = rows["change"].tail(n=3), rows["civil"]
+    usual = changes.mean()
+    entry: dict[str, object] = {"lately": [clean(value=value if np.isfinite(value) else usual) for value in changes]} if np.isfinite(usual) else {}
+    began = [int(year) for year in civil.index[-3:] if civil[year] > 0 and civil[year - 1] == 0]
+    return entry | ({"began": began[-1]} if began else {})
 
 
 def main() -> None:
@@ -276,7 +287,7 @@ def main() -> None:
         then = moves[(moves["Variant"] == "Medium") & moves["ISO3_code"].isin(kept) & (moves["Time"] == 2100)].sort_values(by="ISO3_code")
         medium = {str(row["ISO3_code"]): [round(float(row["TPopulation1July"]) / 1e3, 2), round(float(row["TFR"]), 2), round(float(row["LEx"]), 1)] for _, row in then.iterrows()}
         (out / "united-nations.json").write_text(data=json.dumps(obj=medium, separators=(",", ":")) + "\n")
-    ahead = outlook(raw=raw, people=moves[(moves["Variant"] == "Medium") & moves["ISO3_code"].isin(kept)].pivot_table(index="ISO3_code", columns="Time", values="TPopulation1July"))
+    ahead = outlook(raw=raw, people=moves[(moves["Variant"] == "Medium") & moves["ISO3_code"].isin(kept)].pivot_table(index="ISO3_code", columns="Time", values="TPopulation1July"), known={iso3: float(entry["output"]) for iso3, entry in json.loads((out / "known-2026.json").read_text())["growth"].items()})
     moves = moves[(moves["Variant"] == "Medium") & moves["ISO3_code"].isin(kept)].pivot_table(index="ISO3_code", columns="Time", values="CNMR")
     to70: pd.Series = pd.Series(dtype=float)
     if not options.starts or STARTS[-1] in options.starts:
@@ -311,6 +322,7 @@ def main() -> None:
             }
             for name in ("gdp", "libdem", "quiet", "past", "coupLately", "shut", "noEpr", "change", "fertility", "child", "infant", "life", "groups"):
                 entry[name] = clean(value=row[name])
+            entry |= recent(rows=rows.loc[iso3])
             if iso3 in shocked:
                 calm = rows.loc[(iso3, shocked[iso3])]
                 # Children may have fared better all the same: then their own figure stands.
@@ -336,7 +348,7 @@ def main() -> None:
             if BORN.get(iso3, 0) > start:
                 entry["since"] = BORN[iso3]
             if start == STARTS[-1]:
-                entry["outlook"], entry["pace"] = (clean(value=ahead[name].get(key=iso3, default=float("nan"))) for name in ("outlook", "pace"))
+                entry["outlook"], entry["pace"], entry["first"] = (clean(value=ahead[name].get(key=iso3, default=float("nan"))) for name in ("outlook", "pace", "first"))
                 # The life table of a disaster year says nothing of the years after it.
                 entry["to70"] = None if iso3 in shocked else clean(value=to70.get(key=iso3, default=float("nan")))
                 entry["feelSafe"] = clean(value=safe.get(key=iso3, default=float("nan")))

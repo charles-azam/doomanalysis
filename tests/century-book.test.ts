@@ -77,7 +77,9 @@ test('when an event is taken out, nothing in the history still speaks of it', ()
       // The changed book holds to every rule of an unchanged one: its years, its counts, its titles and what its office remembers are those of the changed century.
       assert.deepEqual(faultsOf({ book: next, record: now }), [], `future ${seed} without ${cut.key}`)
       assert.equal(next.opening, book.opening, 'the first page gives nothing away, so it stands')
-      if (!now.events.some((event) => event.year === cut.year && event.type === cut.type)) for (const chapter of next.chapters) chapter.paragraphs.forEach((text, k) => assert.ok(!chapter.set![k].id.startsWith('office:') || !new RegExp(`(after|since) ${cut.year}`, 'i').test(text), `future ${seed} without ${cut.key}: ${text}`))
+      // The home of the office can lose its freedom in that same year: then its words are of that.
+      const shut = now.events.some((event) => event.year === cut.year && event.type === 'democracy-falls')
+      if (!now.events.some((event) => event.year === cut.year && event.type === cut.type)) for (const chapter of next.chapters) chapter.paragraphs.forEach((text, k) => assert.ok(!chapter.set![k].id.startsWith('office:') || (shut && chapter.set![k].id.endsWith(':shut')) || !new RegExp(`(after|since) ${cut.year}`, 'i').test(text), `future ${seed} without ${cut.key}: ${text}`))
       read++
     }
   }

@@ -2,8 +2,9 @@ import { useMemo, useState, type MouseEvent, type PointerEvent } from 'react'
 import type { Spot } from './BookGlobe.tsx'
 import { countryPath } from '../../model/country-path.ts'
 import { chiefOf, killedSaid, lanes, nameOn, type Entry } from '../../model/century/chronicle.ts'
+import { opening, today } from '../../model/century/clock.ts'
 
-const first = 2025, last = 2100, high = 64, head = 20
+const first = today, last = 2100, high = 64, head = 20
 const across = (year: number): number => 1 + (98 * (year - first)) / (last - first)
 /** The radius for so many dead. It grows far slower than their number, so that a famine still shows beside a nuclear war: the legend gives three of them. */
 const radius = (dead: number): number => (dead < 1000 ? 4 : 3.2 + 2.6 * (dead / 1e6) ** 0.27)
@@ -42,7 +43,7 @@ function namesOf({ marks, chief }: { marks: Mark[]; chief?: Mark }): Name[] {
   })
 }
 
-/** Everything that matters in one future, on nine lanes from 2025 to 2100: a mark for each event, what led to it and what it led to, and its events in words, a decade at a time. */
+/** Everything that matters in one future, on nine lanes from today to 2100: a mark for each event, what led to it and what it led to, and its events in words, a decade at a time. */
 export function Chronicle({ seed, entries, stops, year, shown, chosen, place, spots, onChoose, onYear }: {
   seed: number; entries: Entry[]; /** The year in which the record breaks off. */ stops: number | null; /** The year on the globe. */ year: number
   /** The entry on the globe, chosen by the reader or by the film. */ shown: Entry | null; chosen: boolean; /** The country chosen on the globe: its events stand out. */ place: string | null; spots: Record<string, Spot>
@@ -65,7 +66,7 @@ export function Chronicle({ seed, entries, stops, year, shown, chosen, place, sp
   const decades = [...new Set(entries.map((entry) => Math.floor(entry.year / 10) * 10))], decade = Math.min(Math.floor((shown?.year ?? year) / 10) * 10, decades.at(-1) ?? 2020)
   const line = (entry: Entry) => <button type="button" className={entry.n === shown?.n ? 'on' : undefined} onClick={() => onChoose(entry)}><span>{entry.year}</span><b>{entry.says}</b>{entry.dead >= 1000 && <small>{killedSaid({ entry: entry })}</small>}</button>
   const rows = (some: Entry[]) => <ul>{some.map((entry) => <li key={entry.n}>{line(entry)}</li>)}</ul>
-  const spanOf = (from: number): string => (from === 2020 ? '2026–2029' : from === 2100 ? '2100' : `${from}–${from + 9}`)
+  const spanOf = (from: number): string => (from === 2020 ? `${opening}–2029` : from === 2100 ? '2100' : `${from}–${from + 9}`)
   return (
     <section className="chronicle">
       <h2>What happens in future {seed.toLocaleString('en-US')}</h2>
@@ -74,7 +75,7 @@ export function Chronicle({ seed, entries, stops, year, shown, chosen, place, sp
       <div className="board">
       <ul className="lane-names" aria-hidden="true">{lanes.map(({ id, name }) => <li key={id} style={{ height: high }}>{name}</li>)}</ul>
       <div className="lanes" onClick={(event) => { const at = nearest(event); if (at.mark) onChoose(at.mark.entry); else onYear(at.year) }} onPointerMove={(event: PointerEvent<HTMLDivElement>) => { if (event.pointerType === 'mouse') setOver(nearest(event).mark) }} onPointerLeave={() => setOver(null)}>
-        <svg width="100%" height={tall} role="img" aria-label={`${entries.length} events of future ${seed} by year, from 2025 to 2100. The list under the chart gives them in words.`}>
+        <svg width="100%" height={tall} role="img" aria-label={`${entries.length} events of future ${seed} by year, from ${opening} to 2100. The list under the chart gives them in words.`}>
           {lanes.map(({ id }, at) => <line key={id} x1="0" x2="100%" y1={(at + 1) * high} y2={(at + 1) * high} className="rule" />)}
           {[2030, 2040, 2050, 2060, 2070, 2080, 2090, 2100].map((mark) => <text key={mark} x={`${across(mark)}%`} y={tall - 4} className={mark === 2100 ? 'end' : 'middle'}>{mark}</text>)}
           <line x1={`${across(year)}%`} x2={`${across(year)}%`} y1="0" y2={tall - 20} className="now" />

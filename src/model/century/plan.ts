@@ -90,12 +90,8 @@ export function planOf({ century, words, kept = new Set(), office = true, tellin
   const hushed = (year: number): boolean => graves.some((grave) => year >= grave.event.year && year - grave.event.year <= hush[grave.tier])
   /** The first years after a twentieth of humanity died, in which nothing small is told. */
   const stunned = (year: number): boolean => graves.some((grave) => (grave.tier === 'end' || grave.tier === 'billion' || grave.dead >= twentieth * century.world[Math.max(0, grave.event.year - 1 - century.from)].pop) && year >= grave.event.year && year - grave.event.year <= 3)
-  /** Those killed by a war inside a country. In the years in which it also fought another state, whose dead are told with that war, it is given what it took in its other years. */
-  const fallen = ({ iso3, from, to }: { iso3: string; from: number; to: number }): number => {
-    const at = century.ids.indexOf(iso3), years = Array.from({ length: Math.max(0, to - from + 1) }, (_, k) => from + k), own = years.filter((year) => century.series.interstate[(year - century.from) * century.ids.length + at] !== 2)
-    const runs = own.reduce<[number, number][]>((found, year) => { const last = found.at(-1); if (last && last[1] === year - 1) last[1] = year; else found.push([year, year]); return found }, [])
-    return own.length === 0 ? 0 : (runs.reduce((sum, [first, last]) => sum + deadIn({ century: century, place: iso3, from: first, to: last }), 0) / own.length) * years.length
-  }
+  /** Those killed by a war inside a country. */
+  const fallen = ({ iso3, from, to }: { iso3: string; from: number; to: number }): number => deadIn({ century: century, place: iso3, from: from, to: to })
   const tolls = new Map<Arc, number>()
   const toll = (arc: Arc): number => {
     const known = tolls.get(arc)

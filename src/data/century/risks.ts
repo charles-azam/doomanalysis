@@ -9,15 +9,15 @@ import type { LevelsFile } from '../../model/century/levels.ts'
 /** What could happen to one country by 2100, and what divides it today, in the words of its page. Read only while the site is built. */
 export type Risk = { name: string; gloss?: string; share: number; /** The lowest and the highest under the three assumptions. */ low: number; high: number; /** What strikes the whole world is the same for every country. */ all?: boolean }
 const said: Record<Danger, { name: string; gloss?: string }> = {
-  worse: { name: 'Its life score is lower in 2100 than today' },
-  poorer: { name: 'Its people are poorer in 2100 than today' },
+  worse: { name: 'Its life score is lower in 2100 than today, or the world has ended' },
+  poorer: { name: 'Its people are poorer in 2100 than today, or the world has ended' },
   fighting: { name: 'Fighting inside the country', gloss: '25 or more killed in battle in a year' },
   civil: { name: 'A civil war', gloss: '1,000 or more killed in battle in a year' },
   coup: { name: 'A coup' },
   bomb: { name: 'A nuclear weapon is used in one of its wars' },
   famine: { name: 'A famine' },
   war: { name: 'A war with another state', gloss: '1,000 or more killed in battle in a year' },
-  toll: { name: 'One in a hundred of its people killed in a year', gloss: 'by war, disease, disaster or hunger' },
+  toll: { name: 'One in a hundred of its people killed in a year', gloss: 'by war, disease, disaster, hunger or an AI that escapes' },
   takeover: { name: 'A small group seizes power with the help of AI' },
 }
 /** What the score is, for it can rise while incomes fall, and what takes it down where it falls: the part of its score that falls furthest, where one falls by more than a point of a hundred. */

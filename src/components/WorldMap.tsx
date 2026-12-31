@@ -143,7 +143,7 @@ export function WorldMap({ places, first, futures }: { places: MapPlace[]; first
           </select>
         </label>
         <p className="grey">
-          {failed ? <button type="button" className="link" onClick={() => open({ code: wanted })}>These figures did not load. Try again</button> : <>{measure.says} · {measure.ahead ? <><a href="/method/details/#data">on record to {sheet.until}</a>, then the middle of {futures.toLocaleString('en-US')} futures</> : <a href={sourceFor({ code: code })}>{code === 'WHR' ? 'World Happiness Report' : 'World Bank'}</a>}</>}
+          {failed ? <button type="button" className="link" onClick={() => open({ code: wanted })}>These figures did not load. Try again</button> : <>{measure.says} · {measure.ahead ? <><a href="/method/details/#data">on record to {sheet.until - 1}</a>, estimated for {sheet.until}, then the middle of {futures.toLocaleString('en-US')} futures</> : <a href={sourceFor({ code: code })}>{code === 'WHR' ? 'World Happiness Report' : 'World Bank'}</a>}</>}
         </p>
       </div>
       <div className="field" aria-busy={wanted !== code}>

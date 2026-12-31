@@ -1,11 +1,14 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
+import { Worker } from 'node:worker_threads'
 import { drawsOf, inverseNormal } from '../../src/model/century/draws.ts'
 import { bears, broughtBy, century as played, flashpoints, outside, unfought, type Options } from '../../src/model/century/engine.ts'
 import { loadSetup, untuned } from '../../src/model/century/load.ts'
 import { lastMeasured, valueOf, type History } from '../../src/model/century/replay.ts'
 import type { Century, Outlook, Tuned } from '../../src/model/century/setup.ts'
 import { afterwards } from './panels.ts'
+import { share } from './pool.ts'
+import type { Brief, Errand } from './tune-run.ts'
 
 /**
  * Learns from starting earlier and stopping at each start. The set for 2000 comes from runs started in 1980 and 1990 and scored up to 2000
@@ -23,17 +26,24 @@ import { afterwards } from './panels.ts'
  * Coups: the level of the first ten years is set halfway between the fitted rule and the ten years before the start. On starts in 1980, 1990, 2000, 2005 and 2010 the rule alone and the last ten years alone both missed by more.
  * The yearly luck that all economies share is set so that the world's income jumps from year to year as much as in the 40 years before the start.
  * Each country's own yearly luck is set so that the median country's income jumps as much within 20 years as it did in the 40 years before the start.
- * node --experimental-strip-types scripts/century/tune.ts [--starts 1990,2000] [--runs 60]: all seven starts in the past and 2025. With --starts, the other sets of the file stay as they are. With --growth, only that last level is set again.
+ * node --experimental-strip-types scripts/century/tune.ts [--starts 1990,2000] [--runs 60]: all seven starts in the past and 2025. With --starts, the other sets of the file stay as they are. The level of growth stays as it is in the file too: it was set before crises left scars, warming cost what it does and the slow dangers came, which no source counts, and setting it again would hand all of that back. --growth sets it again, and nothing else.
+ * --last sets again what comes after the other levels of 2025: growth to 2031, the war over Taiwan and nuclear use. --workers 6 shares out the runs of these last steps.
  */
 /** Every level is set on the futures in which the year of AI is drawn: what AGI adds comes on top and is not tuned away. */
 const century = (asked: Options): Century => played({ ...asked, work: 'drawn' })
-const { values: options } = parseArgs({ options: { starts: { type: 'string' }, runs: { type: 'string', default: '60' }, growth: { type: 'boolean', default: false } } })
+const { values: options } = parseArgs({ options: { starts: { type: 'string' }, runs: { type: 'string', default: '60' }, growth: { type: 'boolean', default: false }, last: { type: 'boolean', default: false }, workers: { type: 'string', default: '6' } } })
 const file = 'src/data/century/tuned.json'
 const history = JSON.parse(readFileSync('src/data/century/history.json', 'utf8')) as History
 const at = (iso3: string, name: string, year: number): number | null => valueOf({ history: history, iso3: iso3, name: name, year: year })
-const runs = Number(options.runs)
+const runs = Number(options.runs), began = Date.now(), pool: Worker[] = []
+/** Runs from 2025 shared out among several workers, in the order they are asked for. */
+function briefs({ errands }: { errands: Errand[] }): Promise<(Brief | null)[]> {
+  while (pool.length < Number(options.workers)) pool.push(new Worker(new URL('./tune-run.ts', import.meta.url)))
+  return share<Errand, Brief | null>({ pool: pool, tasks: errands, name: 'runs', began: began })
+}
 const middle = (values: number[]): number => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)]
-const tuned: Record<string, Tuned> = (options.starts || options.growth) && existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Record<string, Tuned>) : {}
+const stored = JSON.parse(readFileSync(file, 'utf8')) as Record<string, Tuned>
+const tuned: Record<string, Tuned> = options.starts || options.growth || options.last ? stored : {}
 const spreadOf = (values: number[]): number => { const mean = values.reduce((sum, value) => sum + value, 0) / values.length; return Math.sqrt(values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (values.length - 1)) }
 /** The growth of the world's income per person in each year of the record. */
 function worldGrowth({ first, last }: { first: number; last: number }): number[] {
@@ -90,14 +100,14 @@ function apartOf({ set, start }: { set: Tuned; start: number }): { growth: numbe
 }
 /**
  * What is added to a country's growth to 2031 so that the middle country grows by what forecasts of the Fund were worth. The wars, epidemics and broken trade of those years are in the record of the forecasts,
- * and the engine draws its own.
+ * and the engine draws its own. The slow dangers are off, as for the level of growth.
  */
 function earlyOf({ set }: { set: Tuned }): number {
   const setup = loadSetup({ from: 2025 }), { fund, start } = setup, { ids, series } = century({ setup: setup, seed: 0, to: 2026, quiet: true })
   const giants = new Set(ids.map((iso3, i) => ({ iso3: iso3, output: series.pop[i] * series.gdp[i] })).sort((a, b) => b.output - a.output).slice(0, fund.largest.count).map(({ iso3 }) => iso3))
   let early = 0
   for (let round = 0; round < 3; round++) {
-    const all = Array.from({ length: 4 * runs }, (_, seed) => century({ setup: { ...setup, tuned: { ...set, early: early } }, seed: 3000 + seed, to: 2031, quiet: true })).filter(calm)
+    const all = Array.from({ length: 4 * runs }, (_, seed) => century({ setup: { ...setup, tuned: { ...set, early: early } }, seed: 3000 + seed, to: 2031, quiet: true, spared: true })).filter(calm)
     const missed = middle(start.countries.flatMap((c, i) => { const { base, slope } = giants.has(c.iso3) ? fund.largest : fund; return c.outlook == null || c.interstate === 2 ? [] : [middle(all.map((run) => Math.log(run.series.gdp[6 * run.ids.length + i] / run.series.gdp[i]) / 6)) - (base / 100 + slope * c.outlook)] }))
     console.log(2025, 'growth to 2031 less what the forecasts were worth, middle country, points a year', (100 * missed).toFixed(3), 'with', (100 * early).toFixed(3), `added (${all.length} futures)`)
     early -= missed
@@ -152,13 +162,13 @@ type Source = { id: string; aim: [number, number]; weight: number }
 const sources = (JSON.parse(readFileSync('src/data/century/projections.json', 'utf8')) as (Partial<Source> & { id: string })[]).flatMap(({ id, aim, weight }): Source[] => (aim && weight ? [{ id: id, aim: aim, weight: weight }] : []))
 /**
  * The level of growth from 2025 on. Each century takes one published source, and what is added to the growth of every country is set so that the middle of its futures where AI does not explode keeps to that source:
- * its pace to 2050, and its pace from 2050 to 2100. None of the sources foresees AI that explodes, so what that adds comes on top. To 2031 the Fund's forecasts set the pace; what is added comes in evenly over ten years.
+ * its pace to 2050, and its pace from 2050 to 2100. None of the sources foresees AI that explodes, so what that adds comes on top. They leave out what the five slow dangers take, so these are off here. To 2031 the Fund's forecasts set the pace; what is added comes in evenly over ten years.
  * The first level holds to 2040 and becomes the second by 2070. Every source has futures of its own, and they are read together: how far the sources lie apart in the runs, and by how much all of them miss.
  * What the long-run draw adds is known, so its part is taken out of every future and put back as a whole bell curve: few futures then place the middle closely.
  */
-function growthLevel({ set }: { set: Tuned }): Outlook[] {
+async function growthLevel({ set }: { set: Tuned }): Promise<Outlook[]> {
   const average = (values: number[]): number => values.reduce((sum, value) => sum + value, 0) / values.length
-  const setup = loadSetup({ from: 2025 }), parts = [{ from: 2025, to: 2050 }, { from: 2050, to: 2100 }], bell = Array.from({ length: 99 }, (_, k) => inverseNormal((k + 1) / 100))
+  const parts = [{ from: 2025, to: 2050 }, { from: 2050, to: 2100 }], bell = Array.from({ length: 99 }, (_, k) => inverseNormal((k + 1) / 100))
   /** How far each level moves the growth of each part, by the years in which it holds. */
   const [[a, b], [c, d]] = parts.map(({ from, to }) => {
     const under = (growth: number, later: number): number => average(Array.from({ length: to - from }, (_, k) => broughtBy({ outlook: { id: '', weight: 1, growth: growth, later: later }, year: from + 1 + k })))
@@ -166,14 +176,11 @@ function growthLevel({ set }: { set: Tuned }): Outlook[] {
   })
   let levels: Outlook[] = sources.map(({ id, weight }) => ({ id: id, weight: weight, growth: 0, later: 0, ...set.outlooks?.find((entry) => entry.id === id) }))
   for (let round = 0; round < 3; round++) {
-    const all = levels.flatMap((level, k) => Array.from({ length: 2 * runs }, (_, at) => 40_000 + 1000 * k + at).flatMap((seed) => {
-      const own = { ...setup, tuned: { ...set, outlooks: [level] } }
-      if (century({ setup: own, seed: seed, to: 2026, quiet: true }).path === 'explosive') return []
-      const run = century({ setup: own, seed: seed, to: 2100, quiet: true })
-      return run.stopped === null ? [{ k: k, luck: drawsOf({ seed: seed }).normal('long-run growth', 0, 0), run: run }] : []
-    }))
+    const asked = levels.flatMap((level, k) => Array.from({ length: 2 * runs }, (_, at) => ({ k: k, seed: 40_000 + 1000 * k + at, level: level })))
+    const ran = await briefs({ errands: asked.map(({ level, seed }) => ({ tuned: { ...set, outlooks: [level] }, seed: seed, to: 2100, calm: true, spared: true })) })
+    const all = asked.flatMap(({ k, seed }, at) => { const run = ran[at]; return run === null || run.stopped !== null ? [] : [{ k: k, luck: drawsOf({ seed: seed }).normal('long-run growth', 0, 0), income: run.income }] })
     const missed = parts.map(({ from, to }, part) => {
-      const rows = all.map(({ k, luck, run }) => { const income = (year: number): number => run.world[year - 2025].gdp / run.world[year - 2025].pop; return { luck: luck, aim: sources[k].aim[part], growth: (100 * Math.log(income(to) / income(from))) / (to - from) } })
+      const rows = all.map(({ k, luck, income }) => ({ luck: luck, aim: sources[k].aim[part], growth: (100 * Math.log(income[to] / income[from])) / (to - from) }))
       const [luck, aim, growth] = [average(rows.map((row) => row.luck)), average(rows.map((row) => row.aim)), average(rows.map((row) => row.growth))]
       const slope = average(rows.map((row) => (row.luck - luck) * (row.growth - growth))) / average(rows.map((row) => (row.luck - luck) ** 2))
       // How far apart the sources stand in the runs, for each point between them in print.
@@ -207,11 +214,14 @@ function nearOf({ set }: { set: Tuned }): number {
   return Number(high.toFixed(4))
 }
 if (options.growth) {
-  tuned[2025].outlooks = growthLevel({ set: tuned[2025] })
+  tuned[2025].outlooks = await growthLevel({ set: tuned[2025] })
   writeFileSync(file, `${JSON.stringify(tuned)}\n`)
   process.exit()
 }
-for (const until of (options.starts ?? '1980,1985,1990,1995,2000,2005,2010,2025').split(',').map(Number)) {
+if (options.last) {
+  tuned[2025] = { ...tuned[2025], outlooks: stored[2025].outlooks }
+  tuned[2025].early = earlyOf({ set: tuned[2025] })
+} else for (const until of (options.starts ?? '1980,1985,1990,1995,2000,2005,2010,2025').split(',').map(Number)) {
   const earlier = [1980, 1990, 2000].filter((year) => year <= until - 10).slice(-2)
   if (earlier.length === 0) { tuned[until] = level({ set: untuned, start: until }); console.log(until, JSON.stringify(tuned[until])); continue }
   const found = earlier.map((from): Tuned => {
@@ -295,8 +305,7 @@ for (const until of (options.starts ?? '1980,1985,1990,1995,2000,2005,2010,2025'
   const set = level({ set: learned, start: until })
   if (until === 2025) {
     // What is given back to 2031 hardly moves the growth of a century, and the lean over a century moves nothing before 2031: the forecast sets those years.
-    const early = { ...set, early: earlyOf({ set: set }) }
-    tuned[until] = { ...early, outlooks: growthLevel({ set: early }) }
+    tuned[until] = { ...set, early: earlyOf({ set: set }), outlooks: stored[2025].outlooks }
   } else tuned[until] = set
   // What each of the two starts asks for in the world's common waves, before the average and the bounds of 1 and 2.5.
   tuned[until].asks = Object.fromEntries((['democracyWorld', 'childWorld', 'birthsWorld', 'lifeWorld', 'carbonWorld'] as const).map((name) => [name, found.map((set) => round(set.widen[name]))])) as Tuned['asks']
@@ -304,29 +313,30 @@ for (const until of (options.starts ?? '1980,1985,1990,1995,2000,2005,2010,2025'
   console.log(until, JSON.stringify(tuned[until]))
 }
 // The readings of a war over Taiwan hold for 2027 to 2050 as a whole: what the era and the regime of China do to the chance is set to average one.
-if (tuned[2025]) {
-  const setup = { ...loadSetup({ from: 2025 }), tuned: tuned[2025] }
-  const weights = Array.from({ length: 2 * runs }, (_, seed) => century({ setup: setup, seed: 8000 + seed, to: 2050, quiet: true }).straitWeight)
+/** Starts in the past change nothing in the two last steps. */
+const present = options.last || (options.starts ?? '2025').split(',').includes('2025')
+if (present) {
+  const weights = (await briefs({ errands: Array.from({ length: 2 * runs }, (_, seed) => ({ tuned: tuned[2025], seed: 8000 + seed, to: 2050 })) })).map((run) => run!.strait)
   tuned[2025].strait = Number((weights.length / weights.reduce((sum, value) => sum + value, 0)).toFixed(4))
   console.log('strait', tuned[2025].strait)
 }
 // Over all futures the chance of a nuclear use in a year is the one the voices give, on average from 2027 to 2050, and after 2050 as much less as the panels say.
 // The war in Ukraine gives its part while it lasts. The others carry the rest: up to 2050 each quarrel keeps its share of it by a scale of its own, and after that one level moves them all.
-if (tuned[2025]) {
-  const plain = loadSetup({ from: 2025 }), set = tuned[2025], quarrels = Object.keys(flashpoints), aim: [number, number] = [1, Number(afterwards.toFixed(4))]
+if (present) {
+  const set = tuned[2025], quarrels = Object.keys(flashpoints), aim: [number, number] = [1, Number(afterwards.toFixed(4))]
   let nuclear: Record<string, number> = { ...Object.fromEntries(quarrels.map((quarrel) => [quarrel, 1])), ...set.nuclear }, soon = 1, late = 1
-  const drawn = ({ count, first, until }: { count: number; first: number; until: number }): Century[] => Array.from({ length: count * runs }, (_, seed) => century({ setup: { ...plain, tuned: { ...set, nuclear: nuclear, bearing: [soon, late] } }, seed: first + seed, to: until, quiet: true }))
+  const drawn = async ({ count, first, until }: { count: number; first: number; until: number }): Promise<Brief[]> => (await briefs({ errands: Array.from({ length: count * runs }, (_, seed) => ({ tuned: { ...set, nuclear: nuclear, bearing: [soon, late] }, seed: first + seed, to: until })) })).map((run) => run!)
   /** What some quarrels hold of a year, on average over a part of the century and over the futures that reach it, with a weight for each year. */
-  const held = ({ all, names, from, to, weight = () => 1 }: { all: Century[]; names: string[]; from: number; to: number; weight?: (year: number) => number }): number =>
+  const held = ({ all, names, from, to, weight = () => 1 }: { all: Brief[]; names: string[]; from: number; to: number; weight?: (year: number) => number }): number =>
     Array.from({ length: to - from + 1 }, (_, k) => from + k).reduce((sum, year) => {
       const alive = all.filter((run) => run.stopped === null || run.stopped > year)
-      return sum + (weight(year) * alive.reduce((total, run) => total + names.reduce((part, name) => part + run.nuclearShares[name][year - 2025], 0), 0)) / alive.length
+      return sum + (weight(year) * alive.reduce((total, run) => total + names.reduce((part, name) => part + run.shares[name][year - 2025], 0), 0)) / alive.length
     }, 0) / (to - from + 1)
   /** How far the first level has come in by a year, and how far the second has taken its place. */
   const risen = (year: number): number => Math.min(1, (year - bears[0]) / (bears[1] - bears[0])), over = (year: number): number => Math.min(1, Math.max(0, (year - bears[2]) / (bears[3] - bears[2])))
   const came = Array.from({ length: 24 }, (_, k) => risen(2027 + k)).reduce((sum, value) => sum + value, 0) / 24
   for (let round = 0; round < 5; round++) {
-    const all = drawn({ count: 2, first: 9000, until: 2050 }), left = aim[0] - held({ all: all, names: ['RUS-UKR'], from: 2027, to: 2050 }), made = quarrels.map((name) => held({ all: all, names: [name], from: 2027, to: 2050 }))
+    const all = await drawn({ count: 2, first: 9000, until: 2050 }), left = aim[0] - held({ all: all, names: ['RUS-UKR'], from: 2027, to: 2050 }), made = quarrels.map((name) => held({ all: all, names: [name], from: 2027, to: 2050 }))
     console.log(2025, 'nuclear use to 2050 by quarrel, made and wanted:', quarrels.map((name, k) => `${name} ${made[k].toFixed(3)} ${(left * flashpoints[name]).toFixed(3)}`).join(', '), '· Ukraine', (aim[0] - left).toFixed(3))
     // Uses with no fight before them follow the level alone, so the scale of a quarrel moves the rest. Tenfold at most in one round: a quarrel that fights in most years gives less than its calm part, and the rest would come out of nothing.
     const level = 1 + (soon - 1) * came
@@ -335,7 +345,7 @@ if (tuned[2025]) {
   }
   late = soon
   for (let round = 0; round < 3; round++) {
-    const all = drawn({ count: round === 2 ? 4 : 2, first: round === 2 ? 12_000 : 9000, until: 2100 }), made = [held({ all: all, names: [...quarrels, 'RUS-UKR'], from: 2027, to: 2050 }), held({ all: all, names: [...quarrels, 'RUS-UKR'], from: 2051, to: 2100 })]
+    const all = await drawn({ count: round === 2 ? 4 : 2, first: round === 2 ? 12_000 : 9000, until: 2100 }), made = [held({ all: all, names: [...quarrels, 'RUS-UKR'], from: 2027, to: 2050 }), held({ all: all, names: [...quarrels, 'RUS-UKR'], from: 2051, to: 2100 })]
     console.log(2025, 'nuclear use against the voices, to 2050: wanted', aim[0], 'made', made[0].toFixed(3), '· after: wanted', aim[1], 'made', made[1].toFixed(3), 'with', soon.toFixed(3), late.toFixed(3))
     // The last runs have seeds of their own and only check.
     if (round === 2) { tuned[2025].used = { aim: aim, made: [Number(made[0].toFixed(4)), Number(made[1].toFixed(4))] }; break }
@@ -346,3 +356,4 @@ if (tuned[2025]) {
   console.log('nuclear', tuned[2025].nuclear, tuned[2025].bearing)
 }
 writeFileSync(file, `${JSON.stringify(tuned)}\n`)
+await Promise.all(pool.map((worker) => worker.terminate()))

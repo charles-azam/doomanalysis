@@ -1,5 +1,6 @@
 ---
 import { lineOf, nationOf } from '../data/century/nations.ts'
+import { today } from '../model/century/clock.ts'
 /** One line from 1960 to today that opens into the range of the futures. The words are HTML over the drawing, so they keep their size on every screen. */
 type Props = { iso3: string; track: 'income' | 'life' | 'people'; /** The large chart of a country's page. */ big?: boolean }
 const { iso3, track, big = false } = Astro.props
@@ -30,14 +31,14 @@ const ends = big || track !== 'income' ? [end[3], end[1]].filter((value) => apar
 const tags = [{ value: end[2], middle: true }, ...ends.map((value) => ({ value: value, middle: false }))]
 const now = past[past.length - 1][1], what = { income: 'Income per person', life: 'Life expectancy', people: 'People, in millions,' }[track]
 const plain = (value: number): string => said({ value: value, axis: false })
-const label = `${what} in ${nationOf({ iso3: iso3 }).name}: ${plain(past[0][1])} in 1960, ${plain(now)} in 2025, and in 2100 ${plain(end[2])} in the middle future, between ${plain(end[1])} and ${plain(end[3])} in eight futures of ten.`
+const label = `${what} in ${nationOf({ iso3: iso3 }).name}: ${plain(past[0][1])} in 1960, ${plain(now)} today, and in 2100 ${plain(end[2])} in the middle future, between ${plain(end[1])} and ${plain(end[3])} in eight futures of ten.`
 /** What the pointer reads: a year, the height of its point out of 1000, and its figure, with the range of eight futures in ten where it is simulated. */
 const marks = [...past.map(([year, value]) => [year, y(value), plain(value)]), ...ahead.slice(1).map(([year, low, value, top]) => [year, y(value), plain(value), `${plain(low)} to ${plain(top)}`])]
 ---
 <div class:list={['country-chart', big && 'big']} role="img" aria-label={label} style={`--high:${high}px`} data-marks={JSON.stringify(marks)}>
   <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
     {ticks.map((tick) => <path class="tick" d={`M0 ${y(tick)}H1000`} />)}
-    <path class="now" d={`M${x(2025)} 0V1000`} />
+    <path class="now" d={`M${x(today)} 0V1000`} />
     <path class="band" d={band} />
     <path class="middle" d={path(ahead.map((row) => [row[0], row[2]] as const))} />
     <path class="past" d={path(past)} />
@@ -45,7 +46,7 @@ const marks = [...past.map(([year, value]) => [year, y(value), plain(value)]), .
   {ticks.map((tick) => <span class="tick" style={`top:${y(tick) / 10}%`}>{said({ value: tick, axis: true })}</span>)}
   {tags.map((tag) => <span class:list={['end', tag.middle && 'middle']} style={`top:${y(tag.value) / 10}%`}>{plain(tag.value)}</span>)}
   <span class="year" style="left:0">1960</span>
-  <span class="year" style={`left:${x(2025) / 10}%;transform:translateX(-50%)`}>{big ? 'today' : '2025'}</span>
+  <span class="year" style={`left:${x(today) / 10}%;transform:translateX(-50%)`}>today</span>
   <span class="year" style="right:0">2100</span>
   <i class="dot" hidden></i>
   <span class="reading" hidden></span>

@@ -35,6 +35,12 @@ export function gravesOf({ century, events }: { century: Century; events: Happen
   }).filter((grave, _, all) => grave.tier !== 'end' || grave.event === all.filter((other) => other.tier === 'end').at(-1)!.event)
 }
 
+/** Civil wars that were being fought in the first year have no event in the record, which tells what begins. Each gets a beginning here, so that its end is joined to it and what flares up in it is no new war. */
+export const underWay = ({ run }: { run: Pick<Century, 'ids' | 'from'> & { series: Pick<Century['series'], 'civil'> } }): Happening[] =>
+  run.ids.flatMap((iso3, at) => (run.series.civil[run.ids.length + at] === 2 ? [{ n: -1000 - at, year: run.from, type: 'conflict-rise', key: `known:${iso3}`, places: [iso3], detail: 'known', because: [] } satisfies Happening] : []))
+/** The year in which a war is over: a civil war as soon as it kills fewer than a thousand people a year in battle, whenever it is settled. */
+export const overIn = ({ arc }: { arc: Arc }): number | null => (arc.cool ?? arc.struck ?? arc.end)?.year ?? null
+
 /** Every war of a century, inside countries and between them, joined to its end. In the year in which the record stops no war ends: everything does. */
 export function arcsOf({ events, stopped = null }: { events: Happening[]; stopped?: number | null }): Arc[] {
   const arcs: Arc[] = [], inside = new Map<string, Arc | null>(), between = new Map<string, Arc>()

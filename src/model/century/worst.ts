@@ -1,5 +1,6 @@
 import { allOut, fightsIn, fightsOf, type Fights, type FightsFile, type Old } from './fights.ts'
 import { europeInNato } from './levels.ts'
+import { slowDeadOf } from './measure.ts'
 import type { Century, Happening } from './setup.ts'
 
 /**
@@ -35,15 +36,17 @@ export type Seen = { seed: number; stopped: number | null; struck: Record<string
 const isNew = (event: Happening | undefined): boolean => event !== undefined && (event.type === 'interstate-war' || event.type === 'interstate-rise') && event.detail !== 'known'
 export const pairsOf = (places: string[]): string[] => { const sides = [...places.slice(0, 2)].sort(); return [sides.join('-'), ...(sides.includes('RUS') && sides.some((iso3) => europeInNato.includes(iso3)) ? ['NATO-RUS'] : [])] }
 
-export function seenIn({ run, old }: { run: Pick<Century, 'seed' | 'stopped' | 'events' | 'ids' | 'world' | 'from' | 'to'> & { series: Pick<Century['series'], 'score' | 'civil' | 'killed'> }; /** The wars between states at the start (`oldOf`). */ old: Old }): Seen {
+export function seenIn({ run, old }: { run: Pick<Century, 'seed' | 'stopped' | 'events' | 'ids' | 'world' | 'from' | 'to'> & { series: Pick<Century['series'], 'score' | 'civil' | 'fallen'> }; /** The wars between states at the start (`oldOf`). */ old: Old }): Seen {
   const byNumber = new Map(run.events.map((event) => [event.n, event])), begun = (event: Happening): boolean => event.because.some((n) => isNew(byNumber.get(n)))
-  const deadly = run.events.filter((event) => kinds.some(({ least, is }) => is(event) && (event.size ?? 0) > 0 && (event.size ?? 0) >= least) && (event.type !== 'interstate-end' || begun(event)))
+  // An epidemic that kills for decades has killed only a part of its toll when the record stops.
+  const dead = new Map(run.events.map((event) => [event.n, event.type === 'epidemic' ? slowDeadOf({ century: run, event: event }) : (event.size ?? 0)])), sizeOf = (event: Happening): number => dead.get(event.n)!
+  const deadly = run.events.filter((event) => kinds.some(({ least, is }) => is(event) && sizeOf(event) > 0 && sizeOf(event) >= least) && (event.type !== 'interstate-end' || begun(event)))
   const struck: Seen['struck'] = {}
   for (const { id, is } of kinds) {
     const own = deadly.filter(is)
     if (own.length === 0) continue
-    const top = own.reduce((a, b) => (b.size! > a.size! ? b : a)), others = deadly.filter((event) => event !== top && Math.abs(event.year - top.year) < 10).reduce((sum, event) => sum + event.size!, 0)
-    struck[id] = { size: top.size!, year: top.year, key: top.key, all: own.reduce((sum, event) => sum + event.size!, 0), alone: others < top.size! }
+    const top = own.reduce((a, b) => (sizeOf(b) > sizeOf(a) ? b : a)), others = deadly.filter((event) => event !== top && Math.abs(event.year - top.year) < 10).reduce((sum, event) => sum + sizeOf(event), 0)
+    struck[id] = { size: sizeOf(top), year: top.year, key: top.key, all: own.reduce((sum, event) => sum + sizeOf(event), 0), alone: others < sizeOf(top) }
   }
   // A civil war has no event that holds its dead: it is joined from its years.
   const fights = fightsIn({ run: run, old: old }), great = fights.civil.filter(({ dead }) => dead >= allOut)

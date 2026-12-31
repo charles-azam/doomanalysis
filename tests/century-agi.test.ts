@@ -29,15 +29,15 @@ test('the rules on numbers made up for the test', () => {
   assert.ok(Math.abs(chance(poorerBy({ record: income, changes: [0.04, -0.15, 0.05], luck: 0 })) * 1.25 - Math.exp(0.5)) < 1e-9, 'how far under its best year a country stands now')
   assert.ok(Math.abs(chance(poorerBy({ record: income, changes: [0.02, 0.03], luck: 2 })) * 1.25 - 1) < 1e-9)
   // The chances of all years give back the chance of the century, and more than half of the danger comes before 2050.
-  const left = ({ to }: { to: number }): number => Array.from({ length: to - 2025 }, (_, k) => dangerIn({ year: 2026 + k, from: 2026, century: 0.12 })).reduce((rest, chance) => rest * (1 - chance), 1)
+  const left = ({ to }: { to: number }): number => Array.from({ length: to - 2026 }, (_, k) => dangerIn({ year: 2027 + k, from: 2027, century: 0.12 })).reduce((rest, chance) => rest * (1 - chance), 1)
   assert.ok(Math.abs(1 - left({ to: 2100 }) - 0.12) < 1e-9)
   assert.ok(Math.log(left({ to: 2049 })) / Math.log(left({ to: 2100 })) > 0.5, '36. half of the danger before 2050')
 })
 
 test('30: the futures with a drawn date and the past starts are what they were', () => {
-  // The digest of 28 December 2026, before any rule of AGI was written.
-  assert.equal(stamp({ of: 'drawn' }), 'c2b709e3faad')
-  assert.equal(stamps()['middle-drawn.json'], 'c2b709e3faad')
+  // Before any rule of AGI was written the digest was c2b709e3faad, and it held through all of them. This one is that of 31 December 2026, when the starting years were corrected and the levels tuned again.
+  assert.equal(stamp({ of: 'drawn' }), 'f043bc963964')
+  assert.equal(stamps()['middle-drawn.json'], 'f043bc963964')
 })
 
 test('37: the pace of the spread, as written', () => {

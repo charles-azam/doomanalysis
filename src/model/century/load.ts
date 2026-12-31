@@ -43,7 +43,7 @@ export function loadSetup({ from }: { from: number }): Setup {
     energy: read<{ starts: Record<string, Energy> }>('energy.json').starts[String(from)], edges: read<Record<string, Edges>>('edges.json')[String(from)], pairs: read<Pairs>('pairs.json'), people: start.people ?? read<People>('people.json'), goods: start.temperature ? { year: from, goods: [], temperature: start.temperature, dollars: {} } : read<Goods>('goods.json'),
     disasters: { least: least, great: great, ...sets[String(from)] },
     workers: workers.origins, home: workers.home,
-    casts: casts, ...(ahead ? { seen: read<Seen>('seen-2026.json'), rights: read<Rights>('rights.json'), jobs: read<Jobs>('jobs.json'), lost: lostOf(read<{ falls: LostWork; income: LostIncome }>('depressions.json')) } : {}),
+    casts: casts, ...(ahead ? { seen: read<Seen>('seen-2026.json'), tried: read<{ coups: NonNullable<Setup['tried']> }>('known-2026.json').coups.map(({ iso3, date, won }) => ({ iso3: iso3, date: date, won: won })), rights: read<Rights>('rights.json'), jobs: read<Jobs>('jobs.json'), lost: lostOf(read<{ falls: LostWork; income: LostIncome }>('depressions.json')) } : {}),
     technologies: ahead ? worldFile<Technology>({ kind: 'technology' }) : [], hazards: ahead ? worldFile<Hazard>({ kind: 'hazards' }) : [], scheduled: ahead ? worldFile<Scheduled>({ kind: 'scheduled' }) : [],
     ...(ahead && existsSync(new URL('judgement.json', root)) ? voicesOf({ judgement: read<Judgements>('judgement.json') }) : { judgement: null }),
     numbers: Object.fromEntries(worldFile<Parameter>({ kind: 'parameters' }).map((entry) => [entry.id, { value: entry.value, low: entry.low, high: entry.high }])),

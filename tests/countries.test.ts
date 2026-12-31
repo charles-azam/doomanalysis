@@ -49,6 +49,8 @@ test('Every country has a page: a name, an address, an opening, a past, a range 
   assert.equal(nationOf({ iso3: 'TUR' }).path, '/countries/turkey/')
   assert.equal(inSentence({ name: nationOf({ iso3: 'USA' }).name }), 'the United States')
   assert.equal(ahead.futures, futures.futures)
+  const firsts = new Map((JSON.parse(readFileSync('src/data/century/starts/2025.json', 'utf8')) as { countries: { iso3: string; first: number | null }[] }).countries.map(({ iso3, first }) => [iso3, first]))
+  assert.ok([...firsts.values()].filter((first) => first !== null).length >= 165)
   assert.equal(ahead.still.at(-1), futures.living.filter((life) => life > 0).length)
   for (const { iso3, name } of nations) {
     const own = ahead.countries[iso3]
@@ -59,8 +61,11 @@ test('Every country has a page: a name, an address, an opening, a past, a range 
     for (const share of Object.values(own.dangers)) assert.ok(share >= 0 && share <= 1, name)
     // A civil war is fighting too, and a war with one state is a war with a state.
     assert.ok(own.dangers.civil <= own.dangers.fighting && (own.wars[0]?.[1] ?? 0) <= own.dangers.war, name)
-    const line = lineOf({ iso3: iso3, track: 'income' }), [year, value] = line.past.at(-1)!
-    assert.ok(year >= 2024 && Math.abs(Math.log(line.ahead[0][2] / value)) < 0.15, `${name}: the futures begin where the record stops, ${value} and ${line.ahead[0][2]}`)
+    const line = lineOf({ iso3: iso3, track: 'income' }), [year, value] = line.past.at(-2)!
+    assert.deepEqual([line.past.at(-1), line.ahead[0][0]], [[2026, line.ahead[0][2]], 2026], 'the futures begin today')
+    // 2026 is over: its income is that of 2025 and what the year is known to have done to it. Where nobody has said, it is the middle of the futures.
+    const known = firsts.get(iso3)
+    assert.ok(year === 2025 && Math.abs(Math.log(line.ahead[0][2] / value) - (known ?? 0)) < (known === null ? 0.06 : 0.005), `${name}: the futures begin where the record stops, ${value} and ${line.ahead[0][2]}`)
     const dossier = JSON.parse(readFileSync(`src/data/century/countries/${iso3}.json`, 'utf8')) as Dossier, { all, shown } = quarrelsOf({ dossier: dossier, most: 5 })
     assert.equal(all, dossier.divides.length)
     assert.ok(shown.length === Math.min(5, all) && shown.every((quarrel) => quarrel.sides.length > 1), name)
@@ -74,7 +79,7 @@ test('A new count of a few futures agrees with the published shares', () => {
   const setup = loadSetup({ from: 2025 }), many = 24, poorer = new Map<string, number>()
   for (let seed = 1; seed <= many; seed++) {
     const run = century({ setup: setup, seed: seed, to: 2100, quiet: true })
-    if (run.stopped === null) run.ids.forEach((iso3, at) => { if (run.series.gdp[75 * run.ids.length + at] < run.series.gdp[at]) poorer.set(iso3, (poorer.get(iso3) ?? 0) + 1) })
+    run.ids.forEach((iso3, at) => { if (run.stopped !== null || run.series.gdp[75 * run.ids.length + at] < run.series.gdp[run.ids.length + at]) poorer.set(iso3, (poorer.get(iso3) ?? 0) + 1) })
   }
   const far = nations.filter(({ iso3 }) => { const share = ahead.countries[iso3].dangers.poorer; return Math.abs((poorer.get(iso3) ?? 0) / many - share) > 0.03 + 4 * Math.sqrt((share * (1 - share)) / many) })
   assert.deepEqual(far.map((nation) => nation.name), [])

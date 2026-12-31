@@ -1,14 +1,14 @@
 import type { SeriesFile } from './atlas-history.ts'
 import type { Sense } from './map-steps.ts'
 
-/** A figure the simulation carries on: on record to 2025, then the range of its futures every five years. */
+/** A figure the simulation carries on: on record to 2025 and estimated for 2026, then the range of its futures every five years. */
 export type AheadCode = 'life' | 'income' | 'people'
 export type AheadMeasure = { code: AheadCode; name: string; unit: string; says: string; sense: Sense; edges: number[] }
 export type AheadFile = { code: AheadCode; from: number; past: Record<string, number[]>; /** The low, the middle and the high of eight futures in ten, at each of `years`. */ years: number[]; ahead: Record<string, [low: number, middle: number, high: number][]> }
 
 /** What the map draws, whichever file it came from: the figures of every country, year by year, with a gap where there is none. */
 export type Point = { year: number; value: number; low?: number; high?: number }
-export type Sheet = { code: string; years: number[]; /** The last year on record: later ones are simulated. */ until: number; values: Map<string, Point[]> }
+export type Sheet = { code: string; years: number[]; /** The last year on record, or estimated: later ones are simulated. */ until: number; values: Map<string, Point[]> }
 
 export function sheetOfAhead({ file }: { file: AheadFile }): Sheet {
   const values = new Map(Object.entries(file.past).map(([iso3, past]): [string, Point[]] => [iso3, [

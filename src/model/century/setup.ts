@@ -19,11 +19,15 @@ export type StartCountry = {
   peak: number
   /** Battle deaths inside the country in the year of the start (UCDP, from 1989 on). */
   battle?: number
+  /** Growth of output per person in each of the last three years, and the year of the last new conflict where it is one of them. */
+  lately?: [number, number, number]; began?: number
   gdp: number; libdem: number; quiet: number; past: number; coupLately: number; shut: number; noEpr: number; change: number | null
   /** Lives and child deaths are those that last: where a disaster of the last three years took years of life at once, `dip` holds what was still missing in the year of the start, in years and as a logarithm. */
   fertility: number; child: number; infant: number; life: number; dip?: { life: number; child: number }; migration: number | null
   /** Mean growth of output per person a year from 2026 to 2031 by the International Monetary Fund's forecast. Only from 2025. */
   outlook?: number | null
+  /** Its growth in 2026 alone, the year that was ending when the start was written: the Fund's estimate, or the one of known-2026.json. */
+  first?: number | null
   /** Its growth in the middle year of that forecast. */
   pace?: number | null
   /** The share of women among people of 15 to 49, and how births fall on mothers of 10 to 14, 15 to 19 and so on up to 50 to 54. */
@@ -246,7 +250,7 @@ export type Setup = {
   /** What people who arrive change in the country that takes them in. */
   hosts: Hosts
   /** What the International Monetary Fund's forecasts for six years were worth: growth came at `base` + `slope` times the forecast, in points a year (scripts/century/fund.py). */
-  fund: { base: number; slope: number; /** The largest economies of the start have a line of their own. */ largest: { count: number; base: number; slope: number }; /** One in ten of those forecasts missed by more on either side. */ missed: [number, number] }
+  fund: { years: number; base: number; slope: number; /** The largest economies of the start have a line of their own. */ largest: { count: number; base: number; slope: number }; /** One in ten of those forecasts missed by more on either side. */ missed: [number, number] }
   start: Start; rates: Rates; energy: Energy; edges: Edges; pairs: Pairs; people: People; goods: Goods
   /** For each of the six Gulf states, the countries its workers come from and go home to, as shares (scripts/century/workers.py). */
   workers: Record<string, Record<string, number>>
@@ -261,6 +265,8 @@ export type Setup = {
   lost?: { work: LostWork; income: LostIncome }
   /** What UCDP has counted in 2026 so far, provisional: deaths in fighting between a government and an armed group, and those of the deadliest conflict; and deaths in fighting between two states, with the share of the first for wars (scripts/century/seen.py). */
   seen?: Seen
+  /** The coups tried in 2026, typed by hand from their sources (known-2026.json). */
+  tried?: { iso3: string; date: string; won: boolean }[]
   technologies: Technology[]; hazards: Hazard[]; disasters: Disasters; scheduled: Scheduled[]
   judgement: Judgement | null
   /** The separate readings behind the middle one, and between them the panels of forecasters. A century follows one of them, each as likely as another: half of the centuries follow a reading, half a panel. */
@@ -282,6 +288,8 @@ export type Happening = {
   actors?: string[]
   /** People killed, a price multiple, a share: its meaning depends on the type. */
   size?: number
+  /** The years a famine lasts. */
+  lasts?: number
   detail?: string
   /** Why two states fight. */
   reason?: Reason
@@ -311,6 +319,8 @@ export type Series = {
   co2: Float32Array; fertility: Float32Array
   /** People killed during the year by war, disaster, disease or hunger after a war. */
   killed: Float32Array
+  /** Those of them who died in fighting inside their country. */
+  fallen: Float32Array
   /** Those whom heat and slow epidemics killed during the year, which `killed` leaves out: the texts read it as the dead of wars, hunger and disasters. */
   slow: Float32Array
 }

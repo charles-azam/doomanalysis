@@ -102,7 +102,7 @@ test('Where the engine loses to the simplest rule, and where its ranges are too 
 
 test('The setting of growth is told in one direction, from the rule to the setting, whichever way it goes', () => {
   const rule = { growth: 1.34, income: 59_800 }, set = { growth: 1.82, income: 85_800 }, aims = [1.92, 2.04, 1.37]
-  assert.equal(growthWords({ rule: rule, set: set, aims: aims }), 'The rule fitted on the past gives 1.34% growth a year in the middle of the futures where AI does not explode. Each century takes one of three published sources, from 1.37% to 2.04%. We raised it to 1.82% with them. That adds $26,000 to their middle income in 2100: $86,000 a person, not $60,000.')
+  assert.equal(growthWords({ rule: rule, set: set, aims: aims }), 'The rule fitted on the past gives 1.34% growth a year in the middle of a separate set of futures, those that draw the year of AI and where it does not explode. Each century takes one of three published sources, from 1.37% to 2.04%. We raised it to 1.82% with them. That adds $26,000 to their middle income in 2100: $86,000 a person, not $60,000.')
   assert.match(growthWords({ rule: set, set: rule, aims: aims }), /gives 1\.82% growth a year .* We lowered it to 1\.34% with them\. That takes \$26,000 from their middle income in 2100: \$60,000 a person, not \$86,000\.$/)
   assert.match(growthWords({ rule: rule, set: { growth: 1.36, income: 60_400 }, aims: aims }), /That moves the middle little\.$/)
   // Both pages tell it in the same words.

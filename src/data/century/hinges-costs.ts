@@ -32,12 +32,13 @@ export function comesOf({ each, share }: { /** How many a century holds on avera
   const many = 1 / share, step = many < 12 ? 1 : many < 30 ? 5 : 10
   return `1 century in ${step * Math.round(many / step)}`
 }
-/** The kinds that kill, the deadliest first, with a heading. It says that rare events kill most where the rare ones, those that fewer than a tenth of all centuries hold, stand first. */
+/** The kinds that kill, the deadliest first, with a heading. It says that rare events kill most where the rare ones, those that fewer than a tenth of all centuries hold, stand first, and names the kinds that cannot be told apart from the first. */
 export function deadlyOf<T extends Cost & { comes: string }>({ rows, rare }: { rows: readonly T[]; rare: (row: T) => boolean }): { rows: T[]; title: string; text: string } {
-  const order = ranked({ rows: rows, count: killed }), [first] = order
+  const order = ranked({ rows: rows, count: killed }), [first] = order, close = leaders({ rows: rows, count: killed }).slice(1).map((row) => `${lower(row.title)} (${million(row)})`)
+  const near = close.length === 0 ? '' : ` Too close to it to rank: ${close.join(', ')}.`
   return {
     rows: order, title: rare(first) ? 'What kills most people hardly ever comes' : 'What kills most people',
-    text: `${first.title}${rare(first) ? ` comes in only ${first.comes}. Averaged over all of them it still kills ${million(first)} people a century.` : `: ${million(first)} people killed in the average century.`}`,
+    text: `${first.title}${rare(first) ? ` comes in only ${first.comes}. Averaged over all of them it still kills ${million(first)} people a century.` : `: ${million(first)} people killed in the average century.`}${near}`,
   }
 }
 /** What a reader would not have guessed: all the fighting inside countries beside the one kind that kills most and seldom comes. Null where the one that kills most is no surprise. */

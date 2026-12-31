@@ -80,7 +80,7 @@ const factors = Object.fromEntries(rows.map((row) => [row.id, row.factor]))
 const later = `over ${healing.far.years} years ${(100 * healing.far.futures[0]).toFixed(1)}% of countries lose half of their income if societies adapt, and ${(100 * healing.far.record[0]).toFixed(1)}% did on record. ${(100 * healing.far.futures[1]).toFixed(1)}% lose four fifths, and none did.`
 /** The same futures with energy saved no faster than in the world's best 25 years, and the rule of energy given the incomes that came after each past start. */
 type Ends = Record<'pace' | 'energy' | 'warming', number[]>
-const { held } = apartFile as unknown as { held?: { pace: number; own: Ends; slower: Ends } }, fed = energyFile.record.fed, thrifty = fed.filter((entry) => (entry.made[0] + entry.made[1]) / 2 < entry.came).length
+const { held } = apartFile as unknown as { held?: { futures: number; pace: number; own: Ends; slower: Ends } }, fed = energyFile.record.fed, thrifty = fed.filter((entry) => (entry.made[0] + entry.made[1]) / 2 < entry.came).length
 const million = (value: number): string => `$${(value / 1e6).toFixed(1)} million`
 const futures = middle.futures.toLocaleString('en-US'), reached = behind({ middle: middle, year: 2100 })
 /** Said where some futures stop before the end. */
@@ -174,7 +174,7 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
 
       <details class="fold">
         <summary>What the record cannot measure: {inWords(judgement.readings.length)} separate readings by Claude, and {inWords(judgement.panels.length)} panels of forecasters</summary>
-        <p class="small grey">Each square is one reading of the evidence of December 2026 · tick and figure: their middle · each ring is what a panel says · half of the centuries follow a reading, half a panel: that weight is judged</p>
+        <p class="small grey">Each square is one reading of the evidence of December 2026 · tick and figure: their middle · each ring is what a panel says · half of the centuries follow a reading, half a panel: that weight is judged · the year and the pace of AI are not taken from here: every future assumes the end of 2027 and the fastest path</p>
         <Readings />
       </details>
       {dated.desk && dated.window && dated.voices && middle.window && <details class="fold"><summary>When forecasters expect such AI, and what it adds to growth</summary><Timing assumed={middle.window.all} desk={dated.desk} window={dated.window} voices={dated.voices} futures={dated.futures} /></details>}
@@ -205,12 +205,12 @@ const full = (await compiledContent()).replace(/<!--.*?-->/gs, '').replace(/<h1[
         <summary>Eight more: births, length of life, child deaths, energy, oil, clean power, carbon and conflicts, and income by how soon AI comes</summary>
         <Beside middle={middle} factors={factors} lines={['births', 'life', 'child', 'energy', 'oil', 'clean', 'carbon', 'conflict']} dated={dated} roads />
         {middle.energies && <p class="small grey">Energy in 2100: {percent(middle.energies.above)} of futures use more than the highest of the five published scenarios, {percent(middle.energies.below)} less than the lowest. Those scenarios have no climate policy and burn mostly fuel, where a unit of power takes nearly three of energy.{middle.energies.counted && ` Counted that way, the middle future uses ${middle.energies.counted[1].toFixed(2)} times the energy of 2025, not ${middle.lines.energy.at(-1)![1].toFixed(2)}.`}
-          {held && ` The rest is saving: in the middle the world here needs ${held.own.pace[1].toFixed(1)}% less energy a year for the same output, where its best 25 years had ${held.pace.toFixed(1)}%. Kept to that pace, it would use ${held.slower.energy[1].toFixed(2)} times the energy of 2025, and the warming of 2100 would be ${held.slower.warming[1].toFixed(2)} °C, not ${held.own.warming[1].toFixed(2)} °C.`}
+          {held && ` The rest is saving. In ${held.futures} other futures, which draw the year of AI, the world needs ${held.own.pace[1].toFixed(1)}% less energy a year for the same output, where its best 25 years had ${held.pace.toFixed(1)}%. Kept to that pace, they would use ${held.slower.energy[1].toFixed(2)} times the energy of 2025, not ${held.own.energy[1].toFixed(2)}, and warm by ${held.slower.warming[1].toFixed(2)} °C, not ${held.own.warming[1].toFixed(2)} °C.`}
           {thrifty > 0 && ` We kept the faster pace. Given the incomes that came, the same rule asked for more energy than the world used from ${thrifty === fed.length ? 'all' : `${inWords(thrifty)} of`} ${inWords(fed.length)} past starts.`}</p>}
       </details>
       <details class="fold"><summary>Why conflicts fall, and how far to trust it</summary><Slopes now={today.fighting} scores={past} /></details>
       {middle.emitters && middle.goals && <details class="fold"><summary>Carbon dioxide, by the largest emitters</summary><Emitters middle={middle} emitters={middle.emitters} goals={middle.goals} /></details>}
-      <details class="fold"><summary>2100, by income today and in the 20 largest countries</summary><Nations nations={middle.nations} futures={reached} /></details>
+      <details class="fold"><summary>2100, by income in 2025 and in the 20 largest countries</summary><Nations nations={middle.nations} futures={reached} /></details>
       {middle.nations.largest[0].income && <details class="fold"><summary>Income in 2100 in the 20 largest countries, beside the published scenarios</summary><Incomes largest={middle.nations.largest} dated={dated.nations.largest} /></details>}
     </section>
 

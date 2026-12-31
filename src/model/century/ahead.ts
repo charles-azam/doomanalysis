@@ -1,5 +1,8 @@
+import { today } from './clock.ts'
+
 /** What the 10,000 futures hold for one country, as scripts/century/countries.ts counts it. */
-export const aheadYears = Array.from({ length: 16 }, (_, at) => 2025 + 5 * at)
+/** Today, then every five years. */
+export const aheadYears = [today, ...Array.from({ length: 15 }, (_, at) => 2030 + 5 * at)]
 export const aheadTracks = ['income', 'life', 'people', 'score'] as const
 /** The parts of a life score, by the names of the engine: people who reach seventy, who have over $20 a day, who feel safe and who breathe bearable air, then the rule of law and the liberties of its people. */
 export const lifeParts = ['health', 'comfort', 'safety', 'surroundings', 'law', 'liberty'] as const

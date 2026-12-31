@@ -1,4 +1,5 @@
 import type { Beat, Stop, Volume } from './film.ts'
+import { opening, today } from '../../model/century/clock.ts'
 import { chronicleOf, killedSaid, type Entry } from '../../model/century/chronicle.ts'
 import { endedIn, type Ended } from '../../model/century/fights.ts'
 import type { Idle } from '../../model/century/idle.ts'
@@ -24,7 +25,7 @@ export const beatOf = ({ entry, rank = 0 }: { entry: Entry; rank?: number }): Be
 const most = 14, apart = 2, ofLane = 3, ofPlace = 2
 /** The events the film stops at. One of each decade, the heaviest that stands apart from the others and is not one more of the same, then the heaviest of what is left. */
 export function beatsOf({ entries }: { entries: Entry[] }): Beat[] {
-  const ranked = entries.filter(({ year }) => year >= 2027).sort((a, b) => b.weight - a.weight), decadeOf = ({ year }: Entry): number => Math.floor(year / 10), kept: Entry[] = []
+  const ranked = entries.filter(({ year }) => year >= opening).sort((a, b) => b.weight - a.weight), decadeOf = ({ year }: Entry): number => Math.floor(year / 10), kept: Entry[] = []
   const clear = (one: Entry): boolean => !kept.some(({ year }) => Math.abs(year - one.year) < apart)
   const fresh = (one: Entry): boolean => clear(one) && kept.filter(({ lane }) => lane === one.lane).length < ofLane && kept.filter(({ places }) => places.some((iso3) => one.places.includes(iso3))).length < ofPlace
   // The decades come in the order of their heaviest event. One that has only more of the same still gets its stop.
@@ -40,7 +41,7 @@ const pace = 1.25
 /** The film as stops: today, each event, and 2100 or the year in which the record breaks off. */
 export function frontReel({ film }: { film: FrontFilm }): Stop[] {
   const beats = beatsOf({ entries: film.entries }), until = film.data.stops ?? 2100
-  const reel: Stop[] = [{ at: 0, hold: 1.6, year: 2025, places: beats[0]?.places ?? [], beat: null }]
+  const reel: Stop[] = [{ at: 0, hold: 1.6, year: today, places: beats[0]?.places ?? [], beat: null }]
   const add = (stop: Omit<Stop, 'at'>): void => { const last = reel[reel.length - 1]; reel.push({ ...stop, at: last.at + last.hold + pace * (stop.year - last.year) }) }
   for (const beat of beats.filter((entry) => entry.year < until)) add({ hold: 2.2, year: beat.year, places: beat.places, beat: beat })
   const final = beats.find((beat) => beat.year === until) ?? null

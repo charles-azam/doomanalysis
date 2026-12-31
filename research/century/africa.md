@@ -6,51 +6,51 @@ Written by `scripts/century/africa.ts`. 300 runs from each start. Each country c
 
 |  | Sub-Saharan Africa: engine, 80% range | Record | All others: engine, 80% range | Record |
 | --- | --- | --- | --- | --- |
-| Income a person, $ | 6,546 (4,084 to 13,578) | 4,978 | 22,855 (14,370 to 36,679) | 23,679 |
-| Life expectancy, years | 66.1 (62.9 to 68.3) | 62.5 | 72.0 (70.6 to 73.6) | 75.3 |
-| Child deaths per 1,000 births | 67 (46 to 98) | 67 | 31 (23 to 42) | 17 |
-| Births per woman | 4.32 (3.84 to 5.03) | 4.38 | 2.24 (2.02 to 2.52) | 1.80 |
-| People, millions | 1,281 (1,179 to 1,398) | 1,211 | 7,211 (6,819 to 7,543) | 6,874 |
+| Income a person, $ | 6,385 (4,136 to 12,542) | 4,978 | 22,865 (14,278 to 36,065) | 23,679 |
+| Life expectancy, years | 66.2 (62.9 to 68.3) | 62.5 | 72.1 (70.7 to 73.7) | 75.3 |
+| Child deaths per 1,000 births | 67 (46 to 97) | 67 | 30 (22 to 42) | 17 |
+| Births per woman | 4.31 (3.85 to 5.04) | 4.38 | 2.24 (2.02 to 2.52) | 1.80 |
+| People, millions | 1,281 (1,181 to 1,397) | 1,211 | 7,213 (6,811 to 7,545) | 6,874 |
 
-Country-years with fighting in Sub-Saharan Africa up to 2025: 541 (376 to 774) in the engine, 467 in the record.
+Country-years with fighting in Sub-Saharan Africa up to 2025: 544 (377 to 767) in the engine, 467 in the record.
 
 ## Started in 1990, held against 2023
 
 |  | Sub-Saharan Africa: engine, 80% range | Record | All others: engine, 80% range | Record |
 | --- | --- | --- | --- | --- |
-| Income a person, $ | 4,677 (3,107 to 8,258) | 4,978 | 20,321 (13,884 to 29,108) | 23,679 |
-| Life expectancy, years | 63.4 (59.5 to 66.8) | 62.5 | 74.2 (72.5 to 76.1) | 75.3 |
-| Child deaths per 1,000 births | 77 (55 to 111) | 67 | 26 (19 to 38) | 17 |
-| Births per woman | 4.25 (3.66 to 4.77) | 4.38 | 2.05 (1.89 to 2.28) | 1.80 |
-| People, millions | 1,202 (1,113 to 1,282) | 1,211 | 7,168 (6,954 to 7,439) | 6,874 |
+| Income a person, $ | 4,678 (3,122 to 8,081) | 4,978 | 20,184 (13,855 to 29,121) | 23,679 |
+| Life expectancy, years | 63.4 (59.6 to 66.7) | 62.5 | 74.2 (72.6 to 76.1) | 75.3 |
+| Child deaths per 1,000 births | 76 (56 to 110) | 67 | 26 (19 to 37) | 17 |
+| Births per woman | 4.25 (3.67 to 4.77) | 4.38 | 2.05 (1.89 to 2.28) | 1.80 |
+| People, millions | 1,202 (1,114 to 1,283) | 1,211 | 7,169 (6,954 to 7,440) | 6,874 |
 
-Country-years with fighting in Sub-Saharan Africa up to 2025: 554 (423 to 703) in the engine, 389 in the record.
+Country-years with fighting in Sub-Saharan Africa up to 2025: 549 (419 to 701) in the engine, 389 in the record.
 
 ## Started in 2000, held against 2023
 
 |  | Sub-Saharan Africa: engine, 80% range | Record | All others: engine, 80% range | Record |
 | --- | --- | --- | --- | --- |
-| Income a person, $ | 3,455 (2,408 to 5,769) | 4,978 | 19,818 (14,697 to 25,420) | 23,679 |
-| Life expectancy, years | 59.8 (53.5 to 65.0) | 62.5 | 74.2 (72.2 to 76.0) | 75.3 |
-| Child deaths per 1,000 births | 79 (57 to 107) | 67 | 24 (18 to 32) | 17 |
+| Income a person, $ | 3,497 (2,431 to 5,702) | 4,978 | 19,783 (14,700 to 25,392) | 23,679 |
+| Life expectancy, years | 59.8 (53.6 to 64.9) | 62.5 | 74.3 (72.2 to 76.0) | 75.3 |
+| Child deaths per 1,000 births | 79 (57 to 108) | 67 | 24 (18 to 32) | 17 |
 | Births per woman | 4.36 (3.31 to 5.35) | 4.38 | 1.89 (1.67 to 2.19) | 1.80 |
-| People, millions | 1,176 (1,064 to 1,266) | 1,211 | 6,814 (6,596 to 7,027) | 6,874 |
+| People, millions | 1,176 (1,064 to 1,268) | 1,211 | 6,815 (6,597 to 7,026) | 6,874 |
 
-Country-years with fighting in Sub-Saharan Africa up to 2025: 356 (273 to 443) in the engine, 282 in the record.
+Country-years with fighting in Sub-Saharan Africa up to 2025: 354 (269 to 447) in the engine, 282 in the record.
 
 ## What the engine expects from 2025
 
 | Middle (80% range) | 2025 | 2050 | 2075 | 2100 |
 | --- | --- | --- | --- | --- |
-| Income a person, $ | 5,151 | 7,504 (4,497 to 12,085) | 16,267 (5,498 to 50,927) | 27,068 (6,360 to 93,753) |
-| Life expectancy, years | 62.8 | 70.7 (68.3 to 72.4) | 76.4 (73.4 to 79.4) | 80.4 (76.0 to 84.4) |
-| Child deaths per 1,000 births | 65 | 32 (24 to 44) | 17 (9 to 26) | 9 (4 to 17) |
-| Births per woman | 4.24 | 3.07 (2.57 to 3.56) | 2.29 (1.92 to 2.83) | 1.84 (1.57 to 2.11) |
-| People, millions | 1,272 | 2,110 (1,964 to 2,243) | 2,892 (2,412 to 3,395) | 3,346 (2,475 to 4,405) |
-| Income against the world’s | 0.24 | 0.15 (0.09 to 0.21) | 0.18 (0.09 to 0.34) | 0.25 (0.11 to 0.52) |
-| Countries with fighting, in 100 | 35 | 39 (28 to 50) | 39 (24 to 59) | 35 (13 to 61) |
+| Income a person, $ | 5,151 | 7,533 (4,541 to 11,864) | 15,833 (5,569 to 46,276) | 25,439 (6,223 to 89,348) |
+| Life expectancy, years | 62.8 | 70.7 (68.3 to 72.4) | 76.5 (73.5 to 79.4) | 80.6 (76.0 to 84.5) |
+| Child deaths per 1,000 births | 65 | 32 (23 to 44) | 16 (9 to 25) | 9 (4 to 17) |
+| Births per woman | 4.24 | 3.07 (2.57 to 3.56) | 2.29 (1.93 to 2.82) | 1.84 (1.58 to 2.12) |
+| People, millions | 1,272 | 2,111 (1,964 to 2,243) | 2,894 (2,413 to 3,389) | 3,349 (2,477 to 4,460) |
+| Income against the world’s | 0.24 | 0.15 (0.09 to 0.21) | 0.18 (0.09 to 0.33) | 0.25 (0.11 to 0.49) |
+| Countries with fighting, in 100 | 35 | 39 (28 to 50) | 41 (24 to 59) | 33 (13 to 59) |
 
-In 18 of 100 futures the region’s income a person is under $10,000 in 2100, about twice today’s. In 40 of 100 it is under $20,000.
+In 18 of 100 futures the region’s income a person is under $10,000 in 2100, about twice today’s. In 42 of 100 it is under $20,000.
 Futures that end before 2100 are left out. What AI adds to growth is in these figures. The harvest is one number for the world: no country has its own, nor its own land or water.
 
 ## Its income beside the record and other outlooks
@@ -62,7 +62,7 @@ Futures that end before 2100 are left out. What AI adds to growth is in these fi
 
 | Outlook | Dollars of | 2025 | 2050 | Growth a year | 2100 | Growth a year |
 | --- | --- | --- | --- | --- | --- | --- |
-| **The engine**, middle (80% range) | 2021 | 5,151 | 7,504 | 1.5% (-0.5 to 3.5) | 27,068 | 2.2% (0.3 to 3.9) |
+| **The engine**, middle (80% range) | 2021 | 5,151 | 7,533 | 1.5% (-0.5 to 3.4) | 25,439 | 2.2% (0.3 to 3.9) |
 | SSP1, a sustainable world | 2017 | 3,965 | 9,447 | 3.5% | 48,983 | 3.4% |
 | SSP2, the middle of the road | 2017 | 3,965 | 7,806 | 2.7% | 34,761 | 2.9% |
 | SSP3, rivalry between regions | 2017 | 3,965 | 6,073 | 1.7% | 10,493 | 1.3% |
@@ -74,7 +74,7 @@ Futures that end before 2100 are left out. What AI adds to growth is in these fi
 | Africa 2050, business as usual, to 2050, all of Africa, written in 2013 | – | – | – | 1.9% | – | – |
 
 **The engine is more hopeful than the last 25 years, and within what the region has done.** Its middle future grows by 1.5% a year to 2050 and 2.2% to 2100. The region grew by 0.4% a year over the last 60 years, 1.5% over the last 25 and 1.6% in its best 25.
-In 49 of 100 futures it grows faster to 2050 than in those best 25 years. At the pace of the last 25 years its income would be $7,424 in 2050 and $15,423 in 2100.
+In 50 of 100 futures it grows faster to 2050 than in those best 25 years. At the pace of the last 25 years its income would be $7,424 in 2050 and $15,423 in 2100.
 Of the five scenarios of the climate studies, SSP4 lies nearest (2.0% and 1.9%). In 2019 Buhaug and Vestby judged an earlier edition of these five scenarios: their steady catching up breaks with the history of poor countries, and even the lowest is too hopeful ([study](https://econpapers.repec.org/RePEc:tpr:glenvp:v:19:y:2019:i:4:p:118-132)).
 From past starts, the engine’s middle income for 2023 was 1.3 times the record from 1980, 0.9 times the record from 1990, 0.7 times the record from 2000.
 

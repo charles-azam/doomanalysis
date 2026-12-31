@@ -286,10 +286,15 @@ test('No shortage and no other blow comes in nearly every future at once', () =>
   for (const run of runs) for (const event of run.events) {
     // What a calendar holds, and what is known of 2026, is the same everywhere for a reason.
     if (event.detail === 'known' || event.type.startsWith('scheduled') || !['shortage', 'slump', 'famine', 'hazard', 'pandemic', 'interstate-war', 'war-start', 'coup'].includes(event.type)) continue
-    for (const key of [`${event.type} ${event.about ?? ''} ${event.places[0] ?? ''} in ${event.year}`, ...(event.type === 'shortage' ? [`any shortage in ${event.year}`] : [])]) often.set(key, (often.get(key) ?? new Set()).add(run.seed))
+    // The war of 2026 in the Gulf is known too. Of the four stops of oil before it, one was followed by another the year after (1979 and 1980), and the engine gives 2027 the same quarter: it is held to that below.
+    const stop = event.type === 'shortage' && event.about === 'oil' && event.year === 2027
+    for (const key of [`${event.type} ${event.about ?? ''} ${event.places[0] ?? ''} in ${event.year}`, ...(stop ? ['oil in 2027'] : event.type === 'shortage' ? [`any shortage in ${event.year}`] : [])]) often.set(key, (often.get(key) ?? new Set()).add(run.seed))
   }
   for (const [what, seen] of often) assert.ok(seen.size <= 0.5 * runs.length, `${what}: ${seen.size} of ${runs.length} futures`)
   for (const year of [2027, 2028, 2029]) assert.ok((often.get(`any shortage in ${year}`)?.size ?? 0) <= 0.3 * runs.length, `${year}: a shortage in ${often.get(`any shortage in ${year}`)?.size} of ${runs.length} futures`)
+  // Two standard errors of 60 futures around a quarter.
+  const stops = (often.get('oil in 2027')?.size ?? 0) / runs.length
+  assert.ok(stops >= 0.13 && stops <= 0.37, `oil stops in 2027 in ${stops} of the futures`)
 })
 
 test('AI that comes later to poor countries brings them all of its gains or part of them, as the century draws', () => {

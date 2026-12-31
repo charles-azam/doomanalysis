@@ -66,7 +66,7 @@ export function YouOdds({ life, odds }: { life: Life; odds: Odds }) {
             const shares = ages.map((age) => by(kind, born + age)), [first, then = first] = shares.map((share) => Math.round(share * 100)), mine = seen(kind)
             return (
               <tr key={kind}>
-                <th scope="row">{name}{(kind === 'civil war' || kind === 'war with a state') && <small> begun after 2025</small>}</th>
+                <th scope="row">{name}{(kind === 'civil war' || kind === 'war with a state') && <small> begun after {odds.years[0]}</small>}</th>
                 <td className="you-hundred"><Hundred first={first} then={then} /></td>
                 {shares.map((share, k) => <td key={ages[k]}>{hundred(share)}</td>)}
                 {holds && <td>{mine.length === 0 ? '' : mine.length > 2 ? `${mine.length} times` : `at ${mine.join(', ')}`}</td>}

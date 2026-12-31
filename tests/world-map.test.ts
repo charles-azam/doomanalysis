@@ -47,7 +47,7 @@ test('The three figures that run to 2100 hold every simulated country, and every
   for (const { code, edges } of pastAndFuture) {
     const file = aheadFileOf({ code: code }), sheet = sheetOfAhead({ file: file })
     assert.equal(edges.length, 4)
-    assert.deepEqual([sheet.values.size, sheet.years[0], sheet.until, sheet.years.at(-1), openingYear({ sheet: sheet })], [nations.length, 1960, 2025, 2100, 2025])
+    assert.deepEqual([sheet.values.size, sheet.years[0], sheet.until, sheet.years.at(-1), openingYear({ sheet: sheet })], [nations.length, 1960, 2026, 2100, 2026])
     for (const [iso3, points] of sheet.values) for (const { year, value, low = value, high = value } of points) assert.ok(value > 0 && low <= value && value <= high, `${iso3} ${code} ${year}`)
   }
   assert.equal(new Set(mapPlaces.map(({ id }) => id)).size, mapPlaces.length)

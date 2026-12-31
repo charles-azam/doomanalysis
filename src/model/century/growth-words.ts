@@ -8,7 +8,7 @@ const dollars = (value: number): string => `$${(1000 * Math.round(value / 1000))
 /** The level of growth, which is set by hand, told from the rule to the setting and never back. The two directions, of growth and of income, are read from the figures. */
 export function growthWords({ rule, set, aims }: Told): string {
   const up = set.growth > rule.growth, more = 1000 * (Math.round(set.income / 1000) - Math.round(rule.income / 1000))
-  const first = `The rule fitted on the past gives ${rule.growth.toFixed(2)}% growth a year in the middle of the futures where AI does not explode.`
+  const first = `The rule fitted on the past gives ${rule.growth.toFixed(2)}% growth a year in the middle of a separate set of futures, those that draw the year of AI and where it does not explode.`
   const sources = `Each century takes one of ${inWords(aims.length)} published sources, from ${Math.min(...aims).toFixed(2)}% to ${Math.max(...aims).toFixed(2)}%.`
   if (Math.abs(set.growth - rule.growth) < 0.05) return `${first} ${sources} That moves the middle little.`
   const income = more === 0 ? 'The middle income in 2100 stays the same.' : `That ${more > 0 ? 'adds' : 'takes'} ${dollars(Math.abs(more))} ${more > 0 ? 'to' : 'from'} their middle income in 2100: ${dollars(set.income)} a person, not ${dollars(rule.income)}.`

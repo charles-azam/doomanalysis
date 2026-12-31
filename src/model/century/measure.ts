@@ -22,26 +22,15 @@ export function killedIn({ century, year }: { century: Century; year: number }):
   for (let at = row; at < row + count; at++) sum += century.series.killed[at]
   return sum
 }
-/** The years of a famine, and how many it killed in each of them. The record holds the first year and all the dead, who are spread evenly over one year to six: its last year is the last that still has room for them. */
+/** The years of a famine, and how many it killed in each of them. The record holds the first year, the number of years and all the dead, who are spread evenly over them. */
 export function hungerOf({ century, event }: { century: Century; event: Happening }): { from: number; to: number; yearly: number; /** How many it had killed by the end of the record. */ dead: number; /** Whether it was over by then. */ over: boolean } {
-  const count = century.ids.length, home = century.ids.indexOf(event.places[0] ?? ''), size = event.size ?? 0, until = century.stopped ?? century.to
-  const killed = (year: number): number => century.series.killed[(year - century.from) * count + home]
-  const fits = (years: number): boolean => Array.from({ length: Math.min(years, century.to - event.year + 1) }, (_, k) => event.year + k).every((year) => killed(year) >= (size / years) * 0.98)
-  const years = [6, 5, 4, 3, 2].find(fits) ?? 1, to = event.year + years - 1
+  const size = event.size ?? 0, until = century.stopped ?? century.to, years = event.lasts ?? 1, to = event.year + years - 1
   return { from: event.year, to: Math.min(to, until), yearly: size / years, dead: (size / years) * (Math.min(to, until) - event.year + 1), over: to <= until }
 }
-/**
- * People killed by a war inside one country, from its first year to its last. The record keeps one number for each country and year, with disasters, epidemics
- * and famines in it: the dead of a famine are taken out, and in the years when one of the others struck, the war is given what it took in its other years.
- */
+/** People killed by the fighting inside one country, from one year to another. Those of its wars with other states, of its famines and of its disasters are counted with them. */
 export function deadIn({ century, place, from, to }: { century: Century; place: string; from: number; to: number }): number {
   const count = century.ids.length, home = century.ids.indexOf(place), last = Math.min(to, century.stopped ?? century.to)
-  const other = new Set(century.events.filter((event) => (event.type === 'pandemic' || event.type === 'nuclear-use' || event.type === 'ai' || event.type === 'ruin' || event.type === 'hazard') && (event.places.length === 0 || event.places.includes(place) || (event.size ?? 0) >= 1e6)).map((event) => event.year))
-  const famines = century.events.filter((event) => event.type === 'famine' && event.places[0] === place && event.year <= last && event.year > from - 6).map((event) => hungerOf({ century: century, event: event }))
-  const starved = (year: number): number => famines.reduce((sum, famine) => sum + (year >= famine.from && year <= famine.to ? famine.yearly : 0), 0)
-  const years = Array.from({ length: Math.max(0, last - from + 1) }, (_, k) => from + k), own = years.filter((year) => !other.has(year))
-  const killed = own.reduce((sum, year) => sum + Math.max(0, century.series.killed[(year - century.from) * count + home] - starved(year)), 0)
-  return own.length === 0 ? 0 : (killed / own.length) * years.length
+  return Array.from({ length: Math.max(0, last - from + 1) }, (_, k) => century.series.fallen[(from + k - century.from) * count + home]).reduce((sum, dead) => sum + dead, 0)
 }
 /** How many died of a disaster, an epidemic, a famine or a weapon. The page counts everyone killed in the year, and the text gives the same number: no more than that, and all of it where the event explains most of it. A disaster keeps its own dead, and a famine has the dead of all its years. */
 export function lossOf({ century, event }: { century: Century; event: Happening }): number {
@@ -52,7 +41,7 @@ export function lossOf({ century, event }: { century: Century; event: Happening 
   return all >= size * 1.5 ? size : all >= size * 0.5 || event.places.length > 0 || event.type !== 'hazard' ? all : 0
 }
 /** How many a slow epidemic has killed by the end of the record. It kills for decades, and the engine takes the same share of the people alive at each age of it. */
-export function slowDeadOf({ century, event }: { century: Century; event: Happening }): number {
+export function slowDeadOf({ century, event }: { century: Pick<Century, 'world' | 'from' | 'to' | 'stopped'>; event: Happening }): number {
   const { world, from, to, stopped } = century, until = stopped ?? to, share = (event.size ?? 0) / world[event.year - 1 - from].pop
   return Array.from({ length: Math.max(0, until - event.year + 1) }, (_, age) => share * slowPart({ age: age }) * world[event.year + age - 1 - from].pop).reduce((sum, value) => sum + value, 0)
 }

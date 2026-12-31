@@ -254,6 +254,7 @@ test('the kinds of event are weighed by the life score and by the people they ki
   const ranking = deadlyOf({ rows: seen, rare: (entry) => entry.title === machine.title })
   assert.deepEqual([ranking.rows.map((entry) => entry.title), ranking.title, ranking.text], [[machine.title, bomb.title, war.title], 'What kills most people hardly ever comes', 'An AI that kills almost everyone comes in only 1 century in 50. Averaged over all of them it still kills 165 million people a century.'])
   assert.deepEqual([deadlyOf({ rows: seen, rare: () => false })].map(({ title, text }) => [title, text])[0], ['What kills most people', 'An AI that kills almost everyone: 165 million people killed in the average century.'])
+  assert.match(deadlyOf({ rows: [...seen.slice(0, 2), { ...seen[2], dead: 160 }], rare: () => false }).text, /in the average century\. Too close to it to rank: nuclear weapons used \(160 million\)\.$/)
 
   // The page: its rows in the order of their bars, and the words that its own numbers give, checked against the largest of each count.
   assert.deepEqual(events.map((entry) => Math.abs(entry.total)), events.map((entry) => Math.abs(entry.total)).sort((a, b) => b - a))

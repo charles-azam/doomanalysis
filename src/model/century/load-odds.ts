@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import type { Dossier, Source } from './dossier.ts'
-import { century } from './engine.ts'
-import { middleIncome, wellOf } from './life.ts'
+import { today } from './clock.ts'
+import { middleIncome } from './life.ts'
 import { countryFiles, loadSetup, worldFile } from './load.ts'
+import { nowOf } from './now.ts'
 import type { Odds, Range } from './odds.ts'
 import type { Fact, Facts } from './words.ts'
 import type { Parameter } from './world-files.ts'
@@ -14,8 +15,7 @@ type Spread = { futures: number; decades: number[]; countries: Record<string, { 
 type History = { from: number; countries: Record<string, { life: number[] } | undefined> }
 
 const setup = loadSetup({ from: 2025 })
-/** The first year holds no draw, so one short run gives today's figures for every future. */
-const today = century({ setup: setup, seed: 1, to: setup.start.year })
+const present = nowOf({ setup: setup })
 let kept: { spread: Spread; history: History; files: Map<string, Dossier> } | null = null
 const data = (): NonNullable<typeof kept> => (kept ??= { spread: read<Spread>('spread.json'), history: read<History>('history.json'), files: new Map(countryFiles().map((file) => [file.iso3, file])) })
 
@@ -28,25 +28,25 @@ const cited = ({ source }: { source: Source | undefined }): Fact['source'] => (s
 
 export function loadOdds({ iso3 }: { iso3: string }): Odds {
   const { spread, history, files } = data()
-  const at = today.ids.indexOf(iso3)
+  const at = present.ids.indexOf(iso3)
   const entry = setup.start.countries[at]
   const file = files.get(iso3)
   const held = spread.countries[iso3]
   const now = {
-    income: middleIncome({ entry: entry, gdp: entry.gdp }), life: entry.life,
-    well: wellOf({ century: today, iso3: iso3, year: today.from }),
+    income: middleIncome({ entry: entry, gdp: present.of({ series: 'gdp', at: at }) }), life: present.of({ series: 'life', at: at }),
+    well: Math.round(100 * present.of({ series: 'score', at: at })) / 100,
   }
   const same = (value: number): Range => [value, value, value]
   const neat = (range: Range, digits: number): Range => range.map((value) => Number(value.toPrecision(digits))) as Range
-  const state = ['no armed conflict inside the country', 'an armed conflict inside the country, with fewer than 1,000 battle deaths in the year', 'a war inside the country, with 1,000 battle deaths or more in the year'][entry.civil]
+  const state = ['no armed conflict inside the country', 'an armed conflict inside the country, with fewer than 1,000 battle deaths in the year', 'a war inside the country, with 1,000 battle deaths or more in the year'][present.of({ series: 'civil', at: at })]
   const facts: Facts = {
     freedom: { today: `${entry.name} scored ${entry.libdem.toFixed(2)} in 2025 on an index of liberal democracy that runs from 0 to 1.`, source: vdem },
-    fighting: { today: `In 2025 the count held ${state}${entry.interstate > 0 ? ', and fighting with another state' : ''}.`, source: ucdp },
+    fighting: { today: `By the count of January to November, ${today} held ${state}${present.of({ series: 'interstate', at: at }) > 0 ? ', and fighting with another state' : ''}.`, source: ucdp },
     ...(entry.change === null ? {} : { growth: { today: `Output per person ${entry.change < 0 ? 'fell' : 'grew'} by ${Math.abs(entry.change * 100).toFixed(1)} per cent in the last year measured.`, source: bank } }),
   }
   for (const rival of file?.rivals ?? []) facts[`with:${rival.iso3}`] = { today: rival.about, source: cited({ source: file?.sources[rival.source] }) }
   return {
-    futures: spread.futures, years: [setup.start.year, ...(held ? spread.decades : [])],
+    futures: spread.futures, years: [today, ...(held ? spread.decades : [])],
     income: [same(now.income), ...(held?.gdp ?? []).map((range) => range.map((gdp) => middleIncome({ entry: entry, gdp: gdp })) as Range)].map((range) => neat(range, 3)),
     life: [same(now.life), ...(held?.life ?? [])].map((range) => neat(range, 3)),
     well: [same(now.well), ...(held?.share ?? [])].map((range) => neat(range, 3)),

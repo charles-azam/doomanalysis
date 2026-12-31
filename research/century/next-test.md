@@ -1,6 +1,6 @@
 # The next test: 2027 to 2029
 
-Written by `scripts/century/bets.ts` on 2026-12-30, from 10,000 futures. The same numbers and the same rule are in `src/data/century/bets.json`.
+Written by `scripts/century/bets.ts` on 2026-12-31, from 10,000 futures. The same numbers and the same rule are in `src/data/century/bets.json`.
 The simulation knows the record up to 2025, the country files read in December 2026, and UCDP’s provisional count of the deaths of January to November 2026. The commit that adds the file dates the forecast. The script refuses to write it again once 2027 has begun.
 
 ## What is asked of each country
@@ -8,7 +8,7 @@ The simulation knows the record up to 2025, the country files read in December 2
 | Question | Decided by | Out | Countries expected: simulation | Without the country files | Formula |
 | --- | --- | --- | --- | --- | --- |
 | A conflict begins inside the country in 2027, 2028 or 2029: 25 battle deaths in a year between a government and an armed group, after a year without | [UCDP/PRIO Armed Conflict Dataset, types 3 and 4](https://ucdp.uu.se/downloads/) | each June; 2029 in June 2030 | 9.2 | 9.2 | 11.2 |
-| A coup is attempted in 2027, 2028 or 2029, whether or not it succeeds | [Powell and Thyne, Global Instances of Coups](https://jonathanmpowell.com/coups/) | updated during the year; read in June 2030 | 5.1 | 5.2 | 7.5 |
+| A coup is attempted in 2027, 2028 or 2029, whether or not it succeeds | [Powell and Thyne, Global Instances of Coups](https://jonathanmpowell.com/coups/) | updated during the year; read in June 2030 | 4.9 | 5.0 | 7.5 |
 | A conflict inside the country kills 25 people or more in battle in 2029 | [UCDP/PRIO Armed Conflict Dataset, types 3 and 4](https://ucdp.uu.se/downloads/) | June 2030 | 31.4 | 31.4 | 32.3 |
 | A conflict inside the country kills 1,000 people or more in battle in 2029 | [UCDP/PRIO Armed Conflict Dataset, types 3 and 4, intensity 2](https://ucdp.uu.se/downloads/) | June 2030 | 8.6 | 8.6 | 10.9 |
 | A famine that kills 100,000 people or more begins in 2027, 2028 or 2029 | [World Peace Foundation, historic famines](https://worldpeacefoundation.org/project/history-future-of-famine/) | no fixed date; the first version that covers 2029 | 1.4 | 1.3 | 1.3 |
@@ -28,8 +28,8 @@ The monthly [UCDP Candidate Events](https://ucdp.uu.se/downloads/) show how it g
 | New famines of 100,000 deaths or more, 2027 to 2029 | 1 | 0 to 4 | 0 to 3 | World Peace Foundation |
 | New fights between two states, 2027 to 2029: 25 battle deaths in a year, after a year without | 3 | 1 to 5 | 1 to 5 | UCDP/PRIO Armed Conflict Dataset, type 2. A coalition counts once |
 | New wars between two states, 2027 to 2029: 1,000 battle deaths in a year, after a year with fewer | 1 | 0 to 2 | 0 to 2 | UCDP/PRIO Armed Conflict Dataset, type 2, intensity 2 |
-| Growth of world output, average of 2027 to 2029 | 3.11% a year | 0.84 to 5.43 | 1.48 to 4.78 | International Monetary Fund, World Economic Outlook of April 2030, at purchasing power |
-| Carbon dioxide from fuel and cement, 2029 against 2025 | 0.69% | -5.26 to 7.11 | -3.59 to 5.31 | Global Carbon Budget of November 2030, without ships and aircraft between countries |
+| Growth of world output, average of 2027 to 2029 | 2.91% a year | 0.65 to 5.22 | 1.28 to 4.57 | International Monetary Fund, World Economic Outlook of April 2030, at purchasing power |
+| Carbon dioxide from fuel and cement, 2029 against 2025 | 0.43% | -5.42 to 6.71 | -3.78 to 4.95 | Global Carbon Budget of November 2030, without ships and aircraft between countries |
 | Warming caused by people, 2029 | 1.46 °C above 1850–1900 | 1.42 to 1.51 | 1.42 to 1.51 | Indicators of Global Climate Change, the yearly update of 2030 |
 
 The same numbers, all but warming, were asked of the first three years after 7 past starts, 1980 to 2010. The ranges held 41 of 49 counts of conflicts, coups and wars, and 14 of 21 of famines, growth and carbon. The aim is eight in ten. The ranges of simple rules held 36 and 17. So the ranges here are 1.39 times as wide as the simulation gave them for famines, growth and carbon, and as it gave them for conflicts, coups and wars. Each factor is the smallest that holds eight in ten, and never under 1. Both are learned on 1980, 1985, 1990, 1995, 2000, 2005, 2010, whose first three years do not overlap. Of its own futures such a range holds 86%, because a range of whole numbers cannot be cut finer. The past starts are asked about the three years after the last year of their record. This forecast starts one year later: of 2026 it knows the country files and a provisional count of the dead. Every start is in `replay.md` and `fresh.md`.
@@ -96,7 +96,7 @@ Any one of these, on the data of all three years:
 - Coups: its Brier score or its log score is no better than the formula’s.
 - The world: fewer than 7 of the 11 numbers lie inside their ranges.
 - The world beside the simple rules: the simulation’s average miss is no smaller than theirs. It then counts as worse than the simple rules.
-- The world beside its own ranges: the simulation’s average miss is more than 1.51 times what its ranges promise.
+- The world beside its own ranges: the simulation’s average miss is more than 1.52 times what its ranges promise.
 
 The other questions and the order of the countries are published beside it and decide nothing: too few cases.
 
@@ -107,18 +107,18 @@ Three years hold few events. This is how often the simulation would beat the for
 | Question | The simulation’s chances are right | The formula’s chances are right |
 | --- | --- | --- |
 | New conflict | 89% | 4% |
-| Coup or attempt | 76% | 8% |
+| Coup or attempt | 75% | 8% |
 
 And this is how often each rule on the world would fail the simulation, over as many made-up outcomes as there are futures. In the first column the outcomes are the simulation’s own futures. Its ranges hold these 87% of the time, more than 80%, because a range of whole numbers cannot be cut finer. In the second the same futures spread 1.83 times wider around their middle, so that the ranges hold only 60%. In the third they come from the simple rules, each number on its own:
 
 | Rule | The simulation is right | Its ranges hold only 60% | The simple rules are right |
 | --- | --- | --- | --- |
 | Fewer than 7 of 11 inside | 3% | 47% | under 1% |
-| Miss no smaller than the simple rules’ | 16% | 22% | 88% |
-| Miss more than 1.51 times what the ranges promise | 5% | 61% | under 1% |
-| Any of the three | 22% | 73% | 88% |
+| Miss no smaller than the simple rules’ | 17% | 23% | 89% |
+| Miss more than 1.52 times what the ranges promise | 5% | 59% | under 1% |
+| Any of the three | 23% | 72% | 89% |
 
-The comparison with the simple rules shows whether the middles are in the wrong place. It shows little about ranges that are too narrow, because a surprise makes both sides miss. The last rule is there for these. All five rules together would fail a simulation that is right 47% of the time, if the three subjects were independent.
+The comparison with the simple rules shows whether the middles are in the wrong place. It shows little about ranges that are too narrow, because a surprise makes both sides miss. The last rule is there for these. All five rules together would fail a simulation that is right 49% of the time, if the three subjects were independent.
 
 ## The ten likeliest countries
 
@@ -127,30 +127,30 @@ The comparison with the simple rules shows whether the middles are in the wrong 
 | Simulation | Chance | Formula gives it | Deaths VIEWS expects in 2027, 2028 and 2029 | Formula’s own ten | Chance |
 | --- | --- | --- | --- | --- | --- |
 | Chad | 79% | 37% | 527, 812, 336 | Burundi | 38% |
-| Burundi | 73% | 38% | 1, 3, 4 | Chad | 37% |
-| Angola | 70% | 20% | 1, 2, 2 | Uganda | 33% |
-| Uganda | 57% | 33% | 2, 3, 3 | Afghanistan | 30% |
+| Burundi | 74% | 38% | 1, 3, 4 | Chad | 37% |
+| Angola | 69% | 20% | 1, 2, 2 | Uganda | 33% |
+| Uganda | 58% | 33% | 2, 3, 3 | Afghanistan | 30% |
 | Rwanda | 50% | 29% | 2, 2, 2 | Rwanda | 29% |
-| Togo | 41% | 15% | 6, 3, 3 | Türkiye | 28% |
+| Togo | 42% | 15% | 6, 3, 3 | Türkiye | 28% |
 | Türkiye | 34% | 28% | 16, 78, 172 | Algeria | 24% |
 | Tanzania | 24% | 14% | 1, 1, 2 | North Korea | 22% |
 | Algeria | 21% | 24% | 18, 17, 88 | Egypt | 21% |
-| South Sudan | 19% | 16% | 366, 302, 418 | Angola | 20% |
+| South Sudan | 18% | 16% | 366, 302, 418 | Angola | 20% |
 
 **Coup or attempt**
 
 | Simulation | Chance | Formula gives it | Formula’s own ten | Chance |
 | --- | --- | --- | --- | --- |
-| Guinea-Bissau | 39% | 32% | Guinea-Bissau | 32% |
-| Niger | 28% | 18% | Sudan | 28% |
-| Benin | 26% | 6% | Madagascar | 19% |
-| Burkina Faso | 26% | 18% | Burkina Faso | 18% |
-| Madagascar | 25% | 19% | Niger | 18% |
-| Sudan | 23% | 28% | Burundi | 17% |
-| Bolivia | 21% | 4% | Mali | 16% |
-| Mali | 18% | 16% | Chad | 16% |
-| Chad | 17% | 16% | Guinea | 13% |
-| Guinea | 16% | 13% | South Sudan | 13% |
+| Niger | 38% | 18% | Guinea-Bissau | 32% |
+| Guinea-Bissau | 33% | 32% | Sudan | 28% |
+| Sudan | 23% | 28% | Madagascar | 19% |
+| Burkina Faso | 23% | 18% | Burkina Faso | 18% |
+| Benin | 21% | 6% | Niger | 18% |
+| Madagascar | 20% | 19% | Burundi | 17% |
+| Bolivia | 18% | 4% | Mali | 16% |
+| Chad | 16% | 16% | Chad | 16% |
+| Mali | 15% | 16% | Guinea | 13% |
+| Guinea | 14% | 13% | South Sudan | 13% |
 
 **Conflict in 2029**
 
@@ -172,7 +172,7 @@ The comparison with the simple rules shows whether the middles are in the wrong 
 | Simulation | Chance | Formula gives it | Deaths VIEWS expects in 2027, 2028 and 2029 | Formula’s own ten | Chance |
 | --- | --- | --- | --- | --- | --- |
 | Ethiopia | 67% | 69% | 4,195, 6,684, 2,826 | DR Congo | 71% |
-| Yemen | 64% | 70% | 7,885, 7,318, 6,187 | Sudan | 71% |
+| Yemen | 65% | 70% | 7,885, 7,318, 6,187 | Sudan | 71% |
 | Pakistan | 62% | 62% | 3,730, 1,945, 1,545 | Yemen | 70% |
 | Sudan | 61% | 71% | 3,898, 6,465, 2,585 | Ethiopia | 69% |
 | Somalia | 60% | 61% | 1,492, 2,049, 1,845 | Myanmar | 68% |
@@ -186,16 +186,16 @@ The comparison with the simple rules shows whether the middles are in the wrong 
 
 | Simulation | Chance | Formula gives it | Formula’s own ten | Chance |
 | --- | --- | --- | --- | --- |
-| Yemen | 16% | 13% | DR Congo | 14% |
+| Yemen | 17% | 13% | DR Congo | 14% |
 | Sudan | 12% | 12% | Yemen | 13% |
 | Somalia | 11% | 6% | Sudan | 12% |
 | DR Congo | 11% | 14% | Burkina Faso | 9% |
 | Ethiopia | 10% | 9% | Ethiopia | 9% |
 | Pakistan | 7% | 4% | Somalia | 6% |
 | Burkina Faso | 6% | 9% | Myanmar | 6% |
-| Myanmar | 4% | 6% | Mali | 4% |
-| Mali | 4% | 4% | Pakistan | 4% |
-| Nigeria | 4% | 2% | Afghanistan | 3% |
+| Mali | 4% | 4% | Mali | 4% |
+| Myanmar | 4% | 6% | Pakistan | 4% |
+| Afghanistan | 3% | 3% | Afghanistan | 3% |
 
 VIEWS expects fewer than 25 deaths in each of the three years in Burundi (last conflict in 2024), Angola (last conflict in 2025), Uganda (last conflict in 2022), Rwanda (last conflict in 2025), Togo (last conflict in 2025). The simulation gives them a high chance because their peace is young: since 1990 44% of the peaces on record broke within three years. The two cannot both be right, and this question will tell.
 

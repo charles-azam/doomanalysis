@@ -21,6 +21,8 @@ its evidence, diagrams and tests. [The engine guide](research/century/engine.md)
 - **Century is the only forecast of the site.** It simulates 177 countries to 2100, 10,000 times. A percentage is the share of
   futures in which a thing happens. Statistics fitted on the record decide how often things happen, and accounting decides what is
   possible. What no record holds follows Claude’s readings in half of the futures and panels of forecasters in the other half.
+- **The predictions for 2027 are the one exception** (`/century/2027/`). Their chances are Claude’s reading of the news of December 2026, because the simulation moves by whole years and
+  does not follow the news; what it gives stands beside them, and both are scored as the year goes. Closed before the year began, they are never changed.
 - **AGI by the end of 2027 is assumed in every future** (Charles, 30 December 2026: "it has to be our main hypothesis now"). AI can then do most office work, and how fast it
   spreads is drawn. [The rules and their tests](research/century/agi.md). It is an assumption and no finding: most forecasters put it later, and a page that rests on it says so. The same futures
   with the forecasters’ years stand beside it (`work: 'later'`, and `'drawn'` for what is held against published forecasts).
@@ -31,6 +33,8 @@ its evidence, diagrams and tests. [The engine guide](research/century/engine.md)
 - The forecast made from Wikipedia and the decision model Jev was retired on 25 December 2026. It is under the tag `v0.4` with its
   data, commands, research and rules. Nothing in the tree reads it. Its addresses redirect in `worker/index.ts`.
 - What it found on who controls each step of a supply chain stays, on the industry pages (`src/data/chains/`, `Holders.astro`).
+- **Today is the end of 2026** (`src/model/century/clock.ts`), and 2027 is the first simulated year. Pages and counts of futures take today from there, never from the first row of a run, which is 2025.
+  A figure measured in 2025 keeps its year.
 - **No page starts on a country the reader did not choose**, and none guesses one: readers come from everywhere, first of all
   the United States and China. A page of the atlas opens on the world. A choice is kept from page to page.
 - This repository is public. Record methods, evidence, decisions and limits. Keep personal notes, conversations,

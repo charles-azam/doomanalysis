@@ -1,4 +1,4 @@
-import { arcsOf, type Arc } from './arcs.ts'
+import { arcsOf, overIn, underWay, type Arc } from './arcs.ts'
 import { deadIn } from './measure.ts'
 import type { Century, Happening, Setup } from './setup.ts'
 
@@ -21,7 +21,7 @@ export const ways = {
 } as const
 export type Way = keyof typeof ways
 
-type Run = Pick<Century, 'events' | 'ids' | 'stopped' | 'world' | 'from' | 'to'> & { series: Pick<Century['series'], 'civil' | 'killed'> }
+type Run = Pick<Century, 'events' | 'ids' | 'stopped' | 'world' | 'from' | 'to'> & { series: Pick<Century['series'], 'civil' | 'fallen'> }
 /** The wars between two states that were being fought when the futures part, with what each had killed by then: those of the year of the start, and those that killed 1,000 or more in the year after it. */
 export type Old = Record<string, number>
 export function oldOf({ setup }: { setup: Pick<Setup, 'pairs' | 'seen'> & { start: Pick<Setup['start'], 'year'> } }): Old {
@@ -30,9 +30,9 @@ export function oldOf({ setup }: { setup: Pick<Setup, 'pairs' | 'seen'> & { star
   return Object.fromEntries([...pairs].map((pair) => [pair, (setup.pairs.spent[start]?.[pair] ?? 0) + (seen[pair] ?? 0)]))
 }
 
-/** How many civil wars begin in a row of years, by the same rule: 2 is a year of war, 1 one of less fighting, 0 one of peace. One that is under way in the first year counts. */
+/** How many civil wars begin in a row of years, by the same rule: 2 is a year of war, 1 one of less fighting, 0 one of peace. One that is under way in the first year began before it. */
 export function beginningsOf({ levels }: { levels: readonly number[] }): number {
-  let count = 0, quiet = Infinity
+  let count = 0, quiet = levels[0] === 2 ? 0 : Infinity
   for (const level of levels) {
     if (level === 2) { if (quiet >= 4) count++; quiet = 0 }
     else quiet = level === 0 ? Infinity : quiet + 1
@@ -42,8 +42,8 @@ export function beginningsOf({ levels }: { levels: readonly number[] }): number 
 
 /** A civil war that begins after the start, by the key of the event that begins it. */
 export type Civil = { place: string; key: string; about: string | null; year: number; to: number; dead: number }
-/** How one war of today ends: the year in which it is over, null where the record ends first; the first year in which it is back; and whom it kills from the second year on. */
-export type Closed = { over: number | null; way: Way; again: number | null; dead: number | null }
+/** How one war of today ends: the year in which it is over, null where the record ends first; the year in which it is settled, where that comes later; the first year in which it is back; and whom it kills from the second year on. */
+export type Closed = { over: number | null; settled: number | null; way: Way; again: number | null; dead: number | null }
 export type Fights = { civil: Civil[]; today: Record<string, Closed> }
 
 const wayOf = ({ arc, sides }: { arc: Arc; sides: string[] }): Way => {
@@ -63,18 +63,17 @@ const wayOf = ({ arc, sides }: { arc: Arc; sides: string[] }): Way => {
 export function fightsIn({ run, old }: { run: Run; old: Old }): Fights {
   const { ids, from, stopped, series } = run, count = ids.length, until = stopped ?? run.to, second = from + 1
   const inside = ids.filter((_, at) => series.civil[count + at] === 2)
-  // The record tells what begins. What was already going on gets a beginning here, so that its end is joined to it.
+  // The wars between states get a beginning here too.
   const known = (type: Happening['type'], places: string[]): Happening => ({ n: -1, year: from, type: type, key: `known:${places.join('-')}`, places: places, detail: 'known', because: [] })
-  const arcs = arcsOf({ events: [...inside.map((iso3) => known('conflict-rise', [iso3])), ...Object.keys(old).map((pair) => known('interstate-war', pair.split('-'))), ...run.events.filter((event) => !(event.type === 'interstate-war' && event.detail === 'known'))], stopped: stopped }), all = arcs.flatMap((arc) => [arc, ...arc.allies])
-  const over = (arc: Arc): number | null => (arc.cool ?? arc.struck ?? arc.end)?.year ?? null
+  const arcs = arcsOf({ events: [...underWay({ run: run }), ...Object.keys(old).map((pair) => known('interstate-war', pair.split('-'))), ...run.events.filter((event) => !(event.type === 'interstate-war' && event.detail === 'known'))], stopped: stopped }), all = arcs.flatMap((arc) => [arc, ...arc.allies])
   const century = run as unknown as Century
   const today = Object.fromEntries(all.filter((arc) => arc.known && (!arc.between ? inside.includes(arc.places[0]) : true)).map((arc): [string, Closed] => {
-    const id = arc.places.join('-'), sides = [...arc.places].sort(), end = over(arc), again = end === null ? undefined : all.find((other) => !other.known && other.between === arc.between && [...other.places].sort().join('-') === sides.join('-') && other.war.year >= end)
+    const id = arc.places.join('-'), sides = [...arc.places].sort(), end = overIn({ arc: arc }), way = end === null ? 'never' : wayOf({ arc: arc, sides: sides }), again = end === null ? undefined : all.find((other) => !other.known && other.between === arc.between && [...other.places].sort().join('-') === sides.join('-') && other.war.year >= end)
     const dead = !arc.between ? deadIn({ century: century, place: arc.places[0], from: second + 1, to: end ?? until }) : arc.end?.size === undefined ? null : Math.max(0, arc.end.size - (old[id] ?? 0))
-    return [id, { over: end, way: end === null ? 'never' : wayOf({ arc: arc, sides: sides }), again: again?.war.year ?? null, dead: dead === null ? null : Math.round(dead) }]
+    return [id, { over: end, settled: way !== 'fades' && end !== null && arc.end !== null && arc.end.year > end ? arc.end.year : null, way: way, again: again?.war.year ?? null, dead: dead === null ? null : Math.round(dead) }]
   }))
   const civil = arcs.filter((arc) => !arc.known && !arc.between).map((arc): Civil => {
-    const [place] = arc.places, to = over(arc) ?? until
+    const [place] = arc.places, to = overIn({ arc: arc }) ?? until
     return { place: place, key: arc.war.key, about: arc.about ?? null, year: arc.war.year, to: to, dead: Math.round(deadIn({ century: century, place: place, from: arc.war.year, to: to })) }
   })
   return { civil: civil, today: today }

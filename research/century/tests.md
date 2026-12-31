@@ -41,21 +41,21 @@ Written on 26 December 2026, before the engine knew these dangers ([the ranking 
 
 ### What they gave
 
-Run on 26 December 2026, on 28 December with the engine that counts the jobs lost to AI, and on 30 December with [AGI by 2027](agi.md) (`scripts/century/dangers.ts 300 9 --write`). The figures are those of the last run: 300 pairs of futures under each assumption, without those that stop before 2100. The levels of test 21 are read on all 10,000 futures of the site, with the dangers (`levels.json`) and without (`levels-without.json`). The figures follow the order of the three assumptions. The first runs failed tests 15 and 19 and showed two mistakes in the new rules, told in [dangers.md](dangers.md). The rules were corrected and the limits were not.
+Run on 26 December 2026, on 28 December with the engine that counts the jobs lost to AI, on 30 December with [AGI by 2027](agi.md) and on 31 December from the corrected start (`scripts/century/dangers.ts 300 9 --write`). The figures are those of the last run: 300 pairs of futures under each assumption, without those that stop before 2100. The levels of test 21 are read on all 10,000 futures of the site, with the dangers (`levels.json`) and without (`levels-without.json`). The figures follow the order of the three assumptions. The first runs failed tests 15 and 19 and showed two mistakes in the new rules, told in [dangers.md](dangers.md). The rules were corrected and the limits were not.
 
 | | Found | |
 |---|---|---|
 | 15 | 72 per 100,000; 120 in the poorest quarter, −12 in the richest | passed |
-| 16 | 4.5, 4.9, 5.1 | passed |
-| 17 | in 47% of futures; the middle one kills 0.65% | passed |
+| 16 | 4.2, 4.6, 4.8 | passed |
+| 17 | in 48% of futures; the middle one kills 0.66% | passed |
 | 18 | the world −2.1%, the poorest tenth −7.3%, the richest −0.8% | passed |
 | 19 | India −2.8, −8.0, −8.0%; the world −1.4, −3.9, −3.9% | **failed**: under 3% in India where canals take over, over 3% for the world |
 | 20 | 7.2 to 46 million, more in the warmer half | passed |
-| 21 | more dead in 100% of pairs under each; life score +0.007, −0.6, −0.6%; level 3 or worse 33.0 → 33.1%, 54.2 → 56.0%, 77.8 → 77.7% | **failed** twice: the life score is no lower where societies adapt, and one future of 10,000 fewer reaches level 3 where crises set each other off (7,774 against 7,775) |
+| 21 | more dead in 100% of pairs under each; life score +0.006, −0.6, −0.6%; level 3 or worse 30.8 → 30.9%, 51.4 → 53.1%, 75.3 → 75.2% | **failed** twice: the life score is no lower where societies adapt, and nine futures of 10,000 fewer reach level 3 where crises set each other off (7,518 against 7,527) |
 | 22 | the same, on 6 runs from 1980, 1995 and 2010, and on the 7,000 of `replay.ts` | passed |
-| 23 | each that passed still passes; 8 and 12 failed without these dangers too | passed |
+| 23 | when these dangers were added each that passed still passed; 8 and 12 failed without them too | passed |
 
-**Test 21 depends on how many futures are read.** In the first run, on 286 pairs where societies adapt, one future fewer reached level 3 with the dangers than without, and the test would fail. On 946 pairs the two shares were equal. So few cannot decide it, and all 10,000 are counted. Where societies adapt, 11 more reached it in the first run, 3 more in the second and 6 more in the third. It passed the first two runs and fails the third, by one future under another assumption. The limit does not move. Where societies adapt, these dangers hardly change the level. What a danger changes early in a future changes all that follows, and now and then for the better.
+**Test 21 depends on how many futures are read.** In the first run, on 286 pairs where societies adapt, one future fewer reached level 3 with the dangers than without, and the test would fail. On 946 pairs the two shares were equal. So few cannot decide it, and all 10,000 are counted. Where societies adapt, 11 more reached it in the first run, 3 in the second, 6 in the third and 4 in the fourth. It passed the first two runs and fails since, by one future and then by nine under another assumption. The limit does not move. Where societies adapt, these dangers hardly change the level. What a danger changes early in a future changes all that follows, and now and then for the better.
 
 ## The five levels
 
@@ -73,26 +73,26 @@ Deaths and lost living conditions are counted apart. A future takes the worse of
 
 ## The results
 
-Run on 30 December 2026 with the engine that made the site’s futures (`scripts/century/tests.ts 240 9 --write`), in which [AGI comes by 2027](agi.md). Earlier runs were on 26 and 28 December; the same two tests failed. 240 futures under each assumption, the first 45 of them for tests 1 to 7, and 60 from each past start. Tests 8 and 14 are read on the 10,000 futures of the site (`levels.ts`), and test 10 on the past starts of `replay.ts`, 1,000 runs each. The method page shows the same table. The first figure is where societies adapt, the second where they adapt badly, the third where crises set each other off.
+Run on 31 December 2026 with the engine that made the site’s futures (`scripts/century/tests.ts 240 9 --write`), in which [AGI comes by 2027](agi.md) and the first simulated year is 2027. Earlier runs were on 26, 28 and 30 December; 8 and 12 failed each time, and 3 fails since the start was corrected. 240 futures under each assumption, the first 45 of them for tests 1 to 7, and 60 from each past start. Tests 8 and 14 are read on the 10,000 futures of the site (`levels.ts`), and test 10 on the past starts of `replay.ts`, 1,000 runs each. The method page shows the same table. The first figure is where societies adapt, the second where they adapt badly, the third where crises set each other off.
 
 | | Asked | Found | |
 |---|---|---|---|
-| 1 | −18.2 to −7.6% | −14.2, −15.4, −14.7% | passed |
-| 2 | −13.8 to −4.7% | −10.4, −11.1, −11.0% | passed |
-| 3 | −30.3 to −22.3% | −24.3, −23.7, −23.5% | passed |
-| 4 | × 1.64 to 3.40 | × 2.11, 2.14, 2.19 | passed |
-| 5 | × 1.10 to 2.18 | × 1.27, 1.29, 1.20 | passed |
-| 6 | × 0.93 to 2.10 | × 1.65, 1.98, 1.98 | passed |
-| 7 | × 0.96 to 1.95 | × 1.49, 1.61, 1.55 | passed |
-| 8 | 20 to 40 in the middle future under the mildest; 30 inside the range from 1980 | 9; 16 to 74 | **failed** on the first half |
+| 1 | −18.2 to −7.6% | −13.5, −14.6, −14.3% | passed |
+| 2 | −13.8 to −4.7% | −10.5, −11.4, −11.2% | passed |
+| 3 | −30.3 to −22.3% | −22.6, −22.0, −22.3% | **failed** under the last two |
+| 4 | × 1.64 to 3.40 | × 2.16, 2.30, 2.22 | passed |
+| 5 | × 1.10 to 2.18 | × 1.33, 1.29, 1.27 | passed |
+| 6 | × 0.93 to 2.10 | × 1.70, 1.98, 2.04 | passed |
+| 7 | × 0.96 to 1.95 | × 1.61, 1.70, 1.60 | passed |
+| 8 | 20 to 40 in the middle future under the mildest; 30 inside the range from 1980 | 7; 11 to 67 | **failed** on the first half |
 | 9 | inside in 70% or more | 11 of 14 | passed |
-| 10 | at most 5% worse than before, better than “nothing changes” | level on average, better on all 16 totals that have it | passed on average, not on four of 18 totals |
+| 10 | at most 5% worse than before, better than “nothing changes” | level on average, better on all 16 totals that have it | passed on average, not on two of 18 totals |
 | 11 | poorer in 90% of pairs | 100% under each | passed |
-| 12 | more often after 2075 | 0.58 then 0.42 a year; 0.61 then 0.59; 0.64 then 0.76 | **failed** under the first two |
+| 12 | more often after 2075 | 0.58 then 0.41 a year; 0.61 then 0.58; 0.64 then 0.74 | **failed** under the first two |
 | 13 | in every future | 100% | passed |
-| 14 | never rarer | 33.1, 56.0, 77.7% | passed |
+| 14 | never rarer | 30.9, 53.1, 75.2% | passed |
 
-The rule above says that the site shows no forecast if a test fails. Two failed, and Charles decided on 26 December 2026 to publish it all the same, with both shown as failed on the method page.
+The rule above says that the site shows no forecast if a test fails. Two failed on 26 December 2026, and Charles decided to publish it all the same, with every failed test shown as failed on the method page.
 
 **What to know before trusting them.**
 
@@ -100,9 +100,10 @@ The rule above says that the site shows no forecast if a test fails. Two failed,
 - **The engine was corrected twice after it had first been fixed.** The limits did not move.
   1. It let no country recover from a fall. That met test 3, which looks ten years ahead, but after thirty years its countries stood 35% behind the others, against 24% on record. The rule now follows the record after ten years too (`scripts/century/healing.ts`).
   2. An independent reading found that every country got back the average cost of crises, whatever its income. Rich countries, which have few, gained from it. A country now gets back what one of its income and size usually loses. The same reading found six smaller faults. Among them, the dead and those who lost their living conditions were added, against what is written above.
-- **Test 8 fails by more since AGI comes by 2027.** With the date of AI drawn it gave 19 countries on 10,000 futures, one short of the limit. It now gives 9: AI brings growth to most countries, and fewer are poorer in 2070 than in 2025. The limit was written before that assumption and does not move. The repair that the reader proposed for the second fault gave 22 on 160 futures, and was not taken: it gave the world back whatever crises cost it, so no crisis could make the world poorer.
+- **Test 3 fails by a hair.** Until 31 December the script judged tests 1 to 7 only where societies adapt. All seven passed under the other two assumptions as well, so nothing hung on it. That day test 3 fell just short of its range under those two, and each test is now judged under every assumption. A country hit by a deep fall of output comes back a little faster than on record. The limit and the engine stay as they are.
+- **Test 8 fails by more since AGI comes by 2027.** With the date of AI drawn it gave 19 countries on 10,000 futures, one short of the limit. It now gives 7: AI brings growth to most countries, and fewer are poorer in 2070 than in 2025. The limit was written before that assumption and does not move. The repair that the reader proposed for the second fault gave 22 on 160 futures, and was not taken: it gave the world back whatever crises cost it, so no crisis could make the world poorer.
 - **Test 12 counts storms and floods that killed many, and famines.** They grow rarer where societies adapt, and hardly change where they adapt badly, because richer people are better sheltered from them. The storms and floods themselves come more often in every future. The test asked for the first and is not read otherwise afterwards.
-- **Test 10 passes on the average.** Its limit did not say whether it holds for the average or for each total. Four of the 18 are over 5% worse than before: countries in conflict today, fights between two states, child deaths and oil.
+- **Test 10 passes on the average.** Its limit did not say whether it holds for the average or for each total. Two of the 18 are over 5% worse than before: countries in conflict today and fights between two states.
 - **A rule on debt was wrong until 28 December 2026.** It gave rich countries the odds of default of poor ones, and Japan failed to pay by 2036 in 41% of 400 futures, the United States in 33%. The record says that rich countries carry the same debt at [about a third of the risk](debt.md). With the rule corrected they are 12% and 11%. No test had seen it.
 - **The jobs lost to AI have tests of their own**, written before the rule: see [AI and work](ai-work.md). So has the assumption that [AGI comes by 2027](agi.md).
 - **The past does not test the rules that carry most.** How one crisis feeds the next, debt crises, the jobs lost to AI, the pressure on industry and the damage above 2 °C act from 2025 on. Tests 9 and 10 run without them.

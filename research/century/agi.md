@@ -65,7 +65,7 @@ Test 38 is the one most likely to fail. Until now the engine made almost nothing
 
 | Test | Result | |
 |---|---|---|
-| 30 | the stamp of the engine is the one of 28 December | passes |
+| 30 | the stamp of the engine was the one of 28 December until 31 December, when the starting years were corrected for every future (section 11 of [the guide](engine.md)) | passes |
 | 31 | 0.6 points in the middle; 0.16 in the lowest tenth, 1.95 in the highest | passes |
 | 32 | none at the end of 2026, 1.2% at the end of 2027 | passes |
 | 33 | 9.4% a year or less in nine futures in ten. The record is 17% (Libya from 1960, on oil), and China’s best is 9.6% | passes |
@@ -83,16 +83,16 @@ The 10,000 futures of the site, with all thirteen rules, where societies adapt b
 
 | | The date of AI drawn | AGI by 2027 |
 |---|---|---|
-| Average life in 2100: good or great | 11.3% | 15.9% |
-| Fair | 60.9% | 61.3% |
-| Hard or harsh | 22.5% | 15.3% |
-| Ended: machines in control, or more than half of all people killed within a year | 5.3% | 7.6% |
-| One person in ten killed within ten years, or ended | 13.3% | 17.4% |
-| of them, machines in control as the main cause | 3.9% | 8.1% |
+| Average life in 2100: good or great | 12.1% | 16.5% |
+| Fair | 61.1% | 61.2% |
+| Hard or harsh | 21.7% | 14.7% |
+| Ended: machines in control, or more than half of all people killed within a year | 5.2% | 7.7% |
+| One person in ten killed within ten years, or ended | 13.2% | 17.7% |
+| of them, machines in control as the main cause | 3.9% | 8.6% |
 
 **AGI by 2027 makes both ends likelier.** More futures end well, and more end in a catastrophe. Nearly all of the added catastrophes come from machines. Claude’s three readings give an escape in the century 12 to 14 chances in 100 if progress is that fast, against 1 to 5 if it is slower (rule 8). This is a judgment: no record holds such an event.
 
-**The answer of societies weighs as much as the date.** Good or great futures are 23.7% where societies adapt, 15.9% where they adapt badly and 12.6% where crises set each other off.
+**The answer of societies weighs as much as the date.** Good or great futures are 24.8% where societies adapt, 16.5% where they adapt badly and 13.1% where crises set each other off.
 
 ### What the trials add
 
@@ -100,27 +100,27 @@ The 10,000 futures of the site, with all thirteen rules, where societies adapt b
 
 | | The date of AI drawn | AGI by 2027 | AGI by 2027, every job kept |
 |---|---|---|---|
-| Average life in 2100: good or great | 13.0% | 16.8% | 21.5% |
-| Fair | 58.5% | 58.8% | 57.3% |
-| Hard or harsh | 22.7% | 17.7% | 14.3% |
-| Ended: machines in control, or more than half of all people killed within a year | 5.8% | 6.7% | 6.8% |
-| One person in ten killed within ten years, or ended | 14.3% | 17.3% | 17.7% |
-| World output in 2050, trillion dollars | 340 | 483 (281 to 949) | 494 |
-| Life expectancy in 2100 | 83.3 | 86.2 (82.7 to 89.4) | 86.1 |
-| Coups in the century | 49 | 52 | 41 |
-| Falls of democracy in the century | 164 | 164 | 148 |
+| Average life in 2100: good or great | 14.0% | 17.2% | 22.7% |
+| Fair | 57.8% | 58.3% | 57.7% |
+| Hard or harsh | 22.7% | 17.8% | 12.8% |
+| Ended: machines in control, or more than half of all people killed within a year | 5.5% | 6.7% | 6.8% |
+| One person in ten killed within ten years, or ended | 13.8% | 17.8% | 18.0% |
+| World output in 2050, trillion dollars | 338 | 482 (278 to 914) | 491 |
+| Life expectancy in 2100 | 83.4 | 86.2 (82.7 to 89.4) | 86.1 |
+| Coups in the century | 47 | 49 | 39 |
+| Falls of democracy in the century | 156 | 154 | 139 |
 
-Pair by pair, AGI by 2027 adds 3.8 points (give or take 2.1) of good futures, takes 5.0 (2.3) from the hard or harsh ones and adds 3.0 (2.0) to those that hold a catastrophe. Losing the jobs costs 4.7 points of good futures (2.1).
+Pair by pair, AGI by 2027 adds 3.2 points (give or take 2.1) of good futures, takes 4.8 (2.3) from the hard or harsh ones and adds 4.0 (2.0) to those that hold a catastrophe. Losing the jobs costs 5.5 points of good futures (2.1).
 
 | With AGI by 2027 | 2030 | 2035 | 2040 | 2050 | 2075 | 2100 |
 |---|---|---|---|---|---|---|
-| Out of work in the rich democracies, beyond today’s | 2.5% (1 to 9) | 13% (3 to 31) | 21% (8 to 38) | 28% (13 to 47) | 6% (0 to 27) | 1% (0 to 12) |
+| Out of work in the rich democracies, beyond today’s | 2.5% (1 to 9) | 13% (3 to 31) | 21% (8 to 38) | 28% (13 to 47) | 7% (0 to 27) | 1% (0 to 12) |
 | Income that their households miss | 1% | 6% | 10% | 14% | 10% | 8% |
-| World output beside the drawn date | +3% | +9% | +20% | +42% | +61% | +48% |
+| World output beside the drawn date | +3% | +9% | +20% | +42% | +61% | +46% |
 
 The advances the engine names come sooner. Median years, with the date drawn and with AGI by 2027: a cancer vaccine made for one patient 2045 and 2040, new antibiotics 2050 and 2040, prevention of Alzheimer’s 2054 and 2045, a first medicine against ageing 2061 and 2050, fusion on the grid 2052 and 2042, a household robot 2045 and 2037.
 
-**The pace of the spread changes little.** Good or great futures are 16% both where AI spreads in under five years and where it takes over ten.
+**The pace of the spread changes little.** Good or great futures are 17% where AI spreads in under five years and 16% where it takes over ten.
 
 ## What is not in it
 
@@ -171,6 +171,8 @@ So democracies fell with incomes, and nothing on record shows that work lost whi
 | 40 | 1.18 on runs from 1990 and 1.15 on the AGI futures, near the bottom of 1.13 to 2.27 | passes |
 | 41 | 12.9% | passes |
 | 42 | 14.8% | passes |
+
+**Run again on 31 December 2026**, after the starting years were corrected (futures 1 to 600, tests 33 to 36 and 38): every one of them comes out as above. Test 38 gives 10.6% more falls, 9.5% against 8.6%, and still passes barely.
 
 **What it means.** On the record, work lost shakes a rich democracy little by itself: in ten years about one more falls in a hundred. A democracy that loses income is in danger. In the AGI futures 15% of the democracies that lose no output fall within ten years, 26% of those that lose 10 to 20 points of it and 36% of those that lose over 30. What weighs is whether the income of the machines reaches households.
 

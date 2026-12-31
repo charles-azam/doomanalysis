@@ -21,8 +21,8 @@ const setup = slim({ setup: loadSetup({ from: 2025 }) }), words = loadWords(), c
 /** A made-up century of five states in which nothing happens but what `events` says, and in which fighting inside a country kills whom `inside` says each year. */
 function made({ events, dead, inside = [] }: { events: Partial<Happening>[]; dead: number; inside?: { iso3: string; from: number; to: number; yearly: number }[] }): Century {
   const ids = ['CHN', 'KAZ', 'TWN', 'UGA', 'UZB'], years = 76, flat = (value: number): Float64Array => new Float64Array(years * ids.length).fill(value)
-  const series = Object.fromEntries(['pop', 'gdp', 'civil', 'interstate', 'killed', 'slow'].map((name) => [name, flat(name === 'pop' ? 5e7 : name === 'gdp' ? 1e4 : 0)]))
-  for (const { iso3, from, to, yearly } of inside) for (let year = from; year <= to; year++) { const row = (year - 2025) * ids.length + ids.indexOf(iso3); series.civil[row] = 2; series.killed[row] = yearly }
+  const series = Object.fromEntries(['pop', 'gdp', 'civil', 'interstate', 'killed', 'fallen', 'slow'].map((name) => [name, flat(name === 'pop' ? 5e7 : name === 'gdp' ? 1e4 : 0)]))
+  for (const { iso3, from, to, yearly } of inside) for (let year = from; year <= to; year++) { const row = (year - 2025) * ids.length + ids.indexOf(iso3); series.civil[row] = 2; series.killed[row] = yearly; series.fallen[row] = yearly }
   return {
     seed: 7, from: 2025, to: 2100, ids: ids, stopped: null, series: series,
     world: Array.from({ length: years }, (_, k) => ({ year: 2025 + k, pop: 2.5e8, dead: k === years - 1 ? dead : 0 })),

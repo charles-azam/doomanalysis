@@ -146,7 +146,7 @@ const thousand = (value: number): string => `$${Math.round(value / 1000).toLocal
     </ul>
   </figure>}
   {parted && <figure>
-    <figcaption><h3>Income in 2100, by how soon AI comes</h3><small class="grey">$ a year for each person, scale of ratios · black: {thousand(today)} today{few.length > 0 && ` · not drawn, under ${fewest} futures: ${few.map((road) => `${road.name} (${road.behind})`).join(', ')}`}</small></figcaption>
+    <figcaption><h3>Income in 2100, by how soon AI comes</h3><small class="grey">$ a year for each person, scale of ratios · black: {thousand(today)} in 2025{few.length > 0 && ` · not drawn, under ${fewest} futures: ${few.map((road) => `${road.name} (${road.behind})`).join(', ')}`}</small></figcaption>
     <ul class="ranges">
       {roads.map((entry) => (
         <li>

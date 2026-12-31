@@ -5,6 +5,7 @@ import { geoGraticule10, geoNaturalEarth1, geoOrthographic, geoPath } from 'd3-g
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import geography from 'world-atlas/countries-110m.json' with { type: 'json' }
+import ahead from '../src/data/century/ahead.json' with { type: 'json' }
 import endsFile from '../src/data/century/ends.json' with { type: 'json' }
 import spread from '../src/data/century/spread.json' with { type: 'json' }
 import start from '../src/data/century/starts/2025.json' with { type: 'json' }
@@ -15,10 +16,9 @@ import { illustrations } from '../src/data/production/figures.ts'
 import { routes } from '../src/data/production/index.ts'
 import { pictures, pictureSize } from '../src/data/share.ts'
 import { ranked, referenceYear } from '../src/model/atlas-present.ts'
-import { century } from '../src/model/century/engine.ts'
+import { today } from '../src/model/century/clock.ts'
 import { groupsOf, squaresOf, type EndsFile } from '../src/model/century/ends.ts'
 import { gradeOf, grades as scoreGrades } from '../src/model/century/grades.ts'
-import { loadSetup } from '../src/model/century/load.ts'
 import { mapScale, missingColor } from '../src/model/map-scale.ts'
 
 /**
@@ -132,11 +132,11 @@ function globe({ x, y, radius, turn, fills }: { x: number; y: number; radius: nu
   )
 }
 
-/** The life score of every country in 2025, and in the middle of all futures in 2100, in the colours of the book. */
+/** The life score of every country today, and in the middle of all futures in 2100, in the colours of the book. */
 function centuryPicture(): string {
-  const run = century({ setup: loadSetup({ from: 2025 }), seed: 1, to: 2025 })
-  const colored = (score: (iso3: string, at: number) => number): Map<string, string> => new Map(run.ids.flatMap((iso3, at) => { const place = placeOf({ iso3: iso3 }); return place ? [[place.numeric, scoreGrades[gradeOf({ share: score(iso3, at) })].color]] : [] }))
-  const now = colored((_, at) => run.series.score[at])
+  const scores = ahead.countries as unknown as Record<string, { score: number[][] }>, ids = Object.keys(scores)
+  const colored = (score: (iso3: string) => number): Map<string, string> => new Map(ids.flatMap((iso3) => { const place = placeOf({ iso3: iso3 }); return place ? [[place.numeric, scoreGrades[gradeOf({ share: score(iso3) })].color]] : [] }))
+  const now = colored((iso3) => scores[iso3].score[0][1])
   const later = colored((iso3) => (spread.countries as unknown as Record<string, { share: number[][] }>)[iso3].share.at(-1)![1])
   const turn: [number, number] = [-20, -15]
   const step = 36
@@ -144,11 +144,11 @@ function centuryPicture(): string {
     body:
       head +
       text({ x: 53, y: 186, size: 74, words: 'Century' }) +
-      ['A history of the 21st', 'century, written in 2100,', 'from a simulation of', `${run.ids.length} countries`].map((words, index) => text({ x: 56, y: 236 + 32 * index, size: 25, words: words, color: soft })).join('') +
+      ['A history of the 21st', 'century, written in 2100,', 'from a simulation of', `${ids.length} countries`].map((words, index) => text({ x: 56, y: 236 + 32 * index, size: 25, words: words, color: soft })).join('') +
       scoreGrades.map((grade, index) => `<rect x="56" y="${401 + step * index - 17}" width="20" height="20" fill="${grade.color}"/>` + text({ x: 88, y: 401 + step * index, size: 24, words: grade.name })).join('') +
       globe({ x: 575, y: 362, radius: 186, turn: turn, fills: now }) +
       globe({ x: 965, y: 362, radius: 186, turn: turn, fills: later }) +
-      text({ x: 575, y: 152, size: 30, words: '2025', bold: true, anchor: 'middle' }) +
+      text({ x: 575, y: 152, size: 30, words: `${today}`, bold: true, anchor: 'middle' }) +
       text({ x: 965, y: 152, size: 30, words: '2100', bold: true, anchor: 'middle' }) +
       text({ x: 965, y: 592, size: 25, words: `the middle of ${spread.futures.toLocaleString('en-US')} futures`, color: soft, anchor: 'middle' }),
   })

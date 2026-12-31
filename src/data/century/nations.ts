@@ -2,7 +2,8 @@ import observations from '../atlas/observations.json' with { type: 'json' }
 import { placeOf } from '../places.ts'
 import aheadFile from './ahead.json' with { type: 'json' }
 import historyFile from './history.json' with { type: 'json' }
-import type { AheadFile, Range, Track } from '../../model/century/ahead.ts'
+import { aheadYears, type AheadFile, type Range, type Track } from '../../model/century/ahead.ts'
+import { today } from '../../model/century/clock.ts'
 import { countryPath } from '../../model/country-path.ts'
 
 /** The 177 countries as their pages show them, the largest first. Read only while the site is built. */
@@ -26,12 +27,12 @@ export function nationOf({ iso3 }: { iso3: string }): Nation {
 const articled = /^(United|Netherlands|Philippines|Maldives|Bahamas|Gambia|Comoros|Solomon|Central African|Democratic Republic|Dominican Republic|Republic of|Czech Republic)/
 export const inSentence = ({ name }: { name: string }): string => (articled.test(name) ? `the ${name}` : name)
 
-/** What is known of a country since 1960, and the range of its futures. */
+/** What is on record of a country since 1960, with today as its last point: 2026 is estimated from what is known of it. Then the range of its futures, from today on. */
 export type Line = { past: [year: number, value: number][]; ahead: [year: number, ...Range][] }
 export function lineOf({ iso3, track }: { iso3: string; track: Exclude<Track, 'score'> }): Line {
   const key = track === 'income' ? 'gdp' : track === 'people' ? 'pop' : 'life'
   return {
-    past: history.countries[iso3][key].map((value, at): [number, number] => [history.from + at, value]),
-    ahead: ahead.countries[iso3][track].map((range, at): [number, ...Range] => [2025 + 5 * at, ...range]),
+    past: [...history.countries[iso3][key].map((value, at): [number, number] => [history.from + at, value]), [today, ahead.countries[iso3][track][0][1]]],
+    ahead: ahead.countries[iso3][track].map((range, at): [number, ...Range] => [aheadYears[at], ...range]),
   }
 }

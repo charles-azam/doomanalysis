@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { killedSaid, type Entry } from '../../model/century/chronicle.ts'
+import { opening } from '../../model/century/clock.ts'
 
 /** An event has a line of its own from this weight, about a war of two small states, or from these dead. The others of its year share the lines under it. */
 const loud = 45, deadly = 100_000
@@ -48,7 +49,7 @@ export function Years({ entries, fought, year, chosen, onChoose, onHold }: { ent
           </li>
         )
       })}
-      <li className={past.length === 0 ? 'now' : undefined}><b>2025</b><div><div className="main"><i />Today, {fought.length} wars are being fought</div><p>{fought.join(' · ')}</p><p>Those that killed 1,000 or more in battle from January to November 2026, by the count of <a href="https://ucdp.uu.se/downloads/">Uppsala</a></p></div></li>
+      <li className={past.length === 0 ? 'now' : undefined}><b>Today</b><div><div className="main"><i />As {opening} begins, {fought.length} wars are being fought</div><p>{fought.join(' · ')}</p><p>Those that killed 1,000 or more in battle from January to November 2026, by the count of <a href="https://ucdp.uu.se/downloads/">Uppsala</a></p></div></li>
     </ol>
   )
 }

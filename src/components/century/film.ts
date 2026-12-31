@@ -1,4 +1,5 @@
 import lines from '../../data/century/film-lines.json' with { type: 'json' }
+import { today } from '../../model/century/clock.ts'
 import { capital, inWords, lossOf, people, weigh } from '../../model/century/measure.ts'
 import type { Hinge } from '../../model/century/hinge.ts'
 import { endingOf } from '../../model/century/notes.ts'
@@ -197,13 +198,13 @@ export function tourOf({ beats, stops }: { beats: Beat[]; stops: number | null }
   const reel: Stop[] = []
   for (const beat of [...early, ...late].sort((a, b) => a.year - b.year)) { const last = reel.at(-1); reel.push({ at: last === undefined ? 0 : last.at + last.hold + 1.3, hold: 3.4, year: beat.year, places: beat.places, beat: beat }) }
   const last = reel.at(-1)
-  if (last === undefined) return [{ at: 0, hold: 1, year: 2025, places: [], beat: null }, { at: 8, hold: 0, year: until, places: [], beat: null }]
+  if (last === undefined) return [{ at: 0, hold: 1, year: today, places: [], beat: null }, { at: 8, hold: 0, year: until, places: [], beat: null }]
   return last.year === until ? reel : [...reel, { at: last.at + last.hold + 1.3, hold: 0, year: until, places: last.places, beat: null }]
 }
 /** The film as a line of stops: it begins at home, runs fast through the quiet years, rests at each event, and ends at home, or in the year the record stops. */
 export function reelOf({ beats, home, stops }: { beats: Beat[]; home: string[]; stops: number | null }): Stop[] {
   const until = stops ?? 2100
-  const reel: Stop[] = [{ at: 0, hold: 1, year: 2025, places: home, beat: null }]
+  const reel: Stop[] = [{ at: 0, hold: 1, year: today, places: home, beat: null }]
   const add = (stop: Omit<Stop, 'at'>): void => {
     const last = reel[reel.length - 1], years = stop.year - last.year
     reel.push({ ...stop, at: last.at + last.hold + Math.min(quiet.most, Math.max(quiet.least, years / quiet.years)) })

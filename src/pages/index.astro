@@ -51,8 +51,9 @@ const scarce = Object.entries(worst.dear).map(([good, count]) => ({ name: goodNa
 const fallen = [(pairsFile as unknown as { toll: Record<string, Record<string, number>> }).toll['2025'], Object.fromEntries(Object.entries(seenFile.between).map(([pair, { dead }]) => [pair, dead]))] as Record<string, number>[]
 const killedIn = (pair: string): string => { const dead = fallen.reduce((sum, year) => sum + (year[pair] ?? 0), 0); return dead === 0 ? '–' : number(dead < 1000 ? dead : Number(dead.toPrecision(2))) }
 const orNone = (share: number): string => (share === 0 ? '–' : share < 0.0005 ? '<0.1%' : percent(share))
-/** The wars of states that come most often, and that of Russia with NATO wherever it stands. */
-const wars = worst.wars.filter(([pair]) => !(pair.includes('RUS') && pair.split('-').some((iso3) => europeInNato.includes(iso3)))).filter(([pair], at) => at < 11 || pair === 'NATO-RUS')
+/** The eleven pairs of states that fight most often and the five likeliest to use a nuclear weapon. The members of NATO in Europe count as one. */
+const pairs = worst.wars.filter(([pair]) => !(pair.includes('RUS') && pair.split('-').some((iso3) => europeInNato.includes(iso3)))), bombs = new Set([...pairs].sort((a, b) => b[5] - a[5]).slice(0, 5).map(([pair]) => pair))
+const wars = pairs.filter(([pair], at) => at < 11 || bombs.has(pair))
   .map(([pair, near, , late, far, nuclear]) => ({ name: pair === 'NATO-RUS' ? 'Russia and a European member of NATO' : pair.split('-').map((iso3) => nationOf({ iso3: iso3 }).name).map((name, at) => (at === 0 ? name : inSentence({ name: name }))).join(' and '), killed: killedIn(pair), near: near / worst.futures, late: late / worst.futures, far: far / worst.futures, nuclear: nuclear / worst.futures }))
 const at2100 = file.years.length - 1, warm = middle.world.warming[at2100]
 const weather = ([['hot', 'A day so hot that it came once in ten years'], ['drought', 'A drought that came once in ten years, where the land is drying'], ['rain', 'A rain that came once in ten years']] as const).map(([kind, name]) => ({ name: name, now: timesAsOften({ kind: kind, warming: 1.4 }), then: warm.map((degrees) => timesAsOften({ kind: kind, warming: degrees })) }))
@@ -109,7 +110,7 @@ const weather = ([['hot', 'A day so hot that it came once in ten years'], ['drou
 
     <section class="wars">
       <h2>Wars between states</h2>
-      <p class="grey">Share of futures with a new war: 1,000 or more killed in a year, the fighting of today left out · all-out: more killed than in Ukraine so far, 450,000 by the same count, or a nuclear weapon used · which states quarrel is <a href="/method/details/#judged">judged</a></p>
+      <p class="grey">The pairs that fight most often and those likeliest to use nuclear weapons · share of futures with a new war: 1,000 or more killed in a year, the fighting of today left out · all-out: more killed than in Ukraine so far, 450,000 by the same count, or a nuclear weapon used · which states quarrel is <a href="/method/details/#judged">judged</a></p>
       <table class="often">
         <thead><tr><th></th><th>killed <a href="https://ucdp.uu.se/downloads/">since 2025</a></th><th>new war by 2035</th><th>by 2100</th><th>all-out by 2100</th><th>nuclear by 2100</th></tr></thead>
         <tbody>{wars.map(({ name, killed, near, late, far, nuclear }) => <tr><td>{name}</td><td>{killed}</td><td>{percent(near)}</td><td>{percent(late)}</td><td>{orNone(far)}</td><td>{orNone(nuclear)}</td></tr>)}</tbody>

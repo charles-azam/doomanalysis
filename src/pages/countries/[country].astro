@@ -49,7 +49,7 @@ const parts: [string, string][] = [['Past and future', '#past'], ['What could ha
 
     <section id="past">
       <h2>Income per person</h2>
-      <p class="grey">2021 dollars · each line up is ten times more</p>
+      <p class="grey">2021 dollars, at the same prices in every country · each line up is ten times more</p>
       <ChartKey />
       <CountryChart iso3={iso3} track="income" big />
       <div class="two">
@@ -60,7 +60,7 @@ const parts: [string, string][] = [['Past and future', '#past'], ['What could ha
 
     <section id="risks">
       <h2>What could happen to it by 2100</h2>
-      <p class="grey">Share of {ahead.futures.toLocaleString('en-US')} futures in which it happens at least once, from 2027 · lowest and highest of <a href="/method/">three assumptions</a></p>
+      <p class="grey">Share of {ahead.futures.toLocaleString('en-US')} futures in which it happens at least once, from 2027 · lowest and highest of <a href="/method/">three assumptions</a>, the two others on {ahead.others.toLocaleString('en-US')} futures each</p>
       <ul class="bars ranges">
         {risks.map((risk) => <li><span>{risk.name}{risk.gloss !== undefined && <small>{risk.gloss}</small>}</span><span class="bar"><i style={`--share:${(risk.low / top).toFixed(4)}${risk.all ? ';--color:#161513' : ''}`} /><i class="to" style={`--share:${((risk.high - risk.low) / top).toFixed(4)}${risk.all ? ';--color:#161513' : ''}`} />{rangeOf(risk)}</span></li>)}
       </ul>

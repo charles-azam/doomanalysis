@@ -43,7 +43,7 @@ const rows = [...fights.years.map((year) => `by ${year}`), 'one that kills 450,0
   <script type="application/json" set:html={JSON.stringify(book)} />
 </div>
 <h3>In the twenty largest economies</h3>
-<p class="grey">Share of futures with a new civil war by 2100 · the size of an economy is its output at local prices</p>
+<p class="grey">Share of futures with a new civil war by 2100 · the size of an economy is its output at the same prices everywhere</p>
 <ul class="bars largest" style="--color:#736f39">
   {largest.map(({ name, path, count }) => <li><a href={`${path}#risks`}>{name}</a><span class="bar"><i style={`--share:${(count / largest[0].count).toFixed(4)}`} />{share(count)}</span></li>)}
 </ul>

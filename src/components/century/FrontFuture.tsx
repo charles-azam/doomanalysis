@@ -7,6 +7,7 @@ import { Sign } from './Sign.tsx'
 import { futureOf } from './today.ts'
 import { sceneAt, still } from './useReading.ts'
 import { Years } from './Years.tsx'
+import { today } from '../../model/century/clock.ts'
 import { blank, gradeOf, grades } from '../../model/century/grades.ts'
 import { countryPath } from '../../model/country-path.ts'
 import { unpack } from '../../model/century/telling.ts'
@@ -50,7 +51,7 @@ export function FrontFuture({ first, turns, spots, futures, whole = false }: { f
     const given = new URLSearchParams(whole ? location.search : ''), wanted = Number(given.get('future')), on = Number(given.get('year')), killed = Number(given.get('killed')), seed = Number.isInteger(wanted) && wanted >= 1 && wanted <= futures ? wanted : futureOf({ turns: turns, date: new Date() })
     // A catastrophe on the front page gives its year and its dead: the page opens on it and holds there.
     const begin = (next: FrontFilm): void => {
-      if (on <= 2025 || on > (next.data.stops ?? 2100)) { setPlaying(!still()); return }
+      if (on <= today || on > (next.data.stops ?? 2100)) { setPlaying(!still()); return }
       setAsked({ year: on, entry: killed > 0 ? nearestIn({ entries: next.entries, year: on, killed: killed }) : null })
     }
     if (seed === first.seed) begin(first)
@@ -88,7 +89,7 @@ export function FrontFuture({ first, turns, spots, futures, whole = false }: { f
   const ask = (next: { year: number; entry: Entry | null }): void => { setPlaying(false); setPicked(null); setAsked(next) }
   const until = film.data.stops ?? 2100, over = film.data.stops !== null && year >= film.data.stops, world = film.life[year - 2025], number = (coming ?? film.seed).toLocaleString('en-US')
   const at = picked === null ? -1 : film.data.ids.indexOf(picked), byte = at < 0 || over ? 127 : shades[(year - 2025) * film.data.ids.length + at], spot = picked === null ? undefined : spots[picked]
-  const said = coming !== null ? 'Computing 75 years…' : over ? 'Over half of humanity dies within the year. The record stops.' : `${year === 2025 ? 'Today: the' : 'The'} average life scores ${world} of 100.`
+  const said = coming !== null ? `Computing ${2100 - today} years…` : over ? 'Over half of humanity dies within the year. The record stops.' : `${year === today ? 'Today: the' : 'The'} average life scores ${world} of 100.`
   /** The event in words under the timeline: the one asked for, the heaviest of the country chosen on the globe, the one the film stops at, or the last that came before the year. */
   const owned = picked === null ? [] : film.entries.filter((entry) => entry.places.includes(picked)), chief = owned.length === 0 ? null : owned.reduce((best, now) => (now.weight > best.weight ? now : best))
   const shown = asked?.entry ?? (picked !== null ? chief : undefined) ?? film.entries.find((entry) => entry.n === beat?.n) ?? film.entries.findLast((entry) => entry.year < year && entry.weight > 45) ?? film.entries.find((entry) => entry.n === reel[1].beat?.n) ?? null
@@ -111,9 +112,9 @@ export function FrontFuture({ first, turns, spots, futures, whole = false }: { f
         </ul>
         <div className="told-by">
           <figcaption>
-            <b>{year}</b>
+            <b>{year === today ? 'Today' : year}</b>
             <button type="button" className="play" disabled={coming !== null} onClick={play}><Sign word={playing ? 'Pause' : 'Play'} />{playing ? 'Pause' : 'Play'}</button>
-            <input type="range" min={2025} max={until} value={year} aria-label="Year" disabled={coming !== null} onChange={(event) => ask({ year: Number(event.currentTarget.value), entry: null })} />
+            <input type="range" min={today} max={until} value={year} aria-label="Year" aria-valuetext={year === today ? 'Today' : String(year)} disabled={coming !== null} onChange={(event) => ask({ year: Number(event.currentTarget.value), entry: null })} />
           </figcaption>
           <p className="state">
             {spot !== undefined && byte !== 127

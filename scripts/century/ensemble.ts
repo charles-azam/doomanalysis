@@ -1,4 +1,5 @@
 import { writeFileSync } from 'node:fs'
+import { opening, today } from '../../src/model/century/clock.ts'
 import type { Century } from '../../src/model/century/setup.ts'
 import type { Counter } from './counter.ts'
 import { gatherer, middleOf, report, type Gathered } from './middle.ts'
@@ -12,7 +13,7 @@ const measures = ['gdp', 'life', 'pop', 'libdem', 'share', 'fertility'] as const
 type Line = { seed: number; living: number; low: number; high: number; income: number; warming: number; people: number; dead: number; wars: number; ending: string; spread: number }
 /** The clouds hold the measures of every future of a batch, in the order of `lines`. */
 type Part = { lines: Line[]; clouds: Float32Array[]; ever: Uint16Array; middle: Gathered[] }
-/** What a country lives through: which of these it has seen by the end of each decade. */
+/** What a country lives through from 2027 on: which of these it has seen by the end of each decade. */
 const kinds = ['civil war', 'war with a state', 'coup', 'stops being a democracy', 'becomes a democracy', 'peace treaty'] as const
 
 const cellOf = ({ run, measure, at }: { run: Century; measure: (typeof measures)[number]; at: number }): number =>
@@ -31,7 +32,7 @@ export const spread: Counter<Part> = {
           const k = seed - first, last = run.world[run.world.length - 1]
           middle.add({ run: run, k: k })
           let wars = 0
-          for (let at = n; at < run.series.civil.length; at++) wars += Number(run.series.civil[at] === 2)
+          for (let at = (opening - run.from) * n; at < run.series.civil.length; at++) wars += Number(run.series.civil[at] === 2)
           part.lines.push({ seed: seed, living: last.living, low: last.livingLow, high: last.livingHigh, income: last.gdp / last.pop, warming: last.warming, people: last.pop, dead: last.dead, wars: wars, ending: run.ending, spread: run.spread ?? 0 })
           decades.forEach((year, d) => measures.forEach((measure, m) => { for (let i = 0; i < n; i++) cloud[(((k * decades.length + d) * measures.length) + m) * n + i] = cellOf({ run: run, measure: measure, at: (year - 2025) * n + i }) }))
           const seen = new Set<string>()
@@ -40,6 +41,7 @@ export const spread: Counter<Part> = {
             decades.forEach((until, d) => { const id = `${i}|${kind}|${d}`; if (i >= 0 && year <= until && !seen.has(id)) { seen.add(id); ever[(d * kinds.length + kinds.indexOf(kind)) * n + i]++ } })
           }
           for (const event of run.events) {
+            if (event.year < opening) continue
             if (event.type === 'war-start' || event.type === 'conflict-rise') mark(event.places[0], 'civil war', event.year)
             if (event.type === 'interstate-war' || event.type === 'interstate-rise') for (const iso3 of event.places) mark(iso3, 'war with a state', event.year)
             if (event.type === 'coup') mark(event.places[0], 'coup', event.year)
@@ -47,8 +49,8 @@ export const spread: Counter<Part> = {
           }
           // A democracy scores 0.5 or more on V-Dem's liberal democracy index; it has stopped being one below 0.4.
           run.ids.forEach((iso3, i) => {
-            let was = run.series.libdem[i] >= 0.5
-            for (let year = 2026; year <= 2100; year++) {
+            let was = run.series.libdem[(today - run.from) * n + i] >= 0.5
+            for (let year = opening; year <= 2100; year++) {
               const now = run.series.libdem[(year - 2025) * n + i]
               if (was && now < 0.4) { was = false; mark(iso3, 'stops being a democracy', year) } else if (!was && now >= 0.5) { was = true; mark(iso3, 'becomes a democracy', year) }
             }

@@ -80,7 +80,17 @@ else {
   const lines: { id: string; asks: string; needs: string; says: string; good: boolean }[] = []
   const signed = (value: number): string => `${value < 0 ? '−' : ''}${Math.abs(value).toFixed(1)}%`, times = (value: number): string => `× ${value.toFixed(2)}`
   const asked: Record<string, string> = { 'after conflict': 'Income ten years after a conflict begins, beside the other countries', 'after coup': 'Income ten years after a coup', 'after fall': 'Income ten years after a fall of output over 7%', 'conflict to coup': 'A coup within three years of a new conflict, beside countries without a crisis', 'conflict to fall': 'A fall of output within three years of a new conflict', 'fall to conflict': 'A conflict within three years of a fall of output', 'fall to coup': 'A coup within three years of a fall of output' }
-  Object.entries(limits).forEach(([name, [low, high]], at) => { const say = name.startsWith('after') ? signed : times; lines.push({ id: `${at + 1}`, asks: asked[name], needs: `${say(record[name])} on record, ${say(low)} to ${say(high)}`, says: responses.map((response) => say(studies[response][name])).join(', '), good: studies.mild[name] >= low && studies.mild[name] <= high }) })
+  Object.entries(limits).forEach(([name, [low, high]], at) => {
+    const say = name.startsWith('after') ? signed : times, holds = (response: Response): boolean => studies[response][name] >= low && studies[response][name] <= high
+    const line = { id: `${at + 1}`, asks: asked[name], needs: `${say(record[name])} on record, ${say(low)} to ${say(high)}` }
+    // One line where the test holds under all three assumptions; where it does not, a line and a verdict for each.
+    if (responses.every(holds)) lines.push({ ...line, says: responses.map((response) => say(studies[response][name])).join(', '), good: true })
+    else for (const response of responses) {
+      // A figure that misses its limit by less than the digits shown is told with one digit more.
+      const value = studies[response][name], digits = name.startsWith('after') ? 1 : 2, near = !holds(response) && [low, high].some((limit) => limit.toFixed(digits) === value.toFixed(digits))
+      lines.push({ ...line, asks: `${line.asks}, ${called[response]}`, says: near ? say(value).replace(value.toFixed(digits).replace('-', ''), value.toFixed(digits + 1).replace('-', '')) : say(value), good: holds(response) })
+    }
+  })
   // Tests 8 and 14 are read on the futures of the site (levels.ts), which are many more than these: a middle that stands beside its limit needs them.
   const counted = JSON.parse(readFileSync('src/data/century/levels.json', 'utf8')) as LevelsFile, from1980 = rows.filter((entry) => entry.from === 1980).flatMap((entry) => (entry.poorer === null ? [] : [entry.poorer]))
   lines.push({ id: '8a', asks: 'Countries poorer in 2070 than in 2025, in the middle future', needs: '20 to 40 of 177 if societies adapt', says: `${responses.map((response) => counted.rows[response].poorer[1]).join(', ')}, counted on ${counted.futures.toLocaleString('en-US')} futures`, good: counted.rows.mild.poorer[1] >= 20 && counted.rows.mild.poorer[1] <= 40 })

@@ -3,6 +3,7 @@ import { assumedYear, goneBy, lossOf, surplusOf, unrests, type Pace, type Unrest
 import { scoreOf } from './score.ts'
 import industry from '../../data/century/industry.json' with { type: 'json' }
 import { warmingFrom, warmingIn } from './climate.ts'
+import { opening, today } from './clock.ts'
 import { crises } from './crises.ts'
 import { heatDeaths, heatFrom, movedBySea, natureLoss, seaRise, slowOften, slowPart, slowToll, warmthOf, wellLoss } from './dangers.ts'
 import { shareOver, sizeAt, topOf } from './deadly.ts'
@@ -39,7 +40,7 @@ export type Country = {
   natural: number; arrivals: number
   /** Growth to 2031 by the forecast, its lead over the fitted rule, and the level of the table of deaths by age that gives the country's life expectancy. */
   /** What the Monetary Fund expects a year to 2031 and in its middle year, and how far what such forecasts were worth stands above the rule: the first counts to 2031, the second goes on fading after it. */
-  outlook: number | null; pace: number; lead: number | null; lasting: number; level: number
+  outlook: number | null; pace: number; first: number | null; charged: number; lead: number | null; lasting: number; level: number
   /** How many years behind the United States its gains from AI come, set in the year they begin there. */
   behind: number | null
   /** The share of those gains that reaches it at all, set in the same year. */
@@ -239,6 +240,8 @@ const regained10 = 0.1
 const shieldOf = { storm: 1, flood: 0.6 } as const
 /** A fall of output that counts as one of the crises (tests 3 and 5 to 7). */
 const steep = 0.07
+/** The last of the three years before a start in which output fell by that much. */
+const fallBefore = ({ lately, year }: { lately: readonly number[]; year: number }): number => { const at = lately.findLastIndex((change) => -change > steep); return at < 0 ? -99 : year - lately.length + 1 + at }
 /** Neighbours of Russia in NATO, whose danger the services of several states call rising in 2026. The chance of a fight is raised threefold now, half as much every five years (judged). */
 const facingRussia = new Set(['EST', 'LVA', 'LTU', 'POL', 'FIN', 'NOR'])
 export type Options = {
@@ -309,7 +312,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
   }
   const ahead = from >= 2025
   /** The files were read in December 2026, so 2026 is taken from them and not drawn. */
-  const known = ahead && Object.keys(setup.casts).length > 0 ? 2026 : -1
+  const known = ahead && Object.keys(setup.casts).length > 0 ? today : -1
   const countries = start.countries.map((entry, at) => begin({ entry: entry, at: at, setup: setup, draws: draws, index: index }))
   // Each rate was fitted again on countries drawn with replacement. This century uses one of those fits: another past would have taught another rate.
   const chosen = draws.uniform('fitted again', 0, 0)
@@ -327,7 +330,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
   }
   const make = (): Float32Array => new Float32Array(count * years)
   const rights = setup.rights, unasked = new Set(rights?.unasked), startCountry = setup.start.countries
-  const series: Series = { pop: make(), gdp: make(), life: make(), child: make(), libdem: make(), civil: new Uint8Array(count * years), interstate: new Uint8Array(count * years), health: make(), safety: make(), comfort: make(), surroundings: make(), law: make(), liberty: make(), score: make(), co2: make(), fertility: make(), killed: make(), slow: make() }
+  const series: Series = { pop: make(), gdp: make(), life: make(), child: make(), libdem: make(), civil: new Uint8Array(count * years), interstate: new Uint8Array(count * years), health: make(), safety: make(), comfort: make(), surroundings: make(), law: make(), liberty: make(), score: make(), co2: make(), fertility: make(), killed: make(), fallen: make(), slow: make() }
   const world: World[] = []
   /** What the stories of the countries count. */
   const counts = Object.fromEntries(measures.map((measure) => [measure, make()])) as Record<Measure, Float32Array>
@@ -632,7 +635,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       const alive = c.pop / (c.pop + c.killed)
       // The health share already counts the dead of the year, through the years of life they take.
       for (const part of ['safety', 'comfort', 'surroundings'] as const) wellbeing[part] *= alive
-      series.pop[at] = c.pop; series.killed[at] = c.killed - c.slowly; series.slow[at] = c.slowly; series.gdp[at] = c.gdp; series.life[at] = c.life - c.dip; series.child[at] = Math.exp(c.child + c.toll); series.libdem[at] = c.libdem
+      series.pop[at] = c.pop; series.killed[at] = c.killed - c.slowly; series.fallen[at] = c.fallen; series.slow[at] = c.slowly; series.gdp[at] = c.gdp; series.life[at] = c.life - c.dip; series.child[at] = Math.exp(c.child + c.toll); series.libdem[at] = c.libdem
       series.civil[at] = c.civil; series.interstate[at] = c.interstate; series.co2[at] = c.co2; series.fertility[at] = c.fertility
       series.health[at] = wellbeing.health; series.safety[at] = wellbeing.safety; series.comfort[at] = wellbeing.comfort; series.surroundings[at] = wellbeing.surroundings
       // Law and liberties follow democracy, by the slope of the last fifty years. What sets a country apart from others as free as it is stays with it.
@@ -772,26 +775,27 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     // Trade was counted with the wars of that time in it. Which of them are on a seller's own soil is known once the first year has been played, so what sellers lose to them is counted then, and only what comes on top is a shortage.
     // Oil also stops at a strait, by an embargo or by a war: 1973, 1979, 1980, 1990 and 2026, five times in 54 years, 9.3% of them.
     // It comes more often in a year after a state of the Gulf has fought another, a quarter of all years here, so that 9.5% of years hold one. It takes from the sellers there one of the five losses of the record.
-    const quarrel = ahead ? events.filter((event) => (event.type === 'clash' || event.type === 'interstate-war') && event.year >= year - 1 && event.detail !== 'known' && event.places.some((iso3) => strait.has(iso3))).slice(-1) : []
-    const shut = ahead && year > from + 2 && draws.uniform('strait shut', 0, year) < (quarrel.length > 0 ? 0.25 : 0.045) ? [0.075, 0.085, 0.065, 0.065, 0.13][Math.floor(5 * draws.uniform('strait loss', 0, year))] : 0
+    const quarrel = ahead ? events.filter((event) => (event.type === 'clash' || event.type === 'interstate-war') && event.year >= year - 1 && event.places.some((iso3) => strait.has(iso3))).slice(-1) : []
+    const shut = ahead && year > from + 1 && draws.uniform('strait shut', 0, year) < (quarrel.length > 0 ? 0.25 : 0.045) ? [0.075, 0.085, 0.065, 0.065, 0.13][Math.floor(5 * draws.uniform('strait loss', 0, year))] : 0
     for (const good of goods) {
       if (year === from + 2) { good.kept.clear(); good.usual = -1 }
       good.before = good.price
-      let missing = 0
+      let missing = 0, held = 0
       let worst: Country | null = null
       good.sold = good.sells
       good.sells = new Map()
       for (const { place, share } of good.sellersAt) {
         // What a taken island no longer sells comes back by half every five years after the first five (judged).
         const cut = good.id === 'chips' && place.held && judged ? (1 - judged.strait.chips) * Math.pow(0.5, Math.max(0, year - place.held.year - 5) / 5) : 0
-        const lost = share * Math.max(cut, good.id === 'oil' && strait.has(place.iso3) ? shut / through : 0, clamp(0.3 * Number(place.civil === 2) + 0.35 * Number(place.interstate === 2 && place.home) + 0.2 * place.shock + (year - place.coupYear <= 1 ? 0.1 : 0), 0, 0.85))
+        const torn = share * Math.max(cut, clamp(0.3 * Number(place.civil === 2) + 0.35 * Number(place.interstate === 2 && place.home) + 0.2 * place.shock + (year - place.coupYear <= 1 ? 0.1 : 0), 0, 0.85)), lost = Math.max(torn, good.id === 'oil' && strait.has(place.iso3) ? (share * shut) / through : 0)
         missing += lost
+        held += torn
         // What it lost already when the trade was counted is in the count.
-        if (!good.kept.has(place.at)) good.kept.set(place.at, 1 - lost / share)
+        if (!good.kept.has(place.at)) good.kept.set(place.at, 1 - torn / share)
         good.sells.set(place.at, Math.min(1, (1 - lost / share) / good.kept.get(place.at)!))
         if (lost > 0.015 && (worst === null || lost > (worst as Country).lost)) { worst = place; place.lost = lost }
       }
-      const usual = good.usual < 0 ? missing : good.usual
+      const usual = good.usual < 0 ? held : good.usual
       good.usual = usual * 0.8 + missing * 0.2
       const jump = Math.max(0, missing - usual)
       const eased = good.id === 'oil' || good.id === 'gas' ? clamp(last.oil, 0.25, 1) : 1
@@ -1026,7 +1030,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       // The list begins at 100,000 dead. A smaller draw is mirrored above that line, so that famines do not pile up on it.
       const toll = Math.exp(size + spread * draws.normal('famine dead', c.at, year)), least = Math.min(100_000, c.pop * 0.02)
       const dead = Math.min(toll < least ? least ** 2 / toll : toll, c.pop * 0.12)
-      const event = happen({ year: year, type: 'famine', key: `famine:${c.iso3}:${year}`, places: [c.iso3], size: dead, because: [...(c.civil === 2 ? unrest(c) : []), ...goods.filter((good) => good.id === 'grain' && good.short >= 0).map((good) => good.short), ...blowOf(c, year)] })
+      const event = happen({ year: year, type: 'famine', key: `famine:${c.iso3}:${year}`, places: [c.iso3], size: dead, lasts: lasts, because: [...(c.civil === 2 ? unrest(c) : []), ...goods.filter((good) => good.id === 'grain' && good.short >= 0).map((good) => good.short), ...blowOf(c, year)] })
       if (event) { c.hunger = { last: year + lasts - 1, yearly: dead / lasts, n: event.n }; c.killed += c.hunger.yearly; c.starved += c.hunger.yearly }
     }
 
@@ -1040,6 +1044,11 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     const putLess = total(year, scale.less, putBack({ values: open, leans: countries.map((c) => downhill(c, year)) }))
     const putMore = total(year, scale.more, putBack({ values: open, leans: countries.map((c) => uphill(c, year)) }))
     for (const c of countries) govern(c, year, looks[c.at], { plot: plots[c.at] * putCoups * shaken[c.at] * spreads * angrier(c, 'coup'), less: putLess * falling(c), more: putMore * angrier(c, 'rise') })
+    // The coups of 2026 are read, not drawn.
+    if (year === known) for (const { iso3, won } of setup.tried ?? []) {
+      const c = countries[index.get(iso3)!], event = happen({ year: year, type: won ? 'coup' : 'coup-failed', key: `known:coup:${iso3}`, places: [iso3], detail: 'known', actors: c.army ? [c.army] : [] })
+      if (event) { c.sinceCoup = 0; c.coupYear = year }
+    }
 
     // 9. What the sides of each divide do short of war.
     if (!quiet) for (const c of countries) act(c, year)
@@ -1047,7 +1056,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     // 10. AI that escapes, and people who use it to take a country.
     if (judged && path !== 'none' && path !== 'stall' && year > remote - 2) {
       const left = Math.max(5, 2100 - remote + 2)
-      const chanceOf = (chance: number): number => (agi ? dangerIn({ year: year, from: from + 1, century: chance }) : 1 - Math.pow(1 - chance, 1 / left))
+      const chanceOf = (chance: number): number => (agi ? dangerIn({ year: year, from: opening, century: chance }) : 1 - Math.pow(1 - chance, 1 / left))
       if (draws.uniform('escape', 0, year) < chanceOf(judged.lossOfControl[path])) {
         const terminal = draws.uniform('escape end', 0, year) < judged.lossOfControl.terminal
         const share = terminal ? 0.97 : Math.min(0.5, (judged.lossOfControl.least ?? 0.01) * Math.pow(draws.uniform('escape size', 0, year), -1 / 0.9))
@@ -1188,9 +1197,12 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       const borne = Math.min(heaviest, 1e7 / c.pop), fighting = (g.conflict * Number(c.civil === 1) + g.war * Number(c.civil === 2)) * borne
       // The Fund's forecast for a country at war holds the war, but where it expects five points more than the average of its last three years: there it takes the war to end, and one that goes on is charged.
       const peace = c.civil === 2 && (c.outlook ?? 0) > 0.05 + (c.past3[0] + c.past3[1] + c.past3[2]) / 3
-      const worth = giants.has(c.at) ? setup.fund.largest : setup.fund
-      if (c.lead === null) [c.lead, c.lasting] = [(c.outlook ?? 0) * worth.slope + (tuned.early ?? 0), c.pace * worth.slope].map((expected) => clamp(expected + worth.base / 100 - g.world.mean - usual - (peace ? 0 : fighting), -0.06, 0.06))
-      const lead = promised ? c.lead : c.outlook !== null ? leftOf(c) : 0
+      const worth = giants.has(c.at) ? setup.fund.largest : setup.fund, over = (expected: number): number => clamp(expected + worth.base / 100 - g.world.mean - usual - c.charged, -0.06, 0.06)
+      if (year === from + 1) { c.charged = peace ? 0 : fighting; c.lasting = over(c.pace * worth.slope) }
+      // The year that is ending is the Fund's own estimate of it, war, closed ports and all. What its six years were worth is left to the five that follow.
+      const published = year === known && c.first !== null, settled = known > 0 && c.first !== null ? c.first - worth.base / 100 : null
+      if (c.lead === null && !published) c.lead = over((settled === null ? (c.outlook ?? 0) * worth.slope : (setup.fund.years * (c.outlook ?? 0) * worth.slope - settled) / (setup.fund.years - 1)) + (tuned.early ?? 0))
+      const lead = promised ? c.lead ?? 0 : c.outlook !== null ? leftOf(c) : 0
       let change = shared + usual + lead + fighting + slowOf('growth', c) - parted + wobble + kept * c.gains * aiGrowth(year, c.behind ?? 0) + helped.growth
       // The oil and gas that a country sells grow neither with the rest of its economy nor with its people, so that share of any growth past its largest output is not there. To 2031 the Fund's forecast already counts them.
       if (c.sold > 0 && (year > 2031 || c.outlook === null)) change -= c.sold * Math.max(0, Math.log((c.pop * c.gdp) / c.most) + c.natural + c.arrivals + change)
@@ -1203,7 +1215,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       change -= unsold
       c.ruin += unsold
       // The news a file was written from was known to the Fund too, so its lean on growth counts once the forecast ends.
-      const whole = change + (promised ? 0 : Math.log(c.cast?.tilt.growth ?? 1) * 0.012)
+      const whole = published ? c.first! + shared - g.world.mean + wobble : change + (promised ? 0 : Math.log(c.cast?.tilt.growth ?? 1) * 0.012)
       // Nobody but sellers of oil and gas has stood above 2.3 times the middle of the 25 richest countries, where Luxembourg stood in 2001. Whoever comes that far grows only as they do, or gets back what a catastrophe took (below).
       change = Math.min(clamp(whole, -0.35, 0.3), Math.max(0, Math.log(2.3 * frontier / c.gdp)))
       // Where the floor of a year's loss holds, the trade it spared is not lost and does not come back.
@@ -1344,7 +1356,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       const full = warheads[c.iso3] ?? 0
       if (c.stock < full) c.stock = Math.min(full, c.stock + (full / 20) * ableOf(c))
       c.past = c.past * 0.93 + (c.civil > 0 ? 0.07 : 0)
-      if (c.coupYear !== year && year > from + 1) c.sinceCoup += 1
+      if (c.coupYear !== year) c.sinceCoup += 1
     }
 
     // 12. Each country's own stories, and what the calendar already holds.
@@ -1922,6 +1934,7 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
       c.again = ends.returns.agreement.times
       for (const divide of armed) divide.settledIn = year
     }
+    if (c.civil === 0 && now > 0) c.lastStart = year
     c.civil = now
     c.fronts = now > 0 ? Math.max(1, setup.seen?.inside[c.iso3]?.conflicts ?? c.fronts) : 0
     for (const divide of c.divides) divide.burning = now > 0 && !divide.away && (divide.rung >= 4 || divide === worst)
@@ -1995,7 +2008,8 @@ export function century({ setup, seed, to, removed = new Set(), held, swap, quie
     const moved = c.libdem - c.reference
     if (moved < -0.12 || moved > 0.12) {
       const down = moved < 0
-      const protest = year - c.protestYear <= 2
+      // Crowds that have just brought the government down are one uprising, not two.
+      const protest = year - c.protestYear <= 2 && !events.some((event) => event.key === `uprising:${c.iso3}:${year}`)
       const event = happen({ year: year, type: down ? 'democracy-falls' : protest && c.reference < 0.35 ? 'uprising' : 'democracy-rises', key: `regime:${c.iso3}:${year}`, places: [c.iso3], size: c.libdem, actors: c.ruler ? [c.ruler] : [], because: [...why(c, year, ['slump'], 3, 1), ...why(c, year, ['coup', 'coup-failed'], 4, 1), ...stir(c, year, down ? 'repress' : 'protest')] })
       // Taken out, the country goes back to where it stood before the drift the event reports.
       if (!event) c.libdem = c.reference
@@ -2261,7 +2275,7 @@ function begin({ entry, at, setup, draws, index }: { entry: StartCountry; at: nu
   const steady = settle.middle + 0.25 * (Math.min(entry.fertility, 2.1) - 1.6), settles = clamp(steady + settle.century * draws.normal('settled births', 'world', 0) + settle.country * draws.normal('settled births', at, 0), 0.7, 2.05)
   const x = (entry.life - 70) / 10
   const reach70 = logistic(reaching({ life: entry.life, people: setup.people }))
-  const change = clamp(entry.change ?? 0.02, -0.1, 0.1)
+  const change = clamp(entry.change ?? 0.02, -0.1, 0.1), lately = entry.lately ?? [change, change, change]
   const { health } = setup.rates
   // A country starts on its own recent pace of growth, births and carbon. In health it starts on none: a third to a half of such a pace lasted on the record before each start, and carried on it leads astray after 1990 (engine.md, section 11).
   const stands = (part: Slow): number => clamp(part.trend[entry.iso3] ?? 0, -2.5 * part.spread, 2.5 * part.spread)
@@ -2270,7 +2284,7 @@ function begin({ entry, at, setup, draws, index }: { entry: StartCountry; at: nu
     at: at, iso3: entry.iso3, region: entry.region, borders: entry.borders.flatMap((iso3) => index.get(iso3) ?? []), nuclear: entry.nuclear, cast: cast,
     stake: stakeOf(cast),
     divides: (cast?.divides ?? []).map((divide) => ({ ...divide, heat: divide.rung, burning: entry.civil > 0 && divide.rung >= 4 && !divide.away, last: [], settledIn: -99 })),
-    ages: ages, prime: movable(ages), pop: pop, gdp: entry.gdp, outlook: entry.outlook ?? null, pace: entry.pace ?? entry.outlook ?? 0, lead: null as number | null, lasting: 0, behind: null as number | null, gains: 1, wound: 0, lastStart: -99, lastFall: -99, debtYear: -99, fewest: 1, pushed: [], moved: [] as number[], most: pop * entry.gdp, sold: 0, best: [...(setup.rates.growth.best[entry.iso3] ?? []).map(([year, above]) => ({ year: year, income: Math.log(entry.gdp) + above })), { year: setup.start.year, income: Math.log(entry.gdp) }], level: 0, slow: { growth: entry.outlook == null ? stands(setup.rates.growth.slow) : 0, child: 0, births: stands(health.births.slow), life: 0, carbon: stands(health.carbon.slow) }, surprise: 0, change: change, outgrown: 0, past3: [change, change, change] as [number, number, number], decade: decadeOf({ best: setup.rates.growth.best[entry.iso3] ?? [], now: setup.start.year }),
+    ages: ages, prime: movable(ages), pop: pop, gdp: entry.gdp, outlook: entry.outlook ?? null, pace: entry.pace ?? entry.outlook ?? 0, first: entry.first ?? null, charged: 0, lead: null as number | null, lasting: 0, behind: null as number | null, gains: 1, wound: 0, lastStart: entry.began ?? -99, lastFall: fallBefore({ lately: lately, year: setup.start.year }), debtYear: -99, fewest: 1, pushed: [], moved: [] as number[], most: pop * entry.gdp, sold: 0, best: [...(setup.rates.growth.best[entry.iso3] ?? []).map(([year, above]) => ({ year: year, income: Math.log(entry.gdp) + above })), { year: setup.start.year, income: Math.log(entry.gdp) }], level: 0, slow: { growth: entry.outlook == null ? stands(setup.rates.growth.slow) : 0, child: 0, births: stands(health.births.slow), life: 0, carbon: stands(health.carbon.slow) }, surprise: 0, change: change, outgrown: 0, past3: lately, decade: decadeOf({ best: setup.rates.growth.best[entry.iso3] ?? [], now: setup.start.year }),
     libdem: entry.libdem, reference: entry.libdem, civil: entry.civil, interstate: entry.interstate, warYear: entry.lastWar ?? -99, calm: entry.civil > 0 ? 0 : Math.max(1, -5 * Math.log(Math.max(1e-6, entry.quiet))), past: entry.past, sinceCoup: -6 * Math.log(Math.max(1e-6, entry.coupLately)),
     shut: entry.shut ?? 0, noEpr: entry.noEpr ?? 0, fertility: entry.fertility, birthPath: entry.fertility, settle: settles, apart: settles - steady, life: entry.life, child: Math.log(Math.max(1.5, entry.child)), infantGap: entry.infant - Math.log(Math.max(1.5, entry.child)), migration: (entry.migration ?? 0) / 1000, women: entry.women, mothers: entry.mothers, dip: entry.dip?.life ?? 0, toll: entry.dip?.child ?? 0, starved: 0, elders: 0, eased: 0, slowly: 0, bore: 0, buried: 0, bred: entry.fertility,
     taken: { desks: 0, hands: 0 }, idle: { desks: 0, hands: 0 }, unpaid: 0, unpaidMore: 0, untaxed: 0, surplus: 0,
@@ -2278,7 +2292,7 @@ function begin({ entry, at, setup, draws, index }: { entry: StartCountry; at: nu
     heat: setup.goods.temperature[entry.iso3] ?? setup.goods.temperature[entry.borders[0]] ?? 27, co2: Math.max(0.03, entry.co2 ?? 1), clean: clamp(entry.cleanPower ?? 0.3, 0.02, 0.97), energy: entry.energy ?? 6400 * Math.exp(1.35 * (Math.log(entry.gdp) - 9)), plug: setup.start.countries.some(({ electricity }) => electricity) ? (entry.energy ? (entry.electricity ?? 0) / entry.energy : 0) : 1, debt: entry.debt ?? 55,
     fury: furyOf({ sizes: setup.pairs.fallen[String(setup.start.year)][entry.civil === 2 ? 'war' : 'small'].sizes, dead: entry.battle ?? 0 }), home: false, fled: 0, abroad: 0, guests: 0, refuge: 0, came: [0, 0, 0], beyond: [0, 0, 0], closing: Array.from({ length: 20 }, () => 0), natural: 0, arrivals: (entry.migration ?? 0) / 1000,
     recent: [], army: cast?.army ?? null, ruler: null as string | null, blocs: (cast?.blocs ?? []).map((bloc) => ({ ...bloc })),
-    fallen: entry.battle ?? 0, slain: 0, hunger: { last: -99, yearly: 0, n: -1 }, mindful: ended ? ended[0] + heeded : -99, again: ended ? returns[ended[1]].times : 1, front: null, lasted: entry.lasted, warYears: entry.warYears, stayed: entry.civil === 1 ? Math.min(entry.lasted, setup.start.year - (entry.lastWar ?? -99)) : 0, fronts: entry.civil > 0 ? Math.max(1, entry.fronts ?? 1) : 0, stock: warheads[entry.iso3] ?? 0, ousted: { n: -1, year: -99 }, held: null, noVote: 0, vote: { year: -99, from: '', to: '', n: -1 }, seized: false, peak: entry.peak, ruin: 0, fell: 0, blow: { n: -1, year: -99 }, fight: -1, slumpYear: -99, coupYear: -99, protestYear: -99, repressYear: -99, settlementYear: -99, truceYear: -99, warLoss: 0, trade: 0, killed: 0, shock: 0, lost: 0, threads: new Set<string>(), tamed: new Set<string>(), gone: new Set<string>(),
+    fallen: entry.battle ?? 0, slain: 0, hunger: { last: -99, yearly: 0, n: -1 }, mindful: ended ? ended[0] + heeded : -99, again: ended ? returns[ended[1]].times : 1, front: null, lasted: entry.lasted, warYears: entry.warYears, stayed: entry.civil === 1 ? Math.min(entry.lasted, setup.start.year - (entry.lastWar ?? -99)) : 0, fronts: entry.civil > 0 ? Math.max(1, entry.fronts ?? 1) : 0, stock: warheads[entry.iso3] ?? 0, ousted: { n: -1, year: -99 }, held: null, noVote: 0, vote: { year: -99, from: '', to: '', n: -1 }, seized: false, peak: entry.peak, ruin: 0, fell: 0, blow: { n: -1, year: -99 }, fight: -1, slumpYear: -99, coupYear: setup.start.year - Math.round(-6 * Math.log(Math.max(1e-6, entry.coupLately))), protestYear: -99, repressYear: -99, settlementYear: ended?.[1] === 'agreement' ? ended[0] : -99, truceYear: ended?.[1] === 'agreement' || ended?.[1] === 'ceasefire' ? ended[0] : -99, warLoss: 0, trade: 0, killed: 0, shock: 0, lost: 0, threads: new Set<string>(), tamed: new Set<string>(), gone: new Set<string>(),
     yearly: clamp(setup.rates.growth.spread[entry.iso3] ?? 0.04, 0.012, 0.075), old: 0, youth: 0, work: 0, weakest: 0,
   }
   country.ruler = cast?.rules ?? null

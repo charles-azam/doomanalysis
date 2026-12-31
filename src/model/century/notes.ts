@@ -42,9 +42,9 @@ export function endingSaid({ event, words }: { event: Happening; words: Words })
 }
 
 /** A few words for any event of the record. */
-export function labelOf({ event, words }: { event: Happening; words: Words }): string {
+export function labelOf({ event, words, full = false }: { event: Happening; words: Words; /** The whole name of a group, for a reader who has not met its initials. */ full?: boolean }): string {
   const place = event.places.map((iso3) => words.names[iso3] ?? iso3)
-  const actor = (id: string | undefined): string => (id === undefined ? '' : (words.actors[id]?.short ?? words.actors[id]?.name ?? ''))
+  const actor = (id: string | undefined): string => (id === undefined ? '' : ((full ? words.actors[id]?.name : words.actors[id]?.short) ?? words.actors[id]?.name ?? ''))
   switch (event.type) {
     case 'conflict-start': return `Fighting starts in ${place[0]}`
     case 'war-start': return `Civil war in ${place[0]}`
@@ -113,7 +113,13 @@ function groundsOf({ event, century, words }: { event: Happening; century: Centu
     }
     case 'warming': return [entry(event.year, `${Math.round(century.world.slice(1, event.year - century.from + 1).reduce((sum, year) => sum + year.co2 + year.ships, 0)).toLocaleString('en-US')} billion tonnes of carbon dioxide emitted since ${century.from}`), ...(at ? [entry(event.year, `${Math.round(at.cleanEnergy * 100)} per cent of energy clean by then`)] : [])]
     // A war or dear grain is named where there was one. Without them it is the chance that every country has by its income, its size and its freedom.
-    case 'famine': return event.because.some((n) => century.events[n]) ? [] : [entry(event.year, 'No civil war and no shortage of grain that year: the chance a country has by its income, its size and how free it is')]
+    case 'famine': {
+      if (event.because.some((n) => century.events[n])) return []
+      // A war of today has no entry in the record.
+      const at = century.ids.indexOf(event.places[0]), fought = [event.year - 1, event.year].some((year) => century.series.civil[(Math.max(century.from, year) - century.from) * century.ids.length + at] > 0)
+      if (fought) return [entry(event.year, `The fighting inside ${words.names[event.places[0]] ?? event.places[0]}, which was going on that year`)]
+      return [entry(event.year, 'No civil war and no shortage of grain that year: the chance a country has by its income, its size and how free it is')]
+    }
     case 'shortage': return event.detail !== 'harvest' || event.because.length > 0 ? [] : [entry(event.year, 'The weather of one year')]
     case 'slump': return event.places.length > 0 ? [] : [entry(event.year, `A shock of ${Math.abs((event.size ?? 0) * 100).toFixed(1)} per cent to every country at once`)]
     default: return []

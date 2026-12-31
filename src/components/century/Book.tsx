@@ -26,6 +26,7 @@ import { still, useReading } from './useReading.ts'
 import { namedIn, speakersOf } from './voices.ts'
 import { Offer } from './Ways.tsx'
 import { type Chapter } from '../../model/century/book.ts'
+import { today as present } from '../../model/century/clock.ts'
 import { joining } from '../../model/century/joins.ts'
 import { blank, gradeOf, grades } from '../../model/century/grades.ts'
 import { fateFor } from '../../model/century/fate.ts'
@@ -482,7 +483,7 @@ export function Book({ daily, first, spots, countries, shelf, written, turns }: 
   /** The world at the two ends of this history, or in 2100 as it was and without what was taken out. */
   const atEnds = useMemo((): [End, End] => (other !== null && shades.other !== null
     ? [{ volume: base, shades: shades.base, year: 2100, head: '2100 as it was' }, { volume: other, shades: shades.other.now, year: 2100, head: '2100 without it' }]
-    : [{ volume: base, shades: shades.base, year: 2025, head: '2025' }, { volume: base, shades: shades.base, year: 2100, head: '2100' }]), [base, other, shades])
+    : [{ volume: base, shades: shades.base, year: present, head: 'Today' }, { volume: base, shades: shades.base, year: 2100, head: '2100' }]), [base, other, shades])
   /** The world of 2100 in a line, where the event hardly changed it. */
   const alike = useMemo(() => (alone ? alikeOf({ was: atEnds[0], now: atEnds[1] }) : null), [alone, atEnds])
   const twice = !alone ? null : (
@@ -667,7 +668,7 @@ export function Book({ daily, first, spots, countries, shelf, written, turns }: 
           {(other === null || other.where === 'life') && mine}
           {other && (other.where === 'top' || other.where === 'life' || (other.where === 'text' && other.from === null)) && without(other.where !== 'life')}
           {other !== null && other.where !== 'life' && mine}
-          <p className={`opening${seed === saleList ? ' ink blue' : ''}`} data-year={2025} data-places={home ? 'home' : ''}>{penned({ content: shown.book.opening, at: 'opening' })}</p>
+          <p className={`opening${seed === saleList ? ' ink blue' : ''}`} data-year={present} data-places={home ? 'home' : ''}>{penned({ content: shown.book.opening, at: 'opening' })}</p>
           {behind('opening')}
           {kept !== null ? shortened() : chapters.map(({ chapter, passages: all }) => (
             <section key={chapter.from}>

@@ -18,13 +18,14 @@ import type { LevelsFile } from '../src/model/century/levels.ts'
 import type { Happening } from '../src/model/century/setup.ts'
 import { allOut, back, beginningsOf, fightsIn, fightsOf, oldOf, ways } from '../src/model/century/fights.ts'
 import { loadSetup } from '../src/model/century/load.ts'
+import { slowDeadOf } from '../src/model/century/measure.ts'
 import { examplesOf, killedBy, kinds, seenIn, worstOf, type Seen, type WorstFile } from '../src/model/century/worst.ts'
 
 type Run = Parameters<typeof seenIn>[0]['run']
 const event = (part: Partial<Happening> & Pick<Happening, 'n' | 'year' | 'type'>): Happening => ({ key: `e${part.n}`, places: [], because: [], ...part })
 /** Two countries over three years. */
 const mock = ({ seed, stopped = null, score, events }: { seed: number; stopped?: number | null; score: number[]; events: Happening[] }): Run =>
-  ({ seed: seed, stopped: stopped, from: 2025, to: 2027, ids: ['IND', 'PAK'], world: [2025, 2026, 2027].map((year) => ({ year: year })), series: { score: Float32Array.from(score), civil: new Uint8Array(6), killed: new Float32Array(6) }, events: events }) as unknown as Run
+  ({ seed: seed, stopped: stopped, from: 2025, to: 2027, ids: ['IND', 'PAK'], world: [2025, 2026, 2027].map((year) => ({ year: year })), series: { score: Float32Array.from(score), civil: new Uint8Array(6), fallen: new Float32Array(6) }, events: events }) as unknown as Run
 
 test('mock futures: a war of today is not a new one, a future that ends is the worst there is, and each kind keeps its dead', () => {
   const calm = seenIn({ run: mock({ seed: 1, score: [0.5, 0.4, 0.3, 0.2, 0.6, 0.5], events: [
@@ -50,17 +51,17 @@ test('mock futures: today’s wars end in their own way, a war that flares up wi
   /** Sudan is at war to 2030, quiet in 2031 and 2032, and at war again to 2034: one war, settled in 2036. France has a civil war from 2040 to 2042. */
   const war = (year: number): number => Number(year <= 2030 || (year >= 2033 && year <= 2034)), later = (year: number): number => Number(year >= 2040 && year <= 2042)
   const run = ({ seed: 1, stopped: null, from: 2025, to: 2045, ids: ids, world: years.map((year) => ({ year: year, pop: 1e8 })), series: {
-    score: Float32Array.from(row(() => [0.2, 0.9, 0.5])), civil: Uint8Array.from(row((year) => [year <= 2035 ? 1 + war(year) : 0, 2 * later(year), 0])), killed: Float32Array.from(row((year) => [5000 * war(year), 200_000 * later(year), 0])),
+    score: Float32Array.from(row(() => [0.2, 0.9, 0.5])), civil: Uint8Array.from(row((year) => [year <= 2035 ? 1 + war(year) : 0, 2 * later(year), 0])), fallen: Float32Array.from(row((year) => [5000 * war(year), 200_000 * later(year), 0])),
   }, events: [
     event({ n: 0, year: 2028, type: 'interstate-end', places: ['RUS', 'UKR'], size: 700_000, detail: 'ceasefire line', because: [] }), event({ n: 1, year: 2031, type: 'conflict-cool', places: ['SDN'] }), event({ n: 2, year: 2033, type: 'conflict-rise', places: ['SDN'] }),
     event({ n: 3, year: 2034, type: 'interstate-war', places: ['UKR', 'RUS'] }), event({ n: 4, year: 2035, type: 'conflict-cool', places: ['SDN'] }), event({ n: 5, year: 2035, type: 'interstate-end', places: ['UKR', 'RUS'], size: 10_000, detail: 'won', about: 'UKR', because: [3] }),
     event({ n: 6, year: 2036, type: 'conflict-end', places: ['SDN'], detail: 'agreement' }), event({ n: 7, year: 2040, type: 'war-start', places: ['FRA'], about: 'FRA:quarrel' }), event({ n: 8, year: 2043, type: 'conflict-end', places: ['FRA'], detail: 'low activity' }),
   ] }) as unknown as Run
   const seen = seenIn({ run: run, old: { 'RUS-UKR': 455_000 } })
-  assert.deepEqual(seen.fights.today, { SDN: { over: 2035, way: 'deal', again: null, dead: 30_000 }, 'RUS-UKR': { over: 2028, way: 'line', again: 2034, dead: 245_000 } })
+  assert.deepEqual(seen.fights.today, { SDN: { over: 2035, settled: 2036, way: 'deal', again: null, dead: 30_000 }, 'RUS-UKR': { over: 2028, settled: null, way: 'line', again: 2034, dead: 245_000 } })
   assert.deepEqual(seen.fights.civil.map(({ place, year, to, dead, about }) => [place, year, to, dead, about]), [['FRA', 2040, 2043, 600_000, 'FRA:quarrel']])
   assert.deepEqual([seen.struck.civil.size, seen.struck.civil.year, seen.struck.war], [600_000, 2040, undefined])
-  const file = fightsOf({ seen: [seen.fights, { civil: [], today: { SDN: { over: null, way: 'never', again: null, dead: 1000 } } }], ids: ids, years: [2035, 2050], from: 2025, to: 2045 })
+  const file = fightsOf({ seen: [seen.fights, { civil: [], today: { SDN: { over: null, settled: null, way: 'never', again: null, dead: 1000 } } }], ids: ids, years: [2035, 2050], from: 2025, to: 2045 })
   assert.deepEqual([file.each, file.civil.FRA, file.civil.SDN], [[0.5, 0.5, 0.5], { by: [0, 1], allOut: 1, about: [['FRA:quarrel', 1]] }, { by: [0, 0], allOut: 0, about: [] }])
   assert.deepEqual([file.today.SDN.on[0], file.today.SDN.on[2035 - file.first], file.today.SDN.ways, file.today['RUS-UKR'].again, file.today['RUS-UKR'].on.slice(0, 3)], [2, 1, { deal: 1, never: 1 }, 1, [1, 0, 0]])
 })
@@ -145,7 +146,9 @@ test('the future named beside a map holds that catastrophe, its text opens on it
     const example = file.kinds[id].example!, { data, run } = published({ seed: example.seed })
     // A civil war is known by the event that begins it, since no event holds its dead.
     const begun = id === 'civil' ? fightsIn({ run: run, old: old }).civil.find((war) => war.year === example.year && Number(war.dead.toPrecision(3)) === example.dead)?.key : undefined
-    const told = run.events.find((event) => (id === 'civil' ? event.key === begun : is(event) && (id === 'war' ? event.year >= example.year : event.year === example.year) && Number(event.size?.toPrecision(3)) === example.dead))
+    // The toll of an epidemic that kills for decades is what it has killed when the record stops, as on every page.
+    const sizeOf = (event: Happening): number | undefined => (event.type === 'epidemic' ? slowDeadOf({ century: run, event: event }) : event.size)
+    const told = run.events.find((event) => (id === 'civil' ? event.key === begun : is(event) && (id === 'war' ? event.year >= example.year : event.year === example.year) && Number(sizeOf(event)?.toPrecision(3)) === example.dead))
     assert.ok(told !== undefined, `${id}: not in future ${example.seed}`)
     const opened = openedAt({ chapters: data.book.chapters, notes: data.notes, year: example.year, also: listed }), cited = marksIn(opened?.content ?? '')
     assert.equal(opened?.year, example.year, `${id}: the text of future ${example.seed} opens elsewhere`)

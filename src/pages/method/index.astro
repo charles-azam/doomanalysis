@@ -9,6 +9,7 @@ import partsFile from '../../data/century/parts.json'
 import replayFile from '../../data/century/replay.json'
 import rightsFile from '../../data/century/rights.json'
 import start from '../../data/century/starts/2025.json'
+import { today } from '../../model/century/clock.ts'
 import testsFile from '../../data/century/tests.json'
 import { responses } from '../../model/century/engine.ts'
 import { groupsOf, type EndsFile } from '../../model/century/ends.ts'
@@ -30,9 +31,9 @@ const lines = [...testsFile.lines, ...dangersTests.lines], numbered = (some: typ
 const gradeName = (share: number): string => grades[gradeOf({ share: share })].name.toLowerCase(), fine = (counts: number[]): string => count(counts[0] + counts[1])
 const { places: rights } = rightsFile as unknown as { places: Record<string, { law: number; liberty: number }> }, hundred = (share: number): number => Math.round(100 * share)
 const steps = [
-  { name: 'Start from today', does: `${states} countries as they are: people by age, income, rulers, weapons, quarrels, and the wars under way.` },
+  { name: 'Start from today', does: `${states} countries as they are at the end of ${today}: people by age, income, rulers, weapons, quarrels, and the wars under way.` },
   { name: 'Draw what happens', does: 'Each year, each country has a chance of a war, a coup, a slump or a disaster. It depends on its income, its freedom, its neighbours and its past.' },
-  { name: 'Work out what follows', does: 'A war kills, cuts income, sends people away and weakens the law. Carbon warms the world. The next year starts from there.' },
+  { name: 'Work out what follows', does: `A war kills, cuts income, sends people away and weakens the law. Carbon warms the world. A year is shown as it ends: ${today + 1} means 31 December ${today + 1}. The next one starts from there.` },
   { name: `Repeat ${count(futures)} times`, does: 'Each run to 2100 draws other events. A percentage on this site is the share of runs in which a thing happens.' },
 ]
 const sources: { kind: string; from: string; sets: string; link?: string }[] = [
@@ -66,7 +67,7 @@ const missing: { head: string; text: string; link?: { name: string; url: string 
       <h2>Would it have worked before?</h2>
       <p class="say">We started it in 2000, with what was known then. It named the {named} countries where fighting was most likely to begin. By 2025 it had begun in {top.engine} of them. A formula that knows four facts about each country gets {past.conflict.rival.top}, and names drawn from a hat about {Math.round((named * named) / asked)}. A lead that small over the formula could be luck.</p>
       <Named score={past} />
-      <p class="say">It also had to pass {tests} tests, each written before the part of the simulation that it checks. The first eight then helped to set it. It failed {inWords(failed)}. In a warmer world deadly storms and famines grow rarer, unless crises set each other off. If societies adapt, far too few countries grow poorer. As wells run dry, the farms of the world lose a little more than studies expect. And slow dangers such as heat should always make things worse, but in two of the comparisons they make no difference.</p>
+      <p class="say">It also had to pass {tests} tests, each written before the part of the simulation that it checks. The first eight then helped to set it. It failed {inWords(failed)}. In a warmer world deadly storms and famines grow rarer, unless crises set each other off. If societies adapt, far too few countries grow poorer. After a deep fall of output countries recover slightly faster than on record, unless societies adapt. As wells run dry, the farms of the world lose a little more than studies expect. And slow dangers such as heat should always make things worse, but in two of the comparisons they make no difference.</p>
       <p><a class="more" href="/method/details/#tests">Every test</a> <a class="more" href="/century/2000/">Every past start</a></p>
     </section>
 

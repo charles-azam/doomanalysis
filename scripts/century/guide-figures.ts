@@ -694,6 +694,25 @@ export const figures: Record<string, () => string | null> = {
   },
   'arrivals.futures': () => n(apart.arrivals.futures),
   'thrift.past': () => { const [came, seen] = [apart.thrift.past.map((entry) => entry.came), apart.thrift.past.map((entry) => entry.known)]; return `the world then saved ${fixed(Math.min(...came), 2)}% to ${fixed(Math.max(...came), 2)}% a year where the quickest pace known was ${fixed(Math.min(...seen), 2)}% to ${fixed(Math.max(...seen), 2)}%` },
+  /** The furthest falls and rises of 2026, output per person, and the countries without an estimate from the Fund. */
+  'first.extremes': () => {
+    const rows = countries.flatMap((c) => (c.first == null || c.outlook == null ? [] : [{ name: c.name, grew: Math.exp(c.first) - 1 }])).sort((a, b) => a.grew - b.grew), say = ({ name, grew }: { name: string; grew: number }): string => `${withSign(100 * grew, 0)}% in ${name}`
+    return `output per person is ${list(rows.slice(0, 3).map(say))}, and ${list(rows.slice(-2).reverse().map(say))}`
+  },
+  'first.others': () => {
+    const typed = JSON.parse(readFileSync('src/data/century/known-2026.json', 'utf8')) as { growth: Record<string, { output: number; source: { publisher: string; url: string } }> }, named = (iso3: string): string => countries.find((c) => c.iso3 === iso3)!.name
+    const alone = countries.filter((c) => c.outlook == null && c.first != null && !(c.iso3 in typed.growth)).map((c) => c.name)
+    return `Of these, ${list(alone)} has the Fund’s figure for 2026, and ${list(Object.entries(typed.growth).map(([iso3, { output, source }]) => `${named(iso3)} that of its government (${withSign(output, 0)}%, [${source.publisher}](${source.url}))`))}. The others grow by the rule from the start.`
+  },
+  /** Where peace is taken to be in the Fund's forecast, by the engine's own test. */
+  'peace.where': () => list(countries.filter((c) => { const dead = ((setup.seen!.inside[c.iso3]?.worst ?? 0) * 12) / 11, past = c.lately ?? [c.change ?? 0.02]; return dead >= 1000 && c.outlook != null && c.outlook > code('peace', 0) + sum(past) / past.length }).map((c) => c.name)),
+  /** The coups tried in 2026. */
+  tried: () => list((JSON.parse(readFileSync('src/data/century/known-2026.json', 'utf8')) as { coups: { iso3: string; date: string; won: boolean; source: { publisher: string; url: string } }[] }).coups.map(({ iso3, date, won, source }) => `the one that ${won ? 'won' : 'failed'} in ${countries.find((c) => c.iso3 === iso3)!.name} on ${new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })} ([${source.publisher}](${source.url}))`)),
+  /** What happened in the last three years of the start and still weighs. */
+  recent: () => {
+    const fell = countries.filter((c) => (c.lately ?? []).some((grew) => grew < -code('links', 5))), coups = countries.filter((c) => -6 * Math.log(Math.max(1e-6, c.coupLately)) < 2.5)
+    return `conflicts begun in ${list(countries.filter((c) => c.began !== undefined).map((c) => c.name))}, coups tried in ${list(coups.map((c) => c.name))}, and output that fell by over ${percent(code('links', 5))} in ${list(fell.map((c) => c.name))}, all from 2023 to 2025`
+  },
   'outlook.missing': () => { const none = countries.filter((c) => c.outlook == null).map((c) => c.name).sort(); return `${capital(inWords(none.length))} countries have no such forecast: ${list(none)}.` },
   /** How far countries part to 2025 on the record, for the third whose growth had been steadiest before each start and for the wildest third. */
   'steady.thirds': () => {
@@ -715,6 +734,7 @@ export const figures: Record<string, () => string | null> = {
     return deepFalls.map((left) => percent(change.filter((value) => value < left).length / change.length, 1)).join(', ')
   },
   'deep.futures': () => later(checks?.deep, ({ ruined }) => `the futures without unusual AI hold ${dated.checks!.deep!.left!.map((value) => percent(value, 1)).join(', ')}, and ${percent(ruined, 1)} of all futures take a country from over $8,000 a person to under $1,000`),
+  'deep.ruined': () => later(checks?.deep, ({ ruined }) => percent(ruined, 1)),
   'oil.largest': () => {
     const fuels = setup.goods.goods.filter((good) => good.id === 'oil' || good.id === 'gas'), sold = countries.map((c) => ({ name: c.name, share: (1e6 * sum(fuels.map((good) => Math.max(0, -(good.net[c.iso3] ?? 0))))) / (1000 * sum(c.ages) * c.gdp * setup.goods.dollars[c.iso3]) }))
     const { name, share: most } = sold.reduce((top, entry) => (entry.share > top.share ? entry : top))
